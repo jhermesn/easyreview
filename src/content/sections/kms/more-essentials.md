@@ -13,7 +13,7 @@ facts:
     text: AWS Storage Gateway encrypts data in transit with TLS and, by default, encrypts the data it stores in Amazon S3 with SSE-S3.
     source: https://docs.aws.amazon.com/filegateway/latest/files3/encryption.html
   - id: efs-at-create
-    text: Amazon EFS encryption at rest is set when the file system is created and can't be added to an unencrypted file system later.
+    text: Since September 4, 2026, Amazon EFS encrypts all new file systems by default. The encryption setting cannot be changed after creation, so an unencrypted file system must be replicated to an encrypted one.
     source: https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html
   - id: redshift-default
     text: Since January 10, 2025, new Amazon Redshift provisioned clusters are encrypted by default; clusters restored from snapshots are not affected.
@@ -28,8 +28,8 @@ cards:
     trap: true
     facts: [s3-default]
   - id: kms-044
-    q: "Which of these encrypt data by default with no setting to change: CloudTrail log files, Storage Gateway data in S3, a new Amazon EFS file system created through the API?"
-    a: CloudTrail log files (SSE-S3) and Storage Gateway data (SSE-S3, plus TLS in transit). EFS encryption at rest is a setting chosen when the file system is created.
+    q: "Which of these encrypt data by default: CloudTrail log files, Storage Gateway data in S3, or a new Amazon EFS file system created through the API?"
+    a: CloudTrail log files (SSE-S3), Storage Gateway data (SSE-S3, plus TLS in transit), and all new EFS file systems (since September 4, 2026). EFS encryption cannot be changed after creation.
     trap: true
     facts: [cloudtrail-default, storage-gateway-default, efs-at-create]
   - id: kms-045
@@ -40,6 +40,10 @@ cards:
     q: Which three kinds of KMS keys exist, and which one does a customer fully control?
     a: Customer managed keys (full control), AWS managed keys (created by a service in your account) and AWS owned keys (owned by the service).
     facts: [key-types]
+revised:
+  - date: 2026-12-03
+    note: New EFS file systems are encrypted by default since September 4, 2026, and existing unencrypted systems must be replicated to add encryption.
+    cards: [kms-044]
 ---
 AWS services offer encryption defaults and settings for stored data. Knowing which service applies a default and who controls a key helps you choose the right setting. S3 defaults · KMS keys
 
@@ -47,14 +51,14 @@ AWS services offer encryption defaults and settings for stored data. Knowing whi
 
 1. Amazon S3 automatically encrypts new object uploads with server-side encryption using S3 managed keys (SSE-S3). CloudTrail log files delivered to S3 use SSE-S3 by default, or server-side encryption with a KMS key (SSE-KMS) when you choose a key. S3 · CloudTrail
 2. AWS Storage Gateway uses TLS for data in transit and SSE-S3 by default for data it stores in S3. New Amazon Redshift provisioned clusters are encrypted by default, except that the change does not affect clusters restored from snapshots. Storage Gateway · Redshift
-3. Choose encryption at rest when creating an Amazon EFS file system. You cannot add it to an unencrypted file system later.
+3. Since September 4, 2026, Amazon EFS encrypts new file systems by default. Encryption cannot be changed after creation; replicate an unencrypted file system to an encrypted one.
 4. Choose a KMS key type by who controls it. You create and control customer managed keys; an AWS service creates AWS managed keys in your account and owns AWS owned keys.
 
 ### Exam cues
 
 - If the question says new S3 uploads without an encryption setting, think SSE-S3, because S3 encrypts new uploads automatically.
 - If the question says full control of a KMS key, think customer managed key, because you create and control it.
-- If the question says add encryption to an existing unencrypted EFS file system, think creation time, because its encryption setting cannot be added later.
+- If the question says encrypt an existing unencrypted EFS file system, think replication to a new encrypted file system, because its encryption setting cannot be changed after creation.
 
 ### Remember
 
@@ -62,4 +66,4 @@ AWS services offer encryption defaults and settings for stored data. Knowing whi
 - Since January 10, 2025, new Redshift provisioned clusters are encrypted by default; the change does not affect clusters restored from snapshots.
 - AWS managed keys are a legacy type; AWS owned keys are used by services for encryption by default.
 
-> **Trap:** Encryption defaults differ by service. EFS encryption at rest is set at creation, while S3 automatically encrypts new uploads.
+> **Trap:** New EFS file systems are encrypted by default, but an existing unencrypted file system must be replicated to add encryption.

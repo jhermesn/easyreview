@@ -5,13 +5,13 @@ order: 10
 facts:
   - id: hosting
     text: AWS Amplify Hosting provides a Git-based workflow for hosting full-stack serverless web applications with continuous deployment.
-    source: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html#welcome
+    source: https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html#welcome
   - id: cdn
     text: Amplify deploys apps to the AWS global content delivery network (CDN).
-    source: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html#welcome
+    source: https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html#welcome
   - id: frameworks
     text: Amplify Hosting supports SSR frameworks such as Next.js and Nuxt, SPA frameworks such as React, Angular and Vue.js, and static site generators such as Hugo and Gatsby.
-    source: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html#amplify-framework-support
+    source: https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html#amplify-framework-support
   - id: ios-backend
     text: AWS Amplify supports building an iOS app with a serverless cloud backend.
     source: https://docs.aws.amazon.com/hands-on/latest/build-ios-app-amplify/build-ios-app-amplify.html

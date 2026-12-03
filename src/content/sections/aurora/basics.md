@@ -10,7 +10,7 @@ facts:
     text: Amazon Aurora is a fully managed relational database engine compatible with MySQL and PostgreSQL.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
   - id: managed-patching
-    text: Aurora applies operating system and database engine patches during the cluster maintenance window, so the customer does not patch servers.
+    text: Amazon RDS manages Aurora operating system and engine patching. Updates can be applied immediately or scheduled for maintenance; instance-level OS updates use the instance window, and optional OS updates are not applied automatically.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_UpgradeDBInstance.Maintenance.html
   - id: self-healing
     text: "Aurora storage continuously scans data blocks and disks for errors and replaces damaged components automatically."
@@ -28,7 +28,7 @@ cards:
     facts: [relational]
   - id: aurora-031
     q: A company runs MySQL and PostgreSQL applications and wants a managed relational database that AWS patches for it. Which AWS database fits?
-    a: "Amazon Aurora.\nIt is compatible with MySQL and PostgreSQL, and AWS applies OS and engine patches in the maintenance window."
+    a: "Amazon Aurora.\nIt is compatible with MySQL and PostgreSQL, and RDS manages OS and engine patching. Customers choose when to apply optional OS updates."
     facts: [engine-compat, managed-patching]
   - id: aurora-052
     q: "How does Amazon Aurora respond to damaged storage blocks?"
@@ -38,6 +38,10 @@ cards:
     q: "Which data types can an Aurora PostgreSQL database use to store JSON documents?"
     a: "JSON and JSONB."
     facts: [postgres-json]
+revised:
+  - date: 2026-12-03
+    note: Aurora maintenance can be applied immediately or use cluster or instance windows, and optional OS updates require customer action.
+    cards: [aurora-031]
 ---
 Amazon Aurora is AWS's MySQL- and PostgreSQL-compatible relational database, managed through Amazon RDS.
 
@@ -45,7 +49,7 @@ Amazon Aurora is AWS's MySQL- and PostgreSQL-compatible relational database, man
 
 1. Create an Aurora cluster with the MySQL or PostgreSQL edition.
 2. Applications connect as they would to MySQL or PostgreSQL.
-3. AWS manages the database.
+3. RDS manages patching. Schedule updates for maintenance or apply them immediately; optional OS updates require customer action. Instance-level OS updates use the instance's maintenance window.
 
 ### Exam cues
 

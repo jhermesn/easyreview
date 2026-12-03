@@ -26,8 +26,8 @@ facts:
       rule frequency.
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery-copying.html
   - id: copy-no-pitr
-    text: Copies of continuous backups do not support point-in-time recovery in the destination.
-    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource
+    text: Cross-Region and cross-account copies of continuous backups are snapshots without destination PITR; SQL Server and Oracle database cloud copies must be copied back to the local vault for PITR.
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery-copying.html
   - id: no-on-demand-continuous
     text: AWS Backup does not support on-demand copies of continuous backups.
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery-copying.html
@@ -101,7 +101,8 @@ cards:
     q: A team copies AWS Backup continuous backups to another Region and expects point-in-time recovery
       there. Is that supported?
     a: No. Supported copy actions create periodic snapshots without destination PITR. Check the resource
-      and Region support before configuring the copy.
+      and Region support before configuring the copy. For SQL Server and Oracle database cloud copies,
+      copy back to the local vault for PITR.
     trap: true
     facts:
       - continuous-copy
@@ -131,9 +132,15 @@ cards:
     q: An Aurora recovery plan needs a fresh snapshot in another Region. Why must it account for copy delays?
     a: Cross-Region copies can take hours and may queue, delaying the availability of the newer recovery point.
     facts: [aurora-copy-delay]
+revised:
+  - date: 2026-12-03
+    note: SQL Server and Oracle database cloud copies require copying back to the local vault for PITR, so the PITR restriction applies to the cloud copy.
+    cards: [backup-001]
 ---
 
-Cross-Region copies keep AWS Backup recovery points, or saved backups, outside the source Region. A copy of a continuous backup is a snapshot of the resource, so it does not carry the source's point-in-time recovery (PITR) history.
+Cross-Region copies keep AWS Backup recovery points, or saved backups, outside the source Region. A cross-Region or cross-account copy of a continuous backup is a snapshot of the resource, without destination point-in-time recovery (PITR).
+
+SQL Server and Oracle database continuous backups stay in the backup appliance's local vault. Their cloud copies are snapshots without cloud-vault PITR; to use PITR from a cloud copy, copy it back to the local vault first.
 
 ### How it works
 

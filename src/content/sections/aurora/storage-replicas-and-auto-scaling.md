@@ -201,6 +201,10 @@ diagrams:
       - The reader endpoint balances new connections among available readers.
       - The writer modifies data in the shared volume.
       - Readers use the same volume without making another full copy of the tables.
+revised:
+  - date: 2026-12-03
+    note: Aurora patching is managed by RDS, with timing that depends on the maintenance action and customer scheduling.
+    cards: []
 ---
 An Aurora cluster separates database instances from a shared storage volume. The writer handles changes; reader instances serve read-only work and can take over if the writer fails. Storage copies protect data, while readers in other Availability Zones provide replacement compute capacity.
 
@@ -221,7 +225,7 @@ An Aurora cluster separates database instances from a shared storage volume. The
 ### Remember
 
 - Six data copies across three zones; one writer and up to 15 readers.
-- Aurora is MySQL and PostgreSQL compatible; AWS patches it in the maintenance window.
+- Aurora is MySQL and PostgreSQL compatible; RDS manages OS and engine patching.
 - The cluster volume shrinks when data is removed, on supported versions.
 
 > **Trap:** Manually created readers affect Auto Scaling metrics but are not removed by its scale-in actions. With no readers, the reader endpoint reaches the writer and can accept writes.

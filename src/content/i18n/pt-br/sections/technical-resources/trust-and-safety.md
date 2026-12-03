@@ -1,10 +1,10 @@
 ---
-source: df78a49d28a1
+source: 7c64f7f226a4
 title: Denúncia de abuso
 facts:
   report: Suspeitas de abuso de recursos da AWS são denunciadas pelo formulário de abuso da Amazon AWS ou, em denúncias automatizadas ou quando o formulário não puder ser usado, por e-mail para trustandsafety@support.aws.com.
   team: A equipe AWS Trust & Safety investiga os incidentes denunciados, pode pedir mais informações, só compartilha informações com a permissão de quem controla o recurso e faz a mediação entre quem denuncia e o cliente.
-  types: A Trust & Safety trata denúncias de conteúdo web impróprio, spam ou e-mail abusivo, atividade de rede abusiva, como tentativas de invasão, ataques DDoS e varredura de portas, e pedidos de direitos autorais (DMCA) que envolvam recursos da AWS.
+  types: A Trust & Safety trata denúncias de conteúdo web impróprio ou de propriedade intelectual que não seja direito autoral, spam ou e-mail abusivo, atividade de rede abusiva, como tentativas de invasão, ataques DDoS e varredura de portas, e pedidos de direitos autorais (DMCA) que envolvam recursos da AWS.
   not-support: O AWS Support não atende denúncias de abuso nem dúvidas sobre notificações da Trust & Safety.
   ses-spam: Spam ou e-mail malicioso enviado pelo Amazon SES é denunciado para email-abuse@amazon.com.
   aup: A Política de Uso Aceitável da AWS (AWS Acceptable Use Policy) lista os usos proibidos dos serviços da AWS, como atividades ilegais, violações de segurança e abuso de rede.
@@ -17,7 +17,7 @@ cards:
     a: Não. O AWS Support não atende denúncias de abuso; elas vão para a equipe AWS Trust & Safety.
   technical-resources-014:
     q: Que tipos de abuso a equipe AWS Trust & Safety trata?
-    a: Conteúdo web impróprio, spam e e-mail abusivo, atividade de rede abusiva, como DDoS, tentativas de invasão e varredura de portas, e pedidos de direitos autorais (DMCA).
+    a: Conteúdo web impróprio ou propriedade intelectual que não seja direito autoral, spam e e-mail abusivo, atividade de rede abusiva, como DDoS, tentativas de invasão e varredura de portas, e pedidos de direitos autorais (DMCA).
   technical-resources-015:
     q: Qual documento da AWS lista as atividades proibidas nos serviços da AWS?
     a: A Política de Uso Aceitável da AWS (AWS Acceptable Use Policy). Abusos que a violam são denunciados à equipe AWS Trust & Safety.
@@ -33,7 +33,7 @@ Quando um recurso da AWS é usado para abuso, como spam, ataques ou conteúdo il
 
 | Tipo de abuso | Exemplo |
 |---|---|
-| Conteúdo impróprio | Uma página web ou um arquivo hospedado na AWS |
+| Conteúdo impróprio ou propriedade intelectual que não seja direito autoral | Uma página web, imagem, vídeo ou outro conteúdo hospedado na AWS |
 | Abuso de e-mail | Spam enviado de um recurso da AWS |
 | Abuso de rede | DDoS, tentativas de invasão, varredura de portas |
 | Direitos autorais | Pedidos de remoção DMCA |

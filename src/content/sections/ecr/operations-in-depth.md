@@ -2,14 +2,18 @@
 title: Tag exclusions and image delivery
 level: professional
 order: 60
+revised:
+  - date: 2026-12-03
+    note: Free ECR public repositories allow anyone to pull images, while premium repositories require buyer entitlement.
+    cards: [ecr-010]
 facts:
   - id: exclusion-options
     text: IMMUTABLE_WITH_EXCLUSION permits updates to matching excluded tags, while
       MUTABLE_WITH_EXCLUSION protects matching excluded tags.
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html#image-tag-mutability
   - id: public-pulls
-    text: Anyone can pull images from an ECR public repository; pushing requires Docker client
-      authentication and appropriate permissions.
+    text: Anyone can pull images from a free ECR public repository; premium repositories require buyer
+      entitlement. Pushing requires Docker client authentication and appropriate permissions.
     source: https://docs.aws.amazon.com/AmazonECR/latest/public/public-registries.html#public-registries
   - id: push-trigger
     text: An ECR source action can trigger CodePipeline on image pushes and can be combined with another
@@ -25,8 +29,8 @@ cards:
       - exclusion-options
   - id: ecr-010
     q: Can anonymous users push images to an ECR public repository because anonymous pulls are allowed?
-    a: No. Public pulls are available to anyone, but Docker pushes require authentication and
-      permission.
+    a: No. Anyone can pull from free public repositories; premium pulls require buyer entitlement.
+      Docker pushes require authentication and permission.
     trap: true
     facts:
       - public-pulls
@@ -43,7 +47,7 @@ Amazon ECR supports tag exclusions, public image access and image push triggers 
 ### How it works
 
 1. Choose an exclusion setting. With `IMMUTABLE_WITH_EXCLUSION`, matching tags can be updated. With `MUTABLE_WITH_EXCLUSION`, matching tags are protected from updates.
-2. Anyone can pull from a public repository. To push, authenticate the Docker client and have the required permissions.
+2. Anyone can pull from a free public repository; premium repositories require buyer entitlement. To push, authenticate the Docker client and have the required permissions.
 3. Use an ECR source action to trigger CodePipeline on an image push. Add another source action when the pipeline also needs deployment files from source control.
 
 ### Exam cues
@@ -55,6 +59,7 @@ Amazon ECR supports tag exclusions, public image access and image push triggers 
 
 - `IMMUTABLE_WITH_EXCLUSION` allows updates to matching excluded tags.
 - `MUTABLE_WITH_EXCLUSION` protects matching excluded tags.
+- Free public repositories allow anyone to pull; premium repositories require buyer entitlement.
 - Public image pushes require Docker authentication and permission.
 
-> **Trap:** Anyone can pull a public image, but public access does not allow anonymous pushes. A push still requires an authenticated Docker client and permission.
+> **Trap:** Free public pulls do not allow anonymous pushes. Premium pulls also require buyer entitlement. A push requires an authenticated Docker client and permission.

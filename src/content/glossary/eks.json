@@ -106,7 +106,7 @@
       "PV"
     ],
     "definition": "A persistent volume provides storage independently of an individual Pod.",
-    "source": "https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html"
+    "source": "https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-storage.html#_persistent_volumes"
   },
   {
     "term": "Persistent volume claim",
@@ -114,7 +114,7 @@
       "PVC"
     ],
     "definition": "A persistent volume claim is a Kubernetes request for storage.",
-    "source": "https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html"
+    "source": "https://docs.aws.amazon.com/eks/latest/best-practices/identity-and-access-management.html#_iam_permissions_recommendations_when_using_the_amazon_ebs_csi_driver"
   },
   {
     "term": "StorageClass",
@@ -136,13 +136,13 @@
     "term": "Static provisioning",
     "aliases": [],
     "definition": "Static provisioning makes an existing storage resource available as a persistent volume.",
-    "source": "https://docs.aws.amazon.com/eks/latest/userguide/efs-csi.html"
+    "source": "https://docs.aws.amazon.com/eks/latest/best-practices/identity-and-access-management.html#_iam_permissions_recommendations_when_using_the_amazon_ebs_csi_driver"
   },
   {
     "term": "Dynamic provisioning",
     "aliases": [],
     "definition": "Dynamic provisioning creates storage in response to a Kubernetes storage request.",
-    "source": "https://docs.aws.amazon.com/eks/latest/userguide/efs-csi.html"
+    "source": "https://docs.aws.amazon.com/eks/latest/best-practices/identity-and-access-management.html#_iam_permissions_recommendations_when_using_the_amazon_ebs_csi_driver"
   },
   {
     "term": "Service account",
@@ -172,7 +172,7 @@
       "IMDS"
     ],
     "definition": "Instance Metadata Service exposes EC2 instance information and instance-role credentials to software on the instance.",
-    "source": "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html#pod-id-benefits"
+    "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html"
   },
   {
     "term": "Ingress",

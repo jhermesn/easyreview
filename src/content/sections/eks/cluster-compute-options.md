@@ -48,7 +48,7 @@ facts:
   - id: csi-ebs
     text: The EBS Container Storage Interface driver manages EBS volumes for Kubernetes persistent
       volumes, storage that persists independently of a Pod.
-    source: https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html
+    source: https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-storage.html
   - id: driver-permissions
     text: The EBS CSI driver needs IAM permissions to call AWS APIs; missing permissions can cause
       UnauthorizedOperation during volume provisioning.
@@ -63,7 +63,7 @@ facts:
   - id: fargate-efs
     text: Fargate Pods can mount statically provisioned EFS persistent volumes without manual EFS driver
       installation; dynamic provisioning is not supported on Fargate.
-    source: https://docs.aws.amazon.com/eks/latest/userguide/efs-csi.html#efs-csi-considerations
+    source: https://docs.aws.amazon.com/eks/latest/userguide/efs-csi.html
   - id: envelope-encryption
     text: "EKS clusters on Kubernetes 1.28 or later envelope-encrypt all Kubernetes API data, including Secrets, before it reaches etcd, using KMS with an AWS owned key by default or a customer managed KMS key you choose."
     source: https://docs.aws.amazon.com/eks/latest/userguide/envelope-encryption.html#envelope-encryption

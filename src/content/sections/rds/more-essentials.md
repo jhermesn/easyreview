@@ -22,7 +22,7 @@ facts:
     text: "RDS instance usage is billed in one-second increments with a 10-minute minimum."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_OnDemandDBInstances.html
   - id: reserved-db
-    text: RDS reserved DB instances give a discount for a one-year or three-year term, with No Upfront, Partial Upfront or All Upfront payment.
+    text: RDS reserved DB instances offer one-year or three-year discounts with Partial Upfront or All Upfront payment; No Upfront is available only for one year, and offering availability depends on the instance class.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html
   - id: oracle-byol
     text: "RDS for Oracle offers two licensing models, License Included and Bring Your Own License (BYOL), and you can switch between them by modifying the DB instance."
@@ -69,7 +69,7 @@ cards:
     facts: [comparison]
   - id: rds-047
     q: A company runs an Amazon RDS database around the clock for the next three years. How can it lower the instance cost?
-    a: Buy RDS reserved DB instances for a three-year term (No, Partial or All Upfront).
+    a: Buy RDS reserved DB instances for a three-year term with Partial Upfront or All Upfront payment, subject to instance-class offerings. No Upfront is limited to one-year reservations.
     facts: [reserved-db]
   - id: rds-057
     q: "What billing increment and minimum apply to Amazon RDS instance usage?"
@@ -108,6 +108,9 @@ cards:
     a: "Allocated storage, when the autoscaling conditions are met."
     facts: [storage-autoscaling]
 revised:
+  - date: 2026-12-03
+    note: No Upfront RDS reservations are limited to one year, and payment options depend on the instance class.
+    cards: [rds-047]
   - date: 2026-11-23
     note: The instance cost card now tests billing increments and the minimum charge.
     cards: [rds-057]
@@ -134,6 +137,6 @@ Amazon RDS manages common database tasks, so teams can run relational databases 
 ### Remember
 
 - RDS supports IBM Db2, MariaDB, Microsoft SQL Server, MySQL, Oracle Database and PostgreSQL.
-- Reserved DB instances offer one-year or three-year terms, with No Upfront, Partial Upfront or All Upfront payment.
+- Reserved DB instances offer one-year or three-year terms with Partial Upfront or All Upfront payment; No Upfront is one year only, and available options depend on the instance class.
 
 > **Trap:** RDS manages database tasks, but the customer still optimizes the application.

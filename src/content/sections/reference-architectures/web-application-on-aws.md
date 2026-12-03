@@ -31,7 +31,7 @@ facts:
     text: DNS routes a CloudFront request to the edge location (point of presence) that can best serve it, typically the nearest in latency, which returns cached content or fetches it from the origin.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html#HowCloudFrontWorksContentDelivery
   - id: waf
-    text: AWS WAF filters HTTP(S) requests using rules to allow or block traffic to resources including API Gateway APIs and CloudFront distributions.
+    text: AWS WAF filters HTTP(S) requests using rules to allow or block traffic to resources including API Gateway REST APIs and CloudFront distributions.
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html#waf-chapter
   - id: shield
     text: AWS gives automatic protection against common DDoS attacks such as UDP reflection and SYN floods at no extra cost.

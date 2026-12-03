@@ -16,7 +16,7 @@ facts:
     text: A Well-Architected Tool review is a guided self-review that produces identified risks (high and medium risk issues) and an improvement plan; milestones track progress over time.
     source: https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html#well-architected
   - id: agent
-    text: AWS Well-Architected Agent, in preview as of October 2026, analyzes deployed resources and IaC templates with AI and returns prioritized recommendations, automation scripts and updated templates.
+    text: Well-Architected optimization, integrated with AWS Ops Agent as of November 2026, analyzes deployed resources and IaC templates with AI and returns prioritized recommendations, automation scripts and updated templates.
     source: https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html#well-architected
   - id: audience
     text: Customers use the tool to document architectures, provide product launch governance, and understand and manage the risks in their technology portfolio.
@@ -49,6 +49,10 @@ cards:
     q: "Who carries out a review in the AWS Well-Architected Tool?"
     a: "The customer's own team. The tool guides a self-review and produces the risks and an improvement plan."
     facts: [output]
+revised:
+  - date: 2026-12-03
+    note: AWS Well-Architected Agent (preview) is now Well-Architected optimization (integrated with AWS Ops Agent).
+    cards: []
 ---
 The AWS Well-Architected Tool runs Well-Architected Framework reviews in the AWS console. You answer the questions for a workload, and the tool lists the risks and an improvement plan.
 
@@ -59,7 +63,7 @@ The AWS Well-Architected Tool runs Well-Architected Framework reviews in the AWS
 3. Read the result: high risk issues (HRIs), medium risk issues (MRIs) and an improvement plan.
 4. Save a milestone, make improvements, and review again to track progress.
 
-AWS Well-Architected Agent, in preview as of October 2026, takes another approach: it analyzes deployed resources with AI and proposes fixes. The two can be used together.
+Well-Architected optimization, integrated with AWS Ops Agent, takes another approach: it analyzes deployed resources and IaC templates with AI and proposes fixes. The two can be used together.
 
 ### Exam cues
 

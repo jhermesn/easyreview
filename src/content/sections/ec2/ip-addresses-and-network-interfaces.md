@@ -2,6 +2,10 @@
 title: IP addresses and network interfaces
 level: associate
 order: 80
+revised:
+  - date: 2026-12-03
+    note: EBS optimization provides dedicated bandwidth and minimizes contention with other instance traffic, without guaranteeing that contention is eliminated.
+    cards: [ec2-080, ec2-098]
 facts:
   - id: private-ip
     text: Every EC2 instance gets a private IPv4 address from its subnet's range, and can optionally have a public IPv4 address and IPv6 addresses.
@@ -19,7 +23,7 @@ facts:
     text: Enhanced networking uses SR-IOV for higher network performance and lower CPU use than traditional virtualized network interfaces on supported instance types.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/enhanced-networking.html#enhanced-networking
   - id: ebs-optimized
-    text: An EBS-optimized instance has dedicated bandwidth for Amazon EBS I/O, so EBS traffic doesn't compete with the instance's other network traffic.
+    text: An EBS-optimized instance provides dedicated bandwidth for Amazon EBS I/O to minimize contention with other traffic from the instance.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-optimization.html#ebs-optimization
   - id: eip-quota
     text: "Each AWS account has a default quota of five Elastic IP addresses per Region; addresses from a BYOIP pool do not count toward it."
@@ -71,8 +75,8 @@ cards:
     a: "Use an Elastic IP address and remap it to the replacement instance."
     facts: [eip]
   - id: ec2-080
-    q: A database on EC2 shows EBS latency spikes when the instance's network traffic is high. Which instance capability fixes the contention?
-    a: "**EBS optimization**, which gives EBS I/O dedicated bandwidth."
+    q: A database on EC2 shows EBS latency spikes when the instance's network traffic is high. Which instance capability minimizes the contention?
+    a: "**EBS optimization**, which gives EBS I/O dedicated bandwidth to minimize contention with other instance traffic."
     facts: [ebs-optimized]
   - id: ec2-081
     q: Which EC2 feature uses SR-IOV for higher packets per second and lower network latency?
@@ -91,8 +95,8 @@ cards:
     a: "The replacement must be in the same Availability Zone as the network interface."
     facts: [eni]
   - id: ec2-098
-    q: "An EC2 workload needs EBS I/O that does not compete with other instance network traffic. Which compute feature fits?"
-    a: "Use an EBS-optimized instance with dedicated bandwidth for EBS I/O."
+    q: "An EC2 workload needs to minimize contention between EBS I/O and other instance network traffic. Which compute feature fits?"
+    a: "Use an EBS-optimized instance. Its dedicated EBS bandwidth minimizes contention with other instance traffic."
     facts: [ebs-optimized]
   - id: ec2-103
     q: "Two instances in the same VPC talk using each other public DNS names. Does the traffic leave the VPC?"
@@ -131,7 +135,7 @@ An EC2 instance's network identity is its network interfaces and their addresses
 | Network identity (IP, MAC) that survives an instance swap | Secondary network interface |
 | Prevent accidental termination from the console or API | Termination protection |
 | High packets per second, low latency | Enhanced networking |
-| EBS I/O not slowed by other traffic | EBS-optimized instance |
+| Minimize contention between EBS I/O and other traffic | EBS-optimized instance |
 
 ### Exam cues
 

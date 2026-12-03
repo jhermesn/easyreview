@@ -2,6 +2,10 @@
 title: S3 log queries and permissions
 level: associate
 order: 10
+revised:
+  - date: 2026-12-03
+    note: DuckDB preview workgroups use compute-based pricing and GetQueryResultStream, while engine version 3 retains scan or capacity pricing and GetQueryResultsStream.
+    cards: [athena-002]
 facts:
   - id: sql
     text: Athena SQL queries data directly in S3 without requiring users to manage query servers.
@@ -51,8 +55,10 @@ facts:
     text: Athena automatically deletes managed query results after their retention period.
     source: https://docs.aws.amazon.com/athena/latest/ug/managed-results.html
   - id: managed-access
-    text: Managed result access requires GetQueryResults or GetQueryResultsStream permissions on the
-      workgroup, according to the retrieval method.
+    text: Managed result access requires workgroup permissions for GetQueryResults or the engine's
+      streaming action. DuckDB workgroups, introduced in December 2026, use GetQueryResultStream
+      (singular Result); GetQueryResultsStream (plural Results) is unsupported there and is used
+      for engine version 3 result streaming.
     source: https://docs.aws.amazon.com/athena/latest/ug/managed-results.html
   - id: kms-source
     text: Reading a KMS-encrypted S3 dataset requires kms:Decrypt permission in addition to Athena and
@@ -100,8 +106,9 @@ facts:
       using it.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/query-federation.html
   - id: on-demand
-    text: Athena SQL on-demand pricing is based on data scanned; Athena also offers capacity-based
-      pricing.
+    text: Athena engine version 3 SQL queries use data-scanned pricing or Capacity Reservations.
+      The DuckDB engine preview, introduced in December 2026, charges for compute time per query,
+      billed per millisecond with a 100-millisecond minimum.
     source: https://aws.amazon.com/athena/pricing/
   - id: schema-fields
     text: A CloudTrail external table declares log field names and data types.
@@ -166,8 +173,8 @@ cards:
   - id: athena-002
     q: A team needs ad hoc SQL queries over ALB, CloudTrail, or VPC flow logs in S3 without managing
       servers. Which service fits?
-    a: Athena SQL, with log table definitions in the Glue Data Catalog. SQL on-demand queries are billed
-      by data scanned.
+    a: Athena SQL, with log table definitions in the Glue Data Catalog. Engine version 3 offers
+      data-scanned pricing or Capacity Reservations; the DuckDB preview charges for compute time.
     facts:
       - sql
       - logs
@@ -239,7 +246,7 @@ Athena runs SQL, the language used to select and aggregate table data, directly 
 2. Define a table in the Glue Data Catalog, the metadata store for table definitions. Create it with SQL or use a Glue crawler, which infers the schema from data. For CloudTrail, point the external table LOCATION at the log files.
 3. Authorize Athena API calls, the source data, and catalog resources. Identity and Access Management (IAM) policies govern these permissions. If keys from KMS, AWS's encryption-key service, protect the data, authorize the keys too.
 4. Select result storage through a workgroup, the query configuration and access boundary. Use a customer-owned S3 result location or Athena managed results.
-5. Run SQL and apply scan controls where needed. SQL on-demand pricing charges for data scanned; capacity-based pricing is also available.
+5. Run SQL and choose the engine's pricing model. Engine version 3 offers data-scanned pricing or Capacity Reservations. The DuckDB preview, introduced in December 2026, charges for compute time per query, billed per millisecond with a 100-millisecond minimum.
 
 | Access boundary | What to authorize |
 |---|---|
@@ -251,7 +258,7 @@ Athena runs SQL, the language used to select and aggregate table data, directly 
 
 Workgroup Override client-side settings enforces its result configuration. A per-query scan limit cancels an oversized query, which still incurs charges. A workgroup-wide scan alert uses CloudWatch and SNS without automatically canceling queries.
 
-Managed query results became available in June 2025. This option needs no customer-owned results bucket and deletes results after 24 hours. Retrieve them through GetQueryResults or GetQueryResultsStream permissions on the workgroup, according to the access method.
+Managed query results became available in June 2025. This option needs no customer-owned results bucket and deletes results after 24 hours. Authorize GetQueryResults on the workgroup for paginated retrieval. For streaming, engine version 3 uses GetQueryResultsStream (plural Results); DuckDB workgroups, introduced in December 2026, use GetQueryResultStream (singular Result) and do not support the plural action.
 
 Federated queries use connectors to read supported sources outside S3 in place. Since April 21, 2026, certain newly created Glue Data Catalog connectors use no Lambda function in your account. Athena data catalog connectors, including custom connectors, still require one. For existing CloudTrail Lake customers, event data store federation uses Glue metadata and Lake Formation access control. CloudTrail Lake closed to new customers on May 31, 2026.
 
@@ -267,6 +274,8 @@ Federated queries use connectors to read supported sources outside S3 in place. 
 - KMS-encrypted source data requires kms:Decrypt.
 - KMS-encrypted S3 results require kms:GenerateDataKey and kms:Decrypt.
 - Managed results expire after 24 hours.
+- DuckDB preview SQL is billed by compute time; engine version 3 offers data-scanned pricing or Capacity Reservations.
+- DuckDB streaming uses GetQueryResultStream (singular Result), not GetQueryResultsStream.
 - Workgroup result settings override clients only when Override client-side settings is enabled.
 
 > **Trap:** Denying GetQueryResults does not block direct access to customer-owned S3 result files. A user with S3 GetObject can still read those files.
