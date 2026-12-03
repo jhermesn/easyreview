@@ -2,6 +2,10 @@
 title: "EBS basics"
 level: foundational
 order: 5
+revised:
+  - date: 2026-12-03
+    note: EBS Adaptive Volumes charge for used storage, while other volume types charge for provisioned storage.
+    cards: [ebs-055]
 facts:
   - id: block-storage
     text: "Amazon EBS provides scalable, high-performance block storage volumes for use with Amazon EC2 instances."
@@ -35,7 +39,8 @@ facts:
     text: An EBS volume and the instance it attaches to must be in the same Availability Zone; EBS volumes persist independently of the instance.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
   - id: pricing-dimensions
-    text: EBS charges for provisioned storage per GB-month by volume type, for provisioned IOPS and throughput above what is included, and for snapshot storage.
+    text: EBS storage is billed per GB-month of provisioned capacity, except gp3a and io2a Adaptive Volumes,
+      which bill for used storage; provisioned performance beyond any included baseline and snapshot storage are charged separately.
     source: https://aws.amazon.com/ebs/pricing/
   - id: root-volume
     text: An EBS-backed EC2 instance uses an EBS volume as its root volume.
@@ -90,7 +95,7 @@ cards:
     facts: [same-az]
   - id: ebs-055
     q: "Which factors determine the charge for an Amazon EBS volume?"
-    a: "Provisioned storage per GB-month by volume type, provisioned IOPS and throughput above what the volume type includes, and snapshot storage."
+    a: "Storage per GB-month by volume type: used capacity for gp3a and io2a Adaptive Volumes, provisioned capacity for other types. Add provisioned performance beyond any included baseline and snapshot storage."
     facts: [pricing-dimensions]
 ---
 Amazon Elastic Block Store (Amazon EBS) gives EC2 instances network-attached disks (block storage) that keep data when the instance stops.

@@ -105,7 +105,7 @@ facts:
     text: A set of rules that controls permitted network traffic for associated resources.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html#vpc-security-groups
   - id: managed-check
-    text: The Config rule ec2-instance-managed-by-systems-manager marks EC2 instances NON_COMPLIANT when Systems Manager doesn't manage them, and DescribeInstanceInformation lists the managed nodes.
+    text: The Config rule ec2-instance-managed-by-systems-manager reports NON_COMPLIANT for running EC2 instances whose SSM Agent is stopped or terminated. Service-managed appliances that intentionally omit the agent can also be flagged, with no customer remediation available.
     source: https://docs.aws.amazon.com/config/latest/developerguide/ec2-instance-managed-by-systems-manager.html
   - id: fleet-manager
     text: "Systems Manager Fleet Manager is a console view for remotely managing nodes on AWS or on premises, showing fleet health and running common troubleshooting tasks."
@@ -224,8 +224,12 @@ cards:
       - node-hybrid-role
   - id: systems-manager-110
     q: A company must find EC2 instances that Systems Manager is not managing. What fits?
-    a: The AWS Config rule ec2-instance-managed-by-systems-manager (or comparing running instances with DescribeInstanceInformation).
+    a: Use the AWS Config rule ec2-instance-managed-by-systems-manager for running instances whose SSM Agent is stopped or terminated. Service-managed appliances that intentionally omit the agent can also be flagged and cannot be remediated by the customer.
     facts: [managed-check]
+revised:
+  - date: 2026-12-03
+    note: The Config rule checks running instances for a stopped or terminated SSM Agent and can flag service-managed appliances that customers cannot remediate.
+    cards: [systems-manager-110]
 ---
 A Systems Manager managed node is a machine configured to receive management actions through SSM Agent. The agent is the software on the machine that connects it to Systems Manager.
 
@@ -249,6 +253,7 @@ A Systems Manager managed node is a machine configured to receive management act
 - Allow required S3 access for agent updates, scripts, output and patching. Private logging and KMS integrations also need their endpoints.
 - Activation defaults: 24-hour expiration and one registration. Maximums: expiration 30 days ahead and 1000 registrations per activation.
 - June 2026: the hybrid advanced-instances tier was removed. September 2026: hybrid Session Manager and Run Command moved to pay-as-you-go pricing.
+- The Config rule `ec2-instance-managed-by-systems-manager` flags running instances with a stopped or terminated SSM Agent; service-managed appliances that intentionally omit it can also be flagged without a customer remedy.
 
 > **Trap:** Enabling DHMC does not override an instance profile that permits `ssm:UpdateInstanceInformation`. That profile takes precedence.
 

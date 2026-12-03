@@ -21,7 +21,7 @@ facts:
       them using GENEVE on port 6081.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html#gateway-load-balancer-overview
   - id: healthy-targets
-    text: "Elastic Load Balancing scales its load balancer capacity as incoming traffic changes, distributes traffic across targets in multiple Availability Zones, and monitors target health to select healthy targets."
+    text: "Elastic Load Balancing scales its load balancer capacity as incoming traffic changes, distributes traffic across targets in one or more Availability Zones, and monitors target health to select healthy targets."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html
   - id: alb-websockets
     text: "Application Load Balancers natively support WebSockets: an HTTP/1.1 connection can be upgraded to a persistent ws or wss connection."
@@ -90,7 +90,7 @@ Elastic Load Balancing puts one entry point in front of many targets and spreads
 
 1. Clients connect to the load balancer.
 2. It checks the health of the registered targets.
-3. It sends each request to a healthy target, across Availability Zones.
+3. It sends each request to a healthy target in one of the enabled Availability Zones.
 
 ### Exam cues
 

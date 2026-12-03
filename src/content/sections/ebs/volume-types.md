@@ -2,6 +2,10 @@
 title: Volume types
 level: associate
 order: 10
+revised:
+  - date: 2026-12-03
+    note: EBS durability differs between single-AZ volumes and Multi-AZ gp3 or io2 volumes that replicate to a second AZ.
+    cards: []
 facts:
   - id: block-storage
     text: An EBS volume attaches to an EC2 instance and can be used like a local disk; EBS offers SSD
@@ -80,7 +84,7 @@ facts:
     text: "gp3 can be provisioned up to 80,000 IOPS (500 IOPS per GiB) and 2,000 MiB/s of throughput."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html#gp3-ebs-volume-type
   - id: gp-sizes
-    text: "The size range is 1 GiB to 16 TiB for gp2 volumes and 1 GiB to 64 TiB for gp3 volumes."
+    text: "gp2 volumes range from 1 GiB to 16 TiB; gp3 volumes range from 1 GiB to 64 TiB, with a 16 TiB maximum on Outposts."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html#general-purpose
   - id: piops-sizes
     text: "io1 volumes range from 4 GiB to 16 TiB; io2 Block Express goes up to 64 TiB and 4,000 MiB/s of throughput."
@@ -89,7 +93,7 @@ facts:
     text: "RAID 0 spreads I/O across EBS volumes, adding their IOPS and throughput; AWS advises against using EBS for RAID 5 or 6: parity writes consume 20 to 30 percent of usable IOPS."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html#raid-config
   - id: az-replication
-    text: "EBS replicates volume data across multiple servers in its Availability Zone; io2 Block Express is designed for 99.999 percent durability and other types for 99.8 to 99.9 percent."
+    text: "Single-AZ EBS volumes replicate across servers within one AZ: io2 targets 99.999 percent durability, while gp3 and gp2 target 99.8 to 99.9 percent. Multi-AZ volumes synchronously replicate to a second AZ, with durability targets of 99.99999999 percent for io2 and 99.9999 percent for gp3."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html
   - id: hdd-throughput
     text: "st1 volumes range from 0.125 TiB to 16 TiB and use a throughput burst bucket: baseline 40 MiB/s per TiB, with throughput capped at 500 MiB/s per volume."

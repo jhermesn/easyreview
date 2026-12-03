@@ -19,8 +19,8 @@ facts:
     text: AgentCore Gateway turns APIs, Lambda functions and existing services into MCP-compatible tools and connects to existing MCP servers.
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html#core-services-in-agentcore
   - id: identity
-    text: AgentCore Identity manages agent identity, access and credentials, works with existing identity providers such as Amazon Cognito and Okta, and lets agents reach AWS and third-party services on behalf of users.
-    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html#core-services-in-agentcore
+    text: AgentCore Identity manages authentication, authorization and credentials so agents and tools can access AWS resources and third-party services on behalf of users, with security controls and audit trails.
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html
   - id: vault
     text: AgentCore Identity's token vault stores OAuth 2.0 tokens, OAuth client credentials and API keys, encrypted with AWS KMS keys and access-controlled.
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html

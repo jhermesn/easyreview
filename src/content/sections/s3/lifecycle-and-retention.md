@@ -2,6 +2,10 @@
 title: Lifecycle and retention
 level: associate
 order: 60
+revised:
+  - date: 2026-12-03
+    note: Uploads without an explicit storage class use the bucket default, which can be configured to a class other than S3 Standard.
+    cards: [s3-186]
 facts:
   - id: lifecycle-rules
     text: "S3 Lifecycle rules schedule transitions or expiration for all objects in a bucket, or select a subset with filters such as a key prefix or object tags."
@@ -54,7 +58,7 @@ facts:
       and copy it with the required storage class.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html#transition-glacier-deep-archive
   - id: class-standard
-    text: S3 Standard is the default storage class for frequently accessed objects.
+    text: S3 Standard suits frequently accessed objects and is the bucket default unless a different default storage class is configured.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#storage-class-intro
   - id: class-ia
     text: Standard-IA stores data redundantly across multiple Availability Zones.
@@ -125,7 +129,7 @@ facts:
     text: "Reading an object in the Intelligent-Tiering Infrequent Access or Archive Instant Access tier automatically returns it to Frequent Access."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html
   - id: upload-storage-class
-    text: "An S3 upload can specify its storage class, including Standard-IA or One Zone-IA; omitting the choice uses Standard."
+    text: "An S3 upload can specify its storage class, including Standard-IA or One Zone-IA; omitting the choice uses the bucket default, which is Standard unless configured otherwise."
     source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html#AmazonS3-PutObject-request-header-StorageClass
 cards:
   - id: s3-021
@@ -248,14 +252,14 @@ cards:
     facts: [class-tiering]
   - id: s3-186
     q: "New Amazon S3 objects will be rarely accessed from the start. Must they first be uploaded to Standard before using Standard-IA or One Zone-IA?"
-    a: "No. Select Standard-IA or One Zone-IA during upload. Standard is the default when no class is specified."
+    a: "No. Select Standard-IA or One Zone-IA during upload. If no class is specified, S3 uses the bucket default, which is Standard unless configured otherwise."
     facts: [upload-storage-class]
 ---
 S3 Lifecycle applies rules to move aging objects between storage classes or remove them. A storage class is a choice of access speed, storage placement, and billing terms; choose it before scheduling transitions.
 
 ### How it works
 
-1. Choose a class for the access pattern; it can be selected during upload. Standard suits frequent reads. IA means infrequent access: Standard-IA retains zone resilience; One Zone-IA suits data that can be recreated after a zone loss.
+1. Choose a class for the access pattern; it can be selected during upload. Without an explicit choice, S3 uses the bucket default, which is Standard unless configured otherwise. Standard suits frequent reads. IA means infrequent access: Standard-IA retains zone resilience; One Zone-IA suits data that can be recreated after a zone loss.
 2. Use lifecycle rules when age determines the move. Select the whole bucket or filter by prefix or tags. Use Intelligent-Tiering when changing access patterns should determine the access tier; reads from its Infrequent Access or Archive Instant Access tiers return objects to Frequent Access.
 3. Configure current-version and noncurrent-version actions separately. In a versioning-enabled bucket, current-version expiration adds a delete marker; noncurrent expiration removes old versions permanently.
 4. Add `AbortIncompleteMultipartUpload` for abandoned uploads. It removes unfinished parts after the configured age.
@@ -264,7 +268,7 @@ S3 Lifecycle applies rules to move aging objects between storage classes or remo
 
 | Choice | Suitable access pattern or tradeoff |
 |---|---|
-| Standard | Frequent access; default class |
+| Standard | Frequent access; bucket default unless configured otherwise |
 | Standard-IA | Infrequent reads with data across zones |
 | One Zone-IA | Re-creatable data in one zone |
 | Intelligent-Tiering | Changing or unknown access patterns |

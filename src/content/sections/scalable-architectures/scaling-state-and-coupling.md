@@ -5,7 +5,7 @@ order: 10
 facts:
   - id: horizontal
     text: AWS Well-Architected recommends scaling horizontally, replacing one large resource with several small ones so that a single failure has less impact and requests don't share a common point of failure.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-dp.html#rel-dp
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html#rel-design-principles
   - id: vertical
     text: Vertical scaling on EC2 means resizing an instance by changing its instance type, for example from t2.micro to t2.large, and you then pay the new type's rate.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html#ec2-instance-resize
@@ -23,10 +23,10 @@ facts:
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-asp-net-web-forms/ha-scaling.html#backing-store
   - id: loose
     text: Loose coupling through queues, streams, workflows and load balancers isolates a component's behavior from those that depend on it, so a change or failure in one component doesn't spread.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_prevent_interaction_failure_loosely_coupled_system.html#rel_prevent_interaction_failure_loosely_coupled_system
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html#rel04-bp02
   - id: async
-    text: Making interactions asynchronous, for example with Amazon SQS, AWS Step Functions, Amazon EventBridge or Amazon SNS, suits any request that only needs an acknowledgment rather than an immediate response.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_prevent_interaction_failure_loosely_coupled_system.html#rel_prevent_interaction_failure_loosely_coupled_system
+    text: Making interactions asynchronous, for example with Amazon SQS, AWS Step Functions, Amazon EventBridge or Amazon SNS, suits components that do not need an immediate response from the component they call.
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html#rel04-bp02
 cards:
   - id: scalable-architectures-001
     q: A web app on EC2 keeps user sessions in instance memory, so users are logged out when Auto Scaling removes an instance. What is the recommended fix?

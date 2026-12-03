@@ -13,7 +13,7 @@ facts:
     text: Lex chatbots can be added to mobile devices, web applications and chat platforms.
     source: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html#what-is
   - id: intents
-    text: "A Lex intent is an action the user wants to perform; it has a name, sample utterances showing how users ask for it, and a fulfillment, usually an AWS Lambda function."
+    text: "A Lex intent describes a user's goal and specifies a name, sample utterances, and how to fulfill it; AWS recommends Lambda for fulfillment, or Lex can return the collected information to the client application to fulfill it."
     source: https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html#how-it-works
   - id: slots
     text: "Slots are the parameters an intent needs; Lex prompts the user for each required slot value before it fulfills the intent, and each slot has a built-in or custom slot type."
@@ -50,7 +50,7 @@ Amazon Lex builds chatbots and voice bots. It understands what a user means, man
 
 1. Define the intents the bot handles and the information it needs from the user.
 2. Lex recognizes speech (ASR) and understands the request (NLU).
-3. Lex asks follow-up questions until it has what it needs, then calls your logic.
+3. Lex collects the required slot values, then invokes a Lambda function for fulfillment or returns the information to the client application to fulfill the intent.
 4. Publish the bot to web, mobile or chat platforms.
 
 ### Exam cues

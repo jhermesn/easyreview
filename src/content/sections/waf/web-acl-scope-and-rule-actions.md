@@ -12,8 +12,9 @@ facts:
       ACL cannot protect another resource type.
     source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
   - id: regional
-    text: Regional WAF resources include ALB, API Gateway REST API, AppSync GraphQL API, Cognito user
-      pool, App Runner service, Bedrock AgentCore Gateway and Verified Access instance.
+    text: Regional WAF resources include ALB, Elastic Load Balancing for Envoy proxy, API Gateway REST
+      API, AppSync GraphQL API, Cognito user pool, App Runner service, Bedrock AgentCore Gateway and
+      Verified Access instance; Amplify apps require the Global CloudFront Region.
     source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
   - id: amplify
     text: Amplify apps require a web ACL in the Global CloudFront Region rather than an existing
@@ -72,8 +73,11 @@ facts:
     text: "An AWS WAF size constraint statement compares the byte size of a request component, such as the query string or body, with a number you set, without inspecting its contents."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-size-constraint-match.html#waf-rule-statement-type-size-constraint-match
   - id: wcu
-    text: "A web ACL can use up to 5,000 WAF capacity units (WCUs); its base price includes 1,500 WCUs and higher usage costs extra. A rule group can have at most 5,000 WCUs."
+    text: "A web ACL (protection pack) can use up to 5,000 WAF capacity units (WCUs), and a rule group can have at most 5,000 WCUs. A rule group's capacity is fixed when it is created."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html
+  - id: wcu-pricing
+    text: "Under AWS WAF pricing through January 31, 2027, a web ACL's request price includes 1,500 WCUs and each extra 500 WCUs adds a per-request charge. From February 1, 2027, base protection includes up to 2,500 WCUs per web ACL (more through a Service Quotas increase) and the request price no longer depends on WCUs used."
+    source: https://aws.amazon.com/waf/pricing/
   - id: request-components
     text: "AWS WAF rule statements can inspect request components such as the HTTP method, a single header or all headers, cookies, the URI path, the query string and the body."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html
@@ -83,9 +87,9 @@ facts:
 cards:
   - id: waf-001
     q: Which resource types can AWS WAF protect with a web ACL?
-    a: CloudFront, ALB, API Gateway REST API, AppSync GraphQL API, Cognito user pool, App Runner,
-      Bedrock AgentCore Gateway, Verified Access and Amplify. Amplify requires the Global CloudFront
-      Region.
+    a: CloudFront, ALB, Elastic Load Balancing for Envoy proxy, API Gateway REST API, AppSync GraphQL
+      API, Cognito user pool, App Runner, Bedrock AgentCore Gateway, Verified Access and Amplify.
+      Amplify requires the Global CloudFront Region.
     facts:
       - global
       - regional
@@ -207,6 +211,11 @@ revised:
   - date: 2026-11-23
     note: The web ACL card now covers resource association limits.
     cards: [waf-007]
+  - date: 2026-12-03
+    note: The 1,500 WCUs included in a web ACL's price apply through January 31, 2027; from February 1, 2027, up to 2,500 WCUs are included with no WCU surcharge.
+  - date: 2026-12-03
+    note: WAF can also protect Elastic Load Balancing for Envoy proxies.
+    cards: [waf-001]
 ---
 AWS WAF filters web requests using a web access control list (web ACL), also called a protection pack. A web ACL contains rules associated with a supported application endpoint. It lets you choose which matching requests to allow, block, count or challenge.
 
@@ -225,7 +234,7 @@ AWS WAF filters web requests using a web access control list (web ACL), also cal
 | Count | Record the match and continue |
 | CAPTCHA or Challenge | Continue with a valid verification token; otherwise stop and ask the client to solve a puzzle or background challenge |
 
-A token records client verification. A Regional ACL can protect an ALB, API Gateway REST API, AppSync GraphQL API, Cognito user pool, App Runner service, Bedrock AgentCore Gateway or Verified Access instance. CloudFront uses a global ACL. NLBs and EC2 instances are not direct WAF attachment targets.
+A token records client verification. A Regional ACL can protect an ALB, Elastic Load Balancing for Envoy proxy, API Gateway REST API, AppSync GraphQL API, Cognito user pool, App Runner service, Bedrock AgentCore Gateway or Verified Access instance. CloudFront uses a global ACL. NLBs and EC2 instances are not direct WAF attachment targets.
 
 For an ALB origin behind CloudFront, an origin is the backend serving CloudFront's requests. CloudFront can add a secret header that the ALB's WAF rule requires. Rotate the CloudFront header and the ALB rule together so direct requests without the secret remain blocked.
 
@@ -244,6 +253,6 @@ For an ALB origin behind CloudFront, an origin is the backend serving CloudFront
 - Allow and Block stop evaluation. Count continues.
 - CAPTCHA and Challenge depend on token validity.
 - WAF logs can go to CloudWatch Logs, S3 or Data Firehose.
-- Inspectable parts: method, headers, cookies, URI path, query string, body. AND, OR and NOT combine statements.
+- Examples of inspectable parts: method, headers, cookies, URI path, query string, body. AND, OR and NOT combine statements.
 
 > **Trap:** Count does not guarantee that a request reaches the application. A later rule or the default action can still block it.

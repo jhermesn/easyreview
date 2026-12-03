@@ -35,8 +35,9 @@ facts:
       does not prove.
     source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html#rel_testing_resiliency_failure_injection_resiliency
   - id: ebs-zone
-    text: EBS provides block storage, and an attached volume and EC2 instance must be in the same
-      Availability Zone.
+    text: EBS provides block storage and uses one Availability Zone by default; multi-AZ volumes
+      synchronously replicate across two AZs and support failover to the standby AZ. A volume and
+      the instance it attaches to must share an AZ.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html#ebs-volumes
   - id: efs-type
     text: EFS Regional stores file data across multiple AZs; EFS One Zone stores it in one AZ and can
@@ -56,8 +57,9 @@ cards:
   - id: availability-targets-019
     q: An EC2 application has healthy replicas in another AZ but its data is on an EBS volume in the
       failed AZ. Can the replicas attach that volume across AZs?
-    a: No. EBS volumes attach to instances in their own AZ. The storage design must also meet the
-      failure-domain requirement.
+    a: A default single-AZ EBS volume cannot attach across AZs. Multi-AZ EBS volumes synchronously
+      replicate across two AZs and support failover to the standby AZ; the storage design must
+      explicitly provide that resilience.
     trap: true
     facts:
       - ebs-zone
@@ -76,6 +78,10 @@ cards:
     facts:
       - route-repair
       - static-capacity
+revised:
+  - date: 2026-12-03
+    note: EBS defaults to one AZ, but multi-AZ volumes replicate across two AZs and support standby failover.
+    cards: [availability-targets-019]
 diagrams:
   - id: availability-surviving-capacity
     title: Shift work to capacity already running outside the failed AZ
@@ -158,7 +164,7 @@ A failure domain is a location whose resources can fail together, such as an Ava
 
 | Storage choice | Interface | Failure-domain consideration |
 |---|---|---|
-| EBS | Block storage, used like an attached disk | Volume and instance must share an AZ |
+| EBS | Block storage, used like an attached disk | Single-AZ by default; multi-AZ volumes replicate across two AZs with standby failover |
 | EFS Regional / One Zone | Shared files | Regional spans AZs; One Zone can lose data with its AZ |
 | S3 Standard / One Zone-IA | Objects | Standard spans at least three AZs; One Zone-IA uses one |
 
@@ -167,12 +173,13 @@ Block storage · File system types · Object storage
 ### Exam cues
 
 - If the question says replacement launches hit quotas during failover, think overlap headroom, because inaccessible instances may still consume quota.
-- If the question says compute spans AZs but storage remains in one, think a storage failure domain, because an EBS volume cannot attach across AZs.
+- If the question says compute spans AZs but storage remains in one, think a storage failure domain, because default single-AZ EBS storage does not provide standby AZ failover.
 - If the question says survive a Region failure, think an explicit multi-Region design, because EC2 does not automatically replicate resources between Regions.
 
 ### Remember
 
 - Check surviving capacity, storage placement, quotas, and free network addresses together.
+- EBS defaults to one AZ; multi-AZ volumes synchronously replicate across two AZs and support standby failover.
 - S3 Standard spans at least three AZs; S3 One Zone-IA uses one.
 - EFS Regional and One Zone have different failure scopes.
 - Test recovery under expected load.

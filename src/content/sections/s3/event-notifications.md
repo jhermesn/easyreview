@@ -2,6 +2,10 @@
 title: Event notifications
 level: associate
 order: 120
+revised:
+  - date: 2026-12-03
+    note: S3 emits ObjectAcl:Put only when the request changes the object's ACL; a request that leaves it unchanged produces no event.
+    cards: [s3-128]
 facts:
   - id: events-purpose
     text: S3 event notifications send messages when configured bucket events occur.
@@ -65,7 +69,7 @@ facts:
     text: S3 ObjectRemoved notifications do not report automatic lifecycle deletions; lifecycle expiration has its own event types.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html#supported-notification-event-types
   - id: acl-event
-    text: The s3:ObjectAcl:Put event notifies when an ACL is put on an object or an existing ACL changes.
+    text: The s3:ObjectAcl:Put event reports a new or changed object ACL; a request that leaves the ACL unchanged produces no event.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html
   - id: restore-events
     text: "S3 ObjectRestore event types report when a restore from S3 Glacier Flexible Retrieval or Deep Archive starts, completes, and when the temporary restored copy expires."
@@ -186,7 +190,7 @@ cards:
       - events-lifecycle-delete
   - id: s3-128
     q: A security team wants a Lambda function to run whenever someone changes an object's ACL in an S3 bucket. Which S3 event type does it subscribe to?
-    a: s3:ObjectAcl:Put, which fires when an ACL is put on an object or changed.
+    a: s3:ObjectAcl:Put, which reports a new or changed object ACL. A request that leaves the ACL unchanged produces no event.
     facts: [acl-event]
   - id: s3-166
     q: "An app must start processing as soon as a Glacier Deep Archive restore finishes. Which S3 event type fits?"
@@ -230,5 +234,6 @@ S3 event notifications start work when selected bucket events occur. They let a 
 - Delivery is at least once, with possible duplicates and reordering.
 - Prefix and suffix filters do not support wildcards; overlapping filters for the same event types can be invalid.
 - `s3:ObjectCreated:*` includes completed multipart uploads.
+- `s3:ObjectAcl:Put` requires an ACL change; putting the same ACL again produces no event.
 
 > **Trap:** A FIFO destination does not retroactively make S3 emit events in object-operation order.

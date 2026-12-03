@@ -34,10 +34,10 @@ facts:
     text: A custom instance profile needs elasticbeanstalk:PutInstanceStatistics when enhanced health authorization is enabled; missing permission can produce No Data.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced.html#health-enhanced-authz
   - id: single-instance
-    text: A single-instance environment has one EC2 instance with an Elastic IP and no load balancer.
+    text: A running single-instance environment has one EC2 instance with an Elastic IP and no load balancer; pausing it reduces the instance count to zero.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features-managing-env-types.html#single-instance-environ
   - id: single-asg
-    text: A single-instance environment uses an Auto Scaling group whose minimum, maximum, and desired capacity are all 1.
+    text: A running single-instance environment has Auto Scaling minimum, maximum, and desired capacity set to 1; setting the minimum and maximum to 0 pauses the environment.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features-managing-env-types.html#single-instance-environ
   - id: scalable
     text: A load-balanced environment distributes requests across EC2 instances.
@@ -46,7 +46,7 @@ facts:
     text: A scalable environment can run instances across multiple Availability Zones.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features-managing-env-types.html#autoscale-environ
   - id: asg-replacement
-    text: Auto Scaling replaces terminated instances even in a single-instance environment.
+    text: While an environment is running, Auto Scaling replaces terminated instances, including in single-instance environments.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.as.html#using-features.managing.as
   - id: shared-alb
     text: Multiple environments can use an existing shared Application Load Balancer.
@@ -104,7 +104,7 @@ cards:
       - version
   - id: elastic-beanstalk-036
     q: Does an Elastic Beanstalk single-instance environment use Auto Scaling or a load balancer?
-    a: It uses an Auto Scaling group fixed at one instance, with an Elastic IP and no load balancer. The group replaces terminated instances.
+    a: It uses an Auto Scaling group with one instance while running, an Elastic IP and no load balancer. The group replaces terminated instances while running; set its minimum and maximum to 0 to pause the environment.
     trap: true
     facts:
       - single-instance
@@ -187,6 +187,9 @@ diagrams:
       - The ALB listener accepts HTTPS using its assigned certificate.
       - The instance security group allows traffic from the load balancer to the application port.
 revised:
+  - date: 2026-12-03
+    note: Single-instance environments maintain one instance while running and can be paused by setting Auto Scaling minimum and maximum capacity to zero.
+    cards: [elastic-beanstalk-036]
   - date: 2026-11-23
     note: The card now covers what an application version identifies.
     cards: [elastic-beanstalk-035]
@@ -198,12 +201,12 @@ Elastic Beanstalk Standard deploys application code on managed EC2 environments.
 1. Create an application and upload a version. A version is a label pointing to code in S3. Package a single ZIP or WAR of at most 500 MB with the application files at its root, without an enclosing folder.
 2. Create an environment for that version and platform.
 3. Supply the service role for Beanstalk's management actions and an EC2 instance profile, the wrapper that gives application instances an IAM role. IAM roles grant permission to call AWS APIs. The web and worker policies are `AWSElasticBeanstalkWebTier` and `AWSElasticBeanstalkWorkerTier`.
-4. Choose capacity and the request entry point. Auto Scaling maintains the instance count and replaces terminated instances. A load balancer distributes incoming requests across instances.
+4. Choose capacity and the request entry point. While the environment is running, Auto Scaling maintains the instance count and replaces terminated instances. A load balancer distributes incoming requests across instances.
 5. For HTTPS termination, where the load balancer decrypts client requests, attach a certificate to an ALB HTTPS listener, typically port 443. ACM supplies certificates. Allow the backend application port from the load balancer in the instance security group, the rules that control allowed traffic.
 
 | Environment choice | Request path | Capacity behavior |
 |---|---|---|
-| Single instance | Elastic IP, a fixed public IP address, directly to EC2 | Auto Scaling minimum, maximum, and desired capacity are 1; no load balancer |
+| Single instance | Elastic IP, a fixed public IP address, directly to EC2 | Auto Scaling minimum, maximum, and desired capacity are 1 while running; set minimum and maximum to 0 to pause; no load balancer |
 | Load balanced | Load balancer to EC2 | Auto Scaling adjusts capacity; can span Availability Zones |
 | Shared ALB | Existing Application Load Balancer to environments | Choose sharing at creation; cannot switch to or from dedicated later |
 
@@ -213,15 +216,15 @@ For the Standard Docker platform without Compose, use a `Dockerfile` to build an
 
 - If the question says retrieve or continuously stream Elastic Beanstalk instance logs, think S3 for requested logs or CloudWatch Logs for streaming, because Beanstalk supports both paths.
 - If the question says an uploaded archive has an extra enclosing directory, think fix the bundle root, because Beanstalk expects the application files there.
-- If the question says a single instance failed, think Auto Scaling replacement, because single-instance mode still has an Auto Scaling group.
+- If the question says a running single-instance environment lost its instance, think Auto Scaling replacement, because single-instance mode still has an Auto Scaling group.
 - If the question says shared load balancer across environments, think choose a shared ALB at environment creation, because this choice cannot be changed later.
 - If the question says HTTPS works at the ALB but a custom backend port is blocked, think instance security group ingress, because the load balancer must reach the application port.
 
 ### Remember
 
 - Source archive: ZIP or WAR, at most 500 MB, no enclosing directory.
-- Single instance: Elastic IP, no load balancer, capacity fixed at 1.
+- Single instance: Elastic IP, no load balancer, capacity 1 while running; minimum and maximum 0 to pause.
 - Service role: Beanstalk actions. Instance profile: application instance actions.
 - With enhanced health authorization enabled, custom profiles need `elasticbeanstalk:PutInstanceStatistics` to send health data.
 
-> **Trap:** A single-instance environment still uses Auto Scaling. It maintains one instance rather than adding instances for increasing traffic.
+> **Trap:** A single-instance environment still uses Auto Scaling. While running, it maintains one instance without adding instances for increasing traffic; pausing it allows zero instances.

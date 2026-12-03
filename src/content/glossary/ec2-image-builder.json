@@ -102,6 +102,6 @@
     "term": "Block-device mapping",
     "aliases": [],
     "definition": "A definition of the storage devices attached to an instance launched from an AMI.",
-    "source": "https://docs.aws.amazon.com/imagebuilder/latest/userguide/cr-upd-ami-distribution-settings.html#create-ami-distribution-config"
+    "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html#block-device-mapping-def"
   }
 ]

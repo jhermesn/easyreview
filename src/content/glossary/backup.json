@@ -37,7 +37,7 @@
     "term": "Snapshot",
     "aliases": [],
     "definition": "A backup of resource data as captured at a particular time.",
-    "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery-copying.html"
+    "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
   },
   {
     "term": "Point-in-time recovery",
@@ -63,7 +63,7 @@
     "term": "Tag",
     "aliases": [],
     "definition": "A key-value label used to select or describe a resource.",
-    "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/assigning-resources.html"
+    "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/assigning-resources-console.html"
   },
   {
     "term": "Amazon Resource Name",

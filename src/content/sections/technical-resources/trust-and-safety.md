@@ -10,7 +10,7 @@ facts:
     text: The AWS Trust & Safety team investigates reported incidents, may request more information, shares information only with permission from the party that controls the resource, and mediates between reporters and customers.
     source: https://aws.amazon.com/premiumsupport/knowledge-center/report-aws-abuse/
   - id: types
-    text: Trust & Safety handles reports of objectionable web content, spam or abusive email, abusive network activity such as intrusion attempts, DDoS attacks and port scanning, and DMCA copyright requests involving AWS resources.
+    text: Trust & Safety handles reports of objectionable web content or non-copyright intellectual property, spam or abusive email, abusive network activity such as intrusion attempts, DDoS attacks and port scanning, and DMCA copyright requests involving AWS resources.
     source: https://aws.amazon.com/premiumsupport/knowledge-center/report-aws-abuse/
   - id: not-support
     text: AWS Support can't assist with abuse reports or questions about Trust & Safety notifications.
@@ -33,12 +33,16 @@ cards:
     facts: [not-support, report]
   - id: technical-resources-014
     q: Which kinds of abuse does the AWS Trust & Safety team handle?
-    a: Objectionable web content, spam and abusive email, abusive network activity such as DDoS, intrusion attempts and port scans, and DMCA copyright requests.
+    a: Objectionable web content or non-copyright intellectual property, spam and abusive email, abusive network activity such as DDoS, intrusion attempts and port scans, and DMCA copyright requests.
     facts: [types]
   - id: technical-resources-015
     q: Which AWS document lists the activities that are prohibited on AWS services?
     a: The AWS Acceptable Use Policy. Abuse that breaks it is reported to the AWS Trust & Safety team.
     facts: [aup, report]
+revised:
+  - date: 2026-12-03
+    note: The abuse categories include non-copyright intellectual property hosted on AWS resources.
+    cards: [technical-resources-014]
 ---
 When an AWS resource is used for abuse, such as spam, attacks or illegal content, anyone can report it to the AWS Trust & Safety team.
 
@@ -51,7 +55,7 @@ When an AWS resource is used for abuse, such as spam, attacks or illegal content
 
 | Abuse type | Example |
 |---|---|
-| Objectionable content | A web page or file hosted on AWS |
+| Objectionable content or non-copyright intellectual property | A web page, image, video or other content hosted on AWS |
 | Email abuse | Spam sent from an AWS resource |
 | Network abuse | DDoS, intrusion attempts, port scanning |
 | Copyright | DMCA takedown requests |

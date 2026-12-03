@@ -2,9 +2,13 @@
 title: Storage classes
 level: foundational
 order: 2
+revised:
+  - date: 2026-12-03
+    note: An upload without an explicit storage class uses the configurable bucket default, which starts as S3 Standard.
+    cards: []
 facts:
   - id: standard
-    text: S3 Standard is the default storage class, for frequently accessed data (more than once a month) with millisecond access, no minimum storage duration and 99.99% designed availability.
+    text: S3 Standard is the bucket default unless configured otherwise, for frequently accessed data (more than once a month) with millisecond access, no minimum storage duration and 99.99% designed availability.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-compare
   - id: intelligent-tiering
     text: S3 Intelligent-Tiering is for data with unknown, changing or unpredictable access patterns; it charges per-object monitoring and automation fees but no retrieval fees.
@@ -43,7 +47,7 @@ facts:
     text: "S3 Storage Class Analysis watches access patterns to help decide when to move data to STANDARD_IA; results appear after 24 to 48 hours and update daily, with optional daily export to a bucket."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/analytics-storage-class.html#analytics-storage-class-contents
   - id: upload-class
-    text: "An S3 object upload can specify the storage class; a general purpose bucket uses S3 Standard when none is specified."
+    text: "An S3 object upload can specify the storage class; if omitted, a general purpose bucket uses its default storage class, which is S3 Standard unless configured otherwise."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sc-howtoset.html
   - id: ia-minimum-size
     text: "S3 Standard-IA charges for at least 128 KB per object and at least 30 days of storage."
@@ -137,7 +141,7 @@ Amazon S3 storage classes trade access speed and frequency for price. All are de
 
 ### How it works
 
-1. Pick a class per object, by how often and how fast it is read.
+1. Pick a class per object, by how often and how fast it is read. An upload without an explicit class uses the bucket default, which is S3 Standard unless configured otherwise.
 2. The less often data is read, the cheaper the storage, with retrieval fees and minimum durations added.
 3. Lifecycle rules can move objects to cheaper classes as they age.
 

@@ -4,7 +4,7 @@ level: foundational
 order: 5
 facts:
   - id: web-firewall
-    text: "The AWS WAF web application firewall monitors HTTP(S) requests sent to resources, including API Gateway APIs and CloudFront distributions. It allows or blocks requests according to rules."
+    text: "The AWS WAF web application firewall monitors HTTP(S) requests sent to supported resources, including API Gateway REST APIs and CloudFront distributions. It allows or blocks requests according to rules."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html#waf-chapter
   - id: geo-match
     text: An AWS WAF geo match rule statement allows or blocks web requests by their country or region of origin.
@@ -47,7 +47,7 @@ AWS WAF filters web requests before they reach an application.
 
 ### How it works
 
-1. Attach a web ACL to a protected resource such as CloudFront or API Gateway.
+1. Attach a web ACL to a protected resource such as a CloudFront distribution or API Gateway REST API.
 2. Rules inspect each HTTP(S) request.
 3. Matching requests are allowed, blocked or counted.
 

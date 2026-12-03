@@ -49,7 +49,7 @@ facts:
     text: AgentCore Gateway turns APIs, Lambda functions and existing services into MCP-compatible tools and connects to existing MCP servers.
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html#core-services-in-agentcore
   - id: identity
-    text: AgentCore Identity manages agent identity, access and credentials, works with existing identity providers such as Amazon Cognito and Okta, and lets agents reach AWS and third-party services on behalf of users.
+    text: AgentCore Identity manages agent identity, access and credentials and works with existing identity providers such as Amazon Cognito and Okta.
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html#core-services-in-agentcore
   - id: vault
     text: AgentCore Identity's token vault stores OAuth 2.0 tokens, OAuth client credentials and API keys, encrypted with AWS KMS keys and access-controlled.
@@ -111,7 +111,7 @@ diagrams:
       - { from: runtime, to: human, step: 6 }
       - { from: guard, to: runtime, step: 7, dashed: true }
     steps:
-      - "AgentCore Identity checks who the customer is and holds the credentials the agent's tools need."
+      - "AgentCore Identity manages the agent's identity and holds the credentials its tools need."
       - "A customer asks the agent, which runs on AgentCore Runtime, for help with an order."
       - "The agent loads short-term memory for this conversation and long-term memory such as past cases."
       - "The foundation model reasons about the request and plans the next action. A guardrail screens the input and the response."
@@ -169,7 +169,7 @@ Agent questions describe an assistant that must take actions, such as looking up
 1. The agent runs on AgentCore Runtime and uses a foundation model to reason and plan.
 2. AgentCore Memory gives it the conversation so far and what it learned before.
 3. AgentCore Gateway exposes Lambda functions and APIs as MCP tools, and Policy checks each call.
-4. AgentCore Identity handles who the user is and the credentials the tools need.
+4. AgentCore Identity manages the agent's identity and the credentials its tools need.
 5. A guardrail blocks prompt attacks, and a person approves high-impact actions.
 
 | Need | Feature |

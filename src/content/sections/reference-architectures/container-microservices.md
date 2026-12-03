@@ -46,8 +46,8 @@ facts:
     text: ECS tasks on Fargate Linux platform 1.4.0 or later can mount shared persistent EFS file systems.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/efs-volumes.html
   - id: async
-    text: Making interactions asynchronous, for example with Amazon SQS, AWS Step Functions, Amazon EventBridge or Amazon SNS, suits any request that only needs an acknowledgment rather than an immediate response.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_prevent_interaction_failure_loosely_coupled_system.html#rel_prevent_interaction_failure_loosely_coupled_system
+    text: Making interactions asynchronous, for example with Amazon SQS, AWS Step Functions, Amazon EventBridge or Amazon SNS, suits components that do not need an immediate response from the component they call.
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html#rel04-bp02
   - id: spot
     text: FARGATE_SPOT uses spare capacity and gives a two-minute interruption warning.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html
