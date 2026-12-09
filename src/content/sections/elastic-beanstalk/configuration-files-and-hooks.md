@@ -55,7 +55,7 @@ facts:
     text: A nonzero hook exit code aborts and fails deployment.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-linux-extend.hooks.html#platforms-linux-extend.hooks.more
   - id: hook-platforms
-    text: Platform hooks are supported on Amazon Linux 2 and Amazon Linux 2023 platforms; they are not supported on the earlier Amazon Linux AMI platforms.
+    text: Platform hooks are supported on Amazon Linux 2 and later platforms; they are not supported on the earlier Amazon Linux AMI platforms.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-linux-extend.hooks.html#platforms-linux-extend.hooks
   - id: reverse-proxy
     text: A reverse proxy receives traffic on an instance and forwards requests to the application.
@@ -174,7 +174,7 @@ cards:
     facts:
       - leader-only
 ---
-Elastic Beanstalk configuration files describe environment settings and instance customization alongside the application. On Amazon Linux 2 and Amazon Linux 2023, platform hooks are scripts run at specific points in deployment. This gives repeatable setup rather than relying on manual instance edits.
+Elastic Beanstalk configuration files describe environment settings and instance customization alongside the application. On Amazon Linux 2 and later platforms, platform hooks are scripts run at specific points in deployment. This gives repeatable setup rather than relying on manual instance edits.
 
 ### How it works
 
