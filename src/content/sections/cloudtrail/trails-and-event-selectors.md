@@ -13,14 +13,14 @@ facts:
   - id: data-opt-in
     text: S3 object and Lambda invocation data events require explicit selection and incur additional
       charges.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html#logging-data-events-with-cloudtrail
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html
   - id: s3-selector
     text: Advanced selectors can select S3 object data events with eventCategory Data, resources.type
       AWS::S3::Object and resources.ARN StartsWith a bucket or object prefix.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html#logging-data-events-with-cloudtrail
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html#creating-data-event-selectors-advanced
   - id: lambda-selector
     text: Advanced selectors use resources.type AWS::Lambda::Function for Lambda function data events.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html#logging-data-events-with-cloudtrail
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html#creating-data-event-selectors-advanced
   - id: selector-fields
     text: Advanced data event selectors can filter eventName and readOnly to include specific operations
       or read versus write activity.
