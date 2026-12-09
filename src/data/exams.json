@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-03",
+  "retrieved": "2026-12-09",
   "exams": {
     "clf-c02": {
       "source": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
@@ -107,7 +107,12 @@
       "format": "65 questions, either multiple choice or multiple response",
       "cost": "300 USD. Visit Exam pricing for additional cost information, including foreign exchange rates",
       "testing": "Pearson VUE testing center or online proctored exam",
-      "languages": "English, Japanese, Korean, Portuguese (Brazil), Simplified Chinese, and Spanish (Latin America). The AWS Certified Security - Specialty exam in Simplified Chinese, Spanish (Latin America), and Portuguese (Brazil) will be retired after December 31, 2026."
+      "languages": "English, Japanese, Korean, Portuguese (Brazil), Simplified Chinese, and Spanish (Latin America). The AWS Certified Security - Specialty exam in Simplified Chinese, Spanish (Latin America), and Portuguese (Brazil) will be retired after December 31, 2026.",
+      "guide": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html",
+      "passingScore": "750",
+      "scaledScore": "100–1,000",
+      "scoredQuestions": "50",
+      "unscoredQuestions": "15"
     },
     "ans-c01": {
       "source": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/",

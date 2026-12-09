@@ -1,0 +1,162 @@
+{
+  "cert": "scs-c03",
+  "stages": [
+    {
+      "id": "foundations",
+      "title": {
+        "en": "Foundations refresher",
+        "pt-br": "Revisão dos fundamentos"
+      },
+      "goal": {
+        "en": "The identity, account and network basics every security scenario assumes.",
+        "pt-br": "A identidade, as contas e a rede básicas que todo cenário de segurança pressupõe."
+      },
+      "units": [
+        "well-architected",
+        "organizations",
+        "multi-account-strategy",
+        "control-tower",
+        "iam",
+        "iam-identity-center",
+        "directory-service",
+        "cognito",
+        "vpc",
+        "ec2",
+        "s3",
+        "lambda",
+        "resource-access-manager"
+      ]
+    },
+    {
+      "id": "identity",
+      "title": {
+        "en": "Identity and authorization",
+        "pt-br": "Identidade e autorização"
+      },
+      "goal": {
+        "en": "Design authentication, least-privilege authorization and organization-wide guardrails.",
+        "pt-br": "Projete autenticação, autorização com privilégio mínimo e guardrails em toda a organização."
+      },
+      "units": [
+        "verified-permissions",
+        "kms",
+        "cloudhsm",
+        "secrets-manager",
+        "acm",
+        "private-ca",
+        "cloudformation",
+        "service-catalog"
+      ]
+    },
+    {
+      "id": "logging-detection",
+      "title": {
+        "en": "Logging and detection",
+        "pt-br": "Logs e detecção"
+      },
+      "goal": {
+        "en": "Collect logs, detect threats and aggregate findings across accounts.",
+        "pt-br": "Colete logs, detecte ameaças e agregue achados entre contas."
+      },
+      "units": [
+        "cloudtrail",
+        "config",
+        "cloudwatch",
+        "observability-strategy",
+        "guardduty",
+        "security-hub",
+        "macie",
+        "security-lake",
+        "athena",
+        "opensearch",
+        "firehose",
+        "managed-grafana",
+        "sns",
+        "eventbridge",
+        "route53"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "title": {
+        "en": "Infrastructure security",
+        "pt-br": "Segurança de infraestrutura"
+      },
+      "goal": {
+        "en": "Protect the edge, networks and compute workloads, including generative AI.",
+        "pt-br": "Proteja a borda, as redes e as cargas de trabalho de computação, incluindo IA generativa."
+      },
+      "units": [
+        "cloudfront",
+        "waf",
+        "shield",
+        "firewall-manager",
+        "network-firewall",
+        "privatelink",
+        "client-vpn",
+        "site-to-site-vpn",
+        "direct-connect",
+        "transit-gateway",
+        "verified-access",
+        "elastic-load-balancing",
+        "api-gateway",
+        "iot-core",
+        "inspector",
+        "ec2-image-builder",
+        "ecr",
+        "ecs",
+        "eks",
+        "codeguru",
+        "amazon-q",
+        "bedrock",
+        "ai-security-governance",
+        "sagemaker-ai",
+        "codepipeline"
+      ]
+    },
+    {
+      "id": "data-protection",
+      "title": {
+        "en": "Data protection and recovery",
+        "pt-br": "Proteção e recuperação de dados"
+      },
+      "goal": {
+        "en": "Encrypt, retain and back up data, then respond to incidents and prove compliance.",
+        "pt-br": "Criptografe, retenha e faça backup dos dados, depois responda a incidentes e comprove conformidade."
+      },
+      "units": [
+        "rds",
+        "ebs",
+        "efs",
+        "backup",
+        "datasync",
+        "detective",
+        "incident-response",
+        "step-functions",
+        "fis",
+        "resilience-hub",
+        "application-recovery-controller",
+        "artifact",
+        "audit-manager",
+        "emr",
+        "fsx-for-lustre"
+      ]
+    },
+    {
+      "id": "operations",
+      "title": {
+        "en": "Operations and scenarios",
+        "pt-br": "Operações e cenários"
+      },
+      "goal": {
+        "en": "Run patching, access and automation, and recognize end-to-end security designs.",
+        "pt-br": "Opere patching, acesso e automação, e reconheça arquiteturas de segurança de ponta a ponta."
+      },
+      "units": [
+        "systems-manager",
+        "reference-architectures",
+        "trusted-advisor"
+      ]
+    }
+  ]
+}

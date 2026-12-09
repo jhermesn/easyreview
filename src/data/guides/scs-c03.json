@@ -1,0 +1,1453 @@
+{
+  "cert": "scs-c03",
+  "source": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html",
+  "retrieved": "2026-12-09",
+  "domains": [
+    {
+      "id": "d1",
+      "name": "Detection",
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": "Design and implement monitoring and alerting solutions for an AWS account or organization.",
+          "items": [
+            {
+              "id": "1.1.s1",
+              "kind": "skill",
+              "text": "Analyze workloads to determine monitoring requirements.",
+              "sections": [
+                "observability-strategy/signal-and-tool-selection",
+                "cloudwatch/basics"
+              ]
+            },
+            {
+              "id": "1.1.s2",
+              "kind": "skill",
+              "text": "Design and implement workload monitoring strategies (for example, by configuring resource health checks).",
+              "sections": [
+                "route53/endpoint-and-calculated-health-checks",
+                "elastic-load-balancing/target-health-and-fail-open",
+                "cloudwatch/synthetics-and-release-diagnostics",
+                "cloudwatch/alarm-actions-and-composite-alarms"
+              ]
+            },
+            {
+              "id": "1.1.s3",
+              "kind": "skill",
+              "text": "Aggregate security and monitoring events.",
+              "sections": [
+                "security-hub/basics",
+                "security-hub/cross-account-and-region-aggregation",
+                "guardduty/organization-enablement-and-response",
+                "config/aggregators-and-advanced-queries",
+                "cloudwatch/cross-account-observability",
+                "security-lake/ocsf-and-central-lake",
+                "reference-architectures/centralized-observability"
+              ]
+            },
+            {
+              "id": "1.1.s4",
+              "kind": "skill",
+              "text": "Create metrics, alerts, and dashboards to detect anomalous data and events (for example, Amazon GuardDuty, Amazon Security Lake, AWS Security Hub, Amazon Macie).",
+              "sections": [
+                "guardduty/basics",
+                "guardduty/data-sources-and-threat-findings",
+                "guardduty/operations-in-depth",
+                "security-hub/automation-rules-and-custom-actions",
+                "macie/basics",
+                "macie/sensitive-data-discovery-and-jobs",
+                "cloudwatch/metric-filters-and-patterns",
+                "cloudwatch/anomaly-detection",
+                "cloudwatch/dashboards",
+                "cloudtrail/api-event-alerts",
+                "cloudtrail/insights",
+                "security-lake/ocsf-and-central-lake"
+              ]
+            },
+            {
+              "id": "1.1.s5",
+              "kind": "skill",
+              "text": "Create and manage automations to perform regular assessments and investigations (for example, by deploying AWS Config conformance packs, Security Hub, AWS Systems Manager State Manager).",
+              "sections": [
+                "config/conformance-packs-and-organization-rules",
+                "config/managed-custom-and-proactive-rules",
+                "systems-manager/state-manager-associations",
+                "security-hub/findings-standards-and-config-dependency",
+                "inspector/basics",
+                "reference-architectures/automated-security-remediation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Design and implement logging solutions.",
+          "items": [
+            {
+              "id": "1.2.s1",
+              "kind": "skill",
+              "text": "Identify sources for log ingestion and storage based on requirements.",
+              "sections": [
+                "cloudtrail/basics",
+                "vpc/flow-logs",
+                "route53/public-dns-query-logging",
+                "s3/inventory-and-access-logging",
+                "elastic-load-balancing/error-metrics-and-access-logs",
+                "waf/operations-in-depth"
+              ]
+            },
+            {
+              "id": "1.2.s2",
+              "kind": "skill",
+              "text": "Configure logging for AWS services and applications (for example, by configuring an AWS CloudTrail trail for an organization, by creating a dedicated Amazon CloudWatch logging account, by configuring the Amazon CloudWatch Logs agent).",
+              "sections": [
+                "cloudtrail/organization-trails",
+                "cloudtrail/trails-and-event-selectors",
+                "cloudtrail/log-delivery-and-encryption",
+                "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/log-groups-and-retention",
+                "cloudwatch/subscription-filters-and-central-log-delivery",
+                "reference-architectures/centralized-observability"
+              ]
+            },
+            {
+              "id": "1.2.s3",
+              "kind": "skill",
+              "text": "Implement log storage and log data lakes (for example, Security Lake) and integrate with third-party security tools.",
+              "sections": [
+                "security-lake/ocsf-and-central-lake",
+                "s3/artifact-and-log-bucket-management",
+                "cloudtrail/lake",
+                "cloudtrail/log-integrity-and-protection",
+                "firehose/destinations-and-buffering",
+                "reference-architectures/centralized-observability"
+              ]
+            },
+            {
+              "id": "1.2.s4",
+              "kind": "skill",
+              "text": "Use AWS services to analyze logs (for example, CloudWatch Logs Insights, Amazon Athena, Security Hub findings).",
+              "sections": [
+                "cloudwatch/logs-insights",
+                "athena/basics",
+                "athena/s3-log-queries-and-permissions",
+                "cloudtrail/lake",
+                "security-hub/basics"
+              ]
+            },
+            {
+              "id": "1.2.s5",
+              "kind": "skill",
+              "text": "Use AWS services to normalize, parse, and correlate logs (for example, Amazon OpenSearch Service, AWS Lambda, Amazon Managed Grafana).",
+              "sections": [
+                "opensearch/log-ingestion-search-and-dashboards",
+                "managed-grafana/workspaces-authentication-and-data-sources",
+                "firehose/transformations-and-format-conversion",
+                "lambda/basics",
+                "security-lake/ocsf-and-central-lake"
+              ]
+            },
+            {
+              "id": "1.2.s6",
+              "kind": "skill",
+              "text": "Determine and configure appropriate log sources based on network design, threats, and attacks (for example, VPC Flow Logs, transit gateway flow logs, Amazon Route 53 Resolver logs).",
+              "sections": [
+                "vpc/flow-logs",
+                "route53/operations-in-depth",
+                "route53/resolver-dns-firewall",
+                "transit-gateway/attachments-route-tables-and-sharing",
+                "network-firewall/basics"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Troubleshoot security monitoring, logging, and alerting solutions.",
+          "items": [
+            {
+              "id": "1.3.s1",
+              "kind": "skill",
+              "text": "Analyze the functionality, permissions, and configuration of resources (for example, Lambda function logging, Amazon API Gateway logging, health checks, Amazon CloudFront logging).",
+              "sections": [
+                "lambda/execution-roles-and-resource-policies",
+                "api-gateway/integrations-and-monitoring",
+                "cloudfront/cache-behaviors-and-policies",
+                "elastic-load-balancing/error-metrics-and-access-logs",
+                "route53/endpoint-and-calculated-health-checks"
+              ]
+            },
+            {
+              "id": "1.3.s2",
+              "kind": "skill",
+              "text": "Remediate misconfiguration of resources (for example, by troubleshooting CloudWatch Agent configurations, troubleshooting missing logs).",
+              "sections": [
+                "cloudwatch/agent-and-custom-metrics",
+                "cloudtrail/log-delivery-and-encryption",
+                "vpc/flow-logs",
+                "config/recorders-and-configuration-history",
+                "cloudwatch/log-encryption-and-data-protection"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "name": "Incident Response",
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": "Design and test an incident response plan.",
+          "items": [
+            {
+              "id": "2.1.s1",
+              "kind": "skill",
+              "text": "Design and implement response plans and runbooks to respond to security incidents (for example, Systems Manager OpsCenter, Amazon SageMaker AI notebooks).",
+              "sections": [
+                "systems-manager/opscenter",
+                "systems-manager/incident-manager",
+                "systems-manager/automation-runbooks-and-approvals",
+                "incident-response/forensic-evidence-and-containment"
+              ]
+            },
+            {
+              "id": "2.1.s2",
+              "kind": "skill",
+              "text": "Use AWS service features and capabilities to configure services to be prepared for incidents (for example, by provisioning access, deploying security tools, minimizing the blast radius, configuring AWS Shield Advanced protections).",
+              "sections": [
+                "shield/standard-and-advanced-protection",
+                "shield/response-team-and-proactive-engagement",
+                "multi-account-strategy/account-boundaries-and-shared-services",
+                "multi-account-strategy/defense-in-depth-and-audit-architecture",
+                "systems-manager/session-manager",
+                "incident-response/forensic-evidence-and-containment"
+              ]
+            },
+            {
+              "id": "2.1.s3",
+              "kind": "skill",
+              "text": "Recommend procedures to test and validate the effectiveness of an incident response plan (for example, AWS Fault Injection Service, AWS Resilience Hub).",
+              "sections": [
+                "fis/experiment-templates-and-targets",
+                "fis/stop-conditions-and-recovery",
+                "resilience-hub/assessments-drift-and-pipeline-checks",
+                "resilience-hub/application-models-and-resiliency-policies"
+              ]
+            },
+            {
+              "id": "2.1.s4",
+              "kind": "skill",
+              "text": "Use AWS services to automatically remediate incidents (for example, Systems Manager, Automated Forensics Orchestrator for Amazon EC2, AWS Step Functions, Amazon Application Recovery Controller, Lambda functions).",
+              "sections": [
+                "config/automation-remediation-and-retries",
+                "systems-manager/automation-runbooks-and-approvals",
+                "step-functions/basics",
+                "eventbridge/event-buses-and-patterns",
+                "lambda/basics",
+                "security-hub/automation-rules-and-custom-actions",
+                "application-recovery-controller/zonal-shift",
+                "incident-response/forensic-evidence-and-containment",
+                "reference-architectures/automated-security-remediation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Respond to security events.",
+          "items": [
+            {
+              "id": "2.2.s1",
+              "kind": "skill",
+              "text": "Capture and store relevant system and application logs as forensic artifacts.",
+              "sections": [
+                "incident-response/forensic-evidence-and-containment",
+                "cloudtrail/log-integrity-and-protection",
+                "ebs/snapshots-and-cross-az-recovery",
+                "s3/object-lock",
+                "vpc/flow-logs"
+              ]
+            },
+            {
+              "id": "2.2.s2",
+              "kind": "skill",
+              "text": "Search and correlate logs for security events across applications and AWS services.",
+              "sections": [
+                "cloudwatch/logs-insights",
+                "athena/s3-log-queries-and-permissions",
+                "cloudtrail/lake",
+                "detective/basics",
+                "detective/finding-investigation",
+                "security-lake/ocsf-and-central-lake"
+              ]
+            },
+            {
+              "id": "2.2.s3",
+              "kind": "skill",
+              "text": "Validate findings from AWS security services to assess the scope and impact of an event.",
+              "sections": [
+                "guardduty/basics",
+                "guardduty/data-sources-and-threat-findings",
+                "security-hub/findings-standards-and-config-dependency",
+                "detective/finding-investigation",
+                "inspector/ami-scanning-and-finding-prioritization"
+              ]
+            },
+            {
+              "id": "2.2.s4",
+              "kind": "skill",
+              "text": "Respond to affected resources by containing and eradicating threats, and recover resources (for example, by implementing network containment controls, restoring backups).",
+              "sections": [
+                "vpc/security-groups-and-network-acls",
+                "incident-response/forensic-evidence-and-containment",
+                "backup/plans-vaults-and-recovery-points",
+                "backup/vault-lock-and-air-gapped-vaults",
+                "ec2/ami-scope-and-sharing",
+                "iam/credentials-and-mfa",
+                "guardduty/organization-enablement-and-response"
+              ]
+            },
+            {
+              "id": "2.2.s5",
+              "kind": "skill",
+              "text": "Describe methods to conduct root cause analysis (for example, Amazon Detective).",
+              "sections": [
+                "detective/basics",
+                "detective/finding-investigation",
+                "detective/operations-in-depth",
+                "cloudtrail/event-history-and-event-types"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "name": "Infrastructure Security",
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": "Design, implement, and troubleshoot security controls for network edge services.",
+          "items": [
+            {
+              "id": "3.1.s1",
+              "kind": "skill",
+              "text": "Define and select edge security strategies based on anticipated threats and attacks.",
+              "sections": [
+                "cloudfront/basics",
+                "waf/basics",
+                "shield/basics",
+                "shield/standard-and-advanced-protection"
+              ]
+            },
+            {
+              "id": "3.1.s2",
+              "kind": "skill",
+              "text": "Implement appropriate network edge protection (for example, CloudFront headers, AWS WAF, AWS IoT policies, protecting against OWASP Top 10 threats, Amazon S3 cross-origin resource sharing [CORS], Shield Advanced).",
+              "sections": [
+                "cloudfront/origin-access-control",
+                "cloudfront/signed-urls-and-cookies",
+                "cloudfront/tls-and-field-level-encryption",
+                "waf/web-acl-scope-and-rule-actions",
+                "waf/managed-and-rate-based-rules",
+                "s3/access-points-and-cors",
+                "iot-core/device-connectivity",
+                "shield/response-team-and-proactive-engagement"
+              ]
+            },
+            {
+              "id": "3.1.s3",
+              "kind": "skill",
+              "text": "Design and implement AWS edge controls and rules based on requirements (for example, geography, geolocation, rate limiting, client fingerprinting).",
+              "sections": [
+                "waf/managed-and-rate-based-rules",
+                "waf/web-acl-scope-and-rule-actions",
+                "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/functions-and-lambda-at-edge"
+              ]
+            },
+            {
+              "id": "3.1.s4",
+              "kind": "skill",
+              "text": "Configure integrations with AWS edge services and third-party services (for example, by ingesting data in Open Cybersecurity Schema Framework [OCSF] format, by using third-party WAF rules).",
+              "sections": [
+                "security-lake/ocsf-and-central-lake",
+                "waf/operations-in-depth",
+                "firewall-manager/basics",
+                "waf/managed-and-rate-based-rules"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Design, implement, and troubleshoot security controls for compute workloads.",
+          "items": [
+            {
+              "id": "3.2.s1",
+              "kind": "skill",
+              "text": "Design and implement hardened Amazon EC2 AMIs and container images to secure compute workloads and embed security controls (for example, Systems Manager, EC2 Image Builder).",
+              "sections": [
+                "ec2-image-builder/basics",
+                "ec2-image-builder/recipes-components-and-pipelines",
+                "ec2-image-builder/build-and-test-workflows",
+                "ecr/image-scanning",
+                "ec2/ami-scope-and-sharing",
+                "reference-architectures/golden-image-pipeline"
+              ]
+            },
+            {
+              "id": "3.2.s2",
+              "kind": "skill",
+              "text": "Apply instance profiles, service roles, and execution roles appropriately to authorize compute workloads.",
+              "sections": [
+                "iam/identities-roles-and-instance-profiles",
+                "iam/passrole-and-service-linked-roles",
+                "lambda/execution-roles-and-resource-policies",
+                "ecs/task-and-execution-roles",
+                "eks/pod-identity"
+              ]
+            },
+            {
+              "id": "3.2.s3",
+              "kind": "skill",
+              "text": "Scan compute resources for known vulnerabilities (for example, scan container images and Lambda functions by using Amazon Inspector, monitor compute runtimes by using GuardDuty).",
+              "sections": [
+                "inspector/basics",
+                "inspector/ec2-ecr-and-lambda-scanning",
+                "ecr/image-scanning",
+                "guardduty/data-sources-and-threat-findings"
+              ]
+            },
+            {
+              "id": "3.2.s4",
+              "kind": "skill",
+              "text": "Deploy patches across compute resources to maintain secure and compliant environments by automating update processes and by integrating continuous validation (for example, Systems Manager Patch Manager, Amazon Inspector).",
+              "sections": [
+                "systems-manager/patch-baselines-and-groups",
+                "systems-manager/patch-compliance-and-remediation",
+                "systems-manager/maintenance-windows",
+                "systems-manager/quick-setup-patch-policies",
+                "inspector/ami-scanning-and-finding-prioritization",
+                "reference-architectures/golden-image-pipeline"
+              ]
+            },
+            {
+              "id": "3.2.s5",
+              "kind": "skill",
+              "text": "Configure secure administrative access to compute resources (for example, Systems Manager Session Manager, EC2 Instance Connect).",
+              "sections": [
+                "systems-manager/session-manager",
+                "ec2/hibernation-user-data-and-instance-connect",
+                "systems-manager/managed-nodes-and-hybrid-activation"
+              ]
+            },
+            {
+              "id": "3.2.s6",
+              "kind": "skill",
+              "text": "Configure security tools to discover and remediate vulnerabilities within a pipeline (for example, Amazon Q Developer, Amazon CodeGuru Security).",
+              "sections": [
+                "codeguru/reviewer-profiler-and-availability",
+                "amazon-q/generative-ai-assistant",
+                "ecr/image-scanning",
+                "inspector/ec2-ecr-and-lambda-scanning",
+                "codepipeline/security-scan-actions"
+              ]
+            },
+            {
+              "id": "3.2.s7",
+              "kind": "skill",
+              "text": "Implement protections and guardrails for generative AI applications (for example, by applying GenAI OWASP Top 10 for LLM Applications protections).",
+              "sections": [
+                "bedrock/guardrails",
+                "bedrock/security-and-monitoring",
+                "ai-security-governance/securing-ai-workloads",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "ai-security-governance/data-governance",
+                "ai-security-governance/grounding-and-hallucinations",
+                "reference-architectures/rag-generative-ai-application"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Design and troubleshoot network security controls.",
+          "items": [
+            {
+              "id": "3.3.s1",
+              "kind": "skill",
+              "text": "Design and troubleshoot appropriate network controls to permit or prevent network traffic as required (for example, security groups, network ACLs, AWS Network Firewall).",
+              "sections": [
+                "vpc/security-groups-and-network-acls",
+                "vpc/security-basics",
+                "network-firewall/basics",
+                "network-firewall/stateful-domain-and-suricata-rules",
+                "network-firewall/firewall-endpoints-and-routing",
+                "route53/resolver-dns-firewall",
+                "firewall-manager/basics"
+              ]
+            },
+            {
+              "id": "3.3.s2",
+              "kind": "skill",
+              "text": "Design secure connectivity between hybrid and multi-cloud networks (for example, AWS Site-to-Site VPN, AWS Direct Connect, MAC Security [MACsec]).",
+              "sections": [
+                "site-to-site-vpn/basics",
+                "site-to-site-vpn/design-details",
+                "direct-connect/basics",
+                "direct-connect/private-connectivity-and-encryption",
+                "transit-gateway/basics",
+                "client-vpn/remote-user-connectivity",
+                "reference-architectures/hybrid-network-hub"
+              ]
+            },
+            {
+              "id": "3.3.s3",
+              "kind": "skill",
+              "text": "Determine and configure security workload requirements for communication between hybrid environments and AWS (for example, by using AWS Verified Access).",
+              "sections": [
+                "verified-access/zero-trust-app-access",
+                "client-vpn/basics",
+                "privatelink/basics",
+                "site-to-site-vpn/tunnels-connectivity-and-bandwidth"
+              ]
+            },
+            {
+              "id": "3.3.s4",
+              "kind": "skill",
+              "text": "Design network segmentation based on security requirements (for example, north/south and east/west traffic protections, isolated subnets).",
+              "sections": [
+                "vpc/subnets-and-gateways",
+                "vpc/security-groups-and-network-acls",
+                "vpc/route-tables-and-peering",
+                "network-firewall/firewall-endpoints-and-routing",
+                "transit-gateway/attachments-route-tables-and-sharing",
+                "multi-account-strategy/account-boundaries-and-shared-services",
+                "reference-architectures/hybrid-network-hub",
+                "sagemaker-ai/build-train-and-deploy-models"
+              ]
+            },
+            {
+              "id": "3.3.s5",
+              "kind": "skill",
+              "text": "Identify unnecessary network access (for example, AWS Verified Access, Network Access Analyzer, Amazon Inspector network reachability findings).",
+              "sections": [
+                "vpc/network-access-and-reachability-analyzers",
+                "verified-access/zero-trust-app-access",
+                "inspector/basics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "name": "Identity and Access Management",
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": "Design, implement, and troubleshoot authentication strategies.",
+          "items": [
+            {
+              "id": "4.1.s1",
+              "kind": "skill",
+              "text": "Design and establish identity solutions for human, application, and system authentication (for example, AWS IAM Identity Center, Amazon Cognito, multi-factor authentication [MFA], identity provider [IdP] integration).",
+              "sections": [
+                "iam-identity-center/basics",
+                "iam-identity-center/identity-sources-permission-sets-and-sessions",
+                "cognito/user-pools-and-identity-pools",
+                "iam/credentials-and-mfa",
+                "iam/saml-and-oidc-federation",
+                "directory-service/basics",
+                "reference-architectures/secure-multi-account-access"
+              ]
+            },
+            {
+              "id": "4.1.s2",
+              "kind": "skill",
+              "text": "Configure mechanisms to issue temporary credentials (for example, AWS STS, Amazon S3 presigned URLs).",
+              "sections": [
+                "iam/sts-sessions-and-role-chaining",
+                "iam/roles-basics",
+                "iam/roles-anywhere",
+                "s3/requester-pays-and-presigned-urls",
+                "reference-architectures/secure-multi-account-access"
+              ]
+            },
+            {
+              "id": "4.1.s3",
+              "kind": "skill",
+              "text": "Troubleshooting authentication issues (for example, CloudTrail, Amazon Cognito, IAM Identity Center permission sets, AWS Directory Service).",
+              "sections": [
+                "cloudtrail/event-history-and-event-types",
+                "iam-identity-center/identity-sources-permission-sets-and-sessions",
+                "directory-service/managed-ad-ad-connector-and-simple-ad",
+                "cognito/user-pools-and-identity-pools"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Design, implement, and troubleshoot authorization strategies.",
+          "items": [
+            {
+              "id": "4.2.s1",
+              "kind": "skill",
+              "text": "Design and evaluate authorization controls for human, application, and system access (for example, Amazon Verified Permissions, IAM paths, IAM Roles Anywhere, resource policies for cross-account access, IAM role trust policies).",
+              "sections": [
+                "verified-permissions/policy-stores-and-cedar",
+                "iam/roles-anywhere",
+                "iam/cross-account-roles-and-resource-policies",
+                "iam/external-id-and-mfa-conditions",
+                "iam/identities-roles-and-instance-profiles",
+                "iam/resource-policy-principal-edge-cases",
+                "reference-architectures/secure-multi-account-access"
+              ]
+            },
+            {
+              "id": "4.2.s2",
+              "kind": "skill",
+              "text": "Design attribute-based access control (ABAC) and role-based access control (RBAC) strategies (for example, by configuring resource access based on tags or attributes).",
+              "sections": [
+                "iam/rbac-and-abac"
+              ]
+            },
+            {
+              "id": "4.2.s3",
+              "kind": "skill",
+              "text": "Design, interpret, and implement IAM policies by following the principle of least privilege (for example, permission boundaries, session policies).",
+              "sections": [
+                "iam/permissions-boundaries-and-session-policies",
+                "iam/policy-evaluation",
+                "iam/users-groups-and-policies",
+                "iam/more-essentials",
+                "iam/access-analyzer"
+              ]
+            },
+            {
+              "id": "4.2.s4",
+              "kind": "skill",
+              "text": "Analyze authorization failures to determine causes or effects (for example, IAM Policy Simulator, IAM Access Analyzer).",
+              "sections": [
+                "iam/policy-evaluation",
+                "iam/more-essentials",
+                "iam/access-analyzer"
+              ]
+            },
+            {
+              "id": "4.2.s5",
+              "kind": "skill",
+              "text": "Investigate and correct unintended permissions, authorizations, or privileges granted to a resource, service, or entity (for example, IAM Access Analyzer).",
+              "sections": [
+                "iam/access-analyzer",
+                "organizations/resource-control-policies"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "name": "Data Protection",
+      "tasks": [
+        {
+          "id": "5.1",
+          "title": "Design and implement controls for data in transit.",
+          "items": [
+            {
+              "id": "5.1.s1",
+              "kind": "skill",
+              "text": "Design and configure mechanisms to require encryption when connecting to resources (for example, by configuring Elastic Load Balancing [ELB] security policies, by enforcing TLS configurations).",
+              "sections": [
+                "elastic-load-balancing/alb-authentication-and-certificates",
+                "cloudfront/tls-and-field-level-encryption",
+                "acm/basics",
+                "acm/public-certificates-and-domain-validation",
+                "acm/renewal-imports-and-exports",
+                "kms/encryption-at-rest-and-in-transit"
+              ]
+            },
+            {
+              "id": "5.1.s2",
+              "kind": "skill",
+              "text": "Design and configure mechanisms for secure and private access to resources (for example, AWS PrivateLink, VPC endpoints, AWS Client VPN, AWS Verified Access).",
+              "sections": [
+                "privatelink/basics",
+                "privatelink/interface-endpoints-and-private-access",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "client-vpn/basics",
+                "verified-access/zero-trust-app-access"
+              ]
+            },
+            {
+              "id": "5.1.s3",
+              "kind": "skill",
+              "text": "Design and configure inter-resource encryption in transit (for example, inter-node encryption configurations for Amazon EMR, Amazon EKS, SageMaker AI, Nitro encryption).",
+              "sections": [
+                "kms/encryption-at-rest-and-in-transit",
+                "direct-connect/private-connectivity-and-encryption"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Design and implement controls for data at rest.",
+          "items": [
+            {
+              "id": "5.2.s1",
+              "kind": "skill",
+              "text": "Design, implement, and configure data encryption at rest based on specific requirements (for example, by selecting the appropriate encryption key service such as AWS CloudHSM or AWS KMS or by selecting the appropriate encryption type such as client-side encryption or server-side encryption).",
+              "sections": [
+                "kms/more-essentials",
+                "kms/envelope-encryption-and-context",
+                "kms/key-policies-and-grants",
+                "kms/custom-key-stores",
+                "cloudhsm/basics",
+                "cloudhsm/dedicated-hsm-workloads",
+                "s3/encryption-and-bucket-keys",
+                "ebs/encryption-and-regional-copies",
+                "rds/encryption-authentication-and-maintenance",
+                "emr/distributed-processing-workloads"
+              ]
+            },
+            {
+              "id": "5.2.s2",
+              "kind": "skill",
+              "text": "Design and configure mechanisms to protect data integrity (for example, S3 Object Lock, S3 Glacier Vault Lock, versioning, digital code signing, file validation).",
+              "sections": [
+                "s3/object-lock",
+                "s3/versioning-and-delete-markers",
+                "backup/vault-lock-and-air-gapped-vaults",
+                "cloudtrail/log-integrity-and-protection",
+                "s3/design-details"
+              ]
+            },
+            {
+              "id": "5.2.s3",
+              "kind": "skill",
+              "text": "Design automatic lifecycle management and retention solutions for data (for example, S3 Lifecycle policies, S3 Object Lock, Amazon EFS Lifecycle policies, Amazon FSx for Lustre backup policies).",
+              "sections": [
+                "s3/lifecycle-basics",
+                "s3/lifecycle-and-retention",
+                "s3/object-lock",
+                "efs/basics",
+                "ebs/snapshot-lifecycle-management",
+                "cloudwatch/log-groups-and-retention",
+                "fsx-for-lustre/parallel-storage-and-s3-integration"
+              ]
+            },
+            {
+              "id": "5.2.s4",
+              "kind": "skill",
+              "text": "Design and configure secure data replication and backup solutions (for example, Amazon Data Lifecycle Manager, AWS Backup, ransomware protection, AWS DataSync).",
+              "sections": [
+                "backup/plans-vaults-and-recovery-points",
+                "backup/cross-account-copies",
+                "backup/cross-region-copies-and-pitr-limits",
+                "backup/vault-lock-and-air-gapped-vaults",
+                "ebs/snapshot-lifecycle-management",
+                "s3/replication",
+                "datasync/basics",
+                "efs/replication-and-failover"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials.",
+          "items": [
+            {
+              "id": "5.3.s1",
+              "kind": "skill",
+              "text": "Design management and rotation of credentials and secrets (for example, AWS Secrets Manager).",
+              "sections": [
+                "secrets-manager/basics",
+                "secrets-manager/managed-and-lambda-rotation",
+                "secrets-manager/secret-versions-and-runtime-access",
+                "secrets-manager/regional-replication",
+                "secrets-manager/cross-account-access",
+                "systems-manager/securestring-encryption",
+                "systems-manager/parameter-store-tiers-and-policies"
+              ]
+            },
+            {
+              "id": "5.3.s2",
+              "kind": "skill",
+              "text": "Manage and use imported key material (for example, by managing and rotating imported key material, by managing and configuring external key stores).",
+              "sections": [
+                "kms/imported-key-material",
+                "kms/custom-key-stores"
+              ]
+            },
+            {
+              "id": "5.3.s3",
+              "kind": "skill",
+              "text": "Describe the differences between imported key material and AWS generated key material.",
+              "sections": [
+                "kms/imported-key-material",
+                "kms/key-rotation"
+              ]
+            },
+            {
+              "id": "5.3.s4",
+              "kind": "skill",
+              "text": "Mask sensitive data (for example, CloudWatch Logs data protection policies, Amazon SNS message data protection).",
+              "sections": [
+                "cloudwatch/log-encryption-and-data-protection",
+                "sns/message-data-protection",
+                "macie/basics"
+              ]
+            },
+            {
+              "id": "5.3.s5",
+              "kind": "skill",
+              "text": "Create and manage encryption keys and certificates across a single AWS Region or multiple Regions (for example, AWS KMS customer managed AWS KMS keys, AWS Private Certificate Authority).",
+              "sections": [
+                "kms/key-policies-and-grants",
+                "kms/multi-region-keys",
+                "kms/key-rotation",
+                "kms/key-disablement-and-deletion",
+                "private-ca/private-certificates-and-trust",
+                "acm/basics",
+                "acm/renewal-imports-and-exports"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "name": "Security Foundations and Governance",
+      "tasks": [
+        {
+          "id": "6.1",
+          "title": "Develop a strategy to centrally deploy and manage AWS accounts.",
+          "items": [
+            {
+              "id": "6.1.s1",
+              "kind": "skill",
+              "text": "Deploy and configure organizations by using AWS Organizations.",
+              "sections": [
+                "organizations/basics",
+                "organizations/accounts-ous-and-consolidated-billing",
+                "reference-architectures/governed-multi-account-landing-zone"
+              ]
+            },
+            {
+              "id": "6.1.s2",
+              "kind": "skill",
+              "text": "Implement and manage AWS Control Tower in new and existing environments, and deploy optional and custom controls.",
+              "sections": [
+                "control-tower/basics",
+                "control-tower/landing-zone-and-shared-accounts",
+                "control-tower/control-behaviors-and-guidance",
+                "control-tower/account-factory-basics",
+                "control-tower/account-factory-and-enrollment",
+                "reference-architectures/governed-multi-account-landing-zone"
+              ]
+            },
+            {
+              "id": "6.1.s3",
+              "kind": "skill",
+              "text": "Implement organization policies to manage permissions (for example, SCPs, RCPs, AI service opt-out policies, declarative policies).",
+              "sections": [
+                "organizations/service-control-policies",
+                "organizations/resource-control-policies",
+                "organizations/declarative-policies",
+                "reference-architectures/governed-multi-account-landing-zone"
+              ]
+            },
+            {
+              "id": "6.1.s4",
+              "kind": "skill",
+              "text": "Centrally manage security services (for example, delegated administrator accounts).",
+              "sections": [
+                "organizations/trusted-access-and-delegated-administration",
+                "security-hub/central-configuration-policies",
+                "guardduty/organization-enablement-and-response",
+                "macie/organization-administration",
+                "firewall-manager/organization-policies-and-config-prerequisites",
+                "reference-architectures/governed-multi-account-landing-zone"
+              ]
+            },
+            {
+              "id": "6.1.s5",
+              "kind": "skill",
+              "text": "Manage AWS account root user credentials (for example, by centralizing root access for member accounts, managing MFA, designing break-glass procedures).",
+              "sections": [
+                "iam/root-user",
+                "iam/credentials-and-mfa"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Implement a secure and consistent deployment strategy for cloud resources.",
+          "items": [
+            {
+              "id": "6.2.s1",
+              "kind": "skill",
+              "text": "Use infrastructure as code (IaC) to deploy cloud resources consistently and securely across accounts (for example, CloudFormation stack sets, third-party IaC tools, CloudFormation Guard, cfn-lint).",
+              "sections": [
+                "cloudformation/basics",
+                "cloudformation/stackset-permissions-and-targeting",
+                "cloudformation/stackset-rollout-and-recovery",
+                "cloudformation/hooks",
+                "cloudformation/service-roles-and-capabilities"
+              ]
+            },
+            {
+              "id": "6.2.s2",
+              "kind": "skill",
+              "text": "Use tags to organize AWS resources into groups for management (for example, by grouping by department, cost center, environment).",
+              "sections": [
+                "cloudformation/stack-tags",
+                "iam/rbac-and-abac"
+              ]
+            },
+            {
+              "id": "6.2.s3",
+              "kind": "skill",
+              "text": "Deploy and enforce policies and configurations from a central source (for example, AWS Firewall Manager).",
+              "sections": [
+                "firewall-manager/basics",
+                "firewall-manager/organization-policies-and-config-prerequisites",
+                "security-hub/central-configuration-policies",
+                "backup/organization-backup-policies",
+                "reference-architectures/governed-multi-account-landing-zone"
+              ]
+            },
+            {
+              "id": "6.2.s4",
+              "kind": "skill",
+              "text": "Securely share resources across AWS accounts (for example, AWS Service Catalog, AWS Resource Access Manager [AWS RAM]).",
+              "sections": [
+                "resource-access-manager/basics",
+                "resource-access-manager/resource-sharing-and-invitations",
+                "service-catalog/basics",
+                "service-catalog/portfolio-sharing-and-local-access"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "Evaluate the compliance of AWS resources.",
+          "items": [
+            {
+              "id": "6.3.s1",
+              "kind": "skill",
+              "text": "Create or enable rules to detect and remediate noncompliant AWS resources and to send notifications (for example, by using AWS Config to aggregate alerts and remediate non-compliant resources, Security Hub).",
+              "sections": [
+                "config/basics",
+                "config/managed-custom-and-proactive-rules",
+                "config/conformance-packs-and-organization-rules",
+                "config/automation-remediation-and-retries",
+                "config/aggregators-and-advanced-queries",
+                "security-hub/basics",
+                "reference-architectures/automated-security-remediation"
+              ]
+            },
+            {
+              "id": "6.3.s2",
+              "kind": "skill",
+              "text": "Use AWS audit services to collect and organize evidence (for example, AWS Audit Manager, AWS Artifact).",
+              "sections": [
+                "audit-manager/assessments-and-evidence",
+                "artifact/reports-and-agreements",
+                "artifact/compliance-programs",
+                "backup/restore-testing-and-audit-evidence"
+              ]
+            },
+            {
+              "id": "6.3.s3",
+              "kind": "skill",
+              "text": "Use AWS services to evaluate architecture for compliance with AWS security best practices (for example, AWS Well-Architected Framework tool).",
+              "sections": [
+                "well-architected/well-architected-tool",
+                "well-architected/framework-pillars",
+                "trusted-advisor/checks-and-event-notifications"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    "AWS CLI",
+    "AWS SDKs",
+    "AWS Management Console",
+    "Secure remote access",
+    "Certificate management",
+    "Infrastructure as code (IaC)"
+  ],
+  "services": [
+    {
+      "category": "Ai Ml",
+      "services": [
+        {
+          "name": "Amazon Bedrock",
+          "unit": "bedrock"
+        },
+        {
+          "name": "Amazon Q Developer",
+          "unit": "amazon-q"
+        },
+        {
+          "name": "Amazon SageMaker AI",
+          "unit": "sagemaker-ai"
+        },
+        {
+          "name": "Amazon Q Business",
+          "unit": "amazon-q"
+        }
+      ]
+    },
+    {
+      "category": "Analytics",
+      "services": [
+        {
+          "name": "Athena",
+          "unit": "athena"
+        },
+        {
+          "name": "Firehose",
+          "unit": "firehose"
+        },
+        {
+          "name": "OpenSearch",
+          "unit": "opensearch"
+        },
+        {
+          "name": "Amazon EMR",
+          "unit": "emr"
+        }
+      ]
+    },
+    {
+      "category": "Application Integration",
+      "services": [
+        {
+          "name": "API Gateway",
+          "unit": "api-gateway"
+        },
+        {
+          "name": "EventBridge",
+          "unit": "eventbridge"
+        },
+        {
+          "name": "SNS",
+          "unit": "sns"
+        },
+        {
+          "name": "Step Functions",
+          "unit": "step-functions"
+        }
+      ]
+    },
+    {
+      "category": "Cloud Concepts",
+      "services": [
+        {
+          "name": "AWS Well-Architected Tool",
+          "unit": "well-architected"
+        }
+      ]
+    },
+    {
+      "category": "Compute",
+      "services": [
+        {
+          "name": "EC2",
+          "unit": "ec2"
+        },
+        {
+          "name": "EC2 Image Builder",
+          "unit": "ec2-image-builder"
+        },
+        {
+          "name": "Lambda",
+          "unit": "lambda"
+        }
+      ]
+    },
+    {
+      "category": "Containers",
+      "services": [
+        {
+          "name": "ECR",
+          "unit": "ecr"
+        },
+        {
+          "name": "ECS",
+          "unit": "ecs"
+        },
+        {
+          "name": "EKS",
+          "unit": "eks"
+        }
+      ]
+    },
+    {
+      "category": "Databases",
+      "services": [
+        {
+          "name": "RDS",
+          "unit": "rds"
+        }
+      ]
+    },
+    {
+      "category": "Developer Tools",
+      "services": [
+        {
+          "name": "CloudFormation",
+          "unit": "cloudformation"
+        },
+        {
+          "name": "CodeGuru",
+          "unit": "codeguru"
+        }
+      ]
+    },
+    {
+      "category": "End User And Business",
+      "services": [
+        {
+          "name": "IoT Core",
+          "unit": "iot-core"
+        }
+      ]
+    },
+    {
+      "category": "Management",
+      "services": [
+        {
+          "name": "CloudTrail",
+          "unit": "cloudtrail"
+        },
+        {
+          "name": "Config",
+          "unit": "config"
+        },
+        {
+          "name": "Control Tower",
+          "unit": "control-tower"
+        },
+        {
+          "name": "Organizations",
+          "unit": "organizations"
+        },
+        {
+          "name": "Service Catalog",
+          "unit": "service-catalog"
+        },
+        {
+          "name": "Systems Manager",
+          "unit": "systems-manager"
+        },
+        {
+          "name": "AWS Trusted Advisor",
+          "unit": "trusted-advisor"
+        },
+        {
+          "name": "AWS CloudTrail Lake",
+          "unit": "cloudtrail"
+        }
+      ]
+    },
+    {
+      "category": "Migration",
+      "services": [
+        {
+          "name": "AWS DataSync",
+          "unit": "datasync"
+        }
+      ]
+    },
+    {
+      "category": "Networking",
+      "services": [
+        {
+          "name": "Client VPN",
+          "unit": "client-vpn"
+        },
+        {
+          "name": "CloudFront",
+          "unit": "cloudfront"
+        },
+        {
+          "name": "Direct Connect",
+          "unit": "direct-connect"
+        },
+        {
+          "name": "Elastic Load Balancing",
+          "unit": "elastic-load-balancing"
+        },
+        {
+          "name": "PrivateLink",
+          "unit": "privatelink"
+        },
+        {
+          "name": "Route 53",
+          "unit": "route53"
+        },
+        {
+          "name": "Site-to-Site VPN",
+          "unit": "site-to-site-vpn"
+        },
+        {
+          "name": "Transit Gateway",
+          "unit": "transit-gateway"
+        },
+        {
+          "name": "VPC",
+          "unit": "vpc"
+        }
+      ]
+    },
+    {
+      "category": "Observability",
+      "services": [
+        {
+          "name": "CloudWatch",
+          "unit": "cloudwatch"
+        },
+        {
+          "name": "Managed Grafana",
+          "unit": "managed-grafana"
+        }
+      ]
+    },
+    {
+      "category": "Resilience",
+      "services": [
+        {
+          "name": "Application Recovery Controller",
+          "unit": "application-recovery-controller"
+        },
+        {
+          "name": "Backup",
+          "unit": "backup"
+        },
+        {
+          "name": "Fault Injection Service",
+          "unit": "fis"
+        },
+        {
+          "name": "Resilience Hub",
+          "unit": "resilience-hub"
+        }
+      ]
+    },
+    {
+      "category": "Security",
+      "services": [
+        {
+          "name": "AWS Verified Access",
+          "unit": "verified-access"
+        },
+        {
+          "name": "Amazon Security Lake",
+          "unit": "security-lake"
+        },
+        {
+          "name": "Amazon Verified Permissions",
+          "unit": "verified-permissions"
+        },
+        {
+          "name": "Artifact",
+          "unit": "artifact"
+        },
+        {
+          "name": "Audit Manager",
+          "unit": "audit-manager"
+        },
+        {
+          "name": "Certificate Manager",
+          "unit": "acm"
+        },
+        {
+          "name": "CloudHSM",
+          "unit": "cloudhsm"
+        },
+        {
+          "name": "Cognito",
+          "unit": "cognito"
+        },
+        {
+          "name": "Detective",
+          "unit": "detective"
+        },
+        {
+          "name": "Directory Service",
+          "unit": "directory-service"
+        },
+        {
+          "name": "Firewall Manager",
+          "unit": "firewall-manager"
+        },
+        {
+          "name": "GuardDuty",
+          "unit": "guardduty"
+        },
+        {
+          "name": "IAM",
+          "unit": "iam"
+        },
+        {
+          "name": "IAM Identity Center",
+          "unit": "iam-identity-center"
+        },
+        {
+          "name": "Inspector",
+          "unit": "inspector"
+        },
+        {
+          "name": "KMS",
+          "unit": "kms"
+        },
+        {
+          "name": "Macie",
+          "unit": "macie"
+        },
+        {
+          "name": "Network Firewall",
+          "unit": "network-firewall"
+        },
+        {
+          "name": "Private CA",
+          "unit": "private-ca"
+        },
+        {
+          "name": "Resource Access Manager",
+          "unit": "resource-access-manager"
+        },
+        {
+          "name": "Secrets Manager",
+          "unit": "secrets-manager"
+        },
+        {
+          "name": "Security Hub",
+          "unit": "security-hub"
+        },
+        {
+          "name": "Shield",
+          "unit": "shield"
+        },
+        {
+          "name": "WAF",
+          "unit": "waf"
+        },
+        {
+          "name": "Automated Forensics Orchestrator for Amazon EC2",
+          "unit": "incident-response"
+        },
+        {
+          "name": "AWS Security Token Service (AWS STS)",
+          "unit": "iam"
+        }
+      ]
+    },
+    {
+      "category": "Storage",
+      "services": [
+        {
+          "name": "EBS",
+          "unit": "ebs"
+        },
+        {
+          "name": "EFS",
+          "unit": "efs"
+        },
+        {
+          "name": "S3",
+          "unit": "s3"
+        },
+        {
+          "name": "Amazon FSx for Lustre",
+          "unit": "fsx-for-lustre"
+        },
+        {
+          "name": "Amazon Data Lifecycle Manager",
+          "unit": "ebs"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Automated security remediation",
+      "items": [
+        "1.1.s5",
+        "2.1.s4",
+        "6.3.s1"
+      ],
+      "section": "reference-architectures/automated-security-remediation"
+    },
+    {
+      "title": "Governed multi-account landing zone",
+      "items": [
+        "6.1.s1",
+        "6.1.s2",
+        "6.1.s3",
+        "6.1.s4",
+        "6.2.s3"
+      ],
+      "section": "reference-architectures/governed-multi-account-landing-zone"
+    },
+    {
+      "title": "Secure multi-account access",
+      "items": [
+        "4.1.s1",
+        "4.1.s2",
+        "4.2.s1"
+      ],
+      "section": "reference-architectures/secure-multi-account-access"
+    },
+    {
+      "title": "Centralized observability",
+      "items": [
+        "1.1.s3",
+        "1.2.s2",
+        "1.2.s3"
+      ],
+      "section": "reference-architectures/centralized-observability"
+    },
+    {
+      "title": "Hybrid network hub",
+      "items": [
+        "3.3.s2",
+        "3.3.s4"
+      ],
+      "section": "reference-architectures/hybrid-network-hub"
+    },
+    {
+      "title": "Golden image pipeline",
+      "items": [
+        "3.2.s1",
+        "3.2.s4"
+      ],
+      "section": "reference-architectures/golden-image-pipeline"
+    },
+    {
+      "title": "RAG generative AI application",
+      "items": [
+        "3.2.s7"
+      ],
+      "section": "reference-architectures/rag-generative-ai-application"
+    }
+  ]
+}

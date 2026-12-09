@@ -1,0 +1,55 @@
+---
+title: Assessments, frameworks and evidence
+level: associate
+order: 10
+facts:
+  - id: assessment
+    text: An Audit Manager assessment is based on a framework, a grouping of controls, and automatically collects evidence from the AWS accounts you put in scope.
+    source: https://docs.aws.amazon.com/audit-manager/latest/userguide/concepts.html
+  - id: frameworks
+    text: You can build an assessment from a standard framework with prebuilt control sets for a compliance standard, or from a custom framework you define.
+    source: https://docs.aws.amazon.com/audit-manager/latest/userguide/concepts.html
+  - id: continuous
+    text: Evidence collection is ongoing from when the assessment is created until you set the assessment, or a single control, to inactive.
+    source: https://docs.aws.amazon.com/audit-manager/latest/userguide/concepts.html
+  - id: report
+    text: An assessment report is generated from an assessment and summarizes selected evidence, linked to evidence folders organized by control.
+    source: https://docs.aws.amazon.com/audit-manager/latest/userguide/concepts.html
+cards:
+  - id: audit-manager-001
+    q: An auditor asks for continuously collected evidence that AWS resources meet a compliance framework. Which service collects it automatically?
+    a: AWS Audit Manager, through an assessment based on a framework.
+    facts: [assessment]
+  - id: audit-manager-002
+    q: Which Audit Manager framework type fits a company-specific control set?
+    a: A custom framework. Standard frameworks have prebuilt controls for a specific standard.
+    facts: [frameworks]
+  - id: audit-manager-003
+    q: How do you stop Audit Manager evidence collection?
+    a: Set the assessment, or one control, to inactive. Collection otherwise continues.
+    facts: [continuous]
+  - id: audit-manager-004
+    q: Which Audit Manager output do you hand to an auditor?
+    a: The assessment report, built from selected evidence.
+    facts: [report]
+---
+AWS Audit Manager automates evidence gathering for audits. Mental model: a framework defines the controls, an assessment collects proof for them.
+
+### How it works
+
+1. Choose a standard or custom framework.
+2. Create an assessment and scope the accounts.
+3. Audit Manager gathers evidence and attaches it to controls.
+4. Review the evidence and generate the assessment report.
+
+### Exam cues
+
+- If the question says automate audit evidence collection, think Audit Manager.
+- If the question says download compliance reports from AWS itself, think AWS Artifact.
+
+### Remember
+
+- Framework, assessment, evidence, report.
+- Collection is continuous until inactive.
+
+> **Trap:** Audit Manager collects evidence. It does not make resources compliant. Config and Security Hub detect and remediate.
