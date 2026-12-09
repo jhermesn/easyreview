@@ -7,8 +7,8 @@ facts:
     text: AWS does not automatically back up EBS data; create snapshots or configure snapshot automation.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html#ebs-snapshots
   - id: dlm
-    text: Data Lifecycle Manager (DLM) automates creation, retention and deletion of EBS snapshots and
-      EBS-backed AMIs.
+    text: Data Lifecycle Manager (DLM) automates the lifecycle of EBS snapshots and EBS-backed AMIs. It
+      creates them on a schedule, keeps them as long as the policy says and deletes them afterward.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html#snapshot-lifecycle
   - id: tags
     text: A custom DLM snapshot policy selects source volumes or instances using matching tag key-value
@@ -65,7 +65,7 @@ cards:
       - responsibility
   - id: ebs-006
     q: What does EBS Data Lifecycle Manager automate?
-    a: The creation, retention and deletion of EBS snapshots and EBS-backed AMIs. Snapshot policies can
+    a: Creating, keeping and deleting EBS snapshots and EBS-backed AMIs on a schedule. Snapshot policies can
       select tagged resources, copy across Regions, share across accounts and enable FSR.
     facts:
       - dlm

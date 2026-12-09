@@ -38,8 +38,8 @@ facts:
       does not grant application containers AWS permissions.
     source: https://docs.aws.amazon.com/eks/latest/userguide/pod-execution-role.html
   - id: imds
-    text: Restrict access to the EC2 Instance Metadata Service to prevent Pods retrieving the node role
-      in addition to workload-role credentials.
+    text: Pods can still read the node role from the EC2 Instance Metadata Service unless Pod access to
+      it is blocked, even when they have workload-role credentials.
     source: https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html#pod-id-benefits
   - id: target-role
     text: Pod Identity can assume a same-account association role and then a target role in another
@@ -166,8 +166,8 @@ cards:
       - agent
   - id: eks-030
     q: Does assigning EKS Pod Identity by itself stop a Pod from retrieving the EC2 node role?
-    a: No. Restrict access to EC2 Instance Metadata Service as well, so Pods cannot retrieve node-role
-      credentials.
+    a: No. Pods must also be blocked from the EC2 Instance Metadata Service, or they can still read
+      node-role credentials.
     facts:
       - imds
     trap: true
