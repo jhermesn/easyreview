@@ -2,7 +2,7 @@
 title: "Amazon Verified Permissions"
 names: ["Amazon Verified Permissions", "Verified Permissions"]
 summary: Externalize fine-grained application authorization with Cedar policies.
-icon: cat-security-identity
+icon: verified-permissions
 category: security
 ---
 

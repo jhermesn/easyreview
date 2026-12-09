@@ -2,7 +2,7 @@
 title: "Amazon Security Lake"
 names: ["Amazon Security Lake", "Security Lake"]
 summary: Centralize security data in a normalized OCSF data lake in your own account.
-icon: cat-security-identity
+icon: security-lake
 category: security
 ---
 

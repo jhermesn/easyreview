@@ -2,7 +2,7 @@
 title: "Incident response and forensics"
 names: ["Automated Forensics Orchestrator for Amazon EC2"]
 summary: Contain a compromised resource, preserve evidence and automate the response.
-icon: cat-security-identity
+icon: security-incident-response
 category: security
 ---
 

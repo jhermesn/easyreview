@@ -2,7 +2,7 @@
 title: "Audit Manager"
 names: ["AWS Audit Manager", "Audit Manager"]
 summary: Continuously collect audit evidence mapped to compliance frameworks.
-icon: cat-security-identity
+icon: audit-manager
 category: security
 ---
 
