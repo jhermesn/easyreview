@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-03",
+  "checked": "2026-12-09",
   "pages": {
     "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html": "4276ea1330715917",
     "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html": "87a530e65cb0a13c",
@@ -37,7 +37,19 @@
     "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html": "0c3f705be880d51c",
     "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html": "3221ddb3c4c8f2fd",
     "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/dop-02-in-scope-services.html": "906b0a8eeee0dce0",
-    "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/dop-technologies-concepts.html": "70ec7e6c1ba65554"
+    "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/dop-technologies-concepts.html": "70ec7e6c1ba65554",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/scs-02-in-scope-services.html": "d3d6da1d8ac23629",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/scs-02-out-of-scope-services.html": "e6e518b906c8e67b",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/scs-technologies-concepts.html": "4f4682e6cd4a8f5a",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/scs03-revisions.html": "d794239366db1e9f",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-appendix-b.html": "6629355ca7eac8ea",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html": "b1e00b1cff3bf1dd",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html": "5b4d54d01ca12621",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html": "80b95616b8a2631e",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain4.html": "b8dcc310cff6cc4b",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html": "7df107c04bf12e66",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html": "96ee26db90b54d3b",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html": "75aa7f80a2f4cc2d"
   },
   "codes": {
     "clf-c02": [

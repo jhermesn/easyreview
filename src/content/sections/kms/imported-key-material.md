@@ -1,0 +1,60 @@
+---
+title: Imported key material
+level: associate
+order: 95
+facts:
+  - id: you-generate
+    text: With imported key material you generate the key material yourself, and AWS KMS does not keep it as durable as key material that KMS generates.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-considerations.html
+  - id: delete-expire
+    text: Imported key material can be deleted or set to expire, which makes the KMS key unusable until you reimport the same key material.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-considerations.html
+  - id: origin
+    text: A KMS key for imported material has origin EXTERNAL, and the origin cannot be changed to KMS-generated material or the reverse.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-considerations.html
+  - id: no-auto-rotate
+    text: Automatic key rotation cannot be enabled for a KMS key with imported key material, but you can rotate it manually.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-considerations.html
+  - id: on-demand
+    text: "Symmetric encryption keys with imported key material support on-demand rotation. You import new key material, the newest is current, and older material can only decrypt."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-considerations.html
+cards:
+  - id: kms-051
+    q: A compliance rule requires the company to generate its own key material and be able to make a KMS key unusable immediately. What should the team use?
+    a: A KMS key with imported key material (origin EXTERNAL). Deleting the material makes the key unusable until the same material is reimported.
+    facts: [you-generate, delete-expire]
+  - id: kms-052
+    q: Can automatic rotation be enabled on a KMS key whose key material was imported?
+    a: No. Rotate it manually, or use on-demand rotation for symmetric encryption keys.
+    trap: true
+    facts: [no-auto-rotate, on-demand]
+  - id: kms-053
+    q: Imported key material in a KMS key expired. How is the key restored?
+    a: Reimport the same key material.
+    facts: [delete-expire]
+  - id: kms-054
+    q: Can an existing KMS key with KMS-generated material be converted to use imported material?
+    a: No. The origin cannot be changed.
+    facts: [origin]
+---
+Imported key material lets you bring your own key bytes into a KMS key. You gain control over the material and take on responsibility for its availability.
+
+### How it works
+
+1. Create a KMS key with origin EXTERNAL.
+2. Download the wrapping public key and import token.
+3. Wrap your key material and import it, optionally with an expiration.
+4. To rotate a symmetric key, import new material and use on-demand rotation.
+
+### Exam cues
+
+- If the question says bring your own key material, think origin EXTERNAL.
+- If the question says make the key unusable immediately, think deleting the imported material.
+- If the question says automatic rotation for imported material, think no, manual or on-demand.
+
+### Remember
+
+- You keep the original, because KMS durability is lower for imported material.
+- Reimport the same material to restore a key.
+
+> **Trap:** Origin cannot be changed in either direction.

@@ -1,0 +1,59 @@
+---
+title: IAM Roles Anywhere
+level: associate
+order: 95
+facts:
+  - id: purpose
+    text: IAM Roles Anywhere lets workloads outside AWS authenticate with X.509 certificates, assume an IAM role and receive temporary credentials.
+    source: https://docs.aws.amazon.com/help-panel/rolesanywhere/latest/console/hp-roles-anywhere.html
+  - id: trust-anchor
+    text: A trust anchor establishes trust with your certificate authority and references either AWS Private CA or an external CA certificate.
+    source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/getting-started.html
+  - id: role-trust
+    text: The IAM role trust policy must trust the IAM Roles Anywhere service so that workloads outside AWS can assume the role.
+    source: https://docs.aws.amazon.com/help-panel/rolesanywhere/latest/console/hp-roles-anywhere.html
+  - id: profile
+    text: A profile scopes down what a workload can do with the temporary credentials by applying IAM managed policies.
+    source: https://docs.aws.amazon.com/help-panel/rolesanywhere/latest/console/hp-roles-anywhere.html
+  - id: effective
+    text: The effective permissions of a Roles Anywhere session are the intersection of the role's identity-based policies and the profile's session policies, and other policy types such as permissions boundaries and SCPs still apply.
+    source: https://aws.amazon.com/blogs/security/extend-aws-iam-roles-to-workloads-outside-of-aws-with-iam-roles-anywhere/
+cards:
+  - id: iam-141
+    q: On-premises servers need AWS access without long-term access keys, and the company already runs a private PKI. Which service fits?
+    a: IAM Roles Anywhere. Servers present X.509 certificates from a trusted CA and get temporary credentials.
+    facts: [purpose, trust-anchor]
+  - id: iam-142
+    q: What do you create in IAM Roles Anywhere to trust a certificate authority?
+    a: A trust anchor, which references AWS Private CA or an external CA certificate.
+    facts: [trust-anchor]
+  - id: iam-143
+    q: An on-premises workload using IAM Roles Anywhere fails to assume a role even with a valid certificate. What must the role's trust policy contain?
+    a: A statement that trusts the IAM Roles Anywhere service principal.
+    trap: true
+    facts: [role-trust]
+  - id: iam-144
+    q: How do you limit what an IAM Roles Anywhere workload can do beyond the role's own permissions?
+    a: Apply session policies or managed policies in the profile. Effective permissions are the intersection.
+    facts: [profile, effective]
+---
+IAM Roles Anywhere gives workloads outside AWS the same temporary-credential model as roles inside AWS, using certificates instead of stored keys.
+
+### How it works
+
+1. Create a trust anchor for your CA (AWS Private CA or an external CA).
+2. Create a role whose trust policy trusts the IAM Roles Anywhere service.
+3. Create a profile that lists the roles and optional session policies.
+4. The workload signs a request with its certificate private key and receives temporary credentials.
+
+### Exam cues
+
+- If the question says on-premises server, no IAM user keys, think Roles Anywhere with X.509 certificates.
+- If the question says limit the session further, think profile session policies.
+
+### Remember
+
+- Trust anchor, role trust policy, profile.
+- Permissions are an intersection and SCPs and boundaries still apply.
+
+> **Trap:** The certificate must come from a CA registered as a trust anchor. A self-chosen certificate is not trusted.
