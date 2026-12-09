@@ -16,7 +16,7 @@ facts:
     text: A Well-Architected Tool review is a guided self-review that produces identified risks (high and medium risk issues) and an improvement plan; milestones track progress over time.
     source: https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html#well-architected
   - id: agent
-    text: Well-Architected optimization, integrated with AWS Ops Agent as of November 2026, analyzes deployed resources and IaC templates with AI and returns prioritized recommendations, automation scripts and updated templates.
+    text: Well-Architected optimization, integrated with AWS Ops Agent as of December 2026, analyzes deployed resources and IaC templates with AI and returns prioritized recommendations, automation scripts and updated templates.
     source: https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html#well-architected
   - id: audience
     text: Customers use the tool to document architectures, provide product launch governance, and understand and manage the risks in their technology portfolio.
@@ -53,6 +53,8 @@ revised:
   - date: 2026-12-03
     note: AWS Well-Architected Agent (preview) is now Well-Architected optimization (integrated with AWS Ops Agent).
     cards: []
+  - date: 2026-12-09
+    note: Well-Architected optimization joined AWS Ops Agent in December 2026, not November.
 ---
 The AWS Well-Architected Tool runs Well-Architected Framework reviews in the AWS console. You answer the questions for a workload, and the tool lists the risks and an improvement plan.
 

@@ -29,7 +29,7 @@ facts:
   - id: s3-selector
     text: Advanced selectors can select S3 object data events with eventCategory Data, resources.type
       AWS::S3::Object and resources.ARN StartsWith a bucket or object prefix.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html#logging-data-events-with-cloudtrail
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html#creating-data-event-selectors-advanced
   - id: sts-regions
     text: CloudTrail records requests to the global STS endpoint in us-east-1. Requests to Regional STS endpoints are recorded in the corresponding Region.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html#cloudtrail-integration

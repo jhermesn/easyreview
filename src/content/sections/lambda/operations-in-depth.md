@@ -35,21 +35,21 @@ facts:
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html#lambda-extensions
   - id: sqs-partial
     text: Enable ReportBatchItemFailures in FunctionResponseTypes and return failed SQS message IDs as itemIdentifier entries in batchItemFailures to retry only failed messages.
-    source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-errorhandling
+    source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-batchfailurereporting
   - id: sqs-fifo-partial
     text: For SQS FIFO partial responses, stop after the first failure and return failed and unprocessed messages to preserve order.
-    source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-errorhandling
+    source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-batchfailurereporting
   - id: sqs-visibility
     text: AWS recommends SQS visibility timeout of at least six times the function timeout plus MaximumBatchingWindowInSeconds.
     source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html#services-sqs-configure
   - id: sqs-throw
     text: Throwing an exception from a Lambda SQS handler makes the entire batch fail even when partial responses are enabled.
-    source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-errorhandling
+    source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-batchfailurereporting
   - id: parallel-factor
     text: ParallelizationFactor can increase concurrent batches per Kinesis shard from the default 1 to 10, while preserving partition-key ordering.
     source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#with-kinesis
   - id: sqs-partial-scaling
-    text: With ReportBatchItemFailures enabled, Lambda does not scale down SQS message polling when function invocations fail.
+    text: With ReportBatchItemFailures enabled, Lambda does not back off SQS polling when the function returns a response, even one listing failed messages; an exception or timeout still triggers the backoff.
     source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-batchfailurereporting
   - id: eni-reuse
     text: Lambda shares Hyperplane network interfaces among functions in the same account that use the same subnet and security-group combination.
@@ -111,7 +111,7 @@ cards:
       - parallel-factor
   - id: lambda-053
     q: An SQS queue feeds Lambda and some messages routinely fail. How can the team avoid retrying successful messages without reducing polling on failures?
-    a: Enable `ReportBatchItemFailures` and return failed message IDs. Lambda does not scale down polling on function failures with that setting enabled.
+    a: Enable `ReportBatchItemFailures` and return failed message IDs. Lambda does not back off polling when the function returns the failed IDs in a response. An exception or timeout still causes backoff.
     facts:
       - sqs-partial
       - sqs-partial-scaling
@@ -121,6 +121,10 @@ cards:
     trap: true
     facts:
       - eni-reuse
+revised:
+  - date: 2026-12-09
+    note: With ReportBatchItemFailures, Lambda skips the SQS polling backoff only when the function returns a response; an exception or timeout still triggers the backoff.
+    cards: [lambda-053]
 ---
 Lambda operational settings control how asynchronous errors are retried, how failed records are delivered, and how queue and stream consumers handle batches. These controls also help diagnose delivery, networking, and integration issues.
 
@@ -129,7 +133,7 @@ Lambda operational settings control how asynchronous errors are retried, how fai
 1. For asynchronous function errors, set `MaximumRetryAttempts` from 0 to 2. `MaximumEventAgeInSeconds` limits queue age to at most six hours. Throttles and system errors follow a separate retry path with exponential backoff.
 2. If a destination receives no invocation records, check `DestinationDeliveryFailures` and the execution role permissions. Delivery can fail because of permissions, record size, or an unsupported target.
 3. An S3 destination is available for failures, including large records that exceed the SNS message limit. Its execution role needs `s3:PutObject` and `s3:ListBucket`; a KMS-encrypted bucket also needs `kms:GenerateDataKey`.
-4. For SQS partial batch responses, enable `ReportBatchItemFailures` in `FunctionResponseTypes` and return failed message IDs as `itemIdentifier` entries in `batchItemFailures`. For FIFO (first-in, first-out), stop at the first failure and return failed and unprocessed messages. Throwing an exception fails the entire batch. With this setting enabled, Lambda does not scale down polling when function invocations fail.
+4. For SQS partial batch responses, enable `ReportBatchItemFailures` in `FunctionResponseTypes` and return failed message IDs as `itemIdentifier` entries in `batchItemFailures`. For FIFO (first-in, first-out), stop at the first failure and return failed and unprocessed messages. Throwing an exception fails the entire batch. With this setting enabled, Lambda does not back off polling when the function returns a response listing failed messages, but an exception or timeout still triggers the backoff.
 5. Set the SQS visibility timeout to at least six times the function timeout plus `MaximumBatchingWindowInSeconds`, as AWS recommends. For Kinesis, `ParallelizationFactor` increases concurrent batches per shard while preserving partition-key order.
 6. For an Application Load Balancer (ALB) Lambda target, enable multi-value headers to preserve repeated headers and query parameters as arrays. The response must then use `multiValueHeaders`.
 7. An external extension runs as a separate process in the execution environment; an internal extension runs inside the runtime process. Lambda can also share Hyperplane network interfaces between functions in the same account that use the same subnet and security-group combination.

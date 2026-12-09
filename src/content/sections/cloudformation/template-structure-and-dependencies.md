@@ -48,7 +48,7 @@ facts:
       parallel.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-dependson.html#aws-attribute-dependson
   - id: infrastructure-composer
-    text: "AWS Infrastructure Composer visualizes and builds CloudFormation templates on a drag-and-drop canvas; its standalone console ends on December 7, 2026, leaving a visual editor in the console pages that embedded it and the full experience in the AWS Toolkit for VS Code."
+    text: "AWS Infrastructure Composer visualizes and builds CloudFormation templates on a drag-and-drop canvas; its standalone console ends on December 21, 2026, leaving a visual editor in the console pages that embedded it and the full experience in the AWS Toolkit for VS Code."
     source: https://docs.aws.amazon.com/infrastructure-composer/latest/dg/what-is-composer.html#what-is-composer
   - id: generated-names
     text: "If a template omits a resource name, CloudFormation generates a unique physical ID; custom names must be unique across active stacks, so a reused template must change or drop them."
@@ -150,6 +150,9 @@ diagrams:
     steps:
       - Create the referenced resource before its dependent.
       - Complete the remaining stack resources according to their dependencies.
+revised:
+  - date: 2026-12-09
+    note: The standalone Infrastructure Composer console now ends on December 21, 2026, not December 7.
 ---
 CloudFormation turns a JSON or YAML template into a stack, a group of resources managed together. The template describes the resources; references tell CloudFormation which operations must happen first.
 
