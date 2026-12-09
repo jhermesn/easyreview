@@ -11,6 +11,10 @@ updates:
     groups:
       astro:
         patterns: ['astro', '@astrojs/*']
+    ignore:
+      # The types follow the Node major that the workflows run; bump both together by hand.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     labels: [dependencies]
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
