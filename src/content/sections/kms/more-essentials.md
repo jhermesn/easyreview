@@ -13,7 +13,7 @@ facts:
     text: AWS Storage Gateway encrypts data in transit with TLS and, by default, encrypts the data it stores in Amazon S3 with SSE-S3.
     source: https://docs.aws.amazon.com/filegateway/latest/files3/encryption.html
   - id: efs-at-create
-    text: Starting in December 2026, Amazon EFS encrypts all new file systems by default. The encryption setting cannot be changed after creation, so an unencrypted file system must be replicated to an encrypted one.
+    text: From December 2026 onward, new Amazon EFS file systems are encrypted by default. Encryption is fixed when a file system is created, so an unencrypted one must be replicated to an encrypted one.
     source: https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html
   - id: redshift-default
     text: Since January 10, 2025, new Amazon Redshift provisioned clusters are encrypted by default; clusters restored from snapshots are not affected.
@@ -45,7 +45,7 @@ revised:
     note: New EFS file systems are encrypted by default since September 4, 2026, and existing unencrypted systems must be replicated to add encryption.
     cards: [kms-044]
   - date: 2026-12-09
-    note: The EFS documentation now says Amazon EFS encrypts all new file systems starting in December 2026, not since September 4, 2026.
+    note: The EFS documentation now dates default encryption of new file systems to December 2026, not September 4, 2026.
     cards: [kms-044]
 ---
 AWS services offer encryption defaults and settings for stored data. Knowing which service applies a default and who controls a key helps you choose the right setting. S3 defaults · KMS keys
@@ -54,7 +54,7 @@ AWS services offer encryption defaults and settings for stored data. Knowing whi
 
 1. Amazon S3 automatically encrypts new object uploads with server-side encryption using S3 managed keys (SSE-S3). CloudTrail log files delivered to S3 use SSE-S3 by default, or server-side encryption with a KMS key (SSE-KMS) when you choose a key. S3 · CloudTrail
 2. AWS Storage Gateway uses TLS for data in transit and SSE-S3 by default for data it stores in S3. New Amazon Redshift provisioned clusters are encrypted by default, except that the change does not affect clusters restored from snapshots. Storage Gateway · Redshift
-3. Starting in December 2026, Amazon EFS encrypts new file systems by default. Encryption cannot be changed after creation; replicate an unencrypted file system to an encrypted one.
+3. From December 2026 onward, new EFS file systems are encrypted by default. Encryption cannot be changed after creation; replicate an unencrypted file system to an encrypted one.
 4. Choose a KMS key type by who controls it. You create and control customer managed keys; an AWS service creates AWS managed keys in your account and owns AWS owned keys.
 
 ### Exam cues
