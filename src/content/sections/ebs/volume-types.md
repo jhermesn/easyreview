@@ -84,7 +84,7 @@ facts:
     text: "gp3 can be provisioned up to 80,000 IOPS (500 IOPS per GiB) and 2,000 MiB/s of throughput."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html#gp3-ebs-volume-type
   - id: gp-sizes
-    text: "gp2 volumes range from 1 GiB to 16 TiB; gp3 volumes range from 1 GiB to 64 TiB, with a 16 TiB maximum on Outposts."
+    text: "A gp2 volume can be 1 GiB to 16 TiB in size. A gp3 volume can be 1 GiB to 64 TiB, or at most 16 TiB on Outposts."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html#general-purpose
   - id: piops-sizes
     text: "io1 volumes range from 4 GiB to 16 TiB; io2 Block Express goes up to 64 TiB and 4,000 MiB/s of throughput."
