@@ -16,13 +16,13 @@ facts:
     text: Automatic key rotation cannot be enabled for a KMS key with imported key material, but you can rotate it manually.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-considerations.html
   - id: on-demand
-    text: "Symmetric encryption keys with imported key material support on-demand rotation. You import new key material, the newest is current, and older material can only decrypt."
+    text: "For an EXTERNAL symmetric KMS key, on-demand rotation lets you make newly imported material current for encryption and decryption. Previous material remains available for decryption only."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-considerations.html
 cards:
   - id: kms-051
     q: A compliance rule requires the company to generate its own key material and be able to make a KMS key unusable immediately. What should the team use?
     a: A KMS key with imported key material (origin EXTERNAL). Deleting the material makes the key unusable until the same material is reimported.
-    facts: [you-generate, delete-expire]
+    facts: [you-generate, delete-expire, origin]
   - id: kms-052
     q: Can automatic rotation be enabled on a KMS key whose key material was imported?
     a: No. Rotate it manually, or use on-demand rotation for symmetric encryption keys.

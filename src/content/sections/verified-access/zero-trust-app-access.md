@@ -7,17 +7,17 @@ facts:
     text: A trust provider sends trust context about users and devices to Verified Access, such as an email address, group membership or installed patches. The categories are user identity providers and device management systems.
     source: https://docs.aws.amazon.com/verified-access/latest/ug/trust-providers.html
   - id: components
-    text: A Verified Access instance evaluates requests. An endpoint represents one application (a load balancer or network interface). A group collects endpoints with similar security needs, and its group policy is inherited by every endpoint in it.
-    source: https://aws.amazon.com/blogs/networking-and-content-delivery/aws-verified-access-integration-with-3rd-party-identity-providers/
+    text: A Verified Access instance evaluates requests. An endpoint represents one application. A group collects endpoints with similar security needs, and its group policy is inherited by every endpoint in it.
+    source: https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html
   - id: provider-limits
     text: Each Verified Access instance needs at least one trust provider, and can have a single identity trust provider plus multiple device trust providers.
-    source: https://aws.amazon.com/blogs/networking-and-content-delivery/aws-verified-access-integration-with-3rd-party-identity-providers/
+    source: https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html
   - id: cedar-policy
     text: Verified Access policies are written in Cedar and can use trust data from identity and device providers to permit or forbid access to an application.
-    source: https://aws.amazon.com/blogs/security/a-walk-through-aws-verified-access-policies/
+    source: https://docs.aws.amazon.com/verified-access/latest/ug/auth-policies.html
   - id: no-vpn
-    text: Verified Access gives access to corporate applications without a VPN by focusing the access model on applications instead of the corporate network, using context beyond the source IP such as identity and device posture.
-    source: https://aws.amazon.com/blogs/networking-and-content-delivery/integrating-aws-verified-access-with-device-trust-providers/
+    text: Verified Access removes the VPN requirement for corporate apps. It checks each application request against security requirements using user identity and device context.
+    source: https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html
 cards:
   - id: verified-access-001
     q: Remote employees need access to internal web applications hosted in AWS based on their identity and device security state, without a VPN. Which service fits?
@@ -32,8 +32,8 @@ cards:
     a: One identity trust provider, plus multiple device trust providers. At least one provider is required.
     facts: [provider-limits]
   - id: verified-access-004
-    q: Which language do Verified Access access policies use?
-    a: Cedar.
+    q: Employees may access an internal app through AWS Verified Access only when their identity and device security state meet company requirements. What should the team configure?
+    a: A Cedar access policy that evaluates trust data from the identity and device providers.
     facts: [cedar-policy]
 ---
 AWS Verified Access applies zero-trust checks to each request for a corporate application. Mental model: a per-request gate that asks who the user is and whether the device is healthy.

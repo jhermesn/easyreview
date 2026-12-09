@@ -153,7 +153,7 @@
               "text": "Determine and configure appropriate log sources based on network design, threats, and attacks (for example, VPC Flow Logs, transit gateway flow logs, Amazon Route 53 Resolver logs).",
               "sections": [
                 "vpc/flow-logs",
-                "route53/public-dns-query-logging",
+                "route53/operations-in-depth",
                 "route53/resolver-dns-firewall",
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "network-firewall/basics"
@@ -172,7 +172,7 @@
               "sections": [
                 "lambda/execution-roles-and-resource-policies",
                 "api-gateway/integrations-and-monitoring",
-                "cloudfront/basics",
+                "cloudfront/cache-behaviors-and-policies",
                 "elastic-load-balancing/error-metrics-and-access-logs",
                 "route53/endpoint-and-calculated-health-checks"
               ]
@@ -453,7 +453,8 @@
                 "codeguru/reviewer-profiler-and-availability",
                 "amazon-q/generative-ai-assistant",
                 "ecr/image-scanning",
-                "inspector/ec2-ecr-and-lambda-scanning"
+                "inspector/ec2-ecr-and-lambda-scanning",
+                "codepipeline/security-scan-actions"
               ]
             },
             {
@@ -526,7 +527,8 @@
                 "network-firewall/firewall-endpoints-and-routing",
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "multi-account-strategy/account-boundaries-and-shared-services",
-                "reference-architectures/hybrid-network-hub"
+                "reference-architectures/hybrid-network-hub",
+                "sagemaker-ai/build-train-and-deploy-models"
               ]
             },
             {
@@ -662,7 +664,7 @@
             {
               "id": "5.1.s1",
               "kind": "skill",
-              "text": "Design and configure mechanisms to require encryption when connecting to connect to resources (for example, by configuring Elastic Load Balancing [ELB] security policies, by enforcing TLS configurations).",
+              "text": "Design and configure mechanisms to require encryption when connecting to resources (for example, by configuring Elastic Load Balancing [ELB] security policies, by enforcing TLS configurations).",
               "sections": [
                 "elastic-load-balancing/alb-authentication-and-certificates",
                 "cloudfront/tls-and-field-level-encryption",
@@ -712,7 +714,8 @@
                 "cloudhsm/dedicated-hsm-workloads",
                 "s3/encryption-and-bucket-keys",
                 "ebs/encryption-and-regional-copies",
-                "rds/encryption-authentication-and-maintenance"
+                "rds/encryption-authentication-and-maintenance",
+                "emr/distributed-processing-workloads"
               ]
             },
             {
@@ -723,7 +726,8 @@
                 "s3/object-lock",
                 "s3/versioning-and-delete-markers",
                 "backup/vault-lock-and-air-gapped-vaults",
-                "cloudtrail/log-integrity-and-protection"
+                "cloudtrail/log-integrity-and-protection",
+                "s3/design-details"
               ]
             },
             {
@@ -736,7 +740,8 @@
                 "s3/object-lock",
                 "efs/basics",
                 "ebs/snapshot-lifecycle-management",
-                "cloudwatch/log-groups-and-retention"
+                "cloudwatch/log-groups-and-retention",
+                "fsx-for-lustre/parallel-storage-and-s3-integration"
               ]
             },
             {
@@ -971,7 +976,8 @@
               "text": "Use AWS services to evaluate architecture for compliance with AWS security best practices (for example, AWS Well-Architected Framework tool).",
               "sections": [
                 "well-architected/well-architected-tool",
-                "well-architected/framework-pillars"
+                "well-architected/framework-pillars",
+                "trusted-advisor/checks-and-event-notifications"
               ]
             }
           ]
@@ -980,33 +986,31 @@
     }
   ],
   "concepts": [
-    "Shared responsibility model",
-    "Identity at scale",
-    "Multi-account governance",
-    "Software supply chain risk",
-    "Security incident prevention and response",
-    "Vulnerability management",
-    "Firewall rules at layers 3 to 7",
-    "Incident root cause analysis",
-    "Responding to an audit",
-    "Logging and monitoring strategies",
-    "Encryption at rest and in transit",
-    "Disaster recovery and backup controls"
+    "AWS CLI",
+    "AWS SDKs",
+    "AWS Management Console",
+    "Secure remote access",
+    "Certificate management",
+    "Infrastructure as code (IaC)"
   ],
   "services": [
     {
       "category": "Ai Ml",
       "services": [
         {
-          "name": "AI security and governance",
-          "unit": "ai-security-governance"
-        },
-        {
           "name": "Amazon Bedrock",
           "unit": "bedrock"
         },
         {
-          "name": "Amazon Q",
+          "name": "Amazon Q Developer",
+          "unit": "amazon-q"
+        },
+        {
+          "name": "Amazon SageMaker AI",
+          "unit": "sagemaker-ai"
+        },
+        {
+          "name": "Amazon Q Business",
           "unit": "amazon-q"
         }
       ]
@@ -1025,6 +1029,10 @@
         {
           "name": "OpenSearch",
           "unit": "opensearch"
+        },
+        {
+          "name": "Amazon EMR",
+          "unit": "emr"
         }
       ]
     },
@@ -1053,7 +1061,7 @@
       "category": "Cloud Concepts",
       "services": [
         {
-          "name": "AWS Well-Architected",
+          "name": "AWS Well-Architected Tool",
           "unit": "well-architected"
         }
       ]
@@ -1139,10 +1147,6 @@
           "unit": "control-tower"
         },
         {
-          "name": "Multi-account strategy",
-          "unit": "multi-account-strategy"
-        },
-        {
           "name": "Organizations",
           "unit": "organizations"
         },
@@ -1153,6 +1157,14 @@
         {
           "name": "Systems Manager",
           "unit": "systems-manager"
+        },
+        {
+          "name": "AWS Trusted Advisor",
+          "unit": "trusted-advisor"
+        },
+        {
+          "name": "AWS CloudTrail Lake",
+          "unit": "cloudtrail"
         }
       ]
     },
@@ -1216,10 +1228,6 @@
         {
           "name": "Managed Grafana",
           "unit": "managed-grafana"
-        },
-        {
-          "name": "Observability strategy",
-          "unit": "observability-strategy"
         }
       ]
     },
@@ -1304,10 +1312,6 @@
           "unit": "iam-identity-center"
         },
         {
-          "name": "Incident response and forensics",
-          "unit": "incident-response"
-        },
-        {
           "name": "Inspector",
           "unit": "inspector"
         },
@@ -1346,6 +1350,14 @@
         {
           "name": "WAF",
           "unit": "waf"
+        },
+        {
+          "name": "Automated Forensics Orchestrator for Amazon EC2",
+          "unit": "incident-response"
+        },
+        {
+          "name": "AWS Security Token Service (AWS STS)",
+          "unit": "iam"
         }
       ]
     },
@@ -1363,6 +1375,14 @@
         {
           "name": "S3",
           "unit": "s3"
+        },
+        {
+          "name": "Amazon FSx for Lustre",
+          "unit": "fsx-for-lustre"
+        },
+        {
+          "name": "Amazon Data Lifecycle Manager",
+          "unit": "ebs"
         }
       ]
     }

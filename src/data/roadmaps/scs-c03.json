@@ -109,7 +109,9 @@
         "codeguru",
         "amazon-q",
         "bedrock",
-        "ai-security-governance"
+        "ai-security-governance",
+        "sagemaker-ai",
+        "codepipeline"
       ]
     },
     {
@@ -135,7 +137,9 @@
         "resilience-hub",
         "application-recovery-controller",
         "artifact",
-        "audit-manager"
+        "audit-manager",
+        "emr",
+        "fsx-for-lustre"
       ]
     },
     {
@@ -150,7 +154,8 @@
       },
       "units": [
         "systems-manager",
-        "reference-architectures"
+        "reference-architectures",
+        "trusted-advisor"
       ]
     }
   ]

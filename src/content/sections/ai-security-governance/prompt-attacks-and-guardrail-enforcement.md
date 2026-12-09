@@ -7,11 +7,11 @@ facts:
     text: Amazon Bedrock Guardrails detects jailbreaks, prompt injection, and prompt leakage, which is available only in the standard tier.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html
   - id: injection
-    text: Prompt injection uses natural-language instructions that web exploit rules do not detect, so test it separately from AWS WAF coverage.
+    text: Prompt injection hides malicious directions in ordinary language, outside the code patterns inspected by web application firewalls.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/bedrock-integration.html
   - id: condition-key
-    text: The bedrock:GuardrailIdentifier condition key can reject requests that omit or change the required guardrail, but it does not attach a guardrail.
-    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/bedrock-integration.html
+    text: An IAM deny using bedrock:GuardrailIdentifier blocks inference calls unless the caller supplies the approved guardrail; the caller must include it in the request.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions-id.html
   - id: validate
     text: Validate inputs in the application, for example in Lambda, before passing them to a model or agent, and test with adversarial inputs.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/bedrock-integration.html
@@ -24,7 +24,7 @@ cards:
     q: A team assumes AWS WAF covers prompt injection against its Bedrock application. Why is that wrong?
     a: Prompt injection uses natural language that web exploit rules do not detect. Use guardrails and input validation as well.
     trap: true
-    facts: [injection, validate]
+    facts: [injection, attack-types, validate]
   - id: ai-security-governance-021
     q: How can an IAM policy force every Bedrock model invocation to use an approved guardrail?
     a: Use a deny with the bedrock:GuardrailIdentifier condition key, which rejects requests that omit or change the guardrail. It does not attach the guardrail.

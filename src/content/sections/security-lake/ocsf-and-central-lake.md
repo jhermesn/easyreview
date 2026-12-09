@@ -40,7 +40,7 @@ Amazon Security Lake builds a security data lake from many sources and normalize
 
 1. Enable Security Lake and choose the sources and Regions.
 2. Native AWS sources are converted to OCSF automatically.
-3. Custom and third-party sources send OCSF data in Parquet.
+3. Custom sources must send data using OCSF and Apache Parquet.
 4. Data lands in S3 in your account, one bucket per Region, ready for analytics tools.
 
 ### Exam cues

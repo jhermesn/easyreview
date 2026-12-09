@@ -5,19 +5,22 @@ order: 95
 facts:
   - id: purpose
     text: IAM Roles Anywhere lets workloads outside AWS authenticate with X.509 certificates, assume an IAM role and receive temporary credentials.
-    source: https://docs.aws.amazon.com/help-panel/rolesanywhere/latest/console/hp-roles-anywhere.html
+    source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html
   - id: trust-anchor
     text: A trust anchor establishes trust with your certificate authority and references either AWS Private CA or an external CA certificate.
     source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/getting-started.html
   - id: role-trust
     text: The IAM role trust policy must trust the IAM Roles Anywhere service so that workloads outside AWS can assume the role.
-    source: https://docs.aws.amazon.com/help-panel/rolesanywhere/latest/console/hp-roles-anywhere.html
+    source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/getting-started.html
   - id: profile
     text: A profile scopes down what a workload can do with the temporary credentials by applying IAM managed policies.
-    source: https://docs.aws.amazon.com/help-panel/rolesanywhere/latest/console/hp-roles-anywhere.html
+    source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/getting-started.html
   - id: effective
-    text: The effective permissions of a Roles Anywhere session are the intersection of the role's identity-based policies and the profile's session policies, and other policy types such as permissions boundaries and SCPs still apply.
-    source: https://aws.amazon.com/blogs/security/extend-aws-iam-roles-to-workloads-outside-of-aws-with-iam-roles-anywhere/
+    text: Session policies narrow the permissions granted by a role's identity policies; an action must be allowed by both.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  - id: policy-limits
+    text: Applicable permissions boundaries and organization SCPs further restrict identity permissions, and an explicit deny overrides an allow.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
 cards:
   - id: iam-141
     q: On-premises servers need AWS access without long-term access keys, and the company already runs a private PKI. Which service fits?
