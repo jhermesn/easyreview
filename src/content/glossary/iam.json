@@ -357,6 +357,6 @@
     "term": "data event",
     "aliases": [],
     "definition": "A record of an operation performed on or within a resource, such as reading an S3 object.",
-    "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html#logging-data-events-with-cloudtrail"
+    "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
   }
 ]

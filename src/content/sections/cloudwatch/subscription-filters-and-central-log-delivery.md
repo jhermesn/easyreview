@@ -71,7 +71,7 @@ facts:
     source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html
   - id: firehose-kinesis
     text: Data Firehose can use Kinesis Data Streams as a source and deliver to S3.
-    source: https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html
+    source: https://docs.aws.amazon.com/firehose/latest/dev/create-name.html
   - id: opensearch-delivery
     text: CloudWatch Logs can stream log events to OpenSearch through a Lambda subscription delivery
       path.

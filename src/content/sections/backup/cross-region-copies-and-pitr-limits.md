@@ -45,8 +45,9 @@ facts:
     text: Cross-Region Aurora snapshot copies can take hours and RDS can queue copy requests when many are in progress.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-copy-snapshot.html#aurora-copy-snapshot.Limitations
   - id: rds-option-group
-    text: AWS Backup does not transfer a custom RDS option group during cross-Region copy; persistent
-      options require a matching group to exist in the destination.
+    text: AWS Backup does not copy or set an RDS option group in a cross-Region copy, and an existing
+      destination group does not help; if the source group has persistent or permanent options such as
+      TDE, the copy job fails, so use RDS CopyDBSnapshot with a destination option group instead.
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html
 diagrams:
   - id: backup-continuous-copy
@@ -136,6 +137,8 @@ revised:
   - date: 2026-12-03
     note: SQL Server and Oracle database cloud copies require copying back to the local vault for PITR, so the PITR restriction applies to the cloud copy.
     cards: [backup-001]
+  - date: 2026-12-09
+    note: An RDS cross-Region copy by AWS Backup fails when the source option group has persistent or permanent options such as TDE, even if a matching group exists in the destination; use RDS CopyDBSnapshot with a destination option group.
 ---
 
 Cross-Region copies keep AWS Backup recovery points, or saved backups, outside the source Region. A cross-Region or cross-account copy of a continuous backup is a snapshot of the resource, without destination point-in-time recovery (PITR).
@@ -154,7 +157,7 @@ SQL Server and Oracle database continuous backups stay in the backup appliance's
 - If the question says a copied continuous backup must support PITR in another Region, think snapshot limitation, because the copied recovery point has no PITR history.
 - If the question says Aurora needs backups in another Region, think supported AWS Backup snapshot copies, because native cross-Region automated snapshot-and-log replication is unsupported for Aurora clusters.
 - If the question says a remote Aurora recovery point must be fresh, account for copy time and queues, because a newer snapshot is not available until its copy completes.
-- If the question says an RDS copy fails because of persistent database options, think destination option group, because AWS Backup does not transfer a custom option group.
+- If the question says an RDS copy fails because of persistent database options such as TDE, think RDS `CopyDBSnapshot` with an option group in the destination Region, because AWS Backup does not copy or specify an option group and a matching destination group does not prevent the failure.
 
 ### Remember
 
