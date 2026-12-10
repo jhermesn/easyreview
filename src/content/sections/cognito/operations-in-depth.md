@@ -56,8 +56,8 @@
     },
     {
       "id": "issued-tokens",
-      "text": "A successful user pool sign-in yields three tokens: an ID token and an access token, both JSON web tokens, plus a refresh token.",
-      "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html"
+      "text": "A user pool sign-in through the authorization code grant with the openid scope lets the app exchange the returned code for an ID token, an access token and a refresh token; the implicit grant returns no refresh token.",
+      "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html#get-authorize-request-parameters"
     },
     {
       "id": "group-nesting",
@@ -68,8 +68,8 @@
   "cards": [
     {
       "id": "cognito-011",
-      "q": "An Amazon Cognito user pool authenticates an application user successfully. Which tokens does it return?",
-      "a": "An ID token, an access token and a refresh token. The ID and access tokens are JSON web tokens.",
+      "q": "An Amazon Cognito user pool signs a user in through the authorization code grant with the openid scope. Which tokens does the application receive?",
+      "a": "An ID token, an access token and a refresh token, after it exchanges the code at the token endpoint.",
       "facts": [
         "issued-tokens"
       ]

@@ -55,7 +55,7 @@ facts:
     text: "Amazon OpenSearch Service public domains can restrict access through IP-based domain policies; VPC domains use security groups for IP restrictions."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ac.html#ac-types-ip
   - id: vpc-node-interfaces
-    text: "Amazon OpenSearch Service creates an elastic network interface with a private subnet IP address for each data node of a VPC domain."
+    text: "In a VPC domain without dedicated coordinator nodes, Amazon OpenSearch Service creates an elastic network interface with a private subnet IP address for each data node; with dedicated coordinators, the interfaces attach to those nodes instead."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html#vpc-architecture
 diagrams:
   - id: opensearch-log-flow
@@ -112,7 +112,7 @@ cards:
     a: "An IP-based domain access policy. For VPC domains, use security groups for IP restrictions."
     facts: [public-domain-policy]
   - id: opensearch-015
-    q: "How do data nodes in an Amazon OpenSearch Service VPC domain receive private network addresses?"
+    q: "How do data nodes in an Amazon OpenSearch Service VPC domain without dedicated coordinator nodes receive private network addresses?"
     a: "OpenSearch Service creates an elastic network interface for each data node and assigns it a private IP address from the subnet."
     facts: [vpc-node-interfaces]
 ---

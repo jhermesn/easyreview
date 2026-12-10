@@ -56,7 +56,7 @@ facts:
     source: https://docs.aws.amazon.com/athena/latest/ug/managed-results.html
   - id: managed-access
     text: Managed result access requires workgroup permissions for GetQueryResults or the engine's
-      streaming action. DuckDB workgroups, introduced in December 2026, use GetQueryResultStream
+      streaming action. DuckDB workgroups use GetQueryResultStream
       (singular Result); GetQueryResultsStream (plural Results) is unsupported there and is used
       for engine version 3 result streaming.
     source: https://docs.aws.amazon.com/athena/latest/ug/managed-results.html
@@ -107,7 +107,7 @@ facts:
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/query-federation.html
   - id: on-demand
     text: Athena engine version 3 SQL queries use data-scanned pricing or Capacity Reservations.
-      The DuckDB engine preview, introduced in December 2026, charges for compute time per query,
+      The DuckDB engine preview charges for compute time per query,
       billed per millisecond with a 100-millisecond minimum.
     source: https://aws.amazon.com/athena/pricing/
   - id: schema-fields
@@ -262,7 +262,7 @@ Athena runs SQL, the language used to select and aggregate table data, directly 
 3. Authorize Athena API calls, the source data, and catalog resources. Identity and Access Management (IAM) policies govern these permissions. If keys from KMS, AWS's encryption-key service, protect the data, authorize the keys too.
 4. When preparing a derived dataset with CREATE TABLE AS SELECT (CTAS), account for the query output data files it writes to S3 as well as the new table. For a QuickSight dataset, authorize its S3 bucket and grant the QuickSight IAM role KMS Decrypt permission for encrypted files.
 5. Select result storage through a workgroup, the query configuration and access boundary. Use a customer-owned S3 result location or Athena managed results.
-6. Run SQL and choose the engine's pricing model. Engine version 3 offers data-scanned pricing or Capacity Reservations. The DuckDB preview, introduced in December 2026, charges for compute time per query, billed per millisecond with a 100-millisecond minimum.
+6. Run SQL and choose the engine's pricing model. Engine version 3 offers data-scanned pricing or Capacity Reservations. The DuckDB preview charges for compute time per query, billed per millisecond with a 100-millisecond minimum.
 
 | Access boundary | What to authorize |
 |---|---|
@@ -274,7 +274,7 @@ Athena runs SQL, the language used to select and aggregate table data, directly 
 
 Workgroup Override client-side settings enforces its result configuration. A per-query scan limit cancels an oversized query, which still incurs charges. A workgroup-wide scan alert uses CloudWatch and SNS without automatically canceling queries.
 
-Managed query results became available in June 2025. This option needs no customer-owned results bucket and deletes results after 24 hours. Authorize GetQueryResults on the workgroup for paginated retrieval. For streaming, engine version 3 uses GetQueryResultsStream (plural Results); DuckDB workgroups, introduced in December 2026, use GetQueryResultStream (singular Result) and do not support the plural action.
+Managed query results became available in June 2025. This option needs no customer-owned results bucket and deletes results after 24 hours. Authorize GetQueryResults on the workgroup for paginated retrieval. For streaming, engine version 3 uses GetQueryResultsStream (plural Results); DuckDB workgroups use GetQueryResultStream (singular Result) and do not support the plural action.
 
 Federated queries use connectors to read supported sources outside S3 in place. Since April 21, 2026, certain newly created Glue Data Catalog connectors use no Lambda function in your account. Athena data catalog connectors, including custom connectors, still require one. For existing CloudTrail Lake customers, event data store federation uses Glue metadata and Lake Formation access control. CloudTrail Lake closed to new customers on May 31, 2026.
 
