@@ -254,7 +254,8 @@
                 "incident-response/forensic-evidence-and-containment",
                 "reference-architectures/automated-security-remediation",
                 "sns/topics-subscriptions-and-fan-out",
-                "systems-manager/basics"
+                "systems-manager/basics",
+                "reference-architectures/incident-response-and-forensics"
               ]
             }
           ]
@@ -272,7 +273,8 @@
                 "cloudtrail/log-integrity-and-protection",
                 "ebs/snapshots-and-cross-az-recovery",
                 "s3/object-lock",
-                "vpc/flow-logs"
+                "vpc/flow-logs",
+                "reference-architectures/incident-response-and-forensics"
               ]
             },
             {
@@ -285,7 +287,8 @@
                 "cloudtrail/lake",
                 "detective/basics",
                 "detective/finding-investigation",
-                "security-lake/ocsf-and-central-lake"
+                "security-lake/ocsf-and-central-lake",
+                "reference-architectures/incident-response-and-forensics"
               ]
             },
             {
@@ -297,7 +300,8 @@
                 "guardduty/data-sources-and-threat-findings",
                 "security-hub/findings-standards-and-config-dependency",
                 "detective/finding-investigation",
-                "inspector/ami-scanning-and-finding-prioritization"
+                "inspector/ami-scanning-and-finding-prioritization",
+                "reference-architectures/incident-response-and-forensics"
               ]
             },
             {
@@ -311,7 +315,8 @@
                 "backup/vault-lock-and-air-gapped-vaults",
                 "ec2/ami-scope-and-sharing",
                 "iam/credentials-and-mfa",
-                "guardduty/organization-enablement-and-response"
+                "guardduty/organization-enablement-and-response",
+                "reference-architectures/incident-response-and-forensics"
               ]
             },
             {
@@ -322,7 +327,8 @@
                 "detective/basics",
                 "detective/finding-investigation",
                 "detective/operations-in-depth",
-                "cloudtrail/event-history-and-event-types"
+                "cloudtrail/event-history-and-event-types",
+                "reference-architectures/incident-response-and-forensics"
               ]
             }
           ]
@@ -345,7 +351,8 @@
                 "cloudfront/basics",
                 "waf/basics",
                 "shield/basics",
-                "shield/standard-and-advanced-protection"
+                "shield/standard-and-advanced-protection",
+                "reference-architectures/edge-protection"
               ]
             },
             {
@@ -361,7 +368,8 @@
                 "s3/access-points-and-cors",
                 "iot-core/device-connectivity",
                 "shield/response-team-and-proactive-engagement",
-                "api-gateway/endpoint-types-and-throttling"
+                "api-gateway/endpoint-types-and-throttling",
+                "reference-architectures/edge-protection"
               ]
             },
             {
@@ -372,7 +380,8 @@
                 "waf/managed-and-rate-based-rules",
                 "waf/web-acl-scope-and-rule-actions",
                 "cloudfront/cache-behaviors-and-policies",
-                "cloudfront/functions-and-lambda-at-edge"
+                "cloudfront/functions-and-lambda-at-edge",
+                "reference-architectures/edge-protection"
               ]
             },
             {
@@ -383,7 +392,8 @@
                 "security-lake/ocsf-and-central-lake",
                 "waf/operations-in-depth",
                 "firewall-manager/basics",
-                "waf/managed-and-rate-based-rules"
+                "waf/managed-and-rate-based-rules",
+                "reference-architectures/edge-protection"
               ]
             }
           ]
@@ -954,7 +964,8 @@
                 "firewall-manager/organization-policies-and-config-prerequisites",
                 "security-hub/central-configuration-policies",
                 "backup/organization-backup-policies",
-                "reference-architectures/governed-multi-account-landing-zone"
+                "reference-architectures/governed-multi-account-landing-zone",
+                "reference-architectures/edge-protection"
               ]
             },
             {
@@ -1478,6 +1489,29 @@
         "3.2.s7"
       ],
       "section": "reference-architectures/rag-generative-ai-application"
+    },
+    {
+      "title": "Incident response and forensics",
+      "items": [
+        "2.1.s4",
+        "2.2.s1",
+        "2.2.s2",
+        "2.2.s3",
+        "2.2.s4",
+        "2.2.s5"
+      ],
+      "section": "reference-architectures/incident-response-and-forensics"
+    },
+    {
+      "title": "Edge protection",
+      "items": [
+        "3.1.s1",
+        "3.1.s2",
+        "3.1.s3",
+        "3.1.s4",
+        "6.2.s3"
+      ],
+      "section": "reference-architectures/edge-protection"
     }
   ]
 }
