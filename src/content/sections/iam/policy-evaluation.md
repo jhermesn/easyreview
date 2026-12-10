@@ -88,6 +88,12 @@ facts:
   - id: s3-arn-fields
     text: "S3 bucket ARNs leave the Region and owning-account fields empty, as in arn:aws:s3:::example-bucket."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html#arns-paths-wildcards
+  - id: conditional-allow-union
+    text: Allow statements add up, so a narrower or conditional Allow never limits a broader Allow that already applies; an explicit Deny in any applicable policy overrides it.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  - id: date-boundary
+    text: DateGreaterThan and DateLessThan exclude their boundary timestamps, whereas DateGreaterThanEquals and DateLessThanEquals include them.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html
 cards:
   - id: iam-137
     q: "What Resource value is used for an IAM action that cannot be scoped to a specific resource?"
@@ -189,6 +195,15 @@ cards:
     q: "An IAM author writes an Amazon S3 bucket ARN. Should its Region and account ID appear between the service and bucket name?"
     a: "No. Those fields are empty: `arn:aws:s3:::bucket-name`."
     facts: [s3-arn-fields]
+  - id: iam-149
+    q: A role already has a broad Allow policy. If an administrator attaches a second Allow policy restricted to one Region, is access limited to that Region?
+    a: No. Allows combine, so the broader Allow still permits other Regions. Use an explicit Deny with `aws:RequestedRegion` to restrict Regions.
+    trap: true
+    facts: [conditional-allow-union, region-deny]
+  - id: iam-150
+    q: In an IAM date condition, how do DateGreaterThan and DateLessThan treat the exact boundary timestamp compared with DateGreaterThanEquals and DateLessThanEquals?
+    a: "`DateGreaterThan` and `DateLessThan` exclude the boundary timestamp. The `Equals` variants include it."
+    facts: [date-boundary]
 ---
 
 IAM policy evaluation decides whether a request has permission to perform an action on a resource. A principal is the identity making the request. Start with the request's action, resource and context, then find every policy that applies.
@@ -227,6 +242,7 @@ Billing console access also has an account setting. For pages governed by **Acti
 - If the question says `s3:GetObject` is allowed but objects remain inaccessible, think resource ARN matching, because a bucket ARN differs from an object ARN. `s3:ListBucket` targets the bucket; object actions target object paths.
 - If the question says a Region restriction breaks a global service, think `NotAction` exceptions in the `aws:RequestedRegion` deny, because global endpoints can be outside the approved Regions.
 - If the question says developers may launch only approved machine images (AMIs), think image ARN restrictions on `ec2:RunInstances`, because that action supports image resource permissions and conditions such as `ec2:Owner`.
+- If the question says a conditional Allow was added to restrict an existing broad Allow, think explicit Deny, because a separate Allow does not narrow another Allow.
 
 ### Remember
 

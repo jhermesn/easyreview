@@ -45,7 +45,8 @@
         "acm",
         "private-ca",
         "cloudformation",
-        "service-catalog"
+        "service-catalog",
+        "sdks"
       ]
     },
     {
@@ -73,7 +74,9 @@
         "managed-grafana",
         "sns",
         "eventbridge",
-        "route53"
+        "route53",
+        "billing-and-cost-management",
+        "quicksight"
       ]
     },
     {
@@ -111,7 +114,8 @@
         "bedrock",
         "ai-security-governance",
         "sagemaker-ai",
-        "codepipeline"
+        "codepipeline",
+        "ec2-auto-scaling"
       ]
     },
     {
@@ -139,7 +143,9 @@
         "artifact",
         "audit-manager",
         "emr",
-        "fsx-for-lustre"
+        "fsx-for-lustre",
+        "dynamodb",
+        "ses"
       ]
     },
     {

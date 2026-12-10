@@ -69,6 +69,9 @@ facts:
   - id: backup-recovery
     text: A new CloudHSM cluster can be created from a backup containing the required keys.
     source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/backups-using.html
+  - id: cluster-sg
+    text: "CloudHSM creates a cluster security group allowing TCP ports 2223 to 2225 within the group so attached client instances can reach the HSMs."
+    source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/configure-sg.html
 cards:
   - id: cloudhsm-015
     q: A team needs to recover CloudHSM keys in a new cluster. What should it use?
@@ -114,6 +117,10 @@ cards:
     q: "An Oracle database on EC2 must keep its TDE master key in a single-tenant HSM the company controls. What service fits?"
     a: "AWS CloudHSM, which stores the TDE master encryption key."
     facts: [tde]
+  - id: cloudhsm-016
+    q: "An application on an EC2 instance cannot connect to or use keys in an AWS CloudHSM cluster. What two requirements must be met?"
+    a: "Network access via the cluster security group (TCP ports 2223-2225) and valid HSM user credentials.\nHSM users are managed separately from IAM."
+    facts: [cluster-sg, users]
 diagrams:
   - id: cloudhsm-kms-store
     title: KMS CloudHSM key store
@@ -135,7 +142,7 @@ AWS CloudHSM provides dedicated hardware security modules (HSMs), devices that s
 ### How it works
 
 1. Create a cluster in a virtual private cloud (VPC), an isolated virtual network, and add HSMs. CloudHSM synchronizes the HSMs in the cluster.
-2. Create HSM users and keys, then integrate applications using the client software development kits (SDKs). HSM user credentials, not AWS Identity and Access Management (IAM) user credentials, authenticate operations on the HSM. CloudHSM periodically backs up users, keys and policies.
+2. Create HSM users and keys, then attach the cluster security group (which allows TCP ports 2223 to 2225 within the group) to client instances and integrate applications using the client software development kits (SDKs). HSM user credentials, not AWS Identity and Access Management (IAM) user credentials, authenticate operations on the HSM. CloudHSM periodically backs up users, keys and policies.
 3. Optionally connect a KMS CloudHSM key store to a customer-owned cluster. KMS generates non-extractable key material there and sends cryptographic operations to the HSMs.
 
 | Need | Choice |
@@ -150,6 +157,7 @@ AWS CloudHSM provides dedicated hardware security modules (HSMs), devices that s
 - If the question says KMS integration and customer-controlled HSMs, think a CloudHSM key store, because its KMS key material and operations use the customer's cluster.
 - If the question says newly generated keys need durability across zones, think at least three HSMs in different Availability Zones, because AWS recommends that configuration.
 - If the question says recover keys in a new CloudHSM cluster, think a backup containing those keys, because a new cluster can be created from it.
+- If the question says a CloudHSM client instance cannot reach the cluster, think the cluster security group, because it allows TCP ports 2223 to 2225 within the group.
 
 ### Remember
 

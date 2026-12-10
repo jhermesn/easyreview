@@ -48,6 +48,9 @@ facts:
   - id: policy-types
     text: Firewall Manager supports AWS WAF, Shield Advanced, security group, network ACL, Network Firewall and DNS Firewall policies.
     source: https://docs.aws.amazon.com/waf/latest/developerguide/enable-config.html#enable-config
+  - id: security-hub-findings
+    text: Firewall Manager sends AWS WAF and Shield Advanced policy compliance and attack findings to AWS Security Hub CSPM.
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-internal-providers.html
 cards:
   - id: firewall-manager-001
     q: Which service centrally manages AWS WAF, Shield Advanced, security group, network ACL and Network Firewall policies across an organization?
@@ -86,6 +89,10 @@ cards:
     q: In an AWS Firewall Manager DNS Firewall policy, when are first and last rule groups evaluated?
     a: First groups use priorities 1 through 99, before account-managed groups; last groups use priorities 9901 through 10000, after them.
     facts: [dns-priority]
+  - id: firewall-manager-012
+    q: Which AWS Firewall Manager policy types send findings to AWS Security Hub CSPM?
+    a: "AWS WAF and Shield Advanced policies.\nFirewall Manager forwards noncompliant WAF policy findings and Shield Advanced protection or DDoS findings to Security Hub CSPM."
+    facts: [security-hub-findings]
 ---
 AWS Firewall Manager centrally manages security policies across an AWS Organizations organization, so teams do not have to configure every account separately. A policy sets the accounts and resources in scope.
 
@@ -109,6 +116,7 @@ AWS Firewall Manager centrally manages security policies across an AWS Organizat
 - If the question says find noncompliant rules or unused groups, think content audit or usage audit respectively, because they inspect different properties.
 - If the question says centrally manage DNS filtering in multiple VPCs, think DNS Firewall policy, because it manages rule group associations across the organization.
 - If the question says retain existing Network Firewall firewalls under central management, think import existing firewalls, because that model brings them into a policy.
+- If the question says view Firewall Manager WAF or Shield Advanced policy findings centrally, think AWS Security Hub CSPM, because Firewall Manager sends those findings there automatically.
 
 ### Remember
 

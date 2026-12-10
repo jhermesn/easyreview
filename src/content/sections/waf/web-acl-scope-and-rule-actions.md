@@ -84,6 +84,15 @@ facts:
   - id: logical-statements
     text: "Logical rule statements combine or negate nested statements with AND, OR and NOT."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statements-logical.html
+  - id: log-best-effort
+    text: "AWS WAF delivers request logs on a best-effort basis and may drop records under traffic throttling, so logs might not include every request."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-management.html
+  - id: log-fields
+    text: "In AWS WAF request logs, terminatingRuleId names the rule that ended evaluation and action holds the terminating action (allow, block, CAPTCHA or challenge); rules that only counted show up in nonTerminatingMatchingRules."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html#logging-fields
+  - id: waf-cloudwatch-metrics
+    text: "AWS WAF sends web ACL and rule request metrics to Amazon CloudWatch under the AWS/WAFV2 namespace, rather than CloudTrail."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-metrics.html
 cards:
   - id: waf-001
     q: Which resource types can AWS WAF protect with a web ACL?
@@ -167,6 +176,19 @@ cards:
     q: "An AWS WAF rule must block requests that have a particular header value AND come from outside one country. How is that built?"
     a: "Nest a header match statement and a negated geo match statement under a logical AND statement."
     facts: [request-components, logical-statements]
+  - id: waf-031
+    q: "A compliance team expects AWS WAF request logs to guarantee 100% delivery of every HTTP request. Is that guaranteed?"
+    a: "No. AWS WAF log delivery is best effort and may drop records during traffic throttling, because WAF prioritizes application traffic handling."
+    trap: true
+    facts: [log-best-effort]
+  - id: waf-032
+    q: "Which AWS WAF request log fields identify the rule that stopped evaluation and the final action taken?"
+    a: "`terminatingRuleId` names the rule, and `action` records the terminating action (`ALLOW`, `BLOCK`, `CAPTCHA` or `CHALLENGE`). Count matches appear in `nonTerminatingMatchingRules`."
+    facts: [log-fields]
+  - id: waf-033
+    q: "Where does AWS WAF publish request count metrics for allowed, blocked, and counted traffic?"
+    a: "Amazon CloudWatch under the `AWS/WAFV2` namespace, rather than AWS CloudTrail."
+    facts: [waf-cloudwatch-metrics]
 diagrams:
   - id: waf-rule-evaluation
     title: Evaluation when no rule terminates
@@ -225,7 +247,7 @@ AWS WAF filters web requests using a web access control list (web ACL), also cal
 2. Match the scope: create CloudFront WAF resources in `us-east-1`, shown as Global (CloudFront). Regional resources need WAF resources in their own Region. Amplify also requires the Global CloudFront Region.
 3. WAF evaluates rules in ascending numeric priority. A terminating action ends evaluation immediately.
 4. If no rule terminates evaluation, WAF applies the configured default action.
-5. Test in staging and use Count with production traffic before enforcement. Enable logs in CloudWatch Logs, S3 or Data Firehose to inspect requests and rule matches.
+5. Test in staging and use Count with production traffic before enforcement. Enable logs in CloudWatch Logs, S3 or Data Firehose to inspect requests, matched rules (`terminatingRuleId`, `ruleGroupList`) and the resulting `action`. WAF also publishes request metrics to CloudWatch under `AWS/WAFV2`.
 
 | Action | Effect on evaluation |
 |---|---|
@@ -242,7 +264,8 @@ For an ALB origin behind CloudFront, an origin is the backend serving CloudFront
 
 - If the question says Count metrics miss requests accepted by an earlier Allow rule, think priority order, because Allow ends evaluation before Count can run.
 - If the question says protect CloudFront with a Regional ACL, think a global ACL created in `us-east-1`, because a Regional ACL has the wrong scope.
-- If the question says audit matching web requests centrally, think WAF logging, because logs can go to CloudWatch Logs, S3 or Firehose.
+- If the question says audit matching web requests centrally, think WAF logging, because logs can go to CloudWatch Logs, S3 or Firehose and record `terminatingRuleId` and `action`.
+- If the question says monitor allowed or blocked WAF request counts, think CloudWatch metrics (`AWS/WAFV2`), because WAF publishes request metrics to CloudWatch rather than CloudTrail.
 - If the question says rotate an origin validation secret, think both CloudFront and the ALB WAF rule, because the sent and accepted values must stay aligned.
 - If the question says block countries or SQL injection, think AWS WAF, because it has geo match and SQL injection rule statements.
 
@@ -252,7 +275,8 @@ For an ALB origin behind CloudFront, an origin is the backend serving CloudFront
 - Each resource has at most one web ACL.
 - Allow and Block stop evaluation. Count continues.
 - CAPTCHA and Challenge depend on token validity.
-- WAF logs can go to CloudWatch Logs, S3 or Data Firehose.
+- WAF logs can go to CloudWatch Logs, S3 or Data Firehose; delivery is best effort and may drop records under throttling.
+- WAF publishes request metrics to CloudWatch (`AWS/WAFV2`), not CloudTrail.
 - Examples of inspectable parts: method, headers, cookies, URI path, query string, body. AND, OR and NOT combine statements.
 
 > **Trap:** Count does not guarantee that a request reaches the application. A later rule or the default action can still block it.

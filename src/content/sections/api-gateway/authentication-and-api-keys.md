@@ -65,6 +65,15 @@ facts:
   - id: sigv4a-date
     text: API Gateway added SigV4a support for REST APIs in August 2025.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html
+  - id: resource-source-ip
+    text: "For public REST APIs, an API Gateway resource policy can use the aws:SourceIp condition key to allow or deny requests by client IP range."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-resource-policies-examples.html
+  - id: resource-vpc-source-ip
+    text: "For a private REST API called through an interface VPC endpoint, aws:VpcSourceIp evaluates the original client IP address rather than aws:SourceIp."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-resource-policies-examples.html
+  - id: http-lambda-authorizer
+    text: "An HTTP API Lambda authorizer evaluates the caller's identity source and returns an allow or deny decision before API Gateway invokes the backend integration."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html
 cards:
   - id: api-gateway-003
     q: Which API Gateway features authenticate or authorize callers, and what do API keys do?
@@ -120,6 +129,20 @@ cards:
     facts:
       - plans
       - best-effort
+  - id: api-gateway-058
+    q: "A private API Gateway REST API resource policy uses aws:SourceIp to restrict access by client IP, but requests from allowed VPC instances fail. Which condition key should it use instead?"
+    a: "Use **aws:VpcSourceIp** for private APIs reached through an interface VPC endpoint.\nReserve `aws:SourceIp` for public Regional or edge-optimized APIs."
+    trap: true
+    facts:
+      - resource
+      - resource-source-ip
+      - resource-vpc-source-ip
+  - id: api-gateway-059
+    q: "How does an API Gateway HTTP API Lambda authorizer control access to a route?"
+    a: "API Gateway runs the Lambda authorizer first using the configured identity source.\nOnly when the authorizer returns an allow decision does API Gateway invoke the backend integration."
+    facts:
+      - http
+      - http-lambda-authorizer
 ---
 API Gateway access controls decide who may invoke an API. Authentication checks a caller's identity; authorization checks which calls that identity may make. API keys identify clients for usage measurement and throttling targets.
 
@@ -127,8 +150,8 @@ API Gateway access controls decide who may invoke an API. Authentication checks 
 
 1. Choose an access mechanism for the API type and its callers.
 2. For a REST API using IAM, set `AWS_IAM` on the method. Give the caller `execute-api:Invoke` and require a signed request.
-3. Use a Lambda authorizer for custom access decisions or a Cognito user pool authorizer for REST API users. HTTP APIs also support JWT authorizers, which validate a JSON Web Token, a signed token containing identity claims.
-4. Separately associate client API keys and deployed stages with a usage plan when you need per-client request targets and quotas.
+3. Use a Lambda authorizer for custom access decisions or a Cognito user pool authorizer for REST API users. On HTTP APIs, a Lambda authorizer evaluates the request's identity source and returns an authorization decision before API Gateway invokes the integration; HTTP APIs also support JWT authorizers, which validate a JSON Web Token, a signed token containing identity claims.
+4. Separately associate client API keys and deployed stages with a usage plan when you need per-client request targets and quotas. For REST API IP filtering in a resource policy, use `aws:SourceIp` for public endpoints and `aws:VpcSourceIp` for private APIs called through a VPC endpoint.
 
 | Control | API type | Purpose |
 |---|---|---|
@@ -143,6 +166,7 @@ API Gateway access controls decide who may invoke an API. Authentication checks 
 - If the question says an AWS workload should invoke an API with its role credentials, think IAM authorization and signed requests, because invocation permission belongs to the caller's AWS identity.
 - If the question says an HTTP API must accept identity-provider tokens and require a permission scope, think a JWT authorizer with route scopes, because token validation and scope checks happen before integration.
 - If the question says measure usage per customer, think API keys and usage plans, because a key identifies the client's traffic across stages in that plan.
+- If the question says filter REST API callers by public IP range, think a resource policy with `aws:SourceIp`; for a private API through a VPC endpoint, think `aws:VpcSourceIp`, because the VPC endpoint masks the original source IP.
 
 ### Remember
 

@@ -60,7 +60,31 @@ facts:
   - id: old-agent
     text: "The deprecated CloudWatch Logs agent can send log files to CloudWatch Logs but does not support IMDSv2; use the unified CloudWatch agent for IMDSv2."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/QuickStartEC2Instance.html
+  - id: agent-log-flush
+    text: The CloudWatch agent holds logs in memory before sending them; its default log flush interval is 5 seconds.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Configuration-File-Logssection
+  - id: agent-network-access
+    text: The CloudWatch agent needs HTTPS access to the AWS endpoints for the data it publishes.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/prerequisites.html#CloudWatch-Agent-network-requirements
+  - id: agent-network-routes
+    text: The CloudWatch agent can reach service endpoints through an internet gateway, NAT gateway, interface VPC endpoint, or proxy.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/prerequisites.html#CloudWatch-Agent-network-requirements
+  - id: agent-linux-file-access
+    text: A non-root CloudWatch agent user on Linux needs read permission on collected log files and execute permission on every directory in their paths.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-common-scenarios.html#CloudWatch-Agent-run-as-user
 cards:
+  - id: cloudwatch-136
+    q: A CloudWatch agent on Linux runs as a non-root user but cannot collect a log file. Which filesystem permissions should be checked?
+    a: Grant the agent user read permission on the file and execute permission on every directory in its path.
+    facts: [agent-linux-file-access]
+  - id: cloudwatch-137
+    q: A CloudWatch agent has publishing permissions but cannot reach its service endpoints. What else does it need?
+    a: HTTPS connectivity to the endpoints used for its data, through a suitable gateway, VPC endpoint, or proxy.
+    facts: [agent-network-access, agent-network-routes]
+  - id: cloudwatch-138
+    q: What is the default CloudWatch agent log flush interval?
+    a: Five seconds. The agent holds logs in memory before sending them.
+    facts: [agent-log-flush]
   - id: cloudwatch-005
     q: An EC2 application needs memory use, disk space use, and application log files in CloudWatch.
       What should operators install?
@@ -131,6 +155,8 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 
 ### Exam cues
 
+- If the question says a non-root Linux agent cannot read logs, think file and directory permissions, because the user must read the files and traverse their paths.
+- If the question says the CloudWatch agent cannot send data, think endpoint connectivity as well as IAM permissions, because publishing needs HTTPS access through a route such as an internet gateway, NAT gateway, interface VPC endpoint, or proxy.
 - If the question says scale an Auto Scaling group on memory, think CloudWatch agent aggregation by AutoScalingGroupName, because the group needs a shared memory metric.
 - If the question says IMDSv2 and log collection, think the unified CloudWatch agent, because the deprecated Logs agent does not support IMDSv2.
 - If the question says instance store disk reads are missing, think the instance storage configuration, because the metric can be absent or zero without instance store volumes.
@@ -140,6 +166,7 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 
 ### Remember
 
+- The agent's default log flush interval is 5 seconds.
 - Traditional agent metrics use `CWAgent` by default and incur custom metric charges.
 - EMF publishing needs `logs:PutLogEvents`, without `cloudwatch:PutMetricData`.
 - Cardinality means the number of distinct dimension combinations. Each EMF combination creates a custom metric.

@@ -51,6 +51,9 @@ facts:
   - id: ec2-key-pair
     text: An EC2 key pair helps authenticate connections to an EC2 instance.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+  - id: deactivate-exposed-key
+    text: A deactivated IAM user access key can no longer be used in API calls, and an administrator can activate it again later.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html#admin-deactivate-access-key
 cards:
   - id: iam-135
     q: "When do changed IAM password length and character requirements affect existing user passwords?"
@@ -106,6 +109,10 @@ cards:
     q: "How many MFA devices can an AWS root user or IAM user register, and how many are needed to sign in?"
     a: "Up to eight devices can be registered; one is needed to sign in."
     facts: [eight-devices]
+  - id: iam-157
+    q: An IAM user access key is found in a public repository. What is the immediate step to stop further use while investigating?
+    a: Deactivate the access key. An inactive key can't be used in API calls, and unlike a deleted key it can be activated again if the investigation needs it.
+    facts: [deactivate-exposed-key]
 
 revised:
   - date: 2026-11-23
@@ -138,6 +145,7 @@ Credentials prove who is calling AWS. People sign in to the console with passwor
 - If the question says one sign-in for many accounts, think IAM Identity Center.
 - If the question says connect to CodeCommit over SSH, think an SSH public key associated with the IAM user, because CodeCommit uses the matching key pair for authentication.
 - If the question says connect to an EC2 instance, think an EC2 key pair, because AWS access keys instead sign API requests.
+- If the question says an IAM access key was exposed, think deactivating the key first, because an inactive key can't make API calls and can still be reactivated, while deletion can't be undone.
 
 ### Remember
 

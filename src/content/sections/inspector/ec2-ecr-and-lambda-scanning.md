@@ -15,6 +15,9 @@ facts:
   - id: lambda-types
     text: Lambda standard scanning checks dependencies in functions and layers; optional Lambda code scanning checks custom code and requires standard scanning.
     source: https://docs.aws.amazon.com/inspector/latest/user/scanning-lambda.html
+  - id: network-reachability
+    text: "Amazon Inspector network reachability findings identify EC2 instances with TCP or UDP ports exposed from VPC edges, scanning every 12 hours."
+    source: https://docs.aws.amazon.com/inspector/latest/user/findings-types.html
 cards:
   - id: inspector-001
     q: Which AWS service finds vulnerable packages in EC2 instances, private ECR images, and Lambda functions?
@@ -34,27 +37,38 @@ cards:
     a: Lambda code scanning. Standard scanning checks dependencies; code scanning checks custom application code.
     facts:
       - lambda-types
+  - id: inspector-013
+    q: "How does Amazon Inspector detect exposed TCP or UDP paths to EC2 instances, and how often does that scan run?"
+    a: "Network reachability findings report TCP and UDP ports reachable from VPC edges for EC2 instances.\nInspector runs network reachability scans every 12 hours."
+    facts:
+      - purpose
+      - network-reachability
 ---
 
 Amazon Inspector finds vulnerable software and unintended network exposure. A finding is a report of a detected issue. A CVE, or Common Vulnerabilities and Exposures entry, identifies a publicly known vulnerability.
 
 ### How it works
 
-1. For private ECR images, use enhanced scanning and choose scan on push or continuous scanning. Continuous scans respond to relevant new CVEs while images remain eligible.
-2. For Lambda, scan dependencies in functions and layers. Add code scanning to inspect custom application code.
+1. For EC2 instances, network reachability scans run every 12 hours and report TCP or UDP ports reachable from VPC edges.
+2. For private ECR images, use enhanced scanning and choose scan on push or continuous scanning. Continuous scans respond to relevant new CVEs while images remain eligible.
+3. For Lambda, scan dependencies in functions and layers. Add code scanning to inspect custom application code.
 
 | Workload | Scan method | Selection cue |
 |---|---|---|
+| EC2 instance | Network reachability | Exposed TCP or UDP paths from VPC edges |
 | Private ECR image | Enhanced scanning | Operating system and language packages |
 | Lambda function | Standard plus optional code scanning | Dependencies plus custom code |
 
 ### Exam cues
+
+- If the question says identify EC2 instances with exposed TCP or UDP ports from VPC edges, think Inspector network reachability findings, because they scan network paths every 12 hours.
 
 - If the question says container images need rescanning for new CVEs, think ECR enhanced continuous scanning, because it reassesses eligible images.
 - If the question says Lambda dependencies are covered but custom code is not, think Lambda code scanning, because standard scanning covers dependencies.
 
 ### Remember
 
+- EC2 network reachability scans run every 12 hours.
 - ECR enhanced scanning offers scan on push and continuous scanning.
 - Lambda code scanning requires standard scanning.
 

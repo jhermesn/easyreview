@@ -21,6 +21,18 @@ facts:
   - id: afo-accounts
     text: The Orchestrator is deployed with CloudFormation templates across workload accounts, a security account that captures memory and artifacts, and a forensic account where the evidence is analyzed.
     source: https://aws.amazon.com/blogs/publicsector/cloud-incident-response-at-unsw-with-digital-forensics-powered-by-aws/
+  - id: revoke-role-sessions
+    text: "Revoking IAM role sessions attaches an inline deny policy using aws:TokenIssueTime to block temporary credentials issued before the cutoff while allowing newer sessions; policy propagation is not instantaneous."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
+  - id: quarantine-policy
+    text: AWS attaches the AWSCompromisedKeyQuarantineV2 managed policy to an IAM user whose credentials appear exposed. It denies certain actions, and AWS says to keep it attached and follow the Support case opened for the event.
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCompromisedKeyQuarantineV2.html
+  - id: isolation-vpc-relaunch
+    text: Moving an EC2 instance to another subnet or VPC means creating an AMI of it and launching a new instance from that AMI in the target; the AWSSupport-CopyEC2Instance runbook automates this for EBS-backed instances.
+    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-copyec2instance.html#automation-awssupport-copyec2instance
+  - id: suspect-termination-protection
+    text: Turning on termination protection for a suspect EC2 instance stops anyone from terminating it through the console or API while the investigation runs; Auto Scaling can still terminate it.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingDisableAPITermination.html#Using_ChangingDisableAPITermination
 cards:
   - id: incident-response-001
     q: An EC2 instance is suspected of being compromised. Which evidence must be captured before the instance is stopped?
@@ -39,6 +51,24 @@ cards:
     q: Why should forensic snapshots of a compromised instance be taken as soon as possible after the incident?
     a: Delays let data change or disappear, which can make the evidence unusable.
     facts: [snapshot-timing]
+  - id: incident-response-005
+    q: Temporary credentials for an IAM role are suspected of compromise before they expire. How can you block existing sessions without blocking newly assumed ones?
+    a: "Use IAM Revoke sessions on the role.\n- AWS attaches an inline deny policy conditioned on aws:TokenIssueTime before the cutoff.\n- Sessions issued after the cutoff are unaffected once the policy propagates."
+    facts: [revoke-role-sessions]
+  - id: incident-response-006
+    q: An IAM user has the AWSCompromisedKeyQuarantineV2 managed policy attached. What does this indicate and what should you do first?
+    a: "AWS found the user's credentials exposed and denied certain actions.\n- Keep the policy attached and follow the instructions in the AWS Support case opened for the event."
+    trap: true
+    facts: [quarantine-policy]
+  - id: incident-response-007
+    q: Can a compromised EC2 instance be moved as it is into an isolation VPC for containment?
+    a: "No. A new instance has to be launched in the target VPC from an AMI of the original.\n- To contain it in place, swap its security groups for an isolation security group."
+    trap: true
+    facts: [isolation-vpc-relaunch, isolate-sg]
+  - id: incident-response-009
+    q: During an investigation, a compromised EC2 instance must not be terminated by mistake through the console or API. What setting helps?
+    a: Turn on EC2 termination protection (DisableApiTermination). It blocks console and API termination, but Auto Scaling can still terminate the instance.
+    facts: [suspect-termination-protection]
 ---
 Incident response on AWS means containing the resource, preserving evidence and finding the cause, in that order, without destroying what you need. Mental model: quarantine, then copy, then analyze elsewhere.
 
@@ -55,6 +85,9 @@ Incident response on AWS means containing the resource, preserving evidence and 
 - If the question says preserve evidence, think memory dump and snapshots before termination.
 - If the question says automate forensics at scale, think Automated Forensics Orchestrator.
 - If the question says contain without losing evidence, think isolation security group, not stop or terminate.
+- If the question says revoke compromised temporary role credentials, think IAM Revoke sessions, because it denies tokens issued before the cutoff while allowing newer sessions once propagated.
+- If the question says AWSCompromisedKeyQuarantineV2 is attached, think exposed credentials, because AWS applies it and its Support case says what to do; don't remove it.
+- If the question says move a compromised instance to an isolation VPC, think an AMI and a new instance in that VPC, or an isolation security group in place, because an instance can't change VPCs.
 
 ### Remember
 

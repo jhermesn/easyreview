@@ -39,7 +39,14 @@ facts:
   - id: private-ingestion
     text: "An interface VPC endpoint powered by AWS PrivateLink lets resources in a VPC send logs to CloudWatch Logs over private IP addresses."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch-logs-and-interface-VPC.html
+  - id: retention-2192
+    text: CloudWatch Logs supports a log group retention setting of 2,192 days.
+    source: https://docs.aws.amazon.com/cli/latest/reference/logs/put-retention-policy.html
 cards:
+  - id: cloudwatch-139
+    q: Can a CloudWatch Logs log group use a retention setting of 2,192 days?
+    a: Yes. It is one of the supported retention settings.
+    facts: [retention-2192]
   - id: cloudwatch-057
     q: What is the difference between a CloudWatch Logs log stream and a log group?
     a: A stream holds events from one source. A group shares retention, monitoring and access settings across its streams. A group has no limit on its number of streams.
@@ -100,6 +107,7 @@ CloudWatch Logs stores timestamped events from applications and infrastructure. 
 
 ### Remember
 
+- A supported log group retention setting is 2,192 days.
 - Default retention: indefinite. Streams per group: no limit.
 - An applicable account-level policy overrides the group's own retention setting.
 - Among overlapping account policies, the longest retention wins; NEVER_EXPIRE is longest.

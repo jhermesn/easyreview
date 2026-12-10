@@ -51,6 +51,18 @@ facts:
   - id: mysql-replica-upgrade
     text: "For a reduced-downtime RDS MySQL upgrade, upgrade a read replica, suspend source writes, promote the replica and redirect writes."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.MySQL.ReducedDowntime.html
+  - id: aurora-mysql-tls
+    text: "To require TLS connections for Aurora MySQL, set require_secure_transport to ON in the DB cluster parameter group."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Security.html
+  - id: aurora-pg-tls
+    text: "To require TLS connections for Aurora PostgreSQL, set rds.force_ssl to 1 in the DB cluster parameter group."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Security.html
+  - id: share-manual-only
+    text: "Automated RDS snapshots cannot be shared directly; copy an automated snapshot to a manual snapshot before sharing it."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ShareSnapshot.html
+  - id: copy-shared-encrypted
+    text: "In the receiving account, copy a shared encrypted RDS snapshot before restoring it; re-encrypting the copy with a destination-account KMS key removes dependence on the source account's key."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/share-encrypted-snapshot.html
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
@@ -107,6 +119,14 @@ cards:
     q: "How can a team reduce downtime during an RDS for MySQL major version upgrade?"
     a: "Upgrade a read replica, suspend source writes at cutover, promote it and redirect writes."
     facts: [mysql-replica-upgrade]
+  - id: rds-123
+    q: "Which cluster parameter group settings enforce TLS connections for Aurora MySQL and Aurora PostgreSQL?"
+    a: "Set `require_secure_transport` to `ON` for Aurora MySQL, and set `rds.force_ssl` to `1` for Aurora PostgreSQL, in the DB cluster parameter group."
+    facts: [aurora-mysql-tls, aurora-pg-tls]
+  - id: rds-124
+    q: "A team needs to share an encrypted automated RDS snapshot with another AWS account so the target account can restore it without relying on the source KMS key. What steps are required?"
+    a: "Copy the automated snapshot to a manual snapshot encrypted with a shared customer managed KMS key, share it with the target account, then copy it in the target account using a destination KMS key before restoring."
+    facts: [share-manual-only, share-cmk, copy-shared-encrypted]
 ---
 RDS security includes encryption at rest and SSL/TLS encryption for connections. Maintenance behavior on Multi-AZ is another common exam topic.
 
@@ -127,11 +147,15 @@ RDS security includes encryption at rest and SSL/TLS encryption for connections.
 - If the question says reduce downtime for an RDS MySQL major upgrade, think an upgraded read replica and a controlled promotion, because writes must stop at cutover.
 - If the question says encrypt an existing unencrypted RDS database, think encrypted snapshot copy and restore.
 - If the question says share an encrypted snapshot across accounts, think a customer managed key.
+- If the question says share an automated RDS snapshot or restore a shared encrypted snapshot, think copy automated to manual first, then copy the shared snapshot in the receiving account with a destination KMS key before restoring.
 - If the question says encrypt connections to an RDS database, think SSL/TLS.
+- If the question says enforce TLS on Aurora MySQL or Aurora PostgreSQL, think `require_secure_transport` set to `ON` for Aurora MySQL and `rds.force_ssl` set to `1` for Aurora PostgreSQL in the DB cluster parameter group.
 
 ### Remember
 
 - Encryption at rest is set at creation; the KMS key can't change later.
 - Default-key snapshots can't be shared; encrypted snapshots can't be public.
+- Automated snapshots cannot be shared directly; copy to a manual snapshot first.
+- Aurora TLS enforcement uses the DB cluster parameter group: `require_secure_transport = ON` (Aurora MySQL), `rds.force_ssl = 1` (Aurora PostgreSQL).
 
 > **Trap:** Multi-AZ protects against OS patching and instance failure, not engine upgrades. An engine version upgrade still causes downtime.

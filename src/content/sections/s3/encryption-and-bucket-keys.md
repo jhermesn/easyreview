@@ -105,6 +105,9 @@ facts:
   - id: client-wrapping-key
     text: "The Amazon S3 Encryption Client supports wrapping keys including AWS KMS keys and raw AES or RSA keys, subject to client language support."
     source: https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/concepts.html
+  - id: client-unique-data-key
+    text: "The Amazon S3 Encryption Client generates a unique symmetric data key locally to encrypt each object before upload."
+    source: https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/concepts.html
   - id: sse-s3-header
     text: "An S3 upload can explicitly request SSE-S3 with the x-amz-server-side-encryption header set to AES256."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-encryption.html
@@ -192,6 +195,10 @@ cards:
     q: "Which wrapping keys can the Amazon S3 Encryption Client use?"
     a: "AWS KMS keys or raw AES or RSA keys, subject to client language support."
     facts: [client-wrapping-key]
+  - id: s3-243
+    q: "How does the Amazon S3 Encryption Client encrypt each object before uploading it to Amazon S3?"
+    a: "It generates a unique symmetric data key locally per object, encrypts the data, and wraps that data key with the configured wrapping key."
+    facts: [client-unique-data-key, client-wrapping-key]
   - id: s3-226
     q: "Which request header value explicitly selects SSE-S3 for an Amazon S3 upload?"
     a: "Set x-amz-server-side-encryption to AES256."
@@ -232,7 +239,7 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 - If the question says uploads fail despite default SSE-S3 encryption, think a policy requiring the explicit header, because a request without it is denied.
 - If the question says an S3 request supplies its own encryption key, think SSE-C customer algorithm, key and key MD5 headers.
 - If the question says explicitly request SSE-S3 on upload, think the encryption header with AES256, because that value selects SSE-S3.
-- If the question says encrypt before sending to S3 with a local key or KMS key, think the S3 Encryption Client, because it supports both types with language-specific limitations.
+- If the question says encrypt before sending to S3 with a local key or KMS key, think the S3 Encryption Client, because it generates a unique data key per object and wraps it with either key type.
 - If the question says S3 KMS request costs are high, think Bucket Keys, because a short-lived bucket-level key reduces calls to KMS.
 - If the question says S3 uploads must explicitly request KMS encryption, think a bucket-policy deny for a missing or different encryption header, because a default is overridable.
 - If the question says S3 encrypted objects must be shared across accounts, think a customer managed KMS key, because the AWS managed S3 key cannot support that sharing.

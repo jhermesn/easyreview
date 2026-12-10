@@ -36,6 +36,9 @@ facts:
   - id: private-ip-vpn
     text: "Private IP Site-to-Site VPN runs IPsec over Direct Connect without public IP addresses, encrypting traffic between on premises and AWS."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html
+  - id: dx-vpn-consistency
+    text: Combining Site-to-Site VPN with Direct Connect delivers lower latency and a more consistent network experience than an internet-based VPN connection.
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect-site-to-site-vpn.html
 cards:
   - id: direct-connect-001
     q: A company uses AWS Direct Connect and requires encryption in transit. What options should it consider?
@@ -68,6 +71,12 @@ cards:
     q: "A regulated company needs IPsec encryption over its Direct Connect link without exposing any public IP addresses. Which option fits?"
     a: "**Private IP Site-to-Site VPN** over Direct Connect. It encrypts the traffic without public tunnel addresses."
     facts: [private-ip-vpn]
+  - id: direct-connect-022
+    q: A company requires IPsec-encrypted hybrid connectivity with lower latency and a more consistent network experience than internet-based VPNs. Which design fits?
+    a: Run AWS Site-to-Site VPN over AWS Direct Connect. Direct Connect provides consistent, low-latency transport while IPsec provides end-to-end encryption.
+    facts:
+      - dx-vpn
+      - dx-vpn-consistency
 diagrams:
   - id: direct-connect-vpn-flow
     title: IPsec VPN over Direct Connect
@@ -101,6 +110,7 @@ Direct Connect encryption builds on its private network connection. A private pa
 - If the question says traffic must remain encrypted when MACsec negotiation fails, think `must_encrypt`, because `should_encrypt` can fall back to cleartext.
 - If the question says IPsec without public IP addresses, think private IP Site-to-Site VPN over Direct Connect, because it encrypts traffic without public tunnel addresses.
 - If the question says prefer one private interface as active and another as passive, think local preference BGP communities, because AWS recommends them for active and passive paths.
+- If the question says encrypted hybrid connectivity with lower latency and more consistent performance than internet VPN, think Site-to-Site VPN over Direct Connect, because Direct Connect avoids public internet variability.
 
 ### Remember
 

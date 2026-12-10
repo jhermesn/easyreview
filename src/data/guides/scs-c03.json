@@ -61,7 +61,9 @@
                 "cloudwatch/dashboards",
                 "cloudtrail/api-event-alerts",
                 "cloudtrail/insights",
-                "security-lake/ocsf-and-central-lake"
+                "security-lake/ocsf-and-central-lake",
+                "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "quicksight/basics"
               ]
             },
             {
@@ -107,7 +109,8 @@
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/log-groups-and-retention",
                 "cloudwatch/subscription-filters-and-central-log-delivery",
-                "reference-architectures/centralized-observability"
+                "reference-architectures/centralized-observability",
+                "cloudwatch/operations-in-depth"
               ]
             },
             {
@@ -249,7 +252,8 @@
                 "security-hub/automation-rules-and-custom-actions",
                 "application-recovery-controller/zonal-shift",
                 "incident-response/forensic-evidence-and-containment",
-                "reference-architectures/automated-security-remediation"
+                "reference-architectures/automated-security-remediation",
+                "sns/topics-subscriptions-and-fan-out"
               ]
             }
           ]
@@ -355,7 +359,8 @@
                 "waf/managed-and-rate-based-rules",
                 "s3/access-points-and-cors",
                 "iot-core/device-connectivity",
-                "shield/response-team-and-proactive-engagement"
+                "shield/response-team-and-proactive-engagement",
+                "api-gateway/endpoint-types-and-throttling"
               ]
             },
             {
@@ -396,7 +401,8 @@
                 "ec2-image-builder/build-and-test-workflows",
                 "ecr/image-scanning",
                 "ec2/ami-scope-and-sharing",
-                "reference-architectures/golden-image-pipeline"
+                "reference-architectures/golden-image-pipeline",
+                "ec2-auto-scaling/groups-launch-templates-and-az-balance"
               ]
             },
             {
@@ -408,7 +414,8 @@
                 "iam/passrole-and-service-linked-roles",
                 "lambda/execution-roles-and-resource-policies",
                 "ecs/task-and-execution-roles",
-                "eks/pod-identity"
+                "eks/pod-identity",
+                "ec2-auto-scaling/launch-failure-troubleshooting"
               ]
             },
             {
@@ -432,7 +439,8 @@
                 "systems-manager/maintenance-windows",
                 "systems-manager/quick-setup-patch-policies",
                 "inspector/ami-scanning-and-finding-prioritization",
-                "reference-architectures/golden-image-pipeline"
+                "reference-architectures/golden-image-pipeline",
+                "ec2-auto-scaling/instance-refresh"
               ]
             },
             {
@@ -488,7 +496,8 @@
                 "network-firewall/stateful-domain-and-suricata-rules",
                 "network-firewall/firewall-endpoints-and-routing",
                 "route53/resolver-dns-firewall",
-                "firewall-manager/basics"
+                "firewall-manager/basics",
+                "vpc/operations-in-depth"
               ]
             },
             {
@@ -502,7 +511,9 @@
                 "direct-connect/private-connectivity-and-encryption",
                 "transit-gateway/basics",
                 "client-vpn/remote-user-connectivity",
-                "reference-architectures/hybrid-network-hub"
+                "reference-architectures/hybrid-network-hub",
+                "route53/resolver-endpoints-and-rules",
+                "site-to-site-vpn/vpn-cloudhub"
               ]
             },
             {
@@ -587,7 +598,8 @@
                 "cloudtrail/event-history-and-event-types",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "directory-service/managed-ad-ad-connector-and-simple-ad",
-                "cognito/user-pools-and-identity-pools"
+                "cognito/user-pools-and-identity-pools",
+                "sdks/credential-providers-pagination-and-retries"
               ]
             }
           ]
@@ -607,7 +619,9 @@
                 "iam/external-id-and-mfa-conditions",
                 "iam/identities-roles-and-instance-profiles",
                 "iam/resource-policy-principal-edge-cases",
-                "reference-architectures/secure-multi-account-access"
+                "reference-architectures/secure-multi-account-access",
+                "s3/public-access-and-object-ownership",
+                "efs/operations-in-depth"
               ]
             },
             {
@@ -627,7 +641,8 @@
                 "iam/policy-evaluation",
                 "iam/users-groups-and-policies",
                 "iam/more-essentials",
-                "iam/access-analyzer"
+                "iam/access-analyzer",
+                "iam/operations-in-depth"
               ]
             },
             {
@@ -671,7 +686,9 @@
                 "acm/basics",
                 "acm/public-certificates-and-domain-validation",
                 "acm/renewal-imports-and-exports",
-                "kms/encryption-at-rest-and-in-transit"
+                "kms/encryption-at-rest-and-in-transit",
+                "ses/transport-security",
+                "elastic-load-balancing/load-balancer-types"
               ]
             },
             {
@@ -741,7 +758,8 @@
                 "efs/basics",
                 "ebs/snapshot-lifecycle-management",
                 "cloudwatch/log-groups-and-retention",
-                "fsx-for-lustre/parallel-storage-and-s3-integration"
+                "fsx-for-lustre/parallel-storage-and-s3-integration",
+                "dynamodb/time-to-live"
               ]
             },
             {
@@ -756,7 +774,8 @@
                 "ebs/snapshot-lifecycle-management",
                 "s3/replication",
                 "datasync/basics",
-                "efs/replication-and-failover"
+                "efs/replication-and-failover",
+                "dynamodb/backups-and-point-in-time-recovery"
               ]
             }
           ]
@@ -864,7 +883,8 @@
                 "organizations/service-control-policies",
                 "organizations/resource-control-policies",
                 "organizations/declarative-policies",
-                "reference-architectures/governed-multi-account-landing-zone"
+                "reference-architectures/governed-multi-account-landing-zone",
+                "organizations/operations-in-depth"
               ]
             },
             {
@@ -904,7 +924,9 @@
                 "cloudformation/stackset-permissions-and-targeting",
                 "cloudformation/stackset-rollout-and-recovery",
                 "cloudformation/hooks",
-                "cloudformation/service-roles-and-capabilities"
+                "cloudformation/service-roles-and-capabilities",
+                "cloudformation/drift-detection-and-remediation",
+                "cloudformation/dynamic-references"
               ]
             },
             {
@@ -913,7 +935,8 @@
               "text": "Use tags to organize AWS resources into groups for management (for example, by grouping by department, cost center, environment).",
               "sections": [
                 "cloudformation/stack-tags",
-                "iam/rbac-and-abac"
+                "iam/rbac-and-abac",
+                "service-catalog/template-constraints-and-tagoptions"
               ]
             },
             {
@@ -936,7 +959,8 @@
                 "resource-access-manager/basics",
                 "resource-access-manager/resource-sharing-and-invitations",
                 "service-catalog/basics",
-                "service-catalog/portfolio-sharing-and-local-access"
+                "service-catalog/portfolio-sharing-and-local-access",
+                "service-catalog/launch-constraints"
               ]
             }
           ]

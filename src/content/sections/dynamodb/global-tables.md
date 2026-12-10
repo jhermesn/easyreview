@@ -63,6 +63,16 @@
       "id": "cli-mrec-example",
       "text": "The DynamoDB CLI MREC tutorial creates a table with Streams enabled, then adds a replica.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html"
+    },
+    {
+      "id": "dynamodb-encryption-signing",
+      "text": "The AWS Database Encryption SDK for DynamoDB encrypts chosen attribute values on the client and computes a signature over selected attributes to protect item integrity.",
+      "source": "https://docs.aws.amazon.com/database-encryption-sdk/latest/devguide/dynamodb-encryption-client.html"
+    },
+    {
+      "id": "aws-encryption-sdk-signing",
+      "text": "The AWS Encryption SDK provides client-side authenticated encryption and optional digital signatures for encrypted messages.",
+      "source": "https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/concepts.html"
     }
   ],
   "cards": [
@@ -126,6 +136,23 @@
       "a": "Create a table with DynamoDB Streams enabled, then add a replica with UpdateTable.",
       "facts": [
         "cli-mrec-example"
+      ]
+    },
+    {
+      "id": "dynamodb-080",
+      "q": "An application must keep sensitive DynamoDB attributes confidential on the client and detect tampering on both encrypted and plaintext attributes. Which SDK fits?",
+      "a": "The AWS Database Encryption SDK for DynamoDB.\n- It encrypts selected attribute values on the client and signs selected attributes to verify integrity.",
+      "facts": [
+        "database-encryption-sdk",
+        "dynamodb-encryption-signing"
+      ]
+    },
+    {
+      "id": "dynamodb-081",
+      "q": "How does the AWS Encryption SDK protect both confidentiality and origin authenticity for client-side encrypted messages?",
+      "a": "It uses authenticated encryption and optional digital signatures.\n- Authenticated encryption protects confidentiality and integrity, while digital signatures verify message origin.",
+      "facts": [
+        "aws-encryption-sdk-signing"
       ]
     }
   ],
@@ -191,6 +218,8 @@ DynamoDB global tables replicate data across Regions so applications can read an
 
 - If the question says regional writes with eventual convergence, think MREC, because replication is asynchronous.
 - If the question says strong reads must include remote writes, think MRSC, because write success requires synchronous replication.
+- If the question says encrypt and sign selected DynamoDB attributes on the client, think AWS Database Encryption SDK, because it encrypts chosen fields and signs selected attributes before writing.
+- If the question says client-side authenticated encryption with message signing, think AWS Encryption SDK, because it supports authenticated encryption and optional digital signatures.
 
 ### Remember
 

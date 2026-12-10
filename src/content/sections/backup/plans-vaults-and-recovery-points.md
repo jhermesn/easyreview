@@ -47,6 +47,9 @@ facts:
   - id: frequency
     text: "A backup rule can run snapshot backups every hour, 12 hours, day, week or month, or on a cron expression as often as hourly."
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html#backup-frequency
+  - id: start-window-timing
+    text: A backup rule's cron schedule opens the backup start window, and AWS Backup can begin the job at any time during that window.
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html#backup-window
 cards:
   - id: backup-002
     q: What does an AWS Backup plan define, and how are resources selected?
@@ -82,13 +85,18 @@ cards:
     q: "What is the most frequent snapshot schedule an AWS Backup plan rule supports?"
     a: "Hourly, set as a frequency or with a cron expression. Use an on-demand backup for a one-off copy."
     facts: [frequency, on-demand]
+  - id: backup-036
+    q: An AWS Backup job started 20 minutes after the time in its rule's cron schedule, inside the rule's start window. Does that delay by itself show a misconfiguration?
+    a: No. The cron schedule opens the start window, and AWS Backup can start the job at any point within that window.
+    trap: true
+    facts: [start-window-timing]
 ---
 
 AWS Backup schedules and retains backups for assigned AWS resources. A plan is the timetable, a vault is the storage container, and a recovery point is the saved backup you can restore.
 
 ### How it works
 
-1. Create a plan with backup rules. Each rule sets the schedule, start window, completion window, destination vault, and lifecycle. Lifecycle means when a backup changes storage tier or expires.
+1. Create a plan with backup rules. Each rule sets the schedule, start window, completion window, destination vault, and lifecycle. Lifecycle means when a backup changes storage tier or expires. The schedule or cron expression sets when the start window opens, and the job can begin anytime within that window.
 2. Assign resources by type, tags, or individual Amazon Resource Names (ARNs), which identify AWS resources. Tags are key-value labels.
 3. Choose snapshots for the state captured by each backup, or continuous backups for point-in-time recovery (PITR), which restores to a chosen time within the retention period.
 4. AWS Backup stores recovery points in the vault. For resource types that support incremental backups, it saves a full backup first and changes afterward. Other types use full backups.
@@ -103,6 +111,7 @@ AWS Backup schedules and retains backups for assigned AWS resources. A plan is t
 ### Exam cues
 
 - If the question says two backup rule start windows overlap, think longer retention, because AWS Backup optimizes overlapping backups under that rule.
+- If the question says a scheduled backup starts later than the cron minute, think start window, because the schedule sets when the window opens rather than an exact launch minute.
 - If the question says restore to a chosen time, think continuous backups, because snapshots only preserve captured states.
 
 ### Remember

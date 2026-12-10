@@ -55,12 +55,19 @@ facts:
   - id: symmetric-key
     text: Amazon EBS supports symmetric encryption KMS keys and cannot encrypt a volume with an asymmetric KMS key.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/services-ebs.html
+  - id: key-permissions
+    text: Using an encrypted EBS volume requires the applicable KMS key permissions in IAM and a compatible KMS key policy.
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption-requirements.html
 cards:
   - id: ebs-060
     q: Can an asymmetric AWS KMS key encrypt an Amazon EBS volume?
     a: No. Amazon EBS uses symmetric encryption KMS keys.
     trap: true
     facts: [symmetric-key]
+  - id: ebs-068
+    q: An IAM user has EC2 permissions to create and attach an encrypted EBS volume using a customer managed KMS key, but volume use fails. What else is required?
+    a: Applicable KMS key permissions in IAM and a compatible KMS key policy allowing cryptographic actions on the key.
+    facts: [key-permissions]
   - id: ebs-002
     q: How can an EC2 workload recover an encrypted EBS volume in another AWS Region?
     a: Copy its completed snapshot to the target Region using an accessible destination key, then create
@@ -189,6 +196,7 @@ To encrypt an existing unencrypted disk, take a snapshot, make an encrypted copy
 ### Exam cues
 
 - If the question says choose a KMS key for EBS encryption, think a symmetric encryption key, because EBS does not support asymmetric keys for volume encryption.
+- If the question says creating or attaching an encrypted EBS volume fails despite EC2 permissions, think KMS permissions and the KMS key policy, because both IAM and the key policy must allow cryptographic actions on the key.
 - If the question says recover encrypted EBS data in another Region, think snapshot copy and destination key access, because the source snapshot is regional.
 - If the question says enabling encryption by default should fix existing disks, think encrypted replacement volumes, because the setting only affects new resources.
 - If the question says an encrypted snapshot must be shared with another account, think a customer managed key and both permissions, because snapshot permission alone is insufficient.

@@ -74,6 +74,9 @@ facts:
   - id: tag-report
     text: "Organizations tag policy compliance reports omit completely untagged resources."
     source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies-report-tagging-compliance.html
+  - id: tag-policy-enforcement-scope
+    text: Enforced AWS Organizations tag policies reject noncompliant tag values only for supported resource types and operations.
+    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies-enforcement.html
 diagrams:
   - id: organizations-policy-tree
     title: Policy inheritance follows the account path
@@ -170,6 +173,10 @@ cards:
     q: "Cost allocation reports break because teams tag resources as CostCenter, costcenter and cost-center. Which AWS Organizations feature enforces one standard?"
     a: "**Tag policies**."
     facts: [tag-policies]
+  - id: organizations-046
+    q: "An enforced AWS Organizations tag policy fails to reject a noncompliant tag value on a resource. What limits tag policy enforcement?"
+    a: "Enforced tag policies block noncompliant tag values only for supported resource types and operations."
+    facts: [tag-policy-enforcement-scope]
 ---
 
 AWS Organizations groups accounts for central management and billing. An organizational unit (OU) is a folder for accounts or other OUs; policies inherited through that folder hierarchy apply to its accounts.
@@ -189,6 +196,7 @@ For activity alerts, configure a CloudTrail trail and an EventBridge rule in `us
 ### Exam cues
 
 - If the question says find completely untagged resources in a tag policy compliance report, think a separate search, because the report does not flag them as noncompliant.
+- If the question says an enforced tag policy still lets a noncompliant tag value through, think unsupported resource type or operation, because tag policy enforcement applies only to supported types and operations.
 - If the question says an invited account lacks the administrative access role, think create the role explicitly, because invitation does not create it.
 - If the question says discounts are not shared, think both accounts' sharing settings, because one enabled side is insufficient.
 

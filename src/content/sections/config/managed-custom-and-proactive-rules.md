@@ -117,6 +117,15 @@ facts:
   - id: required-tags-limit
     text: The AWS Config required-tags rule checks up to six tags on a resource.
     source: https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html#required-tags
+  - id: rds-storage-encrypted
+    text: The AWS Config rds-storage-encrypted managed rule checks whether storage encryption is enabled for RDS DB instances.
+    source: https://docs.aws.amazon.com/config/latest/developerguide/rds-storage-encrypted.html
+  - id: rds-cluster-encrypted-at-rest
+    text: The AWS Config rds-cluster-encrypted-at-rest managed rule checks whether RDS DB clusters are encrypted at rest.
+    source: https://docs.aws.amazon.com/config/latest/developerguide/rds-cluster-encrypted-at-rest.html
+  - id: s3-default-encryption-kms
+    text: The AWS Config s3-default-encryption-kms managed rule flags S3 general-purpose buckets that do not use an AWS KMS key for default encryption.
+    source: https://docs.aws.amazon.com/config/latest/developerguide/s3-default-encryption-kms.html
 diagrams:
   - id: config-proactive-flow
     title: Proactive evaluation supplies a result to a deployment gate
@@ -267,6 +276,14 @@ cards:
     q: How can AWS Config evaluate an S3 bucket policy against application-specific access requirements?
     a: Use a custom rule to test the bucket policy against those requirements.
     facts: [custom-bucket-policy]
+  - id: config-064
+    q: Which AWS Config managed rules check encryption at rest for RDS DB instances versus RDS DB clusters?
+    a: Use rds-storage-encrypted for RDS DB instances and rds-cluster-encrypted-at-rest for RDS DB clusters.
+    facts: [rds-storage-encrypted, rds-cluster-encrypted-at-rest]
+  - id: config-065
+    q: Which AWS Config managed rule flags S3 buckets that use SSE-S3 or lack default KMS encryption?
+    a: Use s3-default-encryption-kms. It marks general-purpose S3 buckets NON_COMPLIANT unless default encryption uses an AWS KMS key.
+    facts: [s3-default-encryption-kms]
 
 ---
 An AWS Config **rule** compares resource settings with desired conditions and reports compliance, meaning whether the resource passes the check. Choose the rule's implementation separately from its trigger, which decides when to run, and its evaluation mode, which decides whether to assess deployed or proposed resources.
@@ -297,6 +314,8 @@ An AWS Config **rule** compares resource settings with desired conditions and re
 - If the question says check recorded properties without writing a Lambda function, think a Guard custom policy rule, because the policy expresses the check.
 - If the question says reject noncompliant proposed infrastructure before deployment, think proactive evaluation plus a pipeline decision, because Config supplies a result without blocking deployment.
 - If the question says check S3 public read or write access, think `s3-bucket-public-read-prohibited` or `s3-bucket-public-write-prohibited`. Both consider Block Public Access, the bucket policy, and the bucket access control list (ACL). For public bucket-level settings with exclusions, think `s3-bucket-level-public-access-prohibited` and `excludedPublicBuckets`.
+- If the question says audit RDS encryption at rest, think `rds-storage-encrypted` for DB instances and `rds-cluster-encrypted-at-rest` for DB clusters, because separate managed rules evaluate instances and clusters.
+- If the question says verify S3 buckets use KMS default encryption, think `s3-default-encryption-kms`, because it flags buckets without KMS default encryption.
 
 ### Remember
 

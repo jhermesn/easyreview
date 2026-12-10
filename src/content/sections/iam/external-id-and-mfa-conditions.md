@@ -32,6 +32,9 @@ facts:
     text: A Deny with BoolIfExists aws:MultiFactorAuthPresent false rejects non-MFA temporary requests and
       long-term access-key requests.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-multifactorauthpresent
+  - id: mfa-allow-ifexists
+    text: An Allow statement using BoolIfExists with aws:MultiFactorAuthPresent set to true also matches requests where the MFA context key is absent, because IfExists evaluates true for missing keys.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-multifactorauthpresent
 cards:
   - id: iam-012
     q: A vendor serves several customers and assumes an IAM role in each account. How can a customer reduce the
@@ -65,6 +68,11 @@ cards:
     facts:
       - mfa-key-absence
       - mfa-deny-ifexists
+  - id: iam-154
+    q: An IAM Allow statement uses BoolIfExists with aws:MultiFactorAuthPresent set to true. Does it block requests signed with long-term access keys?
+    a: No. Because `aws:MultiFactorAuthPresent` is absent for long-term access keys, `BoolIfExists` evaluates to true and allows the request. Use `Bool` in Allow or `Deny` with `BoolIfExists` false.
+    trap: true
+    facts: [mfa-key-absence, mfa-allow-ifexists]
 ---
 
 External IDs distinguish a vendor's customers during role assumption. They address the confused deputy problem, where someone tricks a service with legitimate authority into using it for the wrong customer. MFA conditions require extra authentication before sensitive access.
@@ -80,6 +88,7 @@ External IDs distinguish a vendor's customers during role assumption. They addre
 - If the question says a vendor can be confused between its customers, think unique customer external ID in role trust, because trusting the vendor account alone does not identify its customer context.
 - If the question says an IAM user must use MFA before assumption, think trust-policy MFA condition, because the assumption must satisfy that condition.
 - If the question says deny non-MFA access including long-term keys, think Deny with `BoolIfExists` and `aws:MultiFactorAuthPresent: false`, because long-term key requests omit the key.
+- If the question says an Allow policy with `BoolIfExists` and `aws:MultiFactorAuthPresent: true` still permits non-MFA long-term keys, think `IfExists` evaluating true when the key is absent, because missing keys satisfy `IfExists`.
 
 ### Remember
 

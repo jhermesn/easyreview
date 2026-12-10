@@ -36,6 +36,12 @@ facts:
   - id: eventbridge
     text: Macie publishes findings to EventBridge automatically (source aws.macie), so rules can alert through SNS or start Lambda.
     source: https://docs.aws.amazon.com/macie/latest/user/monitoring-findings-eventbridge.html
+  - id: supported-formats
+    text: "Macie treats an S3 object as classifiable only when it uses a supported storage class and its file name extension maps to a supported file or storage format, such as text, CSV, JSON, Parquet, Avro or PDF."
+    source: https://docs.aws.amazon.com/macie/latest/user/discovery-asdd-how-it-works.html#discovery-asdd-how-it-works-considerations
+  - id: skipped-objects
+    text: Macie skips S3 objects in unsupported storage classes, such as S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive, or with unsupported file formats.
+    source: https://docs.aws.amazon.com/macie/latest/user/discovery-supported-storage.html
 cards:
   - id: macie-001
     q: Which AWS service discovers personally identifiable information in S3 objects and reports bucket security issues?
@@ -79,6 +85,11 @@ cards:
     q: How does a security team get an alert as soon as Amazon Macie finds sensitive data?
     a: An EventBridge rule on Macie findings (source aws.macie) that targets SNS.
     facts: [eventbridge]
+  - id: macie-015
+    q: An S3 bucket stores plain text logs without filename extensions alongside objects in S3 Glacier Deep Archive. Will Amazon Macie inspect them for sensitive data?
+    a: No. Macie skips objects in unsupported storage classes (such as S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive) and requires a supported filename extension to classify files.
+    trap: true
+    facts: [supported-formats, skipped-objects]
 ---
 
 Amazon Macie discovers sensitive content in S3 general purpose buckets and monitors bucket security settings. Personally identifiable information (PII) means data that can identify a person. Macie separates risks in access settings from sensitive content found inside objects.
@@ -101,6 +112,7 @@ Amazon Macie discovers sensitive content in S3 general purpose buckets and monit
 - If the question says locate sensitive data broadly across S3, think automated discovery, because it distributes sampling across eligible data.
 - If the question says inspect selected buckets monthly, think a scheduled discovery job, because the job has its own scope and schedule.
 - If the question says detect a proprietary identifier format, think a custom data identifier, because its regular expression can match that format.
+- If the question says Macie did not inspect plain text or archived S3 objects, think filename extensions and storage classes, because Macie skips objects with unsupported formats, missing extensions, or unsupported storage classes such as S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive.
 
 ### Remember
 
@@ -108,5 +120,6 @@ Amazon Macie discovers sensitive content in S3 general purpose buckets and monit
 - Jobs run once, daily, weekly, or monthly.
 - After the initial run, periodic jobs examine newly created or changed objects.
 - Allow lists suppress matching text even when a data identifier matches it.
+- Macie skips objects with unsupported storage classes (such as S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive) or unsupported file formats and missing filename extensions.
 
 > **Trap:** No sensitive data finding is not proof of a complete, error-free scan. Review the scope and discovery results; some analyses may have failed or examined only a sample.

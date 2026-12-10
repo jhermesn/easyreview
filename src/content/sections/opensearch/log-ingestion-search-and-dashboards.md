@@ -45,6 +45,9 @@ facts:
   - id: grafana-data-source
     text: Amazon Managed Grafana can query and visualize OpenSearch data by adding OpenSearch as a data source.
     source: https://docs.aws.amazon.com/grafana/latest/userguide/using-opensearch-in-AMG.html
+  - id: ism-delete
+    text: OpenSearch Index State Management (ISM) lets you define a policy that automatically deletes indexes once they reach a configured age.
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ism.html
 diagrams:
   - id: opensearch-log-flow
     title: Search CloudWatch logs
@@ -87,6 +90,10 @@ cards:
     q: How can Amazon Managed Grafana query and visualize data stored in OpenSearch?
     a: Add OpenSearch as a data source in the Grafana workspace.
     facts: [grafana-data-source]
+  - id: opensearch-012
+    q: How can Amazon OpenSearch Service automatically delete log indexes after a retention period?
+    a: Attach an Index State Management (ISM) policy that transitions indexes to a delete state after the specified age.
+    facts: [ism-delete]
 ---
 
 Amazon OpenSearch Service manages search and analytics clusters for workloads such as application log analysis. OpenSearch Dashboards visualizes the data.
@@ -96,10 +103,12 @@ Amazon OpenSearch Service manages search and analytics clusters for workloads su
 1. Create a domain, the managed cluster that stores and searches data. Choose public access or access through a virtual private cloud (VPC), a logically isolated virtual network.
 2. For CloudWatch Logs, create an OpenSearch subscription filter on a Standard class log group. The filter selects matching events for near-real-time delivery to the domain. The console setup requires a Lambda execution role with domain access; a VPC domain also needs the AWSLambdaVPCAccessExecutionRole policy.
 3. Use OpenSearch Dashboards to visualize the data. An index is like a database table, with documents as rows.
+4. Use Index State Management (ISM) policies to automate index lifecycle actions, such as deleting indexes after a set age.
 
 ### Exam cues
 
 - If the question says visualize OpenSearch logs in Managed Grafana, think an OpenSearch data source, because Grafana queries the configured data source.
+- If the question says automatically delete old OpenSearch indexes after a retention period, think an Index State Management (ISM) policy, because ISM automates age-based index deletion.
 - If the question says search application logs and build dashboards, think OpenSearch Service and OpenSearch Dashboards, because they provide log analytics and visualization.
 - If the question says stream a CloudWatch log group into OpenSearch, think an OpenSearch subscription filter, because it sends matching events to the domain.
 - If the question says query archived files directly in S3 using SQL, think Athena, because it queries S3 data without an OpenSearch domain.

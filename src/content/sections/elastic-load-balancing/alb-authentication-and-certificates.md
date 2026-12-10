@@ -21,7 +21,17 @@ facts:
   - id: acm-domain-validation
     text: ACM requires validation of all domain names when requesting the replacement certificate.
     source: https://docs.aws.amazon.com/acm/latest/userguide/acm-bestpractices.html
+  - id: alb-listener-protocols
+    text: Application Load Balancer listeners support HTTP and HTTPS.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html#listener-configuration
+  - id: alb-listener-termination
+    text: An Application Load Balancer HTTPS listener decrypts the client connection at the load balancer.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html#listener-configuration
 cards:
+  - id: elastic-load-balancing-088
+    q: Where does an Application Load Balancer HTTPS listener decrypt client traffic?
+    a: At the load balancer.
+    facts: [alb-listener-termination]
   - id: elastic-load-balancing-060
     q: "An Application Load Balancer must authenticate users before forwarding requests to an application. What can the team configure?"
     a: "Configure authentication on an HTTPS listener using an OIDC identity provider or an Amazon Cognito user pool."
@@ -50,12 +60,14 @@ An Application Load Balancer can do two jobs that apps often repeat: signing use
 
 ### Exam cues
 
+- If the question says an ALB must decrypt client HTTPS traffic, think an HTTPS listener, because it terminates the client connection.
 - If the question says add a domain to an ACM certificate, think request and validate a new certificate, because existing certificates cannot change their domain names.
 - If the question says sign users in at the load balancer, social or corporate identities, no app changes, think ALB authentication with Cognito or OIDC.
 - If the question says several HTTPS domains on one load balancer, think the certificate list with SNI.
 
 ### Remember
 
+- ALB listeners support HTTP and HTTPS.
 - Authentication actions need an HTTPS listener.
 - Cognito user pools bring social and SAML identities; OIDC IdPs connect directly.
 - SNI lets one listener serve many certificates.

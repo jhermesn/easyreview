@@ -48,6 +48,12 @@ facts:
   - id: s3-push-permission
     text: "For S3 event notifications, the bucket is configured to send events and the function's resource-based policy grants Amazon S3 permission to invoke it."
     source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html
+  - id: lambda-log-stream-permission
+    text: A Lambda execution role needs logs:CreateLogStream to create a CloudWatch Logs stream.
+    source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html#monitoring-cloudwatchlogs-prereqs
+  - id: lambda-url-scp-auth
+    text: An SCP can use lambda:FunctionUrlAuthType to deny creation or updates of Lambda function URLs with a specified authentication type.
+    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html#urls-governance
 diagrams:
   - id: lambda-permission-directions
     title: Invocation permission and execution permission have different owners
@@ -132,6 +138,14 @@ cards:
     q: "An S3 bucket must invoke an AWS Lambda function on each upload. Which permission lets S3 call the function?"
     a: "A statement in the function's resource-based policy allowing Amazon S3 to invoke it. The execution role only needs S3 read access if the function reads the object."
     facts: [s3-push-permission]
+  - id: lambda-085
+    q: A Lambda function cannot create a CloudWatch Logs stream. Which execution role permission should the team check?
+    a: Check logs:CreateLogStream on the execution role.
+    facts: [lambda-log-stream-permission]
+  - id: lambda-086
+    q: How can an organization prevent creation or updates of Lambda function URLs that do not use AWS_IAM authentication?
+    a: Use an SCP that denies the URL configuration actions when lambda:FunctionUrlAuthType is not AWS_IAM.
+    facts: [lambda-url-scp-auth]
 ---
 A Lambda execution role is an AWS Identity and Access Management (IAM) role that grants the function access to AWS resources. A resource-based policy grants callers access to the function. A principal is the identity or service receiving permission; these policies control different directions of access.
 
@@ -147,6 +161,8 @@ For EFS file access using IAM client authorization, EFS evaluates the role's ide
 
 ### Exam cues
 
+- If the question says enforce IAM authentication for Lambda function URLs across an organization, think an SCP using `lambda:FunctionUrlAuthType`, because it can deny unwanted URL configurations.
+- If the question says a Lambda function cannot create a log stream, think `logs:CreateLogStream` on its execution role, because that permission allows stream creation.
 - If the question says Lambda can run but cannot write a table, think execution role, because it controls the function's AWS resource access.
 - If the question says another account cannot invoke Lambda, think caller permissions plus function resource policy, because cross-account access needs both sides.
 - If the question says collect several functions' logs in one group, think a shared custom logging configuration and role permissions, because log streams retain function identity.

@@ -39,6 +39,9 @@ facts:
   - id: principal-wildcards
     text: A Principal ARN cannot use a wildcard to match only part of a principal name or ARN.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#Principal_specifying
+  - id: principal-org-id
+    text: A role trust policy can use the aws:PrincipalOrgID condition key to restrict assumption to principals from a specified AWS Organization.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalorgid
 cards:
   - id: iam-008
     q: An IAM role in account A reads an S3 object in account B using its original credentials. Which policies
@@ -81,6 +84,10 @@ cards:
     facts:
       - resource-support
       - role-credentials
+  - id: iam-156
+    q: How can an IAM role trust policy allow assumption by any account in a specific AWS Organization without listing every account ID?
+    a: Require the `aws:PrincipalOrgID` condition key matching the organization ID in the role trust policy.
+    facts: [principal-org-id]
 diagrams:
   - id: iam-cross-account-role
     title: Cross-account role assumption
@@ -175,6 +182,7 @@ Cross-account access lets an identity in one AWS account use resources in anothe
 - If the question says cross-account role assumption fails, think caller permission and target trust, because both must authorize the assumption request.
 - If the question says copy across S3 accounts while retaining original access, think bucket policy for the original principal, because a resource grant does not switch identities.
 - If the question says the service has no resource policy, think cross-account role, because its permissions can authorize the work in the target account.
+- If the question says restrict role assumption to accounts in a specific AWS Organization, think `aws:PrincipalOrgID` in the trust policy, because it checks organization membership dynamically.
 
 ### Remember
 

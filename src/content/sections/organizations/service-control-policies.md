@@ -65,6 +65,18 @@ facts:
     text: A Config recorder captures resource configurations, and its delivery channel selects
       destinations for recorded data.
     source: https://docs.aws.amazon.com/config/latest/developerguide/update-dc-console.html
+  - id: organizations-scp-region-scope
+    text: A policy that denies actions when aws:RequestedRegion is outside an allowed list, with NotAction exceptions for global services, limits where requests go, not which services can be used inside the allowed Regions.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html#reference_policies_examples_aws_deny-requested-region
+  - id: organizations-scp-transport-leave
+    text: An organization administrator can apply a policy that removes organizations:LeaveOrganization from member accounts, which stops them from leaving the organization.
+    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_leave-as-member.html#orgs_manage_accounts_leave-as-member-steps
+  - id: organizations-scp-secure-transport
+    text: The aws:SecureTransport condition key is true or false depending on whether the request used TLS, so a policy can deny requests where it is false.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-securetransport
+  - id: organizations-scp-request-tag
+    text: "An SCP can deny a create action such as ec2:RunInstances when a required tag is missing from the request, using a Null condition on aws:RequestTag/<key>."
+    source: https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/implementing-and-enforcing-tagging.html
 diagrams:
   - id: organizations-scp-path
     title: Every level must permit the action
@@ -171,6 +183,18 @@ cards:
       - organizations-scp-allowlist
       - organizations-scp-path
       - organizations-scp-deny
+  - id: organizations-043
+    q: An AWS Organizations SCP denies actions outside approved Regions, but unapproved services still run inside those Regions. Why?
+    a: A Region deny only blocks calls outside the approved Regions. Add a separate service restriction if only specified services should run inside those Regions.
+    facts: [organizations-scp-region-scope]
+  - id: organizations-044
+    q: How can an AWS Organizations SCP block unencrypted transport and stop member accounts from leaving the organization?
+    a: Deny actions when `aws:SecureTransport` is false, and deny `organizations:LeaveOrganization`.
+    facts: [organizations-scp-transport-leave, organizations-scp-secure-transport]
+  - id: organizations-045
+    q: How can an AWS Organizations SCP block creation of supported resources that lack a required tag key?
+    a: Deny the creation action when `aws:RequestTag` for that required key is absent using a `Null` condition.
+    facts: [organizations-scp-request-tag]
 ---
 
 A service control policy (SCP) is an organization-wide permissions limit for member-account identities. A principal is the identity making a request, such as a user or role. Passing SCP evaluation only leaves an action eligible; access still needs the appropriate IAM or resource policy.
@@ -185,11 +209,15 @@ A service control policy (SCP) is an organization-wide permissions limit for mem
 
 For Config protection, deny selected baseline changes: `config:DeleteConfigurationRecorder`, `config:DeleteDeliveryChannel`, `config:PutConfigurationRecorder`, `config:PutDeliveryChannel`, and `config:StopConfigurationRecorder`. A recorder captures resource configurations; a delivery channel sends them to configured destinations. Conditions can preserve required administrative exceptions. Unrelated Config actions remain subject to their existing permissions.
 
+Common SCP guardrails also deny `organizations:LeaveOrganization` so member accounts cannot leave, deny requests when `aws:SecureTransport` is false, and deny resource creation when `aws:RequestTag` for a required key is null. A Region-deny SCP still leaves all permitted services available inside the allowed Regions unless a separate service restriction limits them.
+
 ### Exam cues
 
 - If the question says an IAM administrator is denied by an SCP, think the entire policy path, because IAM cannot override the ceiling.
 - If the question says a deny-only SCP replaces `FullAWSAccess`, think missing Allow, because a Deny statement does not supply the required Allow.
 - If the question says protect baseline Config without blocking all administration, think selected action denies, because SCPs can restrict specific operations.
+- If the question says a Region-deny SCP must also limit which services run in allowed Regions, think a separate service restriction, because the Region condition alone leaves services unrestricted there.
+- If the question says block resource creation when a required tag key is missing, think an SCP with `aws:RequestTag` and a `Null` condition, because tag policies do not block untagged resources.
 
 ### Remember
 
