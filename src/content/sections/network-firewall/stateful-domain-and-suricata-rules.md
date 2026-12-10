@@ -77,7 +77,7 @@ cards:
     facts: [rule-group-management]
   - id: network-firewall-019
     q: "An AWS Network Firewall rule must match a packet's protocol, IP addresses and ports without tracking its connection. Which rule type fits?"
-    a: "A stateless rule matching source IP, destination IP, source port, destination port and protocol."
+    a: "A stateless rule that matches the protocol plus the addresses and ports on both sides of the connection."
     facts: [stateless-match-fields]
   - id: network-firewall-020
     q: "Two stateless rules in one AWS Network Firewall rule group could match a packet. How does the firewall decide which rule to evaluate first?"

@@ -30,18 +30,6 @@ facts:
   - id: baseline-definition
     text: A baseline is a group of resources and configurations applied to a target.
     source: https://docs.aws.amazon.com/controltower/latest/userguide/types-of-baselines.html#types-of-baselines
-  - id: log-account
-    text: The CloudTrail administrator account, formerly Log Archive, is created or selected for centralized CloudTrail logging.
-    source: https://docs.aws.amazon.com/controltower/latest/userguide/special-accounts.html#log-archive-account
-  - id: config-account
-    text: The Config aggregator account, formerly Audit, is created or selected when Config integration is enabled.
-    source: https://docs.aws.amazon.com/controltower/latest/userguide/special-accounts.html#audit-account
-  - id: new-buckets
-    text: Before landing zone 4.0, the central logging bucket held both CloudTrail and Config files; from 4.0 onward, Config files use a dedicated bucket in the Config aggregator account and CloudTrail files stay in the CloudTrail administrator account.
-    source: https://docs.aws.amazon.com/controltower/latest/userguide/special-accounts.html#log-archive-account
-  - id: aggregator
-    text: Landing zone 4.0 uses a service-linked Config aggregator, which collects configuration data across accounts.
-    source: https://docs.aws.amazon.com/controltower/latest/userguide/config-updates-v4.html#config-updates-v4
 diagrams:
   - id: control-tower-integration-accounts
     title: Landing zone 4.0 optional integration accounts
@@ -102,28 +90,14 @@ cards:
     a: No. The home Region is fixed after setup.
     facts:
       - home-region
-  - id: control-tower-040
-    q: "A security team uses AWS Control Tower landing zone 4.0 with CloudTrail and Config integrations. Which accounts hold the two log collections?"
-    a: "The CloudTrail administrator account holds centralized CloudTrail files; the Config aggregator account holds Config files in its own bucket."
-    facts: [new-buckets]
-  - id: control-tower-003
-    q: What are AWS Control Tower's CloudTrail administrator and Config aggregator accounts for?
-    a: The CloudTrail administrator account centralizes CloudTrail logs. The Config aggregator account supports Config integration and aggregation; in 4.0 it has its own Config log bucket. Earlier names were Log Archive and Audit.
-    facts:
-      - log-account
-      - config-account
-      - new-buckets
-      - aggregator
 ---
 AWS Control Tower sets up and governs a multi-account landing zone. A landing zone is the environment containing the accounts, identities, and resources that follow your governance rules. An organizational unit (OU) groups accounts under the organization hierarchy.
 
 ### How it works
 
 1. Use the management account to launch and administer Control Tower.
-2. Choose service integrations and their accounts. The CloudTrail administrator account hosts centralized CloudTrail logging, and the Config aggregator account supports Config integration and aggregation. These accounts share a parent OU; the management account is exempt.
+2. Choose service integrations and the accounts that host their central resources. Service integration accounts share a parent OU; this placement rule excludes the management account.
 3. Apply controls to landing zone accounts. Controls can be preventive, detective, or proactive rules.
-
-When CloudTrail and Config integrations are enabled in landing zone 4.0, their log storage is separated: CloudTrail files use the CloudTrail administrator account, and Config files use a dedicated bucket in the Config aggregator account. A service-linked Config aggregator collects configuration data across accounts. Earlier versions kept CloudTrail and Config files together in the central logging bucket.
 
 ### Exam cues
 

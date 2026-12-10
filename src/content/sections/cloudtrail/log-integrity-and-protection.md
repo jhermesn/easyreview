@@ -14,9 +14,10 @@ facts:
       files.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
   - id: digest-signature
-    text: CloudTrail signs digests using SHA-256 with RSA, and each digest includes the previous digest
+    text: CloudTrail signs digests using SHA-256 with RSA and a different private key for each Region;
+      the matching public key verifies the signature. Each digest includes the previous digest
       signature when one exists.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro-how-it-works
   - id: digest-location
     text: Digest files arrive in the same S3 bucket as logs but in a separate folder.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
@@ -73,6 +74,10 @@ cards:
     facts:
       - validation-separate
       - cli-validation
+  - id: cloudtrail-071
+    q: "A forensic team must verify a CloudTrail digest signature from a particular AWS Region. Which key should its validator use?"
+    a: "The public key matching CloudTrail's signing key for that Region. CloudTrail signs with the private key; validation uses the public key."
+    facts: [digest-signature]
 ---
 CloudTrail log file integrity validation gives auditors evidence that delivered files stayed unchanged. A hash is a fingerprint calculated from file contents. A signed digest is an index of those fingerprints whose signature can be checked. It acts as a tamper-evident seal on the archive.
 
@@ -90,6 +95,8 @@ CloudTrail log file integrity validation gives auditors evidence that delivered 
 - If the question says validation was enabled but no validator ran, think separate validation, because digest delivery alone does not validate the files.
 
 ### Remember
+
+- CloudTrail signs with a Region-specific private key; validators use its public key.
 
 - Hash: SHA-256. Digest signature: SHA-256 with RSA. Digest delivery: hourly.
 - Enabling digest delivery and running validation are separate actions.

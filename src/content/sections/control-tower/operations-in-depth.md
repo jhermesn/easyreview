@@ -12,6 +12,18 @@ facts:
   - id: optional-integrations
     text: Landing zone 4.0 allows optional Config, CloudTrail, SecurityRoles, and Backup integrations and no longer requires a Security OU.
     source: https://docs.aws.amazon.com/controltower/latest/userguide/landing-zone-v4-migration-guide.html#landing-zone-v4-migration-guide
+  - id: log-account
+    text: The CloudTrail administrator account, formerly Log Archive, is created or selected for centralized CloudTrail logging.
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/special-accounts.html#log-archive-account
+  - id: config-account
+    text: The Config aggregator account, formerly Audit, is created or selected when Config integration is enabled.
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/special-accounts.html#audit-account
+  - id: new-buckets
+    text: In landing zone 4.0, Config log files use a dedicated bucket in the Config aggregator account; CloudTrail logs remain in the logging account.
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/special-accounts.html#log-archive-account
+  - id: aggregator
+    text: Landing zone 4.0 uses a service-linked Config aggregator, which collects configuration data across accounts.
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/config-updates-v4.html#config-updates-v4
   - id: config-scope
     text: In landing zone 4.0, landing-zone Config integration configures service integration accounts; member accounts require the Config baseline enabled on their managed OU.
     source: https://docs.aws.amazon.com/controltower/latest/userguide/key-changes-lz-v4.html#key-changes-lz-v4
@@ -23,29 +35,44 @@ cards:
       - landing-zone
       - legacy-structure
       - optional-integrations
+  - id: control-tower-003
+    q: What are AWS Control Tower's CloudTrail administrator and Config aggregator accounts for?
+    a: The CloudTrail administrator account centralizes CloudTrail logs. The Config aggregator account supports Config integration and aggregation; in 4.0 it has its own Config log bucket. Earlier names were Log Archive and Audit.
+    facts:
+      - log-account
+      - config-account
+      - new-buckets
+      - aggregator
   - id: control-tower-015
     q: A team enables AWS Config integration for an AWS Control Tower 4.0 landing zone but member accounts lack Config recorders. What additional configuration is needed?
     a: Enable the Config baseline on the managed member-account OUs. The landing-zone integration alone configures only service integration accounts.
     trap: true
     facts:
       - config-scope
+  - id: control-tower-040
+    q: "A security team uses AWS Control Tower landing zone 4.0 with CloudTrail and Config integrations. Which accounts hold the two log collections?"
+    a: "The CloudTrail administrator account holds centralized CloudTrail files; the Config aggregator account holds Config files in its own bucket."
+    facts: [new-buckets]
 ---
 AWS Control Tower orchestrates AWS Organizations, AWS Service Catalog, and AWS IAM Identity Center to set up and govern a multi-account landing zone. Landing zone versions differ in their account structure and service integrations.
 
 ### How it works
 
 1. In versions 3.3 and earlier, the Security organizational unit (OU) contains the shared Log Archive and Audit accounts. Version 4.0 no longer requires a Security OU and makes AWS Config, AWS CloudTrail, SecurityRoles, and AWS Backup integrations optional.
-2. Landing-zone Config integration configures service integration accounts. To configure member accounts, enable the Config baseline on their managed OU.
+2. For centralized CloudTrail logging, create or select a CloudTrail administrator account, formerly Log Archive. When Config integration is enabled, create or select a Config aggregator account, formerly Audit.
+3. In version 4.0, CloudTrail logs remain in the logging account, while Config logs use a dedicated bucket in the Config aggregator account. A service-linked Config aggregator collects configuration data across accounts.
+4. Landing-zone Config integration configures service integration accounts. To configure member accounts, enable the Config baseline on their managed OU.
 
 ### Exam cues
 
 - If the question says a team needs its own organizational structure, think landing zone 4.0, because it does not require a Security OU.
+- If the question says to locate CloudTrail logs and Config data, think the CloudTrail administrator and Config aggregator accounts, because version 4.0 uses dedicated Config log storage and an aggregator.
 - If the question says member accounts lack Config recorders after landing-zone integration is enabled, think the Config baseline on their managed OU, because the landing-zone integration configures service integration accounts.
 
 ### Remember
 
 - Versions 3.3 and earlier place Log Archive and Audit in a Security OU.
 - Version 4.0 makes the listed service integrations optional and does not require a Security OU.
-- Member accounts require the Config baseline on their managed OU; landing-zone Config integration alone configures service integration accounts.
+- The Config aggregator collects configuration data across accounts; Config logs and CloudTrail logs use separate buckets in version 4.0.
 
 > **Trap:** Enabling landing-zone Config integration alone does not configure member accounts. Enable the Config baseline on their managed OU as well.

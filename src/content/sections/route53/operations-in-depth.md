@@ -132,6 +132,9 @@ facts:
   - id: resolver-dnssec
     text: "DNSSEC validation is enabled per VPC and checks signatures for public signed names resolved recursively by Route 53 Resolver; forwarded queries require the receiving resolver to perform validation."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dnssec-validation.html
+  - id: resolver-query-sources
+    text: "Route 53 Resolver query logging records DNS queries and responses for selected VPCs, including on-premises queries through inbound endpoints and recursive queries through outbound endpoints."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html
 cards:
   - id: route53-026
     q: Can a Route 53 private hosted zone alias to CloudFront and evaluate its target health?
@@ -298,6 +301,10 @@ cards:
     q: "An application needs to detect forged or altered DNS responses from an Amazon Route 53 public hosted zone. What protection does DNSSEC provide?"
     a: "Response origin and integrity checks through digital signatures. DNSSEC signs the responses so resolvers can check who supplied them and whether they were changed."
     facts: [dnssec-keys, dnssec-chain]
+  - id: route53-092
+    q: "A security team needs DNS evidence from VPC workloads and on-premises clients using Route 53 Resolver inbound endpoints. Which logging feature covers both?"
+    a: "Route 53 Resolver query logging for the selected VPCs. It also covers recursive queries through outbound Resolver endpoints."
+    facts: [resolver-query-sources]
 ---
 Route 53 health checks, routing settings and Resolver DNS Firewall rules determine how DNS answers and queries behave during failures. Their operational details matter when a health signal, record weight or firewall rule produces an unexpected result.
 
@@ -332,6 +339,8 @@ For public signed names resolved through VPC Resolver, enable DNSSEC validation 
 - If the question says all nonzero weighted records are unhealthy, think zero-weight records, because Route 53 considers them when health checks are configured.
 
 ### Remember
+
+- Resolver query logging covers selected VPCs and hybrid DNS traffic through inbound and outbound Resolver endpoints.
 
 - The KMS key for DNSSEC signing must be in `us-east-1`.
 - DNSSEC validation is a VPC setting; a forwarding target must perform its own validation.

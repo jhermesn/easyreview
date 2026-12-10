@@ -90,6 +90,9 @@ facts:
   - id: predefined-permission-set
     text: "A predefined IAM Identity Center permission set uses one AWS managed policy selected from the job-function or common-permission policies."
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtocreatepermissionset.html
+  - id: mfa-device-enforcement
+    text: "IAM Identity Center can require users without an MFA device to enroll during sign-in, require an email verification code, block sign-in, or allow sign-in without a registered device."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-configure-mfa-device-enforcement.html
 diagrams:
   - id: identity-center-account-access
     title: Sign in and access an account
@@ -168,8 +171,10 @@ cards:
     q: "An administrator creates a predefined permission set in IAM Identity Center for a standard job function. What supplies its permissions?"
     a: "One selected AWS managed policy from the job-function or common-permission policies."
     facts: [predefined-permission-set]
-revised:
-
+  - id: iam-identity-center-017
+    q: "IAM Identity Center users without an MFA device must enroll before entering the AWS access portal. Which MFA device enforcement choice meets this requirement?"
+    a: "Require users to register an MFA device at sign-in. Allowing sign-in without registration is a separate, less restrictive policy choice."
+    facts: [mfa-device-enforcement]
 ---
 
 IAM Identity Center gives workforce users single sign-on access to assigned AWS accounts and applications. A single sign-on lets users sign in once and reach their assigned resources.
@@ -198,6 +203,8 @@ IAM Identity Center gives workforce users single sign-on access to assigned AWS 
 - If the question says multi-factor authentication (MFA) should prompt on changed sign-in context, think context-aware MFA, because a trusted device is checked against the sign-in context. With an external provider, configure MFA at that provider.
 
 ### Remember
+
+- For users without an MFA device, the enforcement policy can require enrollment, require an email code, block access, or allow sign-in.
 
 - A standalone account can enable an account instance for application access without Organizations.
 - Predefined permission sets use a single AWS managed policy.

@@ -188,8 +188,6 @@ cards:
     q: "A management-account user needs administrator access to a newly created AWS Organizations member account. Which default role can the user assume with the required permission?"
     a: "OrganizationAccountAccessRole in the new member account provides administrative access."
     facts: [organizations-accounts-create-role]
-revised:
-
 ---
 
 AWS Organizations groups accounts for central management and billing. An organizational unit (OU) is a folder for accounts or other OUs; policies inherited through that folder hierarchy apply to its accounts.

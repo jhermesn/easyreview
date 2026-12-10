@@ -440,7 +440,8 @@
                 "inspector/basics",
                 "inspector/ec2-ecr-and-lambda-scanning",
                 "ecr/image-scanning",
-                "guardduty/data-sources-and-threat-findings"
+                "guardduty/data-sources-and-threat-findings",
+                "inspector/operations-in-depth"
               ]
             },
             {
@@ -897,7 +898,8 @@
                 "control-tower/control-behaviors-and-guidance",
                 "control-tower/account-factory-basics",
                 "control-tower/account-factory-and-enrollment",
-                "reference-architectures/governed-multi-account-landing-zone"
+                "reference-architectures/governed-multi-account-landing-zone",
+                "control-tower/operations-in-depth"
               ]
             },
             {

@@ -103,6 +103,9 @@ facts:
   - id: saml-provider
     text: "SAML authentication on an AWS Client VPN endpoint uses a single identity provider."
     source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/federated-authentication.html#saml-requirements
+  - id: directory-mfa
+    text: "AWS Client VPN supports directory-based MFA through AWS Managed Microsoft AD or AD Connector; users supply their directory credentials and an MFA code when connecting."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/ad.html
 diagrams:
   - id: client-vpn-subnet-path
     title: Subnet-based remote access path
@@ -238,6 +241,10 @@ cards:
     q: "A company wants one AWS Client VPN endpoint to authenticate users through two separate SAML identity providers. Does the endpoint support this?"
     a: "No. A Client VPN endpoint supports one SAML identity provider."
     facts: [saml-provider]
+  - id: client-vpn-016
+    q: "An AWS Client VPN endpoint must authenticate existing Active Directory users with a second factor. Which directory integration supports this?"
+    a: "AWS Managed Microsoft AD or AD Connector with directory MFA enabled. Users provide their user name, password and MFA code when connecting."
+    facts: [directory-mfa]
 ---
 AWS Client VPN gives individual users encrypted access from their devices to AWS and connected on-premises resources. It uses an OpenVPN-based client and Transport Layer Security (TLS), the protocol that encrypts the connection. Site-to-Site VPN connects networks through IPsec, a suite of network encryption protocols.
 
@@ -268,6 +275,8 @@ Direct Transit Gateway attachment preserves client source IPs. Source network ad
 - If the question says direct remote access to networks on a Transit Gateway, think Transit Gateway-associated Client VPN, because it can attach directly without an intermediate VPC.
 
 ### Remember
+
+- Directory authentication can use MFA enabled for AWS Managed Microsoft AD or AD Connector; connecting users provide their credentials and MFA code.
 
 - CloudWatch metrics report connections, failed authentication and traffic volumes.
 - Each endpoint supports one SAML identity provider.

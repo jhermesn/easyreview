@@ -147,8 +147,6 @@ diagrams:
     steps:
       - Request a cryptographic operation using a KMS key in the CloudHSM key store.
       - KMS uses the connected cluster for the operation.
-revised:
-
 ---
 AWS CloudHSM provides dedicated hardware security modules (HSMs), devices that store cryptographic keys and perform cryptographic operations. It suits workloads that need control of their HSMs and keys.
 

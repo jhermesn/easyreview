@@ -115,8 +115,6 @@ cards:
     q: "Two accounts run applications in a VPC shared through AWS RAM. How can a participant security group permit traffic from the other account resources?"
     a: "Reference the security group of the other participant or VPC owner in a rule on your own security group."
     facts: [participant-security-groups]
-revised:
-
 ---
 AWS Resource Access Manager (AWS RAM) resource shares define who may use shared resources and what they may do.
 

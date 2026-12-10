@@ -78,6 +78,9 @@ facts:
   - id: default-key
     text: "Each Region has an EBS default KMS key, initially the AWS managed key aws/ebs; the account can select a customer managed key as that Regional default."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html#ebs-default-encryption-key
+  - id: empty-before-reuse
+    text: "Amazon EBS makes its logical block devices empty before allocating them for customer use or reuse, using zeroed blocks or cryptographically pseudorandom contents."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/data-protection.html#data-security
 cards:
   - id: ebs-060
     q: Can an asymmetric AWS KMS key encrypt an Amazon EBS volume?
@@ -165,6 +168,10 @@ cards:
     q: "A team wants new Amazon EBS volumes in one Region to use its customer managed KMS key by default. What should it configure?"
     a: "Set that customer managed key as the Region's EBS default KMS key. The initial default is the AWS managed key aws/ebs."
     facts: [default-key]
+  - id: ebs-077
+    q: "A security review asks whether a newly allocated Amazon EBS volume can expose a previous customer's stored blocks. What isolation does EBS provide?"
+    a: "Logically empty block devices before customer use or reuse. The raw blocks contain zeroes or cryptographically pseudorandom data."
+    facts: [empty-before-reuse]
 diagrams:
   - id: ebs-encrypted-regional-recovery
     title: Copy an encrypted snapshot before regional recovery
@@ -258,6 +265,8 @@ When an encrypted volume is attached, EC2 obtains a KMS grant, decrypts the data
 - If the question says an encrypted snapshot must be shared with another account, think a customer managed key and both permissions, because snapshot permission alone is insufficient.
 
 ### Remember
+
+- EBS presents logically empty block devices before customer use or reuse; raw blocks are zeroed or contain cryptographically pseudorandom data.
 
 - You cannot change the key attached to an existing EBS volume or snapshot.
 - Snapshot copies can use a different key.
