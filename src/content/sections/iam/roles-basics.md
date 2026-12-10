@@ -28,7 +28,7 @@ facts:
 cards:
   - id: iam-130
     q: "Which three values make up temporary AWS role credentials?"
-    a: "An access key ID, a secret access key and a session token."
+    a: "A session token, plus an access key ID and its secret access key."
     facts: [session-credential-parts]
   - id: iam-129
     q: "Which AWS service issues temporary security credentials?"

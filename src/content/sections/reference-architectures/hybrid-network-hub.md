@@ -168,7 +168,7 @@ Hybrid questions describe a data center that must reach many VPCs reliably and p
 ### Remember
 
 - Direct Connect routes are preferred over VPN routes for the same prefix.
-- Maximum resiliency: separate connections on separate devices in more than one location.
+- Maximum resiliency: separate connections that end on different devices, at two or more locations.
 - Route tables, not the transit gateway itself, isolate environments.
 - VPC peering is not transitive.
 
