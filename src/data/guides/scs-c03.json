@@ -123,7 +123,8 @@
                 "cloudtrail/lake",
                 "cloudtrail/log-integrity-and-protection",
                 "firehose/destinations-and-buffering",
-                "reference-architectures/centralized-observability"
+                "reference-architectures/centralized-observability",
+                "cloudwatch/s3-log-exports"
               ]
             },
             {
@@ -413,7 +414,8 @@
                 "ecr/image-scanning",
                 "ec2/ami-scope-and-sharing",
                 "reference-architectures/golden-image-pipeline",
-                "ec2-auto-scaling/groups-launch-templates-and-az-balance"
+                "ec2-auto-scaling/groups-launch-templates-and-az-balance",
+                "ecr/repositories-and-image-tags"
               ]
             },
             {
@@ -474,7 +476,8 @@
                 "amazon-q/generative-ai-assistant",
                 "ecr/image-scanning",
                 "inspector/ec2-ecr-and-lambda-scanning",
-                "codepipeline/security-scan-actions"
+                "codepipeline/security-scan-actions",
+                "lambda/versions-and-aliases"
               ]
             },
             {
@@ -551,7 +554,8 @@
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "multi-account-strategy/account-boundaries-and-shared-services",
                 "reference-architectures/hybrid-network-hub",
-                "sagemaker-ai/build-train-and-deploy-models"
+                "sagemaker-ai/build-train-and-deploy-models",
+                "vpc/ip-addressing-and-nat-instances"
               ]
             },
             {
@@ -634,7 +638,8 @@
                 "reference-architectures/secure-multi-account-access",
                 "s3/public-access-and-object-ownership",
                 "efs/operations-in-depth",
-                "api-gateway/authentication-and-api-keys"
+                "api-gateway/authentication-and-api-keys",
+                "lambda/invocation-and-retries"
               ]
             },
             {
