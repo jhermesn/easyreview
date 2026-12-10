@@ -33,6 +33,15 @@ facts:
   - id: https-url-filter
     text: "Network Firewall URL category filtering requires TLS inspection to evaluate HTTPS URL paths."
     source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-url-filtering.html
+  - id: rule-group-management
+    text: "AWS Network Firewall policies can include reusable rule groups that you maintain and rule groups managed by AWS."
+    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups.html
+  - id: stateless-match-fields
+    text: "Network Firewall stateless rules inspect a packet's source and destination IP addresses, source and destination ports, and protocol without using connection context."
+    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/stateless-rule-groups-standard.html
+  - id: stateless-priority
+    text: "Network Firewall processes stateless rule groups by ascending numeric policy priority and processes rules within each group by ascending numeric rule priority."
+    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policy-processing.html
 cards:
   - id: network-firewall-003
     q: Outbound HTTP and HTTPS traffic from private subnets must use only approved domains. Which AWS Network Firewall rules fit?
@@ -62,6 +71,18 @@ cards:
     q: "What does AWS Network Firewall need to apply URL category filtering to HTTPS paths?"
     a: "TLS inspection and a URL category filtering rule."
     facts: [https-url-filter]
+  - id: network-firewall-018
+    q: "A team configuring an AWS Network Firewall policy wants both its own traffic rules and AWS-maintained rules. Which resources should it reference?"
+    a: "Customer-maintained rule groups and AWS managed rule groups. A rule group is a reusable set of traffic inspection criteria."
+    facts: [rule-group-management]
+  - id: network-firewall-019
+    q: "An AWS Network Firewall rule must match a packet's protocol, IP addresses and ports without tracking its connection. Which rule type fits?"
+    a: "A stateless rule matching source IP, destination IP, source port, destination port and protocol."
+    facts: [stateless-match-fields]
+  - id: network-firewall-020
+    q: "Two stateless rules in one AWS Network Firewall rule group could match a packet. How does the firewall decide which rule to evaluate first?"
+    a: "The rule with the lower numeric priority runs first. Stateless rule groups also run from lower to higher policy priority."
+    facts: [stateless-priority]
 diagrams:
   - id: network-firewall-engine-order
     title: Stateless decisions control access to stateful inspection
@@ -128,7 +149,7 @@ AWS Network Firewall first checks packets independently, then can inspect them a
 
 ### How it works
 
-1. Evaluate stateless rules first. Their action passes, drops, or forwards the packet to stateful inspection. If none matches, apply the configured default stateless action.
+1. Add customer-maintained or AWS managed rule groups to the firewall policy. Evaluate stateless groups and their rules from lower to higher numeric priority. Stateless rules match source and destination IP addresses, source and destination ports, and protocol. Their action passes, drops, or forwards the packet to stateful inspection. If none matches, apply the configured default stateless action.
 2. Forward traffic that needs domain or Suricata inspection to the stateful engine. Stateless Pass bypasses that engine.
 3. Choose domain lists for hostname matching or Suricata rule strings for explicit traffic conditions. HTTP_HOST reads the HTTP Host header; TLS_SNI reads Server Name Indication, the hostname sent in a TLS handshake.
 
@@ -146,6 +167,8 @@ AWS Network Firewall first checks packets independently, then can inspect them a
 
 ### Remember
 
+- Lower numeric stateless priorities run first, both between groups and within a group.
+- Rule groups are reusable and can be maintained by you or AWS.
 - Unmatched stateless traffic uses configured defaults; full packets and UDP fragments have separate settings.
 - TLS SNI hostname inspection does not itself decrypt HTTPS payloads.
 

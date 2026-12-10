@@ -70,8 +70,8 @@ facts:
     text: An external identity provider manages MFA settings instead of Identity Center.
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/mfa-getting-started.html
   - id: instance-types
-    text: "An organization instance of IAM Identity Center, enabled in the Organizations management account, supports all features and is recommended; an account instance is bound to one account and Region for simpler single-account application access."
-    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-instances.html#identity-center-instances
+    text: "The recommended IAM Identity Center organization instance is enabled in the Organizations management account and supports all features, including multi-account access; an account instance serves applications in one account and Region and can be enabled in a standalone account without Organizations."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-instances.html#identity-center-instances-account-types
   - id: customer-policy-match
     text: A customer managed policy referenced by an IAM Identity Center permission set must be created in each target account with the specified name and path.
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetcustom.html#permissionsetscmpconcept
@@ -84,6 +84,12 @@ facts:
   - id: revoke-portal-sessions
     text: IAM Identity Center can delete a user's active portal sessions, and AWS directs administrators to delete them before disabling user access in the console.
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html
+  - id: mfa-device-types
+    text: "IAM Identity Center supports virtual authenticator apps and FIDO2 authenticators, including hardware security keys and built-in device authenticators."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/mfa-types.html
+  - id: predefined-permission-set
+    text: "A predefined IAM Identity Center permission set uses one AWS managed policy selected from the job-function or common-permission policies."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtocreatepermissionset.html
 diagrams:
   - id: identity-center-account-access
     title: Sign in and access an account
@@ -150,6 +156,20 @@ cards:
     q: How can an administrator revoke an active IAM Identity Center user's role and portal access?
     a: Follow the AWS revocation procedure, including an SCP deny for active role sessions and removal of assignments. Delete active portal sessions before disabling user access.
     facts: [revoke-role-sessions, revoke-portal-sessions]
+  - id: iam-identity-center-014
+    q: "A standalone AWS account needs IAM Identity Center application assignments without joining AWS Organizations. Which instance type fits?"
+    a: "An account instance. Organization instances provide organization-wide AWS account access."
+    facts: [instance-types]
+  - id: iam-identity-center-015
+    q: "An IAM Identity Center deployment needs MFA through phone-generated codes or hardware security keys. Which device types are supported?"
+    a: "Virtual authenticator apps and FIDO2 authenticators, including security keys and built-in authenticators."
+    facts: [mfa-device-types]
+  - id: iam-identity-center-016
+    q: "An administrator creates a predefined permission set in IAM Identity Center for a standard job function. What supplies its permissions?"
+    a: "One selected AWS managed policy from the job-function or common-permission policies."
+    facts: [predefined-permission-set]
+revised:
+
 ---
 
 IAM Identity Center gives workforce users single sign-on access to assigned AWS accounts and applications. A single sign-on lets users sign in once and reach their assigned resources.
@@ -178,6 +198,10 @@ IAM Identity Center gives workforce users single sign-on access to assigned AWS 
 - If the question says multi-factor authentication (MFA) should prompt on changed sign-in context, think context-aware MFA, because a trusted device is checked against the sign-in context. With an external provider, configure MFA at that provider.
 
 ### Remember
+
+- A standalone account can enable an account instance for application access without Organizations.
+- Predefined permission sets use a single AWS managed policy.
+- Supported MFA devices include virtual authenticator apps and FIDO2 security keys or built-in authenticators.
 
 - One identity source per organization. The Identity Center directory is the default.
 - Permission sets can use AWS managed, customer managed, or inline policies and a managed policy as a permissions boundary.

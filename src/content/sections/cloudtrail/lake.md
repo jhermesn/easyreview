@@ -48,6 +48,12 @@ facts:
   - id: lake-no-trail
     text: CloudTrail Lake aggregates events directly into event data stores without requiring a trail.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html#cloudtrail-lake
+  - id: lake-dashboards
+    text: "CloudTrail Lake provides managed dashboards for event trends and custom dashboards whose widgets query event data stores."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/lake-dashboard.html
+  - id: lake-query-integrity
+    text: "CloudTrail can validate saved Lake query result files after delivery to detect modification or deletion."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-query-results-validation.html#cloudtrail-query-results-validation-use-cases
 cards:
   - id: cloudtrail-020
     q: An existing CloudTrail Lake customer needs SQL analysis over retained activity from multiple
@@ -84,6 +90,14 @@ cards:
     facts:
       - lake-copy
       - lake-query
+  - id: cloudtrail-065
+    q: "An existing AWS CloudTrail Lake customer needs visual summaries of audit activity and widgets for its own event queries. Which dashboard choices fit?"
+    a: "Use managed dashboards for event trends and custom dashboards for widgets that query event data stores."
+    facts: [lake-dashboards]
+  - id: cloudtrail-066
+    q: "An existing AWS CloudTrail Lake customer saves investigation query results and must detect later modification or deletion. What feature fits?"
+    a: "CloudTrail query results integrity validation checks the saved result files after delivery."
+    facts: [lake-query-integrity]
 ---
 CloudTrail Lake lets existing customers analyze retained audit events with SQL, a language for selecting and combining stored records. It stores selected events in an event data store, an immutable collection whose retained records cannot be changed.
 
@@ -103,6 +117,9 @@ Since May 31, 2026, Lake has been closed to new customers. Existing customers re
 - If the question says swap the KMS key associated with a store, think an immutable key association, because Lake does not allow removing or replacing that key.
 
 ### Remember
+
+- Managed dashboards show event trends; custom dashboards query event data stores through widgets.
+- Saved query results support integrity validation to detect modification or deletion.
 
 - One-year extendable retention pricing: maximum 3,653 days.
 - Seven-year retention pricing: maximum 2,557 days.

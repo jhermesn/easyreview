@@ -117,6 +117,9 @@ facts:
   - id: credential-suppression-rule
     text: After confirming expected gateway traffic, a GuardDuty suppression rule can match the credential-exfiltration finding type and the API caller IPv4 address to automatically archive those findings.
     source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html
+  - id: all-supported-regions
+    text: "AWS recommends enabling Amazon GuardDuty in every supported Region so unauthorized activity can be detected even where an organization runs no expected workloads."
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_settingup.html
 diagrams:
   - id: guardduty-finding-response
     title: Route a finding to an automated response
@@ -217,12 +220,16 @@ cards:
     q: After verifying that an Amazon GuardDuty credential-exfiltration finding comes from an expected corporate gateway, how should the team suppress findings for that verified traffic only?
     a: "Create a suppression rule matching both the credential-exfiltration finding type and the gateway's API caller IPv4 address."
     facts: [credential-suppression-rule]
+  - id: guardduty-042
+    q: "An organization runs workloads in only two AWS Regions. Where should it enable Amazon GuardDuty to detect unauthorized use of other Regions?"
+    a: "Every supported Region, including unused Regions. Unexpected activity can occur outside the Regions hosting approved workloads."
+    facts: [all-supported-regions]
 ---
 GuardDuty can be managed across an organization and can send findings to automation. The delegated administrator is the account chosen to manage GuardDuty for associated member accounts.
 
 ### How it works
 
-1. The Organizations management account designates a delegated GuardDuty administrator. Repeat the setup in each desired Region, using the same administrator account. Designation enables GuardDuty for that administrator in the current Region only.
+1. Enable GuardDuty in every supported Region, including Regions without expected workloads, to detect unauthorized activity there. The Organizations management account designates a delegated GuardDuty administrator. Repeat the setup in each desired Region, using the same administrator account. Designation enables GuardDuty for that administrator in the current Region only.
 2. Set auto-enable for GuardDuty and supported protection plans in each Region. Malware Protection for S3 is not included in organization auto-enable.
 
 | Setting | Effect |
@@ -254,6 +261,7 @@ For infrastructure deployments, an AWS CloudFormation custom resource can invoke
 
 ### Remember
 
+- Enable GuardDuty in unused supported Regions as well as workload Regions.
 - New finding IDs reach EventBridge in near real time. Updates for recurring findings default to 6 hours; 15 minutes and 1 hour are alternatives.
 - GuardDuty retains findings for 90 days. Export to S3 for longer retention.
 - Automatically suppressed findings are not sent to EventBridge; manually archived findings continue to be sent.

@@ -45,6 +45,9 @@ facts:
   - id: rule-group-owners
     text: "AWS WAF rule groups can be your own, managed by AWS Managed Rules, managed by AWS Marketplace sellers, or owned by services such as Firewall Manager and Shield Advanced."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-groups.html
+  - id: group-default-action
+    text: "An AWS WAF rule group can be reused in web ACLs and has no default action of its own; individual rules specify their actions."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-groups.html
 diagrams: []
 cards:
   - id: waf-002
@@ -88,6 +91,10 @@ cards:
     q: "A team wants vendor-maintained AWS WAF protection for a specific application type instead of writing rules. What can it add?"
     a: "A managed rule group, from AWS Managed Rules or an AWS Marketplace seller."
     facts: [rule-group-owners]
+  - id: waf-040
+    q: "A team reuses an AWS WAF rule group in several web ACLs. Can it set a fallback default action inside that group?"
+    a: "No. A rule group has no default action; its individual rules have actions."
+    facts: [group-default-action]
 ---
 AWS WAF managed rule groups provide maintained sets of request checks. Rate-based rules control high request volumes. Use both when an application faces exploit attempts as well as floods.
 
@@ -99,7 +106,7 @@ AWS WAF managed rule groups provide maintained sets of request checks. Rate-base
 4. WAF looks back over the evaluation window and applies the rate action when a grouping exceeds the limit.
 5. Test and tune in staging and Count mode before enforcing. Treat the rate limit as approximate availability protection, since detection can lag traffic changes.
 
-A scope-down statement can also restrict a managed rule group to matching requests.
+A scope-down statement can also restrict a managed rule group to matching requests. A rule group can be reused in multiple web ACLs. Its rules define their actions, and the group has no default action of its own.
 
 | Threat | Managed rule group |
 |---|---|
@@ -120,5 +127,6 @@ A scope-down statement can also restrict a managed rule group to matching reques
 - Count all requires a scope-down statement. It is an aggregation choice, separate from the Count rule action.
 - Rate limiting is approximate and can react after a delay.
 - Rule group owners: you, AWS Managed Rules, AWS Marketplace sellers, Firewall Manager or Shield Advanced.
+- Rule groups are reusable and have no default action.
 
 > **Trap:** A per-IP counter does not impose one shared limit on requests from all IPs. Choose aggregation to match the traffic grouping the question requires.

@@ -62,6 +62,9 @@ facts:
   - id: iam-anomaly-types
     text: GuardDuty has distinct anomalous IAM behavior finding types for activities including credential access, discovery and defense evasion.
     source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html
+  - id: extended-threat-detection
+    text: "GuardDuty Extended Threat Detection is enabled by default and correlates signals across data sources, resources and time into findings describing multi-stage attack sequences."
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-extended-threat-detection.html
 cards:
   - id: guardduty-007
     q: A team has not configured a CloudTrail trail or VPC Flow Logs delivery. Can GuardDuty analyze foundational events?
@@ -105,6 +108,10 @@ cards:
     q: How does Amazon GuardDuty distinguish anomalous IAM activity across different attack tactics?
     a: It uses separate finding types, including credential access, discovery and defense evasion.
     facts: [iam-anomaly-types]
+  - id: guardduty-043
+    q: "A security team using Amazon GuardDuty needs related suspicious actions across resources to be assessed as a multi-stage attack. Which capability fits, and must it be enabled separately?"
+    a: "Extended Threat Detection. It is enabled by default and correlates signals into attack sequence findings."
+    facts: [extended-threat-detection]
 revised:
   - date: 2026-11-23
     note: The GuardDuty cards now cover severity scores and standalone Malware Protection for S3.
@@ -116,7 +123,7 @@ GuardDuty findings report potential security issues in accounts, workloads, or d
 
 1. Enable GuardDuty in a Region. It starts analyzing CloudTrail management events, EC2 VPC flow logs, and DNS logs.
 2. GuardDuty receives independent streams. It does not need a customer-configured trail or VPC flow log. It extracts fields for analysis and discards the source logs, so configure your own logging when you need retention.
-3. GuardDuty creates findings for potential security issues.
+3. GuardDuty creates findings for potential security issues. Extended Threat Detection is enabled by default and correlates signals across data sources, resources, and time into findings for multi-stage attack sequences.
 4. Choose protection plans for other signals. An audit log records actions.
 5. Configure the same delegated administrator and members in each desired Region. GuardDuty processes
    relevant global service events in each enabled Region.
@@ -138,6 +145,7 @@ GuardDuty findings report potential security issues in accounts, workloads, or d
 
 ### Remember
 
+- Extended Threat Detection is enabled by default and correlates attack sequences.
 - Multi-account membership can use AWS Organizations or accepted GuardDuty administrator invitations.
 - First-time foundational detection has a 30-day trial per Region.
 - Finding severity is 1.0 to 10.0; higher numbers indicate greater risk.

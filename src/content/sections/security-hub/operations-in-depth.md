@@ -15,9 +15,6 @@ facts:
   - id: config-rule-exclusions
     text: The AWS Config integration excludes service-linked rule evaluations except those from Control Tower-managed rules.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-internal-providers.html#securityhub-internal-providers
-  - id: post-enable
-    text: CSPM does not retroactively consolidate security findings generated before it was enabled.
-    source: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html#what-is-securityhub
 cards:
   - id: security-hub-008
     q: A team enabled AWS Security Hub CSPM without Security Hub, but a control shows WARNING and Config.1 shows FAILED. What recording issue should it check?
@@ -32,12 +29,14 @@ cards:
     facts: [config-rule-exclusions]
   - id: security-hub-012
     q: A team expects old AWS Config evaluations to appear after it activates the AWS Security Hub CSPM integration. What is the limitation?
-    a: The integration sends evaluations performed after CSPM was enabled. CSPM does not retroactively consolidate older findings.
+    a: The integration sends evaluations performed after CSPM was enabled.
     trap: true
     facts:
       - config-integration-scope
-      - post-enable
 revised:
+  - date: 2026-12-10
+    note: "General finding enablement coverage is now in the findings and standards section."
+    cards: ["security-hub-012"]
   - date: 2026-11-23
     note: The Config integration card now tests the service-linked rule exclusion.
     cards: [security-hub-009]
@@ -48,7 +47,7 @@ Security Hub CSPM Config recording and finding imports build on the Config depen
 
 1. If required resource types are missing from manual recording, Config.1 can report FAILED, and the affected control can produce WARNING findings.
 2. The Config integration excludes service-linked rule evaluations, except those from rules managed by AWS Control Tower.
-3. The integration sends evaluations performed after CSPM was enabled. CSPM does not retroactively consolidate findings generated before enablement.
+3. The integration sends evaluations performed after CSPM was enabled.
 
 ### Exam cues
 

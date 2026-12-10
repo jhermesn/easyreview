@@ -48,6 +48,15 @@ facts:
   - id: ism-delete
     text: OpenSearch Index State Management (ISM) lets you define a policy that automatically deletes indexes once they reach a configured age.
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ism.html
+  - id: vpc-access-controls
+    text: "An Amazon OpenSearch Service VPC domain requires network connectivity to its VPC and security-group access; its domain access policy and any fine-grained access controls also govern requests."
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html#vpc-security
+  - id: public-domain-policy
+    text: "Amazon OpenSearch Service public domains can restrict access through IP-based domain policies; VPC domains use security groups for IP restrictions."
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ac.html#ac-types-ip
+  - id: vpc-node-interfaces
+    text: "Amazon OpenSearch Service creates an elastic network interface with a private subnet IP address for each data node of a VPC domain."
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html#vpc-architecture
 diagrams:
   - id: opensearch-log-flow
     title: Search CloudWatch logs
@@ -94,6 +103,18 @@ cards:
     q: How can Amazon OpenSearch Service automatically delete log indexes after a retention period?
     a: Attach an Index State Management (ISM) policy that transitions indexes to a delete state after the specified age.
     facts: [ism-delete]
+  - id: opensearch-013
+    q: "A client has a permitted IAM identity but cannot reach an Amazon OpenSearch Service VPC domain. Which access layers should the team check?"
+    a: "VPC connectivity and security-group rules, then the domain access policy and any fine-grained access controls."
+    facts: [vpc-access-controls]
+  - id: opensearch-014
+    q: "A public Amazon OpenSearch Service domain must accept requests only from approved IP ranges. Which access control fits?"
+    a: "An IP-based domain access policy. For VPC domains, use security groups for IP restrictions."
+    facts: [public-domain-policy]
+  - id: opensearch-015
+    q: "How do data nodes in an Amazon OpenSearch Service VPC domain receive private network addresses?"
+    a: "OpenSearch Service creates an elastic network interface for each data node and assigns it a private IP address from the subnet."
+    facts: [vpc-node-interfaces]
 ---
 
 Amazon OpenSearch Service manages search and analytics clusters for workloads such as application log analysis. OpenSearch Dashboards visualizes the data.
@@ -115,6 +136,10 @@ Amazon OpenSearch Service manages search and analytics clusters for workloads su
 - If the question says deliver CloudWatch Logs to OpenSearch through Firehose, think the OpenSearch subscription filter, because Firehose does not support that CloudWatch Logs destination path.
 
 ### Remember
+
+- VPC domain access requires VPC connectivity and security-group access, with domain policies and any fine-grained controls also applying.
+- Public domains can use IP-based domain policies; VPC domains use security groups for IP restrictions.
+- Each VPC domain data node has an elastic network interface with a private subnet IP.
 
 - Subscriptions require the Standard log class.
 - Public or VPC domain access cannot be changed after domain creation.

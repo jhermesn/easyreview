@@ -48,6 +48,9 @@ facts:
   - id: origin
     text: A CloudFront origin is the backend from which the distribution retrieves content.
     source: https://aws.amazon.com/blogs/security/how-to-enhance-amazon-cloudfront-origin-security-with-aws-waf-and-aws-secrets-manager/
+  - id: rotation-start
+    text: "Secrets Manager RotateSecret starts rotation immediately by default; RotateImmediately set to false defers rotation to the next scheduled window and tests the Lambda rotation configuration with testSecret."
+    source: https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_RotateSecret.html#SecretsManager-RotateSecret-request-RotateImmediately
 cards:
   - id: secrets-manager-001
     q: A database password must rotate automatically with its Secrets Manager value and database kept in
@@ -96,6 +99,10 @@ cards:
       secret JSON.
     facts:
       - attachment
+  - id: secrets-manager-037
+    q: "A team configures AWS Secrets Manager Lambda rotation but wants the credential change to wait until the scheduled window. Which RotateSecret option should it use?"
+    a: "Set `RotateImmediately` to `false`. The default is `true`; deferral still runs `testSecret` to test the rotation configuration."
+    facts: [rotation-start]
 diagrams:
   - id: secret-lambda-rotation-order
     title: Create, apply, test, then promote the pending value
@@ -223,7 +230,8 @@ Secret rotation periodically changes a credential in both Secrets Manager and it
    | Lambda rotation | A configured function updates the secret and target | Required |
 
 2. For Lambda database rotation, choose a strategy. Single user changes one user's password. Alternating users switches between an original and cloned user, with a separate privileged secret to create the clone. Both credentials remain valid after alternating-users rotation.
-3. For a CloudFormation database secret, use AWS::SecretsManager::SecretTargetAttachment to add the connection information needed for rotation to the secret JSON.
+3. When calling `RotateSecret`, immediate rotation is the default. Set `RotateImmediately` to `false` to wait for the scheduled window; Secrets Manager still tests the Lambda rotation configuration with `testSecret`.
+4. For a CloudFormation database secret, use AWS::SecretsManager::SecretTargetAttachment to add the connection information needed for rotation to the secret JSON.
 
 Managed external secrets launched in November 2025.
 
@@ -237,6 +245,7 @@ Managed external secrets launched in November 2025.
 
 ### Remember
 
+- `RotateSecret` defaults to immediate rotation; `RotateImmediately: false` waits for the next window and tests the configuration.
 - Single-user rotation keeps open database connections but can briefly affect new authentication.
 - Alternating users requires a separate privileged secret for cloning.
 - Managed rotation for supported services and managed external secrets rotation do not require a Lambda function.

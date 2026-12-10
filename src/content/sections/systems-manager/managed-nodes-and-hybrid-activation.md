@@ -28,8 +28,8 @@ facts:
     text: Private Systems Manager access uses ssm and ssmmessages endpoints.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html#create-vpc-endpoints
   - id: node-endpoint-services-s3
-    text: Private S3 access supports agent updates, S3 scripts, output and patch operation buckets.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html#create-vpc-endpoints
+    text: "Private Systems Manager operations require S3 access for agent updates, scripts, output and patching; endpoint policies must allow the AWS managed S3 buckets needed by the agent, and nodes must reach patch-operation buckets."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html#vpc-requirements-and-limitations
   - id: node-endpoint-services-logs
     text: Private CloudWatch logging requires the logs endpoint.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html#create-vpc-endpoints
@@ -226,6 +226,10 @@ cards:
     q: A company must find EC2 instances that Systems Manager is not managing. What fits?
     a: Use the AWS Config rule ec2-instance-managed-by-systems-manager for running instances whose SSM Agent is stopped or terminated. Service-managed appliances that intentionally omit the agent can also be flagged and cannot be remediated by the customer.
     facts: [managed-check]
+  - id: systems-manager-131
+    q: "Private EC2 nodes can reach AWS Systems Manager endpoints but patching fails behind a restrictive S3 endpoint policy. What access must the design include?"
+    a: "Allow required AWS managed S3 buckets through the endpoint policy and make patch-operation buckets reachable. Systems Manager service endpoints alone do not provide the required S3 access."
+    facts: [node-endpoint-services-s3]
 revised:
   - date: 2026-12-03
     note: The Config rule checks running instances for a stopped or terminated SSM Agent and can flag service-managed appliances that customers cannot remediate.
@@ -239,6 +243,8 @@ A Systems Manager managed node is a machine configured to receive management act
 2. Give the agent an outbound HTTPS path. An interface VPC endpoint is a private network entry point to an AWS service. For private access, allow port 443 from the nodes into the endpoint security group, the rules that control its network traffic.
 3. For non-EC2 servers, call `CreateActivation`, choose a service role that trusts `ssm.amazonaws.com`, and register SSM Agent with the returned activation ID and code. The resulting node ID starts with `mi-`.
 4. For Greengrass core devices, configure the registration service role and token exchange role, which supplies temporary AWS permissions to device components. Deploy the SSM Agent component; Greengrass performs registration.
+
+A restrictive S3 endpoint policy must allow the AWS managed buckets used by SSM Agent. Also ensure patch-operation buckets are reachable; the `ssm` and `ssmmessages` endpoints do not supply S3 access.
 
 ### Exam cues
 

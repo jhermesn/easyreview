@@ -15,6 +15,12 @@ facts:
   - id: report
     text: An assessment report is generated from an assessment and summarizes selected evidence, linked to evidence folders organized by control.
     source: https://docs.aws.amazon.com/audit-manager/latest/userguide/concepts.html
+  - id: manual-evidence
+    text: "AWS Audit Manager accepts manual evidence as files imported from Amazon S3, files uploaded through a browser, or free-form text."
+    source: https://docs.aws.amazon.com/audit-manager/latest/userguide/upload-evidence.html#upload-evidence-key-points
+  - id: evidence-finder-results
+    text: "AWS Audit Manager evidence finder lets you review evidence matching search criteria and generate an assessment report or export the results as CSV."
+    source: https://docs.aws.amazon.com/audit-manager/latest/userguide/viewing-search-results-in-evidence-finder.html
 cards:
   - id: audit-manager-001
     q: An auditor asks for continuously collected evidence that AWS resources meet a compliance framework. Which service collects it automatically?
@@ -32,6 +38,14 @@ cards:
     q: Which Audit Manager output do you hand to an auditor?
     a: The assessment report, built from selected evidence.
     facts: [report]
+  - id: audit-manager-005
+    q: "An AWS Audit Manager control requires evidence from an on-premises process that cannot be collected automatically. How can the auditor include it?"
+    a: "Add manual evidence: import a file from S3, upload a file through the browser, or enter a text response."
+    facts: [manual-evidence]
+  - id: audit-manager-006
+    q: "An auditor using AWS Audit Manager needs a report containing only evidence matching selected search criteria. Which feature fits?"
+    a: "Evidence finder. Review the matching evidence and generate an assessment report from those results; CSV export is also available."
+    facts: [evidence-finder-results]
 ---
 AWS Audit Manager automates evidence gathering for audits. Mental model: a framework defines the controls, an assessment collects proof for them.
 
@@ -39,8 +53,8 @@ AWS Audit Manager automates evidence gathering for audits. Mental model: a frame
 
 1. Choose a standard or custom framework.
 2. Create an assessment and scope the accounts.
-3. Audit Manager gathers evidence and attaches it to controls.
-4. Review the evidence and generate the assessment report.
+3. Audit Manager gathers evidence and attaches it to controls. Add manual evidence when automation cannot collect it: import from S3, upload through the browser, or enter text.
+4. Review the evidence and generate the assessment report. Use evidence finder to select matching evidence for a report or export search results as CSV.
 
 ### Exam cues
 
@@ -49,6 +63,7 @@ AWS Audit Manager automates evidence gathering for audits. Mental model: a frame
 
 ### Remember
 
+- Manual evidence can come from S3, a browser file upload, or text. Evidence finder can generate a report from matching evidence.
 - Framework, assessment, evidence, report.
 - Collection is continuous until inactive.
 

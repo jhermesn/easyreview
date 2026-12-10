@@ -73,6 +73,9 @@ facts:
   - id: failed-console-login
     text: "A failed console sign-in is a ConsoleLogin event whose responseElements.ConsoleLogin value is Failure; errorMessage gives the reason, such as Failed authentication."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html#cloudtrail-integration-signin-failure
+  - id: start-instances-batch
+    text: "A single Amazon EC2 StartInstances call recorded by CloudTrail can request that multiple instances start."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-examples.html#cloudtrail-log-file-examples-ec2
 diagrams:
   - id: cloudtrail-api-response
     title: React to a CloudTrail API event
@@ -195,6 +198,10 @@ cards:
     facts:
       - failed-console-login
       - metric-filter
+  - id: cloudtrail-070
+    q: "A security team monitors AWS CloudTrail for a threshold number of Amazon EC2 StartInstances API calls in a time window. What alerting path fits, and does that count equal the number of instances started?"
+    a: "Use a CloudWatch Logs metric filter for StartInstances, a CloudWatch alarm for the time window, and SNS notifications. A call can start multiple instances, so API-call count is not an instance count."
+    facts: [metric-filter, security-alert, start-instances-batch]
 ---
 CloudTrail events can drive notifications or automated responses. A metric filter counts log records matching a pattern; an alarm evaluates that metric. EventBridge uses rules to match events on an event bus, the place events enter its routing system, and sends matches to targets. CloudWatch alert examples · EventBridge integration
 
@@ -223,6 +230,8 @@ For AWS Organizations API activity, configure CloudTrail and EventBridge monitor
 - If the question says count or alert on failed console sign-ins in CloudTrail, think `eventName` `ConsoleLogin` with `responseElements.ConsoleLogin` `Failure`, because every failed sign-in carries that value whatever its error message.
 
 ### Remember
+
+- A `StartInstances` event can request several instances; counting API calls does not count individual instances.
 
 - CloudTrail-derived EventBridge events require an active trail and enter the default bus.
 - Forwarded read-only management events need the special state on both the forwarding and destination rules.

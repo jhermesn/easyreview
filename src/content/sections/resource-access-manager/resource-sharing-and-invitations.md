@@ -22,8 +22,8 @@ facts:
     text: RAM can target an organization or OU without listing account IDs, and shared resources appear in the originating service console and API for consumers.
     source: https://docs.aws.amazon.com/ram/latest/userguide/what-is.html#what-is-about-res-pol-sharing
   - id: ram-subnets
-    text: A VPC owner can share subnets with accounts in the same organization; participants can manage their own application resources in the shared subnets.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html#vpc-sharing
+    text: "A VPC owner can share subnets with accounts in its organization, except subnets in the default VPC; participants manage their own application resources."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-share-limitations.html#vpc-resource-permissions
   - id: ram-subnet-isolation
     text: Participants cannot view, modify, or delete application resources belonging to other participants or the VPC owner.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html#vpc-sharing
@@ -57,6 +57,12 @@ facts:
   - id: ram-re-share
     text: A resource received through a share cannot be shared again by the recipient.
     source: https://docs.aws.amazon.com/ram/latest/userguide/working-with-sharing-create.html#working-with-sharing-create
+  - id: shared-vpc-routing
+    text: "VPC subnet sharing lets interconnected applications in separate AWS accounts use the routing already available within one VPC."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html
+  - id: participant-security-groups
+    text: "In a shared VPC, participants can add rules to their own security groups referencing security groups owned by another participant or the VPC owner."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-share-limitations.html#vpc-resource-permissions
 diagrams:
   - id: ram-cross-account-sharing
     title: Cross-account resource sharing
@@ -97,6 +103,20 @@ cards:
     q: A network account wants other accounts to attach VPCs to its transit gateway. What sharing service can it use?
     a: AWS RAM can share the transit gateway; recipients can create VPC attachments but cannot manage its route tables.
     facts: [ram-transit]
+  - id: resource-access-manager-012
+    q: "A network team wants to share a default VPC subnet with another account through AWS RAM. Is that subnet eligible?"
+    a: "No. Subnets in the default VPC cannot be shared."
+    facts: [ram-subnets]
+  - id: resource-access-manager-013
+    q: "Applications in separate AWS accounts need close network connectivity within the same trust boundary. How can VPC subnet sharing through AWS RAM help?"
+    a: "Place them in shared VPC subnets so they use the routing within that VPC while retaining separate accounts."
+    facts: [shared-vpc-routing]
+  - id: resource-access-manager-014
+    q: "Two accounts run applications in a VPC shared through AWS RAM. How can a participant security group permit traffic from the other account resources?"
+    a: "Reference the security group of the other participant or VPC owner in a rule on your own security group."
+    facts: [participant-security-groups]
+revised:
+
 ---
 AWS Resource Access Manager (AWS RAM) resource shares define who may use shared resources and what they may do.
 
@@ -117,6 +137,9 @@ A virtual private cloud (VPC) is an isolated virtual network. A subnet is a rang
 - If the question says an invitation is for a transit gateway, think seven days, because AWS lists it among the resource types with that invitation period.
 
 ### Remember
+
+- Default VPC subnets cannot be shared.
+- Shared-subnet applications use intra-VPC routing. Participants can permit traffic with rules referencing other participants' security groups.
 
 - Subnet and transit gateway invitations expire after seven days; resource types not on AWS's seven-day list expire after 12 hours.
 - Regional resources belong in a share in the same Region; global resources use `us-east-1` for the share.

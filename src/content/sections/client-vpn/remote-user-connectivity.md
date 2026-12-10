@@ -97,6 +97,12 @@ facts:
   - id: internet-access
     text: "In the public-subnet Client VPN internet-access setup, clients need an endpoint route and authorization for 0.0.0.0/0, a subnet route to an attached internet gateway, and outbound security-group access."
     source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/how-it-works.html#scenario-internet
+  - id: cloudwatch-metrics
+    text: "AWS Client VPN reports active connections, authentication failures and inbound and outbound traffic to Amazon CloudWatch."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/monitoring-cloudwatch.html
+  - id: saml-provider
+    text: "SAML authentication on an AWS Client VPN endpoint uses a single identity provider."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/federated-authentication.html#saml-requirements
 diagrams:
   - id: client-vpn-subnet-path
     title: Subnet-based remote access path
@@ -224,6 +230,14 @@ cards:
     q: "AWS Client VPN users can reach their VPC but need internet access through an associated public subnet. What network configuration is required?"
     a: "An endpoint route and authorization rule for `0.0.0.0/0`, a subnet route to an attached internet gateway, and security-group rules allowing outbound traffic."
     facts: [internet-access]
+  - id: client-vpn-014
+    q: "A security team needs connection counts, authentication failures and traffic volumes for an AWS Client VPN endpoint. Where should it monitor them?"
+    a: "Amazon CloudWatch metrics for the Client VPN endpoint."
+    facts: [cloudwatch-metrics]
+  - id: client-vpn-015
+    q: "A company wants one AWS Client VPN endpoint to authenticate users through two separate SAML identity providers. Does the endpoint support this?"
+    a: "No. A Client VPN endpoint supports one SAML identity provider."
+    facts: [saml-provider]
 ---
 AWS Client VPN gives individual users encrypted access from their devices to AWS and connected on-premises resources. It uses an OpenVPN-based client and Transport Layer Security (TLS), the protocol that encrypts the connection. Site-to-Site VPN connects networks through IPsec, a suite of network encryption protocols.
 
@@ -254,6 +268,9 @@ Direct Transit Gateway attachment preserves client source IPs. Source network ad
 - If the question says direct remote access to networks on a Transit Gateway, think Transit Gateway-associated Client VPN, because it can attach directly without an intermediate VPC.
 
 ### Remember
+
+- CloudWatch metrics report connections, failed authentication and traffic volumes.
+- Each endpoint supports one SAML identity provider.
 
 - Internet access through a public target subnet needs an endpoint default route and authorization, plus a subnet route to an internet gateway and outbound security-group access.
 - Endpoint associations and client connections are billed hourly; data transfer and optional logging can add charges.

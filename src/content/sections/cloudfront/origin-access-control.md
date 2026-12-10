@@ -46,7 +46,7 @@ facts:
       header through.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html#oac-advanced-settings-s3
   - id: oac-kms
-    text: SSE-KMS objects also require a KMS key policy permitting the CloudFront distribution to use the key.
+    text: "For S3 objects encrypted with SSE-KMS, the KMS key policy grants the CloudFront service principal access for the distribution; scope AWS:SourceArn to the distribution ARN."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html#oac-permissions-sse-kms
   - id: oac-migrate-both
     text: Before migrating from OAI to OAC, update the bucket policy to allow both the OAI and the distribution
@@ -68,6 +68,9 @@ facts:
   - id: oac-lambda-url
     text: "Origin access control can also restrict access to a Lambda function URL origin, so only CloudFront can invoke the URL."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda.html
+  - id: vpc-origins
+    text: "CloudFront VPC origins reach supported Application Load Balancers, Network Load Balancers and EC2 instances in private subnets without giving those origins public access."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html#origin-resources
 diagrams:
   - id: cloudfront-oac-private-origin
     title: CloudFront signs requests to a private S3 origin
@@ -116,7 +119,12 @@ diagrams:
       - The viewer requests content through the distribution.
       - When CloudFront requests the object from S3, OAC signs the request; the bucket policy grants the
         distribution access.
+
 cards:
+  - id: cloudfront-054
+    q: "An internal ALB in private subnets must serve users through CloudFront without any public endpoint of its own. What does CloudFront offer?"
+    a: "A VPC origin. CloudFront reaches ALBs, NLBs and EC2 instances in private subnets over a private connection and becomes the only way in."
+    facts: [vpc-origins]
   - id: cloudfront-010
     q: Why does AWS recommend CloudFront OAC over legacy OAI for S3 origins?
     a: OAC supports all S3 Regions, SSE-KMS objects, and PUT and DELETE requests. SSE-KMS also needs a KMS key
@@ -138,8 +146,8 @@ cards:
   - id: cloudfront-035
     q: CloudFront OAC has a read grant in the S3 bucket policy, but the objects use SSE-KMS. Which additional
       resource policy must the team configure?
-    a: The KMS key policy. It must permit the CloudFront distribution to use the encryption key. The S3 read grant
-      alone does not grant key access.
+    a: The KMS key policy. Grant the CloudFront service principal access and scope AWS:SourceArn to the
+      distribution ARN. The S3 read grant alone does not grant key access.
     facts:
       - oac-read
       - oac-kms
@@ -164,6 +172,10 @@ cards:
     q: "An internet-facing ALB must accept traffic only from CloudFront. What restricts it at the network layer?"
     a: "An ALB security group inbound rule that allows only the CloudFront managed prefix list (a custom origin header checked by the ALB adds a second control)."
     facts: [managed-prefix-list]
+revised:
+  - date: 2026-12-10
+    note: "Added private VPC origins and clarified that the SSE-KMS permission is scoped to the distribution."
+    cards: [cloudfront-035]
 ---
 Origin access control (OAC) lets CloudFront authenticate to an S3 bucket so the bucket can serve content through a distribution without public read access. It protects the origin connection. Remove direct read permissions as well, so viewers cannot bypass CloudFront with S3 URLs.
 
@@ -173,7 +185,7 @@ Origin access control (OAC) lets CloudFront authenticate to an S3 bucket so the 
 2. Set S3 Object Ownership, the setting for who controls uploaded objects, to `Bucket owner enforced`. If access control lists (ACLs), permission lists for buckets or objects, are required, AWS specifies `Bucket owner preferred`.
 3. Grant the CloudFront service principal, the AWS service identity `cloudfront.amazonaws.com`, permission in the bucket policy. For reads, grant `s3:GetObject` on objects and use `AWS:SourceArn` to limit the grant to the distribution's Amazon Resource Name (ARN), its AWS resource identifier.
 4. Attach OAC and select `Sign requests`. CloudFront signs origin requests with Signature Version 4 (SigV4), AWS's request authentication format, and uses HTTPS to S3.
-5. For server-side encryption with AWS KMS (SSE-KMS), encryption of stored objects using a KMS key, also grant the distribution key access in the KMS key policy.
+5. For server-side encryption with AWS KMS (SSE-KMS), encryption of stored objects using a KMS key, also grant the CloudFront service principal key access in the KMS key policy, with `AWS:SourceArn` set to the distribution ARN.
 
 | Signing behavior | API value | Effect |
 |---|---|---|
@@ -182,6 +194,8 @@ Origin access control (OAC) lets CloudFront authenticate to an S3 bucket so the 
 | Do not override authorization header | `no-override` | Preserve viewer Authorization when supplied; otherwise sign |
 
 For `no-override`, add `Authorization` to the cache policy on relevant S3 behaviors so CloudFront forwards the viewer's header.
+
+For supported ALBs, NLBs and EC2 instances in private subnets, choose a CloudFront VPC origin to keep the origin private. This is a separate origin access mechanism from S3 OAC.
 
 ### Exam cues
 

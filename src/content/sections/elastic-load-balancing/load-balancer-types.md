@@ -170,7 +170,7 @@ facts:
     text: "Enabling an Availability Zone causes Elastic Load Balancing to create a load balancer node in that zone."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#availability-zones
   - id: alb-https-targets
-    text: "An Application Load Balancer HTTPS listener terminates client TLS; an HTTP target group leaves the target connection unencrypted and requires no listener certificate or private key on targets, while an HTTPS target group creates a separate encrypted connection."
+    text: "An Application Load Balancer target group's protocol sets the connection to targets: HTTP leaves it unencrypted, while HTTPS opens a separate TLS connection to each target."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-routing-configuration
   - id: nlb-high-throughput
     text: A Network Load Balancer can handle millions of requests per second.
@@ -398,8 +398,8 @@ cards:
     a: CreateListener returns a DuplicateListener error. A request with identical settings is idempotent.
     facts: [listener-port-unique, listener-idempotent]
   - id: elastic-load-balancing-094
-    q: "An Application Load Balancer terminates client HTTPS but forwards to an HTTP target group. Is the target connection encrypted, and do targets need the listener private key?"
-    a: "No. HTTP target traffic is unencrypted, and targets do not need the listener certificate or private key. Use an HTTPS target group when target traffic must be encrypted."
+    q: "An Application Load Balancer terminates client HTTPS but forwards to an HTTP target group. Is the connection to the targets encrypted?"
+    a: "No. With an HTTP target group the connection from the load balancer to targets is unencrypted. Use an HTTPS target group when target traffic must be encrypted."
     facts: [alb-https-targets]
   - id: elastic-load-balancing-095
     q: "A Network Load Balancer must terminate client TLS and encrypt traffic to its targets. Which listener and target group protocols should be configured?"
@@ -491,7 +491,7 @@ An Elastic Load Balancing listener is the entry point that accepts connections o
 
    Choose encryption and addresses separately. TLS, the protocol that encrypts a connection, can terminate at an NLB TLS listener or pass through an NLB TCP listener on port 443. A dualstack ALB accepts both IPv4 and IPv6 clients while its target group controls the target address type. For internet clients that need only IPv6, dualstack without public IPv4 avoids public IPv4 addresses; this option requires an internet-facing ALB.
 8. For Lambda targets, the function and target group must share an account and Region.
-9. Choose the target protocol separately from the listener. An ALB HTTPS listener with an HTTP target group sends unencrypted traffic to targets, which need no listener certificate or private key. An HTTPS target group encrypts that connection, but ALB does not validate the target certificate. An NLB TLS listener can use a TLS target group to create a separate encrypted target connection using certificates installed on the targets.
+9. Choose the target protocol separately from the listener. An ALB HTTPS listener with an HTTP target group sends unencrypted traffic to targets. An HTTPS target group encrypts that connection, but ALB does not validate the target certificate. An NLB TLS listener can use a TLS target group to create a separate encrypted target connection using certificates installed on the targets.
 10. Since October 2025, a nondefault ALB rule can rewrite the host header or URL after matching, without changing its routing decision. Since November 2025, an HTTPS rule can validate a JSON Web Token (JWT), a signed set of claims, before routing. This requires RS256 signatures and a publicly accessible JSON Web Key Set endpoint that supplies verification keys.
 
 For ECS services on Fargate, the ECS guide lists ALB, NLB, and GWLB as supported types. Choose by protocol or the need to inspect traffic with appliances.

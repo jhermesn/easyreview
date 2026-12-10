@@ -53,6 +53,9 @@ facts:
   - id: node-dhmc-requires-agent
     text: DHMC requires SSM Agent 3.2.582.0 or later.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager-default-host-management-configuration.html#dhmc-prerequisites
+  - id: session-remote-forwarding
+    text: "Session Manager can tunnel a local client port through a managed node to a reachable remote host and port; that remote host need not be Systems Manager managed, and the managed-node channel avoids a public inbound listener."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-remote-port-forwarding
 cards:
   - id: systems-manager-028
     q: Engineers need Systems Manager shell access without inbound SSH and with an audit trail. What
@@ -93,6 +96,10 @@ cards:
       - node-dhmc-scope
       - node-dhmc-requires
       - node-dhmc-requires-agent
+  - id: systems-manager-132
+    q: "A private database host has no SSM Agent, but an EC2 managed node can reach it. How can an administrator connect through AWS Systems Manager without exposing a public listener?"
+    a: "Use Session Manager port forwarding to a remote host. Map a local client port to the database host and port through the managed node; the database host need not be managed."
+    facts: [session-remote-forwarding, session-access]
 ---
 Session Manager opens remote sessions to managed nodes through the agent connection. Native sessions remove the need for an inbound SSH port, SSH keys or a bastion, a separate host used to reach private machines.
 
@@ -101,6 +108,8 @@ Session Manager opens remote sessions to managed nodes through the agent connect
 1. Use IAM policies to authorize the user and target node. IAM is the permissions system that controls AWS actions.
 2. Open a browser or CLI session. The channel uses TLS 1.2, encryption for data in transit, with optional additional KMS encryption.
 3. Configure S3 or CloudWatch Logs for native session data. CloudTrail captures session API calls; EventBridge can respond to those API events.
+
+Port forwarding to a remote host maps a local client port through a managed node to a reachable host and destination port. The remote host need not run SSM Agent. The managed-node channel avoids exposing an inbound public listener, but connectivity and name resolution from the managed node to the destination must work.
 
 ### Exam cues
 

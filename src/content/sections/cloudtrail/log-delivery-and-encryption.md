@@ -75,6 +75,12 @@ facts:
   - id: cw-event-types
     text: A trail configured with CloudWatch Logs can deliver management, data, and Insights events that the trail is configured to log.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html
+  - id: stop-trail
+    text: "StopLogging suspends API call recording and log delivery for the specified CloudTrail trail."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StopLogging.html
+  - id: s3-log-format
+    text: "CloudTrail trail log objects delivered to Amazon S3 use gzip-compressed JSON, identified by the json.gz file suffix."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-examples.html#cloudtrail-log-filename-format
 cards:
   - id: cloudtrail-010
     q: How soon should a CloudTrail event reach S3 or CloudWatch Logs, and which time should
@@ -152,6 +158,14 @@ cards:
     a: Update the S3 bucket policy `Resource` ARN so its prefix matches the trail's new S3 prefix, preserving `s3:PutObject` access.
     facts:
       - s3-prefix-policy
+  - id: cloudtrail-067
+    q: "An AWS CloudTrail administrator calls StopLogging on a trail during an incident. What happens to that trail?"
+    a: "API call recording and log file delivery stop for that trail."
+    facts: [stop-trail]
+  - id: cloudtrail-068
+    q: "A security tool must parse AWS CloudTrail trail files delivered to Amazon S3. Which file format should it handle?"
+    a: "Gzip-compressed JSON (`.json.gz`)."
+    facts: [s3-log-format]
 ---
 CloudTrail sends audit logs to S3 and can also send selected events to CloudWatch Logs for monitoring. Server-side encryption means the destination encrypts stored files: SSE-KMS uses an AWS KMS key, while SSE-S3 uses keys managed by S3.
 
@@ -171,6 +185,9 @@ CloudTrail sends audit logs to S3 and can also send selected events to CloudWatc
 - If the question says S3 delivery failed after changing a trail prefix, think update the S3 bucket policy `Resource` ARN prefix, because `s3:PutObject` is scoped to the old prefix.
 
 ### Remember
+
+- Trail files in S3 are gzip-compressed JSON (`.json.gz`).
+- `StopLogging` stops recording and delivery for the specified trail.
 
 - S3 and CloudWatch Logs delivery average about 5 minutes; neither timing is guaranteed.
 - CloudTrail does not forward events larger than 256 KB to CloudWatch Logs or EventBridge.

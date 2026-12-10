@@ -13,8 +13,8 @@ facts:
     text: Control findings come from CSPM security checks; integrations provide other findings.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-concepts.html#securityhub-concepts
   - id: asff
-    text: CSPM processes findings in AWS Security Finding Format, a common format for security finding data.
-    source: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html#what-is-securityhub
+    text: "Security Hub CSPM normalizes findings into AWS Security Finding Format (ASFF), a JSON structure derived from JSON Schema."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings-format.html
   - id: standards
     text: CSPM supports AWS Foundational Security Best Practices and standards based on CIS, PCI DSS, and NIST frameworks; a standard groups security controls.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html#what-is-securityhub
@@ -51,6 +51,15 @@ facts:
   - id: patch-findings
     text: Systems Manager Patch Manager can send patch compliance findings to Security Hub CSPM.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-internal-providers.html#securityhub-internal-providers
+  - id: control-scores
+    text: "Security Hub CSPM security checks create control findings, and control statuses determine both an overall security score and scores for individual standards."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-finding-generation.html
+  - id: finding-retention
+    text: "Security Hub CSPM expires active findings after 90 days without an update and archived findings after 30 days without an update; findings can be exported to S3 for longer retention."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings.html
+  - id: post-enable
+    text: "Security Hub CSPM collects only findings generated after it is enabled; it does not backfill findings generated earlier."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html#securityhub-get-started
 cards:
   - id: security-hub-001
     q: Which prerequisite supports most AWS Security Hub CSPM control checks when CSPM is enabled without Security Hub?
@@ -73,7 +82,7 @@ cards:
     facts: [finding-origin]
   - id: security-hub-010
     q: "What format does AWS Security Hub CSPM use to process security findings?"
-    a: "AWS Security Finding Format (ASFF), a common format for security finding data."
+    a: "AWS Security Finding Format (ASFF), a standardized JSON structure derived from JSON Schema."
     facts: [asff]
   - id: security-hub-011
     q: "A team wants AWS Config rule evaluations included in AWS Security Hub CSPM findings. Which integration should it activate?"
@@ -85,6 +94,18 @@ cards:
     a: "Yes. It receives findings from supported third-party products and can send findings to other AWS services and supported third-party products."
     facts: [third-party-findings]
 
+  - id: security-hub-036
+    q: "An AWS Security Hub CSPM team needs to assess compliance across all enabled controls and within each standard. What results does CSPM provide?"
+    a: "Control findings and security scores. Check results determine control status, which feeds the overall score and per-standard scores."
+    facts: [control-scores]
+  - id: security-hub-037
+    q: "An incident team needs AWS Security Hub CSPM findings retained beyond their built-in expiration periods. What should it design?"
+    a: "Export findings to Amazon S3. CSPM deletes active findings after 90 days without updates and archived findings after 30 days without updates."
+    facts: [finding-retention]
+  - id: security-hub-038
+    q: "A team enables AWS Security Hub CSPM and expects findings generated before enablement to appear automatically. Will CSPM backfill them?"
+    a: "No. CSPM detects and consolidates findings generated after enablement; earlier findings are not backfilled."
+    facts: [post-enable]
 diagrams:
   - id: security-hub-config-integration
     title: Config rule results imported as CSPM findings
@@ -129,6 +150,9 @@ diagrams:
       - AWS Config publishes rule evaluations after CSPM enablement.
       - The active Config integration converts evaluations to ASFF findings; CSPM control checks use a separate service-linked rule path.
 revised:
+  - date: 2026-12-10
+    note: "Added security scores, finding retention, JSON-based ASFF, and the limit on findings from before enablement."
+    cards: ["security-hub-010"]
   - date: 2026-11-23
     note: The integration card now tests supported third-party findings.
     cards: [security-hub-033]
@@ -154,6 +178,8 @@ AWS added service-linked recorder guidance in May 2026. For older scenarios or C
 |---|---|---|
 | Check AWS resource settings | CSPM controls backed by service-linked Config rules | Control findings |
 | Collect findings from other security tools | Product integrations | Findings in a common format |
+
+Control findings drive the security scores across enabled controls and within each standard. CSPM uses JSON-based AWS Security Finding Format (ASFF) for findings. It does not backfill findings from before enablement. Export findings to S3 for retention beyond the active and archived finding expiration periods.
 
 ### Exam cues
 

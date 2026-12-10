@@ -4,7 +4,7 @@ level: associate
 order: 30
 facts:
   - id: gateway-routes
-    text: "A gateway endpoint adds a service prefix-list route to associated route tables. Clients use the service public endpoint through that route, without endpoint network interfaces. AWS manages the route: associate or disassociate the route table to add or remove it; direct edits and deletion are not allowed."
+    text: "A gateway endpoint adds a service prefix-list route to associated route tables. Clients use the service public endpoint through that route. AWS manages the route: associate or disassociate the route table to add or remove it; direct edits and deletion are not allowed."
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html#gateway-endpoint-routing
   - id: gateway-boundary
     text: An S3 gateway endpoint cannot be extended through VPN, peering, Transit Gateway, or Direct

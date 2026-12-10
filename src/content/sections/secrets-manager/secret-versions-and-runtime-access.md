@@ -58,6 +58,9 @@ facts:
     text: Credential rotation updates both the stored secret and the credential in the target database
       or service.
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  - id: private-endpoint
+    text: "A Secrets Manager interface VPC endpoint provides a private connection through AWS PrivateLink; enabling private DNS lets clients keep using the service's standard Regional DNS name."
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html
 cards:
   - id: secrets-manager-011
     q: What does Secrets Manager return when GetSecretValue has no VersionId or VersionStage?
@@ -107,6 +110,10 @@ cards:
       - discovery
       - discovery-date
     trap: true
+  - id: secrets-manager-038
+    q: "A VPC-connected AWS Lambda function must retrieve an AWS Secrets Manager value over a private connection while keeping the standard Regional service name. What should the team configure?"
+    a: "A Secrets Manager interface VPC endpoint with private DNS enabled. The standard Regional name then reaches the service through the private endpoint."
+    facts: [private-endpoint]
 ---
 Secrets Manager stores encrypted credentials separately from application code. A secret has metadata and versions of its value; applications retrieve the required version at runtime, meaning while the application is running.
 
@@ -122,7 +129,7 @@ Secrets Manager stores encrypted credentials separately from application code. A
    | AWSPREVIOUS | Previous value |
    | AWSPENDING | Value being prepared during rotation |
 
-4. Call GetSecretValue with permission to read the secret and, for a customer managed key, permission to decrypt with that key. A VersionId selects a specific version; VersionStage selects a label. If both are supplied, they must agree. Retrieval creates a CloudTrail audit event.
+4. For private access from a VPC-connected Lambda function, create a Secrets Manager interface VPC endpoint. Enable private DNS to retain the standard Regional service name. Call GetSecretValue with permission to read the secret and, for a customer managed key, permission to decrypt with that key. A VersionId selects a specific version; VersionStage selects a label. If both are supplied, they must agree. Retrieval creates a CloudTrail audit event.
 5. Account for how the consumer receives updates. ECS environment injection happens at container startup, so rotated values require new tasks. Environment variables are available to code, logs, and debugging tools inside the container.
 6. A tool that accepts Parameter Store references can use /aws/reference/secretsmanager/ followed by the secret name with GetParameter or GetParameters. This passes the request through to Secrets Manager and preserves its access controls.
 
@@ -136,6 +143,7 @@ Existing CodeGuru Reviewer repository associations can find unprotected secrets 
 
 ### Remember
 
+- An interface VPC endpoint supplies a private Secrets Manager connection; private DNS preserves the standard service name.
 - Secret value quota: 65,536 bytes.
 - Retrieval requires secretsmanager:GetSecretValue and, for a customer managed key, kms:Decrypt.
 - GetSecretValue defaults to AWSCURRENT.

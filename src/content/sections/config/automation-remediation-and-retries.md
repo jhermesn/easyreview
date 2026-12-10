@@ -98,6 +98,9 @@ facts:
   - id: lambda-target
     text: An EventBridge rule can invoke an AWS Lambda function as a target.
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html
+  - id: disable-unrestricted-ssh
+    text: "The Systems Manager Automation runbook AWS-DisableIncomingSSHOnPort22 removes security group rules that permit unrestricted inbound SSH on TCP port 22."
+    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/disable-incoming-ssh.html
 diagrams:
   - id: config-compliance-flow
     title: Record, evaluate, remediate and aggregate
@@ -278,6 +281,10 @@ cards:
     q: How can AWS Config compliance changes invoke an AWS Lambda function?
     a: Match Config compliance change events with an EventBridge rule that targets the Lambda function.
     facts: [compliance-events, lambda-target]
+  - id: config-067
+    q: "AWS Config flags unrestricted inbound SSH on a security group. Which Systems Manager Automation runbook can remove that exposure?"
+    a: "`AWS-DisableIncomingSSHOnPort22`. Configure it as the remediation action for the security group reported as noncompliant."
+    facts: [disable-unrestricted-ssh, remediation-runbook, ssh-rule]
 ---
 AWS Config **remediation** corrects a resource that a rule reports as noncompliant. The rule detects the problem; a Systems Manager Automation **runbook**, a document listing corrective actions, performs the fix.
 
@@ -286,7 +293,7 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 1. Associate a managed or custom Automation runbook with a supported Config rule. For rules created by a conformance pack, put the remediation in the pack template and update the pack. Direct `PutRemediationConfigurations` does not support service-linked rules, including organization rules.
 2. Supply the runbook's parameters. A **static parameter** stays fixed; a **dynamic parameter** receives the noncompliant resource ID at runtime.
 3. Choose manual or automatic remediation. Manual waits for an operator to select resources and start the action. Automatic starts for reported noncompliance and requires `AutomationAssumeRole`, the IAM role whose permissions Automation uses.
-4. Configure retries for failed automatic actions within a time window.
+4. For unrestricted inbound SSH, pair `restricted-ssh` with `AWS-DisableIncomingSSHOnPort22`, a runbook that removes unrestricted TCP port 22 security group rules. Configure retries for failed automatic actions within a time window.
 5. For notifications, match `aws.config` events of type `Config Rules Compliance Change` in EventBridge and target an SNS topic, a channel for publishing messages to subscribers. `ComplianceChangeNotification` identifies a changed compliance result. This notification path is separate from automatic remediation.
 
 ### Exam cues
@@ -301,6 +308,7 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 
 ### Remember
 
+- `AWS-DisableIncomingSSHOnPort22` removes unrestricted inbound SSH rules from security groups.
 - Recording covers selected supported resource types. Continuous recording captures changes as they happen; daily recording retains only the latest changed state over 24 hours.
 - `access-keys-rotated` defaults to 90 days and excludes root user keys.
 - `restricted-ssh` checks unrestricted SSH from `0.0.0.0/0` or `::/0`, meaning any IPv4 or IPv6 address. It has both change and periodic triggers.

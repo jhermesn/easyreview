@@ -27,6 +27,9 @@ facts:
   - id: job-independence
     text: A discovery job has its own bucket scope, identifiers, and schedule and can run once or repeatedly.
     source: https://docs.aws.amazon.com/macie/latest/user/discovery-jobs.html
+  - id: membership-methods
+    text: "Macie accounts can be centrally administered through AWS Organizations integration or through membership invitations that the invited accounts accept."
+    source: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html#macie-features
 cards:
   - id: macie-002
     q: A Macie administrator needs ongoing organization-wide discovery and a separate targeted monthly scan. What should the team use?
@@ -59,9 +62,13 @@ cards:
     a: No. The delegated Macie administrator manages automated discovery settings for organization accounts.
     facts:
       - administrator-discovery
+  - id: macie-024
+    q: "A team needs central Amazon Macie administration for several accounts. Which membership mechanisms are available?"
+    a: "AWS Organizations integration or accepted Macie membership invitations."
+    facts: [membership-methods]
 ---
 
-Amazon Macie organization administration lets a central security account manage discovery across member accounts. A delegated administrator is an account chosen by the Organizations management account to administer a service for the organization.
+Amazon Macie organization administration lets a central security account manage discovery across member accounts. Membership can use AWS Organizations integration or accepted Macie invitations. A delegated administrator is an account chosen by the Organizations management account to administer a service for the organization.
 
 ### How it works
 
@@ -79,6 +86,7 @@ Amazon Macie organization administration lets a central security account manage 
 ### Remember
 
 - The Organizations management account chooses the delegated administrator.
+- Accepted Macie invitations provide an alternative to Organizations integration for multi-account membership.
 - One administrator account serves the organization and must be designated separately in each Region.
 - Members cannot manage organization-controlled automated discovery settings.
 - Automated discovery and targeted jobs have separate configuration.

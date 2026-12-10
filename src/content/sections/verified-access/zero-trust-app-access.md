@@ -18,6 +18,9 @@ facts:
   - id: no-vpn
     text: Verified Access removes the VPN requirement for corporate apps. It checks each application request against security requirements using user identity and device context.
     source: https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html
+  - id: endpoint-targets
+    text: "AWS Verified Access endpoint types include load balancer, network interface, network CIDR, and Amazon RDS targets."
+    source: https://docs.aws.amazon.com/verified-access/latest/ug/verified-access-endpoints.html#endpoint-types
 cards:
   - id: verified-access-001
     q: Remote employees need access to internal web applications hosted in AWS based on their identity and device security state, without a VPN. Which service fits?
@@ -35,6 +38,10 @@ cards:
     q: Employees may access an internal app through AWS Verified Access only when their identity and device security state meet company requirements. What should the team configure?
     a: A Cedar access policy that evaluates trust data from the identity and device providers.
     facts: [cedar-policy]
+  - id: verified-access-005
+    q: "An AWS Verified Access application sits behind a load balancer, while another application uses a specific network interface. Which endpoint types fit?"
+    a: "A load balancer endpoint for the first application and a network interface endpoint for the second. Verified Access also supports network CIDR and RDS endpoint types."
+    facts: [endpoint-targets]
 ---
 AWS Verified Access applies zero-trust checks to each request for a corporate application. Mental model: a per-request gate that asks who the user is and whether the device is healthy.
 
@@ -42,7 +49,7 @@ AWS Verified Access applies zero-trust checks to each request for a corporate ap
 
 1. Create trust providers for users and, optionally, devices.
 2. Create a Verified Access instance and attach the providers.
-3. Create a group with a group policy and an endpoint per application.
+3. Create a group with a group policy and an endpoint per application. Choose a load balancer or network interface target for those application designs; network CIDR and RDS endpoint types are also available.
 4. Each request is evaluated against the Cedar policy using the trust data.
 
 ### Exam cues
@@ -52,6 +59,7 @@ AWS Verified Access applies zero-trust checks to each request for a corporate ap
 
 ### Remember
 
+- Endpoint target types include load balancer, network interface, network CIDR, and RDS.
 - Instance, endpoint, group, policy, trust provider.
 - One identity provider, many device providers.
 - Group policy is inherited by endpoints.

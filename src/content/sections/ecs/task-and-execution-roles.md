@@ -95,6 +95,9 @@ facts:
   - id: ecs-roles-shared-task
     text: The task IAM role provides credentials to the containers in an ECS task.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
+  - id: ecs-roles-parameter-refresh
+    text: "Amazon ECS loads a Parameter Store value into a container environment variable at startup; later parameter changes require a new task or a forced service deployment to reach the container."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-ssm-paramstore.html
 cards:
   - id: ecs-084
     q: Two ECS containers need different task IAM roles. How should they be deployed?
@@ -209,6 +212,10 @@ cards:
     q: Who can access a Secrets Manager value injected into an Amazon ECS container environment variable?
     a: Applications in the container, container logs and debugging tools can access the environment variable.
     facts: [ecs-roles-secret-exposure]
+  - id: ecs-085
+    q: "An Amazon ECS service injects a Systems Manager Parameter Store value into container environment variables. How should it pick up an updated parameter?"
+    a: "Force a new service deployment or launch replacement tasks. Running containers keep the value injected when they started."
+    facts: [ecs-roles-parameter-refresh]
 ---
 
 ECS separates application permissions from the permissions needed to start a task. An IAM role is an assumable identity with permissions and temporary credentials; its trust policy defines who may assume it.
@@ -229,7 +236,7 @@ For injection, grant `secretsmanager:GetSecretValue` for Secrets Manager or `ssm
 
 For a private registry outside AWS, set `repositoryCredentials` and grant the execution role access to the Secrets Manager registry secret. Add `kms:Decrypt` if it uses a customer managed key.
 
-Injected Secrets Manager environment variables are read at container startup. After rotation, launch a new task or force a new service deployment. Injecting a specific JSON key or version needs Fargate Linux platform 1.4.0 or later, or Windows platform 1.0.0.
+Injected Secrets Manager and Parameter Store environment variables are read at container startup. After a value changes, launch a new task or force a new service deployment. Injecting a specific Secrets Manager JSON key or version needs Fargate Linux platform 1.4.0 or later, or Windows platform 1.0.0.
 
 Applications, container logs and debugging tools can access injected environment variables.
 

@@ -118,8 +118,11 @@ facts:
     text: The Route 53 SLA covers authoritative DNS hosted-zone availability and excludes API and console availability.
     source: https://aws.amazon.com/route53/sla/
   - id: dnssec-keys
-    text: "DNSSEC signing is limited to public hosted zones and lets resolvers check response origin and integrity; each key-signing key is backed by an asymmetric customer managed KMS key you own, Route 53 manages the zone-signing key, and a DS record in the parent zone completes the chain of trust."
+    text: "DNSSEC signing is limited to public hosted zones and lets resolvers check response origin and integrity; each key-signing key is backed by an asymmetric customer managed KMS key you own, and Route 53 manages the zone-signing key."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec.html#dns-configuring-dnssec
+  - id: dnssec-chain
+    text: "Turning on signing is not enough: a DS record for the zone in the parent zone establishes the DNSSEC chain of trust."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec-enable-signing.html#dns-configuring-dnssec-chain-of-trust
   - id: dnssec-alarms
     text: "AWS recommends CloudWatch alarms for Route 53 DNSSECInternalFailure and DNSSECKeySigningKeysNeedingAction errors so signing failures can be corrected before they cause a DNS outage."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec.html#dns-configuring-dnssec
@@ -278,7 +281,7 @@ cards:
   - id: route53-073
     q: "What does a team need to sign a public Route 53 hosted zone with DNSSEC?"
     a: "A key-signing key backed by an asymmetric customer managed KMS key, then a DS record added at the parent zone. Private hosted zones cannot be signed."
-    facts: [dnssec-keys]
+    facts: [dnssec-keys, dnssec-chain]
   - id: route53-088
     q: "A team signs an Amazon Route 53 public hosted zone with DNSSEC. Which CloudWatch error metrics should have alarms to help prevent a DNS outage?"
     a: "DNSSECInternalFailure and DNSSECKeySigningKeysNeedingAction. Investigate these errors promptly to keep signing operational."
@@ -294,7 +297,7 @@ cards:
   - id: route53-091
     q: "An application needs to detect forged or altered DNS responses from an Amazon Route 53 public hosted zone. What protection does DNSSEC provide?"
     a: "Response origin and integrity checks through digital signatures. DNSSEC signs the responses so resolvers can check who supplied them and whether they were changed."
-    facts: [dnssec-keys]
+    facts: [dnssec-keys, dnssec-chain]
 ---
 Route 53 health checks, routing settings and Resolver DNS Firewall rules determine how DNS answers and queries behave during failures. Their operational details matter when a health signal, record weight or firewall rule produces an unexpected result.
 

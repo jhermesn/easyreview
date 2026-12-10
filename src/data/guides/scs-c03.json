@@ -591,7 +591,8 @@
                 "iam/credentials-and-mfa",
                 "iam/saml-and-oidc-federation",
                 "directory-service/basics",
-                "reference-architectures/secure-multi-account-access"
+                "reference-architectures/secure-multi-account-access",
+                "cognito/operations-in-depth"
               ]
             },
             {
@@ -718,7 +719,8 @@
                 "privatelink/interface-endpoints-and-private-access",
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "client-vpn/basics",
-                "verified-access/zero-trust-app-access"
+                "verified-access/zero-trust-app-access",
+                "dynamodb/encryption-and-private-access"
               ]
             },
             {
@@ -750,7 +752,9 @@
                 "s3/encryption-and-bucket-keys",
                 "ebs/encryption-and-regional-copies",
                 "rds/encryption-authentication-and-maintenance",
-                "emr/distributed-processing-workloads"
+                "emr/distributed-processing-workloads",
+                "dynamodb/encryption-and-private-access",
+                "ec2/nitro-enclaves"
               ]
             },
             {

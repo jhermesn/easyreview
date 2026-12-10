@@ -67,6 +67,9 @@ facts:
     text: A stop condition uses a CloudWatch alarm to stop an FIS experiment when workload performance
       crosses an unacceptable threshold.
     source: https://docs.aws.amazon.com/fis/latest/userguide/experiment-templates.html#experiment-templates
+  - id: template-service-faults
+    text: "AWS FIS offers actions to stop EC2 instances or ECS tasks, delete EKS pods, and trigger Aurora DB cluster failover."
+    source: https://docs.aws.amazon.com/fis/latest/userguide/fis-actions-reference.html
 cards:
   - id: fis-001
     q: A team must test whether a multi-AZ application tolerates losing an Availability Zone. Which FIS
@@ -124,6 +127,10 @@ cards:
       target to be skipped; a missing explicit resource identifier still fails.
     facts:
       - template-empty
+  - id: fis-020
+    q: "An AWS Fault Injection Service experiment must test recovery from compute loss and an Aurora writer failure. Which service actions can supply those faults?"
+    a: "Choose EC2 instance stop, ECS task stop, or EKS pod deletion for compute loss, and Aurora DB cluster failover for the database."
+    facts: [template-service-faults]
 diagrams:
   - id: fis-action-dependencies
     title: Use startAfter to order FIS actions
@@ -178,7 +185,7 @@ AWS Fault Injection Service runs controlled fault experiments to test how a work
 1. Plan the behavior to test and try it in pre-production first. FIS performs real actions on real resources.
 2. Define targets, the resources eligible for a fault. Use resource identifiers or criteria such as tags and filters. With multiple tags, resources must match all of them.
 3. Limit the blast radius, meaning the resources affected, with a selection mode. FIS selects targets before actions start and keeps that set for the experiment.
-4. Choose actions and parameters. Use `startAfter` when another action must finish first. Actions without dependencies start at the beginning.
+4. Choose actions and parameters, such as stopping EC2 instances or ECS tasks, deleting EKS pods, or triggering Aurora DB cluster failover. Use `startAfter` when another action must finish first. Actions without dependencies start at the beginning.
 5. Supply an experiment role that trusts `fis.amazonaws.com` and permits the required actions. An Amazon Resource Name, or ARN, identifies a specific resource. Restrict its resource permissions and use `aws:SourceAccount` and `aws:SourceArn` trust conditions.
 6. Preview target selection with `actionsMode: skip-all`, then run the planned experiment with stop conditions. A preview resolves targets but does not prove fault-action permissions.
 
