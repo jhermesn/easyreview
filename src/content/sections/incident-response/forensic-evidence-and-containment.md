@@ -36,6 +36,9 @@ facts:
   - id: automated-ir-tags
     text: Automated EC2 incident response workflows can capture instance configuration and state, isolate the instance, and use resource tags to coordinate workflow steps.
     source: https://aws.amazon.com/blogs/security/how-to-automate-incident-response-in-aws-cloud-for-ec2-instances/
+  - id: suspect-termination-protection
+    text: Turning on termination protection for a suspect EC2 instance stops anyone from terminating it through the console or API while the investigation runs; Auto Scaling can still terminate it.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingDisableAPITermination.html#Using_ChangingDisableAPITermination
 cards:
   - id: incident-response-001
     q: An EC2 instance is suspected of being compromised. Which evidence must be captured before the instance is stopped?
@@ -72,6 +75,10 @@ cards:
     q: You receive an AWS abuse notice about a compromised EC2 instance. How should you respond to AWS Trust & Safety?
     a: "Investigate and remediate the resource, then reply to the notice detailing the remediation and prevention steps.\n- AWS Trust & Safety handles abuse enforcement and does not provide technical support."
     facts: [abuse-notice-response]
+  - id: incident-response-009
+    q: During an investigation, a compromised EC2 instance must not be terminated by mistake through the console or API. What setting helps?
+    a: Turn on EC2 termination protection (DisableApiTermination). It blocks console and API termination, but Auto Scaling can still terminate the instance.
+    facts: [suspect-termination-protection]
 ---
 Incident response on AWS means containing the resource, preserving evidence and finding the cause, in that order, without destroying what you need. Mental model: quarantine, then copy, then analyze elsewhere.
 

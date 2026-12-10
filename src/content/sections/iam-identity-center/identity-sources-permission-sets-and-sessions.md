@@ -72,6 +72,18 @@ facts:
   - id: instance-types
     text: "An organization instance of IAM Identity Center, enabled in the Organizations management account, supports all features and is recommended; an account instance is bound to one account and Region for simpler single-account application access."
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-instances.html#identity-center-instances
+  - id: customer-policy-match
+    text: A customer managed policy referenced by an IAM Identity Center permission set must be created in each target account with the specified name and path.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetcustom.html#permissionsetscmpconcept
+  - id: customer-policy-content
+    text: IAM Identity Center permits customer managed policies to grant different permissions across accounts, though AWS recommends matching them.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtocmp.html
+  - id: revoke-role-sessions
+    text: The IAM Identity Center revocation procedure uses an SCP deny for the user and removes permission set assignments to stop active role access and prevent new role sessions.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html
+  - id: revoke-portal-sessions
+    text: IAM Identity Center can delete a user's active portal sessions, and AWS directs administrators to delete them before disabling user access in the console.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html
 diagrams:
   - id: identity-center-account-access
     title: Sign in and access an account
@@ -125,6 +137,19 @@ cards:
     q: "A company wants one place to give workforce users access to many AWS accounts. Which IAM Identity Center instance type fits?"
     a: "An organization instance, enabled in the Organizations management account. Account instances cannot manage access to multiple AWS accounts."
     facts: [instance-types]
+  - id: iam-identity-center-011
+    q: Why does an IAM Identity Center permission set using a customer managed policy fail in a target account?
+    a: Create the customer managed policy in that account with the name and path specified in the permission set. Identity Center does not create it.
+    facts: [customer-policy-match]
+  - id: iam-identity-center-012
+    q: Must customer managed policies referenced by an IAM Identity Center permission set grant identical permissions in every account?
+    a: No. Different permissions are allowed, though AWS recommends matching permissions across accounts.
+    facts: [customer-policy-content]
+    trap: true
+  - id: iam-identity-center-013
+    q: How can an administrator revoke an active IAM Identity Center user's role and portal access?
+    a: Follow the AWS revocation procedure, including an SCP deny for active role sessions and removal of assignments. Delete active portal sessions before disabling user access.
+    facts: [revoke-role-sessions, revoke-portal-sessions]
 ---
 
 IAM Identity Center gives workforce users single sign-on access to assigned AWS accounts and applications. A single sign-on lets users sign in once and reach their assigned resources.
@@ -144,6 +169,8 @@ IAM Identity Center gives workforce users single sign-on access to assigned AWS 
 
 ### Exam cues
 
+- If the question says an IAM Identity Center customer managed policy is missing in a target account, think create it with the specified name and path, because Identity Center does not create it.
+- If the question says revoke an active IAM Identity Center user, think deny active role sessions, remove assignments and delete portal sessions, because disabling the user alone does not end all active access.
 - If the question says corporate users need access to many accounts, think permission sets and group assignments, because Identity Center creates roles in the assigned accounts.
 - If the question says synchronize users from an external provider, think SCIM, because SAML sign-in does not query the provider for users and groups.
 - If the question says department must match a resource tag, think attributes for access control and `aws:PrincipalTag`, because Identity Center passes selected attributes as session tags. Enable the feature and map the Department key to the populated `${path:enterprise.department}` attribute from an external provider.

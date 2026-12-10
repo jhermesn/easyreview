@@ -92,7 +92,14 @@ facts:
   - id: awslogs-role
     text: With the awslogs driver on EC2 container instances, logs:CreateLogStream and logs:PutLogEvents must be on the container instance role, or on the task execution role when the task has one.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html
+  - id: ecs-roles-shared-task
+    text: The task IAM role provides credentials to the containers in an ECS task.
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
 cards:
+  - id: ecs-084
+    q: Two ECS containers need different task IAM roles. How should they be deployed?
+    a: Use separate tasks with different task roles. Containers in the same task receive credentials from that task's role. Choose Fargate for task isolation; EC2 containers can potentially reach other task credentials on the host.
+    facts: [ecs-roles-shared-task, ecs-roles-isolation]
   - id: ecs-003
     q: An ECS application must read S3 objects using its own AWS permissions. Which role needs access?
     a: The task IAM role. It provides the application credentials and uses ecs-tasks.amazonaws.com in
@@ -228,6 +235,7 @@ Applications, container logs and debugging tools can access injected environment
 
 ### Exam cues
 
+- If the question says ECS containers need different task roles, think separate tasks, because a task role supplies credentials to the containers in its task.
 - If the question says a running ECS application is denied S3 access, think task role and resource policies, because the application uses task credentials.
 - If the question says a Fargate task cannot inject a secret at startup, think execution-role permissions, because the agent retrieves the referenced secret.
 - If the question says an EC2 host cannot join an ECS cluster, think container instance role, because registration is an agent operation.

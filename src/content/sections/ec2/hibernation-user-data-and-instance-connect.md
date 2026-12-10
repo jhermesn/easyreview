@@ -51,6 +51,36 @@ facts:
   - id: metadata-identity-key
     text: EC2 instance metadata includes the instance ID and, when supplied at launch, its public key.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html
+  - id: lost-linux-key
+    text: An EBS-backed Linux instance with a lost private key can regain SSH access by adding a new public key to authorized_keys on its root volume while the volume is attached to a temporary instance.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#replacing-lost-key-pair
+  - id: imds-linux-owner
+    text: Linux iptables owner rules can restrict IMDS access by process user and allow selected users to reach it.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-limiting-access.html#instance-metadata-limiting-access-linux
+  - id: imds-role-credentials
+    text: The AWS SDKs and AWS CLI on an EC2 instance fetch the instance role's temporary credentials from the instance metadata service without any setup.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html#instance-metadata-security-credentials
+  - id: ssh-host-fingerprint
+    text: Comparing the SSH host fingerprint shown at connection with the fingerprint obtained from the instance helps verify its identity.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connection-prereqs-general.html#connection-prereqs-fingerprint
+  - id: windows-reset-agent
+    text: Before resetting a Windows administrator password with EC2Launch v2, verify that its agent is installed and running.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step1
+  - id: windows-reset-volume
+    text: To reset the password with EC2Launch v2, stop the instance and detach its root volume.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step2
+  - id: windows-reset-helper
+    text: Attach the original root volume as a secondary volume to a temporary instance in the same Availability Zone.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step3
+  - id: windows-reset-once
+    text: Deleting the EC2Launch v2 .run-once file on the attached volume makes once tasks run again.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step4
+  - id: windows-reset-restart
+    text: After deleting the .run-once file, reattach the root volume, start the original instance and retrieve its new administrator password using the instance key pair.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step5
+  - id: windows-reset-version
+    text: The temporary Windows instance must use a different Windows version to avoid disk signature collisions.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step3
 cards:
   - id: ec2-067
     q: A Java application on EC2 takes 20 minutes to load caches after boot. The instances are stopped at night and must resume ready to serve in the morning. Which EC2 feature fits?
@@ -100,6 +130,26 @@ cards:
     q: Where can software on an EC2 instance find its local IPv4 address and assigned public IPv4 address?
     a: In instance metadata, under local-ipv4 and public-ipv4.
     facts: [address-metadata]
+  - id: ec2-147
+    q: How can an administrator recover SSH access to an EBS-backed Linux EC2 instance after losing its private key?
+    a: Stop the instance and attach its root volume to a temporary instance. Add a new public key to authorized_keys, then return the volume and start the original instance.
+    facts: [lost-linux-key]
+  - id: ec2-148
+    q: How can an administrator restrict EC2 instance metadata access to trusted Linux users while blocking another process user?
+    a: Use local iptables owner rules to restrict access by the process user, with rules allowing the trusted users.
+    facts: [imds-linux-owner]
+  - id: ec2-149
+    q: How can an administrator check the identity of an EC2 instance when connecting over SSH?
+    a: Compare the displayed SSH host fingerprint with the fingerprint obtained from the instance console output.
+    facts: [ssh-host-fingerprint]
+  - id: ec2-150
+    q: How can an administrator reset a Windows EC2 password using EC2Launch v2 and a temporary instance?
+    a: Verify the agent runs, stop the instance, and attach its root volume to a temporary instance in the same Availability Zone using a different Windows version. Delete .run-once, reattach the root volume, start the original instance, and retrieve the password with its key pair.
+    facts: [windows-reset-agent, windows-reset-volume, windows-reset-helper, windows-reset-once, windows-reset-restart, windows-reset-version]
+  - id: ec2-151
+    q: After the instance metadata service is turned off on an EC2 instance, AWS CLI calls that relied on the instance's IAM role fail. Why?
+    a: The CLI and SDKs read the role's temporary credentials from instance metadata. With the metadata service off, they find no role credentials.
+    facts: [imds-role-credentials, imdsv2]
 ---
 Three EC2 features that change how an instance starts and how you reach it: hibernation keeps memory across a stop, user data configures the first boot, and Instance Connect replaces long-lived SSH keys.
 
@@ -119,6 +169,11 @@ Three EC2 features that change how an instance starts and how you reach it: hibe
 
 ### Exam cues
 
+- If the question says a Linux EC2 private key is lost, think a temporary instance and the EBS root volume, because a new public key can be added to authorized_keys.
+- If the question says code on an EC2 instance lost its role credentials after IMDS was turned off, think instance metadata, because the SDKs and CLI read role credentials from it.
+- If the question says only trusted Linux users should reach EC2 instance metadata, think iptables owner rules, because they match the user running a process.
+- If the question says verify an EC2 SSH host, think compare its displayed fingerprint with the instance fingerprint, because a mismatch can indicate an impostor.
+- If the question says reset a Windows EC2 password with EC2Launch v2, think verify the agent and use a temporary instance to delete .run-once, because once tasks run again after the root volume is restored.
 - If the question says an EC2 application needs its own addresses, think instance metadata, because it exposes local and assigned public IPv4 addresses.
 - If the question says long warm-up time and instances stopped on a schedule, think hibernation.
 - If the question says install software at launch, think user data; for fixed, slow installs, bake them into a golden AMI.
