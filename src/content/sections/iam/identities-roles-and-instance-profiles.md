@@ -7,8 +7,9 @@ facts:
     text: A role trust policy controls who may assume the role.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#term_trust-policy
   - id: role-permissions
-    text: A role permissions policy defines the actions and resources available through the role.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#iam-term-role
+    text: A role permissions policy defines its allowed actions and resources. AWS evaluates applicable policies
+      when the role makes a request, so editing permissions can affect sessions that are already active.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies-introduction
   - id: profile-limit
     text: An instance profile can contain only one role; a role can appear in multiple profiles.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html#id_roles_use_switch-role-ec2_instance-profiles
@@ -20,7 +21,7 @@ facts:
     text: IAM groups contain users, and users receive permissions from policies attached to their groups.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html#id_groups
   - id: group-not-principal
-    text: An IAM group cannot be a Principal in a resource policy.
+    text: An IAM user group distributes permissions but cannot authenticate, sign in, or be a Principal in a resource policy.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html#id_groups
   - id: group-no-nesting
     text: IAM groups cannot contain other groups.
@@ -98,7 +99,7 @@ cards:
       - key-rotation
   - id: iam-028
     q: Can an IAM group contain another group or be named as Principal in an S3 bucket policy?
-    a: No. Groups contain users and distribute identity-policy permissions; they are not authenticated principals.
+    a: No. Groups distribute permissions to their user members. They cannot authenticate or sign in, so they cannot be principals in a resource policy.
     trap: true
     facts:
       - group-members
@@ -150,6 +151,11 @@ cards:
     trap: true
     facts: [profile-remove-delay]
 
+  - id: iam-158
+    q: "An application uses an active IAM role session when an administrator changes the role permissions policy. Must the session expire before its requests can be affected?"
+    a: "No. AWS evaluates applicable policies on requests, so permission changes can affect an active role session."
+    trap: true
+    facts: [role-permissions]
 diagrams:
   - id: iam-ec2-credentials
     title: EC2 applications use temporary role credentials
@@ -208,7 +214,7 @@ IAM identities determine who makes a request. A role supplies permissions throug
 
 ### How it works
 
-1. Set the role trust policy to identify who can assume it. Attach a permissions policy for the actions and resources the application needs.
+1. Set the role trust policy to identify who can assume it. Attach a permissions policy for the actions and resources the application needs. Applicable policies are evaluated on requests, so permission edits can affect sessions that are already active.
 2. Put the role in an instance profile and attach the profile to EC2. The console creates the profile for an EC2 role; CLI and API workflows create it separately.
 3. The application retrieves temporary credentials from instance metadata, information available to software on the instance. An AWS software development kit (SDK) instance profile credential provider can refresh them as EC2 rotates them. The AWS CLI can also retrieve the attached role's temporary credentials from metadata.
 4. For human access, IAM groups distribute policies to their user members. Multi-factor authentication (MFA) adds an independent factor: a password is something known, a security key is something held, and a biometric is something inherent to the person.
@@ -225,7 +231,7 @@ IAM identities determine who makes a request. A role supplies permissions throug
 
 - An instance profile contains one role. A role can be in multiple profiles.
 - A user can have at most two access keys, allowing old and replacement keys to overlap.
-- Group policies contribute to user permissions. Groups cannot be nested or named as principals, the authenticated identities in requests.
+- Group policies contribute to user permissions. Groups cannot sign in, be nested, or be named as principals, the authenticated identities in requests.
 - Root and IAM users have separate MFA configurations.
 - A CodeArtifact token needs `sts:GetServiceBearerToken` and `codeartifact:GetAuthorizationToken`. An EC2 CloudWatch agent can use an instance role with `CloudWatchAgentServerPolicy`.
 - AssumeRole: one hour by default, 15 minutes up to the role maximum. Role chaining: one hour at most.
