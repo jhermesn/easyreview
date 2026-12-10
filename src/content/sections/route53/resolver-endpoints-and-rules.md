@@ -19,7 +19,7 @@ facts:
     text: On-premises DNS forwards the AWS domain to inbound endpoint IP addresses; VPC Resolver returns the answer through the reverse path.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html#resolver
   - id: outbound
-    text: Outbound endpoints send queries from VPCs to external DNS servers using forwarding rules associated with the VPCs.
+    text: Outbound endpoints send queries from VPCs to external DNS servers using forwarding rules associated with the VPCs; the endpoint IP addresses are the source addresses of those queries.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries.html#resolver-forwarding-outbound-queries
   - id: outbound-link
     text: Outbound endpoints need connectivity through Direct Connect, VPN or a NAT gateway.
@@ -36,6 +36,15 @@ facts:
   - id: precedence
     text: A forwarding rule for the same domain takes precedence over a private hosted zone.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html#hosted-zone-private-considerations
+  - id: endpoint-azs
+    text: "A Route 53 Resolver endpoint needs at least two IP addresses in different Availability Zones."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-choose-vpc.html#resolver-considerations-number-of-endpoints
+  - id: endpoint-capacity
+    text: "Route 53 Resolver endpoint capacity is limited per endpoint IP address, so additional IP addresses provide capacity; throughput also depends on query workload and connection tracking."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html#limits-api-entities-resolver-endpoints
+  - id: custom-dns
+    text: "A custom DHCP option set associated with a VPC can specify the DNS servers its instances use in place of the default AmazonProvidedDNS setting."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSetConcepts.html#CustomDHCPOptionSet
 diagrams:
   - id: route53-hybrid-dns
     title: Hybrid DNS with Resolver endpoints
@@ -156,6 +165,22 @@ cards:
     facts:
       - endpoint-reuse
       - outbound
+  - id: route53-084
+    q: "On-premises DNS servers drop forwarded queries from an Amazon Route 53 Resolver outbound endpoint. Which query source addresses should the network team permit?"
+    a: "The outbound endpoint IP addresses. Queries forwarded by that endpoint originate from those addresses."
+    facts: [outbound]
+  - id: route53-085
+    q: "A team designs an Amazon Route 53 Resolver endpoint for hybrid DNS. How should its endpoint IP addresses be placed?"
+    a: "Use at least two IP addresses in different Availability Zones."
+    facts: [endpoint-azs]
+  - id: route53-086
+    q: "An Amazon Route 53 Resolver endpoint is nearing its per-IP capacity. What configuration can increase capacity?"
+    a: "Add endpoint IP addresses. Size for the workload and connection tracking behavior, which can reduce practical throughput."
+    facts: [endpoint-capacity]
+  - id: route53-087
+    q: "Amazon EC2 instances in a VPC must use company DNS servers rather than AmazonProvidedDNS. Which configuration supplies those server addresses?"
+    a: "Associate a custom DHCP option set with the VPC and specify the company DNS servers."
+    facts: [custom-dns]
 ---
 VPC Resolver looks up public names, VPC names and private-zone records. Resolver endpoints connect it to DNS servers in another network. Inbound and outbound describe the direction of the DNS query relative to AWS.
 
@@ -168,6 +193,10 @@ VPC Resolver looks up public names, VPC names and private-zone records. Resolver
 5. The inbound endpoint receives the query over Direct Connect or VPN. VPC Resolver answers from the applicable private zone and returns the result along the reverse path.
 
 
+Use at least two endpoint IP addresses in different Availability Zones. Capacity is per IP address: add addresses when more capacity is required and account for workload and connection tracking. Network filters on the target side must allow traffic from the outbound endpoint addresses.
+
+A custom DHCP option set can supply company DNS server addresses to instances in the VPC in place of `AmazonProvidedDNS`.
+
 ### Exam cues
 
 - If the question says on-premises clients need private AWS names, think inbound endpoint plus conditional forwarding, because the query enters the VPC.
@@ -175,6 +204,8 @@ VPC Resolver looks up public names, VPC names and private-zone records. Resolver
 
 ### Remember
 
+- Resolver endpoints require at least two IP addresses in different Availability Zones.
+- Outbound endpoint IP addresses are the source addresses seen by target DNS servers.
 - Inbound endpoint addresses are private.
 - An outbound endpoint can serve multiple VPCs in the same Region.
 - A forwarding rule for the same domain overrides a private zone.

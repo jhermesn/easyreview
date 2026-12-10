@@ -65,6 +65,9 @@ facts:
   - id: hmac-term
     text: HMAC keys generate and verify keyed authentication codes used to check data integrity and authenticity.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/hmac.html
+  - id: regional-alias
+    text: "A KMS alias is a separate resource pointing to one key in the same account and Region; repointing the alias changes its target without replacing the original key."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/kms-alias.html#alias-about
 cards:
   - id: kms-007
     q: What are the default and configurable periods for automatic AWS KMS rotation, and what remains unchanged?
@@ -112,6 +115,10 @@ cards:
     facts:
       - auto-range
       - config-rule
+  - id: kms-087
+    q: "An application identifies its AWS KMS key by an alias during manual key replacement. What can the administrator change without rewriting the application, and where must the new target be?"
+    a: "Repoint the alias to a compatible replacement key in the same account and Region. The alias is independent of its original key."
+    facts: [regional-alias]
 ---
 KMS rotation changes key material, the secret cryptographic value behind a key, while automatic and on-demand rotation keep the same logical key. Manual rotation replaces the key resource and redirects future use to it.
 
@@ -134,6 +141,8 @@ KMS rotation changes key material, the secret cryptographic value behind a key, 
 Custom automatic periods and on-demand rotation arrived in April 2024. AWS managed keys rotate annually; customers cannot change that setting.
 
 The Config managed rule `cmk-backing-key-rotation-enabled` checks automatic rotation enablement and has no parameters.
+
+An alias is an independent Regional resource associated with one KMS key in the same account and Region. For manual replacement, repoint it to a compatible new key so applications using that alias can keep their existing reference. The original key remains a separate resource.
 
 ### Exam cues
 

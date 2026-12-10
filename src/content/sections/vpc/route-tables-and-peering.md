@@ -8,9 +8,8 @@ facts:
       traffic.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html#VPC_Route_Tables
   - id: route-association
-    text: A subnet uses one route table; without an explicit association it uses the main route table,
-      and multiple subnets may share a table.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html#subnet-route-tables
+    text: "A subnet uses one route table and defaults to the main table when no explicit association exists; multiple subnets may share a table. Keeping the main table limited to local routing and explicitly associating custom tables with other subnets reduces unintended connectivity."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html#custom-route-tables
   - id: route-prefix
     text: VPC routing normally selects the most specific matching destination, called longest prefix
       match.
@@ -46,9 +45,8 @@ facts:
       internet egress through an internet gateway.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html#vpc-nat-gateway
   - id: nat-zonal
-    text: A zonal NAT gateway is redundant within its AZ; using one per AZ and routing each AZ to its
-      own gateway avoids dependence on another AZ for egress.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html#nat-gateway-basics
+    text: "For internet egress across Availability Zones, use a regional NAT gateway in automatic mode without public subnets, or deploy a zonal NAT gateway in each AZ with routes to the local gateway."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html#benefits
   - id: nat-security
     text: NAT gateways cannot have security groups; subnet ACLs and instance security groups control
       their traffic.
@@ -92,6 +90,21 @@ facts:
   - id: peering-vpcs-only
     text: "A VPC peering connection connects two VPCs; an on-premises network is not a VPC peer."
     source: https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html
+  - id: private-ipv6
+    text: "Amazon VPC supports private IPv6 ranges as well as public IPv6 addresses. AWS does not advertise private IPv6 ranges to the internet and does not permit advertising them there."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html#vpc-ipv6-addresses-private
+  - id: gateway-ingress-inspection
+    text: "A route table associated with an internet gateway or virtual private gateway can direct incoming traffic for a VPC subnet to a security appliance network interface."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html#appliance-routing-configuration
+  - id: local-route-replacement
+    text: "A VPC local route can target an appliance network interface instead of local routing; its target can later be restored to local."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/replace-local-route-target.html
+  - id: nat-hybrid-ingress
+    text: "Site-to-Site VPN and Direct Connect traffic can reach a NAT gateway through a transit gateway, but cannot reach it through a virtual private gateway or VPC peering."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html
+  - id: nat-instance-egress
+    text: "For internet egress through a NAT instance, place it in a public subnet with a public IPv4 or Elastic IP address and an internet gateway route, then route the private subnet internet traffic to that instance."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html#nat-routing-table
 cards:
   - id: vpc-011
     q: A VPC subnet has no explicit route-table association. Which table directs its traffic?
@@ -120,9 +133,9 @@ cards:
       - peer-overlap
       - tgw-overlap
   - id: vpc-015
-    q: Instances in several AZs share one zonal NAT gateway. How should the team remove the shared AZ
+    q: Amazon VPC instances in several AZs share one zonal NAT gateway. How should the team remove the shared AZ
       dependency for internet egress?
-    a: Create a zonal NAT gateway in each AZ. Route each private subnet to the gateway in its own AZ.
+    a: "Use a regional NAT gateway in automatic mode, or create a zonal NAT gateway in each AZ and route each private subnet to its local gateway."
     facts:
       - nat-zonal
   - id: vpc-016
@@ -182,6 +195,30 @@ cards:
     a: "No. VPC peering connects two VPCs."
     facts: [peering-vpcs-only]
 
+  - id: vpc-138
+    q: "Must an Amazon VPC use publicly advertised IPv6 ranges when its IPv6 workloads need only private connectivity?"
+    a: "No. Use private IPv6 ranges, which AWS does not advertise and does not allow to be advertised to the internet."
+    facts: [private-ipv6]
+  - id: vpc-139
+    q: "How can an Amazon VPC inspect traffic arriving through its internet gateway before the traffic reaches an application subnet?"
+    a: "Associate a gateway route table with the internet gateway and route the application subnet's incoming traffic to the inspection appliance network interface."
+    facts: [gateway-ingress-inspection]
+  - id: vpc-140
+    q: "An Amazon VPC must send traffic covered by its local route through an appliance. Can the team replace the local route target and restore normal routing later?"
+    a: "Yes. Replace the target with the appliance network interface, then restore the target to `local` when needed."
+    facts: [local-route-replacement]
+  - id: vpc-141
+    q: "On-premises clients connected by AWS Site-to-Site VPN must reach an Amazon VPC NAT gateway. Which transit connection supports this path?"
+    a: "A transit gateway. A virtual private gateway and VPC peering cannot provide this inbound path to the NAT gateway."
+    facts: [nat-hybrid-ingress]
+  - id: vpc-142
+    q: "How should an Amazon VPC main route table reduce accidental connectivity for subnets without an explicit route-table association?"
+    a: "Keep the main table limited to local routing and explicitly associate custom route tables with subnets that need additional paths."
+    facts: [route-association]
+  - id: vpc-155
+    q: "An Amazon VPC must use a NAT instance for private-subnet internet access. Where should the NAT instance run, and how should traffic reach it?"
+    a: "Place it in a public subnet with a public IPv4 or Elastic IP address and an internet gateway route. Send private-subnet internet traffic to the NAT instance."
+    facts: [nat-instance-egress]
 diagrams:
   - id: vpc-direct-peering
     title: Peering needs routes on both sides
@@ -231,6 +268,9 @@ revised:
   - date: 2026-11-23
     note: The subnet routing card now tests default local routes.
     cards: [vpc-107]
+  - date: 2026-12-10
+    note: "Routing guidance now includes regional NAT, private IPv6, ingress inspection, local-route replacement, and hybrid access to NAT gateways."
+    cards: [vpc-015]
 ---
 
 A VPC route table chooses where traffic goes. Each route pairs a destination address range with a target, such as a gateway or a peering connection. Peering provides a direct private path between two VPCs when their address ranges do not overlap.
@@ -241,7 +281,7 @@ A VPC route table chooses where traffic goes. Each route pairs a destination add
 2. Match the destination using the most specific route. A CIDR block is an address range written with a prefix length; a longer matching prefix is more specific.
 3. For peering, request and accept the connection, add routes to the peer ranges on both sides, and permit traffic in the security controls.
 4. For private IPv4 internet egress, route to a zonal public NAT gateway. It replaces instance source addresses with its own private IPv4 address; the internet gateway maps that address to the gateway Elastic IP. Replies reverse the translation. A zonal public NAT gateway needs a public subnet.
-5. When using zonal NAT gateways, create one per AZ and route each AZ locally. An Availability Zone (AZ) is a separate location within a Region. For outbound-only IPv6, route to an egress-only internet gateway.
+5. For multi-AZ internet egress, choose regional NAT in automatic mode or use zonal NAT gateways with a local gateway per AZ. An Availability Zone (AZ) is a separate location within a Region. For outbound-only IPv6, route to an egress-only internet gateway.
 
 | Path | Target or requirement |
 |---|---|
@@ -251,6 +291,12 @@ A VPC route table chooses where traffic goes. Each route pairs a destination add
 | Private IPv4 internet egress | Public NAT gateway, then internet gateway |
 | Private connectivity through address translation | Private NAT gateway; no Elastic IP or internet egress |
 | Outbound-only IPv6 internet access | Egress-only internet gateway |
+
+Keep the main route table limited to local routing and explicitly associate tables for additional paths. For ingress inspection, associate a route table with the internet gateway or virtual private gateway and target the appliance network interface. A local route can also target that interface and later be restored to `local`.
+
+Private IPv6 ranges are available when workloads need private connectivity; AWS does not advertise those ranges to the internet. For inbound access to a NAT gateway from Site-to-Site VPN or Direct Connect, use a transit gateway rather than a virtual private gateway or VPC peering.
+
+For a NAT instance, use a public subnet with a public IPv4 or Elastic IP address and an internet gateway route. Direct the private subnet's internet traffic to the NAT instance.
 
 ### Exam cues
 
@@ -262,6 +308,10 @@ A VPC route table chooses where traffic goes. Each route pairs a destination add
 - If the question says IPv6 clients need outbound access without unsolicited inbound access, think `::/0` to an egress-only internet gateway, because it permits initiated connections and their responses.
 
 ### Remember
+
+- Regional NAT in automatic mode covers multiple AZs without public subnets; zonal NAT per AZ is an alternative.
+- Private IPv6 ranges cannot be advertised to the internet from AWS.
+- Local route targets can be replaced with an appliance network interface and restored.
 
 - Each subnet uses one route table; several subnets can share it.
 - IPv6 internet traffic uses public IPv6 addresses directly; IPv4 uses translation at the internet gateway.

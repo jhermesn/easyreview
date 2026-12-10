@@ -72,6 +72,24 @@ facts:
   - id: agent-linux-file-access
     text: A non-root CloudWatch agent user on Linux needs read permission on collected log files and execute permission on every directory in their paths.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-common-scenarios.html#CloudWatch-Agent-run-as-user
+  - id: agent-cpu-and-io
+    text: "On Linux, the CloudWatch agent can report CPU measurements for each core and disk I/O measurements for selected devices."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Linux-section
+  - id: agent-log-destination-check
+    text: "When CloudWatch agent data is missing, compare the configured Region and log group with the destination being viewed in the console."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/troubleshooting-CloudWatch-Agent.html#troubleshooting-CloudWatch-Agent-data-not-appearing
+  - id: agent-file-destinations
+    text: "The CloudWatch agent accepts a list of log file collection entries, each with a destination log group and stream; an entry can also set retention for its entire log group."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Configuration-File-Logssection
+  - id: agent-procstat
+    text: "The CloudWatch agent procstat plugin monitors individual processes on Linux and supported Windows Server versions, selecting them by PID file, process name, or command line."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-procstat-process-metrics.html#CloudWatch-Agent-procstat-configuration
+  - id: direct-custom-metrics
+    text: "Applications can send custom measurements to CloudWatch through PutMetricData without using the CloudWatch agent."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#publishingDataPoints
+  - id: agent-diagnostic-logs
+    text: "The CloudWatch agent records configuration validation in configuration-validation.log and its operation in amazon-cloudwatch-agent.log."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/troubleshooting-CloudWatch-Agent.html#CloudWatch-Agent-files-and-locations
 cards:
   - id: cloudwatch-136
     q: A CloudWatch agent on Linux runs as a non-root user but cannot collect a log file. Which filesystem permissions should be checked?
@@ -143,18 +161,47 @@ cards:
     q: "An EC2 instance requires IMDSv2 and forwards log files to CloudWatch Logs. Which CloudWatch agent should it use?"
     a: "Use the unified CloudWatch agent. The older CloudWatch Logs agent is deprecated and does not support IMDSv2."
     facts: [old-agent]
+  - id: cloudwatch-140
+    q: "A Linux server needs per-core CPU measurements and device disk I/O in Amazon CloudWatch. Which collector can provide them?"
+    a: "The CloudWatch agent. Configure CPU collection per core and disk I/O collection for the required devices."
+    facts: [agent-cpu-and-io]
+  - id: cloudwatch-141
+    q: "A running CloudWatch agent appears to publish no logs. Which destination settings should be checked alongside permissions and network access?"
+    a: "Compare the agent's configured Region and log group with the console view. Also check publishing permissions and HTTPS connectivity to the required endpoints."
+    facts: [agent-log-destination-check, agent-server-policy, agent-network-access]
+  - id: cloudwatch-142
+    q: "An EC2 server must send application and security log files to different CloudWatch Logs destinations. How should the CloudWatch agent be configured?"
+    a: "Create separate file collection entries with the required log groups and streams. Retention configured on an entry applies to the whole destination log group."
+    facts: [agent-file-destinations]
+  - id: cloudwatch-143
+    q: "An application process needs separate CPU and memory monitoring in Amazon CloudWatch on a Linux or Windows server. Which CloudWatch agent plugin fits?"
+    a: "The procstat plugin. Select the process by its PID file, process name, or command line."
+    facts: [agent-procstat]
+  - id: cloudwatch-144
+    q: "An application already measures memory use on its server. Must it install the CloudWatch agent to publish those measurements to Amazon CloudWatch?"
+    a: "No. It can publish custom metrics through PutMetricData. The CloudWatch agent is another way to collect guest measurements."
+    trap: true
+    facts: [direct-custom-metrics, guest-metrics]
+  - id: cloudwatch-145
+    q: "A CloudWatch agent fails to start after a configuration change. Which diagnostic logs help distinguish configuration errors from runtime problems?"
+    a: "Check configuration-validation.log for configuration errors and amazon-cloudwatch-agent.log for operational errors."
+    facts: [agent-diagnostic-logs]
 ---
 The CloudWatch agent collects measurements and log files from inside a server. It fills the gap between EC2 host monitoring and what the operating system or application knows, such as memory use and free disk space.
 
 ### How it works
 
 1. Grant the server permission to publish telemetry, meaning operational measurements and events.
-2. Install the agent and configure which guest metrics and file paths to collect. Start the agent to send the data.
-3. Use Systems Manager for fleet management and Parameter Store to hold the configuration.
-4. For application metrics carried in logs, emit embedded metric format (EMF), structured log data containing metric definitions. CloudWatch extracts those metrics asynchronously without a separate PutMetricData call.
+2. Install the agent and configure which guest metrics and file paths to collect. On Linux, it can collect per-core CPU and device disk I/O measurements. Use procstat for measurements from selected processes on Linux or supported Windows servers.
+3. Give each log file collection entry its destination group and stream. An entry's retention setting applies to the entire destination log group. Start the agent to send the data.
+4. Use Systems Manager for fleet management and Parameter Store to hold the configuration.
+5. For application metrics carried in logs, emit embedded metric format (EMF), structured log data containing metric definitions. CloudWatch extracts those metrics asynchronously without a separate PutMetricData call. Applications can also publish custom measurements directly through PutMetricData.
+6. If data is missing, compare the configured Region and log group with the console view. Inspect `configuration-validation.log` for configuration errors and `amazon-cloudwatch-agent.log` for runtime problems, then check publishing permissions and endpoint access.
 
 ### Exam cues
 
+- If the question says monitor one application process, think procstat, because it collects process measurements using a PID file, process name, or command line to select the workload.
+- If the question says the agent runs but logs are missing, think destination settings as well as permissions and connectivity, because the configured Region or log group may differ from the console view.
 - If the question says a non-root Linux agent cannot read logs, think file and directory permissions, because the user must read the files and traverse their paths.
 - If the question says the CloudWatch agent cannot send data, think endpoint connectivity as well as IAM permissions, because publishing needs HTTPS access through a route such as an internet gateway, NAT gateway, interface VPC endpoint, or proxy.
 - If the question says scale an Auto Scaling group on memory, think CloudWatch agent aggregation by AutoScalingGroupName, because the group needs a shared memory metric.
@@ -166,6 +213,8 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 
 ### Remember
 
+- File collection entries can use different log groups and streams; retention applies to the whole group.
+- PutMetricData lets an application publish its own measurements without installing the agent.
 - The agent's default log flush interval is 5 seconds.
 - Traditional agent metrics use `CWAgent` by default and incur custom metric charges.
 - EMF publishing needs `logs:PutLogEvents`, without `cloudwatch:PutMetricData`.

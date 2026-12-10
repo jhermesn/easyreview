@@ -21,6 +21,12 @@ facts:
   - id: no-export
     text: AWS KMS can't hand back key material you imported in any form, so you must keep your own copy of it.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-considerations.html#importing-keys-considerations
+  - id: supported-import-types
+    text: "KMS accepts imported material for symmetric encryption keys, HMAC keys, and supported asymmetric keys; ML-DSA and ML-KEM keys cannot use imported material."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html
+  - id: symmetric-ciphertext-binding
+    text: "KMS symmetric ciphertext is tied to its encrypting KMS key: a separate key with the same imported bytes cannot decrypt it, and a copy of the material cannot decrypt it outside KMS."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-considerations.html
 cards:
   - id: kms-051
     q: A compliance rule requires the company to generate its own key material and be able to make a KMS key unusable immediately. What should the team use?
@@ -43,6 +49,16 @@ cards:
     q: A team imported its own key material into an AWS KMS key. Can it export that material from KMS later as a backup?
     a: No. KMS never returns imported key material, so the team must keep its own copy outside KMS.
     facts: [no-export]
+  - id: kms-084
+    q: "A security team brings its own signing and HMAC material to AWS KMS. Is importing limited to symmetric encryption keys?"
+    a: "No. Supported asymmetric and HMAC keys also accept imported material. ML-DSA and ML-KEM keys do not."
+    trap: true
+    facts: [supported-import-types]
+  - id: kms-085
+    q: "A team backs up imported symmetric AWS KMS material and imports the same bytes into an unrelated KMS key. Can that key or the external backup decrypt the original KMS ciphertext?"
+    a: "No. Symmetric KMS ciphertext is bound to its original KMS key and is not portable to an unrelated key or an external decryptor."
+    trap: true
+    facts: [symmetric-ciphertext-binding]
 ---
 Imported key material lets you bring your own key bytes into a KMS key. You gain control over the material and take on responsibility for its availability.
 
@@ -52,6 +68,8 @@ Imported key material lets you bring your own key bytes into a KMS key. You gain
 2. Download the wrapping public key and import token.
 3. Wrap your key material and import it, optionally with an expiration.
 4. To rotate a symmetric key, import new material and use on-demand rotation.
+
+Importing is available for symmetric encryption, HMAC, and supported asymmetric keys; ML-DSA and ML-KEM keys are excluded. Symmetric KMS ciphertext remains bound to its encrypting key. Importing the same bytes into an unrelated key cannot recover that ciphertext, and keeping an external copy of the bytes does not allow decryption outside KMS.
 
 ### Exam cues
 

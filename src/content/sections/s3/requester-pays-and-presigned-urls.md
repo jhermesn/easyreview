@@ -27,6 +27,9 @@ facts:
   - id: presign-restrict
     text: Because presigned URLs are bearer tokens, you can restrict them with policy conditions such as aws:SourceIp, aws:SourceVpce or s3:signatureAge.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html#PresignedUrlUploadObject-LimitCapabilities
+  - id: missing-object-get
+    text: "For a missing object in a general purpose S3 bucket, GetObject returns 404 when the caller has s3:ListBucket and 403 when that permission is absent."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
 cards:
   - id: s3-139
     q: A research institute publishes a 300 TB public dataset in S3 and wants downloaders, not the institute, to pay for transfer. Which feature fits?
@@ -58,6 +61,10 @@ cards:
     q: "An application generates an Amazon S3 presigned GET URL using a role that lacks object-read permission. Does generating the URL prove that the download will work?"
     a: "No. Valid credentials can create the URL, but using it requires the signer to have permission to read the object."
     facts: [presign-creator]
+  - id: s3-268
+    q: "An application generates an Amazon S3 presigned GET URL for an absent key. Does successful signing prove that the object can be downloaded?"
+    a: "No. Signing does not establish object existence. The GET fails for an absent key: 404 with s3:ListBucket, or 403 without it."
+    facts: [missing-object-get, presign-creator]
 ---
 Two ways to share S3 data without opening the bucket: Requester Pays moves the bill to whoever downloads, and presigned URLs give one person temporary access to one object.
 
@@ -65,7 +72,7 @@ Two ways to share S3 data without opening the bucket: Requester Pays moves the b
 
 1. Requester Pays: the owner enables it on the bucket; requesters authenticate and send `x-amz-request-payer` to accept charges.
 2. Presigned URL: a backend signs a URL for one object, one HTTP method and an expiry. Successful signing does not prove access; the signer must have permission when the URL is used.
-3. Anyone holding the URL can use it until it expires or the signing credentials stop being valid.
+3. Anyone holding the URL can attempt its operation until it expires or the signing credentials stop being valid. Signing does not establish that the object exists. For an absent key, `GetObject` returns 404 with `s3:ListBucket`, or 403 without that permission.
 
 ### Exam cues
 
@@ -75,6 +82,7 @@ Two ways to share S3 data without opening the bucket: Requester Pays moves the b
 
 ### Remember
 
+- A missing-object GET returns 404 with `s3:ListBucket`, or 403 without it.
 - Requester Pays: requester pays requests and transfer, owner pays storage, no anonymous access.
 - Presigned URL: up to 12 hours in the console, 7 days with CLI or SDK, shorter if signed with temporary credentials.
 

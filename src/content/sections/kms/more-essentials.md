@@ -21,6 +21,15 @@ facts:
   - id: key-types
     text: KMS keys are customer managed keys (you create and control them), AWS managed keys (created in your account by a service, a legacy type) and AWS owned keys (owned by a service, used for encryption by default).
     source: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+  - id: managed-policy-read-only
+    text: "Customers can inspect an AWS managed key policy but cannot edit it; the integrated service controls that policy."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-key
+  - id: key-charges
+    text: "Customer managed KMS keys have storage and usage charges; AWS managed keys have no key-storage charge, but their API requests can still incur charges."
+    source: https://aws.amazon.com/kms/pricing/
+  - id: managed-service-scope
+    text: "An AWS managed KMS key belongs to the customer account but can be used only through its associated AWS service; aliases such as aws/redshift identify that service."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-key
 cards:
   - id: kms-041
     q: A company uploads new objects to Amazon S3 without configuring encryption. Are they stored unencrypted?
@@ -40,6 +49,21 @@ cards:
     q: Which three kinds of KMS keys exist, and which one does a customer fully control?
     a: Customer managed keys (full control), AWS managed keys (created by a service in your account) and AWS owned keys (owned by the service).
     facts: [key-types]
+  - id: kms-075
+    q: "A team needs to customize the key policy for an AWS managed KMS key used by a storage service. Can it edit that policy?"
+    a: "No. Customers may view the policy, but the service manages it. Use a customer managed key when you need control of its policy."
+    trap: true
+    facts: [managed-policy-read-only]
+  - id: kms-076
+    q: "A team compares AWS managed and customer managed AWS KMS keys. Does an AWS managed key eliminate all KMS charges?"
+    a: "No. AWS managed keys avoid key-storage charges, but requests can still be charged. Customer managed keys have storage and usage charges."
+    trap: true
+    facts: [key-charges]
+  - id: kms-077
+    q: "A team finds an AWS managed KMS key with an aws/redshift alias. Can its application use the key directly for unrelated data encryption?"
+    a: "No. An AWS managed key is used on behalf of its associated service, even though it exists in the customer account."
+    trap: true
+    facts: [managed-service-scope]
 revised:
   - date: 2026-12-03
     note: New EFS file systems are encrypted by default since September 4, 2026, and existing unencrypted systems must be replicated to add encryption.
@@ -56,6 +80,8 @@ AWS services offer encryption defaults and settings for stored data. Knowing whi
 2. AWS Storage Gateway uses TLS for data in transit and SSE-S3 by default for data it stores in S3. New Amazon Redshift provisioned clusters are encrypted by default, except that the change does not affect clusters restored from snapshots. Storage Gateway · Redshift
 3. From December 2026 onward, new EFS file systems are encrypted by default. Encryption cannot be changed after creation; replicate an unencrypted file system to an encrypted one.
 4. Choose a KMS key type by who controls it. You create and control customer managed keys; an AWS service creates AWS managed keys in your account and owns AWS owned keys.
+
+An AWS managed key is in your account but is used only through its associated service, identified by an alias such as `aws/redshift`. You can view its key policy but cannot change it. AWS managed keys have no key-storage charge, though API requests can still be charged; customer managed keys have storage and usage charges.
 
 ### Exam cues
 

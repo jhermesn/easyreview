@@ -93,8 +93,9 @@ facts:
     text: Multipart initiation returns an upload ID used to upload, list, complete, or abort parts.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpu-process
   - id: log-notifications
-    text: S3 arrival events can notify a Lambda function to process a new object.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html#EventNotifications
+    text: "S3 arrival notifications carry JSON information identifying the bucket and object, including a URL-encoded object key that a log-processing consumer can decode to locate the file."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html
+
 diagrams:
   - id: s3-multipart-upload-sequence
     title: Multipart artifact upload
@@ -209,6 +210,10 @@ cards:
       - upload-parts
       - upload-id
       - upload-billing
+  - id: s3-261
+    q: "A Lambda function processes log objects delivered to Amazon S3. How can it locate the file from an S3 arrival notification?"
+    a: "Use the notification's bucket information and object key. Decode the URL-encoded key before retrieving the log object."
+    facts: [log-notifications]
 ---
 S3 buckets can hold source packages, build artifacts, and delivered log files. An artifact is a file produced or consumed by a build or deployment; bucket settings must match the producing service as well as retention requirements.
 
@@ -216,7 +221,7 @@ S3 buckets can hold source packages, build artifacts, and delivered log files. A
 
 1. Enable versioning for a CodePipeline S3 source and provide ZIP input when downstream actions require it. The artifact bucket is separate from this source bucket; artifact encryption can use a symmetric customer managed KMS key.
 2. Grant each log producer delivery access. An ALB log bucket must be in the load balancer Region and supports SSE-S3 only. Scope CloudTrail delivery grants to the required trails with `aws:SourceArn`.
-3. Use S3 arrival events to invoke Lambda for custom parsing. Give the function source read access and destination write access; it can index records in OpenSearch or send batches to a CloudWatch Logs stream with `PutLogEvents`.
+3. Use S3 arrival events to invoke Lambda for custom parsing. Read the bucket information and decode the URL-encoded object key from the JSON notification to locate the log file. Give the function source read access and destination write access; it can index records in OpenSearch or send batches to a CloudWatch Logs stream with `PutLogEvents`.
 4. Apply lifecycle transitions and expiration, including noncurrent-version actions. Protect retained log versions with Object Lock compliance retention when deletion must be prevented.
 5. For large uploads, initiate multipart upload, send parts in parallel, and complete it. Retry failed parts individually; complete or abort abandoned uploads to stop part-storage charges.
 6. For distant uploaders, consider Transfer Acceleration. Enable it and use the accelerate endpoint. A checksum is a calculated value used to detect data changes. Validate transfers with checksums rather than assuming an ETag, the object entity tag, is an MD5 digest of the file.
@@ -230,6 +235,7 @@ S3 buckets can hold source packages, build artifacts, and delivered log files. A
 
 ### Remember
 
+- S3 arrival notifications identify the bucket and object; their object keys are URL encoded.
 - ALB delivery requires a same-Region destination, a delivery policy, and SSE-S3. CloudTrail has its own delivery policy.
 - Lifecycle needs separate noncurrent-version actions to remove older versions.
 - `bucket-name.s3-accelerate.amazonaws.com` is the Transfer Acceleration endpoint.

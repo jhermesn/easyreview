@@ -59,9 +59,8 @@ facts:
     text: Bucket Keys do not support DSSE-KMS.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html#bucket-key
   - id: ssec-keys
-    text: SSE-C requires the caller to supply the encryption key for upload and retrieval; S3 does not
-      retain the key.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html#ServerSideEncryptionCustomerKeys
+    text: "SSE-C requires the caller's key for uploads and reads; S3 does not store it. Since April 2026, new general purpose buckets normally block SSE-C, as do existing buckets in accounts without SSE-C objects. Explicitly enable SSE-C when the bucket blocks it."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html
   - id: ssec-loss
     text: Losing an SSE-C key means losing access to its object.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html#ServerSideEncryptionCustomerKeys
@@ -120,6 +119,12 @@ facts:
   - id: aws-managed-key-rotation
     text: "AWS KMS automatically rotates AWS managed key material every year."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  - id: batch-encryption-role
+    text: "An S3 Batch Operations job uses an IAM role for its operation, manifest reads, and requested completion-report writes; processing KMS-encrypted objects also requires access to their KMS keys."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html#batch-ops-iam-role-policies-perm
+  - id: ssec-regional-exceptions
+    text: "The April 2026 default SSE-C block for newly created general purpose buckets excludes Middle East (Bahrain) and Middle East (UAE)."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-s3-c-encryption-setting-faq.html
 cards:
   - id: s3-014
     q: What encryption does S3 apply to a new upload with no encryption settings?
@@ -215,6 +220,14 @@ cards:
     q: "How often does AWS KMS rotate AWS managed key material used with Amazon S3?"
     a: "Every year. S3 describes its SSE-S3 root key rotation as regular."
     facts: [aws-managed-key-rotation, sse-s3-unique-key]
+  - id: s3-259
+    q: "A new Amazon S3 general purpose bucket rejects SSE-C uploads even though the client supplies its key. Which default should the architect check?"
+    a: "The bucket's SSE-C block. Since April 2026, new buckets block SSE-C by default outside Middle East (Bahrain) and Middle East (UAE); explicitly enable it when required."
+    facts: [ssec-keys, ssec-regional-exceptions]
+  - id: s3-260
+    q: "An Amazon S3 Batch Operations encryption job can read its manifest but fails on KMS-encrypted objects. Which permissions should be reviewed?"
+    a: "The Batch Operations job role's object permissions and KMS key access. Manifest access alone does not authorize the job's object operations."
+    facts: [batch-encryption-role]
 ---
 S3 server-side encryption protects object data at rest, meaning while stored on disk. S3 encrypts data during storage and decrypts it for authorized reads; the encryption option determines who controls the keys.
 
@@ -224,7 +237,8 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 2. Use a customer managed KMS key when sharing SSE-KMS objects across accounts. The AWS managed S3 key cannot provide that cross-account sharing.
 3. Set bucket default encryption for uploads without explicit encryption settings. Enforce strict requirements with a bucket-policy deny, because request settings can override the default.
 4. Enable Bucket Keys for SSE-KMS request savings. Existing eligible SSE-KMS objects can use `UpdateObjectEncryption` to enable Bucket Keys without a data copy. Fewer KMS calls also mean fewer KMS CloudTrail events.
-5. If SSE-C is required, provide the key over HTTPS. S3 does not keep that key.
+5. If SSE-C is required, check the bucket's SSE-C block and explicitly enable it when necessary. Since April 2026, new general purpose buckets block SSE-C by default outside Middle East (Bahrain) and Middle East (UAE); existing buckets in accounts without SSE-C objects were also blocked. Provide the key over HTTPS and retain it yourself.
+6. For Batch Operations encryption work, authorize the job role for its object operation, manifest, optional completion report, and required KMS keys.
 
 | Option | Key control |
 |---|---|
@@ -246,6 +260,7 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 
 ### Remember
 
+- SSE-C needs both a bucket that permits it and the caller-supplied key; S3 does not retain that key.
 - Changing bucket default encryption leaves existing objects unchanged.
 - SSE-KMS can use the AWS managed `aws/s3` key; cross-account sharing requires a customer managed key.
 - New uploads have base SSE-S3 encryption using AES-256 since January 2023; it cannot be disabled and adds no encryption charge.

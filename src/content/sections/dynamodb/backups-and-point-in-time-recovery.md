@@ -3,6 +3,13 @@
   "title": "Backups and point-in-time recovery",
   "level": "associate",
   "order": 40,
+  "revised": [
+    {
+      "date": "2026-12-10",
+      "note": "Backup recovery notes now explain retention of the original encryption key and recovery after a table is archived for key inaccessibility.",
+      "cards": []
+    }
+  ],
   "facts": [
     {
       "id": "pitr",
@@ -73,6 +80,16 @@
       "id": "pitr-off-default",
       "text": "Point-in-time recovery is off by default and must be enabled for each table before it can be restored to a point in time.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html"
+    },
+    {
+      "id": "backup-key-retention",
+      "text": "Changing a DynamoDB table to another customer managed key leaves existing on-demand backups under their original key, which must remain usable for restoration.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.html#encryption.usagenotes.encryptiontypes"
+    },
+    {
+      "id": "inaccessible-key-recovery",
+      "text": "After more than seven days without access to a customer managed key, DynamoDB archives the table and creates an on-demand backup for recovery into a new table.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.howitworks.html#managed-key-customer-managed"
     }
   ],
   "cards": [
@@ -141,6 +158,23 @@
       "trap": true,
       "facts": [
         "pitr-off-default"
+      ]
+    },
+    {
+      "id": "dynamodb-082",
+      "q": "An Amazon DynamoDB table switches from customer managed key A to key B. Which key must remain available to restore an on-demand backup created before the switch?",
+      "a": "Key A. Existing backups keep the key used at creation, so switching the table to key B does not remove their dependency on key A.",
+      "facts": [
+        "backup-key-retention"
+      ]
+    },
+    {
+      "id": "dynamodb-083",
+      "q": "Amazon DynamoDB has been unable to use a table's customer managed key for more than seven days. What recovery path remains after archival?",
+      "a": "Restore the on-demand backup into a new table after restoring access to its encryption key. DynamoDB archives the inaccessible table and creates that backup.",
+      "facts": [
+        "inaccessible-key-recovery",
+        "backup-key-retention"
       ]
     }
   ],
@@ -218,6 +252,8 @@ DynamoDB backups preserve earlier table data for recovery from unwanted writes o
 | Export to S3 | Send a PITR point to S3 | No table read capacity |
 | Import from S3 | Load a new table | No table write capacity |
 
+Keep the encryption keys needed by retained backups available. If a customer managed key stays inaccessible for more than seven days, DynamoDB archives the table and creates an on-demand backup; recovery creates a new table.
+
 ### Exam cues
 
 - If the question says recover before an accidental overwrite, think PITR into a new table, because replication does not preserve the earlier state.
@@ -227,6 +263,7 @@ DynamoDB backups preserve earlier table data for recovery from unwanted writes o
 
 ### Remember
 
+- Changing the table key does not re-encrypt existing on-demand backups. Keep their original keys usable.
 - PITR window: 1 to 35 days, default 35, with one-second recovery points.
 - The latest restorable point is about five minutes behind the current time.
 - Disabling and re-enabling PITR resets its recovery window.

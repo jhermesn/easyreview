@@ -39,11 +39,11 @@ facts:
       caller account IAM policy.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html
   - id: grant-purpose
-    text: A grant gives a grantee specified allowed operations on one KMS key without editing key or IAM policies.
+    text: "A grant allows selected operations on one KMS key without editing policies, for exactly one grantee: either an IAM principal or an AWS service principal."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#grants
   - id: grant-lifecycle
-    text: Authorized callers remove grant permissions by retiring or revoking the grant.
-    source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#grants
+    text: "Retiring or revoking a grant removes its permissions; retirement is performed by an authorized principal specified in the grant, while revocation is typically performed by a key administrator."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#terms-retire-grant
   - id: grant-services
     text: AWS services commonly create grants to use KMS keys for a task and retire them when the task finishes.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#grants
@@ -71,6 +71,18 @@ facts:
   - id: source-vpce
     text: "A KMS key policy can use aws:SourceVpce to restrict key operations to a specific interface VPC endpoint, though requests from integrated AWS services do not come through that endpoint and can fail unless exempted."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/vpce-policy-condition.html
+  - id: caller-account
+    text: "A kms:CallerAccount condition limits a KMS policy statement to identities from the specified AWS account."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-caller-account
+  - id: tag-alias-authorization
+    text: "KMS supports attribute-based access control through tags and aliases on customer managed keys; permissions to change those attributes can therefore change key access."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/abac.html#about-abac-kms
+  - id: sign-permission
+    text: "Creating a digital signature with an asymmetric KMS signing key requires kms:Sign permission."
+    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html
+  - id: verify-permission
+    text: "Checking a digital signature through the KMS Verify API requires kms:Verify permission."
+    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_Verify.html
 diagrams:
   - id: kms-cross-account-policy-access
     title: Cross-account policy access requires permission on both sides
@@ -171,6 +183,30 @@ cards:
     trap: true
     facts:
       - source-vpce
+  - id: kms-078
+    q: "An AWS KMS administrator must grant key access to several unrelated IAM roles. Can one grant list all those roles as grantees?"
+    a: "No. Each grant has exactly one grantee, either an IAM principal or an AWS service principal. Use separate grants for separate grantees."
+    facts: [grant-purpose]
+  - id: kms-079
+    q: "An AWS KMS key policy statement names all identities as Principal but must apply only to callers from one AWS account. Which condition narrows it?"
+    a: "`kms:CallerAccount`, matched to the required account ID. It scopes the statement to that account's identities."
+    facts: [caller-account]
+  - id: kms-080
+    q: "An AWS KMS team wants policies to select customer managed keys by tags or aliases. What access model fits, and which administrative permissions become security-sensitive?"
+    a: "Attribute-based access control (ABAC). Restrict tag and alias management because changing those attributes can allow or deny key use."
+    facts: [tag-alias-authorization]
+  - id: kms-081
+    q: "An AWS KMS signing system separates release publishers from KMS-based signature checkers. Which permission should publishers receive for signature creation?"
+    a: "`kms:Sign` on the asymmetric signing key. Grant verification separately to callers that only check signatures."
+    facts: [sign-permission, verify-permission]
+  - id: kms-082
+    q: "A release checker must validate digital signatures through AWS KMS without creating signatures. Which KMS permission does it need?"
+    a: "`kms:Verify` on the asymmetric signing key. Signature creation is authorized separately."
+    facts: [verify-permission]
+  - id: kms-083
+    q: "An AWS KMS service grant is no longer needed after a task finishes. How do grant retirement and revocation differ?"
+    a: "Both remove the grant and its permissions. A principal specified in the grant retires it; an authorized key administrator typically revokes it."
+    facts: [grant-lifecycle]
 ---
 AWS KMS authorizes key management and cryptographic operations, such as encryption and decryption, through key policies, IAM policies, and grants. A key policy is the permission document attached to one key. A principal is the identity making the request, such as a user, role, or AWS service.
 
@@ -196,6 +232,12 @@ Condition keys further narrow key policies and grants:
 - `kms:GrantIsForAWSResource` limits grant management to integrated AWS services acting for a principal.
 - `kms:ViaService` restricts key operations to requests routed through a named service and Region, such as `ec2.<region>.amazonaws.com` for EBS.
 - `aws:SourceVpce` constrains requests to a specific interface VPC endpoint, which blocks integrated AWS services unless exempted.
+
+Each grant has exactly one grantee, either an IAM principal or an AWS service principal. Retiring and revoking both remove the grant and its permissions. Retirement is performed by an authorized principal specified in the grant; revocation is typically performed by a key administrator.
+
+Use `kms:CallerAccount` to limit a policy statement to identities from a particular account. Attribute-based access control (ABAC) can select customer managed keys through tags and aliases. Restrict who can change those attributes because changes can alter key access.
+
+For asymmetric digital signatures, authorize signing and KMS-based verification separately: signature creation requires `kms:Sign`, while the `Verify` API requires `kms:Verify`.
 
 ### Exam cues
 

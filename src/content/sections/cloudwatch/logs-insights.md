@@ -30,7 +30,7 @@ facts:
     text: A newly created metric filter does not process historical events.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html#MonitoringLogData
   - id: contributor-insights
-    text: CloudWatch Contributor Insights rules analyze structured log events and rank the top contributors by a field, such as the instance or IP that sends the most errors.
+    text: CloudWatch Contributor Insights rules analyze structured log events and rank contributors by a field, such as the instance or IP producing errors; use AWS sample rules or define custom rules and filters.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContributorInsights.html
   - id: insight-metric
     text: Metric math's INSIGHT_RULE_METRIC function turns a Contributor Insights rule into a metric, so an alarm can fire, for example, when the top contributor's share of the total is too high.
@@ -67,6 +67,10 @@ cards:
     q: "A team wants CloudWatch Logs to find unusual log patterns without writing a rule for each error. Which feature fits?"
     a: "Log anomaly detection. Use a detector for continuous monitoring or a Logs Insights anomaly detection query for an investigation."
     facts: [log-anomaly-detection]
+  - id: cloudwatch-146
+    q: "A team needs Amazon CloudWatch to rank client IP addresses producing errors. Must it write every Contributor Insights rule from scratch?"
+    a: "No. Use an AWS sample rule where suitable, or define a custom rule using the relevant log fields and filters."
+    facts: [contributor-insights]
 ---
 CloudWatch Logs Insights searches stored log events to answer questions about past behavior. Use it when the evidence is already in the logs and a newly created metric filter would start too late.
 
@@ -79,9 +83,11 @@ CloudWatch Logs Insights searches stored log events to answer questions about pa
 5. Inspect results or add a query to a dashboard for repeated viewing.
 6. Use a scheduled query to run log analysis regularly and deliver results to a destination such as Amazon S3.
 7. For unexpected log patterns, use log anomaly detection. A detector monitors continuously; a Logs Insights anomaly detection query analyzes logs on demand.
+8. To rank sources such as error-producing IP addresses, use Contributor Insights. Choose an AWS sample rule or define the contributor fields and filters yourself.
 
 ### Exam cues
 
+- If the question says identify the IP addresses generating the most errors, think Contributor Insights, because its rules rank contributors from structured logs.
 - If the question says count errors already logged last week, think Logs Insights, because it queries stored events.
 - If the question says investigate request details and aggregate failures, think query filtering and statistics, because they operate on the selected log records.
 - If the question says reduce repeated query scan volume, think field indexes and a focused time range, because charges depend on data scanned.
@@ -89,6 +95,7 @@ CloudWatch Logs Insights searches stored log events to answer questions about pa
 
 ### Remember
 
+- Contributor Insights offers AWS sample rules and custom rules for log analysis.
 - Field indexes can reduce query scan volume.
 
 > **Trap:** A metric filter does not count yesterday's stored events when created today. Use a historical query.

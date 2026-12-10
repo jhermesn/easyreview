@@ -109,9 +109,9 @@ cards:
     trap: true
     facts: [src-dst]
   - id: vpc-040
-    q: A team must pick between a NAT gateway and a NAT instance for production egress with the least operations work. Which fits and why?
-    a: "A NAT gateway: AWS-managed, redundant in its AZ, scales to 100 Gbps; deploy one per AZ."
-    facts: [nat-compare]
+    q: An Amazon VPC needs production egress with the least operations work. Should the team choose a NAT gateway or a NAT instance, and why?
+    a: "A NAT gateway. A regional NAT gateway in automatic mode simplifies multi-AZ internet egress; zonal NAT gateways are another option when deployed per AZ."
+    facts: [nat-compare, regional-nat]
   - id: vpc-041
     q: A VPC spans three Availability Zones and needs highly available outbound internet access from private subnets with the least setup, and no public subnets. Which NAT option fits (2025 onward)?
     a: "A regional NAT gateway in automatic mode. AWS manages addresses and AZ expansion; private subnets use the same NAT ID across zones."
@@ -209,6 +209,9 @@ revised:
   - date: 2026-11-23
     note: The regional NAT card now tests private connectivity support.
     cards: [vpc-042]
+  - date: 2026-12-10
+    note: "NAT gateway selection now includes regional NAT for managed multi-AZ internet egress."
+    cards: [vpc-040]
 ---
 VPC addressing mistakes are hard to fix later, and NAT choices trade operations work for flexibility.
 

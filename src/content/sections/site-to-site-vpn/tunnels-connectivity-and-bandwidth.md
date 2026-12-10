@@ -10,8 +10,8 @@ facts:
     text: Each virtual private gateway serves a single VPC; a transit gateway connects multiple VPCs and on-premises networks.
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html#concepts
   - id: two-tunnels
-    text: Each VPN connection has two encrypted tunnels, which can both be used for high availability.
-    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html#concepts
+    text: Each Site-to-Site VPN connection has two encrypted tunnels that carry traffic in both directions; AWS normally prefers one for outbound traffic and can fail over to the other.
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html
   - id: tunnel-zones
     text: Each tunnel terminates in a different Availability Zone.
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html
@@ -54,6 +54,15 @@ facts:
   - id: secure-connection
     text: Site-to-Site VPN connects an on-premises network to VPCs using IPsec.
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html#VPC_VPN
+  - id: aws-tunnel-initiation
+    text: "Site-to-Site VPN startup and dead peer detection actions can be configured so AWS initiates or restarts IKE negotiation."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/initiate-vpn-tunnels.html#ike-initiation-options
+  - id: aws-initiation-ikev2
+    text: "AWS-initiated Site-to-Site VPN tunnel startup supports IKEv2 only."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/initiate-vpn-tunnels.html#ike-initiation-rules
+  - id: ike-key-agreement
+    text: "Site-to-Site VPN uses Diffie-Hellman during IKE negotiation to establish temporary keys between the customer gateway device and virtual private gateway."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/CGRequirements.html
 cards:
   - id: site-to-site-vpn-001
     q: What are the tunnel and bandwidth options for AWS Site-to-Site VPN?
@@ -80,6 +89,19 @@ cards:
     q: Must a public AWS Site-to-Site VPN customer gateway have an IP address when using a private certificate from AWS Private CA?
     a: No. An IP address is not required for that public VPN configuration.
     facts: [certificate-no-ip]
+  - id: site-to-site-vpn-022
+    q: "A Site-to-Site VPN design requires AWS to bring up a tunnel and restart negotiation after dead peer detection. Which settings and IKE version fit?"
+    a: "Configure the startup and DPD timeout actions for AWS initiation and restart. AWS-initiated startup requires IKEv2."
+    facts: [aws-tunnel-initiation, aws-initiation-ikev2]
+  - id: site-to-site-vpn-023
+    q: "How does IKE establish temporary shared key material between a Site-to-Site VPN customer gateway device and virtual private gateway?"
+    a: "Through Diffie-Hellman key agreement during IKE negotiation."
+    facts: [ike-key-agreement]
+  - id: site-to-site-vpn-024
+    q: "Are the two tunnels in an AWS Site-to-Site VPN assigned one direction each?"
+    a: "No. Both tunnels carry traffic in either direction. AWS normally prefers one for outbound traffic and can fail over to the other."
+    trap: true
+    facts: [two-tunnels]
 diagrams:
   - id: vpn-two-tunnels
     title: Two VPN tunnels
@@ -106,11 +128,13 @@ Site-to-Site VPN connections use two encrypted tunnels for availability. A virtu
 ### How it works
 
 1. Select an AWS endpoint: a virtual private gateway for one VPC, or a transit gateway for multiple VPCs and on-premises networks.
-2. Configure the customer gateway device. The connection has two tunnels that terminate in different Availability Zones.
+2. Configure the customer gateway device. The connection has two tunnels that terminate in different Availability Zones. Both tunnels carry traffic in both directions; AWS normally prefers one for outbound traffic and can fail over to the other.
 3. Configure VPC route tables to send traffic for the remote network to the AWS gateway.
+4. Internet Key Exchange (IKE) uses Diffie-Hellman to establish temporary shared keys. With IKEv2, AWS can initiate tunnel startup. Configure the dead peer detection (DPD) timeout action if AWS should restart negotiation after a peer stops responding.
 
 ### Exam cues
 
+- If the question says AWS must bring up the VPN tunnel, think AWS-initiated startup with IKEv2, because that startup option requires IKEv2.
 - If the question says a public Site-to-Site VPN customer gateway uses a private certificate, think an IP address is optional, because that certificate configuration does not require one.
 - If the question says encrypt Direct Connect traffic without public addresses, think private IP Site-to-Site VPN, because it encrypts traffic over Direct Connect.
 - If the question says a VPN is up but VPC instances cannot reach the remote network, think subnet route tables, because route propagation can add VPN routes for a virtual private gateway.
@@ -118,6 +142,8 @@ Site-to-Site VPN connections use two encrypted tunnels for availability. A virtu
 
 ### Remember
 
+- Each tunnel is bidirectional; the pair is not split into send-only and receive-only paths.
+- Startup and DPD timeout actions control tunnel initiation and restart.
 - By default, each standard tunnel supports up to 1.25 Gbps. Each Large Bandwidth Tunnel supports up to 5 Gbps.
 - Both tunnels must use the same bandwidth setting. Large Bandwidth Tunnels require Transit Gateway or Cloud WAN and a fixed customer gateway IP address.
 - Large Bandwidth Tunnels do not support accelerated VPN.

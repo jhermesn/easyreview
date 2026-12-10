@@ -42,6 +42,12 @@ facts:
   - id: revoke-sessions
     text: To revoke active temporary role sessions when credentials are compromised, attach an explicit Deny policy matching aws:TokenIssueTime earlier than a selected timestamp.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
+  - id: sts-region-token-compatibility
+    text: "AWS STS Regional endpoints issue tokens usable in every AWS Region; for the global endpoint, version 1 tokens exclude opt-in Regions while version 2 tokens cover all Regions."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html#sts-regions-manage-tokens
+  - id: sts-regional-design
+    text: "AWS recommends STS Regional endpoints to shorten request latency and align endpoint dependencies with the workload's Region for better failure isolation."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html
 cards:
   - id: iam-014
     q: A pipeline uses role A credentials to assume role B and requests a four-hour STS session. What happens?
@@ -79,6 +85,14 @@ cards:
     q: Temporary credentials for an IAM role session are compromised. How can an administrator invalidate every session of that role issued so far?
     a: Use Revoke active sessions on the role. IAM attaches an inline policy that denies all actions to credentials whose `aws:TokenIssueTime` is before the cutoff; sessions issued after that cutoff can still use their allowed permissions.
     facts: [revoke-sessions]
+  - id: iam-171
+    q: "An application must use AWS STS credentials in an opt-in Region. Which endpoint or global-token setting avoids a Region-compatibility failure?"
+    a: "Use a Regional STS endpoint, or configure the global endpoint to issue version 2 tokens. Global version 1 tokens work only in Regions enabled by default."
+    facts: [sts-region-token-compatibility]
+  - id: iam-172
+    q: "An application requests AWS STS credentials for a workload in one Region. Which endpoint design reduces latency and limits dependencies across Regions?"
+    a: "Use the workload's Regional STS endpoint. AWS recommends Regional endpoints for lower latency and Regional failure isolation."
+    facts: [sts-regional-design]
 revised:
   - date: 2026-11-23
     note: The temporary credential card now tests Regional endpoint selection.
@@ -93,9 +107,11 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 2. Use that credential set for requests during the session. Retrieve replacement credentials before they expire to keep working.
 3. If those role credentials call `AssumeRole` again, the new session is chained and has a one-hour maximum.
 4. Mark session tags, temporary key-value labels, as transitive if they must survive the chain. A source identity, an origin identifier recorded in CloudTrail, also persists and cannot be changed after it is set.
+5. Request credentials through a Regional STS endpoint to reduce latency and align endpoint dependencies with the workload's Region. Regional tokens work in all Regions; global endpoint tokens require version 2 for opt-in Regions, which must be enabled explicitly for the account.
 
 ### Exam cues
 
+- If the question says temporary credentials must work in an opt-in Region, think Regional STS or global version 2 tokens, because global version 1 tokens cover only Regions enabled by default.
 - If the question says a chained role requests four hours, think failed assumption, because a chained API session cannot exceed one hour.
 - If the question says a role has a twelve-hour maximum but no duration was requested, think one-hour session, because the default is separate from the ceiling.
 - If the question says project attributes disappear on the next role, think transitive session tags, because ordinary tags do not pass automatically.
@@ -107,5 +123,6 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 - The role maximum setting can range from one to twelve hours.
 - A chained request above 3,600 seconds fails.
 - STS offers Regional endpoints; clients can choose an alternative if the original cannot be reached.
+- Global token version 1 excludes opt-in Regions. Version 2 covers all Regions.
 
 > **Trap:** Raising the target role maximum does not raise the role-chaining limit.

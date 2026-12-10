@@ -23,6 +23,18 @@ facts:
   - id: dns-filter
     text: Use Route 53 Resolver DNS Firewall to filter DNS requests through the VPC Resolver.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html#nacl-basics
+  - id: same-region-peering-encryption
+    text: "For VPC Encryption Controls to guarantee encryption across same-Region VPC peering, both VPCs must use enforce mode with no exclusions."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-encryption-controls.html#vpc-peering-support
+  - id: nat-port-recovery
+    text: "For NAT gateway port allocation failures, monitor the CloudWatch ErrorPortAllocation metric and add secondary IPv4 addresses to increase available ports."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html#nat-gateway-edit-secondary
+  - id: nat-secondary-eips
+    text: "After creating a public NAT gateway, you can associate or disassociate secondary Elastic IP addresses."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html#nat-gateway-edit-secondary
+  - id: nat-instance-ami
+    text: "The old AWS NAT AMI lost maintenance support in December 2023. A customer that needs a NAT instance can build its own NAT AMI using a current Amazon Linux version."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_NAT_Instance.html
 cards:
   - id: vpc-023
     q: A VPC Flow Log shows NODATA for one interval and SKIPDATA for another. Do both mean there was no
@@ -48,6 +60,22 @@ cards:
       - sg-exceptions
       - acl-exceptions
       - dns-filter
+  - id: vpc-143
+    q: "Two Amazon VPCs in one Region require guaranteed encryption in transit over their peering connection. How should VPC Encryption Controls be configured?"
+    a: "Enable enforce mode on both VPCs without exclusions. The peering connection alone does not supply this enforcement."
+    facts: [same-region-peering-encryption]
+  - id: vpc-144
+    q: "An Amazon VPC NAT gateway reports CloudWatch ErrorPortAllocation errors during outbound requests. What configuration can increase its available ports?"
+    a: "Add secondary IPv4 addresses to the NAT gateway and monitor `ErrorPortAllocation` for port allocation failures."
+    facts: [nat-port-recovery]
+  - id: vpc-145
+    q: "Can an existing Amazon VPC public NAT gateway change its secondary Elastic IP associations after creation?"
+    a: "Yes. Secondary Elastic IP addresses can be associated or disassociated after creation."
+    facts: [nat-secondary-eips]
+  - id: vpc-146
+    q: "An Amazon VPC workload requires a NAT instance despite the old AWS NAT AMI reaching end of maintenance support. What image strategy is supported?"
+    a: "Build a NAT AMI from a current Amazon Linux version and maintain the instance. The old AWS NAT AMI lost maintenance support in December 2023."
+    facts: [nat-instance-ami]
 ---
 VPC operations require interpreting flow log status, restricting where EC2 role credentials are used, and knowing which platform traffic bypasses network filters. These checks help distinguish missing records from idle traffic and identify the right control for DNS requests.
 
@@ -57,6 +85,10 @@ VPC operations require interpreting flow log status, restricting where EC2 role 
 2. To restrict EC2 role credentials to their original VPC, compare `aws:Ec2InstanceSourceVpc` with `aws:SourceVpc`. The latter applies to requests through a VPC endpoint. Scope the policy to EC2 role credentials and account for AWS services calling on the role's behalf. See the IAM condition key guidance.
 3. Check the exceptions for both security groups and network ACLs. Neither filters Amazon DNS, DHCP, EC2 instance metadata, ECS task metadata, Windows activation, Time Sync, or reserved VPC router addresses. Use Route 53 Resolver DNS Firewall to filter DNS requests through the VPC Resolver.
 
+For guaranteed encryption across same-Region peering, enable VPC Encryption Controls in enforce mode on both VPCs without exclusions.
+
+For NAT gateway port allocation failures, monitor `ErrorPortAllocation` in CloudWatch and add secondary IPv4 addresses. Public NAT gateways allow secondary Elastic IP associations to change after creation. If a workload requires a NAT instance, build its NAT AMI from a current Amazon Linux version; the old AWS NAT AMI lost maintenance support in December 2023.
+
 ### Exam cues
 
 - If the question says a flow log reports `SKIPDATA`, think skipped records, because capacity constraints or errors can prevent some records from being captured.
@@ -64,6 +96,9 @@ VPC operations require interpreting flow log status, restricting where EC2 role 
 - If the question says filter DNS requests through the VPC Resolver, think Route 53 Resolver DNS Firewall, because security groups and network ACLs do not filter Amazon DNS traffic.
 
 ### Remember
+
+- Same-Region peering encryption enforcement requires both VPCs in enforce mode without exclusions.
+- Secondary NAT gateway addresses can be added to address port allocation failures.
 
 - `OK` means normal logging; `NODATA` means no traffic during the interval; `SKIPDATA` means some records were skipped.
 - `aws:SourceVpc` applies to requests through a VPC endpoint. Account for AWS service calls on the role's behalf when restricting EC2 role credentials.

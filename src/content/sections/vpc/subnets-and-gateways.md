@@ -22,10 +22,10 @@ facts:
     text: AWS recommends private subnets to protect AWS resources.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html#configure-subnets
   - id: igw
-    text: "An internet gateway is a redundant, highly available VPC component for internet communication. Resources need a public IPv4 or public IPv6 address, an appropriate subnet route, and security controls that allow the traffic."
+    text: "An internet gateway scales horizontally and is redundant and highly available across the VPC. Internet access also requires public addresses, a suitable subnet route, and security controls permitting the traffic."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html#vpc-igw-internet-access
   - id: nat
-    text: A NAT gateway lets instances in a private subnet connect to services outside the VPC while external services can't initiate connections to them; a public NAT gateway sits in a public subnet with an Elastic IP address.
+    text: "A NAT gateway lets instances in a private subnet connect to services outside the VPC while external services cannot initiate connections to them; a zonal public NAT gateway sits in a public subnet with an Elastic IP address."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html#vpc-nat-gateway
   - id: endpoints
     text: A VPC endpoint connects a VPC to AWS services privately, without an internet gateway or NAT device.
@@ -129,6 +129,10 @@ cards:
     q: "How can two Amazon VPCs communicate over private IP addresses without a VPN connection?"
     a: "Use a VPC peering connection."
     facts: [peer-private-path]
+  - id: vpc-156
+    q: "Does an Amazon VPC internet gateway require separate deployments per Availability Zone to achieve high availability?"
+    a: "No. The internet gateway is horizontally scaled, redundant, and highly available across the VPC."
+    facts: [igw]
 revised:
   - date: 2026-11-23
     note: The NAT card now tests maintenance responsibility.
@@ -160,6 +164,8 @@ Amazon VPC is your own isolated network in AWS. Inside it, subnets split the add
 | VPC endpoint | Private access to AWS services |
 | Peering, transit gateway | Connect VPCs to each other |
 
+The internet gateway scales horizontally across the VPC and is redundant and highly available.
+
 ### Exam cues
 
 - If the question says connect two VPCs over private IP addresses without a VPN, think VPC peering, because it connects the VPCs directly.
@@ -169,6 +175,8 @@ Amazon VPC is your own isolated network in AWS. Inside it, subnets split the add
 - If the question says private instances need outbound internet only, think NAT gateway.
 
 ### Remember
+
+- Internet gateways scale horizontally and are highly available across the VPC.
 
 - A subnet lives in exactly one AZ.
 - AWS recommends private subnets to protect resources.

@@ -37,6 +37,9 @@ facts:
     text: CloudWatch sends alarm state-change events to EventBridge, where rules can route them to
       targets.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-eventbridge.html#cloudwatch-and-eventbridge
+  - id: recovery-identity
+    text: "Successful automatic EC2 instance recovery retains the instance ID and its public, private, and Elastic IP addresses."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-automatic-instance-recovery-key-concepts
 cards:
   - id: cloudwatch-010
     q: Several related CloudWatch alarms page the same team. Which alarm type can combine their
@@ -82,6 +85,10 @@ cards:
     facts:
       - ec2-reboot
       - ec2-recover
+  - id: cloudwatch-147
+    q: "An EC2 instance is recovered after a host failure using a CloudWatch recovery alarm. What happens to its instance ID and IP addresses?"
+    a: "They are retained. Recovery preserves the instance ID and the public, private, and Elastic IP addresses."
+    facts: [recovery-identity]
 ---
 CloudWatch alarm actions turn a detected condition into a notification or response. A composite alarm combines other alarms so related symptoms can produce a single notification.
 
@@ -108,6 +115,7 @@ CloudWatch alarm actions turn a detected condition into a notification or respon
 
 ### Remember
 
+- Successful EC2 recovery retains the instance ID and public, private, and Elastic IP addresses.
 - Composite rules use AND, OR, NOT and state tests ALARM, OK, INSUFFICIENT_DATA.
 - Reboot suits an instance status failure; recovery suits a system status failure.
 - Cross-account composite alarm creation is unsupported.
