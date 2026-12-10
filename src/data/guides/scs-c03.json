@@ -253,7 +253,8 @@
                 "application-recovery-controller/zonal-shift",
                 "incident-response/forensic-evidence-and-containment",
                 "reference-architectures/automated-security-remediation",
-                "sns/topics-subscriptions-and-fan-out"
+                "sns/topics-subscriptions-and-fan-out",
+                "systems-manager/basics"
               ]
             }
           ]
@@ -415,7 +416,8 @@
                 "lambda/execution-roles-and-resource-policies",
                 "ecs/task-and-execution-roles",
                 "eks/pod-identity",
-                "ec2-auto-scaling/launch-failure-troubleshooting"
+                "ec2-auto-scaling/launch-failure-troubleshooting",
+                "codebuild/service-role-and-troubleshooting"
               ]
             },
             {
@@ -621,7 +623,8 @@
                 "iam/resource-policy-principal-edge-cases",
                 "reference-architectures/secure-multi-account-access",
                 "s3/public-access-and-object-ownership",
-                "efs/operations-in-depth"
+                "efs/operations-in-depth",
+                "api-gateway/authentication-and-api-keys"
               ]
             },
             {
@@ -775,7 +778,10 @@
                 "s3/replication",
                 "datasync/basics",
                 "efs/replication-and-failover",
-                "dynamodb/backups-and-point-in-time-recovery"
+                "dynamodb/backups-and-point-in-time-recovery",
+                "dynamodb/global-tables",
+                "rds/backups-and-point-in-time-recovery",
+                "backup/operations-in-depth"
               ]
             }
           ]

@@ -114,6 +114,7 @@
         "bedrock",
         "ai-security-governance",
         "sagemaker-ai",
+        "codebuild",
         "codepipeline",
         "ec2-auto-scaling"
       ]
