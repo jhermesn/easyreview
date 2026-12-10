@@ -36,6 +36,9 @@ facts:
   - id: central-view
     text: Systems Manager gives a centralized view to see and manage EC2 instances, on-premises servers and other managed nodes across an organization's accounts.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html
+  - id: run-command-history
+    text: Systems Manager Run Command records command execution details and status for managed nodes, and can save output to Amazon S3 or CloudWatch Logs.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html
 cards:
   - id: systems-manager-114
     q: "Operations must patch hundreds of EC2 instances and on-premises servers from one place. Which AWS service fits?"
@@ -81,6 +84,10 @@ cards:
     q: "Which AWS Systems Manager tool tracks operational work items for investigation?"
     a: "OpsCenter manages OpsItems."
     facts: [opscenter-purpose]
+  - id: systems-manager-129
+    q: "How can an administrator review past Systems Manager Run Command executions and retain output logs?"
+    a: "Check Command history in the Systems Manager console or API, and configure Run Command to send output to Amazon S3 or CloudWatch Logs."
+    facts: [run-command-history]
 revised:
   - date: 2026-11-23
     note: The managed node card now tests the agent and service connectivity requirements.
@@ -99,6 +106,7 @@ AWS Systems Manager is the operations hub for servers: it patches, runs commands
 - If the question says install operating system patches on managed Windows servers, think Patch Manager, because it scans and installs patches.
 - If the question says report patch and configuration association compliance, think Systems Manager Compliance, because it displays both kinds of data.
 - If the question says run commands on managed on-premises servers, think Run Command, because it supports hybrid managed nodes.
+- If the question says review past command executions on managed nodes, think Run Command history, because Systems Manager records each command invocation and can store output in Amazon S3 or CloudWatch Logs.
 - If the question says guided sizing and deployment of a third-party application, think AWS Launch Wizard, because it guides the selection of AWS resources.
 - If the question says deploy application configuration changes without redeploying code, think AWS AppConfig, because it manages configuration deployments.
 - If the question says create an operational work item from a CloudWatch alarm, think OpsCenter, because the alarm can create an OpsItem.

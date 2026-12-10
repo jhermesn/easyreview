@@ -39,6 +39,9 @@ facts:
     text: A source identity set on a role session persists through chaining and appears in CloudTrail activity; it
       cannot be changed after it is set.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourceidentity
+  - id: revoke-sessions
+    text: To revoke active temporary role sessions when credentials are compromised, attach an explicit Deny policy matching aws:TokenIssueTime earlier than a selected timestamp.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
 cards:
   - id: iam-014
     q: A pipeline uses role A credentials to assume role B and requests a four-hour STS session. What happens?
@@ -72,6 +75,10 @@ cards:
       activity.
     facts:
       - source-identity
+  - id: iam-155
+    q: Temporary credentials for an IAM role session are compromised. How can an administrator revoke all existing sessions for that role immediately?
+    a: Attach an explicit Deny policy using `aws:TokenIssueTime` earlier than the current timestamp so older sessions are denied.
+    facts: [revoke-sessions]
 revised:
   - date: 2026-11-23
     note: The temporary credential card now tests Regional endpoint selection.
@@ -92,6 +99,7 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 - If the question says a chained role requests four hours, think failed assumption, because a chained API session cannot exceed one hour.
 - If the question says a role has a twelve-hour maximum but no duration was requested, think one-hour session, because the default is separate from the ceiling.
 - If the question says project attributes disappear on the next role, think transitive session tags, because ordinary tags do not pass automatically.
+- If the question says revoke compromised temporary role sessions, think an explicit Deny on `aws:TokenIssueTime`, because it blocks sessions issued before the selected time.
 
 ### Remember
 

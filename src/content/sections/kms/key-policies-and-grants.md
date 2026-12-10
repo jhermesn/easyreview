@@ -50,6 +50,27 @@ facts:
   - id: grant-context
     text: Encryption-context constraints can limit grant permissions for symmetric encryption keys.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#grants
+  - id: creator-no-auto-access
+    text: The IAM principal that creates a KMS key receives no automatic permissions to manage or use the key.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html
+  - id: createkey-initial-policy
+    text: A principal permitted to call CreateKey can define the initial key policy during creation and grant itself permissions to the key.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html
+  - id: principal-org-id
+    text: A KMS key policy can limit access or grants to principals inside an AWS organization by matching aws:PrincipalOrgID against the organization ID.
+    source: https://aws.amazon.com/premiumsupport/knowledge-center/kms-key-organization-account/
+  - id: principal-is-aws-service
+    text: The global condition key aws:PrincipalIsAWSService evaluates to true when the caller is an AWS service principal rather than an IAM user or role.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalisawsservice
+  - id: grant-for-aws-resource
+    text: The kms:GrantIsForAWSResource condition key restricts CreateGrant, ListGrants, and RevokeGrant to requests made by an integrated AWS service on the principal's behalf.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-grant-is-for-aws-resource
+  - id: via-service
+    text: "The string condition key kms:ViaService restricts listed KMS key permissions to requests made through a named integrated AWS service and Region, using ec2.<region>.amazonaws.com for EBS integration."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-via-service
+  - id: source-vpce
+    text: "A KMS key policy can use aws:SourceVpce to restrict key operations to a specific interface VPC endpoint, though requests from integrated AWS services do not come through that endpoint and can fail unless exempted."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/vpce-policy-condition.html
 diagrams:
   - id: kms-cross-account-policy-access
     title: Cross-account policy access requires permission on both sides
@@ -119,6 +140,37 @@ cards:
       - grant-context
       - grant-lifecycle
       - grant-services
+  - id: kms-055
+    q: "An IAM user with kms:CreateKey creates a KMS key and includes a key policy that omits that user. Can the creator manage or use the key?"
+    a: "No. Creating a KMS key grants no automatic permissions to the creator.\nThe caller of `CreateKey` can set the initial key policy to grant itself permissions, provided the policy avoids lockout."
+    trap: true
+    facts:
+      - creator-no-auto-access
+      - createkey-initial-policy
+  - id: kms-056
+    q: "How can a KMS key policy allow principals across all accounts in an AWS organization while exempting AWS service principals from a Deny rule?"
+    a: "Match `aws:PrincipalOrgID` to the organization ID in an Allow statement, and check `aws:PrincipalIsAWSService` to identify or exempt AWS service principals."
+    facts:
+      - principal-org-id
+      - principal-is-aws-service
+  - id: kms-057
+    q: "How do you allow an IAM role to let EC2 and EBS create grants on a KMS key for encrypted volumes without letting the role create arbitrary grants directly?"
+    a: "Add `kms:GrantIsForAWSResource` set to `true` on the key policy statement for `kms:CreateGrant`, `kms:ListGrants`, and `kms:RevokeGrant`."
+    facts:
+      - grant-services
+      - grant-for-aws-resource
+  - id: kms-058
+    q: "A KMS key policy must allow a role to use a KMS key only through Amazon EBS in us-east-1, not via direct KMS API calls. Which condition key and value fit?"
+    a: "Use `kms:ViaService` with `ec2.us-east-1.amazonaws.com`.\nEC2 is the service identifier used for Amazon EBS integration."
+    trap: true
+    facts:
+      - via-service
+  - id: kms-059
+    q: "A KMS key policy restricts all key actions with aws:SourceVpce to an application VPC endpoint, and encrypted EBS or RDS operations start failing. Why?"
+    a: "Integrated AWS services call KMS from service-managed infrastructure, not through your VPC endpoint.\nExempt the integrated service principals or use separate keys for direct VPC calls and service-integrated encryption."
+    trap: true
+    facts:
+      - source-vpce
 ---
 AWS KMS authorizes key management and cryptographic operations, such as encryption and decryption, through key policies, IAM policies, and grants. A key policy is the permission document attached to one key. A principal is the identity making the request, such as a user, role, or AWS service.
 
@@ -136,13 +188,22 @@ AWS KMS authorizes key management and cryptographic operations, such as encrypti
 | IAM policy | On an identity | Grants delegated permissions or explicitly denies access |
 | Grant | On one key for a grantee | Allows selected operations until retired or revoked |
 
-Programmatic creation without a supplied policy produces the account-delegation statement.
+Programmatic creation without a supplied policy produces the account-delegation statement. The creator receives no automatic permissions unless the initial policy passed to `CreateKey` grants them.
+
+Condition keys further narrow key policies and grants:
+- `aws:PrincipalOrgID` limits access or grants to principals in a specific AWS organization.
+- `aws:PrincipalIsAWSService` distinguishes AWS service principals from IAM users and roles.
+- `kms:GrantIsForAWSResource` limits grant management to integrated AWS services acting for a principal.
+- `kms:ViaService` restricts key operations to requests routed through a named service and Region, such as `ec2.<region>.amazonaws.com` for EBS.
+- `aws:SourceVpce` constrains requests to a specific interface VPC endpoint, which blocks integrated AWS services unless exempted.
 
 ### Exam cues
 
 - If the question says IAM allows decrypt but KMS denies it, think key-policy delegation and explicit denies, because an IAM allow needs the key policy's permission to delegate.
 - If the question says another account must use a key, think both owning key policy and caller IAM policy, because neither policy alone completes policy-based cross-account access.
 - If the question says a service needs access for a task, think a grant, because the service can use and retire that permission without editing policies.
+- If the question says restrict KMS key use to EBS in a Region, think `kms:ViaService` with `ec2.<region>.amazonaws.com`, because EBS integrates through the EC2 service identifier.
+- If the question says integrated AWS services fail after adding `aws:SourceVpce`, think service-principal exemptions, because AWS services do not call KMS through your VPC endpoint.
 
 ### Remember
 
@@ -151,3 +212,4 @@ Programmatic creation without a supplied policy produces the account-delegation 
 - Grants allow operations and can be retired or revoked.
 
 > **Trap:** The default account-principal statement enables IAM delegation; it does not give every IAM identity access to the key.
+> **Trap:** A KMS key creator gets no automatic permissions to the key. Requiring `aws:SourceVpce` without exempting integrated AWS services blocks those services from calling KMS.

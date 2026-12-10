@@ -42,6 +42,12 @@ facts:
     text: External findings describe policy-granted access; they do not prove a principal actually exercised that
       access.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html#what-is-access-analyzer-resource-identification
+  - id: eventbridge-findings
+    text: IAM Access Analyzer sends finding and preview state-change events to Amazon EventBridge (source aws.access-analyzer) to trigger notifications or automated remediation.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html
+  - id: audit-with-cloudtrail
+    text: Use AWS CloudTrail rather than IAM Access Analyzer policy generation to audit actual access activity; policy generation only reads CloudTrail to build policy templates.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html
 cards:
   - id: iam-022
     q: Which IAM Access Analyzer capabilities help review and reduce permissions?
@@ -63,6 +69,15 @@ cards:
       - generation-trail
       - generation-data-gap
       - generation-passrole-gap
+  - id: iam-151
+    q: How can a security team automatically remediate or alert on new IAM Access Analyzer findings?
+    a: Create an EventBridge rule matching source `aws.access-analyzer` and target SNS or Lambda.
+    facts: [eventbridge-findings]
+  - id: iam-152
+    q: Should a team use IAM Access Analyzer policy generation to audit who accessed resources during an incident?
+    a: No. Use CloudTrail to audit access activity; policy generation only builds policy templates from CloudTrail logs.
+    trap: true
+    facts: [audit-with-cloudtrail]
 ---
 
 IAM Access Analyzer helps identify who can access resources, which access is unused, and how a policy changes permissions. Its findings guide a permission review; external findings describe what policy permits, not proof that anyone used that permission.
@@ -84,6 +99,8 @@ IAM Access Analyzer helps identify who can access resources, which access is unu
 
 - If the question says find resources shared outside an organization, think external analyzer with an organization zone of trust, because its findings describe external policy grants.
 - If the question says build a narrower policy from application activity, think policy generation from CloudTrail, because the template uses observed services and actions.
+- If the question says react automatically to new Access Analyzer findings, think EventBridge rule on `aws.access-analyzer`, because Access Analyzer publishes finding events there.
+- If the question says audit actual API activity, think CloudTrail, because Access Analyzer policy generation creates policy templates rather than audit trails.
 
 ### Remember
 

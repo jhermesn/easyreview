@@ -98,6 +98,9 @@ facts:
   - id: response-policy-headers
     text: "A CloudFront response headers policy adds or removes HTTP headers in responses to viewers."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/modifying-response-headers.html
+  - id: forward-authorization
+    text: "CloudFront can forward the Authorization header using an origin request policy, but when the origin uses it for access control, either include Authorization in the cache key or disable caching so unauthorized viewers cannot receive cached responses."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html
 cards:
   - id: cloudfront-001
     q: What decides which CloudFront origin and settings handle a request?
@@ -167,6 +170,11 @@ cards:
     q: "What does a CloudFront response headers policy change?"
     a: "It adds or removes HTTP response headers sent to viewers."
     facts: [response-policy-headers]
+  - id: cloudfront-071
+    q: "A CloudFront distribution forwards the Authorization header with an origin request policy while caching is enabled and Authorization is omitted from the cache key. What security risk does this create?"
+    a: "Unauthorized viewers can receive cached responses populated by an authorized user.\nInclude `Authorization` in the cache key or disable caching when the origin uses it for access control."
+    trap: true
+    facts: [cache-origin-policy, forward-authorization]
 ---
 CloudFront delivers web content through edge locations, which are servers that keep copies near viewers, the clients requesting content. An origin holds the original content. A distribution is the configuration that connects those origins to viewers; its cache behaviors are ordered rules for different URL paths.
 
@@ -189,6 +197,7 @@ For selected files or city-level rules, an application can check a geolocation s
 
 - If the question says choose an origin from a request header, think Lambda@Edge, because cache behaviors match paths.
 - If the question says a tracing header must reach the origin without creating extra cached copies, think origin request policy, because forwarding and cache identity are separate.
+- If the question says forward `Authorization` to an origin that enforces access control, think including `Authorization` in the cache key or disabling caching, because forwarding it only in an origin request policy lets cached responses leak to unauthorized viewers.
 - If the question says authorize selected downloads by city, think application geolocation plus signed URLs and an S3 origin protected by OAC, because built-in geographic restrictions cover a whole distribution at country level.
 
 ### Remember
@@ -198,3 +207,4 @@ For selected files or city-level rules, an application can check a geolocation s
 - Standard logs (v2) go to S3, CloudWatch Logs or Data Firehose.
 
 > **Trap:** Adding `Cache-Control` with a response headers policy changes viewer caching. It does not set CloudFront's object TTL.
+> **Trap:** Forwarding `Authorization` only through an origin request policy while caching is enabled can serve an authorized user's cached response to unauthorized viewers. Include `Authorization` in the cache key or disable caching.

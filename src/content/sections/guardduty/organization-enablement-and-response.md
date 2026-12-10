@@ -99,6 +99,24 @@ facts:
   - id: firehose-s3
     text: An Amazon Data Firehose stream can deliver data to an S3 bucket.
     source: https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning-s3bucketprefix.html
+  - id: trusted-public-scope
+    text: GuardDuty trusted lists apply only to traffic destined for publicly routable IPv4 addresses and domains, and do not suppress DNS findings.
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_upload-lists.html
+  - id: ip-list-format
+    text: A plaintext IP list stores one IPv4 address or CIDR range per line in an S3 object.
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_upload-lists.html
+  - id: trusted-ip-limit
+    text: GuardDuty allows at most one active trusted IP list per account per Region.
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_limits.html
+  - id: lists-s3-access
+    text: GuardDuty lists reference an S3 object, and the GuardDuty administrator must have access to read that S3 object.
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-lists-prerequisites.html
+  - id: legacy-ip-list-iam
+    text: Managing legacy IP lists requires iam:PutRolePolicy and iam:DeleteRolePolicy on the GuardDuty service-linked role in addition to the managed GuardDuty policy.
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-lists-prerequisites.html
+  - id: credential-suppression-rule
+    text: After confirming expected gateway traffic, a GuardDuty suppression rule can match the credential-exfiltration finding type and the API caller IPv4 address to automatically archive those findings.
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html
 diagrams:
   - id: guardduty-finding-response
     title: Route a finding to an automated response
@@ -182,6 +200,23 @@ cards:
     q: How can a team deliver Amazon GuardDuty finding events to Amazon S3 through Amazon EventBridge?
     a: Match GuardDuty findings in an EventBridge rule targeting a Firehose stream configured with an S3 destination.
     facts: [event-publication, event-firehose, firehose-s3]
+  - id: guardduty-038
+    q: A team adds a private RFC 1918 CIDR range to an Amazon GuardDuty trusted IP list, but findings and DNS alerts still appear. Why?
+    a: "Trusted IP lists accept publicly routable IPv4 addresses and CIDR blocks (one per line in S3) and do not suppress DNS findings."
+    trap: true
+    facts: [trusted-public-scope, ip-list-format]
+  - id: guardduty-039
+    q: How many trusted IP lists can an AWS account have active in Amazon GuardDuty per Region?
+    a: "One trusted IP list per account per Region."
+    facts: [trusted-ip-limit]
+  - id: guardduty-040
+    q: An administrator with the managed AmazonGuardDutyFullAccess policy cannot manage legacy IP lists in Amazon GuardDuty. Which permissions are missing?
+    a: "`iam:PutRolePolicy` and `iam:DeleteRolePolicy` on the GuardDuty service-linked role, plus read access to the list's S3 object."
+    facts: [legacy-ip-list-iam, lists-s3-access]
+  - id: guardduty-041
+    q: After verifying that an Amazon GuardDuty credential-exfiltration finding comes from an expected corporate gateway, how should the team suppress future noise without hiding real threats?
+    a: "Create a suppression rule matching both the credential-exfiltration finding type and the gateway's API caller IPv4 address."
+    facts: [credential-suppression-rule]
 ---
 GuardDuty can be managed across an organization and can send findings to automation. The delegated administrator is the account chosen to manage GuardDuty for associated member accounts.
 
@@ -200,7 +235,7 @@ GuardDuty can be managed across an organization and can send findings to automat
 4. Applicable member findings reach EventBridge in both the member account and the delegated administrator account. Use the finding's `accountId` to identify the originating account. Generate sample findings with placeholder values to test rules and automation.
 5. To tailor detection, the administrator manages trusted and threat lists for members. Trusted entries suppress findings; threat entries identify known malicious sources. After changing a list in S3, activate it again and wait for Active status.
 
-Entity lists can contain IP addresses and domains; legacy IP lists contain IP addresses only. SHA-256 file hashes, which identify file contents, are supported only in threat entity lists. A trusted entry takes precedence if it is also on a threat list.
+Entity lists can contain IP addresses and domains; legacy IP lists contain IPv4 addresses only (one address or CIDR per line in plaintext in S3). SHA-256 file hashes, which identify file contents, are supported only in threat entity lists. Trusted lists apply only to traffic destined for publicly routable IPv4 addresses and domains, do not affect DNS findings, and take precedence if an entry is also on a threat list. The administrator needs S3 access to the list object, and managing legacy IP lists also requires `iam:PutRolePolicy` and `iam:DeleteRolePolicy` on the GuardDuty service-linked role.
 
 For infrastructure deployments, an AWS CloudFormation custom resource can invoke Lambda to check GuardDuty state before enabling it. This avoids duplicate enablement failures. A suspended GuardDuty keeps its detector, so the example reports AlreadyEnabled and leaves monitoring off; a disabled GuardDuty has no detector, so the example creates a new one without the old findings.
 
@@ -212,6 +247,8 @@ For infrastructure deployments, an AWS CloudFormation custom resource can invoke
 - If the question says centralize member alerts, think an administrator-account EventBridge rule, because it can match applicable member findings.
 - If the question says quarantine a potentially compromised EC2 instance, think EventBridge and response code, because a finding alone is not an isolation action.
 - If the question says a changed S3 threat list has no effect, think reactivation, because GuardDuty uses the updated list only when it is Active.
+- If the question says expected gateway traffic triggers credential-exfiltration findings, think a suppression rule matching both the finding type and API caller IPv4 address, because it archives only that verified source.
+- If the question says legacy IP list setup fails despite the GuardDuty managed policy, think `iam:PutRolePolicy` and `iam:DeleteRolePolicy` on the service-linked role and S3 object access.
 - If the question says test an alert without a real threat, think sample findings, because they contain placeholder values and can exercise the rule.
 - If the question says deploy GuardDuty where it may already exist, think a Lambda-backed CloudFormation custom resource, because it can check state before enabling.
 
@@ -222,5 +259,6 @@ For infrastructure deployments, an AWS CloudFormation custom resource can invoke
 - Automatically suppressed findings are not sent to EventBridge; manually archived findings continue to be sent.
 - Changing an EC2 security group does not terminate existing tracked connections.
 - In an opt-in Region, an administrator that has opted out cannot auto-enable GuardDuty for disabled members.
+- Each account can have at most one active trusted IP list per Region; trusted lists apply only to publicly routable IPv4 destinations and domains and do not suppress DNS findings.
 
 > **Trap:** A GuardDuty finding does not itself quarantine an instance. A separate response must perform isolation; replacing security groups does not end existing tracked connections.

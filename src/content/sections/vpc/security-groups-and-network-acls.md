@@ -64,6 +64,21 @@ facts:
   - id: ftp-transfer-ports
     text: "For an AWS Transfer Family FTP server in a VPC, configure TCP port 21 for control and ports 8192 through 8200 for data."
     source: https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html#create-server-in-vpc
+  - id: acl-subnet-association
+    text: "A network ACL governs every subnet associated with it, including all subnets sharing the default network ACL; each subnet associates with one ACL at a time."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html#nacl-basics
+  - id: alb-instance-sg-source
+    text: "Using an Application Load Balancer's security group as the source in target EC2 security group rules limits direct inbound access to traffic from that load balancer."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html
+  - id: acl-breaks-tracked-connection
+    text: "Because network ACLs are stateless, blocking traffic in either direction at the subnet ACL immediately interrupts existing connections even when a stateful security group still tracks them."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html
+  - id: sg-auto-tracked
+    text: "Connections through NAT gateways, Network Load Balancers, PrivateLink interface endpoints, Network Firewall endpoints, egress-only internet gateways, Global Accelerator, or Lambda Hyperplane interfaces are automatically tracked regardless of security group rules."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html
+  - id: alb-untracked-connections
+    text: "For public Application Load Balancers, security group rules that allow untracked connections help avoid connection tracking table exhaustion during high-volume traffic."
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/elastic-load-balancing-bp6.html
 cards:
   - id: vpc-002
     q: A VPC subnet ACL allows inbound HTTPS, but a client gets no response. What return-path rule may
@@ -162,6 +177,23 @@ cards:
     q: "Which TCP ports should a security group allow for an AWS Transfer Family FTP server control and data channels?"
     a: "Port 21 for control and ports 8192 through 8200 for data."
     facts: [ftp-transfer-ports]
+  - id: vpc-129
+    q: "An engineer edits the default VPC network ACL to block an IP in one subnet, and a second subnet stops receiving traffic from that IP too. Why?"
+    a: "A network ACL applies to every subnet associated with it, including all subnets sharing the default network ACL."
+    trap: true
+    facts: [acl-subnet-association]
+  - id: vpc-130
+    q: "How should EC2 instances behind an Application Load Balancer block direct internet or VPC access while allowing ALB traffic?"
+    a: "Reference the ALB security group as the source in the instance security group's inbound rule."
+    facts: [alb-instance-sg-source]
+  - id: vpc-131
+    q: "An administrator removes a security group allow rule, yet an active TCP connection continues until timeout. How can the connection be cut immediately?"
+    a: "Block the traffic in either direction with the subnet's stateless network ACL, which interrupts existing tracked connections."
+    facts: [acl-breaks-tracked-connection]
+  - id: vpc-132
+    q: "How can a public Application Load Balancer avoid connection tracking table exhaustion under heavy traffic?"
+    a: "Configure its security group to allow untracked connections rather than relying on tracked connection state."
+    facts: [alb-untracked-connections]
 revised:
   - date: 2026-11-23
     note: The network ACL card now covers the rule for traffic that matches no numbered rule.
@@ -172,8 +204,8 @@ Security groups and network ACLs build on the VPC security basics with rule eval
 
 ### How it works
 
-1. An ACL evaluates rule numbers from lowest to highest and stops at the first match.
-2. Security group permissions combine across attached groups.
+1. An ACL evaluates rule numbers from lowest to highest and stops at the first match. Every subnet associates with one ACL at a time, and an ACL change affects every subnet associated with it, including subnets sharing the default ACL.
+2. Security group permissions combine across attached groups. Stateful connection tracking keeps existing connections alive until timeout even after a rule is removed, whereas a stateless subnet ACL deny in either direction breaks them immediately. Some paths (such as NAT gateways, NLBs, PrivateLink interface endpoints, and Network Firewall endpoints) are automatically tracked regardless of security group rules; for public ALBs, allowing untracked connections helps avoid connection tracking exhaustion.
 3. Allow the client's ephemeral ports in ACL return-path rules. The client selects these temporary ports when it opens a connection.
 
 ACL rules match protocol, applicable ports and a source CIDR inbound or destination CIDR outbound. They do not accept security group IDs.
@@ -189,6 +221,9 @@ Before retiring an environment, preserve the replacement application's access an
 - If the question says configure FTP for AWS Transfer Family, think control and data channel rules, because the two channels use different ports.
 - If the question says block an IP range for an entire subnet, think an early ACL deny rule, because security groups cannot express deny rules.
 - If the question says inbound access works but replies fail, think the ACL return path, because responses need their own allow rule and the correct client ports.
+- If the question says editing the default ACL broke another subnet, think shared ACL association, because an ACL affects every subnet associated with it.
+- If the question says allow only ALB traffic to reach EC2 instances, think referencing the ALB security group as the source in the instance security group.
+- If the question says immediately terminate an active tracked connection, think a subnet network ACL deny, because stateless ACLs interrupt existing connections in either direction.
 
 ### Remember
 - AWS Transfer Family FTP uses TCP 21 for control and 8192 through 8200 for data.

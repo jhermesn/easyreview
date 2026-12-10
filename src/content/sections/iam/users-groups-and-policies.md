@@ -36,6 +36,9 @@ facts:
   - id: action-element
     text: "An IAM Action value joins a service namespace to an operation name, for example s3:GetObject; a wildcard can match multiple operations."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html
+  - id: power-user-access
+    text: The PowerUserAccess AWS managed policy grants broad access across AWS services while excluding most IAM, Organizations, and Account management actions.
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/PowerUserAccess.html
 cards:
   - id: iam-140
     q: "Why should a team review wildcard resource ARNs in an IAM policy?"
@@ -78,6 +81,10 @@ cards:
     q: "An IAM author needs to recognize an operation such as s3:GetObject and the scope of s3:*. What do these Action values mean?"
     a: "`s3:GetObject` names a service and an operation. `s3:*` matches the actions in that service namespace."
     facts: [action-element]
+  - id: iam-148
+    q: Which AWS managed policy grants full access to AWS services while excluding most IAM, Organizations, and Account management operations?
+    a: "`PowerUserAccess`. It uses `NotAction` to exclude those management namespaces while allowing limited read and service-linked role actions."
+    facts: [power-user-access]
 revised:
   - date: 2026-11-23
     note: Two cards now cover the account alias and server certificate storage.
@@ -100,6 +107,7 @@ IAM controls who can do what in an AWS account. Users are identities for people,
 - If the question says only the permissions needed for a task, think least privilege, because it limits actions on specific resources under specific conditions.
 - If the question says a friendly IAM user sign-in URL, think account alias, because it replaces the numeric account ID in the URL.
 - If the question says store a server certificate, think AWS Certificate Manager (ACM), because it is preferred; use IAM in Regions ACM does not support.
+- If the question says grant broad service access without IAM or Organizations administration, think `PowerUserAccess`, because it excludes most IAM, Organizations, and Account management actions.
 
 ### Remember
 

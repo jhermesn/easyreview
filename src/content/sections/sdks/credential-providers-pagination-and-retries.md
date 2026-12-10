@@ -24,6 +24,9 @@ facts:
   - id: early-provider
     text: The IMDS provider is checked after several other providers, so earlier valid credentials can prevent it from being used.
     source: https://docs.aws.amazon.com/sdkref/latest/guide/feature-imds-credentials.html#feature-imds-credentials
+  - id: cli-precedence
+    text: In the AWS CLI credential precedence order, the shared credentials file is checked before the EC2 instance metadata service.
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html#configure-precedence
   - id: pagination
     text: Many operations split results into pages; the Java 2.x SDK can automatically request subsequent pages or use a response token for manual pagination.
     source: https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/pagination.html#pagination
@@ -99,6 +102,11 @@ cards:
     q: An Amazon ECS application needs AWS SDK credentials without embedding keys. Which SDK provider can retrieve container credentials?
     a: The container credential provider can obtain credentials for containerized applications.
     facts: [container-provider]
+  - id: sdks-012
+    q: The AWS CLI on an EC2 instance uses unexpected credentials instead of the attached instance role. Which local file takes precedence over EC2 instance metadata?
+    a: "The shared credentials file.\n- In the AWS CLI credential precedence order, the shared credentials file is checked before EC2 instance metadata."
+    trap: true
+    facts: [cli-precedence]
 ---
 AWS software development kits (SDKs) provide libraries for application code to call AWS services. Credential providers supply credentials for requests, pagination retrieves results in portions, and retries handle eligible temporary failures.
 
@@ -112,6 +120,7 @@ AWS software development kits (SDKs) provide libraries for application code to c
 ### Exam cues
 
 - If the question says an EC2 application must avoid embedded keys, think instance role and IMDS provider, because the SDK can obtain temporary role credentials.
+- If the question says the AWS CLI on an EC2 instance uses unexpected credentials instead of the instance role, think shared credentials file or environment variables, because the CLI checks them before EC2 instance metadata.
 - If the question says a Systems Manager node list is incomplete, think pagination, because `DescribeInstanceInformation` returns a token for the next set. Stopped and terminated nodes are not returned by that operation.
 - If the question says one throttled resource slows unrelated requests on the same client, think adaptive retry mode, because its rate limiter is per client.
 - If the question says access is denied, think fix permissions, not retries, because access denied is non-retryable.

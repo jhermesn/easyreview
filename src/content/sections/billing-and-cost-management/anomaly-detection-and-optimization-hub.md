@@ -6,6 +6,9 @@ facts:
   - id: cad-root-cause
     text: Cost Anomaly Detection ranks an anomaly's root causes by dollar impact across AWS service, account, Region and usage type, and runs about three times a day.
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html#manage-ad
+  - id: cad-cost-explorer-delay
+    text: Cost Anomaly Detection evaluates Cost Explorer data, which can lag usage by up to 24 hours.
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html#manage-ad
   - id: hub-what
     text: Cost Optimization Hub consolidates and prioritizes cost optimization recommendations across accounts and Regions, covering rightsizing, idle resource deletion, Savings Plans and Reserved Instances.
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/cost-optimization-hub.html#cost-optimization-hub
@@ -21,6 +24,11 @@ cards:
     q: After an anomaly alert, how does AWS Cost Anomaly Detection help find the cause?
     a: "It ranks root causes by dollar impact by service, account, Region and usage type."
     facts: [cad-root-cause]
+  - id: billing-and-cost-management-058
+    q: Why might AWS Cost Anomaly Detection take up to 24 hours to alert after a sudden spend spike?
+    a: "It relies on Cost Explorer data, which can be delayed by up to 24 hours.\nOnce processed, anomaly detection runs about three times a day."
+    trap: true
+    facts: [cad-root-cause, cad-cost-explorer-delay]
 ---
 Budgets alert on limits you set; Cost Anomaly Detection alerts on spending that doesn't look normal; Cost Optimization Hub tells you where to save.
 
@@ -41,11 +49,12 @@ Budgets alert on limits you set; Cost Anomaly Detection alerts on spending that 
 ### Exam cues
 
 - If the question says detect unexpected or anomalous spend, think Cost Anomaly Detection.
+- If the question says unexpected spend alerts may take up to a day to fire, think Cost Anomaly Detection, because Cost Explorer data can lag usage by up to 24 hours.
 - If the question says one view of savings opportunities across the organization, think Cost Optimization Hub.
 
 ### Remember
 
-- Anomaly Detection: ML, email or SNS, about three runs a day, root causes by impact.
+- Anomaly Detection: ML, email or SNS, about three runs a day, up to 24-hour Cost Explorer data delay, root causes by impact.
 - Optimization Hub: rightsizing, idle, Savings Plans, RIs; uses your own pricing.
 
 > **Trap:** AWS Budgets needs a threshold you choose. For "alert on anything unusual", Cost Anomaly Detection is the fit.

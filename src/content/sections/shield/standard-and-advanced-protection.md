@@ -56,6 +56,15 @@ facts:
   - id: advanced-billing
     text: "Shield Advanced is subscribed per account; for accounts in an AWS Organizations organization, subscriptions are billed to the payer account, and one subscription fee covers all subscribed accounts in the consolidated billing family."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/enable-ddos-prem.html
+  - id: ddos-detected-metric
+    text: "Shield Advanced publishes the DDoSDetected CloudWatch metric (0 or 1) for protected resources, which can trigger CloudWatch alarms."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-cloudwatch-metrics.html
+  - id: api-cloudfront-headers
+    text: "AWS recommends placing a Regional API Gateway endpoint behind a customer-managed CloudFront distribution and forwarding all headers when API responses are dynamic and should not be cached."
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/protecting-api-endpoints-bp4.html
+  - id: alb-untracked-sg
+    text: "Configuring matching inbound and outbound ALB security group rules makes eligible flows untracked so a DDoS flood does not exhaust connection tracking capacity."
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/elastic-load-balancing-bp6.html
 cards:
   - id: shield-001
     q: How do AWS Shield Standard and Shield Advanced differ?
@@ -106,6 +115,18 @@ cards:
     a: "No. One subscription fee covers the subscribed accounts in its consolidated billing family, billed to the payer account. Each account still subscribes."
     trap: true
     facts: [advanced-billing]
+  - id: shield-018
+    q: "Which Amazon CloudWatch metric does AWS Shield Advanced publish to signal a detected DDoS event on a protected resource?"
+    a: "`DDoSDetected` (values 0 or 1).\nCreate a CloudWatch alarm on `DDoSDetected >= 1` to alert or trigger automated response."
+    facts: [ddos-detected-metric]
+  - id: shield-019
+    q: "How should a team protect a dynamic Regional API Gateway endpoint with CloudFront for DDoS resilience without caching API responses?"
+    a: "Place the Regional API endpoint behind a customer-managed CloudFront distribution and forward all headers so CloudFront bypasses caching."
+    facts: [api-cloudfront-headers]
+  - id: shield-020
+    q: "How can Application Load Balancer security group rules prevent connection-tracking exhaustion during a DDoS flood?"
+    a: "Configure matching inbound and outbound rules so eligible flows are untracked and do not consume connection-tracking table capacity."
+    facts: [alb-untracked-sg]
 diagrams: []
 revised:
   - date: 2026-11-23
@@ -122,7 +143,7 @@ AWS Shield helps keep applications available during a distributed denial of serv
 1. Shield Standard protects against common network and transport attacks. These target network capacity or connections at layers 3 and 4. Web request floods target the application at layer 7.
 2. Subscribe to Advanced and select resources to protect, or apply a Firewall Manager policy. A subscription alone does not enroll resources.
 3. For application protection, use a WAF web access control list (web ACL), which is a collection of request filtering rules. Automatic application layer mitigation can count or block attack requests.
-4. Use Advanced reports and CloudWatch metrics to examine events. Protection groups let Shield consider several protected resources together.
+4. Use Advanced reports and CloudWatch metrics such as `DDoSDetected` (0 or 1) to examine events and trigger alarms. Protection groups let Shield consider several protected resources together. For DDoS-resilient architectures, place Regional API endpoints behind a customer-managed CloudFront distribution forwarding all headers for dynamic content, and use matching ALB security group rules so eligible flows remain untracked.
 
 | Resource | Advanced protection target |
 |---|---|
@@ -134,6 +155,9 @@ AWS Shield helps keep applications available during a distributed denial of serv
 
 - If the question says automatic WAF changes during a web request flood, think Advanced automatic application layer mitigation, because it manages attack-specific WAF protections.
 - If the question says DDoS-related scaling charges, think Advanced cost protection eligibility, because credits depend on protection and required controls being in place before the attack.
+- If the question says alarm when Shield Advanced detects an attack, think the `DDoSDetected` CloudWatch metric, because it reports 1 during a detected DDoS event.
+- If the question says protect a dynamic Regional API behind CloudFront, think forwarding all headers on a customer-managed CloudFront distribution, because it skips caching while keeping edge DDoS protection.
+- If the question says an ALB exhausts connection tracking under a DDoS flood, think untracked security group rules, because matching inbound and outbound rules avoid tracking eligible flows.
 
 ### Remember
 
@@ -142,5 +166,6 @@ AWS Shield helps keep applications available during a distributed denial of serv
 - For applicable ALB and CloudFront cost protection, configure a WAF rate-based rule in Block mode before an attack.
 - Submit eligible credit requests within 15 days after the attack billing month. Credits apply only to Shield Advanced usage.
 - Shield Advanced: each account subscribes; one fee covers a consolidated billing family, billed to the payer account.
+- `DDoSDetected` reports 0 or 1 in CloudWatch for Shield Advanced protected resources.
 
 > **Trap:** Subscribing during an attack does not make previously unprotected resources eligible for cost protection.

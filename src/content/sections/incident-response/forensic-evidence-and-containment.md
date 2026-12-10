@@ -21,6 +21,21 @@ facts:
   - id: afo-accounts
     text: The Orchestrator is deployed with CloudFormation templates across workload accounts, a security account that captures memory and artifacts, and a forensic account where the evidence is analyzed.
     source: https://aws.amazon.com/blogs/publicsector/cloud-incident-response-at-unsw-with-digital-forensics-powered-by-aws/
+  - id: revoke-role-sessions
+    text: "Revoking IAM role sessions attaches an inline deny policy using aws:TokenIssueTime to block temporary credentials issued before the cutoff while allowing newer sessions; policy propagation is not instantaneous."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
+  - id: quarantine-policy
+    text: AWS can attach the AWSCompromisedKeyQuarantineV2 managed policy to restrict an IAM user after suspected key exposure; review the related AWS Support case, replace the compromised credentials, and investigate activity before detaching it.
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCompromisedKeyQuarantineV2.html
+  - id: isolation-vpc-relaunch
+    text: An EC2 instance can't be moved into an isolation VPC as it is; it has to be shut down and launched again inside that VPC.
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/destination-containment.html
+  - id: abuse-notice-response
+    text: When you receive an AWS abuse notice, investigate and remediate the affected resource, then reply to the notice with the steps taken to prevent recurrence; AWS Trust & Safety does not provide technical support.
+    source: https://aws.amazon.com/premiumsupport/knowledge-center/aws-abuse-report/
+  - id: automated-ir-tags
+    text: Automated EC2 incident response workflows can capture instance configuration and state, isolate the instance, and use resource tags to coordinate workflow steps.
+    source: https://aws.amazon.com/blogs/security/how-to-automate-incident-response-in-aws-cloud-for-ec2-instances/
 cards:
   - id: incident-response-001
     q: An EC2 instance is suspected of being compromised. Which evidence must be captured before the instance is stopped?
@@ -39,6 +54,24 @@ cards:
     q: Why should forensic snapshots of a compromised instance be taken as soon as possible after the incident?
     a: Delays let data change or disappear, which can make the evidence unusable.
     facts: [snapshot-timing]
+  - id: incident-response-005
+    q: Temporary credentials for an IAM role are suspected of compromise before they expire. How can you block existing sessions without blocking newly assumed ones?
+    a: "Use IAM Revoke sessions on the role.\n- AWS attaches an inline deny policy conditioned on aws:TokenIssueTime before the cutoff.\n- Sessions issued after the cutoff are unaffected once the policy propagates."
+    facts: [revoke-role-sessions]
+  - id: incident-response-006
+    q: An IAM user has the AWSCompromisedKeyQuarantineV2 managed policy attached. What does this indicate and what should you do first?
+    a: "AWS detected suspected key exposure and restricted high-risk actions.\n- Check the AWS Support case, inspect CloudTrail, and deactivate or replace the exposed credentials before removing the policy."
+    trap: true
+    facts: [quarantine-policy]
+  - id: incident-response-007
+    q: Can you move a running compromised EC2 instance directly into an isolation VPC for containment?
+    a: "No. Existing EC2 instances cannot be moved between VPCs while running.\n- Use an isolation security group in place, or shut down and relaunch in the isolation VPC."
+    trap: true
+    facts: [isolation-vpc-relaunch, isolate-sg]
+  - id: incident-response-008
+    q: You receive an AWS abuse notice about a compromised EC2 instance. How should you respond to AWS Trust & Safety?
+    a: "Investigate and remediate the resource, then reply to the notice detailing the remediation and prevention steps.\n- AWS Trust & Safety handles abuse enforcement and does not provide technical support."
+    facts: [abuse-notice-response]
 ---
 Incident response on AWS means containing the resource, preserving evidence and finding the cause, in that order, without destroying what you need. Mental model: quarantine, then copy, then analyze elsewhere.
 
@@ -55,6 +88,10 @@ Incident response on AWS means containing the resource, preserving evidence and 
 - If the question says preserve evidence, think memory dump and snapshots before termination.
 - If the question says automate forensics at scale, think Automated Forensics Orchestrator.
 - If the question says contain without losing evidence, think isolation security group, not stop or terminate.
+- If the question says revoke compromised temporary role credentials, think IAM Revoke sessions, because it denies tokens issued before the cutoff while allowing newer sessions once propagated.
+- If the question says AWSCompromisedKeyQuarantineV2 is attached, think suspected key exposure, because AWS restricts high-risk actions until you investigate and replace the credentials.
+- If the question says move a running instance to an isolation VPC, think relaunch in the isolation VPC or use an isolation security group, because running instances cannot move VPCs.
+- If the question says respond to an AWS abuse notice, think remediate and reply with prevention steps, because AWS Trust & Safety enforces abuse policies and does not provide technical support.
 
 ### Remember
 

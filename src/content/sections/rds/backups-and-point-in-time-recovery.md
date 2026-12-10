@@ -71,6 +71,9 @@ facts:
   - id: cross-region-copy-duration
     text: "An RDS cross-Region DB snapshot copy can take hours, depending on the Regions and amount of data."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html
+  - id: cluster-pitr
+    text: "RDS DB cluster point-in-time recovery (RestoreDBClusterToPointInTime) creates a new DB cluster restored to an available time within its backup retention period."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBClusterToPointInTime.html
 cards:
   - id: rds-007
     q: An accidental table deletion is committed on an RDS Multi-AZ DB instance. Is failover sufficient
@@ -148,6 +151,10 @@ cards:
     q: "Does scheduling an RDS snapshot every hour guarantee an hourly recovery point in another Region?"
     a: "No. Cross-Region snapshot copies can take hours to complete."
     facts: [cross-region-copy-duration]
+  - id: rds-125
+    q: "How does Amazon RDS DB cluster point-in-time recovery (RestoreDBClusterToPointInTime) restore data?"
+    a: "It creates a new DB cluster restored to an available time within the source cluster's backup retention period, leaving the source cluster unchanged."
+    facts: [cluster-pitr]
 ---
 
 RDS backups provide earlier copies of a database for recovery after a data error. Point-in-time recovery (PITR) combines backups and transaction logs, which record database changes, to recover to an available time within the retention window. The backup guide describes backups of the whole DB instance.
@@ -156,7 +163,7 @@ RDS backups provide earlier copies of a database for recovery after a data error
 
 1. Set automated backup retention. A value of 0 disables automated backups for a DB instance; changing between 0 and a nonzero value causes an outage.
 2. RDS stores automated backups and manual DB snapshots in Amazon S3, and uploads transaction logs every five minutes. Check `LatestRestorableTime` before selecting a recovery point.
-3. Use PITR to restore to an available time before the error. RDS restores to a new DB instance without altering the source.
+3. Use PITR to restore to an available time before the error. RDS restores to a new DB instance or DB cluster (`RestoreDBClusterToPointInTime`) without altering the source.
 4. Preserve a manual or final snapshot when deleting an instance if you need a lasting recovery copy. Automated backups require an explicit retain choice to survive deletion for their retention period.
 5. For supported DB instances, cross-Region automated backup replication copies snapshots and transaction logs to a destination Region. Multi-AZ DB clusters do not support this feature.
 6. A snapshot restore can be available before all data has loaded from Amazon S3. Include this background loading and its effect on queries when assessing recovery readiness.

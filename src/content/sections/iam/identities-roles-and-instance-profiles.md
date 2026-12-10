@@ -67,6 +67,15 @@ facts:
   - id: role-session-duration
     text: "An AssumeRole session lasts one hour by default and can be set from 15 minutes up to the role's maximum session duration; role chaining, using one role's credentials to assume another, limits the session to one hour."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html
+  - id: iam-paths
+    text: Optional IAM paths organize users, groups, roles, and customer managed policies in a folder-like hierarchy and become part of their ARNs.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html
+  - id: cli-precedence
+    text: The AWS CLI checks credential sources in precedence order, selecting shared credentials files before EC2 instance-profile metadata credentials when both exist.
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html#configure-precedence
+  - id: profile-remove-delay
+    text: Removing a role from an instance profile can take up to one hour to take effect; replace the instance profile instead to update permissions immediately.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html
 cards:
   - id: iam-011
     q: Does an IAM role trust policy grant the resulting session permission to read application data?
@@ -126,6 +135,20 @@ cards:
     q: "How is an IAM instance profile created when an EC2 role is configured in the console versus the CLI or API?"
     a: "The console creates a profile with the same name; CLI and API users create it separately."
     facts: [profile-creation]
+  - id: iam-145
+    q: How can an organization group IAM roles by department or workload inside their ARNs?
+    a: Assign an optional IAM path when creating the roles. Paths form a hierarchy inside the ARN and can be referenced in policies.
+    facts: [iam-paths]
+  - id: iam-146
+    q: An EC2 instance has an attached IAM role, yet an AWS CLI command on that instance uses an old IAM user key. Why?
+    a: The AWS CLI checks shared credentials files before EC2 instance-profile metadata. Remove or override the higher-priority credentials so it uses the instance role.
+    trap: true
+    facts: [cli-precedence]
+  - id: iam-147
+    q: An administrator removed a role from an EC2 instance profile, but the instance still retains the old permissions. Why, and what is the faster fix?
+    a: Removing a role from an instance profile can take up to one hour to take effect. Replace the instance profile instead.
+    trap: true
+    facts: [profile-remove-delay]
 
 diagrams:
   - id: iam-ec2-credentials
@@ -195,6 +218,8 @@ IAM identities determine who makes a request. A role supplies permissions throug
 
 - If the question says EC2 needs AWS access without embedded keys, think role plus instance profile, because the application can retrieve refreshed temporary credentials.
 - If the question says role assumption succeeds but a read fails, think role permissions policy, because trust only authorizes assumption.
+- If the question says AWS CLI on EC2 ignores the attached instance role, think shared credentials or environment variables, because CLI credential precedence checks them before instance metadata.
+- If the question says removing a role from an instance profile left old permissions active, think the one-hour propagation delay, because replacing the instance profile takes effect faster.
 
 ### Remember
 

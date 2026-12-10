@@ -69,6 +69,12 @@ facts:
   - id: free-copy
     text: "One copy of ongoing management events delivered to S3 by a trail is free; additional copies of management events, data events and network activity events are charged, and S3 storage is billed separately."
     source: https://aws.amazon.com/cloudtrail/pricing/
+  - id: s3-prefix-policy
+    text: When a CloudTrail trail uses or changes an S3 log file prefix, the S3 bucket policy Resource ARN must include the same prefix so CloudTrail keeps s3:PutObject permission.
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html
+  - id: cw-event-types
+    text: A trail configured with CloudWatch Logs can deliver management, data, and Insights events that the trail is configured to log.
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html
 cards:
   - id: cloudtrail-010
     q: How soon should a CloudTrail event reach S3 or CloudWatch Logs, and which time should
@@ -141,6 +147,11 @@ cards:
     a: "The extra trails deliver additional copies of management events, which are charged; only one copy is free. S3 storage is billed too."
     trap: true
     facts: [free-copy]
+  - id: cloudtrail-063
+    q: A team changes the S3 key prefix on an existing CloudTrail trail, and log delivery to S3 stops. What must be updated?
+    a: Update the S3 bucket policy `Resource` ARN so its prefix matches the trail's new S3 prefix, preserving `s3:PutObject` access.
+    facts:
+      - s3-prefix-policy
 ---
 CloudTrail sends audit logs to S3 and can also send selected events to CloudWatch Logs for monitoring. Server-side encryption means the destination encrypts stored files: SSE-KMS uses an AWS KMS key, while SSE-S3 uses keys managed by S3.
 
@@ -148,7 +159,7 @@ CloudTrail sends audit logs to S3 and can also send selected events to CloudWatc
 
 1. Configure the trail destination and encryption. The trail creation console enables SSE-KMS by default; disabling it selects SSE-S3.
 2. For SSE-KMS, choose a key in the bucket Region and authorize CloudTrail to generate data keys and describe the key. Readers need S3 read access and KMS decrypt permission. A disabled key or incorrect key policy blocks delivery.
-3. For CloudWatch Logs, select a log group in the current account and trail home Region. A log group holds related event streams. Give CloudTrail a role it can assume with `logs:CreateLogStream` and `logs:PutLogEvents` on those streams. Include organization stream permissions for an organization trail.
+3. For CloudWatch Logs, select a log group in the current account and trail home Region. A log group holds related event streams. Give CloudTrail a role it can assume with `logs:CreateLogStream` and `logs:PutLogEvents` on those streams, and include organization stream permissions for an organization trail. The trail delivers the management, data, and Insights events it is configured to log.
 4. Allow for delivery delay and inspect `eventTime` when reconstructing events. CloudTrail files have no guaranteed event order. The CloudWatch console time column shows delivery time.
 5. If delivery fails, inspect `GetTrailStatus`. `LatestDeliveryError` reports S3 errors, while `LatestCloudWatchLogsDeliveryError` reports CloudWatch Logs errors. The S3 error field does not report request timeouts.
 
@@ -157,6 +168,7 @@ CloudTrail sends audit logs to S3 and can also send selected events to CloudWatc
 - If the question says S3 access works but encrypted audit files cannot be read, think KMS decrypt permission, because reading the bucket and decrypting its files are separate permissions.
 - If the question says delivery stopped after a key was disabled, think restore the KMS configuration, because encrypted log delivery depends on an available, authorized key.
 - If the question says a delegated administrator needs organization trail log integration, think CLI or API, because console configuration is limited to the management account.
+- If the question says S3 delivery failed after changing a trail prefix, think update the S3 bucket policy `Resource` ARN prefix, because `s3:PutObject` is scoped to the old prefix.
 
 ### Remember
 

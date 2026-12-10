@@ -95,6 +95,24 @@ facts:
   - id: vpc-direct-access
     text: "An S3 access point network restriction applies to requests made through that access point."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html
+  - id: tag-public-policy
+    text: "A bucket policy using an object tag condition can grant public read access to tagged objects even when the upload itself carries no public ACL."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/granting-public-access.html
+  - id: ap-cross-account
+    text: "A cross-account S3 access point grants access only when the underlying bucket owner also permits the access point's account in the bucket policy."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
+  - id: ap-no-replication-dest
+    text: "An S3 access point cannot serve as the destination for S3 Replication."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
+  - id: ap-https-redirect
+    text: "S3 access points only support HTTPS traffic and redirect incoming HTTP requests to HTTPS."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
+  - id: ap-alias-no-logging
+    text: "S3 access point aliases cannot be used as destinations for AWS CloudTrail logs or S3 server access logs."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-alias.html
+  - id: ap-vpc-immutable
+    text: "Once an S3 access point is created, its VPC configuration cannot be modified."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
 diagrams:
   - id: s3-object-lambda-response
     title: Transforming an Object Lambda response
@@ -195,12 +213,37 @@ cards:
     q: "Does a VPC-only Amazon S3 access point automatically restrict direct bucket access?"
     a: "No. Its network restriction applies to requests through the access point; restrict direct bucket access separately."
     facts: [vpc-direct-access]
+  - id: s3-241
+    q: "An Amazon S3 upload has no public ACL, yet the object becomes publicly readable. How can a bucket policy cause this?"
+    a: "A bucket policy with an object tag condition can grant public access to objects carrying a matching tag."
+    trap: true
+    facts: [tag-public-policy]
+  - id: s3-245
+    q: "A team creates an Amazon S3 access point in another account, but requests through it are denied. What is missing?"
+    a: "Permission from the bucket owner.\nThe bucket policy must allow the access point owner's account to access the bucket."
+    facts: [ap-cross-account]
+  - id: s3-246
+    q: "Can an Amazon S3 access point be used as the destination for S3 Replication?"
+    a: "No. S3 access points cannot be S3 Replication destinations."
+    facts: [ap-no-replication-dest]
+  - id: s3-247
+    q: "What happens when a client sends an HTTP request to an Amazon S3 access point?"
+    a: "S3 redirects the HTTP request to HTTPS.\nAccess points only support HTTPS."
+    facts: [ap-https-redirect]
+  - id: s3-248
+    q: "Can an Amazon S3 access point alias be the destination for CloudTrail or S3 server access logs?"
+    a: "No. Access point aliases are not supported as logging destinations for CloudTrail or S3 server access logs."
+    facts: [ap-alias-no-logging]
+  - id: s3-249
+    q: "How can an administrator change the VPC configuration of an existing Amazon S3 access point?"
+    a: "Delete and recreate the access point.\nIts VPC configuration cannot be changed after creation."
+    facts: [ap-vpc-immutable]
 ---
 S3 access points give a shared bucket separate named entry points and permission controls. CORS, or cross-origin resource sharing, lets browser code use permitted resources from another origin; an origin combines protocol, host, and port.
 
 ### How it works
 
-1. Create an access point for each required access policy or private-network boundary. For a VPC, a private AWS network, restrict the point to that VPC. The access point policy and bucket policy work together.
+1. Create an access point for each required access policy or private-network boundary. For a VPC, a private AWS network, restrict the point to that VPC; its VPC configuration cannot be changed after creation. The access point policy and bucket policy work together, and cross-account access points still require permission from the bucket owner.
 2. For browser access, configure CORS. When a preflight check is needed, the browser sends `OPTIONS` before the actual request.
 3. Authorize the actual request independently. A VPC endpoint provides private connectivity to AWS services.
 4. For temporary sharing, issue a presigned URL for a specific object and operation. A presigned `PUT` lets a recipient upload without AWS credentials, but does not outlive its signing credentials.
@@ -211,6 +254,7 @@ S3 access points give a shared bucket separate named entry points and permission
 - If the question says an S3 access point is VPC-only, think restrict direct bucket access separately, because access point network controls apply to requests through that access point.
 - If the question says restrict S3 bucket access to a VPC, think a bucket policy using aws:SourceVpc, because an access point restriction alone applies to that access point.
 - If the question says different teams need different S3 policies for a shared dataset, think access points, because each endpoint has its own access controls.
+- If the question says an object uploaded without a public ACL is still public, think a tag-based bucket policy, because a bucket policy can grant public access by object tag.
 - If the question says authorized browser code cannot read S3 from another origin, think CORS matching, because browser permission and object authorization are separate checks.
 - If the question says temporary S3 uploads must work without handing out credentials, think a presigned PUT URL, because it delegates one permitted operation.
 - If the question says an existing Object Lambda user needs filtered S3 responses, think a response transformation, because the original object can remain unchanged.
@@ -219,6 +263,7 @@ S3 access points give a shared bucket separate named entry points and permission
 
 - CORS does not grant object permissions. A different protocol, host, or port is a different origin.
 - Access points are for object operations, not bucket administration.
+- Access points only support HTTPS (redirecting HTTP to HTTPS), cannot be S3 Replication destinations, and their aliases cannot receive CloudTrail or S3 server access logs.
 - Signature Version 4 (SigV4) signs AWS API requests. CLI or SDK SigV4 presigned URLs can last up to 7 days only while their signing credentials remain valid. Treat URLs as bearer tokens.
 - A presigned upload to an existing key replaces its current data; versioning determines whether earlier versions remain.
 - Since November 2025, Object Lambda is restricted to existing customers and selected partner solutions.

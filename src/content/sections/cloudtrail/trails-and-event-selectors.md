@@ -38,6 +38,9 @@ facts:
   - id: sns-delivery-notice
     text: "A trail can publish an Amazon SNS notification when CloudTrail delivers log files, which it does about every 5 minutes."
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/how-cloudtrail-works.html
+  - id: update-multi-region
+    text: An existing single-Region trail can be updated to apply to all enabled Regions using update-trail with --is-multi-region-trail from its home Region.
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail-by-using-the-aws-cli-update-trail.html
 cards:
   - id: cloudtrail-004
     q: A CloudTrail trail existed before an S3 download, but S3 data events were disabled. Can its
@@ -76,6 +79,11 @@ cards:
     q: "A team wants an automated process to start each time AWS CloudTrail delivers new log files to S3. What can the trail send?"
     a: "An Amazon SNS notification on each log file delivery."
     facts: [sns-delivery-notice]
+  - id: cloudtrail-064
+    q: An existing AWS CloudTrail trail only logs a single Region, and the security team wants it to cover all enabled Regions. Must they create a new trail?
+    a: No. Update the existing trail from its home Region with `update-trail --is-multi-region-trail` (or in the console) so it applies to all enabled Regions.
+    facts:
+      - update-multi-region
 ---
 A trail is the CloudTrail configuration that sends selected events to S3 for an ongoing audit record. An event selector is a filter that decides which activity the trail records.
 
@@ -105,6 +113,7 @@ AWS data event selection · Advanced selector fields
 
 - Data events are opt-in and incur additional charges.
 - Console-created trails cover all enabled Regions.
+- Single-Region trails can be updated in place from their home Region to apply to all enabled Regions (`--is-multi-region-trail`).
 - First copy of management events per Region: free. Duplicate trails for the same events: charged.
 - SNS can notify on each log file delivery (about every 5 minutes).
 

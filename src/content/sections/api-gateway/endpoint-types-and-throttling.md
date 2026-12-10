@@ -30,6 +30,15 @@ facts:
   - id: appsync
     text: "AWS AppSync provides serverless GraphQL and Pub/Sub APIs that read from one or more data sources, such as DynamoDB, through a single GraphQL endpoint; pipeline resolvers run several functions in sequence to resolve one field."
     source: https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html#what-is-appsync
+  - id: private-dns-public-api
+    text: "When private DNS is enabled on an execute-api interface VPC endpoint, default public API hostnames in that VPC resolve to the private endpoint; a public custom domain name avoids this."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-api-create.html
+  - id: private-sg-443
+    text: "The security group on an API Gateway interface VPC endpoint must allow inbound TCP port 443 from the VPC client CIDR or security group."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-api-create.html
+  - id: cloudfront-forward-headers
+    text: "When CloudFront sits in front of a Regional API Gateway endpoint for dynamic content without caching, configure its cache behavior to forward all request headers."
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/protecting-api-endpoints-bp4.html
 cards:
   - id: api-gateway-031
     q: A REST API serves mobile users worldwide from one Region. Which API Gateway endpoint type reduces their latency with no extra setup?
@@ -68,6 +77,15 @@ cards:
     q: "A mobile app needs a serverless GraphQL API that reads and writes several DynamoDB tables. Which service fits better than API Gateway?"
     a: "AWS AppSync, a managed GraphQL service; pipeline resolvers can combine operations on several tables for one field."
     facts: [appsync]
+  - id: api-gateway-056
+    q: "A VPC has an execute-api interface endpoint with private DNS enabled, and workloads inside it can no longer reach a public API Gateway API's default URL. Why, and what is one workaround?"
+    a: "Private DNS overrides `*.execute-api.<region>.amazonaws.com` in the VPC to point at the interface endpoint.\nPut a public custom domain name in front of the public API, or disable private DNS on the endpoint."
+    trap: true
+    facts: [private, private-dns-public-api]
+  - id: api-gateway-057
+    q: "EC2 instances in a VPC time out when calling a private API Gateway REST API through an interface VPC endpoint. What security group rule is required on the endpoint?"
+    a: "Allow inbound TCP port 443 from the requesting client CIDR range or security group."
+    facts: [private, private-sg-443]
 ---
 API Gateway endpoint type decides where requests enter AWS, and throttling decides how many get through.
 
@@ -87,7 +105,8 @@ API Gateway endpoint type decides where requests enter AWS, and throttling decid
 ### Exam cues
 
 - If the question says global clients, think edge-optimized; same-Region or multi-Region with latency routing, think Regional.
-- If the question says API reachable only from a VPC, think a private API.
+- If the question says API reachable only from a VPC, think a private API, and allow inbound TCP 443 on the interface VPC endpoint security group.
+- If the question says dynamic API behind your own CloudFront distribution with no caching, think Regional endpoint with CloudFront forwarding all request headers.
 - If the question says 429 errors or protect the backend from bursts, think throttling settings, usage plans and caching.
 
 ### Remember
@@ -95,5 +114,7 @@ API Gateway endpoint type decides where requests enter AWS, and throttling decid
 - Default account quota: 10,000 requests per second, burst 5,000, per Region, shared by all APIs.
 - Throttle order: usage plan, stage method, account, AWS Regional.
 - 429 means throttled; retry with backoff.
+- Interface VPC endpoint security group for a private API: allow inbound TCP 443.
 
 > **Trap:** The account quota is shared by every API in the Region. Without stage or usage plan limits, one busy API can throttle all the others.
+> **Trap:** Enabling private DNS on an `execute-api` interface VPC endpoint makes default public API hostnames in that VPC resolve to the private endpoint; use a public custom domain name to reach public APIs.

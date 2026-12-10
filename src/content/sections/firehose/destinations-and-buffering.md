@@ -74,6 +74,9 @@ facts:
   - id: ingestion-cost
     text: "Amazon Data Firehose charges for the volume of data ingested."
     source: https://aws.amazon.com/firehose/pricing/
+  - id: deliver-agent
+    text: "Amazon Kinesis Agent can continuously monitor local files on a host and send new records to a Firehose delivery stream."
+    source: https://docs.aws.amazon.com/firehose/latest/dev/writing-with-agents.html
 cards:
   - id: firehose-002
     q: Does a Firehose S3 destination deliver every input record immediately?
@@ -127,6 +130,10 @@ cards:
     q: "How does Amazon Data Firehose charge for data ingestion?"
     a: "It charges based on the volume of data ingested."
     facts: [ingestion-cost]
+  - id: firehose-024
+    q: "A server writes application logs to local files that must be streamed continuously to Amazon Data Firehose without writing custom SDK code. What should you install on the host?"
+    a: "Amazon Kinesis Agent. It monitors configured local files and sends new records directly to Firehose."
+    facts: [deliver-agent]
 diagrams:
   - id: firehose-redshift-staging
     title: Firehose stages Redshift loads in S3
@@ -194,6 +201,7 @@ Amazon Data Firehose delivers streaming records to storage and analytics destina
 ### Exam cues
 
 - If the question says estimate Firehose ingestion costs, think data volume, because ingestion is charged by volume.
+- If the question says stream local log files from a host to Firehose without custom code, think Amazon Kinesis Agent, because it monitors local files and sends records to Firehose.
 - If the question says ship CloudWatch Logs to S3 without a custom delivery consumer, think subscription filter to Firehose, because Firehose handles buffered delivery.
 - If the question says Firehose loads Redshift, think S3 then `COPY`, because Firehose stages the objects before loading them.
 - If the question says new log groups need automatic Firehose subscriptions, think EventBridge to Lambda calling `PutSubscriptionFilter`, because log-group creation can trigger subscription setup.

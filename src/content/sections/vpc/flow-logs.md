@@ -40,6 +40,18 @@ facts:
   - id: not-logged
     text: "Flow logs do not record traffic to the Amazon DNS server, instance metadata at 169.254.169.254, Amazon Time Sync at 169.254.169.123, DHCP or Windows license activation."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
+  - id: nlb-endpoint-not-logged
+    text: Flow logs skip the traffic that passes between the network interfaces of a VPC endpoint and of a Network Load Balancer.
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
+  - id: cwl-insights-flow-query
+    text: "When VPC Flow Logs are published to CloudWatch Logs, CloudWatch Logs Insights queries can filter and aggregate records by source address, destination address, and time."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-cwl.html
+  - id: mirror-non-vpc-filter
+    text: "A Traffic Mirroring filter can isolate non-VPC traffic by rejecting egress packets destined for the local VPC CIDR and ingress packets sourced from it, then accepting remaining traffic."
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/tm-example-non-vpc.html
+  - id: mirror-source-requester-managed
+    text: "Among requester-managed network interfaces, only those created by Amazon RDS or Amazon ElastiCache are supported as Traffic Mirroring sources."
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-network-limitations.html
 cards:
   - id: vpc-021
     q: A team wants to inspect HTTP request bodies from historical VPC Flow Logs. Can it do that?
@@ -77,6 +89,23 @@ cards:
     a: "Flow logs **do not record** traffic to instance metadata, the Amazon DNS server, Amazon Time Sync, DHCP or Windows license activation."
     trap: true
     facts: [not-logged]
+  - id: vpc-123
+    q: "A team inspects VPC Flow Logs for traffic between a PrivateLink endpoint network interface and a Network Load Balancer network interface, but finds no records. Why?"
+    a: "VPC Flow Logs exclude traffic between an endpoint network interface and an NLB network interface."
+    trap: true
+    facts: [nlb-endpoint-not-logged]
+  - id: vpc-124
+    q: "How can a team aggregate VPC Flow Logs stored in CloudWatch Logs by source IP, destination IP, and time window?"
+    a: "Run a **CloudWatch Logs Insights** query against the flow log group."
+    facts: [cwl-insights-flow-query]
+  - id: vpc-125
+    q: "How should a VPC Traffic Mirroring filter capture only traffic entering from or leaving to outside the local VPC?"
+    a: "Reject egress to the local VPC CIDR and ingress from the local VPC CIDR in lower-numbered rules, then accept all other traffic."
+    facts: [mirror-non-vpc-filter]
+  - id: vpc-126
+    q: "Which requester-managed network interfaces can serve as VPC Traffic Mirroring sources?"
+    a: "Only requester-managed network interfaces created by **Amazon RDS** or **Amazon ElastiCache**."
+    facts: [mirror-source-requester-managed]
 ---
 
 VPC Flow Logs record information about IP traffic at network interfaces. They help investigate allowed and rejected connections without collecting packet contents. A network interface is the virtual network attachment through which a resource sends and receives traffic.
@@ -86,7 +115,8 @@ VPC Flow Logs record information about IP traffic at network interfaces. They he
 1. Choose VPC, subnet, or network-interface scope. Choose accepted traffic, rejected traffic, or all traffic.
 2. Select CloudWatch Logs, S3, or Data Firehose as the destination. Collection happens outside the traffic path.
 3. Aggregate traffic into flow records containing addresses, ports, protocol, counts, times, an action, and a logging status. Metadata describes a connection; it does not contain the application data inside packets.
-4. Compare request and response records. An accepted request followed by a rejected reply can point to a subnet ACL missing its return-path rule.
+4. Compare request and response records. An accepted request followed by a rejected reply can point to a subnet ACL missing its return-path rule. Use CloudWatch Logs Insights to query and aggregate flow logs by source, destination, and time.
+5. For full packet inspection, use Traffic Mirroring on supported interfaces (including requester-managed interfaces from RDS or ElastiCache). Mirror filters can reject local-VPC CIDR traffic and accept the rest to mirror only non-VPC traffic.
 
 | Field value | Meaning |
 |---|---|
@@ -98,6 +128,8 @@ VPC Flow Logs record information about IP traffic at network interfaces. They he
 - If the question says diagnose accepted versus rejected network connections, think Flow Logs, because they record flow metadata and actions.
 - If the question says read an HTTP body, think packet contents are unavailable in Flow Logs, because records contain metadata only.
 - If the question says GuardDuty already runs but audit logs need retention, think configure your own flow logs, because GuardDuty's separate stream is not exposed for retention.
+- If the question says query and group CloudWatch flow logs by source, destination, and time, think CloudWatch Logs Insights, because it aggregates flow log fields.
+- If the question says mirror only non-local VPC traffic, think mirror filter rules that reject local-VPC CIDR egress and ingress before accepting remaining traffic.
 
 ### Remember
 
@@ -105,5 +137,7 @@ VPC Flow Logs record information about IP traffic at network interfaces. They he
 - Nitro instance interfaces aggregate in one minute or less. Nitro is the EC2 platform used by those instances.
 - Collection and publication can take several minutes; this is not a real-time stream.
 - Out-of-path collection does not affect traffic throughput or latency.
+- Flow logs exclude traffic between an endpoint network interface and a Network Load Balancer network interface.
+- Only requester-managed interfaces created by RDS or ElastiCache are supported as Traffic Mirroring sources.
 
 > **Trap:** `REJECT` alone does not name a particular security rule or prove that an ACL caused the rejection. Examine both directions and the applicable controls.

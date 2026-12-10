@@ -42,6 +42,12 @@ facts:
   - id: s3-policy-resources
     text: "An S3 gateway endpoint policy can list bucket and object ARNs as allowed resources."
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html#edit-vpc-endpoint-policy-s3
+  - id: s3-source-vpce
+    text: "An S3 bucket policy can deny requests that do not arrive through a specified VPC endpoint ID by checking aws:SourceVpce with StringNotEquals."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html
+  - id: org-id-condition-keys
+    text: "The aws:ResourceOrgID condition key identifies the AWS organization of the resource-owning account, whereas aws:PrincipalOrgID identifies the AWS organization of the requesting principal."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html
 cards:
   - id: vpc-006
     q: An S3 gateway endpoint policy allows a bucket, but the request is denied. Why can that happen?
@@ -86,6 +92,14 @@ cards:
     q: "How can an Amazon S3 gateway endpoint policy allow access to specific buckets and their objects?"
     a: "List the bucket and object ARNs in the policy Resource field."
     facts: [s3-policy-resources]
+  - id: vpc-127
+    q: "How can an Amazon S3 bucket policy block all requests except those arriving through a specific VPC endpoint?"
+    a: "Add a Deny statement with a `StringNotEquals` condition on `aws:SourceVpce` matching the VPC endpoint ID."
+    facts: [s3-source-vpce]
+  - id: vpc-128
+    q: "In a VPC endpoint or resource policy, how do aws:ResourceOrgID and aws:PrincipalOrgID differ?"
+    a: "`aws:ResourceOrgID` identifies the organization of the account that owns the accessed resource, while `aws:PrincipalOrgID` identifies the organization of the requesting principal."
+    facts: [org-id-condition-keys]
 diagrams:
   - id: vpc-s3-gateway-path
     title: S3 traffic follows the gateway endpoint route
@@ -138,7 +152,7 @@ A gateway endpoint gives a VPC a route to S3 or DynamoDB without NAT or an inter
 2. Associate the subnets' route tables. AWS adds a route whose destination is the service prefix list and whose target is the endpoint. Clients keep using the service endpoint hostname; there is no endpoint network interface to place in each AZ.
 3. Permit the service traffic in client security groups and subnet ACLs. Groups can reference the prefix list; ACL rules need address ranges.
 4. Evaluate the endpoint policy alongside identity and resource policies, such as IAM and S3 bucket policies. The endpoint policy does not replace them, and an applicable explicit deny wins.
-5. For source-address conditions on S3 endpoint requests, use `aws:VpcSourceIp` with a VPC or endpoint condition.
+5. For source-address conditions on S3 endpoint requests, use `aws:VpcSourceIp` with a VPC or endpoint condition. In an S3 bucket policy, use `aws:SourceVpce` to deny requests outside a specified VPC endpoint ID. Use `aws:ResourceOrgID` to restrict access by the resource owner's organization and `aws:PrincipalOrgID` to restrict by the caller's organization.
 
 ### Exam cues
 
@@ -146,6 +160,8 @@ A gateway endpoint gives a VPC a route to S3 or DynamoDB without NAT or an inter
 - If the question says instances need S3 access without NAT in the same Region, think gateway endpoint plus route-table association, because its prefix-list route reaches S3 without an internet gateway.
 - If the question says clients connect from on premises or a peered VPC, think an S3 interface endpoint, because the gateway endpoint cannot extend across those connections. An interface endpoint provides a private network interface for the service.
 - If the question says a permissive endpoint policy still yields AccessDenied, think IAM and resource policy evaluation, because endpoint permission alone does not replace authorization.
+- If the question says allow S3 bucket access only through one VPC endpoint, think an S3 bucket policy `Deny` with `StringNotEquals` on `aws:SourceVpce`, because it blocks requests from outside that endpoint ID.
+- If the question says restrict a VPC endpoint to resources owned by your organization versus callers from your organization, think `aws:ResourceOrgID` for resource ownership and `aws:PrincipalOrgID` for caller identity.
 
 ### Remember
 

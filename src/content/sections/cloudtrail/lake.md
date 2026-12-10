@@ -45,6 +45,9 @@ facts:
   - id: lake-other-features
     text: The Lake availability change does not close CloudTrail trails or Insights.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html#cloudtrail-lake-service-availability-change
+  - id: lake-no-trail
+    text: CloudTrail Lake aggregates events directly into event data stores without requiring a trail.
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html#cloudtrail-lake
 cards:
   - id: cloudtrail-020
     q: An existing CloudTrail Lake customer needs SQL analysis over retained activity from multiple
@@ -86,7 +89,7 @@ CloudTrail Lake lets existing customers analyze retained audit events with SQL, 
 
 ### How it works
 
-1. Choose the events using advanced selectors. An organization event data store can collect activity across accounts and Regions.
+1. Choose the events using advanced selectors without creating a trail. An organization event data store can collect activity across accounts and Regions.
 2. Lake converts JSON records into Apache ORC, a columnar format that organizes stored data by field for queries. Previously retained trail events can also be copied into a store.
 3. Choose the retention pricing option, which determines how long events can remain available. Retention means how long stored events are kept.
 4. Query the retained events with SQL. Charges depend on data scanned. Stores are encrypted by default; once a customer KMS key is associated, it cannot be removed or changed. Stores · Queries

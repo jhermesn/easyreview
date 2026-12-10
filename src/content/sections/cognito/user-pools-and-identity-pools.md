@@ -18,6 +18,9 @@ facts:
   - id: leading-keys
     text: "The dynamodb:LeadingKeys condition key matches the partition key of the requested items, so a policy can limit each user to items whose partition key equals their own ID."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html#FGAC_DDB.ConditionKeys
+  - id: app-client
+    text: An Amazon Cognito user pool app client configures how an application interacts with the user pool to authenticate users.
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html
 cards:
   - id: cognito-001
     q: A mobile app needs user sign-up and sign-in, including "Sign in with Google". Which AWS service fits?
@@ -36,18 +39,23 @@ cards:
     q: "A mobile app needs to let signed-in or guest users access AWS resources. Which Amazon Cognito feature supplies their AWS credentials?"
     a: "An Amazon Cognito identity pool issues AWS credentials for authenticated or guest users."
     facts: [identity-pools]
+  - id: cognito-005
+    q: "How do you configure a web or mobile application to authenticate users against an Amazon Cognito user pool?"
+    a: "Create an app client in the Amazon Cognito user pool.\n- App clients define how each application interacts with the user pool for authentication."
+    facts: [app-client]
 ---
 Amazon Cognito handles identity for the users of your web and mobile apps: sign-up, sign-in, social and enterprise logins, and access to AWS resources from the app.
 
 ### How it works
 
-1. A **user pool** stores users and signs them in, or federates sign-in to Google, Facebook, SAML or OIDC providers.
+1. A **user pool** stores users and signs them in, or federates sign-in to Google, Facebook, SAML or OIDC providers. An **app client** configures how an application authenticates users against that user pool.
 2. The app receives tokens for the signed-in user.
 3. An **identity pool** exchanges those tokens for temporary AWS credentials, so the app can reach AWS resources directly.
 
 ### Exam cues
 
 - If the question says sign-up and sign-in for a web or mobile app, think Amazon Cognito user pools.
+- If the question says configure an application to authenticate against a Cognito user pool, think user pool app client, because app clients define the application's authentication settings.
 - If the question says app users need temporary access to AWS resources, think Cognito identity pools.
 
 ### Remember

@@ -49,6 +49,9 @@ facts:
   - id: term-baseline-snapshot
     text: "Baseline snapshot: The approved patch set captured for a patching operation."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-aws-runpatchbaseline.html#patch-manager-aws-runpatchbaseline-parameters-snapshot-id
+  - id: patch-s3-reports
+    text: Patch Manager can generate patch compliance reports as CSV files in Amazon S3 on demand or on a schedule, using the AWS-SystemsManager-PatchSummaryExportRole service role.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-store-compliance-results-in-s3.html
 cards:
   - id: systems-manager-007
     q: A Systems Manager patch report shows MISSING and FAILED patches. How should an operator remediate
@@ -93,6 +96,12 @@ cards:
       consistent approved patch set.
     facts:
       - patch-snapshot
+  - id: systems-manager-130
+    q: A security team wants scheduled CSV patch compliance reports from AWS Systems Manager Patch
+      Manager stored in an encrypted Amazon S3 bucket. What must the KMS key policy allow?
+    a: "Grant the AWS-SystemsManager-PatchSummaryExportRole service role permission to use the KMS key.\n- Patch Manager can export compliance reports to S3 on demand or on a schedule using that role."
+    facts:
+      - patch-s3-reports
 ---
 Patch Manager compliance compares a node with its approved patch baseline. Scanning measures that state; installation changes the node toward the approved patch set.
 
@@ -114,6 +123,7 @@ Patch Manager compliance compares a node with its approved patch baseline. Scann
 - If the question says report missing updates without changing nodes, think Scan, because it measures compliance only.
 - If the question says approved patches are missing, think Install, because it attempts to apply them.
 - If the question says installation failed, think command output, because it contains the information needed to diagnose the failure.
+- If the question says export scheduled patch compliance reports to Amazon S3, think Patch Manager compliance export, because it writes CSV reports to S3 using AWS-SystemsManager-PatchSummaryExportRole.
 
 ### Remember
 

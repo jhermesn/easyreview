@@ -18,6 +18,9 @@ facts:
   - id: on-demand
     text: "For an EXTERNAL symmetric KMS key, on-demand rotation lets you make newly imported material current for encryption and decryption. Previous material remains available for decryption only."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-considerations.html
+  - id: no-export
+    text: "AWS KMS lets you import external key material into a KMS key, but it never exports KMS key material."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html
 cards:
   - id: kms-051
     q: A compliance rule requires the company to generate its own key material and be able to make a KMS key unusable immediately. What should the team use?
@@ -36,6 +39,10 @@ cards:
     q: Can an existing KMS key with KMS-generated material be converted to use imported material?
     a: No. The origin cannot be changed.
     facts: [origin]
+  - id: kms-060
+    q: Can you export key material from an AWS KMS key to back it up or move it outside AWS?
+    a: No. KMS allows importing external key material, but never exports KMS key material.
+    facts: [no-export]
 ---
 Imported key material lets you bring your own key bytes into a KMS key. You gain control over the material and take on responsibility for its availability.
 
@@ -56,5 +63,6 @@ Imported key material lets you bring your own key bytes into a KMS key. You gain
 
 - You keep the original, because KMS durability is lower for imported material.
 - Reimport the same material to restore a key.
+- Key material cannot be exported from KMS.
 
 > **Trap:** Origin cannot be changed in either direction.

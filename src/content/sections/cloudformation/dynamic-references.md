@@ -46,6 +46,9 @@ facts:
     text: SecretTargetAttachment supplies connection information required by database rotation; a
       rotation configuration is still needed to enable rotation.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-secretsmanager-secrettargetattachment.html#aws-resource-secretsmanager-secrettargetattachment
+  - id: trailing-backslash
+    text: CloudFormation cannot resolve a dynamic reference that ends with a backslash character.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html#dynamic-references-considerations
 cards:
   - id: cloudformation-033
     q: Does NoEcho prevent a CloudFormation parameter from appearing in Outputs or Metadata?
@@ -96,6 +99,12 @@ cards:
     trap: true
     facts:
       - secret-refresh
+  - id: cloudformation-166
+    q: A CloudFormation stack fails to resolve a dynamic reference whose pattern ends with a
+      backslash. Why did resolution fail?
+    a: CloudFormation cannot resolve a dynamic reference that ends with a backslash.
+    facts:
+      - trailing-backslash
 ---
 A dynamic reference tells CloudFormation where to retrieve a value from external storage. This keeps a password out of the template while letting a supported resource receive it during provisioning.
 
@@ -122,6 +131,7 @@ A dynamic reference tells CloudFormation where to retrieve a value from external
 
 - A template supports up to 60 dynamic references.
 - Secure dynamic references do not work in custom resources. Dynamic references do not work in `AWS::CloudFormation::Init` or EC2 `UserData`.
+- A dynamic reference ending with a backslash (`\`) cannot be resolved.
 - Keep secrets out of primary resource identifiers, where resolved plaintext can appear.
 
 > **Trap:** NoEcho does not redact Outputs or Metadata. A SecretTargetAttachment supplies connection details but does not enable rotation by itself.
