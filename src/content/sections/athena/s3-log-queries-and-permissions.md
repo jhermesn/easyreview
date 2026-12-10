@@ -56,7 +56,7 @@ facts:
     source: https://docs.aws.amazon.com/athena/latest/ug/managed-results.html
   - id: managed-access
     text: Managed result access requires workgroup permissions for GetQueryResults or the engine's
-      streaming action. DuckDB workgroups, introduced in December 2026, use GetQueryResultStream
+      streaming action. DuckDB workgroups use GetQueryResultStream
       (singular Result); GetQueryResultsStream (plural Results) is unsupported there and is used
       for engine version 3 result streaming.
     source: https://docs.aws.amazon.com/athena/latest/ug/managed-results.html
@@ -107,7 +107,7 @@ facts:
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/query-federation.html
   - id: on-demand
     text: Athena engine version 3 SQL queries use data-scanned pricing or Capacity Reservations.
-      The DuckDB engine preview, introduced in December 2026, charges for compute time per query,
+      The DuckDB engine preview charges for compute time per query,
       billed per millisecond with a 100-millisecond minimum.
     source: https://aws.amazon.com/athena/pricing/
   - id: schema-fields
@@ -116,6 +116,12 @@ facts:
   - id: s3-access-logs
     text: Athena can query S3 server access logs through an external table defined over the log bucket, for example to rank objects by number of requests.
     source: https://docs.aws.amazon.com/athena/latest/ug/querying-s3-access-logs.html
+  - id: ctas
+    text: "Amazon Athena CREATE TABLE AS SELECT (CTAS) writes query output as data files in a specified Amazon S3 location while creating a new table."
+    source: https://docs.aws.amazon.com/athena/latest/ug/ctas.html
+  - id: quicksight-encrypted-data
+    text: "For an Athena dataset used by Amazon QuickSight, authorize access to the S3 bucket and grant the QuickSight IAM role KMS Decrypt permission when the data files use a KMS key."
+    source: https://docs.aws.amazon.com/quicksight/latest/user/athena.html#configuring-access-to-amazon-athena
 diagrams:
   - id: athena-s3-query-results
     title: S3 log query with a customer-owned results bucket
@@ -237,6 +243,15 @@ cards:
     q: A team wants the cheapest way to find which S3 objects get the most requests, using the bucket's server access logs. What fits?
     a: Athena with an external table over the access log bucket, then a SQL query that counts requests per object key.
     facts: [s3-access-logs]
+  - id: athena-025
+    q: "A security team uses Amazon Athena CREATE TABLE AS SELECT to prepare a derived log dataset. Does this operation only create metadata?"
+    a: "No. CTAS creates a table and writes query output as data files in the specified S3 location."
+    trap: true
+    facts: [ctas]
+  - id: athena-026
+    q: "Amazon QuickSight cannot read a KMS-encrypted Amazon Athena dataset in S3. Which access should the team check?"
+    a: "S3 bucket access and KMS Decrypt permission for the QuickSight IAM role. The encrypted files require key authorization as well as data access."
+    facts: [quicksight-encrypted-data]
 ---
 Athena runs SQL, the language used to select and aggregate table data, directly over logs stored in S3. It is serverless: you do not manage the query servers. A table supplies the schema, meaning field names and types, while the log objects stay in S3.
 
@@ -245,8 +260,9 @@ Athena runs SQL, the language used to select and aggregate table data, directly 
 1. Store supported logs in S3. Athena documentation covers CloudTrail, Application Load Balancer, CloudFront, and VPC flow logs.
 2. Define a table in the Glue Data Catalog, the metadata store for table definitions. Create it with SQL or use a Glue crawler, which infers the schema from data. For CloudTrail, point the external table LOCATION at the log files.
 3. Authorize Athena API calls, the source data, and catalog resources. Identity and Access Management (IAM) policies govern these permissions. If keys from KMS, AWS's encryption-key service, protect the data, authorize the keys too.
-4. Select result storage through a workgroup, the query configuration and access boundary. Use a customer-owned S3 result location or Athena managed results.
-5. Run SQL and choose the engine's pricing model. Engine version 3 offers data-scanned pricing or Capacity Reservations. The DuckDB preview, introduced in December 2026, charges for compute time per query, billed per millisecond with a 100-millisecond minimum.
+4. When preparing a derived dataset with CREATE TABLE AS SELECT (CTAS), account for the query output data files it writes to S3 as well as the new table. For a QuickSight dataset, authorize its S3 bucket and grant the QuickSight IAM role KMS Decrypt permission for encrypted files.
+5. Select result storage through a workgroup, the query configuration and access boundary. Use a customer-owned S3 result location or Athena managed results.
+6. Run SQL and choose the engine's pricing model. Engine version 3 offers data-scanned pricing or Capacity Reservations. The DuckDB preview charges for compute time per query, billed per millisecond with a 100-millisecond minimum.
 
 | Access boundary | What to authorize |
 |---|---|
@@ -258,7 +274,7 @@ Athena runs SQL, the language used to select and aggregate table data, directly 
 
 Workgroup Override client-side settings enforces its result configuration. A per-query scan limit cancels an oversized query, which still incurs charges. A workgroup-wide scan alert uses CloudWatch and SNS without automatically canceling queries.
 
-Managed query results became available in June 2025. This option needs no customer-owned results bucket and deletes results after 24 hours. Authorize GetQueryResults on the workgroup for paginated retrieval. For streaming, engine version 3 uses GetQueryResultsStream (plural Results); DuckDB workgroups, introduced in December 2026, use GetQueryResultStream (singular Result) and do not support the plural action.
+Managed query results became available in June 2025. This option needs no customer-owned results bucket and deletes results after 24 hours. Authorize GetQueryResults on the workgroup for paginated retrieval. For streaming, engine version 3 uses GetQueryResultsStream (plural Results); DuckDB workgroups use GetQueryResultStream (singular Result) and do not support the plural action.
 
 Federated queries use connectors to read supported sources outside S3 in place. Since April 21, 2026, certain newly created Glue Data Catalog connectors use no Lambda function in your account. Athena data catalog connectors, including custom connectors, still require one. For existing CloudTrail Lake customers, event data store federation uses Glue metadata and Lake Formation access control. CloudTrail Lake closed to new customers on May 31, 2026.
 
@@ -271,6 +287,7 @@ Federated queries use connectors to read supported sources outside S3 in place. 
 
 ### Remember
 
+- CTAS creates a new table and writes data files to S3.
 - KMS-encrypted source data requires kms:Decrypt.
 - KMS-encrypted S3 results require kms:GenerateDataKey and kms:Decrypt.
 - Managed results expire after 24 hours.

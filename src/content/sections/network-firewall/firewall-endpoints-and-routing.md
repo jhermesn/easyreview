@@ -2,10 +2,14 @@
 title: Firewall endpoints and routing
 level: associate
 order: 10
+revised:
+  - date: 2026-12-10
+    note: Stateful Network Firewall inspection can examine packet payloads as well as traffic flow context.
+    cards: [network-firewall-001]
 facts:
   - id: firewall-purpose
-    text: Network Firewall filters traffic using stateless packet rules and stateful inspection of traffic flows.
-    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-rules-engines.html
+    text: Network Firewall filters packets with stateless rules and inspects traffic flows with stateful rules that can perform deep inspection of packet payloads.
+    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policy-processing.html
   - id: firewall-subnets
     text: For VPC firewalls, provide a subnet in each selected Availability Zone; reserve endpoint subnets exclusively for Network Firewall.
     source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/vpc-config-subnets.html
@@ -39,7 +43,7 @@ facts:
 cards:
   - id: network-firewall-001
     q: What does AWS Network Firewall inspect, and where are its VPC endpoints placed?
-    a: It applies stateless packet rules and stateful flow inspection. Place endpoints in dedicated firewall subnets in the selected Availability Zones.
+    a: Stateless packet rules and stateful flow inspection, including packet payload inspection. Place endpoints in dedicated firewall subnets in the selected Availability Zones.
     facts:
       - firewall-purpose
       - firewall-subnets
@@ -117,7 +121,7 @@ diagrams:
       - The firewall subnet route sends inspected internet-bound traffic to the internet gateway; return routing inserts the same endpoint.
 ---
 
-AWS Network Firewall filters VPC traffic that is routed through its firewall endpoints. An endpoint is the insertion point for inspection. Creating the firewall and steering packets through it are separate parts of the setup.
+AWS Network Firewall filters VPC traffic that is routed through its firewall endpoints. Stateless rules filter individual packets, while stateful rules inspect flows and can examine packet payloads. An endpoint is the insertion point for inspection. Creating the firewall and steering packets through it are separate parts of the setup.
 
 ### How it works
 

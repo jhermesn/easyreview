@@ -49,6 +49,10 @@ cards:
     trap: true
     facts:
       - config-scope
+  - id: control-tower-040
+    q: "A security team uses AWS Control Tower landing zone 4.0 with CloudTrail and Config integrations. Which accounts hold the two log collections?"
+    a: "The CloudTrail administrator account holds centralized CloudTrail files; the Config aggregator account holds Config files in its own bucket."
+    facts: [new-buckets]
 ---
 AWS Control Tower orchestrates AWS Organizations, AWS Service Catalog, and AWS IAM Identity Center to set up and govern a multi-account landing zone. Landing zone versions differ in their account structure and service integrations.
 

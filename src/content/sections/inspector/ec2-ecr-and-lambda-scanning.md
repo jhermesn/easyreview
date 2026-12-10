@@ -18,6 +18,9 @@ facts:
   - id: network-reachability
     text: "Amazon Inspector network reachability findings identify EC2 instances with TCP or UDP ports exposed from VPC edges, scanning every 12 hours."
     source: https://docs.aws.amazon.com/inspector/latest/user/findings-types.html
+  - id: cis-scans
+    text: "Amazon Inspector CIS scans assess EC2 operating system configuration against Center for Internet Security benchmarks; target instances must be managed by Systems Manager, and a scan configuration selects tagged instances and a one-time or recurring schedule."
+    source: https://docs.aws.amazon.com/inspector/latest/user/scanning-cis.html#running-cis-scans
 cards:
   - id: inspector-001
     q: Which AWS service finds vulnerable packages in EC2 instances, private ECR images, and Lambda functions?
@@ -43,6 +46,10 @@ cards:
     facts:
       - purpose
       - network-reachability
+  - id: inspector-014
+    q: "A team needs Amazon Inspector to assess EC2 operating system hardening against CIS benchmarks. What should it configure?"
+    a: "A CIS scan configuration targeting tagged Systems Manager managed instances. Choose a one-time or recurring scan to assess operating system configuration against the benchmarks."
+    facts: [cis-scans]
 ---
 
 Amazon Inspector finds vulnerable software and unintended network exposure. A finding is a report of a detected issue. A CVE, or Common Vulnerabilities and Exposures entry, identifies a publicly known vulnerability.
@@ -50,8 +57,9 @@ Amazon Inspector finds vulnerable software and unintended network exposure. A fi
 ### How it works
 
 1. For EC2 instances, network reachability scans run every 12 hours and report TCP or UDP ports reachable from VPC edges.
-2. For private ECR images, use enhanced scanning and choose scan on push or continuous scanning. Continuous scans respond to relevant new CVEs while images remain eligible.
-3. For Lambda, scan dependencies in functions and layers. Add code scanning to inspect custom application code.
+2. For operating system hardening, configure CIS scans against the Center for Internet Security benchmarks. Target tagged Systems Manager managed instances with a one-time or recurring scan configuration.
+3. For private ECR images, use enhanced scanning and choose scan on push or continuous scanning. Continuous scans respond to relevant new CVEs while images remain eligible.
+4. For Lambda, scan dependencies in functions and layers. Add code scanning to inspect custom application code.
 
 | Workload | Scan method | Selection cue |
 |---|---|---|
@@ -68,6 +76,7 @@ Amazon Inspector finds vulnerable software and unintended network exposure. A fi
 
 ### Remember
 
+- Hybrid package scanning uses Systems Manager Agent or EBS snapshots; CIS scans require Systems Manager managed instances.
 - EC2 network reachability scans run every 12 hours.
 - ECR enhanced scanning offers scan on push and continuous scanning.
 - Lambda code scanning requires standard scanning.

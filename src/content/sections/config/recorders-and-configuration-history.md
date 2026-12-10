@@ -11,9 +11,8 @@ facts:
     text: AWS Config maintains configuration history from the time the configuration recorder starts.
     source: https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html#resource-discovery
   - id: configuration-history
-    text: Configuration history is the sequence of configuration items for a resource, accessible
-      through its console timeline or the API.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html#config-history
+    text: "AWS Config configuration history is a resource's sequence of configuration items, available through the console timeline or API; the timeline can be filtered to configuration, compliance, or CloudTrail events."
+    source: https://docs.aws.amazon.com/config/latest/developerguide/view-manage-resource-console.html#view-config-details-console-collapsible
   - id: configuration-snapshot
     text: A configuration snapshot collects the configuration items for the resources being recorded in
       an account.
@@ -261,6 +260,10 @@ cards:
     q: "Can AWS Config record changes to supported AWS WAF web ACL resources?"
     a: "Yes. AWS WAF web ACLs are supported resource types."
     facts: [waf-web-acl]
+  - id: config-066
+    q: "An investigator reviewing an AWS Config resource timeline needs to correlate a configuration change with an API operation. Which timeline filter helps?"
+    a: "The CloudTrail Events filter. Correlate the related API event with the configuration change in the timeline."
+    facts: [configuration-history]
 ---
 AWS Config records the settings and relationships of supported AWS **resources**, entities such as instances and storage volumes, so you can investigate how they changed. A **configuration item (CI)** is a record of one resource at a particular time. Its configuration history starts when recording starts.
 
@@ -268,7 +271,7 @@ AWS Config records the settings and relationships of supported AWS **resources**
 
 1. Choose resource types in each account and Region. The **customer managed recorder**, whose scope you control, defaults to supported types except global IAM users, groups, roles, and customer managed policies. A **service-linked recorder** has its scope set by its linked service.
 2. Select **Continuous** recording for changes as they occur or **Daily** recording for the latest state over 24 hours, only when different from the previous CI. Repeated creation and deletion of temporary resources can increase recording activity.
-3. Review a resource's **configuration history**, its sequence of CIs, through its console timeline or the API. A **configuration snapshot** collects the recorded resources' configurations together.
+3. Review a resource's **configuration history**, its sequence of CIs, through its console timeline or the API. Filter the timeline to CloudTrail events to correlate API activity with configuration changes. A **configuration snapshot** collects the recorded resources' configurations together.
 4. Use the **delivery channel**, the destination settings for configuration updates, to deliver history to S3. History files arrive every six hours for resource types with changes. `DeliverConfigSnapshot` requests a snapshot. Config does not manage the delivered objects' S3 lifecycle policies, which control archiving and deletion.
 5. For patch and State Manager association compliance history, record `AWS::SSM::PatchCompliance` and `AWS::SSM::AssociationCompliance`. Config also supports Organizations account, organization, organizational unit, policy, and resource policy types. An **organizational unit** groups accounts within an organization.
 
@@ -284,6 +287,7 @@ AWS Config records the settings and relationships of supported AWS **resources**
 
 ### Remember
 
+- The resource timeline supports configuration, compliance, and CloudTrail event filters.
 - One customer managed recorder per account per Region.
 - To protect the baseline, deny `config:DeleteConfigurationRecorder`, `config:StopConfigurationRecorder`, `config:PutConfigurationRecorder`, `config:DeleteDeliveryChannel`, and `config:PutDeliveryChannel` through an SCP.
 - Daily recording represents the latest state over 24 hours, not every intermediate change.

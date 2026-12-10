@@ -73,6 +73,12 @@ facts:
   - id: public-access-paths
     text: "Amazon S3 objects can become publicly accessible through bucket policies (including tag-based policies) or ACLs, so monitoring only upload ACL events misses policy-driven exposure."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-overview.html
+  - id: inventory-encryption-copy
+    text: "S3 Batch Operations Copy can rewrite existing unencrypted objects as encrypted objects in the same bucket, processing the objects listed in a manifest."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-object.html
+  - id: access-log-key-layout
+    text: "S3 server access logs can use a destination key prefix and date-based partitions whose dates come from either the S3 event time or log delivery time."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html#server-access-logging
 cards:
   - id: s3-077
     q: An S3 team needs a weekly list of every version with encryption and replication metadata for SQL
@@ -129,14 +135,22 @@ cards:
     a: "Public access can also be granted by bucket policies or subsequent ACL changes.\nMonitoring a single upload event pattern misses policy-based exposure."
     trap: true
     facts: [public-access-paths]
+  - id: s3-266
+    q: "An Amazon S3 bucket contains older unencrypted objects. How can a team select them for a batch encryption job without handling every object manually?"
+    a: "Query S3 Inventory encryption metadata with Athena, use the selected objects in a manifest, and run S3 Batch Operations Copy to write encrypted copies."
+    facts: [inventory-encryption-copy, inventory-metadata, inventory-query]
+  - id: s3-267
+    q: "An Amazon S3 audit stores server access logs by the day requests occurred rather than the day delayed log files arrived. Which destination key configuration fits?"
+    a: "Date-based partitioning using S3 event time. Delivery-time partitioning organizes the logs by when files arrive."
+    facts: [access-log-key-layout]
 ---
 S3 Inventory answers what objects exist and which metadata they have. Access logging and CloudTrail data events answer what requests were made; they serve different audit needs.
 
 ### How it works
 
 1. Configure Inventory for a daily or weekly report for the entire bucket or a selected key prefix. Choose current versions or all versions and metadata such as encryption and replication status.
-2. Choose an output format and destination bucket for the report. Query reports with Athena when needed.
-3. Enable server access logging for request records with requester, time, operation, and response-status fields. A separate destination without access logging avoids a recursive stream of logs.
+2. Choose an output format and destination bucket for the report. Query reports with Athena when needed. To encrypt older unencrypted objects, select them from Inventory encryption metadata and supply a manifest to a Batch Operations Copy job that writes encrypted copies.
+3. Enable server access logging for request records with requester, time, operation, and response-status fields. A separate destination without access logging avoids a recursive stream of logs. Set a destination key prefix and choose date-based partitions using event time or delivery time to match the audit query.
 4. Enable CloudTrail S3 data events on a trail for object-level API auditing. Select the required buckets; these events are not included in Event history.
 
 | Requirement | Feature |
@@ -155,6 +169,7 @@ S3 Inventory answers what objects exist and which metadata they have. Access log
 
 ### Remember
 
+- Access-log date partitions can use event time or delivery time.
 - Inventory can select a key prefix.
 - Server access logging is off by default and can also deliver structured records to CloudWatch Logs.
 - A direct S3 access-log destination cannot use Object Lock or Requester Pays.

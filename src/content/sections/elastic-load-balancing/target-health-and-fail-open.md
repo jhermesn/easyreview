@@ -27,15 +27,17 @@ facts:
       count and percentage are configured, either breach triggers the action.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-health
   - id: nlb-udp-check
-    text: NLB health checks for UDP and QUIC services use TCP, HTTP, or HTTPS; the checked service
-      should reflect the UDP or QUIC application's availability.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html#target-group-health-checks
+    text: NLB active health checks for instance and IP targets support TCP, HTTP and HTTPS, with TCP as the default; for UDP and QUIC services, the checked endpoint should reflect the application's availability.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html#health-check-settings
   - id: success-codes
     text: An ALB target passes its health check only if the response code is in the target group's success codes, 200 by default.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
   - id: alb-check-protocols
     text: "Application Load Balancer target health checks support HTTP and HTTPS."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+  - id: nlb-peered-targets
+    text: "Network Load Balancer targets in a peered VPC must be registered by IP address; security groups and network ACLs must allow the traffic and health checks."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-troubleshooting.html#requests-not-routed
 cards:
   - id: elastic-load-balancing-005
     q: Every registered target in an ALB target group fails health checks across all enabled zones.
@@ -72,6 +74,14 @@ cards:
     q: "Which protocols can an Application Load Balancer use for target health checks?"
     a: "HTTP and HTTPS."
     facts: [alb-check-protocols]
+  - id: elastic-load-balancing-098
+    q: "Which active health check protocols can a Network Load Balancer use for instance or IP targets, and which is the default?"
+    a: "TCP, HTTP and HTTPS; TCP is the default. For UDP or QUIC services, make the checked endpoint reflect the actual service availability."
+    facts: [nlb-udp-check]
+  - id: elastic-load-balancing-099
+    q: "A Network Load Balancer cannot route to instances in a peered VPC. What target registration and network controls should the team check?"
+    a: "Register the targets by IP address. Allow the listener and health check traffic through the relevant security groups and network ACLs."
+    facts: [nlb-peered-targets]
 ---
 An ALB health check evaluates a target's response. Health thresholds decide when to avoid a target or change routing when too little healthy capacity remains.
 
@@ -87,10 +97,12 @@ An ALB health check evaluates a target's response. Health thresholds decide when
    | Routing failover | Try all targets available to the node, including unhealthy ones |
 
 4. If all registered targets are unhealthy across enabled zones, ALB fails open: it continues sending requests to them regardless of health.
-5. NLB checks UDP and QUIC services using TCP, HTTP or HTTPS checks. Make the check endpoint reflect the actual service's health.
+5. NLB active checks for instance and IP targets support TCP, HTTP and HTTPS; TCP is the default. For UDP and QUIC services, make the check endpoint reflect the actual service's health.
+6. Register NLB targets in a peered VPC by IP address. Check that security groups and network ACLs allow listener traffic and health checks.
 
 ### Exam cues
 
+- If the question says an NLB cannot reach a target in a peered VPC, think IP target registration and network rules, because instance ID registration does not cover that VPC.
 - If the question says every registered target failed health checks, think fail open, because ALB still tries the targets.
 - If the question says remove a zone from DNS before capacity is exhausted, think DNS failover thresholds, because they control the health of the zone node in DNS.
 - If the question says lower the healthy target threshold for trying all targets, think routing failover, because it broadens target selection below that threshold.
@@ -99,6 +111,7 @@ An ALB health check evaluates a target's response. Health thresholds decide when
 ### Remember
 
 - Application Load Balancer health checks support HTTP and HTTPS.
+- NLB instance and IP target health checks support TCP, HTTP and HTTPS; TCP is the default.
 - Default healthy count threshold: 1 for both failover actions; percentage thresholds default to off.
 - DNS failover thresholds must be greater than or equal to routing failover thresholds.
 - When count and percentage thresholds are both set, either breach triggers that action.

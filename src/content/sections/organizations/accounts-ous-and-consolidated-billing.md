@@ -39,8 +39,8 @@ facts:
       organization management.
     source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html
   - id: organizations-accounts-create-role
-    text: Accounts created in Organizations receive OrganizationAccountAccessRole by default.
-    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_invites.html
+    text: "AWS Organizations creates OrganizationAccountAccessRole by default in newly created member accounts so authorized management-account users can assume it for administrative access."
+    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access-cross-account-role.html
   - id: organizations-accounts-invite-role
     text: Invited accounts do not automatically receive OrganizationAccountAccessRole; it can be created
       manually.
@@ -77,6 +77,9 @@ facts:
   - id: tag-policy-enforcement-scope
     text: Enforced AWS Organizations tag policies reject noncompliant tag values only for supported resource types and operations.
     source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies-enforcement.html
+  - id: account-email
+    text: "Creating a member account in AWS Organizations requires an email address unused by any other AWS account; it becomes that account root user sign-in name."
+    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html#orgs_manage_accounts_create-new-console
 diagrams:
   - id: organizations-policy-tree
     title: Policy inheritance follows the account path
@@ -177,6 +180,14 @@ cards:
     q: "An enforced AWS Organizations tag policy fails to reject a noncompliant tag value on a resource. What limits tag policy enforcement?"
     a: "Enforced tag policies block noncompliant tag values only for supported resource types and operations."
     facts: [tag-policy-enforcement-scope]
+  - id: organizations-047
+    q: "A team creates a member account through AWS Organizations. Can it reuse the root email address of an existing AWS account?"
+    a: "No. Supply an email address that is not associated with another AWS account; it becomes the new root user sign-in name."
+    facts: [account-email]
+  - id: organizations-048
+    q: "A management-account user needs administrator access to a newly created AWS Organizations member account. Which default role can the user assume with the required permission?"
+    a: "OrganizationAccountAccessRole in the new member account provides administrative access."
+    facts: [organizations-accounts-create-role]
 ---
 
 AWS Organizations groups accounts for central management and billing. An organizational unit (OU) is a folder for accounts or other OUs; policies inherited through that folder hierarchy apply to its accounts.
@@ -201,6 +212,9 @@ For activity alerts, configure a CloudTrail trail and an EventBridge rule in `us
 - If the question says discounts are not shared, think both accounts' sharing settings, because one enabled side is insufficient.
 
 ### Remember
+
+- A new member account needs an email address not used by another AWS account.
+- The default `OrganizationAccountAccessRole` provides administrative access for authorized management-account callers.
 
 - All features is the default.
 - Billing combines charges and discounts, without granting resource access.

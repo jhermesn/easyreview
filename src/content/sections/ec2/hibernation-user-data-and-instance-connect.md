@@ -81,6 +81,30 @@ facts:
   - id: windows-reset-version
     text: The temporary Windows instance must use a different Windows version to avoid disk signature collisions.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step3
+  - id: key-deletion-access
+    text: "Deleting an Amazon EC2 key pair removes the public key registered with EC2, but leaves the public key on instances already launched with it; existing SSH access is not revoked."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/delete-key-pair.html
+  - id: eice-security-groups
+    text: "An EC2 Instance Connect Endpoint security group must permit outbound connections to the target instances; the instance security groups must permit inbound management traffic from the source used by the endpoint."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html#ec2-instance-connect-endpoint-prerequisites
+  - id: eice-client-ip
+    text: "EC2 Instance Connect Endpoint uses its network interface address as the connection source by default. With client IP preservation enabled, instance security groups must allow the client's IP address; preservation requires an IPv4 endpoint and instances in the same VPC."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html#ec2-instance-connect-endpoint-prerequisites
+  - id: eice-vpc-limit
+    text: "A VPC can have only one EC2 Instance Connect Endpoint, and this quota cannot be increased."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/eice-quotas.html
+  - id: import-public-key
+    text: "Amazon EC2 can register the public key from a key pair generated with an external tool; the private key stays with its owner."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html#how-to-generate-your-own-key-and-import-it-to-aws
+  - id: metadata-default-precedence
+    text: "EC2 metadata settings specified at launch take precedence over account defaults, which take precedence over AMI settings; an AMI or account default can require IMDSv2."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html#instance-metadata-options-order-of-precedence
+  - id: imdsv1-usage-metric
+    text: "The EC2 MetadataNoToken metric in Amazon CloudWatch counts metadata calls made with IMDSv1, helping identify remaining usage before requiring IMDSv2."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-transition-to-version-2.html#tools-for-transitioning-to-imdsv2
+  - id: imdsv2-policy-enforcement
+    text: "IAM policies and AWS Organizations service control policies can require IMDSv2 for EC2 launches and prevent re-enabling IMDSv1, using instance metadata condition keys including ec2:MetadataHttpTokens."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-transition-to-version-2.html#tools-for-transitioning-to-imdsv2
 cards:
   - id: ec2-067
     q: A Java application on EC2 takes 20 minutes to load caches after boot. The instances are stopped at night and must resume ready to serve in the morning. Which EC2 feature fits?
@@ -150,6 +174,40 @@ cards:
     q: After the instance metadata service is turned off on an EC2 instance, AWS CLI calls that relied on the instance's IAM role fail. Why?
     a: The CLI and SDKs read the role's temporary credentials from instance metadata. With the metadata service off, they find no role credentials.
     facts: [imds-role-credentials, imdsv2]
+  - id: ec2-152
+    q: "An Amazon EC2 SSH private key is exposed. Does deleting its key pair from EC2 stop that key from authenticating to instances already launched with it?"
+    a: "No. Deleting the registered EC2 key pair leaves the public key on existing instances, so it does not revoke their SSH access."
+    trap: true
+    facts: [key-deletion-access]
+  - id: ec2-153
+    q: "An EC2 Instance Connect Endpoint tunnel cannot reach a target instance's management port. Which security group directions must allow the connection?"
+    a: "Outbound from the endpoint and inbound to the instance. The instance's inbound rule must allow the source address used by the endpoint."
+    facts: [eice-security-groups]
+  - id: ec2-154
+    q: "A team enables client IP preservation on an IPv4 EC2 Instance Connect Endpoint. What inbound source must the target instance's security group allow?"
+    a: "The client's IP address. Without preservation, the connection source is the endpoint's network interface address."
+    facts: [eice-client-ip]
+  - id: ec2-155
+    q: "A team plans an EC2 Instance Connect Endpoint in each Availability Zone of one VPC. Can it deploy that design?"
+    a: "No. Only one EC2 Instance Connect Endpoint is allowed per VPC, and the quota is not adjustable."
+    trap: true
+    facts: [eice-vpc-limit]
+  - id: ec2-156
+    q: "A team generates an SSH key pair with its own tooling for Amazon EC2. Which part should it import into EC2?"
+    a: "The public key. Keep the private key with its owner for authentication."
+    facts: [import-public-key]
+  - id: ec2-157
+    q: "An EC2 AMI defaults to requiring IMDSv2, but the launch configuration specifies a different metadata setting. Which configuration takes precedence?"
+    a: "The launch configuration. Launch settings override account defaults, which override AMI metadata settings."
+    facts: [metadata-default-precedence]
+  - id: ec2-158
+    q: "A team wants to require IMDSv2 on Amazon EC2 instances without breaking applications that still use IMDSv1. Which CloudWatch metric reveals that usage?"
+    a: "MetadataNoToken. It counts IMDSv1 calls; use it to identify remaining usage before requiring IMDSv2."
+    facts: [imdsv1-usage-metric]
+  - id: ec2-159
+    q: "A team must prevent Amazon EC2 launches that allow IMDSv1. Which policy control can enforce the metadata requirement?"
+    a: "An IAM policy or service control policy using EC2 metadata condition keys, including ec2:MetadataHttpTokens, to require IMDSv2."
+    facts: [imdsv2-policy-enforcement]
 ---
 Three EC2 features that change how an instance starts and how you reach it: hibernation keeps memory across a stop, user data configures the first boot, and Instance Connect replaces long-lived SSH keys.
 
@@ -160,6 +218,9 @@ Three EC2 features that change how an instance starts and how you reach it: hibe
 3. User data: on Linux, shell scripts and cloud-init directives automate setup; scripts run as root on first boot by default. Configure repeated execution for later restarts. Windows uses launch agents to handle scripts.
 4. Instance Connect: an IAM-authorized API call pushes a temporary public key; you SSH in within 60 seconds. When using a key pair created in the EC2 console, save its private key at creation.
 5. Set metadata options to require IMDSv2 tokens or disable the metadata service entirely.
+6. Before requiring IMDSv2, use CloudWatch's `MetadataNoToken` metric to find remaining IMDSv1 calls. Launch settings override account defaults, which override AMI settings. Use IAM policies or service control policies to enforce IMDSv2 for launches and prevent re-enabling IMDSv1.
+7. For private-address administration, use EC2 Instance Connect Endpoint. Permit outbound management traffic in the endpoint security group and inbound traffic in the instance security group. By default the source is the endpoint's network interface address; client IP preservation uses the client's address and requires an IPv4 endpoint and instances in the same VPC.
+8. Import the public key when using a key pair generated outside EC2. Deleting its registered EC2 key pair leaves the key on existing instances, so their SSH access remains possible.
 
 | Action | Memory | Instance ID | Instance charges |
 |---|---|---|---|
@@ -169,6 +230,10 @@ Three EC2 features that change how an instance starts and how you reach it: hibe
 
 ### Exam cues
 
+- If the question says an exposed SSH key was deleted from EC2, think existing access remains, because deleting the key pair leaves the instance's public key in place.
+- If the question says Instance Connect Endpoint access fails, think outbound endpoint rules and inbound instance rules, because both security groups must allow management traffic.
+- If the question says require IMDSv2 without disrupting older applications, think `MetadataNoToken`, because it shows remaining IMDSv1 calls.
+- If the question says an Instance Connect Endpoint in every Availability Zone of one VPC, think one endpoint for the VPC, because the per-VPC quota cannot be increased.
 - If the question says a Linux EC2 private key is lost, think a temporary instance and the EBS root volume, because a new public key can be added to authorized_keys.
 - If the question says code on an EC2 instance lost its role credentials after IMDS was turned off, think instance metadata, because the SDKs and CLI read role credentials from it.
 - If the question says only trusted Linux users should reach EC2 instance metadata, think iptables owner rules, because they match the user running a process.
@@ -184,5 +249,7 @@ Three EC2 features that change how an instance starts and how you reach it: hibe
 - Hibernation: enable at launch, encrypted EBS root, Linux RAM under 150 GiB.
 - User data: 16 KB; Linux scripts run as root, first boot only by default, with repeated execution configurable.
 - Instance Connect key lives 60 seconds in instance metadata.
+- One EC2 Instance Connect Endpoint per VPC; the quota is not adjustable.
+- Metadata defaults can require IMDSv2; launch settings take precedence over account and AMI defaults.
 
 > **Trap:** Hibernation can't be added to a running instance that was launched without it. It must be enabled at launch.

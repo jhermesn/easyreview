@@ -66,6 +66,12 @@ facts:
   - id: "sms-replies-sns"
     text: "AWS End User Messaging SMS can send incoming two-way SMS message bodies to an Amazon SNS topic for processing."
     source: "https://docs.aws.amazon.com/sms-voice/latest/userguide/two-way-sms.html#two-way-sms"
+  - id: private-endpoint
+    text: "An Amazon SNS interface VPC endpoint connects a VPC privately to SNS without requiring an internet gateway, NAT instance, or VPN connection; it does not support subscriptions targeting a private IP address."
+    source: https://docs.aws.amazon.com/sns/latest/dg/sns-internetwork-traffic-privacy.html
+  - id: cross-account-topic-policy
+    text: "An Amazon SNS topic access policy can authorize another AWS account to publish messages to that topic."
+    source: https://docs.aws.amazon.com/sns/latest/dg/sns-access-policy-use-cases.html#sns-grant-aws-account-access-to-topic
 cards:
   - id: sns-003
     q: What do an Amazon SNS topic and subscription represent?
@@ -154,6 +160,15 @@ cards:
     q: "How can a two-way AWS End User Messaging SMS number route customer replies for processing with Amazon SNS?"
     a: "Send incoming message bodies to an SNS topic."
     facts: [sms-replies-sns]
+  - id: sns-039
+    q: "A response application in a private VPC must publish to Amazon SNS without internet connectivity. Which access path fits, and does it make private IP addresses valid topic subscribers?"
+    a: "An SNS interface VPC endpoint. It provides private service connectivity, but it does not enable subscriptions to private IP addresses."
+    trap: true
+    facts: [private-endpoint]
+  - id: sns-040
+    q: "A security response application in one AWS account must publish notifications to an Amazon SNS topic owned by another account. What should the topic owner configure?"
+    a: "A topic access policy granting the publishing account `sns:Publish` on that topic."
+    facts: [cross-account-topic-policy]
 diagrams:
   - id: sns-independent-queues
     title: One publication, separate subscriber queues
@@ -231,7 +246,7 @@ Amazon SNS is a publish/subscribe service: a publisher sends a message to a topi
    | Data Firehose | Send events to a delivery stream |
 
 2. Confirm email and HTTP(S) subscriptions before expecting notifications. HTTP(S) endpoints must accept SNS POST requests, including subscription confirmation.
-3. Publish to the topic. SNS pushes to subscribers; SQS consumers poll, meaning they ask the queue for waiting messages. Separate queues let independent applications retain and process their own copies.
+3. Authorize cross-account publishers with the topic access policy. A publisher in a private VPC can reach SNS through an interface VPC endpoint without an internet gateway, NAT instance, or VPN. Publish to the topic. SNS pushes to subscribers; SQS consumers poll, meaning they ask the queue for waiting messages. Separate queues let independent applications retain and process their own copies.
 4. For ordered processing, combine an SNS FIFO topic with an SQS FIFO queue. FIFO means first in, first out. Set `MessageGroupId` to identify events whose order must be preserved. Ordering applies within a group.
 5. For deployment notifications, configure a CodeDeploy deployment-group event trigger to send events, including failures, to an SNS topic.
 
@@ -245,6 +260,7 @@ Amazon SNS is a publish/subscribe service: a publisher sends a message to a topi
 
 ### Remember
 
+- Topic policies can authorize cross-account publishers. Interface endpoints provide private access to SNS, but do not enable private-IP subscriptions.
 - SNS pushes; SQS consumers poll.
 - Standard topics: at-least-once delivery and best-effort ordering.
 - SNS FIFO can deliver to Standard queues, but strict consumer ordering requires FIFO queues.

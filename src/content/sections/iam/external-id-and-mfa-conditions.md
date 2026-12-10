@@ -35,6 +35,9 @@ facts:
   - id: mfa-allow-ifexists
     text: An Allow statement using BoolIfExists with aws:MultiFactorAuthPresent set to true also matches requests where the MFA context key is absent, because IfExists evaluates true for missing keys.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-multifactorauthpresent
+  - id: role-arn-not-secret
+    text: "An IAM role ARN can be learned or guessed; keeping it private does not prevent the cross-account confused deputy problem."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html#mitigate-confused-deputy
 cards:
   - id: iam-012
     q: A vendor serves several customers and assumes an IAM role in each account. How can a customer reduce the
@@ -73,6 +76,11 @@ cards:
     a: No. Because `aws:MultiFactorAuthPresent` is absent for long-term access keys, `BoolIfExists` evaluates to true and allows the request. Use `Bool` in Allow or `Deny` with `BoolIfExists` false.
     trap: true
     facts: [mfa-key-absence, mfa-allow-ifexists]
+  - id: iam-159
+    q: "A vendor assumes an IAM role for each customer. Can keeping the customer role ARN confidential replace the external ID condition in the IAM trust policy?"
+    a: "No. A role ARN can be learned or guessed. Require the intended vendor principal and its unique customer external ID in the trust policy."
+    trap: true
+    facts: [role-arn-not-secret, external-condition, external-unique]
 ---
 
 External IDs distinguish a vendor's customers during role assumption. They address the confused deputy problem, where someone tricks a service with legitimate authority into using it for the wrong customer. MFA conditions require extra authentication before sensitive access.
@@ -80,7 +88,7 @@ External IDs distinguish a vendor's customers during role assumption. They addre
 ### How it works
 
 1. A vendor that serves several customers assigns each a unique external ID. The customer role trusts the vendor principal and requires a matching `sts:ExternalId`.
-2. The vendor calls `AssumeRole` with that customer's `ExternalId`. The condition ties the request to the customer context; the value is not an AWS secret.
+2. The vendor calls `AssumeRole` with that customer's `ExternalId`. The condition ties the request to the customer context; the value is not an AWS secret. A role ARN can also be learned or guessed, so its confidentiality cannot replace these trust-policy checks.
 3. For an IAM user requiring MFA, the role trust policy can require `aws:MultiFactorAuthPresent` to be true. The caller supplies `SerialNumber` and `TokenCode` to `AssumeRole`.
 
 ### Exam cues
@@ -93,6 +101,7 @@ External IDs distinguish a vendor's customers during role assumption. They addre
 ### Remember
 
 - External IDs are not passwords or secrets.
+- A role ARN is an identifier that can be learned or guessed.
 - `aws:MultiFactorAuthPresent` is absent for long-term keys and federated identities. Do not assume an external provider's MFA populates this IAM key.
 
 > **Trap:** A condition that only matches an existing false MFA value does not catch a request where the key is absent.

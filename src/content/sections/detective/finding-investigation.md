@@ -25,8 +25,8 @@ facts:
     text: Detective finding groups bring related findings and entities together for investigation.
     source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#detective-features
   - id: accounts
-    text: A Detective behavior graph can link analyzed data from one or more AWS accounts; an administrator can invite member accounts to contribute.
-    source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#detective-who-uses
+    text: "An Amazon Detective administrator can invite member accounts into a behavior graph, including accounts outside the organization into its organization behavior graph."
+    source: https://docs.aws.amazon.com/detective/latest/userguide/accounts-invited-members.html
   - id: pivot
     text: Detective integrates with GuardDuty and Security Hub CSPM so an investigator can pivot from a GuardDuty finding to Detective.
     source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#detective-who-uses
@@ -51,6 +51,10 @@ cards:
     a: No. Detective uses independent streams and does not use existing logging configurations.
     facts: [separate-streams]
     trap: true
+  - id: detective-010
+    q: "A security team needs an external AWS account to contribute data to its Amazon Detective organization behavior graph. How can it add the account?"
+    a: "Invite the external account as a member of the organization behavior graph."
+    facts: [accounts]
 diagrams:
   - id: detective-source-graph
     title: Core sources feed the behavior graph
@@ -91,6 +95,8 @@ Amazon Detective uses a behavior graph to connect activity and resources over ti
 - If the question says investigate activity across accounts, think a behavior graph, because an administrator can invite member accounts to contribute data.
 
 ### Remember
+
+- The organization behavior graph can include invited accounts outside the organization.
 
 - Core sources include CloudTrail, VPC Flow Logs and GuardDuty findings for accounts enrolled in GuardDuty.
 - Detective uses independent CloudTrail and VPC flow log streams without using existing logging configurations.

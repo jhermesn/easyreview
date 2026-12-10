@@ -30,6 +30,9 @@ facts:
   - id: custom-block
     text: "Instead of the default 403 Forbidden response, a WAF Block action can return customized response codes, headers and body."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html
+  - id: s3-log-interval
+    text: "AWS WAF publishes web ACL log files to S3 at five-minute intervals, with records from the preceding five minutes."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-s3.html
 cards:
   - id: waf-014
     q: What evaluation windows and minimum limit can an AWS WAF rate-based rule use?
@@ -73,6 +76,10 @@ cards:
     q: "Blocked requests must get a branded HTML page with status 429 instead of the default AWS WAF response. What should the team configure?"
     a: "A **custom response** on the Block action: status code, headers and body. It replaces the default 403 Forbidden."
     facts: [custom-block]
+  - id: waf-034
+    q: "A response team sends AWS WAF web ACL logs to S3 and expects each request to appear immediately. What publication interval should it plan for?"
+    a: "Five minutes. S3 log files contain records from the preceding five-minute period."
+    facts: [s3-log-interval]
 ---
 AWS WAF rate-based rules and logging have settings that affect how requests are evaluated and what data is recorded. Plan these settings alongside custom Block responses when operating a web ACL.
 
@@ -81,7 +88,7 @@ AWS WAF rate-based rules and logging have settings that affect how requests are 
 1. Choose a rate evaluation window and limit. A rate-based rule can use any rule action except Allow. See rate-based rule settings.
 2. Check the custom aggregation key, the request components used to group requests. A request missing any required component is omitted from that rule's evaluation. See aggregation options.
 3. Plan changes to a live rule: changing rate settings resets its counts and can pause rate limiting for up to one minute. See rate-based rule caveats.
-4. Name a logging destination with the required prefix. Logging redaction does not affect request sampling; web ACL data protection can exclude fields from sampling. See S3 logging and WAF logging.
+4. Name a logging destination with the required prefix. WAF publishes S3 log files at five-minute intervals for the preceding five minutes. Logging redaction does not affect request sampling; web ACL data protection can exclude fields from sampling. See S3 logging and WAF logging.
 5. For a tailored Block response, configure its response code, headers and body in place of the default 403 Forbidden. See custom responses.
 
 ### Exam cues
@@ -95,5 +102,6 @@ AWS WAF rate-based rules and logging have settings that affect how requests are 
 - Evaluation windows: 60, 120, 300 or 600 seconds; default: 300 seconds. Minimum limit: 10 requests per window.
 - Rate-based rules cannot use Allow as their action.
 - S3 buckets, CloudWatch Logs groups and Firehose streams used for WAF logging need names starting with `aws-waf-logs-`.
+- S3 log publication interval: five minutes.
 
 > **Trap:** Redacting a field in WAF logs does not remove it from sampled requests. Use web ACL data protection to exclude fields from sampling.

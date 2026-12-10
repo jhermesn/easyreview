@@ -63,6 +63,12 @@ facts:
   - id: describe-checks
     text: "DescribeTrustedAdvisorChecks lists available Trusted Advisor checks and their metadata."
     source: https://docs.aws.amazon.com/awssupport/latest/APIReference/API_DescribeTrustedAdvisorChecks.html
+  - id: check-severity
+    text: "Trusted Advisor uses green for no problems detected, yellow for investigation recommended, and red for action recommended."
+    source: https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html#view-check-categories
+  - id: ebs-public-snapshots
+    text: "The Trusted Advisor Amazon EBS Public Snapshots security check identifies snapshots whose permissions expose them publicly."
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#amazon-ebs-public-snapshots
 cards:
   - id: trusted-advisor-010
     q: Which endpoint must an application use for Trusted Advisor operations in the AWS Support API?
@@ -109,6 +115,14 @@ cards:
     q: "Which AWS Support API operation lists available Trusted Advisor checks, and how are results retrieved?"
     a: "DescribeTrustedAdvisorChecks lists checks. DescribeTrustedAdvisorCheckResult retrieves a check result."
     facts: [describe-checks, result]
+  - id: trusted-advisor-020
+    q: "A security team is triaging AWS Trusted Advisor results. What do green, yellow and red check statuses mean?"
+    a: "Green means no problems detected; yellow recommends investigation; red recommends action."
+    facts: [check-severity]
+  - id: trusted-advisor-021
+    q: "A security team needs an AWS Trusted Advisor check for Amazon EBS snapshots exposed to all AWS accounts. Which check fits?"
+    a: "Amazon EBS Public Snapshots, in the Security category."
+    facts: [ebs-public-snapshots]
 diagrams:
   - id: trusted-advisor-events
     title: Check status notification
@@ -137,7 +151,7 @@ This section builds on Trusted Advisor basics and covers check access and notifi
 
 ### How it works
 
-1. Review check results and recommended actions. The low-utilization EC2 check identifies instances for cost review; the console can filter results by resource tag.
+1. Review check results and recommended actions: green means no problems detected, yellow recommends investigation, and red recommends action. The low-utilization EC2 check identifies instances for cost review; the console can filter results by resource tag. The Amazon EBS Public Snapshots security check identifies publicly exposed snapshots.
 2. Configure notifications: a weekly summary email, an EventBridge rule for check status events, or a CloudWatch metric alarm that sends to an SNS topic.
 3. For scheduled custom notifications, EventBridge Scheduler can invoke Lambda to query check results through the Support API and publish to SNS.
 
@@ -151,6 +165,7 @@ This section builds on Trusted Advisor basics and covers check access and notifi
 
 ### Remember
 
+- Green: no problems detected. Yellow: investigation recommended. Red: action recommended.
 | Access | Checks and tools |
 | --- | --- |
 | Basic Support | No automatic check updates |

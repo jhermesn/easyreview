@@ -93,6 +93,21 @@ facts:
   - id: waf-cloudwatch-metrics
     text: "AWS WAF sends web ACL and rule request metrics to Amazon CloudWatch under the AWS/WAFV2 namespace, rather than CloudTrail."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-metrics.html
+  - id: oversize-handling
+    text: "For an oversized request component, AWS WAF can inspect only the available portion with Continue, treat the request as matching with Match, or skip the statement match with No match."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html
+  - id: body-inspection-limits
+    text: "AWS WAF body inspection covers the first 8 KB for Application Load Balancer and AppSync. CloudFront, API Gateway, Cognito, App Runner, Verified Access and Bedrock AgentCore Gateway default to 16 KB and support a higher configured limit."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html
+  - id: string-match-modes
+    text: "AWS WAF string match statements can compare an entire request component, its beginning or ending, a contained string, or a contained word."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-string-match.html#string-match-characteristics
+  - id: custom-request-headers
+    text: "AWS WAF can insert custom request headers for Allow, Count, CAPTCHA and Challenge actions, adding x-amzn-waf- to each configured header name."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/customizing-the-incoming-request.html
+  - id: later-rule-labels
+    text: "A matching AWS WAF rule can attach labels that later rules in the same web ACL evaluation inspect; those labels are available only if evaluation continues and do not persist after evaluation ends."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-label-overview.html
 cards:
   - id: waf-001
     q: Which resource types can AWS WAF protect with a web ACL?
@@ -189,6 +204,27 @@ cards:
     q: "Where does AWS WAF publish request count metrics for allowed, blocked, and counted traffic?"
     a: "Amazon CloudWatch under the `AWS/WAFV2` namespace, rather than AWS CloudTrail."
     facts: [waf-cloudwatch-metrics]
+  - id: waf-035
+    q: "An AWS WAF rule must block requests when the inspected body exceeds the inspection limit. Which oversize setting and action fit?"
+    a: "Match for oversize handling and Block as the rule action. Continue inspects the available portion; No match treats the statement as not matching."
+    facts: [oversize-handling]
+  - id: waf-036
+    q: "Does AWS WAF inspect the same default request body size for an Application Load Balancer and a CloudFront distribution?"
+    a: "No. ALB body inspection covers 8 KB; CloudFront defaults to 16 KB and allows an increased inspection limit."
+    trap: true
+    facts: [body-inspection-limits]
+  - id: waf-037
+    q: "An AWS WAF rule must match a URI path starting with a particular string. Which statement and comparison fit?"
+    a: "A string match statement using Starts with string. Other comparisons include exact, ends with, contains string and contains word."
+    facts: [string-match-modes]
+  - id: waf-038
+    q: "An AWS WAF Count rule should add a classification header to requests that ultimately reach the application. How is the configured header named on the forwarded request?"
+    a: "AWS WAF prefixes the configured name with x-amzn-waf-. Allow, Count, CAPTCHA and Challenge support custom request headers."
+    facts: [custom-request-headers]
+  - id: waf-039
+    q: "An AWS WAF Count rule labels suspicious requests so another rule can block them. Where must the label match rule run?"
+    a: "Later in the same web ACL evaluation. Labels become available after the first rule runs, and evaluation must continue for the later rule to inspect them."
+    facts: [later-rule-labels, count]
 diagrams:
   - id: waf-rule-evaluation
     title: Evaluation when no rule terminates
@@ -246,7 +282,7 @@ AWS WAF filters web requests using a web access control list (web ACL), also cal
 1. Associate the web ACL with a supported resource. Each resource can have one web ACL; one ACL can protect multiple compatible resources.
 2. Match the scope: create CloudFront WAF resources in `us-east-1`, shown as Global (CloudFront). Regional resources need WAF resources in their own Region. Amplify also requires the Global CloudFront Region.
 3. WAF evaluates rules in ascending numeric priority. A terminating action ends evaluation immediately.
-4. If no rule terminates evaluation, WAF applies the configured default action.
+4. If no rule terminates evaluation, WAF applies the configured default action. A matching rule can add labels for later rules in the same evaluation; use a non-terminating action such as Count when later rules need those labels.
 5. Test in staging and use Count with production traffic before enforcement. Enable logs in CloudWatch Logs, S3 or Data Firehose to inspect requests, matched rules (`terminatingRuleId`, `ruleGroupList`) and the resulting `action`. WAF also publishes request metrics to CloudWatch under `AWS/WAFV2`.
 
 | Action | Effect on evaluation |
@@ -258,6 +294,12 @@ AWS WAF filters web requests using a web access control list (web ACL), also cal
 
 A token records client verification. A Regional ACL can protect an ALB, Elastic Load Balancing for Envoy proxy, API Gateway REST API, AppSync GraphQL API, Cognito user pool, App Runner service, Bedrock AgentCore Gateway or Verified Access instance. CloudFront uses a global ACL. NLBs and EC2 instances are not direct WAF attachment targets.
 
+String match statements compare an entire request component, its beginning or ending, a contained string, or a contained word. For request bodies, ALB and AppSync inspection covers the first 8 KB. CloudFront, API Gateway, Cognito, App Runner, Verified Access and Bedrock AgentCore Gateway default to 16 KB and allow a higher configured limit.
+
+For an oversized component, Continue inspects the available portion, Match treats the request as matching, and No match treats the statement as not matching. Combine Match with Block to reject requests whose inspected component is oversized.
+
+Allow, Count, CAPTCHA and Challenge can insert custom request headers. WAF adds `x-amzn-waf-` to their configured names. Labels remain within web ACL evaluation; custom request headers can accompany requests forwarded to the application.
+
 For an ALB origin behind CloudFront, an origin is the backend serving CloudFront's requests. CloudFront can add a secret header that the ALB's WAF rule requires. Rotate the CloudFront header and the ALB rule together so direct requests without the secret remain blocked.
 
 ### Exam cues
@@ -267,6 +309,8 @@ For an ALB origin behind CloudFront, an origin is the backend serving CloudFront
 - If the question says audit matching web requests centrally, think WAF logging, because logs can go to CloudWatch Logs, S3 or Firehose and record `terminatingRuleId` and `action`.
 - If the question says monitor allowed or blocked WAF request counts, think CloudWatch metrics (`AWS/WAFV2`), because WAF publishes request metrics to CloudWatch rather than CloudTrail.
 - If the question says rotate an origin validation secret, think both CloudFront and the ALB WAF rule, because the sent and accepted values must stay aligned.
+- If the question says block requests with bodies beyond the inspection limit, think Match oversize handling with Block, because Continue inspects only the available portion.
+- If the question says reuse an earlier rule's classification, think labels and a later label match rule, because labels become available after the first rule evaluates.
 - If the question says block countries or SQL injection, think AWS WAF, because it has geo match and SQL injection rule statements.
 
 ### Remember
@@ -275,6 +319,8 @@ For an ALB origin behind CloudFront, an origin is the backend serving CloudFront
 - Each resource has at most one web ACL.
 - Allow and Block stop evaluation. Count continues.
 - CAPTCHA and Challenge depend on token validity.
+- Body inspection: 8 KB for ALB and AppSync; 16 KB by default for the listed configurable services.
+- Custom request headers receive the `x-amzn-waf-` prefix. Labels last only for the current web ACL evaluation.
 - WAF logs can go to CloudWatch Logs, S3 or Data Firehose; delivery is best effort and may drop records under throttling.
 - WAF publishes request metrics to CloudWatch (`AWS/WAFV2`), not CloudTrail.
 - Examples of inspectable parts: method, headers, cookies, URI path, query string, body. AND, OR and NOT combine statements.

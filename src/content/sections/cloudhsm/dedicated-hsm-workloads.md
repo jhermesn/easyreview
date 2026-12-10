@@ -64,14 +64,17 @@ facts:
     text: "CloudHSM can offload the SSL/TLS private-key work of web servers and keep those keys in the HSM."
     source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/use-cases.html#use-cases
   - id: tde
-    text: "CloudHSM can hold the transparent data encryption (TDE) master key for databases such as Oracle that encrypt their files before writing to disk."
-    source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/use-cases.html#use-cases
+    text: "For Oracle Database running on Amazon EC2, AWS CloudHSM can keep the transparent data encryption (TDE) master key in the cluster through its PKCS #11 library."
+    source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/oracle-tde.html#oracle-tde-prerequisites
   - id: backup-recovery
     text: A new CloudHSM cluster can be created from a backup containing the required keys.
     source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/backups-using.html
   - id: cluster-sg
     text: "CloudHSM creates a cluster security group allowing TCP ports 2223 to 2225 within the group so attached client instances can reach the HSMs."
     source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/configure-sg.html
+  - id: ca-signing-key
+    text: "An issuing certificate authority can store the private key used to sign certificates in an AWS CloudHSM cluster."
+    source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/use-cases.html
 cards:
   - id: cloudhsm-015
     q: A team needs to recover CloudHSM keys in a new cluster. What should it use?
@@ -121,6 +124,14 @@ cards:
     q: "An application on an EC2 instance cannot connect to or use keys in an AWS CloudHSM cluster. What two requirements must be met?"
     a: "Network access via the cluster security group (TCP ports 2223-2225) and valid HSM user credentials.\nHSM users are managed separately from IAM."
     facts: [cluster-sg, users]
+  - id: cloudhsm-017
+    q: "An Oracle Database installation on Amazon EC2 needs to keep its TDE master key in AWS CloudHSM. Which integration does AWS document?"
+    a: "The CloudHSM PKCS #11 library integrates Oracle Database on EC2 with the HSM cluster."
+    facts: [tde]
+  - id: cloudhsm-018
+    q: "A company operates an issuing certificate authority and needs dedicated HSM storage for its certificate-signing private key. How can AWS CloudHSM help?"
+    a: "Store the certificate authority signing key in the CloudHSM cluster."
+    facts: [ca-signing-key]
 diagrams:
   - id: cloudhsm-kms-store
     title: KMS CloudHSM key store
@@ -160,6 +171,9 @@ AWS CloudHSM provides dedicated hardware security modules (HSMs), devices that s
 - If the question says a CloudHSM client instance cannot reach the cluster, think the cluster security group, because it allows TCP ports 2223 to 2225 within the group.
 
 ### Remember
+
+- An issuing certificate authority can keep its certificate-signing private key in CloudHSM.
+- The documented Oracle transparent data encryption (TDE) integration uses Oracle Database on EC2 and the CloudHSM PKCS #11 library.
 
 - AWS recommends at least three HSMs across different Availability Zones for durability of newly generated keys.
 - Creating KMS keys in a CloudHSM key store requires at least two active HSMs.

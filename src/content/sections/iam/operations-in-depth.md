@@ -81,6 +81,24 @@ facts:
     text: GetSessionToken for IAM users defaults to twelve hours and supports fifteen minutes to thirty-six hours;
       root sessions default to and are capped at one hour.
     source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html#API_GetSessionToken
+  - id: arn-condition-matching
+    text: "IAM ArnEquals and ArnLike perform the same case-sensitive comparison: they match each ARN component separately and accept * and ? wildcards."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN
+  - id: variable-resource-component
+    text: "An IAM Resource ARN may substitute policy variables only within its final resource component; variables cannot replace its partition, service, Region, or account fields."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html#policy-vars-resourceelement
+  - id: notaction-allow-scope
+    text: "With Effect Allow, IAM NotAction grants applicable actions omitted from its list within the statement's resource scope; listed actions receive no decision from that statement."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html
+  - id: forwarded-service-chain
+    text: "For supported services using the caller's credentials, aws:CalledVia records intermediaries in call order but cannot enforce that order; CalledViaFirst and CalledViaLast constrain the first and last services. Calls using service roles do not supply CalledVia."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-calledvia
+  - id: principal-userid-format
+    text: "The IAM aws:userid value depends on the caller: an IAM user has its unique user ID, while an assumed role has its unique role ID followed by a colon and session name."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html#principaltable
+  - id: variable-condition-operators
+    text: "IAM policy variables can supply condition values for string and ARN operators; numeric, date, Boolean, binary, IP-address, and Null comparisons do not accept policy variables."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html#policy-vars-conditionelement
 cards:
   - id: iam-061
     q: A CI pipeline must reject an IAM policy that adds access beyond an approved baseline. Which Access Analyzer
@@ -173,6 +191,30 @@ cards:
     trap: true
     facts:
       - sessiontoken-duration
+  - id: iam-164
+    q: "An IAM policy uses ArnEquals with an ARN pattern containing a wildcard. Must the author switch to ArnLike for wildcard matching?"
+    a: "No. ArnEquals and ArnLike have identical wildcard behavior and compare each ARN component separately, with case sensitivity."
+    facts: [arn-condition-matching]
+  - id: iam-165
+    q: "An IAM policy author wants a principal tag to supply the account field of a Resource ARN. Is that a valid policy-variable location?"
+    a: "No. Resource ARN variables belong after the fifth colon, within the resource component. The account field cannot be substituted."
+    facts: [variable-resource-component]
+  - id: iam-166
+    q: "An IAM Allow uses NotAction to exclude s3:DeleteBucket. Does that prevent a separate policy from allowing bucket deletion?"
+    a: "No. The exclusion leaves DeleteBucket unaffected by that statement. It is not an explicit Deny; another applicable Allow can grant it."
+    facts: [notaction-allow-scope]
+  - id: iam-167
+    q: "An IAM policy must require a supported forwarded request to start with AWS CloudFormation. Is checking membership in aws:CalledVia sufficient?"
+    a: "Use aws:CalledViaFirst to constrain the first intermediary. CalledVia tests services in the chain but cannot enforce their order; it is absent for calls made using a service role."
+    facts: [forwarded-service-chain]
+  - id: iam-168
+    q: "An Amazon S3 policy condition compares aws:userid with an IAM role name, but assumed-role requests fail. What identifier format should the author account for?"
+    a: "The unique role ID followed by :session-name. An assumed-role aws:userid is not simply the role name or the IAM user ID."
+    facts: [principal-userid-format]
+  - id: iam-169
+    q: "An IAM policy compares a resource tag with a principal tag supplied as a policy variable. Which condition-operator families accept that variable?"
+    a: "String or ARN operators. Policy variables cannot supply values for numeric, date, Boolean, binary, IP-address, or Null comparisons."
+    facts: [variable-condition-operators]
 ---
 
 IAM operational safeguards help teams review policies and control how temporary credentials are used. The right check depends on the policy, the request context and the source of the session.
@@ -185,9 +227,20 @@ IAM operational safeguards help teams review policies and control how temporary 
 4. To restrict EC2 role credentials to their original network, compare `aws:SourceVpc` with `aws:Ec2InstanceSourceVpc`, and `aws:VpcSourceIp` with `aws:Ec2InstanceSourcePrivateIPv4`. AWS's example checks for `ec2:SourceInstanceARN` and exempts forwarded service calls with `aws:ViaAWSService`.
 5. For IAM Identity Center attribute-based access control (ABAC), select and map access-control attributes. For example, map `Department` to `${path:enterprise.department}`. Identity Center passes selected attributes as session tags; policies can compare `aws:PrincipalTag/Department` with a supported resource tag.
 6. A role receiving provider session tags needs `sts:TagSession` in its trust policy. Restrict the permitted tag keys and values.
+7. For policy variables, substitute only inside the resource component of a `Resource` ARN, after its fifth colon. Condition values accept variables with string or ARN operators.
+
+| Policy element or key | Evaluation rule |
+|---|---|
+| `ArnEquals`, `ArnLike` | Identical case-sensitive matching, with wildcards in each ARN component |
+| `Allow` with `NotAction` | Allows applicable unlisted actions within the resource scope; leaves listed actions unaffected |
+| `aws:CalledVia` | Identifies services forwarding the caller's credentials; cannot enforce their order |
+| `aws:CalledViaFirst`, `aws:CalledViaLast` | Constrain the first or last service in that forwarded chain |
+| `aws:userid` | Unique user ID for a user; unique role ID plus session name for an assumed role |
 
 ### Exam cues
 
+- If the question says an IAM policy must require a particular first intermediary, think `aws:CalledViaFirst`, because membership in `aws:CalledVia` cannot enforce order.
+- If the question says an `Allow` excludes an action through `NotAction`, think unaffected action, because another applicable statement can still allow it.
 - If the question says a pipeline must reject access beyond a baseline, think custom policy check against a reference policy, because grammar validation does not compare access.
 - If the question says generated permissions omit `iam:PassRole` or S3 data-event actions, think generation limits, because `iam:PassRole` is not a CloudTrail API action and data-event activity is not identified at action level.
 - If the question says EC2 credentials must stay at their original private address, think both VPC and IP comparisons, because private addresses alone are not globally unique.
@@ -196,6 +249,9 @@ IAM operational safeguards help teams review policies and control how temporary 
 
 ### Remember
 
+- Policy variables cannot replace an ARN's service, Region, or account fields.
+- Variables work with string and ARN conditions, not numeric, date, Boolean, binary, IP-address, or Null operators.
+- `aws:CalledVia` is absent when the service uses a service role rather than the caller's credentials.
 - IAM user sessions from `GetFederationToken` and `GetSessionToken` default to twelve hours and support fifteen minutes to thirty-six hours.
 - Root sessions from either operation are capped at one hour. `GetSessionToken` also defaults to one hour for root.
 

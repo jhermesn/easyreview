@@ -4,7 +4,7 @@ level: associate
 order: 30
 facts:
   - id: gateway-routes
-    text: "A gateway endpoint adds a service prefix-list route to associated route tables. Clients reach the service public endpoint through that route, so the endpoint uses route-table associations rather than network interfaces placed in each subnet."
+    text: "A gateway endpoint adds a service prefix-list route to associated route tables. Clients use the service public endpoint through that route. AWS manages the route: associate or disassociate the route table to add or remove it; direct edits and deletion are not allowed."
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html#gateway-endpoint-routing
   - id: gateway-boundary
     text: An S3 gateway endpoint cannot be extended through VPN, peering, Transit Gateway, or Direct
@@ -40,14 +40,23 @@ facts:
     text: "Traffic from a VPC public subnet to the public S3 or DynamoDB endpoint can leave through the internet gateway while remaining on the AWS network."
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html#gateway-endpoint-overview
   - id: s3-policy-resources
-    text: "An S3 gateway endpoint policy can list bucket and object ARNs as allowed resources."
-    source: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html#edit-vpc-endpoint-policy-s3
+    text: "For direct bucket access in an S3 endpoint policy, s3:ListBucket uses a bucket ARN, while s3:GetObject uses object ARNs."
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html#list_s3-actions-as-permissions
   - id: s3-source-vpce
     text: "An S3 bucket policy can deny requests that do not arrive through a specified VPC endpoint ID by checking aws:SourceVpce with StringNotEquals."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html
   - id: org-id-condition-keys
     text: "The aws:ResourceOrgID condition key identifies the AWS organization of the resource-owning account, whereas aws:PrincipalOrgID identifies the AWS organization of the requesting principal."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html
+  - id: gateway-policy-principal
+    text: "To limit a gateway endpoint to an IAM role, keep Principal set to * and match the role ARN with the aws:PrincipalArn condition key."
+    source: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html#vpc-endpoint-policies-gateway
+  - id: s3-private-dns
+    text: "An Amazon S3 interface endpoint supports private DNS. With private DNS limited to the inbound Resolver endpoint, on-premises requests use the interface endpoint while requests from the VPC use its S3 gateway endpoint."
+    source: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html#private-dns-s3
+  - id: interface-service-availability
+    text: "Check the AWS PrivateLink services available in the target Region before choosing an interface endpoint; the service listing for that Region identifies supported services."
+    source: https://docs.aws.amazon.com/vpc/latest/privatelink/aws-services-privatelink-support.html#vpce-view-available-services
 cards:
   - id: vpc-006
     q: An S3 gateway endpoint policy allows a bucket, but the request is denied. Why can that happen?
@@ -100,6 +109,26 @@ cards:
     q: "In a VPC endpoint or resource policy, how do aws:ResourceOrgID and aws:PrincipalOrgID differ?"
     a: "`aws:ResourceOrgID` identifies the organization of the account that owns the accessed resource, while `aws:PrincipalOrgID` identifies the organization of the requesting principal."
     facts: [org-id-condition-keys]
+  - id: vpc-133
+    q: "How should an Amazon VPC S3 gateway endpoint policy restrict access to a particular IAM role?"
+    a: "Set `Principal` to `*` and use an `aws:PrincipalArn` condition matching the role ARN."
+    facts: [gateway-policy-principal]
+  - id: vpc-134
+    q: "An Amazon S3 design needs on-premises access through an interface endpoint and VPC access through a gateway endpoint. Which private DNS setting preserves those paths?"
+    a: "Enable private DNS only for the inbound Resolver endpoint. On-premises requests use the interface endpoint; VPC requests use the gateway endpoint."
+    facts: [s3-private-dns]
+  - id: vpc-135
+    q: "An application plans to use AWS PrivateLink interface endpoints in a new AWS Region. What service support must the team check first?"
+    a: "Check that the required service appears in the interface endpoint service listing for that Region."
+    facts: [interface-service-availability]
+  - id: vpc-136
+    q: "How can an Amazon VPC remove an AWS-managed S3 gateway endpoint route from one subnet route table?"
+    a: "Disassociate that route table from the gateway endpoint. The endpoint route cannot be deleted or edited directly."
+    facts: [gateway-routes]
+  - id: vpc-137
+    q: "An Amazon S3 endpoint policy allows GetObject on a bucket ARN but object reads fail. Which resource ARN should the policy allow?"
+    a: "An object ARN, such as `arn:aws:s3:::example-bucket/*`. `s3:ListBucket` uses the bucket ARN; `s3:GetObject` uses object ARNs."
+    facts: [s3-policy-resources]
 diagrams:
   - id: vpc-s3-gateway-path
     title: S3 traffic follows the gateway endpoint route
@@ -154,6 +183,10 @@ A gateway endpoint gives a VPC a route to S3 or DynamoDB without NAT or an inter
 4. Evaluate the endpoint policy alongside identity and resource policies, such as IAM and S3 bucket policies. The endpoint policy does not replace them, and an applicable explicit deny wins.
 5. For source-address conditions on S3 endpoint requests, use `aws:VpcSourceIp` with a VPC or endpoint condition. In an S3 bucket policy, use `aws:SourceVpce` to deny requests outside a specified VPC endpoint ID. Use `aws:ResourceOrgID` to restrict access by the resource owner's organization and `aws:PrincipalOrgID` to restrict by the caller's organization.
 
+For a gateway endpoint role restriction, use `Principal: *` with an `aws:PrincipalArn` condition. Match S3 policy resources to the action: a bucket ARN for `s3:ListBucket` and object ARNs for `s3:GetObject`.
+
+An S3 interface endpoint supports private DNS. Limiting private DNS to the inbound Resolver endpoint lets on-premises requests use the interface endpoint while VPC requests use the gateway endpoint. Check the target Region for interface endpoint service support before choosing this design.
+
 ### Exam cues
 
 - If the question says restrict S3 gateway endpoint access to specific buckets and objects, think bucket and object ARNs in the endpoint policy, because its resource list limits requests through the endpoint.
@@ -164,6 +197,9 @@ A gateway endpoint gives a VPC a route to S3 or DynamoDB without NAT or an inter
 - If the question says restrict a VPC endpoint to resources owned by your organization versus callers from your organization, think `aws:ResourceOrgID` for resource ownership and `aws:PrincipalOrgID` for caller identity.
 
 ### Remember
+
+- Gateway endpoint routes are managed by AWS; change route-table associations to add or remove them.
+- S3 interface endpoints support private DNS, including an inbound-Resolver-only option.
 
 - Gateway endpoints support S3 and DynamoDB, have no additional endpoint charge, and do not use PrivateLink.
 - Interface endpoint clients need connectivity to the endpoint private addresses as well as DNS resolution.

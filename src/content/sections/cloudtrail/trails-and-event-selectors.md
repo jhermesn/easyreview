@@ -41,6 +41,9 @@ facts:
   - id: update-multi-region
     text: An existing single-Region trail can be updated to apply to all enabled Regions using update-trail with --is-multi-region-trail from its home Region.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail-by-using-the-aws-cli-update-trail.html
+  - id: management-exclusions
+    text: "A CloudTrail trail can omit AWS KMS or Amazon RDS Data API management events; those exclusions do not affect Event history."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html#logging-management-events-with-the-cloudtrail-console-trail
 cards:
   - id: cloudtrail-004
     q: A CloudTrail trail existed before an S3 download, but S3 data events were disabled. Can its
@@ -84,6 +87,10 @@ cards:
     a: No. Update the existing trail from its home Region with `update-trail --is-multi-region-trail` (or in the console) so it applies to all enabled Regions.
     facts:
       - update-multi-region
+  - id: cloudtrail-069
+    q: "An AWS CloudTrail trail excludes AWS KMS management events. Are those events also excluded from CloudTrail Event history?"
+    a: "No. The trail exclusion does not affect Event history. Trails can exclude AWS KMS or Amazon RDS Data API management events."
+    facts: [management-exclusions]
 ---
 A trail is the CloudTrail configuration that sends selected events to S3 for an ongoing audit record. An event selector is a filter that decides which activity the trail records.
 
@@ -110,6 +117,8 @@ AWS data event selection · Advanced selector fields
 - If the question says a trail was created in the console, think all enabled Regions, because console-created trails are multi-Region.
 
 ### Remember
+
+- Trails can exclude KMS or RDS Data API management events; Event history does not inherit those exclusions.
 
 - Data events are opt-in and incur additional charges.
 - Console-created trails cover all enabled Regions.

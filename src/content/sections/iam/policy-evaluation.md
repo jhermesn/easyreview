@@ -94,6 +94,12 @@ facts:
   - id: date-boundary
     text: DateGreaterThan and DateLessThan exclude their boundary timestamps, whereas DateGreaterThanEquals and DateLessThanEquals include them.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html
+  - id: s3-list-account-buckets
+    text: "Amazon S3 ListAllMyBuckets enumerates buckets owned by the authenticated requester; it does not list the objects within those buckets."
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html#list_s3-action-ListAllMyBuckets
+  - id: string-condition-matching
+    text: "IAM StringEquals requires an exact, case-sensitive match; StringLike also respects case but accepts * for multiple characters and ? for one character."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String
 cards:
   - id: iam-137
     q: "What Resource value is used for an IAM action that cannot be scoped to a specific resource?"
@@ -204,6 +210,14 @@ cards:
     q: In an IAM date condition, how do DateGreaterThan and DateLessThan treat the exact boundary timestamp compared with DateGreaterThanEquals and DateLessThanEquals?
     a: "`DateGreaterThan` and `DateLessThan` exclude the boundary timestamp. The `Equals` variants include it."
     facts: [date-boundary]
+  - id: iam-162
+    q: "An IAM policy allows s3:ListAllMyBuckets, but a user cannot browse objects in an Amazon S3 bucket. Which separate listing permission is needed?"
+    a: "Allow s3:ListBucket on the bucket ARN. ListAllMyBuckets lists the requester's buckets; it does not grant object listing."
+    facts: [s3-list-account-buckets, s3-arn-scope]
+  - id: iam-163
+    q: "An IAM policy must match project names beginning with team-. Should its string condition use StringEquals or StringLike?"
+    a: "Use StringLike with team-*. StringEquals tests exact values, and both operators distinguish uppercase from lowercase."
+    facts: [string-condition-matching]
 ---
 
 IAM policy evaluation decides whether a request has permission to perform an action on a resource. A principal is the identity making the request. Start with the request's action, resource and context, then find every policy that applies.
@@ -211,7 +225,7 @@ IAM policy evaluation decides whether a request has permission to perform an act
 ### How it works
 
 1. Read each matching statement in the JSON policy document. `Effect` chooses `Allow` or `Deny`; `Action` names operations with a service prefix, such as `s3:GetObject`; `Resource` identifies their targets. Resource policies also name a `Principal`; identity policies imply their attached identity.
-2. Evaluate `Condition`, which compares request details with policy values. For example, `DateGreaterThan` and `DateLessThan` on `aws:CurrentTime` bound a permission window.
+2. Evaluate `Condition`, which compares request details with policy values. `StringEquals` compares exact, case-sensitive values; `StringLike` supports `*` and `?` wildcards and also respects case. For example, `DateGreaterThan` and `DateLessThan` on `aws:CurrentTime` bound a permission window.
 3. Reject the request if any applicable policy explicitly denies it. Otherwise find an allow, subject to permissions boundaries, session limits and organization policies. Missing permission is an implicit deny.
 4. For ordinary same-account access, an identity or resource policy can grant permission. Check which principal the resource policy names. Role trust and KMS key policies have their own explicit-allow requirements.
 
@@ -240,12 +254,14 @@ Billing console access also has an account setting. For pages governed by **Acti
 - If the question says identify an IAM policy statement, think Sid, because it labels the statement rather than the resource.
 - If the question says several identities need the same policy, think customer managed policy, because it is reusable and an edit applies to every attached identity. Inline policies belong to one identity and are deleted with it.
 - If the question says `s3:GetObject` is allowed but objects remain inaccessible, think resource ARN matching, because a bucket ARN differs from an object ARN. `s3:ListBucket` targets the bucket; object actions target object paths.
+- If the question says a user can list Amazon S3 buckets but cannot browse their contents, think `s3:ListBucket` on the bucket ARN, because `s3:ListAllMyBuckets` only enumerates the requester's buckets.
 - If the question says a Region restriction breaks a global service, think `NotAction` exceptions in the `aws:RequestedRegion` deny, because global endpoints can be outside the approved Regions.
 - If the question says developers may launch only approved machine images (AMIs), think image ARN restrictions on `ec2:RunInstances`, because that action supports image resource permissions and conditions such as `ec2:Owner`.
 - If the question says a conditional Allow was added to restrict an existing broad Allow, think explicit Deny, because a separate Allow does not narrow another Allow.
 
 ### Remember
 
+- `StringEquals` matches exact values. `StringLike` accepts wildcards. Both are case sensitive.
 - An explicit deny wins. Root's initial access is the exception to implicit deny, not a reason to ignore applicable controls.
 - Boundaries, session policies, SCPs and RCPs grant no permissions themselves.
 - Excluding an action from a `NotAction` deny does not allow it.

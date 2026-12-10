@@ -15,9 +15,8 @@ facts:
       HSMs or key management outside AWS.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html#choosing-key-store
   - id: cloudhsm-store
-    text: A CloudHSM key store associates KMS keys with a customer-owned CloudHSM cluster, where key material and
-      cryptographic operations reside.
-    source: https://docs.aws.amazon.com/kms/latest/developerguide/keystore-cloudhsm.html
+    text: "A CloudHSM key store uses a customer-owned CloudHSM cluster in the same account and Region for key material and cryptographic operations; a cluster can back only one CloudHSM key store."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/keystore-cloudhsm.html#concept-cluster
   - id: cloudhsm-setup
     text: CloudHSM key store setup requires at least two active HSMs in different Availability Zones and a
       dedicated crypto user for KMS.
@@ -235,6 +234,10 @@ cards:
     a: AWS CloudTrail records KMS management, cryptographic, and internal API calls.
     facts:
       - kms-cloudtrail
+  - id: kms-086
+    q: "A team designs AWS KMS CloudHSM key stores across accounts and Regions. Where must each backing CloudHSM cluster be, and can two stores share one cluster?"
+    a: "In the same AWS account and Region as its key store. Each cluster can be associated with only one CloudHSM key store."
+    facts: [cloudhsm-store]
 ---
 A KMS custom key store lets KMS use key material held in a key manager you control. It meets requirements for dedicated hardware or external key custody while retaining the KMS interface. A hardware security module (HSM) is a specialized device that protects and uses cryptographic secrets.
 
@@ -252,6 +255,8 @@ A KMS custom key store lets KMS use key material held in a key manager you contr
 | External key store | External key manager outside AWS | Customer operates manager, proxy, and connectivity |
 
 Importing material into a standard key store gives control over its generation and removal, but places it in KMS. It does not meet an external-only custody requirement.
+
+Place a CloudHSM backing cluster in the same AWS account and Region as its KMS key store. Each cluster can back only one CloudHSM key store, so two stores cannot share a cluster.
 
 ### Exam cues
 

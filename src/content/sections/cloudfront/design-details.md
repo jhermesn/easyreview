@@ -23,9 +23,6 @@ facts:
   - id: edge-connection-http
     text: CloudFront Connection Functions cannot modify HTTP requests or responses.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/function-code-choose-purpose.html#function-code-connection-request
-  - id: vpc-origins
-    text: "CloudFront VPC origins deliver content from Application Load Balancers, Network Load Balancers and EC2 instances in private subnets, so CloudFront becomes the single entry point and the origin needs no public access."
-    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html#private-content-vpc-origins
   - id: origin-transfer-free
     text: "Data transfer from AWS origins, such as S3 or an ALB, to CloudFront is not charged."
     source: https://aws.amazon.com/cloudfront/pricing/
@@ -54,10 +51,6 @@ cards:
       - edge-connection-events
       - edge-connection-decision
       - edge-connection-http
-  - id: cloudfront-054
-    q: "An internal ALB in private subnets must serve users through CloudFront without any public endpoint of its own. What does CloudFront offer?"
-    a: "A VPC origin. CloudFront reaches ALBs, NLBs and EC2 instances in private subnets over a private connection and becomes the only way in."
-    facts: [vpc-origins]
   - id: cloudfront-057
     q: "Serving S3 content through CloudFront instead of straight from S3: is the S3 to CloudFront transfer billed?"
     a: "No. Transfer from AWS origins to CloudFront is free; you pay CloudFront delivery to viewers."
@@ -73,8 +66,7 @@ CloudFront offers distribution settings for access, origin connectivity and requ
 
 1. Use a country allowlist or denylist to restrict an entire distribution. For geography combined with other conditions, use AWS WAF geo match.
 2. For custom client certificate checks during the TLS handshake, use a CloudFront Connection Function. It allows or denies the connection and cannot modify HTTP requests or responses.
-3. For an origin in a private subnet, use a VPC origin. It supports Application Load Balancers, Network Load Balancers and EC2 instances, with CloudFront as the single entry point and no public access needed at the origin.
-4. When all HTTP methods are allowed, CloudFront forwards uploads and other requests using `PUT`, `POST`, `PATCH` and `DELETE` to the origin over the edge network. It caches only `GET`, `HEAD` and optionally `OPTIONS` responses. See HTTP methods.
+3. When all HTTP methods are allowed, CloudFront forwards uploads and other requests using `PUT`, `POST`, `PATCH` and `DELETE` to the origin over the edge network. It caches only `GET`, `HEAD` and optionally `OPTIONS` responses. See HTTP methods.
 
 ### Exam cues
 
@@ -82,7 +74,6 @@ CloudFront offers distribution settings for access, origin connectivity and requ
 - If the question says restrict a whole distribution by country, think CloudFront geographic restrictions, because they use a distribution-wide allowlist or denylist.
 - If the question says combine geography with other conditions, think AWS WAF geo match, because CloudFront geo-blocked requests do not reach WAF.
 - If the question says check client certificates during connection establishment, think Connection Function, because it can allow or deny the TLS connection.
-- If the question says serve an internal load balancer without a public origin, think VPC origin, because CloudFront can reach it in a private subnet.
 - If the question says upload through CloudFront, think allow all HTTP methods, because `PUT` and `POST` are forwarded to the origin.
 
 ### Remember

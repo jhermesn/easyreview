@@ -86,6 +86,9 @@ facts:
   - id: status-events
     text: Automation execution status changes are sent to EventBridge, so a rule on Failed or TimedOut can notify an SNS topic.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/monitoring-eventbridge-events.html
+  - id: automation-reset-access
+    text: "AWSSupport-ResetAccess stops an inaccessible EC2 instance and attaches its root volume to a temporary SSM-enabled helper to restore access; for Linux it injects a new SSH key and stores the private key encrypted in Parameter Store."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-ec2reset.html#automation-ec2reset-how
 diagrams:
   - id: ssm-approval-flow
     title: An approval step gates later runbook actions
@@ -245,6 +248,10 @@ cards:
     q: An operations team needs scripts on instances to run in a fixed order, stop on failure, and alert by email if a run fails, without custom code. What fits?
     a: A Systems Manager Automation runbook with aws:runCommand steps, plus an EventBridge rule on Failed executions that notifies SNS.
     facts: [run-command-step, status-events]
+  - id: systems-manager-133
+    q: "A Linux EC2 instance has an unusable SSH key and cannot receive commands through SSM Agent. Which AWS Systems Manager runbook can recover access?"
+    a: "Use `AWSSupport-ResetAccess`. It stops the instance and repairs the root volume through a temporary managed helper, then stores the new Linux private key encrypted in Parameter Store."
+    facts: [automation-reset-access]
 ---
 Systems Manager Automation runs a runbook, an ordered set of maintenance or deployment actions. It can coordinate AWS resource operations and pause for a person to approve a step.
 
@@ -254,6 +261,8 @@ Systems Manager Automation runs a runbook, an ordered set of maintenance or depl
 2. Add `aws:approve` before the action that needs approval. Specify approvers and the required approval count. If sending SNS notifications, use a topic whose name starts with `Automation`. Approve or reject in the console or with `SendAutomationSignal`.
 3. Use a runbook suited to the task. `AWS-UpdateLinuxAmi` produces a patched Amazon Machine Image (AMI), the template used to launch an instance. `IncludePackages` and `ExcludePackages` control package selection; `PreUpdateScript` and `PostUpdateScript` add scripts around the update. A golden AMI is the organization's maintained base image. The AWS tutorial invokes Lambda afterward to publish the new image ID in Parameter Store.
 4. For an unreachable instance, `AWSSupport-ExecuteEC2Rescue` stops and backs it up, attaches its root volume, the disk used to boot the operating system, to a temporary managed helper, attempts repairs, then restores the volume and restarts the original instance.
+
+For lost Windows administrator access or Linux SSH keys, `AWSSupport-ResetAccess` also works through a temporary managed helper and stops the original instance. Linux recovery injects a new SSH key and stores its private key encrypted in Parameter Store; the repair command runs on the helper.
 
 ### Exam cues
 

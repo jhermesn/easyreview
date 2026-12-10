@@ -123,7 +123,8 @@
                 "cloudtrail/lake",
                 "cloudtrail/log-integrity-and-protection",
                 "firehose/destinations-and-buffering",
-                "reference-architectures/centralized-observability"
+                "reference-architectures/centralized-observability",
+                "cloudwatch/s3-log-exports"
               ]
             },
             {
@@ -413,7 +414,8 @@
                 "ecr/image-scanning",
                 "ec2/ami-scope-and-sharing",
                 "reference-architectures/golden-image-pipeline",
-                "ec2-auto-scaling/groups-launch-templates-and-az-balance"
+                "ec2-auto-scaling/groups-launch-templates-and-az-balance",
+                "ecr/repositories-and-image-tags"
               ]
             },
             {
@@ -438,7 +440,8 @@
                 "inspector/basics",
                 "inspector/ec2-ecr-and-lambda-scanning",
                 "ecr/image-scanning",
-                "guardduty/data-sources-and-threat-findings"
+                "guardduty/data-sources-and-threat-findings",
+                "inspector/operations-in-depth"
               ]
             },
             {
@@ -474,7 +477,8 @@
                 "amazon-q/generative-ai-assistant",
                 "ecr/image-scanning",
                 "inspector/ec2-ecr-and-lambda-scanning",
-                "codepipeline/security-scan-actions"
+                "codepipeline/security-scan-actions",
+                "lambda/versions-and-aliases"
               ]
             },
             {
@@ -551,7 +555,8 @@
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "multi-account-strategy/account-boundaries-and-shared-services",
                 "reference-architectures/hybrid-network-hub",
-                "sagemaker-ai/build-train-and-deploy-models"
+                "sagemaker-ai/build-train-and-deploy-models",
+                "vpc/ip-addressing-and-nat-instances"
               ]
             },
             {
@@ -587,7 +592,8 @@
                 "iam/credentials-and-mfa",
                 "iam/saml-and-oidc-federation",
                 "directory-service/basics",
-                "reference-architectures/secure-multi-account-access"
+                "reference-architectures/secure-multi-account-access",
+                "cognito/operations-in-depth"
               ]
             },
             {
@@ -634,7 +640,8 @@
                 "reference-architectures/secure-multi-account-access",
                 "s3/public-access-and-object-ownership",
                 "efs/operations-in-depth",
-                "api-gateway/authentication-and-api-keys"
+                "api-gateway/authentication-and-api-keys",
+                "lambda/invocation-and-retries"
               ]
             },
             {
@@ -713,7 +720,8 @@
                 "privatelink/interface-endpoints-and-private-access",
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "client-vpn/basics",
-                "verified-access/zero-trust-app-access"
+                "verified-access/zero-trust-app-access",
+                "dynamodb/encryption-and-private-access"
               ]
             },
             {
@@ -745,7 +753,9 @@
                 "s3/encryption-and-bucket-keys",
                 "ebs/encryption-and-regional-copies",
                 "rds/encryption-authentication-and-maintenance",
-                "emr/distributed-processing-workloads"
+                "emr/distributed-processing-workloads",
+                "dynamodb/encryption-and-private-access",
+                "ec2/nitro-enclaves"
               ]
             },
             {
@@ -888,7 +898,8 @@
                 "control-tower/control-behaviors-and-guidance",
                 "control-tower/account-factory-basics",
                 "control-tower/account-factory-and-enrollment",
-                "reference-architectures/governed-multi-account-landing-zone"
+                "reference-architectures/governed-multi-account-landing-zone",
+                "control-tower/operations-in-depth"
               ]
             },
             {

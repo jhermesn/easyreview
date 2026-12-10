@@ -118,8 +118,23 @@ facts:
     text: The Route 53 SLA covers authoritative DNS hosted-zone availability and excludes API and console availability.
     source: https://aws.amazon.com/route53/sla/
   - id: dnssec-keys
-    text: "DNSSEC signing works only for public hosted zones; each key-signing key is backed by an asymmetric customer managed KMS key you own, Route 53 manages the zone-signing key, and a DS record in the parent zone completes the chain of trust."
+    text: "DNSSEC signing is limited to public hosted zones and lets resolvers check response origin and integrity; each key-signing key is backed by an asymmetric customer managed KMS key you own, and Route 53 manages the zone-signing key."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec.html#dns-configuring-dnssec
+  - id: dnssec-chain
+    text: "Turning on signing is not enough: a DS record for the zone in the parent zone establishes the DNSSEC chain of trust."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec-enable-signing.html#dns-configuring-dnssec-chain-of-trust
+  - id: dnssec-alarms
+    text: "AWS recommends CloudWatch alarms for Route 53 DNSSECInternalFailure and DNSSECKeySigningKeysNeedingAction errors so signing failures can be corrected before they cause a DNS outage."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec.html#dns-configuring-dnssec
+  - id: dnssec-key-region
+    text: "The customer managed KMS key used by a Route 53 DNSSEC key-signing key must be in us-east-1, US East (N. Virginia)."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec-cmk-requirements.html
+  - id: resolver-dnssec
+    text: "DNSSEC validation is enabled per VPC and checks signatures for public signed names resolved recursively by Route 53 Resolver; forwarded queries require the receiving resolver to perform validation."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dnssec-validation.html
+  - id: resolver-query-sources
+    text: "Route 53 Resolver query logging records DNS queries and responses for selected VPCs, including on-premises queries through inbound endpoints and recursive queries through outbound endpoints."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html
 cards:
   - id: route53-026
     q: Can a Route 53 private hosted zone alias to CloudFront and evaluate its target health?
@@ -269,7 +284,27 @@ cards:
   - id: route53-073
     q: "What does a team need to sign a public Route 53 hosted zone with DNSSEC?"
     a: "A key-signing key backed by an asymmetric customer managed KMS key, then a DS record added at the parent zone. Private hosted zones cannot be signed."
-    facts: [dnssec-keys]
+    facts: [dnssec-keys, dnssec-chain]
+  - id: route53-088
+    q: "A team signs an Amazon Route 53 public hosted zone with DNSSEC. Which CloudWatch error metrics should have alarms to help prevent a DNS outage?"
+    a: "DNSSECInternalFailure and DNSSECKeySigningKeysNeedingAction. Investigate these errors promptly to keep signing operational."
+    facts: [dnssec-alarms]
+  - id: route53-089
+    q: "A team is configuring DNSSEC signing for an Amazon Route 53 public hosted zone. In which Region must its customer managed KMS key be created?"
+    a: "us-east-1, US East (N. Virginia). The key backing the key-signing key must be in that Region."
+    facts: [dnssec-key-region]
+  - id: route53-090
+    q: "A VPC needs DNSSEC checks on public signed names queried through Amazon Route 53 Resolver. Where is validation configured, and who validates forwarded queries?"
+    a: "Enable DNSSEC validation for the VPC. Resolver checks signatures during recursive resolution; a receiving resolver must validate queries forwarded to it."
+    facts: [resolver-dnssec]
+  - id: route53-091
+    q: "An application needs to detect forged or altered DNS responses from an Amazon Route 53 public hosted zone. What protection does DNSSEC provide?"
+    a: "Response origin and integrity checks through digital signatures. DNSSEC signs the responses so resolvers can check who supplied them and whether they were changed."
+    facts: [dnssec-keys, dnssec-chain]
+  - id: route53-092
+    q: "A security team needs DNS evidence from VPC workloads and on-premises clients using Route 53 Resolver inbound endpoints. Which logging feature covers both?"
+    a: "Route 53 Resolver query logging for the selected VPCs. It also covers recursive queries through outbound Resolver endpoints."
+    facts: [resolver-query-sources]
 ---
 Route 53 health checks, routing settings and Resolver DNS Firewall rules determine how DNS answers and queries behave during failures. Their operational details matter when a health signal, record weight or firewall rule produces an unexpected result.
 
@@ -291,6 +326,10 @@ DNS Firewall block responses differ:
 
 TTL is the time a record can be cached.
 
+DNSSEC signatures let resolvers check where a DNS response came from and whether it changed. For DNSSEC signing, the customer managed KMS key backing the key-signing key must be in US East (N. Virginia). Configure CloudWatch alarms for `DNSSECInternalFailure` and `DNSSECKeySigningKeysNeedingAction` so signing errors are addressed promptly.
+
+For public signed names resolved through VPC Resolver, enable DNSSEC validation on the VPC. If queries are forwarded, the receiving resolver must validate them.
+
 ### Exam cues
 
 - If the question says test primary failover while the endpoint is healthy, think an inverted health check, because inversion reverses the result. Disabling a non-inverted check makes it healthy. Check settings · Disabled checks
@@ -301,6 +340,10 @@ TTL is the time a record can be cached.
 
 ### Remember
 
+- Resolver query logging covers selected VPCs and hybrid DNS traffic through inbound and outbound Resolver endpoints.
+
+- The KMS key for DNSSEC signing must be in `us-east-1`.
+- DNSSEC validation is a VPC setting; a forwarding target must perform its own validation.
 - The 10-second check interval costs extra. The health-check console can create a CloudWatch alarm that notifies an SNS topic in us-east-1 after one minute of unhealthy status. Intervals · Notifications
 - Weighted records accept integer weights from 0 through 255. If all weights are zero, resources have equal selection probability.
 - For multivalue routing, the response includes at most eight healthy records, or every healthy record if there are eight or fewer. If all are unhealthy, it returns up to eight unhealthy records.

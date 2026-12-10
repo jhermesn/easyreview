@@ -10,8 +10,8 @@ facts:
     text: A Regional API Gateway endpoint is meant for clients in the same Region, such as EC2 callers, and can sit behind your own CloudFront distribution or use Route 53 latency routing across Regions.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html#api-gateway-api-endpoint-types-regional
   - id: private
-    text: A private API Gateway endpoint is reachable only from your VPC through an interface VPC endpoint.
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html#api-gateway-api-endpoint-types-private
+    text: "A private API Gateway REST API is accessed through an interface VPC endpoint; an on-premises network can also reach it through a Direct Connect connection to the VPC."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-apis.html
   - id: token-bucket
     text: API Gateway throttles with a token bucket per account and Region; requests beyond the rate and burst limits get 429 Too Many Requests, and clients should retry with backoff.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html#api-gateway-request-throttling
@@ -39,13 +39,16 @@ facts:
   - id: cloudfront-forward-headers
     text: "When CloudFront sits in front of a Regional API Gateway endpoint for dynamic content without caching, configure its cache behavior to forward all request headers."
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/protecting-api-endpoints-bp4.html
+  - id: cross-account-endpoint
+    text: "An API Gateway private REST API resource policy can authorize a VPC endpoint owned by another AWS account and restrict access with aws:SourceVpce."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-api-create.html#apigateway-private-api-set-up-resource-policy
 cards:
   - id: api-gateway-031
     q: A REST API serves mobile users worldwide from one Region. Which API Gateway endpoint type reduces their latency with no extra setup?
     a: "**Edge-optimized** (the default for REST APIs): requests enter at the nearest CloudFront point of presence."
     facts: [edge]
   - id: api-gateway-032
-    q: An internal API must be callable only from inside a VPC, never from the internet. Which API Gateway endpoint type fits?
+    q: An internal API must be callable through a VPC interface endpoint rather than a public endpoint. Which Amazon API Gateway endpoint type fits?
     a: "A **private** API, reached through an interface VPC endpoint."
     facts: [private]
   - id: api-gateway-033
@@ -86,12 +89,20 @@ cards:
     q: "EC2 instances in a VPC time out when calling a private API Gateway REST API through an interface VPC endpoint. What security group rule is required on the endpoint?"
     a: "Allow inbound TCP port 443 from the requesting client CIDR range or security group."
     facts: [private, private-sg-443]
+  - id: api-gateway-060
+    q: "An on-premises application must call a private Amazon API Gateway REST API over an existing Direct Connect connection to a VPC. Which access path fits?"
+    a: "Use the API Gateway interface VPC endpoint in the connected VPC. Private API access can extend to the on-premises network through Direct Connect."
+    facts: [private]
+  - id: api-gateway-061
+    q: "An application uses an interface VPC endpoint in one AWS account to invoke a private Amazon API Gateway REST API in another account. What must the API owner configure?"
+    a: "An API resource policy authorizing that endpoint. Use `aws:SourceVpce` to restrict access to the intended VPC endpoint."
+    facts: [cross-account-endpoint]
 ---
 API Gateway endpoint type decides where requests enter AWS, and throttling decides how many get through.
 
 ### How it works
 
-1. Choose an endpoint type per REST API: edge-optimized, Regional or private.
+1. Choose an endpoint type per REST API: edge-optimized, Regional or private. Private APIs use an interface VPC endpoint, which can also serve an on-premises network connected to the VPC by Direct Connect. The API resource policy can authorize an endpoint in another account and restrict it with `aws:SourceVpce`.
 2. Every request takes a token from a bucket that refills at the allowed rate.
 3. Limits apply from narrowest to widest: usage plan per client or method, stage method limits, account per Region, then AWS Regional limits.
 4. When the bucket is empty, API Gateway answers 429 Too Many Requests.
@@ -105,12 +116,13 @@ API Gateway endpoint type decides where requests enter AWS, and throttling decid
 ### Exam cues
 
 - If the question says global clients, think edge-optimized; same-Region or multi-Region with latency routing, think Regional.
-- If the question says API reachable only from a VPC, think a private API, and allow inbound TCP 443 on the interface VPC endpoint security group.
+- If the question says private API access from a VPC or an on-premises network connected by Direct Connect, think an interface VPC endpoint, because it supplies the private entry point. Allow inbound TCP 443 from the clients on its security group.
 - If the question says dynamic API behind your own CloudFront distribution with no caching, think Regional endpoint with CloudFront forwarding all request headers.
 - If the question says 429 errors or protect the backend from bursts, think throttling settings, usage plans and caching.
 
 ### Remember
 
+- A private API resource policy can authorize an endpoint in another account.
 - Default account quota: 10,000 requests per second, burst 5,000, per Region, shared by all APIs.
 - Throttle order: usage plan, stage method, account, AWS Regional.
 - 429 means throttled; retry with backoff.

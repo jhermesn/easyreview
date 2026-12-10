@@ -53,6 +53,9 @@ facts:
   - id: log-best-effort
     text: "Application Load Balancer access logs are delivered on a best-effort basis and do not account for every request."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html
+  - id: gateway-timeout
+    text: "Application Load Balancer can generate HTTP 504 when it cannot connect to a target within the connection timeout or when a connected target does not respond before the idle timeout."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html#http-504-issues
 cards:
   - id: elastic-load-balancing-001
     q: An ALB returns 5XX responses after a deployment. How can the team identify their origin?
@@ -84,6 +87,10 @@ cards:
     q: "Can Application Load Balancer access logs provide a complete count of every request?"
     a: "No. Access logging is best effort."
     facts: [log-best-effort]
+  - id: elastic-load-balancing-100
+    q: "An Application Load Balancer has a healthy target but returns HTTP 504 for some requests. Which target-side timeouts should the team investigate?"
+    a: "Check connection establishment and target response time. A connection timeout or a response exceeding the idle timeout can cause an ALB-generated 504."
+    facts: [gateway-timeout]
 ---
 ALB metrics show trends in errors, connections, and response time. Access logs record individual requests so an operator can investigate which clients and targets were involved. Connection metadata carries the original client information through a load balancer.
 
@@ -99,9 +106,11 @@ ALB metrics show trends in errors, connections, and response time. Access logs r
 2. Enable access logs and select an S3 bucket. The compressed logs include client addresses, paths, latencies, and responses.
 3. For HTTP client addresses, use `X-Forwarded-For`, a request header containing address information. ALB defaults to `append`; `preserve` leaves the header unchanged and `remove` deletes it. Trust entries only when secured network systems added them.
 4. For NLB TCP connection metadata, enable Proxy Protocol v2 only after the target can parse its binary header. NLB adds this header before TCP data and includes it in health check connections too.
+5. For ALB-generated HTTP 504 responses, investigate connection establishment and target response time. A healthy target can still fail a request when a connection times out or its response exceeds the idle timeout.
 
 ### Exam cues
 
+- If the question says an ALB returns HTTP 504 despite healthy targets, think connection and response timeouts, because health checks do not guarantee timely handling of every request.
 - If the question says count every request using Application Load Balancer access logs, think best effort, because logs may omit requests.
 - If the question says 5XX responses rose after deployment, think compare ALB and target counters, because they distinguish response origin.
 - If the question says investigate one client's failed request, think S3 access logs, because they contain request details.

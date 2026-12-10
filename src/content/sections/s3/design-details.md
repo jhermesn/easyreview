@@ -13,8 +13,8 @@ facts:
     text: "Each object in Glacier Flexible Retrieval or Glacier Deep Archive adds 40 KB of metadata: 32 KB billed at the archive class rate and 8 KB at the S3 Standard rate."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html
   - id: glacier-vault-lock
-    text: "Amazon Glacier Vault Lock enforces compliance controls such as WORM on a standalone Glacier vault through a Vault Lock policy, which can't be changed or deleted once locked."
-    source: https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html#vault-lock-overview
+    text: "A locked Amazon Glacier Vault Lock policy cannot be changed or deleted. Its conditions define which archive deletions are denied, such as denying deletion only while an archive is younger than its retention period."
+    source: https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock-policy.html#vault-lock-archive-age
   - id: glacier-closed
     text: "The original standalone Amazon Glacier vault service no longer accepts new customers; AWS recommends the S3 Glacier storage classes in Amazon S3 instead."
     source: https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html
@@ -33,6 +33,12 @@ facts:
   - id: bucket-quota
     text: "An account can create 10,000 general purpose buckets by default, and the quota can be increased."
     source: https://docs.aws.amazon.com/general/latest/gr/s3.html
+  - id: vault-access-and-lock
+    text: "An Amazon Glacier vault can use a changeable vault access policy alongside a locked Vault Lock policy, separating routine access grants from immutable compliance restrictions."
+    source: https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html#vault-lock-overview
+  - id: vault-lock-validation
+    text: "Initiating Amazon Glacier Vault Lock starts an in-progress validation period and returns a lock ID that expires after 24 hours; test the policy and complete the lock with that ID within the window."
+    source: https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html#vault-lock-overview
 cards:
   - id: s3-169
     q: "Millions of 20 KB objects are moved to S3 Standard-IA to save money, and the bill goes up. Why?"
@@ -73,6 +79,18 @@ cards:
     q: "How many Amazon S3 general purpose buckets can an account create by default, and is that fixed?"
     a: "10,000, and the quota can be increased."
     facts: [bucket-quota]
+  - id: s3-262
+    q: "An existing Amazon Glacier vault has a locked policy denying archive deletion before a specified age. Does locking that policy prohibit every archive deletion forever?"
+    a: "No. The policy stays immutable, but its conditions determine which deletions it denies. An age-based retention rule is not an unconditional permanent deletion ban."
+    facts: [glacier-vault-lock]
+  - id: s3-263
+    q: "An existing Amazon Glacier vault needs immutable retention controls while its reader permissions change regularly. How should the policies be divided?"
+    a: "Put compliance restrictions in the Vault Lock policy and routine access grants in the changeable vault access policy. Both can apply to the same vault."
+    facts: [vault-access-and-lock]
+  - id: s3-264
+    q: "A team is configuring immutable retention on an existing Amazon Glacier vault. What validation step belongs before completing Vault Lock?"
+    a: "Test the in-progress policy and complete the lock with its lock ID within 24 hours. The lock ID expires, so validation must precede the final lock."
+    facts: [vault-lock-validation]
 ---
 S3 design choices depend on object size, archive controls and website naming. Check these details before choosing a storage class or setting up a custom domain.
 
@@ -81,7 +99,7 @@ S3 design choices depend on object size, archive controls and website naming. Ch
 1. Standard has neither a minimum storage duration nor a minimum billable object size. One Zone-IA adds per-GB retrieval fees, while retrieval in Standard has no per-GB fee. For small objects in Standard-IA or One Zone-IA, account for the minimum billed object size and storage duration.
 2. For S3 Intelligent-Tiering, objects smaller than 128 KB stay in Frequent Access without automatic tiering or a monitoring and automation fee.
 3. For Glacier Flexible Retrieval or Deep Archive, include the metadata billed for each archived object.
-4. For an existing standalone Amazon Glacier vault, a Vault Lock policy can enforce write-once-read-many (WORM) controls. Once locked, the policy cannot be changed or deleted. The standalone service is closed to new customers; AWS recommends S3 Glacier storage classes.
+4. For an existing standalone Amazon Glacier vault, separate routine access grants in a changeable vault access policy from compliance restrictions in a Vault Lock policy. Initiate the lock, validate the policy, and complete it with the lock ID within 24 hours. Once locked, the policy cannot be changed or deleted; its conditions determine which deletions it denies. An age-based retention rule does not prohibit deletion forever. The standalone service is closed to new customers; AWS recommends S3 Glacier storage classes.
 5. For an S3 static website using a Route 53 alias, match the bucket name to the custom domain, such as `example.com`.
 
 ### Exam cues
@@ -94,6 +112,8 @@ S3 design choices depend on object size, archive controls and website naming. Ch
 
 ### Remember
 
+- Vault Lock validation uses an in-progress lock ID with a 24-hour lifetime.
+- A locked policy is immutable; archive deletion still depends on its retention conditions.
 - Standard has no minimum billed size or storage duration and no per-GB retrieval fee. One Zone-IA has per-GB retrieval fees.
 - Intelligent-Tiering objects below 128 KB incur no monitoring and automation fee.
 - Standard-IA and One Zone-IA bill each object for at least 128 KB and 30 days, even if deleted earlier.

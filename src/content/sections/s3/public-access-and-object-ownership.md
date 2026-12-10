@@ -36,8 +36,8 @@ facts:
       when it uses bucket-owner-full-control.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html#about-object-ownership
   - id: ownership-writer
-    text: Object writer leaves ownership with the uploading account and keeps ACLs enabled.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html#about-object-ownership
+    text: "With Object writer ownership, the uploading account owns the object and manages its ACL grants. Access requires permission from that object owner, and an explicit deny in the bucket policy still applies."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-s3-evaluates-access-control.html
   - id: ownership-acl-error
     text: Bucket owner enforced accepts uploads without an ACL or with bucket-owner-full-control; other
       ACL uploads fail with AccessControlListNotSupported.
@@ -64,8 +64,8 @@ facts:
     text: CloudFront can provide HTTPS for a static website hosted on S3.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html#WebsiteEndpoints
   - id: acl-definition
-    text: An ACL is a list of grants attached to a bucket or object.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#acl-overview
+    text: "An S3 ACL contains grants for a bucket or object; an AWS account grantee is identified by its canonical user ID."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#specifying-grantee
   - id: access-analyzer-s3
     text: "IAM Access Analyzer for S3 reports general purpose buckets that allow access to the public or to other AWS accounts, and a public bucket can be blocked from that page with one action."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-analyzer.html#access-analyzer
@@ -78,6 +78,21 @@ facts:
   - id: website-server-side
     text: "S3 static website hosting supports static pages and client-side scripts but does not run server-side scripts."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/RoutingToS3Bucket.html
+  - id: bucket-public-policy
+    text: "A bucket policy can allow anonymous reads when applicable Block Public Access settings permit public access."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-anonymous-user
+  - id: prefix-mfa-policy
+    text: "An S3 bucket policy can deny operations on a selected object prefix when aws:MultiFactorAuthAge is absent, requiring MFA-backed temporary credentials for that prefix."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-MFA
+  - id: acl-permission-scope
+    text: "S3 ACLs offer READ, WRITE, READ_ACP, WRITE_ACP, and FULL_CONTROL. Bucket READ lists objects; object READ retrieves data and metadata. Bucket WRITE allows object creation, while WRITE does not apply to object ACLs."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#permissions
+  - id: bucket-policy-statements
+    text: "An S3 bucket policy can contain multiple statements, including a broad read Allow and a separate Deny for a sensitive prefix."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-MFA
+  - id: root-policy-recovery
+    text: "For general purpose buckets, the bucket owner's root principal has a recovery exception for GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy despite a deny in that bucket policy."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html
 cards:
   - id: s3-017
     q: How can an S3 administrator block public access even when bucket-level permissions grant it?
@@ -141,6 +156,34 @@ cards:
     q: "Can Amazon S3 static website hosting run server-side application scripts?"
     a: "No. Use a separate compute service for server-side logic."
     facts: [website-server-side]
+  - id: s3-250
+    q: "A legacy Amazon S3 workflow grants another AWS account access through an object ACL. Which identifier represents that account?"
+    a: "The account's canonical user ID. An ACL grant identifies an account, rather than an individual IAM user."
+    facts: [acl-definition]
+  - id: s3-251
+    q: "An Amazon S3 bucket uses Object writer ownership, and another account uploaded an object. Can the bucket owner ignore the object owner's grants or prevent access?"
+    a: "Object access still needs the object owner's permission. The bucket owner can prevent access with an explicit bucket-policy deny, even for an object it does not own."
+    facts: [ownership-writer]
+  - id: s3-252
+    q: "An Amazon S3 static site must allow anonymous object reads through a bucket policy. What must be considered besides the Allow statement?"
+    a: "Applicable Block Public Access settings must permit public access. Removing a block alone does not create the read grant."
+    facts: [bucket-public-policy, bpa-purpose]
+  - id: s3-253
+    q: "An Amazon S3 bucket needs MFA-protected access to one sensitive prefix while other prefixes follow different rules. Which control fits?"
+    a: "A prefix-scoped bucket-policy deny when aws:MultiFactorAuthAge is absent. Obtain temporary credentials through AWS STS with MFA for the protected requests."
+    facts: [prefix-mfa-policy]
+  - id: s3-254
+    q: "A legacy Amazon S3 application can list a bucket through an ACL READ grant. Does that grant also authorize reading each object?"
+    a: "No. Bucket READ authorizes listing; object READ authorizes retrieving object data and metadata. Bucket WRITE permits creating objects."
+    facts: [acl-permission-scope]
+  - id: s3-255
+    q: "An Amazon S3 bucket needs a read grant for one audience and a stricter condition for a sensitive prefix. Must each rule use a separate bucket policy?"
+    a: "No. Combine the rules as statements in the bucket policy. A matching explicit Deny overrides an Allow."
+    facts: [bucket-policy-statements]
+  - id: s3-256
+    q: "A general purpose Amazon S3 bucket policy denies the owning account's root principal. Which operations have a bucket-policy recovery exception?"
+    a: "GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy. This exception concerns recovering the bucket policy; it does not grant unrestricted object access."
+    facts: [root-policy-recovery]
 ---
 S3 separates public-access safeguards from object ownership. Block Public Access limits public grants; Object Ownership decides who owns uploaded objects and whether access control lists (ACLs), lists of grants attached to resources, are used.
 
@@ -148,9 +191,12 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 
 1. Apply Block Public Access at the account level or through an organization policy for a shared baseline. Turning off a block does not itself grant access. S3 combines it with bucket and access point settings using the most restrictive result.
 2. Keep Bucket owner enforced for policy-based access. It makes the bucket owner own all objects and disables ACL authorization.
-3. For a legacy ACL workflow, distinguish Bucket owner preferred from Object writer. Preferred needs `bucket-owner-full-control` on a new cross-account upload to transfer ownership.
+3. For a legacy ACL workflow, distinguish Bucket owner preferred from Object writer. Preferred needs `bucket-owner-full-control` on a new cross-account upload to transfer ownership. Object writer leaves grants with the uploading account; a bucket-policy deny still applies to its objects. ACL account grants use canonical user IDs.
 4. Deny insecure client requests with `aws:SecureTransport: false`. When appropriate, exclude AWS service principals using `aws:PrincipalIsAWSService: false` so redacted service network context does not block delivery.
 5. Treat website endpoints separately from REST endpoints: they serve publicly readable website content over HTTP, including the configured index document. Use CloudFront when HTTPS delivery is required.
+
+6. Combine bucket-policy statements for different principals, resources, and conditions. An anonymous read grant depends on public-access settings. For a sensitive prefix, require MFA-backed temporary credentials with `aws:MultiFactorAuthAge`.
+7. For bucket-policy recovery, the owning account's root principal has an exception for `GetBucketPolicy`, `PutBucketPolicy`, and `DeleteBucketPolicy` against a deny in that policy. This is a specific recovery exception.
 
 | Object Ownership | Who owns an uploaded object? | ACLs |
 |---|---|---|
@@ -169,6 +215,7 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 
 ### Remember
 
+- ACL permissions are `READ`, `WRITE`, `READ_ACP`, `WRITE_ACP`, and `FULL_CONTROL`. Bucket `READ` lists objects; object `READ` retrieves data and metadata. Bucket `WRITE` permits object creation.
 - `BlockPublicAcls` rejects new public ACLs; `IgnorePublicAcls` ignores their grants.
 - `BlockPublicPolicy` rejects new public policies; `RestrictPublicBuckets` restricts access when a policy is public.
 - Bucket owner enforced accepts no ACL or `bucket-owner-full-control`; other upload ACLs fail with `AccessControlListNotSupported`.

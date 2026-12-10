@@ -28,8 +28,7 @@ facts:
     text: The unremovable asterisk ACL rules deny traffic that matches no numbered rule.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html#custom-network-acl
   - id: ephemeral-reply
-    text: ACL return-path rules must allow the client ephemeral ports, the temporary ports the client
-      selects for connections; the range depends on the client.
+    text: "Network ACL return rules must allow the client ephemeral ports, whose range depends on its operating system. For mixed public clients, 1024 through 65535 covers the possible ranges; narrower deny rules must precede that broad allow."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html#nacl-ephemeral-ports
   - id: reply-log
     text: An accepted request followed by a rejected response can indicate that the subnet ACL blocks
@@ -79,6 +78,15 @@ facts:
   - id: alb-untracked-connections
     text: "For public Application Load Balancers, security group rules that allow untracked connections help avoid connection tracking table exhaustion during high-volume traffic."
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/elastic-load-balancing-bp6.html
+  - id: security-group-sharing
+    text: "A VPC owner can use AWS RAM to share a security group it owns with accounts in the same AWS Organization and Region. Default security groups and groups in a default VPC cannot be shared."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-sharing.html#share-sg-org
+  - id: aws-prefix-lists
+    text: "AWS maintains service prefix lists, including Amazon S3 and CloudFront origin-facing address ranges, for use in network controls. Customers cannot edit AWS-managed prefix lists."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/working-with-aws-managed-prefix-lists.html#available-aws-managed-prefix-lists
+  - id: customer-prefix-lists
+    text: "Customer-managed prefix lists group CIDRs for security group rules and routes and can be shared across accounts. Referencing resources use the latest list version after entries change."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html#managed-prefix-lists-concepts
 cards:
   - id: vpc-002
     q: A VPC subnet ACL allows inbound HTTPS, but a client gets no response. What return-path rule may
@@ -194,6 +202,22 @@ cards:
     q: "How can a public Application Load Balancer avoid connection tracking table exhaustion under heavy traffic?"
     a: "Configure its security group to allow untracked connections rather than relying on tracked connection state."
     facts: [alb-untracked-connections]
+  - id: vpc-147
+    q: "An Amazon VPC owner wants accounts in its AWS Organization to use a centrally managed security group in shared subnets. Which sharing mechanism fits?"
+    a: "Share the security group through AWS RAM within the same Organization and Region. The owner must own both the VPC and the group; default groups and groups in a default VPC are ineligible."
+    facts: [security-group-sharing]
+  - id: vpc-148
+    q: "How can an Amazon VPC security group allow CloudFront origin-facing addresses without a team maintaining the service CIDRs?"
+    a: "Reference the AWS-managed CloudFront origin-facing prefix list. AWS maintains its entries; customers cannot edit them."
+    facts: [aws-prefix-lists]
+  - id: vpc-149
+    q: "How can a team reuse an approved set of CIDRs across Amazon VPC security group rules and routes in multiple accounts?"
+    a: "Create and share a customer-managed prefix list. Referencing resources use the latest version when its CIDR entries change."
+    facts: [customer-prefix-lists]
+  - id: vpc-150
+    q: "A public Amazon VPC application serves clients with different operating systems. How should its network ACL allow response traffic to client ephemeral ports?"
+    a: "Choose return-port rules for the client operating systems. The range 1024 through 65535 covers mixed clients; place any narrower deny rules before the broad allow."
+    facts: [ephemeral-reply]
 revised:
   - date: 2026-11-23
     note: The network ACL card now covers the rule for traffic that matches no numbered rule.
@@ -214,6 +238,12 @@ A group reference permits matching traffic involving interfaces in the reference
 
 Before retiring an environment, preserve the replacement application's access and remove references to the retiring environment's group. Beanstalk can fail to delete an environment-managed security group while another group depends on it; a separately managed group avoids that lifecycle dependency.
 
+For mixed client operating systems, the ACL return-port range can cover 1024 through 65535. Put any narrower deny rules before the broad allow.
+
+Use AWS-managed prefix lists for changing AWS service ranges, such as S3 or CloudFront origin-facing addresses. Use customer-managed prefix lists for your own approved CIDRs; shared lists let other accounts reference the same ranges and referencing resources use the latest version.
+
+A VPC owner can also share its eligible security groups through AWS RAM with accounts in the same Organization and Region. Default groups and groups in a default VPC are excluded.
+
 ### Exam cues
 
 - If the question says automate security group ingress changes, think the EC2 ingress authorization and revoke APIs, because they add and remove inbound rules.
@@ -226,6 +256,9 @@ Before retiring an environment, preserve the replacement application's access an
 - If the question says immediately terminate an active tracked connection, think a subnet network ACL deny, because stateless ACLs interrupt existing connections in either direction.
 
 ### Remember
+
+- AWS maintains service prefix lists; customers maintain and can share their own CIDR lists.
+- Security group sharing requires the sharing account to own both the VPC and the group.
 - AWS Transfer Family FTP uses TCP 21 for control and 8192 through 8200 for data.
 - Between subnets, allow source outbound and destination inbound traffic, then both reverse directions for replies.
 - Numbered ACL rules: 1 to 32766. The asterisk rule denies unmatched traffic.

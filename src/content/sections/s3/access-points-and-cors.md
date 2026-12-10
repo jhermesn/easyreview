@@ -4,9 +4,8 @@ level: associate
 order: 110
 facts:
   - id: access-point
-    text: An S3 access point is a named endpoint with its own policy and network controls for object
-      operations.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html#access-points
+    text: "An S3 access point is a named endpoint with its own policy and network controls; its policy can limit object reads and writes to a named principal and key prefix."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html#access-points-policy-examples
   - id: access-point-bucket
     text: An access point policy works together with the underlying bucket policy.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html#access-points
@@ -113,6 +112,9 @@ facts:
   - id: ap-vpc-immutable
     text: "Once an S3 access point is created, its VPC configuration cannot be modified."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
+  - id: endpoint-console-deny
+    text: "A bucket policy that denies requests not using a specified aws:SourceVpce also blocks S3 console access because console requests do not use that endpoint."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html#example-bucket-policies-restrict-accesss-vpc-endpoint
 diagrams:
   - id: s3-object-lambda-response
     title: Transforming an Object Lambda response
@@ -238,14 +240,22 @@ cards:
     q: "How can an administrator change the VPC configuration of an existing Amazon S3 access point?"
     a: "Delete and recreate the access point.\nIts VPC configuration cannot be changed after creation."
     facts: [ap-vpc-immutable]
+  - id: s3-257
+    q: "Two teams share an Amazon S3 bucket but should read and write only their own object prefixes. How can access points separate their grants?"
+    a: "Give each team an access point policy scoped to its principal and object prefix. The underlying bucket policy must also permit access."
+    facts: [access-point, access-point-bucket]
+  - id: s3-258
+    q: "An Amazon S3 bucket becomes inaccessible from the console after its policy denies requests outside one VPC endpoint. Why?"
+    a: "Console requests do not originate from that VPC endpoint. The aws:SourceVpce deny therefore blocks console access too."
+    facts: [endpoint-console-deny]
 ---
 S3 access points give a shared bucket separate named entry points and permission controls. CORS, or cross-origin resource sharing, lets browser code use permitted resources from another origin; an origin combines protocol, host, and port.
 
 ### How it works
 
-1. Create an access point for each required access policy or private-network boundary. For a VPC, a private AWS network, restrict the point to that VPC; its VPC configuration cannot be changed after creation. The access point policy and bucket policy work together, and cross-account access points still require permission from the bucket owner.
+1. Create an access point for each required access policy or private-network boundary. Scope each team's object grants by principal and key prefix. For a VPC, a private AWS network, restrict the point to that VPC; its VPC configuration cannot be changed after creation. The access point policy and bucket policy work together, and cross-account access points still require permission from the bucket owner.
 2. For browser access, configure CORS. When a preflight check is needed, the browser sends `OPTIONS` before the actual request.
-3. Authorize the actual request independently. A VPC endpoint provides private connectivity to AWS services.
+3. Authorize the actual request independently. A VPC endpoint provides private connectivity to AWS services. A bucket-policy deny outside a specified `aws:SourceVpce` blocks console access too, because console requests do not use that endpoint.
 4. For temporary sharing, issue a presigned URL for a specific object and operation. A presigned `PUT` lets a recipient upload without AWS credentials, but does not outlive its signing credentials.
 5. For eligible existing users, S3 Object Lambda invokes Lambda through an Object Lambda Access Point to transform returned data. A supporting access point provides access to the original object.
 
@@ -261,6 +271,7 @@ S3 access points give a shared bucket separate named entry points and permission
 
 ### Remember
 
+- An endpoint-only bucket-policy deny also blocks requests from the S3 console.
 - CORS does not grant object permissions. A different protocol, host, or port is a different origin.
 - Access points are for object operations, not bucket administration.
 - Access points only support HTTPS (redirecting HTTP to HTTPS), cannot be S3 Replication destinations, and their aliases cannot receive CloudTrail or S3 server access logs.

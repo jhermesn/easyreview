@@ -66,6 +66,9 @@ facts:
   - id: kms-cross-account
     text: Cross-account sharing of SSE-KMS objects requires a customer managed key rather than the AWS managed S3 key.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html#sse-kms-cross-account-operations
+  - id: directory-mfa-default
+    text: "IAM Identity Center instances created after November 15, 2023 enable multi-factor authentication (MFA) by default when the Identity Center directory supplies user identities."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-identity-management/workforce-iam-identity-center.html#identity-center-manage-aws
 diagrams:
   - id: secure-multi-account-access
     title: Workforce, application and vendor access governed across an organization
@@ -157,6 +160,10 @@ cards:
     q: Users must sign in to AWS with their existing on-premises Active Directory accounts, and no directory data may be cached in the cloud. What fits?
     a: "**AD Connector**, which redirects directory requests to the existing Active Directory without caching it in AWS."
     facts: [ds-proxy, identity-source]
+  - id: reference-architectures-277
+    q: "An IAM Identity Center instance created after November 15, 2023 uses the Identity Center directory. What is its default multi-factor authentication setting?"
+    a: "MFA is enabled by default for that directory identity source."
+    facts: [directory-mfa-default]
 ---
 Multi-account security questions combine four access paths: people from a corporate directory, applications that cross account boundaries, outside vendors, and guardrails that no account can switch off. The design puts identity and policy in the management account, logs in a separate account, and workloads in member accounts under an OU.
 
@@ -191,6 +198,7 @@ Multi-account security questions combine four access paths: people from a corpor
 
 - SCPs never grant access and do not restrict the management account.
 - Cross-account access needs an allow on both sides.
+- With the Identity Center directory as the identity source, instances created after November 15, 2023 enable MFA by default.
 - An external ID is not a secret; it prevents the confused deputy problem.
 - Preventive controls block; detective controls report.
 

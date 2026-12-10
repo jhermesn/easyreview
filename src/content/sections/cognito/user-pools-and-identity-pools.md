@@ -7,11 +7,11 @@ facts:
     text: Amazon Cognito is an identity platform for web and mobile apps; it authenticates and authorizes users from its built-in directory, an enterprise directory, or consumer identity providers such as Google and Facebook.
     source: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html#what-is-amazon-cognito
   - id: user-pools
-    text: A Cognito user pool is a user directory that authenticates and authorizes users to an app or API, and can provide single sign-on with SAML 2.0 and OIDC identity providers.
+    text: A Cognito user pool is a user directory that authenticates users for an app or API and issues JSON web tokens (JWTs) that the application can verify; it also supports single sign-on through SAML 2.0 and OIDC identity providers.
     source: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html#what-is-amazon-cognito-user-pools
   - id: identity-pools
-    text: A Cognito identity pool issues AWS credentials so authenticated or guest users can access AWS resources.
-    source: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html#what-is-amazon-cognito-identity-pools
+    text: A Cognito identity pool supplies temporary AWS credentials to guest users or users authenticated through configured providers, including Cognito user pools, social providers, SAML and OIDC providers.
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/identity-pools.html#change-the-role-associated-with-an-identity-type
   - id: policy-variable
     text: "Identity pool role policies can use the ${cognito-identity.amazonaws.com:sub} policy variable to scope access to each identity, for example to an S3 prefix named after the identity ID."
     source: https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#access-policies
@@ -21,6 +21,15 @@ facts:
   - id: app-client
     text: An Amazon Cognito user pool app client configures how an application interacts with the user pool to authenticate users.
     source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html
+  - id: local-user-mfa
+    text: "Amazon Cognito user pools can make multi-factor authentication (MFA) optional or required for local users; authentication for federated users is handled by their identity provider."
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html
+  - id: contact-verification
+    text: "Amazon Cognito user pools can verify an email address with an emailed code or link, and a phone number with an SMS code."
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-email-phone-verification.html
+  - id: managed-login
+    text: "Amazon Cognito user pools provide managed login pages whose logos, backgrounds and styles can be customized for an application."
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html
 cards:
   - id: cognito-001
     q: A mobile app needs user sign-up and sign-in, including "Sign in with Google". Which AWS service fits?
@@ -43,17 +52,40 @@ cards:
     q: "How do you configure a web or mobile application to authenticate users against an Amazon Cognito user pool?"
     a: "Create an app client in the Amazon Cognito user pool.\n- App clients define how each application interacts with the user pool for authentication."
     facts: [app-client]
+  - id: cognito-006
+    q: "What does an Amazon Cognito user pool give a signed-in application's back end to verify the user's authentication?"
+    a: "JSON web tokens (JWTs). The app or API verifies the tokens issued by the user pool."
+    facts: [user-pools]
+  - id: cognito-007
+    q: "A mobile app already authenticates users through a SAML identity provider. Which Amazon Cognito component can give those users temporary AWS credentials without adding a user pool?"
+    a: "An identity pool. It can accept authenticated identities from external providers directly."
+    facts: [identity-pools]
+  - id: cognito-008
+    q: "A web application uses Amazon Cognito's local user directory and needs a second authentication factor. Which user pool feature fits?"
+    a: "Multi-factor authentication (MFA). User pools can make it optional or required for local users."
+    facts: [local-user-mfa]
+  - id: cognito-009
+    q: "How can an Amazon Cognito user pool confirm that a user controls an email address or phone number?"
+    a: "Send an email verification code or link, or an SMS verification code for a phone number."
+    facts: [contact-verification]
+  - id: cognito-010
+    q: "A team wants Amazon Cognito to supply its application's sign-in pages with the team's branding. Which user pool feature fits?"
+    a: "Managed login. Customize the pages' logos, backgrounds and styles."
+    facts: [managed-login]
 ---
 Amazon Cognito handles identity for the users of your web and mobile apps: sign-up, sign-in, social and enterprise logins, and access to AWS resources from the app.
 
 ### How it works
 
 1. A **user pool** stores users and signs them in, or federates sign-in to Google, Facebook, SAML or OIDC providers. An **app client** configures how an application authenticates users against that user pool.
-2. The app receives tokens for the signed-in user.
-3. An **identity pool** exchanges those tokens for temporary AWS credentials, so the app can reach AWS resources directly.
+2. The app or API verifies the user pool's JSON web tokens (JWTs). Managed login supplies sign-in pages that can use the application's branding. User pools can verify email addresses or phone numbers and add multi-factor authentication (MFA) for local users.
+3. An **identity pool** supplies temporary AWS credentials, so the app can reach AWS resources directly. Configure trusted providers such as a user pool, a social provider, or a SAML or OIDC provider; a user pool is not required.
 
 ### Exam cues
 
+- If the question says add a second factor for local application users, think user pool MFA, because it can be optional or required.
+- If the question says an app already has a SAML provider but needs AWS credentials, think an identity pool, because it can accept external identities directly.
+- If the question says branded sign-in pages without building them, think managed login, because Cognito supplies customizable pages.
 - If the question says sign-up and sign-in for a web or mobile app, think Amazon Cognito user pools.
 - If the question says configure an application to authenticate against a Cognito user pool, think user pool app client, because app clients define the application's authentication settings.
 - If the question says app users need temporary access to AWS resources, think Cognito identity pools.
@@ -61,5 +93,8 @@ Amazon Cognito handles identity for the users of your web and mobile apps: sign-
 ### Remember
 
 - User pools authenticate; identity pools hand out AWS credentials.
+- Apps and APIs verify the JWTs that user pools issue.
+- Email verification uses a code or link; phone verification uses an SMS code.
+- User pool MFA applies to local users; federated authentication stays with the identity provider.
 
 > **Trap:** Cognito is for customers of your app, not for your workforce in the AWS console.

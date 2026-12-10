@@ -16,7 +16,7 @@ facts:
     text: AWS recommends trusted key groups to specify which public keys CloudFront accepts for signed access.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html#choosing-key-groups-or-AWS-accounts
   - id: signed-key-management
-    text: Trusted key groups allow API and IAM-based key management without using the AWS account root user.
+    text: "Trusted key groups let IAM-authorized users manage and rotate CloudFront signing keys through the API; legacy account key pairs require the root user and console management."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html#choosing-key-groups-or-AWS-accounts
   - id: signed-application
     text: The application determines whether a viewer is entitled to content and returns signed URLs or signed
@@ -54,8 +54,8 @@ facts:
     text: OAC and removal of direct S3 read permissions prevent viewers from bypassing CloudFront via S3 URLs.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.html#private-content-overview
   - id: signed-custom-origin
-    text: A custom HTTP origin can require custom headers to restrict direct access around CloudFront.
-    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.html#private-content-overview
+    text: "A secret custom header checked by an internet-facing ALB can restrict CloudFront origin access, but anyone who learns its name and value can send it directly; restrict the ALB security group to CloudFront origin-facing addresses as an additional control."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html#restrict-alb-add-custom-header
   - id: signed-expiry
     text: CloudFront checks signed URL expiry at the time of each HTTP request.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html#private-content-check-expiration
@@ -150,8 +150,8 @@ cards:
   - id: cloudfront-019
     q: A site uses CloudFront signed URLs, but its origin is publicly readable. Can viewers bypass the signed
       access restrictions?
-    a: "Yes. Restrict origin access too: use OAC for S3, or require custom headers on a custom HTTP origin. Signed
-      URLs alone do not protect direct origin URLs."
+    a: "Yes. Restrict origin access too: use OAC for S3; for an internet-facing ALB, require a secret custom header
+      and restrict network access to CloudFront. Signed URLs alone do not protect direct origin URLs."
     trap: true
     facts:
       - signed-origin
@@ -185,6 +185,18 @@ cards:
       - signed-expiry
       - signed-download-finish
       - signed-download-retry
+  - id: cloudfront-076
+    q: "An internet-facing ALB behind CloudFront accepts a secret origin header. Does that header alone prove which CloudFront distribution sent a request?"
+    a: "No. A client that learns the header can send it directly. Keep the header secret and restrict the ALB security group to CloudFront origin-facing addresses."
+    facts: [signed-custom-origin]
+  - id: cloudfront-077
+    q: "A CloudFront team must delegate signing-key management and automate rotation without root-user access. Which signer configuration fits?"
+    a: "Trusted key groups. IAM permissions and the CloudFront API support delegated management and rotation; legacy account key pairs require root-user console access."
+    facts: [signed-key-management]
+revised:
+  - date: 2026-12-10
+    note: "A custom origin header can be replayed if disclosed; combine it with network restrictions, and prefer key groups for delegated signing-key rotation."
+    cards: [cloudfront-019]
 ---
 Signed URLs and signed cookies let CloudFront enforce an application's decision about who may retrieve private content. A signature is proof generated with a private key and checked with its public key. The application grants access; CloudFront checks that grant before delivering protected content.
 
@@ -194,7 +206,7 @@ Signed URLs and signed cookies let CloudFront enforce an application's decision 
 2. The application determines whether a viewer may access the content. It uses its private key to sign a URL or cookie policy, the rules that set the permitted resource and access period.
 3. For a signed URL, the viewer requests the returned link. For signed cookies, the application sends three `Set-Cookie` headers; the client stores these values and returns them with content requests. A cookie is a value a client stores and sends with later requests.
 4. CloudFront uses the public key to check the signature and evaluates the policy. Once access is permitted, it serves a cached copy or retrieves the file from the origin.
-5. Restrict the origin separately. For S3, use origin access control (OAC); for a custom HTTP server, require custom headers so direct requests cannot bypass CloudFront.
+5. Restrict the origin separately. For S3, use origin access control (OAC); for an internet-facing ALB, require a secret custom header and restrict its security group to CloudFront origin-facing addresses. A leaked header can be sent by other clients. See the origin access control section for private VPC origins.
 
 Use signed URLs for individual downloads or clients that cannot store cookies. Use signed cookies for access to many files while preserving existing URLs.
 
@@ -204,6 +216,8 @@ Use signed URLs for individual downloads or clients that cannot store cookies. U
 | Optional start time | No | Yes |
 | Optional client IP range | No | Yes |
 | Wildcard resource for multiple files | No | Yes |
+
+Legacy account key pairs require root-user console management. Trusted key groups support IAM delegation and API-based rotation.
 
 ### Exam cues
 
