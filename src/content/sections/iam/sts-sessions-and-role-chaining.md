@@ -48,6 +48,9 @@ facts:
   - id: sts-regional-design
     text: "AWS recommends STS Regional endpoints to shorten request latency and align endpoint dependencies with the workload's Region for better failure isolation."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html
+  - id: issued-session-permissions
+    text: "Changing an IAM role permissions policy affects temporary credentials that the role issued earlier; an explicit deny can block their access before expiration."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html#deny-access-to-all-sessions
 cards:
   - id: iam-014
     q: A pipeline uses role A credentials to assume role B and requests a four-hour STS session. What happens?
@@ -93,6 +96,10 @@ cards:
     q: "An application requests AWS STS credentials for a workload in one Region. Which endpoint design reduces latency and limits dependencies across Regions?"
     a: "Use the workload's Regional STS endpoint. AWS recommends Regional endpoints for lower latency and Regional failure isolation."
     facts: [sts-regional-design]
+  - id: iam-173
+    q: "An AWS STS role session has not expired when an administrator adds a deny-all permissions policy to the IAM role. Can the previously issued credentials keep using the old permissions?"
+    a: "No. Policy updates affect existing role sessions too. The deny blocks their access once the policy update takes effect."
+    facts: [issued-session-permissions]
 revised:
   - date: 2026-11-23
     note: The temporary credential card now tests Regional endpoint selection.
@@ -118,6 +125,8 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 - If the question says revoke compromised temporary role sessions, think an explicit Deny on `aws:TokenIssueTime`, because it blocks sessions issued before the selected time.
 
 ### Remember
+
+- Existing role sessions are subject to updated permissions policies; their permissions are not frozen when credentials are issued.
 
 - `AssumeRole` defaults to 3,600 seconds; its minimum request is 900 seconds.
 - The role maximum setting can range from one to twelve hours.

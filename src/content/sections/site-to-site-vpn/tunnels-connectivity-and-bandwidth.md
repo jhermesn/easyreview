@@ -63,6 +63,9 @@ facts:
   - id: ike-key-agreement
     text: "Site-to-Site VPN uses Diffie-Hellman during IKE negotiation to establish temporary keys between the customer gateway device and virtual private gateway."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/CGRequirements.html
+  - id: static-remote-prefixes
+    text: "For AWS Site-to-Site VPN without BGP route advertisements, select static routing and enter the remote network IP prefixes on the VPN connection."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-static-dynamic.html
 cards:
   - id: site-to-site-vpn-001
     q: What are the tunnel and bandwidth options for AWS Site-to-Site VPN?
@@ -102,6 +105,10 @@ cards:
     a: "No. Both tunnels carry traffic in either direction. AWS normally prefers one for outbound traffic and can fail over to the other."
     trap: true
     facts: [two-tunnels]
+  - id: site-to-site-vpn-027
+    q: "An AWS Site-to-Site VPN customer gateway device cannot advertise routes with BGP. How should the VPN connection learn the remote network prefixes?"
+    a: "Select static routing and enter the remote network IP prefixes on the VPN connection. Also configure the device and VPC routes for the traffic path."
+    facts: [static-remote-prefixes, routing]
 diagrams:
   - id: vpn-two-tunnels
     title: Two VPN tunnels
@@ -129,7 +136,7 @@ Site-to-Site VPN connections use two encrypted tunnels for availability. A virtu
 
 1. Select an AWS endpoint: a virtual private gateway for one VPC, or a transit gateway for multiple VPCs and on-premises networks.
 2. Configure the customer gateway device. The connection has two tunnels that terminate in different Availability Zones. Both tunnels carry traffic in both directions; AWS normally prefers one for outbound traffic and can fail over to the other.
-3. Configure VPC route tables to send traffic for the remote network to the AWS gateway.
+3. Configure the customer gateway device and VPC route tables for the traffic path. When the device does not support Border Gateway Protocol (BGP) route advertisements, select static routing and enter the remote network prefixes on the VPN connection.
 4. Internet Key Exchange (IKE) uses Diffie-Hellman to establish temporary shared keys. With IKEv2, AWS can initiate tunnel startup. Configure the dead peer detection (DPD) timeout action if AWS should restart negotiation after a peer stops responding.
 
 ### Exam cues

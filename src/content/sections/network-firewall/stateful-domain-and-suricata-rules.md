@@ -42,6 +42,9 @@ facts:
   - id: stateless-priority
     text: "Network Firewall processes stateless rule groups by ascending numeric policy priority and processes rules within each group by ascending numeric rule priority."
     source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policy-processing.html
+  - id: rule-order
+    text: Default stateful action order is pass, drop, reject, then alert; strict order follows rule-group priority and the order of rules within each group.
+    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/suricata-rule-evaluation-order.html
 cards:
   - id: network-firewall-003
     q: Outbound HTTP and HTTPS traffic from private subnets must use only approved domains. Which AWS Network Firewall rules fit?
@@ -83,6 +86,11 @@ cards:
     q: "Two stateless rules in one AWS Network Firewall rule group could match a packet. How does the firewall decide which rule to evaluate first?"
     a: "The rule with the lower numeric priority runs first. Stateless rule groups also run from lower to higher policy priority."
     facts: [stateless-priority]
+  - id: network-firewall-010
+    q: What changes when AWS Network Firewall uses strict order for stateful rules?
+    a: Groups follow configured priority and rules follow their listed order, rather than the default pass, drop, reject, alert action order.
+    facts:
+      - rule-order
 diagrams:
   - id: network-firewall-engine-order
     title: Stateless decisions control access to stateful inspection
@@ -161,11 +169,15 @@ AWS Network Firewall first checks packets independently, then can inspect them a
 
 ### Exam cues
 
+- If the question says stateful rules must run in a specific sequence, think strict order, because default action order groups rules by their actions.
+
 - If the question says filter HTTPS URL paths, think TLS inspection and URL category rules, because encrypted URLs cannot be evaluated without TLS inspection.
 - If the question says match the hostname a client requests, think HTTP Host or TLS SNI domain rules, because those fields identify the requested hostname.
 - If the question says a stateful deny is bypassed by a stateless allow, think change Pass to Forward to stateful rules, because Pass ends inspection.
 
 ### Remember
+
+- Default stateful action order: pass, drop, reject, then alert. Strict order follows group priority and the listed order of rules within each group.
 
 - Lower numeric stateless priorities run first, both between groups and within a group.
 - Rule groups are reusable and can be maintained by you or AWS.

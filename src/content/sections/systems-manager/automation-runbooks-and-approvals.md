@@ -89,6 +89,9 @@ facts:
   - id: automation-reset-access
     text: "AWSSupport-ResetAccess stops an inaccessible EC2 instance and attaches its root volume to a temporary SSM-enabled helper to restore access; for Linux it injects a new SSH key and stores the private key encrypted in Parameter Store."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-ec2reset.html#automation-ec2reset-how
+  - id: automation-troubleshoot-ssh
+    text: "The AWSSupport-TroubleshootSSH runbook uses EC2Rescue for Linux to check or repair common SSH connectivity problems; offline repair requires explicit permission and can stop and start the instance."
+    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshootssh.html
 diagrams:
   - id: ssm-approval-flow
     title: An approval step gates later runbook actions
@@ -252,6 +255,10 @@ cards:
     q: "A Linux EC2 instance has an unusable SSH key and cannot receive commands through SSM Agent. Which AWS Systems Manager runbook can recover access?"
     a: "Use `AWSSupport-ResetAccess`. It stops the instance and repairs the root volume through a temporary managed helper, then stores the new Linux private key encrypted in Parameter Store."
     facts: [automation-reset-access]
+  - id: systems-manager-134
+    q: "A Linux Amazon EC2 instance has SSH connectivity problems. Which AWS Systems Manager runbook can check or repair them, and what must be considered before offline repair?"
+    a: "Use `AWSSupport-TroubleshootSSH`. It runs EC2Rescue for Linux; offline repair must be explicitly allowed and can stop and start the instance."
+    facts: [automation-troubleshoot-ssh]
 ---
 Systems Manager Automation runs a runbook, an ordered set of maintenance or deployment actions. It can coordinate AWS resource operations and pause for a person to approve a step.
 
@@ -261,11 +268,13 @@ Systems Manager Automation runs a runbook, an ordered set of maintenance or depl
 2. Add `aws:approve` before the action that needs approval. Specify approvers and the required approval count. If sending SNS notifications, use a topic whose name starts with `Automation`. Approve or reject in the console or with `SendAutomationSignal`.
 3. Use a runbook suited to the task. `AWS-UpdateLinuxAmi` produces a patched Amazon Machine Image (AMI), the template used to launch an instance. `IncludePackages` and `ExcludePackages` control package selection; `PreUpdateScript` and `PostUpdateScript` add scripts around the update. A golden AMI is the organization's maintained base image. The AWS tutorial invokes Lambda afterward to publish the new image ID in Parameter Store.
 4. For an unreachable instance, `AWSSupport-ExecuteEC2Rescue` stops and backs it up, attaches its root volume, the disk used to boot the operating system, to a temporary managed helper, attempts repairs, then restores the volume and restarts the original instance.
+5. For Linux SSH connectivity problems, `AWSSupport-TroubleshootSSH` uses EC2Rescue to check or repair common causes. Allow offline remediation explicitly when needed; it can stop and start the instance.
 
 For lost Windows administrator access or Linux SSH keys, `AWSSupport-ResetAccess` also works through a temporary managed helper and stops the original instance. Linux recovery injects a new SSH key and stores its private key encrypted in Parameter Store; the repair command runs on the helper.
 
 ### Exam cues
 
+- If the question says diagnose or repair Linux SSH access through a runbook, think `AWSSupport-TroubleshootSSH`, because it runs EC2Rescue for Linux.
 - If the question says change an EC2 instance type with a reusable workflow, think `AWS-ResizeInstance`, because the runbook performs that change.
 - If the question says publish the new golden AMI ID, think Automation followed by a Parameter Store update, because the AWS tutorial connects those steps with Lambda.
 - If the question says Windows boot or firewall settings prevent access, think EC2Rescue, because it can inspect boot and connectivity issues through a helper.

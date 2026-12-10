@@ -33,6 +33,15 @@ facts:
   - id: scan-on-push-filters
     text: "With Amazon ECR basic scanning, only repositories matched by scan-on-push filters scan newly pushed images automatically; unmatched repositories require a manual scan."
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-filters.html
+  - id: repository-encryption-default
+    text: "Amazon ECR encrypts stored images with Amazon S3-managed keys unless the repository is configured to use AWS KMS."
+    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html
+  - id: repository-kms-grants
+    text: "For a repository encrypted with AWS KMS, Amazon ECR creates grants on the KMS key to authorize encryption and decryption."
+    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html
+  - id: repository-encryption-fixed
+    text: "An Amazon ECR repository keeps the encryption configuration chosen at creation; it cannot be changed in place."
+    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html#encryption-at-rest-considerations
 cards:
   - id: ecr-002
     q: A team must prevent release tags in an ECR repository from being overwritten. Which setting
@@ -47,12 +56,24 @@ cards:
     q: "A team pushes images to an Amazon ECR repository using basic scanning, but the repository matches no scan-on-push filter. Are the images scanned automatically?"
     a: "No. The repository uses manual scanning until it matches a scan-on-push filter."
     facts: [scan-on-push-filters]
+  - id: ecr-028
+    q: "A team creates an Amazon ECR repository without choosing AWS KMS encryption. How are its stored images protected?"
+    a: "Server-side encryption with Amazon S3-managed keys protects the images by default."
+    facts: [repository-encryption-default]
+  - id: ecr-029
+    q: "An Amazon ECR repository must use AWS KMS for image encryption. How does ECR obtain permission to encrypt and decrypt with the selected key?"
+    a: "ECR creates KMS grants that authorize the repository encryption and decryption operations."
+    facts: [repository-kms-grants]
+  - id: ecr-030
+    q: "An Amazon ECR repository uses Amazon S3-managed encryption keys, but a new requirement calls for AWS KMS. Can its encryption configuration be updated in place?"
+    a: "No. Create a repository with the required encryption configuration and move the images to it."
+    facts: [repository-encryption-fixed]
 ---
 Amazon ECR stores container images in repositories. A registry is the collection of repositories for an account. An image tag is a name used to select an image; an image digest is the SHA-256 content identifier of its manifest, the image description used to retrieve it.
 
 ### How it works
 
-1. Use a private repository for controlled image access. Authenticate the Docker client before private pushes or pulls.
+1. Use a private repository for controlled image access. Authenticate the Docker client before private pushes or pulls. Images are encrypted with Amazon S3-managed keys by default. Choose AWS KMS at repository creation when required; ECR creates grants to use the selected KMS key.
 2. Push an image with a tag and choose the repository's tag mutability setting. Mutability determines whether a later push can reuse that tag for different content.
 3. Pull by tag for a named reference or by digest for a specific manifest.
 
@@ -67,6 +88,9 @@ Amazon ECR stores container images in repositories. A registry is the collection
 - If the question says pull a specific image manifest, think image digest, because it identifies the manifest by its SHA-256 digest.
 
 ### Remember
+
+- Repository encryption is fixed at creation. A different encryption configuration requires a new repository.
+- Images are encrypted at rest by default; AWS KMS is an alternative.
 
 - With basic scanning, configure scan-on-push filters for automatic scans. Unmatched repositories require manual scans.
 

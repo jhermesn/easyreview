@@ -78,6 +78,18 @@ facts:
   - id: managed-instances
     text: "Lambda Managed Instances run Lambda functions on EC2 instances defined by a capacity provider with VPC configuration, use EC2 pricing options such as Savings Plans and Reserved Instances, and let one execution environment handle several invocations at once."
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html
+  - id: function-url-cors
+    text: "Lambda function URL CORS settings specify which browser origins, methods, and request headers may access the endpoint."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html#urls-cors
+  - id: function-url-qualifiers
+    text: "A Lambda function URL can target an alias or the unpublished $LATEST version, but cannot be attached directly to a numbered published version."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html
+  - id: function-url-public-network
+    text: "Lambda function URLs require a public internet access path and do not support AWS PrivateLink."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html
+  - id: function-url-concurrency
+    text: "Reserved concurrency caps concurrent Lambda function URL invocations; exceeding the limit returns HTTP 429."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html#urls-throttling
 diagrams:
   - id: lambda-async-invocation-flow
     title: Asynchronous invocation separates acceptance from execution
@@ -209,6 +221,24 @@ cards:
     q: "A steady, high-volume AWS Lambda workload should use EC2 Savings Plans and specialized instance types without managing servers. Which Lambda option fits, and how does its concurrency differ?"
     a: "Lambda Managed Instances. Functions run on EC2 instances from a capacity provider, and one execution environment can handle several invocations at once."
     facts: [managed-instances]
+  - id: lambda-091
+    q: "A browser application on another domain calls an AWS Lambda function URL using a custom request header. Which endpoint settings control the permitted origin and header?"
+    a: "Configure the function URL's CORS `AllowOrigins` and `AllowHeaders` settings, along with the required methods."
+    facts: [function-url-cors]
+  - id: lambda-092
+    q: "A team wants an AWS Lambda function URL to serve a published release. Should it attach the URL directly to the numbered function version?"
+    a: "Attach the URL to an alias pointing to the published version. URLs can target an alias or `$LATEST`, but not a numbered version directly."
+    trap: true
+    facts: [function-url-qualifiers]
+  - id: lambda-093
+    q: "An application must call AWS Lambda through a private network endpoint with no public internet path. Can it use a Lambda function URL?"
+    a: "No. Function URLs are public internet endpoints and do not support AWS PrivateLink."
+    trap: true
+    facts: [function-url-public-network]
+  - id: lambda-094
+    q: "A team must cap simultaneous AWS Lambda executions reached through a function URL. Which control should it configure, and what happens above the limit?"
+    a: "Set reserved concurrency on the function. Function URL requests above that concurrency limit receive HTTP 429."
+    facts: [function-url-concurrency]
 revised:
   - date: 2026-11-19
     note: The maximum Lambda function timeout is now 1,800 seconds (30 minutes), up from 900 seconds (15 minutes).
@@ -224,6 +254,7 @@ Lambda runs function code in response to invocations, meaning requests to execut
 4. An event source mapping, a Lambda resource that reads a queue or stream, follows its source-specific retry rules. For SQS, configure visibility timeout and the source queue's redrive policy, which moves repeatedly received messages to a failure queue.
 5. Set timeout, memory, and temporary storage for the work. More memory also provides more CPU capacity. Each environment has its own encrypted `/tmp` scratch directory.
 6. For long-running workflows, a Lambda durable function uses checkpoints, saved progress for operations, and replay. Replay reuses completed checkpoint results; waits suspend execution without compute charges.
+7. A function URL exposes a public internet endpoint for an alias or `$LATEST`. It does not support PrivateLink. For browser calls from another domain, configure cross-origin resource sharing (CORS) with the permitted origins, methods, and headers. Reserved concurrency caps simultaneous function executions through the URL; excess requests receive HTTP 429.
 
 | Invocation path | Result delivery | Function-error retry owner |
 |---|---|---|
@@ -235,12 +266,16 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 
 ### Exam cues
 
+- If the question says a browser on another domain calls a function URL, think its CORS configuration, because it controls permitted browser origins and request headers.
+- If the question says a Lambda endpoint must be private, think a different invocation path, because function URLs require public internet access.
 - If the question says a synchronous Lambda call failed, think caller retry logic, because Lambda does not automatically retry that function error.
 - If the question says CPU-bound Lambda processing is slow, think increasing memory, because CPU capacity scales with memory.
 - If the question says a Lambda workflow must wait for a human decision for days and resume after interruption, think a durable function, because it checkpoints progress and supports long waits.
 
 ### Remember
 
+- Function URLs attach to an alias or `$LATEST`, not directly to a numbered version.
+- Function URL concurrency limits use the function's reserved concurrency.
 - Function-error retries: 2 by default, configurable from 0 to 2.
 - Timeout: 3 seconds by default, normally 1 through 1,800 seconds (900 until November 2026). Lambda Managed Instances permit up to 5,400 seconds for asynchronous and event source mapping invocations except Amazon MQ and Amazon DocumentDB.
 - Memory: 128 MB by default, 128 through 10,240 MB in 1-MB steps. At 1,769 MB, CPU capacity equals one virtual CPU (vCPU).

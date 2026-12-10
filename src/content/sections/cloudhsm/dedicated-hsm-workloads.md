@@ -2,6 +2,9 @@
 title: Dedicated HSM workloads
 level: associate
 order: 10
+revised:
+  - date: 2026-12-10
+    note: KMS keys in a CloudHSM key store can be used with AWS services that support symmetric encryption KMS keys.
 facts:
   - id: dedicated
     text: CloudHSM provides single-tenant hardware security modules that process cryptographic operations and store cryptographic keys.
@@ -43,7 +46,7 @@ facts:
     text: KMS is an option for managed encryption keys when operating HSMs is not required.
     source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html#introduction
   - id: custom-store
-    text: A KMS CloudHSM key store uses a customer-owned CloudHSM cluster to generate and store non-extractable KMS key material and perform cryptographic operations.
+    text: A KMS CloudHSM key store uses a customer-owned CloudHSM cluster to generate and store non-extractable KMS key material and perform cryptographic operations. Its keys also work with AWS services that support symmetric encryption KMS keys.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/keystore-cloudhsm.html#keystore-cloudhsm
   - id: custom-minimum
     text: Creating KMS keys in a CloudHSM key store requires at least two active HSMs in the associated cluster.
@@ -75,6 +78,9 @@ facts:
   - id: ca-signing-key
     text: "An issuing certificate authority can store the private key used to sign certificates in an AWS CloudHSM cluster."
     source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/use-cases.html
+  - id: s3-symmetric-kms
+    text: "Amazon S3 server-side encryption with AWS KMS (SSE-KMS) requires a symmetric encryption KMS key."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html#aws-managed-customer-managed-keys
 cards:
   - id: cloudhsm-015
     q: A team needs to recover CloudHSM keys in a new cluster. What should it use?
@@ -132,6 +138,10 @@ cards:
     q: "A company operates an issuing certificate authority and needs dedicated HSM storage for its certificate-signing private key. How can AWS CloudHSM help?"
     a: "Store the certificate authority signing key in the CloudHSM cluster."
     facts: [ca-signing-key]
+  - id: cloudhsm-019
+    q: "Amazon S3 objects must use SSE-KMS while the company controls the dedicated HSMs holding the KMS key material. Which AWS CloudHSM integration fits?"
+    a: "A symmetric KMS key in a CloudHSM key store. S3 uses the key through KMS, and the customer-owned HSM cluster holds its key material."
+    facts: [s3-symmetric-kms, custom-store]
 diagrams:
   - id: cloudhsm-kms-store
     title: KMS CloudHSM key store
@@ -171,6 +181,8 @@ AWS CloudHSM provides dedicated hardware security modules (HSMs), devices that s
 - If the question says a CloudHSM client instance cannot reach the cluster, think the cluster security group, because it allows TCP ports 2223 to 2225 within the group.
 
 ### Remember
+
+- Amazon S3 SSE-KMS uses symmetric encryption KMS keys. A CloudHSM key store supplies HSM-backed KMS keys for that integration.
 
 - An issuing certificate authority can keep its certificate-signing private key in CloudHSM.
 - The documented Oracle transparent data encryption (TDE) integration uses Oracle Database on EC2 and the CloudHSM PKCS #11 library.

@@ -40,6 +40,9 @@ facts:
   - id: tls-inspection
     text: "A TLS inspection configuration lets Network Firewall decrypt inbound and outbound TLS traffic, inspect it with stateful rules and re-encrypt it before forwarding."
     source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-configurations.html
+  - id: tls-inspection-certificates
+    text: "AWS Network Firewall TLS inspection uses domain server certificates in AWS Certificate Manager for inbound traffic and an imported certificate authority certificate in ACM for outbound traffic."
+    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-certificate-requirements-outbound-inspection
 cards:
   - id: network-firewall-001
     q: What does AWS Network Firewall inspect, and where are its VPC endpoints placed?
@@ -80,6 +83,10 @@ cards:
     q: "AWS Network Firewall stateful rules must inspect HTTPS payloads. What is required?"
     a: "A TLS inspection configuration, which decrypts, inspects and re-encrypts the traffic."
     facts: [tls-inspection]
+  - id: network-firewall-021
+    q: "An AWS Network Firewall deployment must inspect inbound and outbound TLS traffic. Which certificates must its TLS inspection configuration use?"
+    a: "ACM server certificates for the inbound domains and a CA certificate imported into ACM for outbound inspection."
+    facts: [tls-inspection-certificates]
 diagrams:
   - id: network-firewall-internet-path
     title: Example outbound path; return traffic uses the same endpoint
@@ -150,6 +157,6 @@ AWS Network Firewall filters VPC traffic that is routed through its firewall end
 - Endpoint associations support additional endpoints and VPCs within the documented zone constraints.
 - Stateful log destinations are S3, CloudWatch Logs, and Firehose; log types include flow, alert, and TLS.
 - A firewall can attach directly to a transit gateway.
-- TLS inspection decrypts, inspects and re-encrypts traffic.
+- TLS inspection decrypts, inspects and re-encrypts traffic. Inbound inspection uses domain server certificates in AWS Certificate Manager (ACM); outbound inspection uses an imported certificate authority (CA) certificate in ACM.
 
 > **Trap:** Adding a firewall without changing the required routes does not put application traffic on the inspection path.

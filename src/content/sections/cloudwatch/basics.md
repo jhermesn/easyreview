@@ -21,6 +21,9 @@ facts:
   - id: sensitive-logs
     text: CloudWatch Logs data protection policies detect selected sensitive data in newly ingested log events and mask it when viewed.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html
+  - id: metric-period-statistics
+    text: "Amazon CloudWatch summarizes metric samples over a chosen time period; Minimum and Maximum give the lowest and highest values, while Average is the sum divided by the sample count."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Statistics-definitions.html#Statistics-definitions
 cards:
   - id: cloudwatch-132
     q: How can a team mask selected sensitive data in newly ingested Amazon CloudWatch Logs events?
@@ -47,13 +50,17 @@ cards:
     q: Which AWS service monitors resource utilization, application performance and operational health of AWS resources?
     a: Amazon CloudWatch.
     facts: [purpose]
+  - id: cloudwatch-148
+    q: "An Amazon CloudWatch dashboard must show the highest observed Amazon EC2 CPU utilization during each selected time period. Which statistic fits?"
+    a: "Maximum. Minimum shows the lowest sample and Average summarizes the samples over the period."
+    facts: [metric-period-statistics]
 ---
 Amazon CloudWatch is the monitoring service of AWS: it collects metrics and logs from resources and applications and acts on them with alarms and dashboards.
 
 ### How it works
 
 1. AWS services publish metrics such as CPU use to CloudWatch; the CloudWatch agent adds metrics and logs from inside instances.
-2. Dashboards show the data, and Logs stores and searches log lines.
+2. Dashboards show the data. Metric statistics summarize samples over a selected time period: Minimum and Maximum show the lowest and highest values; Average divides their sum by the sample count. CloudWatch Logs stores and searches log lines.
 3. An alarm watches a metric against a threshold and triggers an action, such as an SNS notification or scaling.
 
 ### Exam cues

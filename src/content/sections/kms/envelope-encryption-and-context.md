@@ -2,6 +2,9 @@
 title: Envelope encryption and context
 level: associate
 order: 20
+revised:
+  - date: 2026-12-10
+    note: The AWS Encryption SDK generates a new data key for each encryption operation unless data key caching is enabled.
 facts:
   - id: data-key
     text: A data key is a symmetric key used outside KMS to encrypt application data.
@@ -60,7 +63,7 @@ facts:
     text: "For symmetric ciphertext created by KMS, Decrypt can recover the key identifier from ciphertext metadata, but specifying the intended key is recommended and kms:Decrypt authorization is still required."
     source: https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html#KMS-Decrypt-request-KeyId
   - id: data-key-caching
-    text: "AWS Encryption SDK data key caching can reduce KMS traffic, latency, and cost by reusing keys; enable it only when the performance benefit justifies the security cost of reuse."
+    text: "The AWS Encryption SDK normally creates a new data key for each encryption operation. Optional data key caching reuses keys to reduce KMS requests, latency, and cost; use it only when the benefit justifies the security cost of reuse."
     source: https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/data-key-caching.html
   - id: public-key-download
     text: "Downloading an asymmetric KMS public key through GetPublicKey requires kms:GetPublicKey permission; the downloaded key can be shared for compatible operations outside KMS."
@@ -265,6 +268,10 @@ cards:
     a: "No. The SDK supports other wrapping keys, including raw AES-GCM and RSA keys. The application must protect and manage those keys."
     trap: true
     facts: [sdk-wrapping-keys]
+  - id: kms-089
+    q: "An application uses the AWS Encryption SDK without data key caching. Does each encryption operation reuse the previous data key?"
+    a: "No. The SDK generates a new data key for each encryption operation by default. Caching is an optional choice that permits reuse."
+    facts: [data-key-caching]
 ---
 Envelope encryption protects data with a data key and protects that data key with a KMS key. A data key is a symmetric key, one secret used for both encryption and decryption. The file stays in the application; KMS protects the smaller key.
 
@@ -284,7 +291,7 @@ For signatures, KMS uses the private signing key. A verifier checks authenticity
 
 For symmetric ciphertext created by KMS, `Decrypt` can identify the key from ciphertext metadata. Providing the intended key is recommended, and the caller still needs `kms:Decrypt` permission.
 
-The AWS Encryption SDK supports client-side envelope encryption with KMS wrapping keys or other supported keys, including raw AES-GCM and RSA keys. A wrapping key protects a data key. Optional data key caching reduces KMS calls, latency, and cost by reusing keys. Its caching cryptographic materials manager requires a maximum cache-entry age and enforces message-count and byte-count limits; the latter use defaults unless configured. Use caching only when its benefits justify key reuse.
+The AWS Encryption SDK supports client-side envelope encryption with KMS wrapping keys or other supported keys, including raw AES-GCM and RSA keys. A wrapping key protects a data key. By default, the SDK generates a new data key for each encryption operation. Optional data key caching reduces KMS calls, latency, and cost by reusing keys. Its caching cryptographic materials manager requires a maximum cache-entry age and enforces message-count and byte-count limits; the latter use defaults unless configured. Use caching only when its benefits justify key reuse.
 
 Applicable symmetric cryptographic operations share a request quota across keys in each account and Region. Creating more keys in the same account and Region does not provide separate quotas; reduce calls or request a quota increase.
 

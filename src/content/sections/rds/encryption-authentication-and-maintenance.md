@@ -63,6 +63,9 @@ facts:
   - id: copy-shared-encrypted
     text: "In the receiving account, copy a shared encrypted RDS snapshot before restoring it; re-encrypting the copy with a destination-account KMS key removes dependence on the source account's key."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/share-encrypted-snapshot.html
+  - id: iam-connect-resource
+    text: "An IAM policy authorizes RDS IAM database authentication with rds-db:connect on a resource ARN identifying the DB instance resource ID and database user name."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
@@ -127,6 +130,10 @@ cards:
     q: "A team needs to share an encrypted automated RDS snapshot with another AWS account so the target account can restore it without relying on the source KMS key. What steps are required?"
     a: "Copy the automated snapshot to a manual snapshot encrypted with a shared customer managed KMS key, share it with the target account, then copy it in the target account using a destination KMS key before restoring."
     facts: [share-manual-only, share-cmk, copy-shared-encrypted]
+  - id: rds-126
+    q: "An application role must connect as a configured database user through Amazon RDS IAM database authentication. Which IAM permission and resource scope authorize that connection?"
+    a: "Allow `rds-db:connect` on the database-user ARN containing the DB instance resource ID and that database user name."
+    facts: [iam-connect-resource]
 ---
 RDS security includes encryption at rest and SSL/TLS encryption for connections. Maintenance behavior on Multi-AZ is another common exam topic.
 
@@ -137,6 +144,8 @@ RDS security includes encryption at rest and SSL/TLS encryption for connections.
 3. To share an encrypted snapshot: it must use a customer managed key shared with the target account.
 4. Clients use SSL/TLS to encrypt connections in transit.
 
+For IAM database authentication, grant the application role `rds-db:connect` on the database-user ARN. That ARN identifies the DB instance resource ID and the configured database user name, so the grant can target one database account.
+
 | Maintenance on Multi-AZ | Effect |
 |---|---|
 | Operating system update | Standby first, then failover, then old primary: short interruption |
@@ -144,6 +153,7 @@ RDS security includes encryption at rest and SSL/TLS encryption for connections.
 
 ### Exam cues
 
+- If the question says authorize an application role to connect as an RDS database user through IAM authentication, think `rds-db:connect` on that database-user ARN, because the grant identifies both the DB instance and the user.
 - If the question says reduce downtime for an RDS MySQL major upgrade, think an upgraded read replica and a controlled promotion, because writes must stop at cutover.
 - If the question says encrypt an existing unencrypted RDS database, think encrypted snapshot copy and restore.
 - If the question says share an encrypted snapshot across accounts, think a customer managed key.
