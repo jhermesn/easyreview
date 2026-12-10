@@ -51,7 +51,10 @@ facts:
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-aws-runpatchbaseline.html#patch-manager-aws-runpatchbaseline-parameters-snapshot-id
   - id: patch-s3-reports
     text: Patch Manager can generate patch compliance reports as CSV files in Amazon S3 on demand or on a schedule, using the AWS-SystemsManager-PatchSummaryExportRole service role.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-store-compliance-results-in-s3.html
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-store-compliance-results-in-s3.html#patch-manager-store-compliance-results-in-s3
+  - id: patch-export-kms
+    text: To export patch compliance data to an S3 bucket encrypted with a KMS key, the key policy must let AWS-SystemsManager-PatchSummaryExportRole call kms:GenerateDataKey.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-store-compliance-results-in-s3.html#patch-manager-store-compliance-results-in-s3
 cards:
   - id: systems-manager-007
     q: A Systems Manager patch report shows MISSING and FAILED patches. How should an operator remediate
@@ -99,9 +102,10 @@ cards:
   - id: systems-manager-130
     q: A security team wants scheduled CSV patch compliance reports from AWS Systems Manager Patch
       Manager stored in an encrypted Amazon S3 bucket. What must the KMS key policy allow?
-    a: "Grant the AWS-SystemsManager-PatchSummaryExportRole service role permission to use the KMS key.\n- Patch Manager can export compliance reports to S3 on demand or on a schedule using that role."
+    a: "Allow the AWS-SystemsManager-PatchSummaryExportRole role to call `kms:GenerateDataKey` on the key.\n- Patch Manager exports compliance reports to S3 on demand or on a schedule using that role."
     facts:
       - patch-s3-reports
+      - patch-export-kms
 ---
 Patch Manager compliance compares a node with its approved patch baseline. Scanning measures that state; installation changes the node toward the approved patch set.
 

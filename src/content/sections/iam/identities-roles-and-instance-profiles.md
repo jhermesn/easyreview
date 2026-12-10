@@ -74,8 +74,8 @@ facts:
     text: The AWS CLI checks credential sources in precedence order, selecting shared credentials files before EC2 instance-profile metadata credentials when both exist.
     source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html#configure-precedence
   - id: profile-remove-delay
-    text: Removing a role from an instance profile can take up to one hour to take effect; replace the instance profile instead to update permissions immediately.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html
+    text: Removing a role from an instance profile can take up to an hour to apply, so AWS recommends replacing the instance's profile to change its permissions.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html#instance-profiles-manage-console
 cards:
   - id: iam-011
     q: Does an IAM role trust policy grant the resulting session permission to read application data?
@@ -145,8 +145,8 @@ cards:
     trap: true
     facts: [cli-precedence]
   - id: iam-147
-    q: An administrator removed a role from an EC2 instance profile, but the instance still retains the old permissions. Why, and what is the faster fix?
-    a: Removing a role from an instance profile can take up to one hour to take effect. Replace the instance profile instead.
+    q: An administrator removed a role from an EC2 instance profile, but the instance still retains the old permissions. Why, and what does AWS recommend instead?
+    a: Removing a role from an instance profile can take up to an hour to apply. To change an instance's permissions, replace its instance profile.
     trap: true
     facts: [profile-remove-delay]
 

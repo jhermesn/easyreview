@@ -57,8 +57,8 @@ facts:
     text: A principal permitted to call CreateKey can define the initial key policy during creation and grant itself permissions to the key.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html
   - id: principal-org-id
-    text: A KMS key policy can limit access or grants to principals inside an AWS organization by matching aws:PrincipalOrgID against the organization ID.
-    source: https://aws.amazon.com/premiumsupport/knowledge-center/kms-key-organization-account/
+    text: A KMS key policy can use the aws:PrincipalOrgID or aws:PrincipalOrgPaths condition key so that only principals in a given organization or organizational unit get the listed actions.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/allow-org-ou-to-use-key.html#allow-org-ou-to-use-key
   - id: principal-is-aws-service
     text: The global condition key aws:PrincipalIsAWSService evaluates to true when the caller is an AWS service principal rather than an IAM user or role.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalisawsservice
@@ -141,8 +141,8 @@ cards:
       - grant-lifecycle
       - grant-services
   - id: kms-055
-    q: "An IAM user with kms:CreateKey creates a KMS key and includes a key policy that omits that user. Can the creator manage or use the key?"
-    a: "No. Creating a KMS key grants no automatic permissions to the creator.\nThe caller of `CreateKey` can set the initial key policy to grant itself permissions, provided the policy avoids lockout."
+    q: "An IAM user creates a KMS key with a key policy that names neither the user nor the account, and no grant exists. Does creating the key let the user manage or use it?"
+    a: "No. Creating a KMS key gives the creator no automatic permissions.\nThe caller of `CreateKey` can write the initial key policy to grant itself access, as long as the policy avoids lockout."
     trap: true
     facts:
       - creator-no-auto-access
@@ -167,7 +167,7 @@ cards:
       - via-service
   - id: kms-059
     q: "A KMS key policy restricts all key actions with aws:SourceVpce to an application VPC endpoint, and encrypted EBS or RDS operations start failing. Why?"
-    a: "Integrated AWS services call KMS from service-managed infrastructure, not through your VPC endpoint.\nExempt the integrated service principals or use separate keys for direct VPC calls and service-integrated encryption."
+    a: "Calls that an integrated service such as EBS makes to KMS for you can fail a VPC or VPC endpoint condition, even when the original request came through that endpoint.\nWrite the condition so it doesn't apply to those service calls, or use a separate key for service-integrated encryption."
     trap: true
     facts:
       - source-vpce

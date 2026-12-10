@@ -88,8 +88,8 @@ facts:
     text: "AWS WAF delivers request logs on a best-effort basis and may drop records under traffic throttling, so logs might not include every request."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-management.html
   - id: log-fields
-    text: "AWS WAF request logs include the terminatingRuleId, ruleGroupList, and resulting action showing which rule matched and how the request was handled."
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html
+    text: "In AWS WAF request logs, terminatingRuleId names the rule that ended evaluation and action holds the terminating action (allow, block, CAPTCHA or challenge); rules that only counted show up in nonTerminatingMatchingRules."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html#logging-fields
   - id: waf-cloudwatch-metrics
     text: "AWS WAF sends web ACL and rule request metrics to Amazon CloudWatch under the AWS/WAFV2 namespace, rather than CloudTrail."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-metrics.html
@@ -183,7 +183,7 @@ cards:
     facts: [log-best-effort]
   - id: waf-032
     q: "Which AWS WAF request log fields identify the rule that stopped evaluation and the final action taken?"
-    a: "`terminatingRuleId` (and `ruleGroupList` for rule groups) identifies the matching rule, and `action` records the resulting action (`ALLOW`, `BLOCK`, `COUNT`, `CAPTCHA`, or `CHALLENGE`)."
+    a: "`terminatingRuleId` names the rule, and `action` records the terminating action (`ALLOW`, `BLOCK`, `CAPTCHA` or `CHALLENGE`). Count matches appear in `nonTerminatingMatchingRules`."
     facts: [log-fields]
   - id: waf-033
     q: "Where does AWS WAF publish request count metrics for allowed, blocked, and counted traffic?"

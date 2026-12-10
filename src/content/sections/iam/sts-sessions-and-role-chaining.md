@@ -76,8 +76,8 @@ cards:
     facts:
       - source-identity
   - id: iam-155
-    q: Temporary credentials for an IAM role session are compromised. How can an administrator revoke all existing sessions for that role immediately?
-    a: Attach an explicit Deny policy using `aws:TokenIssueTime` earlier than the current timestamp so older sessions are denied.
+    q: Temporary credentials for an IAM role session are compromised. How can an administrator invalidate every session of that role issued so far?
+    a: Use Revoke active sessions on the role. IAM attaches an inline policy that denies all actions to credentials whose `aws:TokenIssueTime` is before the cutoff, so new sessions still work.
     facts: [revoke-sessions]
 revised:
   - date: 2026-11-23

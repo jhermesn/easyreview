@@ -86,7 +86,7 @@ cards:
     a: "Hourly, set as a frequency or with a cron expression. Use an on-demand backup for a one-off copy."
     facts: [frequency, on-demand]
   - id: backup-036
-    q: An AWS Backup job did not start at the exact minute set in its rule's cron schedule. Is the plan misconfigured?
+    q: An AWS Backup job started 20 minutes after the time in its rule's cron schedule, inside the rule's start window. Does that delay by itself show a misconfiguration?
     a: No. The cron schedule opens the start window, and AWS Backup can start the job at any point within that window.
     trap: true
     facts: [start-window-timing]

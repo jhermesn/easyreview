@@ -89,7 +89,7 @@ facts:
     text: "S3 bucket ARNs leave the Region and owning-account fields empty, as in arn:aws:s3:::example-bucket."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html#arns-paths-wildcards
   - id: conditional-allow-union
-    text: Adding a separate or conditional Allow statement does not narrow an existing broader Allow; only an applicable explicit Deny overrides it.
+    text: Allow statements add up, so a narrower or conditional Allow never limits a broader Allow that already applies; an explicit Deny in any applicable policy overrides it.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
   - id: date-boundary
     text: DateGreaterThan and DateLessThan exclude their boundary timestamps, whereas DateGreaterThanEquals and DateLessThanEquals include them.

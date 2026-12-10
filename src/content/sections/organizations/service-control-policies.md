@@ -66,14 +66,17 @@ facts:
       destinations for recorded data.
     source: https://docs.aws.amazon.com/config/latest/developerguide/update-dc-console.html
   - id: organizations-scp-region-scope
-    text: An SCP that denies actions outside allowed Regions does not restrict which services can run inside those Regions; limiting services there requires a separate service restriction.
-    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_general.html
+    text: A policy that denies actions when aws:RequestedRegion is outside an allowed list, with NotAction exceptions for global services, limits where requests go, not which services can be used inside the allowed Regions.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html#reference_policies_examples_aws_deny-requested-region
   - id: organizations-scp-transport-leave
-    text: "An SCP can deny member-account requests made without TLS using aws:SecureTransport and prevent member accounts from leaving the organization by denying organizations:LeaveOrganization."
-    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.html
+    text: An organization administrator can apply a policy that removes organizations:LeaveOrganization from member accounts, which stops them from leaving the organization.
+    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_leave-as-member.html#orgs_manage_accounts_leave-as-member-steps
+  - id: organizations-scp-secure-transport
+    text: The aws:SecureTransport condition key is true or false depending on whether the request used TLS, so a policy can deny requests where it is false.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-securetransport
   - id: organizations-scp-request-tag
-    text: "An SCP can deny creating supported resources when a required tag key is absent by checking aws:RequestTag with a Null condition."
-    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_tagging.html
+    text: "An SCP can deny a create action such as ec2:RunInstances when a required tag is missing from the request, using a Null condition on aws:RequestTag/<key>."
+    source: https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/implementing-and-enforcing-tagging.html
 diagrams:
   - id: organizations-scp-path
     title: Every level must permit the action
@@ -187,7 +190,7 @@ cards:
   - id: organizations-044
     q: How can an AWS Organizations SCP block unencrypted transport and stop member accounts from leaving the organization?
     a: Deny actions when `aws:SecureTransport` is false, and deny `organizations:LeaveOrganization`.
-    facts: [organizations-scp-transport-leave]
+    facts: [organizations-scp-transport-leave, organizations-scp-secure-transport]
   - id: organizations-045
     q: How can an AWS Organizations SCP block creation of supported resources that lack a required tag key?
     a: Deny the creation action when `aws:RequestTag` for that required key is absent using a `Null` condition.

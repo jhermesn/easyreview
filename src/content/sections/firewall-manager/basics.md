@@ -10,11 +10,11 @@ facts:
     text: "Firewall Manager AWS WAF policies manage web ACLs and insert policy rule groups for in-scope resources."
     source: "https://docs.aws.amazon.com/waf/latest/developerguide/how-fms-manages-web-acls.html"
   - id: waf-auto-remediate
-    text: "With automatic remediation disabled, a Firewall Manager WAF policy flags noncompliant resources without associating its web ACL."
-    source: "https://aws.amazon.com/premiumsupport/knowledge-center/waf-web-acl-association-behavior/"
+    text: A Firewall Manager WAF policy set to identify noncompliant resources without auto remediation creates its web ACLs but leaves them unassociated.
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/create-policy.html#creating-firewall-manager-policy-for-waf
   - id: waf-replace-acl
-    text: "Automatic remediation associates a Firewall Manager web ACL only when no web ACL is present unless replacement is enabled and allowed by the existing web ACL's ownership and type."
-    source: "https://aws.amazon.com/premiumsupport/knowledge-center/waf-web-acl-association-behavior/"
+    text: With auto remediation, a Firewall Manager WAF policy can also drop a resource's existing web ACL association, but never one that another active Firewall Manager policy manages.
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/create-policy.html#creating-firewall-manager-policy-for-waf
 cards:
   - id: firewall-manager-010
     q: "A company must apply the same AWS WAF rules to every account in its organization automatically. Which service fits?"
@@ -25,12 +25,12 @@ cards:
     a: "Use an AWS WAF policy to manage web ACLs and their rule groups for in-scope resources."
     facts: [waf-web-acls]
   - id: firewall-manager-013
-    q: "An AWS Firewall Manager WAF policy shows noncompliant resources, but no web ACL is attached to them. Why?"
-    a: "Automatic remediation is disabled on the policy.\nFirewall Manager only flags noncompliance until automatic remediation is enabled."
+    q: "An AWS Firewall Manager WAF policy is set to identify noncompliant resources without auto remediation. What happens to in-scope resources?"
+    a: "Firewall Manager reports them as noncompliant and creates the policy's web ACL, but does not associate it with them."
     facts: [waf-auto-remediate]
   - id: firewall-manager-014
-    q: "Automatic remediation is enabled on an AWS Firewall Manager WAF policy, yet resources with an existing custom web ACL stay noncompliant. Why?"
-    a: "Remediation alone does not replace an existing web ACL.\nReplacement depends on enabling the policy's replace setting and on the existing ACL's ownership and type."
+    q: "An AWS Firewall Manager WAF policy auto remediates and is set to remove existing web ACL associations. Which existing associations does it leave in place?"
+    a: "Associations with web ACLs that another active Firewall Manager policy manages."
     trap: true
     facts: [waf-replace-acl]
 ---
@@ -39,14 +39,14 @@ AWS Firewall Manager applies firewall protections across the accounts of an orga
 ### How it works
 
 1. Define a policy, for example a set of AWS WAF rules.
-2. Firewall Manager checks matching resources in every account. With automatic remediation enabled, it associates the policy web ACL; replacing an existing web ACL also requires the replace setting and compatible ownership or type.
+2. Firewall Manager checks matching resources in every account. With auto remediation, it associates the policy web ACL, and it can also remove existing associations unless another active Firewall Manager policy manages them.
 3. New resources and accounts get the policy too.
 
 ### Exam cues
 
 - If the question says apply WAF rule groups across protected resources, think a Firewall Manager WAF policy, because it manages their web ACLs.
-- If the question says Firewall Manager flags resources without attaching a web ACL, think automatic remediation is off, because detection alone does not associate ACLs.
-- If the question says remediation did not overwrite an existing web ACL, think the policy's replace setting and existing ACL ownership, because remediation alone only covers unprotected resources.
+- If the question says Firewall Manager flags resources without attaching a web ACL, think auto remediation is off, because the identify-only option does not associate ACLs.
+- If the question says remediation left an existing web ACL association in place, think another active Firewall Manager policy, because the policy never removes associations another policy manages.
 - If the question says the same firewall rules across many accounts, think Firewall Manager.
 
 ### Remember

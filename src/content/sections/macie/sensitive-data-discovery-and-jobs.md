@@ -37,8 +37,8 @@ facts:
     text: Macie publishes findings to EventBridge automatically (source aws.macie), so rules can alert through SNS or start Lambda.
     source: https://docs.aws.amazon.com/macie/latest/user/monitoring-findings-eventbridge.html
   - id: supported-formats
-    text: "Macie analyzes objects only when they use a supported S3 storage class and have a filename extension for a supported format, such as plain text (.txt), CSV, JSON, Parquet, Avro, or PDF."
-    source: https://docs.aws.amazon.com/macie/latest/user/discovery-supported-storage.html
+    text: "Macie treats an S3 object as classifiable only when it uses a supported storage class and its file name extension maps to a supported file or storage format, such as text, CSV, JSON, Parquet, Avro or PDF."
+    source: https://docs.aws.amazon.com/macie/latest/user/discovery-asdd-how-it-works.html#discovery-asdd-how-it-works-considerations
   - id: skipped-objects
     text: Macie skips S3 objects in unsupported storage classes, such as S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive, or with unsupported file formats.
     source: https://docs.aws.amazon.com/macie/latest/user/discovery-supported-storage.html

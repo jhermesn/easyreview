@@ -44,11 +44,11 @@ facts:
     text: Flow logs skip the traffic that passes between the network interfaces of a VPC endpoint and of a Network Load Balancer.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
   - id: cwl-insights-flow-query
-    text: "When VPC Flow Logs are published to CloudWatch Logs, CloudWatch Logs Insights queries can filter and aggregate records by source address, destination address, and time."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-cwl.html
+    text: CloudWatch Logs Insights discovers VPC flow log fields such as srcAddr, dstAddr, action and bytes on its own, so queries can filter and aggregate on them.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData-discoverable-fields.html#CWL_AnalyzeLogData-discoverable-fields
   - id: mirror-non-vpc-filter
     text: "A Traffic Mirroring filter can isolate non-VPC traffic by rejecting egress packets destined for the local VPC CIDR and ingress packets sourced from it, then accepting remaining traffic."
-    source: https://docs.aws.amazon.com/vpc/latest/mirroring/tm-example-non-vpc.html
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/Traffic_Mirroring_Scenarios.html#tm-example-non-vpc
   - id: mirror-source-requester-managed
     text: "Among requester-managed network interfaces, only those created by Amazon RDS or Amazon ElastiCache are supported as Traffic Mirroring sources."
     source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-network-limitations.html

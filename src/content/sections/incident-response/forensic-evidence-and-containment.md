@@ -25,17 +25,11 @@ facts:
     text: "Revoking IAM role sessions attaches an inline deny policy using aws:TokenIssueTime to block temporary credentials issued before the cutoff while allowing newer sessions; policy propagation is not instantaneous."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
   - id: quarantine-policy
-    text: AWS can attach the AWSCompromisedKeyQuarantineV2 managed policy to restrict an IAM user after suspected key exposure; review the related AWS Support case, replace the compromised credentials, and investigate activity before detaching it.
+    text: AWS attaches the AWSCompromisedKeyQuarantineV2 managed policy to an IAM user whose credentials appear exposed. It denies certain actions, and AWS says to keep it attached and follow the Support case opened for the event.
     source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCompromisedKeyQuarantineV2.html
   - id: isolation-vpc-relaunch
-    text: An EC2 instance can't be moved into an isolation VPC as it is; it has to be shut down and launched again inside that VPC.
-    source: https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/destination-containment.html
-  - id: abuse-notice-response
-    text: When you receive an AWS abuse notice, investigate and remediate the affected resource, then reply to the notice with the steps taken to prevent recurrence; AWS Trust & Safety does not provide technical support.
-    source: https://aws.amazon.com/premiumsupport/knowledge-center/aws-abuse-report/
-  - id: automated-ir-tags
-    text: Automated EC2 incident response workflows can capture instance configuration and state, isolate the instance, and use resource tags to coordinate workflow steps.
-    source: https://aws.amazon.com/blogs/security/how-to-automate-incident-response-in-aws-cloud-for-ec2-instances/
+    text: Moving an EC2 instance to another subnet or VPC means creating an AMI of it and launching a new instance from that AMI in the target; the AWSSupport-CopyEC2Instance runbook automates this for EBS-backed instances.
+    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-copyec2instance.html#automation-awssupport-copyec2instance
   - id: suspect-termination-protection
     text: Turning on termination protection for a suspect EC2 instance stops anyone from terminating it through the console or API while the investigation runs; Auto Scaling can still terminate it.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingDisableAPITermination.html#Using_ChangingDisableAPITermination
@@ -63,18 +57,14 @@ cards:
     facts: [revoke-role-sessions]
   - id: incident-response-006
     q: An IAM user has the AWSCompromisedKeyQuarantineV2 managed policy attached. What does this indicate and what should you do first?
-    a: "AWS detected suspected key exposure and restricted high-risk actions.\n- Check the AWS Support case, inspect CloudTrail, and deactivate or replace the exposed credentials before removing the policy."
+    a: "AWS found the user's credentials exposed and denied certain actions.\n- Keep the policy attached and follow the instructions in the AWS Support case opened for the event."
     trap: true
     facts: [quarantine-policy]
   - id: incident-response-007
-    q: Can you move a running compromised EC2 instance directly into an isolation VPC for containment?
-    a: "No. Existing EC2 instances cannot be moved between VPCs while running.\n- Use an isolation security group in place, or shut down and relaunch in the isolation VPC."
+    q: Can a compromised EC2 instance be moved as it is into an isolation VPC for containment?
+    a: "No. A new instance has to be launched in the target VPC from an AMI of the original.\n- To contain it in place, swap its security groups for an isolation security group."
     trap: true
     facts: [isolation-vpc-relaunch, isolate-sg]
-  - id: incident-response-008
-    q: You receive an AWS abuse notice about a compromised EC2 instance. How should you respond to AWS Trust & Safety?
-    a: "Investigate and remediate the resource, then reply to the notice detailing the remediation and prevention steps.\n- AWS Trust & Safety handles abuse enforcement and does not provide technical support."
-    facts: [abuse-notice-response]
   - id: incident-response-009
     q: During an investigation, a compromised EC2 instance must not be terminated by mistake through the console or API. What setting helps?
     a: Turn on EC2 termination protection (DisableApiTermination). It blocks console and API termination, but Auto Scaling can still terminate the instance.
@@ -96,9 +86,8 @@ Incident response on AWS means containing the resource, preserving evidence and 
 - If the question says automate forensics at scale, think Automated Forensics Orchestrator.
 - If the question says contain without losing evidence, think isolation security group, not stop or terminate.
 - If the question says revoke compromised temporary role credentials, think IAM Revoke sessions, because it denies tokens issued before the cutoff while allowing newer sessions once propagated.
-- If the question says AWSCompromisedKeyQuarantineV2 is attached, think suspected key exposure, because AWS restricts high-risk actions until you investigate and replace the credentials.
-- If the question says move a running instance to an isolation VPC, think relaunch in the isolation VPC or use an isolation security group, because running instances cannot move VPCs.
-- If the question says respond to an AWS abuse notice, think remediate and reply with prevention steps, because AWS Trust & Safety enforces abuse policies and does not provide technical support.
+- If the question says AWSCompromisedKeyQuarantineV2 is attached, think exposed credentials, because AWS applies it and its Support case says what to do; don't remove it.
+- If the question says move a compromised instance to an isolation VPC, think an AMI and a new instance in that VPC, or an isolation security group in place, because an instance can't change VPCs.
 
 ### Remember
 

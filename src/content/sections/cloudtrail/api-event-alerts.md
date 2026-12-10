@@ -71,8 +71,8 @@ facts:
     text: The root user has unrestricted access to services and resources in its AWS account.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html#cloudwatch-1
   - id: failed-console-login
-    text: "Failed AWS Management Console sign-in attempts appear in CloudTrail with eventName ConsoleLogin and errorMessage Failed authentication."
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+    text: "A failed console sign-in is a ConsoleLogin event whose responseElements.ConsoleLogin value is Failure; errorMessage gives the reason, such as Failed authentication."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html#cloudtrail-integration-signin-failure
 diagrams:
   - id: cloudtrail-api-response
     title: React to a CloudTrail API event
@@ -191,7 +191,7 @@ cards:
   - id: cloudtrail-062
     q: Which CloudTrail event fields identify a failed AWS Management Console sign-in attempt for a
       metric filter or log query?
-    a: "Match `eventName` equal to `ConsoleLogin` and `errorMessage` equal to `Failed authentication`."
+    a: "Match `eventName` equal to `ConsoleLogin` and `responseElements.ConsoleLogin` equal to `Failure`. `errorMessage` then shows the reason, such as `Failed authentication`."
     facts:
       - failed-console-login
       - metric-filter
@@ -220,7 +220,7 @@ For AWS Organizations API activity, configure CloudTrail and EventBridge monitor
 - If the question says send email for security group changes, think metric filter, alarm and SNS, because CloudWatch converts matching audit records into an alarm signal.
 - If the question says automate a reaction to an API request, think an EventBridge rule and Lambda target, because the rule can route the matching CloudTrail event.
 - If the question says detect a stopped trail and restore it, think periodic `cloudtrail-enabled` evaluation plus separately configured remediation, because compliance evaluation alone does not restart logging. `StartLogging` resumes an existing trail. Config rule · Remediation
-- If the question says count or alert on failed console sign-ins in CloudTrail, think `eventName` `ConsoleLogin` with `errorMessage` `Failed authentication`, because CloudTrail records failed sign-in attempts with that error message.
+- If the question says count or alert on failed console sign-ins in CloudTrail, think `eventName` `ConsoleLogin` with `responseElements.ConsoleLogin` `Failure`, because every failed sign-in carries that value whatever its error message.
 
 ### Remember
 

@@ -98,7 +98,7 @@ facts:
 cards:
   - id: ecs-084
     q: Two ECS containers need different task IAM roles. How should they be deployed?
-    a: Use separate tasks with different task roles. Containers in the same task receive credentials from that task's role. Choose Fargate for task isolation; EC2 containers can potentially reach other task credentials on the host.
+    a: Use separate tasks with different task roles. Containers in the same task receive credentials from that task's role.
     facts: [ecs-roles-shared-task, ecs-roles-isolation]
   - id: ecs-003
     q: An ECS application must read S3 objects using its own AWS permissions. Which role needs access?
