@@ -25,9 +25,9 @@ cards:
     a: "Use an AWS WAF policy to manage web ACLs and their rule groups for in-scope resources."
     facts: [waf-web-acls]
   - id: firewall-manager-013
-    q: "Besides AWS WAF rules, which other security protections can AWS Firewall Manager manage centrally across accounts?"
-    a: "AWS Shield Advanced, VPC security groups, network ACLs and AWS Network Firewall."
-    facts: [central-rules]
+    q: "What happens to web ACL associations when an AWS Firewall Manager WAF policy identifies noncompliant resources with auto remediation turned off?"
+    a: "Firewall Manager creates the web ACLs but does not associate them with the resources."
+    facts: [waf-auto-remediate]
   - id: firewall-manager-014
     q: "Does AWS Firewall Manager inspect and filter incoming network traffic directly?"
     a: "No. AWS Firewall Manager centrally manages protections such as AWS WAF, Shield Advanced, security groups, network ACLs and Network Firewall across accounts."

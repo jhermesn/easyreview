@@ -24,9 +24,9 @@ cards:
     a: Amazon WorkSpaces, which provisions virtual cloud desktops.
     facts: [workspaces, access]
   - id: workspaces-002
-    q: A company needs to provide seasonal staff with standardized, non-persistent virtual desktops on ephemeral infrastructure rather than dedicated persistent desktops. Which Amazon WorkSpaces option fits?
-    a: Amazon WorkSpaces Pools. It serves non-persistent, curated desktops on ephemeral infrastructure, while WorkSpaces Personal provides persistent desktops.
-    facts: [personal-pools]
+    q: "A company needs a managed browser for private websites and SaaS applications without a VPN or client software. Which AWS service was built for this, and can a new customer still adopt it?"
+    a: "Amazon WorkSpaces Secure Browser, a fully managed hosted browser that runs in a disposable container. It closed to new customers on October 29, 2026, so a new customer cannot adopt it."
+    facts: [secure-browser, secure-browser-closed]
   - id: workspaces-003
     q: What is the difference between WorkSpaces Personal and WorkSpaces Pools?
     a: Personal gives each user a persistent desktop; Pools serve non-persistent, curated desktops on ephemeral infrastructure.

@@ -215,7 +215,7 @@ Security groups and network ACLs build on the VPC security basics with rule eval
 ### How it works
 
 1. An ACL evaluates rule numbers from lowest to highest and stops at the first match. Every subnet associates with one ACL at a time, and an ACL change affects every subnet associated with it, including subnets sharing the default ACL.
-2. Security group permissions combine across attached groups. Stateful connection tracking keeps existing connections alive until timeout even after a rule is removed, whereas a stateless subnet ACL deny in either direction breaks them immediately. Some paths (such as NAT gateways, NLBs, PrivateLink interface endpoints, and Network Firewall endpoints) are automatically tracked regardless of security group rules.
+2. Security group permissions combine across attached groups. A stateless subnet ACL deny in either direction immediately interrupts existing connections, even when a stateful security group still tracks them. Some paths (such as NAT gateways, NLBs, PrivateLink interface endpoints, and Network Firewall endpoints) are automatically tracked regardless of security group rules.
 3. Allow the client's ephemeral ports in ACL return-path rules. The client selects these temporary ports when it opens a connection.
 
 ACL rules match protocol, applicable ports and a source CIDR inbound or destination CIDR outbound. They do not accept security group IDs.

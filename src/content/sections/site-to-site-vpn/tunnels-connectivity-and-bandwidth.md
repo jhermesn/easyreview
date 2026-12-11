@@ -97,8 +97,8 @@ cards:
     a: "Set the tunnel options so AWS initiates and restarts IKE negotiation. This works with IKEv2 only, so the on-premises device must support IKEv2."
     facts: [aws-tunnel-initiation, aws-initiation-ikev2]
   - id: site-to-site-vpn-023
-    q: "A security review asks how a Site-to-Site VPN protects the keys of its IPsec tunnel between the customer gateway device and the virtual private gateway. What is the answer?"
-    a: "The two ends use Diffie-Hellman during IKE negotiation to create temporary keys. The keys are not sent over the link."
+    q: "A security review asks how an AWS Site-to-Site VPN establishes the keys of its IPsec tunnel between the customer gateway device and the virtual private gateway. What is the answer?"
+    a: "The two ends use Diffie-Hellman during IKE negotiation to create temporary keys."
     facts: [ike-key-agreement]
   - id: site-to-site-vpn-024
     q: "Are the two tunnels in an AWS Site-to-Site VPN assigned one direction each?"

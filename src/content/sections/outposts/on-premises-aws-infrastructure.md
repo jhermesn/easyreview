@@ -50,9 +50,9 @@ cards:
     a: "The customer. They provide physical security, power, cooling and network at the site; AWS manages the rack hardware, hypervisor and services."
     facts: [outposts-responsibility]
   - id: outposts-006
-    q: "Which types of AWS compute, storage and database resources can run in subnets on an AWS Outpost?"
-    a: "Resources such as Amazon EC2 instances, Amazon EBS volumes, Amazon ECS clusters and Amazon RDS instances."
-    facts: [resources]
+    q: "Which AWS Outposts rack routing option supports overlapping CIDR ranges between the VPC and the on-premises network?"
+    a: "Customer-owned IP routing. It uses address translation; direct VPC routing does not support overlapping CIDR ranges."
+    facts: [coip-overlap, direct-routing-overlap]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

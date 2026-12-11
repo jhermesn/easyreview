@@ -45,8 +45,8 @@ CloudWatch agent log collection depends on file access and buffering. Its diagno
 ### Exam cues
 
 - If the question says a non-root Linux agent cannot collect a file, think file and directory permissions, because the agent user needs to read the file and traverse every directory in its path.
-- If the question says the agent fails after a configuration change, think `configuration-validation.log` for validation errors and `amazon-cloudwatch-agent.log` for operational errors.
-- If the question asks whether a log group can retain logs for 2,192 days, think yes, because it is a supported retention setting.
+- If the question says the agent fails after a configuration change, think `configuration-validation.log` and `amazon-cloudwatch-agent.log`, because they record configuration validation and agent operation respectively.
+- If the question says a log group needs to retain logs for 2,192 days, think yes, because it is a supported retention setting.
 
 ### Remember
 

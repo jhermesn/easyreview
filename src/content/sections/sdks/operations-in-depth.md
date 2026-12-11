@@ -56,7 +56,7 @@ Application code calling AWS APIs at scale must collect every page of a multi-pa
 - If the question says a Systems Manager `DescribeInstanceInformation` script misses nodes, think `NextToken` pagination (or a supported paginator) and node state, because the call returns the next set only until `NextToken` is empty and never returns stopped or terminated nodes.
 - If the question says an SDK script receives throttling errors while paging through results, think standard retry mode with exponential backoff and jitter, because the SDK manages retry delays and retry quotas.
 - If the question says throttling on one resource slows requests to other unaffected resources on the same client, think adaptive retry mode, because its per-client rate limiter can delay initial requests for all requests using that client.
-- If the question asks for default maximum attempts under the documented 2026 retry behavior, think 3 total attempts in general and 4 for DynamoDB and DynamoDB Streams, because those counts include the initial request and require `AWS_NEW_RETRIES_2026=true` until it becomes the default.
+- If the question says default maximum attempts under the documented 2026 retry behavior, think 3 total attempts in general and 4 for DynamoDB and DynamoDB Streams, because those counts include the initial request and require `AWS_NEW_RETRIES_2026=true` until it becomes the default.
 
 ### Remember
 

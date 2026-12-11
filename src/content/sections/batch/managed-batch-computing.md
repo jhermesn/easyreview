@@ -56,7 +56,7 @@ cards:
     a: "AWS Batch runs batch jobs and manages the underlying infrastructure."
     facts: [purpose]
   - id: batch-006
-    q: "Which AWS compute options can AWS Batch use to run containerized jobs?"
+    q: "Which underlying capacity options can AWS Batch scale for containerized jobs on Amazon ECS or Amazon EKS?"
     a: "Amazon EC2 instances (including Spot), AWS Fargate or ECS Managed Instances."
     facts: [capacity-types]
 revised:

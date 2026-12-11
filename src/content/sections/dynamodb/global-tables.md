@@ -36,7 +36,7 @@
     },
     {
       "id": "accounts",
-      "text": "Global tables support same-account and multi-account configurations; MRSC supports same-account configurations only.",
+      "text": "Multi-Region eventual consistency (MREC) supports same-account and multi-account global tables; multi-Region strong consistency (MRSC) supports only same-account tables.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
     },
     {

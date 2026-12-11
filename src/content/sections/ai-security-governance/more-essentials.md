@@ -1,5 +1,5 @@
 ---
-title: AI governance and risk essentials
+title: Data lineage, ISO/IEC 42001, hallucination risks, and the GenAI scoping matrix
 level: foundational
 order: 50
 facts:
@@ -50,8 +50,8 @@ cards:
     a: Governance and compliance, legal and privacy, risk management, controls, resilience.
     facts: [disciplines]
   - id: ai-security-governance-007
-    q: Does a scope 5 self-trained model need fewer controls than a scope 3 app because the company owns everything?
-    a: "No. Owning the model and training data means owning more of the security responsibility, not less."
+    q: How does the Generative AI Security Scoping Matrix classify a self-trained model and an app using a pre-trained third-party model?
+    a: "The matrix identifies applicable security controls based on model and data ownership. A self-trained model is scope 5; an app using a pre-trained third-party model is scope 3."
     trap: true
     facts: [scopes, matrix]
 ---
@@ -76,14 +76,14 @@ The matrix describes five scopes:
 
 ### Exam cues
 
-- If the question asks for the source and transformations of training data, think data lineage, because it traces data through a workflow.
-- If the question asks for an AI management system standard, think ISO/IEC 42001, because it covers establishing and improving that system.
-- If the question asks why an LLM invents an answer, think probabilistic generation and missing grounding data.
-- If the question asks which security controls apply to a generative AI workload, think the scoping matrix, because it groups workloads by ownership.
+- If the question says trace the source and transformations of training data, think data lineage, because it traces data through a workflow.
+- If the question says establish an AI management system using an international standard, think ISO/IEC 42001, because it covers establishing and improving that system.
+- If the question says an LLM invents an answer, think probabilistic generation and missing grounding data, because these can contribute to hallucinations.
+- If the question says identify security controls for a generative AI workload, think the scoping matrix, because it groups workloads by ownership.
 
 ### Remember
 
 - Hallucinations can lead to bad decisions, financial loss, compliance violations and reputational harm.
 - The matrix has five scopes and five disciplines: governance and compliance, legal and privacy, risk management, controls, and resilience.
 
-> **Trap:** Owning a model and its training data does not mean less security responsibility. A model trained from scratch has more of the workload under its owner's responsibility than an app using a pre-trained third-party model.
+> **Trap:** A self-trained model and an app using a pre-trained third-party model are different scopes in the matrix. Use the workload scope to identify applicable security controls.

@@ -45,13 +45,13 @@ cards:
     a: "Trusted Advisor recommends improvements in security, performance, cost, service limits, fault tolerance and operational excellence. EventBridge rules in us-east-1 can invoke targets such as Lambda or SNS; eligible support is required."
     facts: [categories, eventbridge, event-region, event-support]
   - id: trusted-advisor-013
-    q: "How does AWS Trusted Advisor help a team reduce wasted storage costs on Amazon EBS?"
-    a: "Its cost optimization checks inspect the environment and flag underutilized Amazon EBS volumes that are unattached or have very low write activity."
-    facts: [recommends, ebs-underutilized]
+    q: "Which AWS Trusted Advisor security checks are included with Basic Support?"
+    a: "Examples include S3 bucket permissions, root account MFA and security groups with specific unrestricted ports."
+    facts: [basic-security-examples]
   - id: trusted-advisor-015
-    q: "Which six best-practice categories does AWS Trusted Advisor inspect in an AWS account?"
-    a: "Security, Performance, Cost optimization, Service limits, Fault tolerance and Operational Excellence."
-    facts: [categories]
+    q: "What does the AWS Trusted Advisor CloudTrail Management Event Logging security check examine?"
+    a: "Whether AWS CloudTrail is recording management events in the account."
+    facts: [cloudtrail-check]
   - id: trusted-advisor-014
     q: Which AWS Trusted Advisor check finds EBS volumes that are unattached or barely used?
     a: Underutilized Amazon EBS volumes, a cost optimization check.

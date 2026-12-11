@@ -19,9 +19,9 @@ cards:
     a: "Amazon S3 and Amazon EFS."
     facts: [what]
   - id: transfer-family-005
-    q: "When should a company choose AWS Transfer Family for transferring files into AWS storage?"
-    a: "When users or partners need a fully managed service to transfer files into Amazon S3 or Amazon EFS over standard file transfer protocols such as SFTP, FTPS or FTP."
-    facts: [what, managed-sftp]
+    q: "Which file transfer protocols and access method does AWS Transfer Family support?"
+    a: "SFTP, FTPS, FTP, AS2 and web browser-based transfers."
+    facts: [what]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

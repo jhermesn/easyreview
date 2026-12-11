@@ -19,10 +19,9 @@ cards:
     a: "Set CPU and memory per task."
     facts: [serverless-containers]
   - id: fargate-018
-    q: "Does a team need to provision or scale Amazon EC2 clusters when running containers on AWS Fargate?"
-    a: "No. AWS Fargate runs containers without provisioning, configuring or scaling clusters of EC2 instances."
-    trap: true
-    facts: [serverless-containers]
+    q: "How much ephemeral storage does an AWS Fargate Linux task receive by default on platform version 1.4.0 or later?"
+    a: "At least 20 GiB."
+    facts: [linux-ephemeral-storage]
 revised:
   - date: 2026-11-23
     note: The card now asks which resources are set per task.

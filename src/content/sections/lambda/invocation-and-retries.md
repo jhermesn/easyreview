@@ -272,7 +272,6 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 - Memory: 128 MB by default, 128 through 10,240 MB in 1-MB steps. At 1,769 MB, CPU capacity equals one virtual CPU (vCPU).
 - Temporary storage: 512 through 10,240 MB in 1-MB steps, per environment.
 - Durable executions can last up to one year. In November 2026 the default running-execution quota rose from one million to five million per account, with twice that new quota in N. Virginia, Oregon, and Ireland.
-- Lambda: no servers to manage, pay for what you use; S3 and DynamoDB events can trigger it.
 - Lambda pricing: requests plus duration (GB-seconds); free tier 1 million requests and 400,000 GB-seconds a month.
 - Lambda Managed Instances: EC2 capacity from a capacity provider, EC2 pricing options, several invocations per environment.
 

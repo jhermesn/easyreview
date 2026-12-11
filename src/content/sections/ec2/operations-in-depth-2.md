@@ -63,7 +63,7 @@ cards:
     a: "A Linux account username and its configured password. Reaching the serial console does not log the user into the operating system."
     facts: [serial-linux-os-login]
 ---
-Operating EC2 instances at scale requires procedures to recover locked-out hosts and controls to verify identity and limit local access. When key pairs or administrator credentials are lost, or when network access is broken, recovery depends on offline root-volume edits or serial-port access alongside host-level and VPC-level boundaries.
+Operating EC2 instances at scale requires procedures to recover locked-out hosts and controls to verify identity and limit local access. Lost key pairs or administrator credentials can require offline root-volume edits. A Linux login prompt reached through EC2 Serial Console requires an operating-system account with a configured password.
 
 ### How it works
 

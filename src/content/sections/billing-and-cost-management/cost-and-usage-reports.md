@@ -44,7 +44,7 @@ cards:
     a: Activate cost allocation tags; CUR then breaks costs down by those tags.
     facts: [granularity]
   - id: billing-and-cost-management-055
-    q: "Which AWS analytics services can analyze AWS Cost and Usage Reports?"
+    q: "A finance team stores AWS Cost and Usage Reports in Amazon S3 and wants to query them and build dashboards. Which AWS services can analyze the reports?"
     a: "Amazon Athena, Amazon Redshift and Amazon QuickSight."
     facts: [analytics-integrations]
 

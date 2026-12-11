@@ -38,7 +38,7 @@ cards:
     facts: [service]
   - id: appsync-003
     q: When should a team choose AWS AppSync over an Amazon API Gateway REST API?
-    a: Choose AWS AppSync when clients need GraphQL to specify the data they need, or publish-subscribe APIs.\nChoose Amazon API Gateway for REST APIs.
+    a: "Choose AWS AppSync when clients need GraphQL to specify the data they need, or publish-subscribe APIs.\nChoose Amazon API Gateway for REST APIs."
     facts: [service, graphql-selection, rest]
   - id: appsync-004
     q: Does choosing Amazon API Gateway rule out WebSocket APIs when comparing it with AWS AppSync?

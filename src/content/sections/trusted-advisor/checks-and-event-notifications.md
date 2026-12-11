@@ -146,7 +146,7 @@ This section builds on Trusted Advisor basics and covers check access and notifi
 | Access | Checks and tools |
 | --- | --- |
 | Basic Support | No automatic check updates |
-| Business Support+, Enterprise Support, Unified Operations | All checks in the console and Trusted Advisor API; eligible for EventBridge rules |
+| Business Support+, Enterprise Support, Unified Operations | All checks in the console and Trusted Advisor API |
 
 - Business Support and Enterprise On-Ramp are discontinued in January 2027, but remain available in AWS GovCloud (US). Legacy Support API eligibility also applies before transition or in Regions without a current eligible plan.
 - Weekly email is a summary, not an immediate event. EventBridge events are best effort.

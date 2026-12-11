@@ -15,9 +15,9 @@ cards:
     a: "The AWS SDK for Java, a library that calls AWS APIs from code."
     facts: [sdk-libraries]
   - id: sdks-011
-    q: "What do AWS SDKs provide to help application code use AWS services?"
-    a: "Libraries and APIs for a programming language, so applications can call AWS services directly from code."
-    facts: [sdk-libraries]
+    q: "How can an application authenticate a direct HTTPS request to an AWS API using temporary credentials?"
+    a: "Sign the request with the temporary credentials and include their session token."
+    facts: [direct-api]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

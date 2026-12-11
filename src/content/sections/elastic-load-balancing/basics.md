@@ -76,8 +76,8 @@ cards:
     a: "At least two Availability Zones."
     facts: [alb-availability-zones]
   - id: elastic-load-balancing-082
-    q: "Which types of targets can Elastic Load Balancing distribute incoming traffic across?"
-    a: "Amazon EC2 instances, containers and IP addresses in one or more Availability Zones."
+    q: "Besides Amazon EC2 instances, which kinds of targets can Elastic Load Balancing spread incoming traffic across?"
+    a: "Targets such as containers and IP addresses, in one or more Availability Zones."
     facts: [distributes]
 revised:
   - date: 2026-11-23

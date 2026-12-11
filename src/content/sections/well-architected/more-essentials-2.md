@@ -31,7 +31,7 @@ cards:
     facts: [game-days, general-principles]
   - id: well-architected-009
     q: Is cost optimization in the AWS Well-Architected Framework about spending as little as possible?
-    a: No. It means delivering business value at the lowest price point; the cheapest option can fail other pillars such as reliability.
+    a: No. It means delivering business value at the lowest price point.
     trap: true
     facts: [cost-optimization]
   - id: well-architected-017
@@ -68,10 +68,10 @@ Reliability means a workload does what it is meant to do, correctly and consiste
 
 - If the question says simulate production events regularly to find weaknesses, think game days, because that is a general design principle.
 - If the question says lowest price point for the business value delivered, think cost optimization, because it is about value, not the smallest bill.
-- If the question says one failed component brings down a monolith, think loosely coupled dependencies under reliability.
+- If the question says one failed component brings down a monolith, think loosely coupled dependencies under reliability, because the pillar recommends them and treats a monolith as an anti-pattern.
 - If the question says automatic failover or recovery, think reliability, because it recovers automatically from failure.
-- If the question says scale horizontally for availability, think reliability.
-- If the question says a stateless component failed, think replacing it, not repairing it.
+- If the question says scale horizontally for availability, think reliability, because its design principles recommend horizontal scaling for aggregate availability.
+- If the question says a stateless component failed, think replacing it, because reliability practices allow replacement instead of repair.
 
 ### Remember
 
@@ -81,4 +81,4 @@ Reliability means a workload does what it is meant to do, correctly and consiste
 - Reliability principles: recover automatically, test recovery, scale horizontally, stop guessing capacity, automate change.
 - Replace a failed stateless component instead of repairing it.
 
-> **Trap:** Cost optimization does not mean spending as little as possible. The cheapest option can weaken other pillars such as reliability.
+> **Trap:** Cost optimization is about delivering business value at the lowest price point, not simply spending as little as possible.

@@ -84,7 +84,7 @@ cards:
       - iscsi
       - not-objects
   - id: storage-gateway-013
-    q: "A company plans to move a large backup archive to virtual tapes on an AWS Tape Gateway. Which gateway limit should it check when sizing the design?"
+    q: "For Tape Gateway in AWS Storage Gateway, what is the size range per virtual tape and the maximum tape count and total tape capacity per gateway?"
     a: "One gateway holds at most 1,500 virtual tapes and 1 PiB in total, so a larger archive needs more gateways. Each tape is 100 GiB to 15 TiB."
     facts: [tape-limits]
 diagrams:

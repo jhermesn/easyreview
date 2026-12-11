@@ -46,7 +46,6 @@ An IAM role gives temporary permissions to whoever is allowed to assume it, such
 
 ### Exam cues
 
-- If the question says a role session makes an AWS request, think policy evaluation, because applicable policies determine whether the request is allowed.
 - If the question says issue temporary AWS security credentials, think AWS STS, because it provides credentials with a limited lifetime.
 - If the question says give an AWS service or app permissions without stored keys, think an IAM role.
 - If the question says employees sign in with a corporate directory, think federation.

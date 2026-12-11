@@ -75,9 +75,9 @@ Some VPC traffic never shows up in Flow Logs, and a few security group behaviors
 - If the question says flow logs show no records between a PrivateLink endpoint and a Network Load Balancer, think a documented exclusion, because that traffic is not logged.
 - If the question says which requester-managed interfaces can be mirrored, think RDS or ElastiCache, because only those are supported.
 - If the question says where mirrored traffic appears in flow logs, think the mirror target, because the source side is omitted.
-- If the question says logs are missing router address or Amazon DNS traffic, think excluded traffic, but a custom DNS server is logged.
-- If the question says add or remove inbound security group rules by API, think the Authorize and Revoke ingress operations.
-- If the question says a public Application Load Balancer risks connection tracking exhaustion, think security group rules that allow untracked connections.
+- If the question says logs are missing router address or Amazon DNS traffic, think excluded traffic, because Flow Logs omit the reserved router address and Amazon DNS traffic but log custom DNS traffic.
+- If the question says add or remove inbound security group rules by API, think `AuthorizeSecurityGroupIngress` and `RevokeSecurityGroupIngress`, because they add and remove inbound rules, respectively.
+- If the question says a public Application Load Balancer risks connection tracking exhaustion, think security group rules that allow untracked connections, because they help avoid exhausting the tracking table during high-volume traffic.
 - If the question says a removed rule must cut a connection right away, think an untracked flow, because it stops immediately.
 
 ### Remember

@@ -81,9 +81,10 @@ cards:
     a: "Control findings come from CSPM security checks; integrations provide other findings."
     facts: [finding-origin]
   - id: security-hub-010
-    q: "A company must evaluate its AWS accounts against compliance frameworks such as CIS, PCI DSS, and NIST in one place. How does AWS Security Hub CSPM support this?"
-    a: "Security Hub CSPM provides security standards, including AWS Foundational Security Best Practices and standards based on CIS, PCI DSS, and NIST, that group security controls to evaluate resources."
-    facts: [cspm-purpose, standards]
+    q: "Does AWS Security Hub CSPM backfill findings generated before it was enabled?"
+    a: "No. It collects only findings generated after enablement."
+    trap: true
+    facts: [post-enable]
   - id: security-hub-011
     q: "A team wants AWS Config rule evaluations included in AWS Security Hub CSPM findings. Which integration should it activate?"
     a: "The AWS Config integration sends managed and custom rule evaluations as CSPM findings through EventBridge."

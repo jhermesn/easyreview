@@ -138,9 +138,9 @@ cards:
     a: "An Aurora cluster with an **Aurora Replica in another AZ**. The replica serves reads and is the failover target, and the cluster volume already keeps copies in three AZs."
     facts: [aurora-replicas, aurora-storage]
   - id: reference-architectures-006
-    q: A read-heavy three-tier web application on Amazon Aurora needs more read capacity without duplicating storage across instances. How can Aurora scale reads?
-    a: "Add **Aurora Replicas** (up to 15) across Availability Zones.\nThey share the same cluster volume, serve read traffic, and provide failover targets."
-    facts: [aurora-replicas, aurora-storage]
+    q: "Which Route 53 record type can point a zone apex at a CloudFront distribution?"
+    a: "An alias record. A CNAME cannot be used at the zone apex."
+    facts: [alias-apex]
   - id: reference-architectures-007
     q: Users of an Auto Scaling web tier are logged out whenever an instance is terminated. Which change fits a highly available three-tier design?
     a: "Move session state to a shared store such as **ElastiCache** (or DynamoDB), so any instance can serve any user."
@@ -158,9 +158,9 @@ cards:
     a: "**AWS Certificate Manager (ACM)**: it issues and renews certificates and deploys them to integrated services such as CloudFront and Elastic Load Balancing."
     facts: [acm, acm-integrated]
   - id: reference-architectures-071
-    q: "During an Availability Zone outage, an EC2 Auto Scaling group behind an Application Load Balancer loses half its instances. How does Auto Scaling restore capacity?"
-    a: "EC2 Auto Scaling marks the unreachable instances unhealthy, replaces them, and launches new instances in the surviving Availability Zones."
-    facts: [asg-multi-az]
+    q: "How can a team encrypt an existing unencrypted Amazon RDS DB instance with a customer managed AWS KMS key?"
+    a: "Copy a manual snapshot with encryption enabled and the chosen key, then restore it; or use a blue/green deployment with an encrypted green environment."
+    facts: [rds-kms, rds-encrypt-existing]
   - id: reference-architectures-072
     q: "An Auto Scaling group behind an ALB should keep average CPU near 50 percent as traffic changes, without hand-built alarms. Which scaling policy fits?"
     a: "A **target tracking** policy on average CPU with a target of 50. It adjusts capacity and manages its own CloudWatch alarms."

@@ -168,12 +168,12 @@ EC2 Auto Scaling combines health signal selection, Availability Zone distributio
 ### Exam cues
 
 - If the question says an Auto Scaling group needs Spot and On-Demand instances across multiple instance types, think a launch template with an AMI, because mixed purchase options and multiple instance types require a launch template while instance types can be set on the group.
-- If the question says an Availability Zone becomes unavailable under balanced best effort, think launches in other enabled zones followed by rebalancing when the zone recovers, and add more instance types or zones if capacity shortages block launches.
+- If the question says an Availability Zone becomes unavailable under balanced best effort, think launches in other enabled zones followed by rebalancing, because the group can use available zones and restore balance after recovery.
 - If the question says the group must preserve Availability Zone balance even when launches fail in one zone, think balanced only, because it keeps retrying the affected zone instead of launching elsewhere.
 - If the question says `OldestInstance` removed a newer instance in a crowded zone, think Availability Zone balance, because zone balance takes priority over the termination policy.
 - If the question says scale-in on a mixed Spot and On-Demand group leaves Availability Zones briefly uneven, think purchase-option allocation first, because mixed groups match Spot and On-Demand allocation before balancing zones and applying the termination policy.
 - If the question says scale-in should remove idle workers based on application state, think a Lambda custom termination policy, because it evaluates suggested instances and returns IDs ready for termination.
-- If the question says scale-in must phase out instances from an older launch template or launch configuration first, think `OldestLaunchTemplate` or `OldestLaunchConfiguration`.
+- If the question says scale-in must phase out instances from an older launch template or launch configuration first, think `OldestLaunchTemplate` or `OldestLaunchConfiguration`, because these policies prioritize instances using noncurrent templates or configurations.
 
 ### Remember
 

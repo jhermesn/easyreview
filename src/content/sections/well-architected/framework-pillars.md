@@ -65,8 +65,8 @@ The AWS Well-Architected Framework is AWS's set of best practices for cloud arch
 
 1. Pick a workload: a set of components that together deliver business value.
 2. Review it against each pillar's questions and best practices.
-3. Fix the risks the review finds, starting with the highest.
-4. Repeat as the workload changes; the framework treats architecture as something that evolves.
+3. Evaluate the workload against the pillar best practices.
+4. Continue tracking the workload against those best practices.
 
 | Pillar | Focus |
 |---|---|

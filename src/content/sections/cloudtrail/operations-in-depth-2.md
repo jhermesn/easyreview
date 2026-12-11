@@ -1,5 +1,5 @@
 ---
-title: Investigation and delivery details
+title: Session correlation, delivery status, and digest verification
 level: professional
 order: 100
 facts:

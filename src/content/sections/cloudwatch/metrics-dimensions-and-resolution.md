@@ -92,8 +92,8 @@ cards:
       - high-resolution-publish
       - high-resolution-alarms
   - id: cloudwatch-003
-    q: If an application publishes custom CloudWatch metrics in us-east-1, where are those metrics stored and available?
-    a: In us-east-1 only. Traditional CloudWatch metrics belong to the Region where they are created.
+    q: Which AWS Region owns a traditional custom Amazon CloudWatch metric published in us-east-1?
+    a: us-east-1. Traditional CloudWatch metrics belong to the Region where they are created.
     facts:
       - metric-region
   - id: cloudwatch-004

@@ -179,13 +179,13 @@ cards:
     a: "Remove the unwanted public key from authorized_keys before creating the AMI. The image can carry that key into new instances."
     facts: [ami-inherited-ssh-key]
 ---
-Three EC2 features that change how an instance starts and how you reach it: hibernation keeps memory across a stop, user data configures the first boot, and Instance Connect replaces long-lived SSH keys.
+Three EC2 features help manage instance state and access: hibernation keeps memory across a stop, user data can be changed on a stopped EBS-backed instance, and Instance Connect uses temporary SSH keys.
 
 ### How it works
 
 1. Hibernation: enable it at launch; on hibernate, the OS writes RAM to the encrypted EBS root volume and the instance stops.
 2. On start, the root volume is restored, RAM reloads and processes continue where they were.
-3. User data: on Linux, shell scripts and cloud-init directives automate setup; scripts run as root on first boot by default. Configure repeated execution for later restarts. Windows uses launch agents to handle scripts.
+3. User data: keep it within 16 KB before base64 encoding. Stop an EBS-backed instance to change its user data.
 4. Instance Connect: an IAM-authorized API call pushes a temporary public key; you SSH in within 60 seconds. When using a key pair created in the EC2 console, save its private key at creation.
 5. Set metadata options to require IMDSv2 tokens or disable the metadata service entirely.
 6. Before requiring IMDSv2, use CloudWatch's `MetadataNoToken` metric to find remaining IMDSv1 calls. Launch settings override account defaults, which override AMI settings. Use IAM policies or service control policies to enforce IMDSv2 for launches and prevent re-enabling IMDSv1.
@@ -208,14 +208,14 @@ Three EC2 features that change how an instance starts and how you reach it: hibe
 - If the question says code on an EC2 instance lost its role credentials after IMDS was turned off, think instance metadata, because the SDKs and CLI read role credentials from it.
 - If the question says an EC2 application needs its own addresses, think instance metadata, because it exposes local and assigned public IPv4 addresses.
 - If the question says long warm-up time and instances stopped on a schedule, think hibernation.
-- If the question says install software at launch, think user data; for fixed, slow installs, bake them into a golden AMI.
+- If the question says change user data on an EBS-backed EC2 instance, think stop the instance, because its user data can be edited while it is stopped.
 - If the question says SSH with IAM control and no shared keys, think EC2 Instance Connect (or Session Manager with no open port).
 
 ### Remember
 
 - EC2 Serial Console access is disabled by default and requires account enablement plus IAM permissions.
 - Hibernation: enable at launch, encrypted EBS root, Linux RAM under 150 GiB.
-- User data: 16 KB; Linux scripts run as root, first boot only by default, with repeated execution configurable.
+- User data is limited to 16 KB before base64 encoding; stop an EBS-backed instance to change it.
 - Instance Connect key lives 60 seconds in instance metadata.
 - Metadata defaults can require IMDSv2; launch settings take precedence over account and AMI defaults.
 

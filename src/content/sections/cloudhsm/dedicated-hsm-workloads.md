@@ -134,8 +134,8 @@ cards:
     a: "AWS CloudHSM in FIPS mode.\nIf you do not need to operate dedicated HSMs, AWS KMS provides managed encryption keys."
     facts: [fips-level, control, kms-choice]
   - id: cloudhsm-017
-    q: "Web servers must offload SSL/TLS private-key cryptographic operations while keeping their private keys in a dedicated HSM. How can AWS CloudHSM help?"
-    a: "Use AWS CloudHSM to offload SSL/TLS private-key work while keeping those private keys stored in the HSM cluster."
+    q: "Which AWS service lets web servers offload SSL/TLS private-key operations while keeping the keys in a dedicated HSM?"
+    a: "AWS CloudHSM."
     facts: [ssl-offload]
   - id: cloudhsm-018
     q: "A company operates an issuing certificate authority and needs dedicated HSM storage for its certificate-signing private key. How can AWS CloudHSM help?"

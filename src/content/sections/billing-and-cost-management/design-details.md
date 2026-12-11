@@ -1,5 +1,5 @@
 ---
-title: Cost planning details
+title: Cost Optimization Hub, history windows, and S3 Transfer Acceleration
 level: associate
 order: 110
 facts:

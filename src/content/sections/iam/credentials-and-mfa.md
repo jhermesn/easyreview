@@ -50,7 +50,7 @@ facts:
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html#admin-deactivate-access-key
 cards:
   - id: iam-127
-    q: "How does a hardware TOTP token differ from a FIDO security key for AWS MFA?"
+    q: "How does a user physically authenticate with a hardware TOTP token versus a FIDO security key for AWS MFA?"
     a: "A hardware TOTP token displays a six-digit code on a separate device, while a FIDO security key is a physical device that plugs into your computer."
     facts: [mfa-devices]
   - id: iam-128

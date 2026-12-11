@@ -58,10 +58,9 @@ cards:
     a: "DynamoDB global tables. AWS replicates the table across Regions, and every replica serves reads and writes."
     facts: [global-tables]
   - id: dynamodb-072
-    q: Does a team need to provision and patch database servers to run Amazon DynamoDB?
-    a: No. Amazon DynamoDB is a serverless, fully managed NoSQL database.
-    trap: true
-    facts: [nosql]
+    q: What is the maximum size of an Amazon DynamoDB item, including its attribute names and values?
+    a: 400 KB.
+    facts: [size]
   - id: dynamodb-073
     q: Can Amazon DynamoDB store JSON documents?
     a: Yes. DynamoDB supports document types such as maps for JSON documents.

@@ -60,10 +60,10 @@ cards:
     trap: true
     facts: [key-charges]
   - id: kms-077
-    q: "Does Amazon S3 charge an extra fee or add performance overhead when it applies default SSE-S3 encryption to new object uploads?"
-    a: "No. Since January 5, 2023, Amazon S3 encrypts all new object uploads with SSE-S3 (AES-256) at no additional cost and with no performance impact."
+    q: "Can an AWS managed KMS key for Amazon Redshift be used directly for an unrelated application?"
+    a: "No. An AWS managed key can be used only through its associated AWS service."
     trap: true
-    facts: [s3-default]
+    facts: [managed-service-scope]
 revised:
   - date: 2026-12-03
     note: New EFS file systems are encrypted by default since September 4, 2026, and existing unencrypted systems must be replicated to add encryption.

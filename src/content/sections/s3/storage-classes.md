@@ -129,8 +129,8 @@ cards:
     a: "The selected retrieval tier, such as Standard or Bulk."
     facts: [deep-retrieval-cost]
   - id: s3-212
-    q: "Which three factors determine Amazon S3 storage charges?"
-    a: "Object size, how long the object is stored, and the storage class."
+    q: "Besides object size and storage time, which object setting affects Amazon S3 storage charges?"
+    a: "The storage class."
     facts: [storage-billing]
 ---
 Amazon S3 storage classes trade access speed and frequency for price. All are designed for the same 11 nines of durability; they differ in availability, retrieval time, retrieval fees and minimum storage duration.
