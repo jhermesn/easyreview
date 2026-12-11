@@ -56,18 +56,9 @@ facts:
   - id: service-encryption-key
     text: "For data encryption through an AWS service integrated with KMS, select a symmetric encryption KMS key; those integrations do not support asymmetric KMS keys."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html#symmetric-asymmetric
-  - id: data-key-caching
-    text: "The AWS Encryption SDK normally creates a new data key for each encryption operation. Optional data key caching reuses keys to reduce KMS requests, latency, and cost; use it only when the benefit justifies the security cost of reuse."
-    source: https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/data-key-caching.html
-  - id: signature-verification
-    text: "A KMS asymmetric digital signature uses the private key; the matching public key and signing algorithm let a verifier check message integrity and authenticity in KMS or outside it."
-    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_Verify.html
   - id: shared-request-quota
     text: "The symmetric cryptographic request quota covers applicable operations across keys within one AWS account and Region; adding keys there does not create separate request quotas."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/requests-per-second.html#rps-shared-limit
-  - id: sdk-wrapping-keys
-    text: "The AWS Encryption SDK can wrap data keys with KMS keys or other supported wrapping keys, including raw AES-GCM and RSA keys; AWS KMS is not required."
-    source: https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/concepts.html#master-key
 diagrams:
   - id: kms-envelope-encryption
     title: Encrypt locally and retain only the encrypted data key
@@ -213,24 +204,11 @@ cards:
     q: "An application stores data in an AWS service integrated with AWS KMS for encryption at rest. Should it choose a symmetric or asymmetric KMS key?"
     a: "A symmetric encryption KMS key. AWS service integrations for data encryption do not support asymmetric KMS keys."
     facts: [service-encryption-key]
-  - id: kms-066
-    q: "An AWS Encryption SDK application is limited by frequent AWS KMS data-key requests. Which optional design can reduce those calls, and what security tradeoff does it introduce?"
-    a: "Data key caching. It can reduce KMS calls, latency, and cost, but reuses data keys, so bound reuse with cache security thresholds."
-    facts: [data-key-caching]
-  - id: kms-070
-    q: "A software distributor signs releases with an asymmetric AWS KMS key. How can customers check authenticity and detect modified releases without calling KMS?"
-    a: "Verify the signature with the downloaded public key and matching signing algorithm. KMS signs with the private key; public-key verification checks authenticity and integrity."
-    facts: [signature-verification]
   - id: kms-071
     q: "An application hits an AWS KMS symmetric cryptographic request quota. Will distributing its calls across more symmetric KMS keys in the same account and Region remove the bottleneck?"
     a: "No. Applicable symmetric cryptographic operations share the account-and-Region quota across keys. Reduce request volume or request a quota increase."
     trap: true
     facts: [shared-request-quota]
-  - id: kms-072
-    q: "An application needs AWS Encryption SDK client-side encryption while retaining wrapping keys outside AWS KMS. Is a KMS key mandatory?"
-    a: "No. The SDK supports other wrapping keys, including raw AES-GCM and RSA keys. The application must protect and manage those keys."
-    trap: true
-    facts: [sdk-wrapping-keys]
 ---
 Envelope encryption protects data with a data key and protects that data key with a KMS key. A data key is a symmetric key, one secret used for both encryption and decryption. The file stays in the application; KMS protects the smaller key.
 

@@ -34,10 +34,6 @@ facts:
   - id: custom-name
     text: A resource with a custom name cannot be replaced unless a new name is supplied.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-name.html
-  - id: metadata-update
-    text: If policy, condition, or output-only changes produce No updates to perform, adding or
-      modifying a resource Metadata attribute can trigger the update.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html#troubleshooting-errors-no-updates-to-perform
   - id: nested-preview
     text: IncludeNestedStacks true creates change sets for the full nested hierarchy; execute or delete
       them through the root change set.
@@ -186,14 +182,6 @@ cards:
     trap: true
     facts:
       - custom-name
-  - id: cloudformation-044
-    q: CloudFormation reports No updates to perform after only policy, condition, or output changes. How
-      can the team apply those changes?
-    a: Add or modify a Metadata attribute on a resource in the same update. CloudFormation may not
-      recognize those changes alone as an update.
-    trap: true
-    facts:
-      - metadata-update
   - id: cloudformation-077
     q: A CloudFormation root stack contains several nested stacks. How can a reviewer preview the entire
       update hierarchy?

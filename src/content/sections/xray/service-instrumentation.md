@@ -18,10 +18,6 @@ facts:
   - id: udp
     text: The X-Ray daemon receives raw segment data on UDP port 2000 and relays it to the X-Ray API.
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon.html
-  - id: not-otel
-    text: OpenTelemetry collectors and the CloudWatch agent are alternatives to the X-Ray daemon; they
-      have their own configured trace receivers.
-    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html#xray-Daemon-migration
   - id: managed-daemon
     text: Lambda runs the X-Ray daemon for sampled invocations.
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon.html
@@ -50,13 +46,6 @@ facts:
   - id: ecs
     text: An ECS application can run an X-Ray daemon container alongside the application and authorize
       trace uploads through the task role.
-    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ecs.html
-  - id: bridge
-    text: For the documented ECS bridge setup, link the app to the daemon and set
-      AWS_XRAY_DAEMON_ADDRESS to its address.
-    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ecs.html
-  - id: awsvpc
-    text: The documented ECS awsvpc setup omits the bridge link, hostPort, and AWS_XRAY_DAEMON_ADDRESS.
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ecs.html
   - id: api
     text: API Gateway supports X-Ray for REST APIs; enable tracing on the stage and redeploy the API.
@@ -166,29 +155,12 @@ cards:
       - managed-daemon
       - beanstalk
       - daemon-upload
-  - id: xray-018
-    q: An ECS team uses the X-Ray daemon in bridge mode. How does its configuration differ from the
-      documented awsvpc example?
-    a: Bridge mode uses a container link and AWS_XRAY_DAEMON_ADDRESS. The awsvpc example omits that
-      link, address variable, and hostPort. The task role authorizes trace uploads.
-    facts:
-      - bridge
-      - awsvpc
-      - ecs
   - id: xray-019
     q: "A Lambda function forwards trace context but does not automatically send sampled traces to AWS X-Ray. What tracing mode should the team configure?"
     a: "Enable Active tracing. The default PassThrough mode forwards context without automatically sending traces."
     facts:
       - active
       - pass
-  - id: xray-031
-    q: Must an OpenTelemetry collector use the X-Ray daemon UDP 2000 protocol?
-    a: No. UDP 2000 describes the X-Ray daemon receiver. An OpenTelemetry collector uses its configured
-      receivers; choose a matching exporter and collection path.
-    facts:
-      - udp
-      - not-otel
-    trap: true
 ---
 Instrumentation records application work so X-Ray can connect and analyze it. It includes tracing libraries and configuration for incoming requests and outgoing calls. A collector or agent receives those records and forwards them to the tracing service.
 

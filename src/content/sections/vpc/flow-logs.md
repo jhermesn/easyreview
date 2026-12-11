@@ -43,9 +43,6 @@ facts:
   - id: cwl-insights-flow-query
     text: CloudWatch Logs Insights discovers VPC flow log fields such as srcAddr, dstAddr, action and bytes on its own, so queries can filter and aggregate on them.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData-discoverable-fields.html#CWL_AnalyzeLogData-discoverable-fields
-  - id: mirror-non-vpc-filter
-    text: "A Traffic Mirroring filter can isolate non-VPC traffic by rejecting egress packets destined for the local VPC CIDR and ingress packets sourced from it, then accepting remaining traffic."
-    source: https://docs.aws.amazon.com/vpc/latest/mirroring/Traffic_Mirroring_Scenarios.html#tm-example-non-vpc
   - id: flow-delivery-role
     text: "Publishing VPC Flow Logs to CloudWatch Logs requires an IAM role in the flow log owner's account with permission to publish to the log group and a trust policy that allows the flow logs service to assume it."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-iam-role.html
@@ -93,10 +90,6 @@ cards:
     q: "How can a team aggregate VPC Flow Logs stored in CloudWatch Logs by source IP, destination IP, and time window?"
     a: "Run a **CloudWatch Logs Insights** query against the flow log group."
     facts: [cwl-insights-flow-query]
-  - id: vpc-125
-    q: "How should a VPC Traffic Mirroring filter capture only traffic entering from or leaving to outside the local VPC?"
-    a: "Reject egress to the local VPC CIDR and ingress from the local VPC CIDR in lower-numbered rules, then accept all other traffic."
-    facts: [mirror-non-vpc-filter]
   - id: vpc-151
     q: "Amazon VPC Flow Logs cannot publish to a CloudWatch Logs group. Which IAM role requirements should the team check?"
     a: "Check a role in the flow log owner's account with log-publishing permissions and a trust policy allowing the flow logs service to assume it."

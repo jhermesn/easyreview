@@ -44,10 +44,6 @@ facts:
   - id: ssm-existing
     text: UsePreviousValue on an SSM parameter type preserves the key, not its previously resolved value.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-parameter-types.html#cloudformation-supplied-parameter-types
-  - id: ssm-change-set
-    text: SSM parameter types resolve at change set creation; executing that change set uses those
-      resolved values.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-parameter-types.html#cloudformation-supplied-parameter-types
   - id: public-ami
     text: AWS public Parameter Store parameters can supply current AMI IDs without a Region-to-AMI
       mapping.
@@ -125,14 +121,6 @@ cards:
     a: Fn::Cidr. It returns a list of smaller CIDR blocks and accepts a count from 1 to 256.
     facts:
       - cidr
-  - id: cloudformation-069
-    q: A Parameter Store AMI value changes after a CloudFormation change set is created. Which value
-      does execution use?
-    a: The value resolved when the change set was created. Create a new change set to resolve a later
-      value.
-    trap: true
-    facts:
-      - ssm-change-set
   - id: cloudformation-136
     q: A CloudFormation template needs a new Parameter Store parameter, while another template reads an existing AMI parameter. Which features serve each need?
     a: Use an AWS::SSM::Parameter resource to create the parameter. Use AWS::SSM::Parameter::Value<AWS::EC2::Image::Id> to read an existing AMI value.

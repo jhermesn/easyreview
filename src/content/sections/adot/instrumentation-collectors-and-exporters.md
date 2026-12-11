@@ -24,19 +24,6 @@ facts:
     text: An OpenTelemetry Collector receives, processes, and exports telemetry from applications and
       other sources.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPSimplesetup.html#CloudWatch-OTLPSimplesetup
-  - id: collector-processing
-    text: A collector can batch, filter, add or remove attributes, and sample telemetry before export.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPSimplesetup.html#CloudWatch-OTLPSimplesetup
-  - id: otlp-receiver
-    text: An OTLP receiver accepts telemetry from applications using OpenTelemetry SDKs.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPSimplesetup.html#CloudWatch-OTLPSupportedReceivers
-  - id: prometheus-receiver
-    text: A Prometheus receiver scrapes metrics from Prometheus-compatible endpoints.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPSimplesetup.html#CloudWatch-OTLPSupportedReceivers
-  - id: collector-service-pipelines
-    text: Collector configuration wires receivers, processors, and exporters under service.pipelines and
-      activates extensions under service.extensions.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPSimplesetup.html#CloudWatch-OTLPSimplesetupConfigureCollector
   - id: multiple-destinations
     text: ADOT can send telemetry to AWS monitoring destinations including X-Ray, CloudWatch, and Amazon
       Managed Service for Prometheus.
@@ -74,25 +61,6 @@ facts:
     text: AWS-managed ADOT Lambda layers package OpenTelemetry with Lambda and X-Ray configuration and
       can automatically instrument supported functions.
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-services-adot.html#xray-services-adot-intro
-  - id: direct-export
-    text: Supported ADOT SDKs can export telemetry directly to AWS OTLP endpoints without a collector.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-UsingADOT.html#CloudWatch-OTLP-UsingADOT
-  - id: direct-transaction
-    text: Sending spans to the X-Ray OTLP endpoint requires Transaction Search to be enabled.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-UsingADOT.html#CloudWatch-OTLP-UsingADOT-Prerequisite
-  - id: direct-endpoint
-    text: The X-Ray OTLP traces endpoint is https://xray.<region>.amazonaws.com/v1/traces.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.html#CloudWatch-TracesEndpoint
-  - id: direct-protocol
-    text: AWS OTLP endpoints support HTTP, not gRPC.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.html#CloudWatch-LimitsandRestrictions
-  - id: direct-role
-    text: The documented ADOT SDK trace export setup grants AWSXrayWriteOnlyPolicy to the application
-      role.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-UsingADOT.html#setup-iam-permissions-role
-  - id: direct-credentials
-    text: ADOT SDKs discover export credentials through AWS SDK credential providers.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-UsingADOT.html#configure-credentials-providers
   - id: java-direct-version
     text: The documented collectorless Java export configuration requires ADOT Java Agent 2.11.2 or
       later.
@@ -221,17 +189,6 @@ cards:
       - collector-role
       - multiple-destinations
       - prometheus-export
-  - id: adot-002
-    q: Can an application use ADOT to send traces to X-Ray without a collector?
-    a: Yes. Use a supported ADOT SDK and the X-Ray OTLP traces endpoint. Enable Transaction Search and
-      configure the documented export permissions, credentials, and HTTP protocol.
-    facts:
-      - direct-export
-      - direct-endpoint
-      - direct-transaction
-      - direct-role
-      - direct-credentials
-      - direct-protocol
   - id: adot-003
     q: Does deploying an ADOT collector automatically instrument an ECS application?
     a: No. The application must generate traces through instrumentation. The sidecar receives and
@@ -256,30 +213,6 @@ cards:
     facts:
       - ecs-sidecar
       - ecs-task-role
-  - id: adot-006
-    q: A supported ADOT SDK sends traces directly to the X-Ray OTLP endpoint, but Transaction Search is
-      disabled. What prerequisite is missing?
-    a: Enable Transaction Search before sending spans to the X-Ray OTLP endpoint. Collectorless export
-      still requires this setting.
-    facts:
-      - direct-export
-      - direct-transaction
-  - id: adot-007
-    q: What is the ADOT collector processing sequence?
-    a: Receiver, processors, exporter. Receivers accept or scrape telemetry; processors can batch,
-      filter, or sample it; exporters send it to monitoring destinations.
-    facts:
-      - collector-role
-      - otlp-receiver
-      - prometheus-receiver
-      - collector-processing
-      - prometheus-export
-  - id: adot-008
-    q: "An ADOT collector receives application traces, but its X-Ray exporter is not referenced in the trace pipeline. What should the team change?"
-    a: "Connect the receiver, processors, and exporter in the collector service.pipelines configuration."
-    facts:
-      - collector-service-pipelines
-      - collector-role
   - id: adot-009
     q: "A Lambda team wants supported automatic instrumentation for X-Ray traces using ADOT. What can it configure?"
     a: "Use an AWS-managed ADOT Lambda layer that packages OpenTelemetry with Lambda and X-Ray configuration."

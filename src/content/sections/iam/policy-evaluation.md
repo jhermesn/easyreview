@@ -63,9 +63,6 @@ facts:
     text: A Deny using aws:RequestedRegion can restrict endpoint Regions; NotAction exempts listed global-service
       actions from that deny.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html#reference_policies_examples_aws_deny-requested-region
-  - id: notaction-no-grant
-    text: A Deny statement with NotAction does not grant the excluded actions.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html#reference_policies_examples_aws_deny-requested-region
   - id: launch-ami
     text: ec2:RunInstances supports resource permissions on image ARNs and conditions such as ec2:Owner to
       restrict AMI selection.
@@ -151,13 +148,6 @@ cards:
     a: DateGreaterThan and DateLessThan on aws:CurrentTime.
     facts:
       - date-window
-  - id: iam-035
-    q: A Region deny policy blocks IAM administration through its global endpoint. What should the author review?
-    a: Use NotAction exceptions for the required global-service actions in the aws:RequestedRegion deny. Separate
-      policies must still allow those actions.
-    facts:
-      - region-deny
-      - notaction-no-grant
   - id: iam-036
     q: A team permits EC2 launches but wants to restrict the machine images developers use. What IAM mechanism
       applies?

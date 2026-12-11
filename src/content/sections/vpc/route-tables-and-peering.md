@@ -93,12 +93,6 @@ facts:
   - id: private-ipv6
     text: "Amazon VPC supports private IPv6 ranges as well as public IPv6 addresses. AWS does not advertise private IPv6 ranges to the internet and does not permit advertising them there."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html#vpc-ipv6-addresses-private
-  - id: gateway-ingress-inspection
-    text: "A route table associated with an internet gateway or virtual private gateway can direct incoming traffic for a VPC subnet to a security appliance network interface."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html#appliance-routing-configuration
-  - id: local-route-replacement
-    text: "A VPC local route can target an appliance network interface instead of local routing; its target can later be restored to local."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/replace-local-route-target.html
   - id: nat-hybrid-ingress
     text: "Site-to-Site VPN and Direct Connect traffic can reach a NAT gateway through a transit gateway, but cannot reach it through a virtual private gateway or VPC peering."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html
@@ -199,14 +193,6 @@ cards:
     q: "Must an Amazon VPC use publicly advertised IPv6 ranges when its IPv6 workloads need only private connectivity?"
     a: "No. Use private IPv6 ranges, which AWS does not advertise and does not allow to be advertised to the internet."
     facts: [private-ipv6]
-  - id: vpc-139
-    q: "How can an Amazon VPC inspect traffic arriving through its internet gateway before the traffic reaches an application subnet?"
-    a: "Associate a gateway route table with the internet gateway and route the application subnet's incoming traffic to the inspection appliance network interface."
-    facts: [gateway-ingress-inspection]
-  - id: vpc-140
-    q: "An Amazon VPC must send traffic covered by its local route through an appliance. Can the team replace the local route target and restore normal routing later?"
-    a: "Yes. Replace the target with the appliance network interface, then restore the target to `local` when needed."
-    facts: [local-route-replacement]
   - id: vpc-141
     q: "On-premises clients connected by AWS Site-to-Site VPN must reach an Amazon VPC NAT gateway. Which transit connection supports this path?"
     a: "A transit gateway. A virtual private gateway and VPC peering cannot provide this inbound path to the NAT gateway."

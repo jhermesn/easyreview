@@ -10,13 +10,6 @@ facts:
     text: Federation lets externally authenticated identities access AWS through roles without creating an IAM
       user for each identity.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html#id_roles_providers_saml
-  - id: saml-flow
-    text: A SAML identity provider authenticates a user and issues an assertion; AssumeRoleWithSAML exchanges it
-      for temporary role credentials.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html#CreatingSAML-configuring
-  - id: saml-no-aws-keys
-    text: AssumeRoleWithSAML does not require AWS credentials to authenticate the call.
-    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html#API_AssumeRoleWithSAML
   - id: oidc-flow
     text: OIDC federation exchanges an identity-provider token for temporary role credentials using
       AssumeRoleWithWebIdentity.
@@ -32,13 +25,6 @@ facts:
     text: IAM rejects creation or update of a GitHub trust policy if token.actions.githubusercontent.com:sub is
       absent, null, or solely a wildcard.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html#idp_oidc_Create_GitHub
-  - id: federation-broker
-    text: GetFederationToken supports a custom broker using an IAM user long-term credentials.
-    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetFederationToken.html#API_GetFederationToken
-  - id: sessiontoken-user
-    text: GetSessionToken returns credentials based on the calling user permissions and can include MFA
-      authentication information.
-    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html#API_GetSessionToken
   - id: cognito-credentials
     text: Cognito identity pools issue temporary AWS credentials for authenticated or guest application users with
       access defined by IAM roles.
@@ -60,27 +46,11 @@ facts:
   - id: saml-duration
     text: "AssumeRoleWithSAML defaults to a one-hour session; a requested duration starts at 15 minutes and is bounded by the role maximum and the assertion session limit."
     source: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html#API_AssumeRoleWithSAML_RequestParameters
-  - id: saml-console-entry
-    text: "For SAML console federation, the browser posts the identity provider assertion to the AWS sign-in endpoint, which obtains temporary role credentials and redirects the browser through a console sign-in URL."
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html#enable-console-saml-overview
 cards:
   - id: iam-134
     q: "How can Microsoft Active Directory Federation Services provide federated AWS access?"
     a: "Use AD FS as a SAML 2.0 identity provider."
     facts: [adfs-saml]
-  - id: iam-015
-    q: Which STS operation fits a SAML assertion, an OIDC token, a custom IAM-user broker, or an IAM user needing
-      MFA credentials?
-    a: "SAML: AssumeRoleWithSAML. OIDC: AssumeRoleWithWebIdentity. Custom IAM-user broker: GetFederationToken.
-      User MFA credentials: GetSessionToken. The SAML and OIDC calls authenticate with provider evidence
-      without AWS access keys."
-    facts:
-      - saml-flow
-      - saml-no-aws-keys
-      - oidc-flow
-      - oidc-no-aws-keys
-      - federation-broker
-      - sessiontoken-user
   - id: iam-016
     q: A GitHub Actions job needs AWS access without stored access keys and only from an approved repository
       branch. What should the team configure?
@@ -106,10 +76,6 @@ cards:
     q: "An on-premises LDAP directory does not support SAML, and users must still get access to AWS without IAM users. What pattern fits?"
     a: "A custom identity broker that authenticates users against LDAP and requests short-lived credentials from AWS STS for them."
     facts: [identity-broker]
-  - id: iam-122
-    q: "Employees authenticate through a SAML identity provider and need the AWS Management Console. Which endpoint receives the assertion and opens their role session?"
-    a: "The AWS sign-in endpoint. It requests temporary role credentials for the user and redirects the browser to the console using a sign-in URL."
-    facts: [saml-console-entry]
 diagrams:
   - id: iam-federation-exchange
     title: Provider evidence becomes AWS role credentials

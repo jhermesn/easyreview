@@ -78,9 +78,6 @@ facts:
   - id: managed-instances
     text: "Lambda Managed Instances run Lambda functions on EC2 instances defined by a capacity provider with VPC configuration, use EC2 pricing options such as Savings Plans and Reserved Instances, and let one execution environment handle several invocations at once."
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html
-  - id: function-url-cors
-    text: "Lambda function URL CORS settings specify which browser origins, methods, and request headers may access the endpoint."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html#urls-cors
   - id: function-url-public-network
     text: "Lambda function URLs require a public internet access path and do not support AWS PrivateLink."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html
@@ -218,10 +215,6 @@ cards:
     q: "A steady, high-volume AWS Lambda workload should use EC2 Savings Plans and specialized instance types without managing servers. Which Lambda option fits, and how does its concurrency differ?"
     a: "Lambda Managed Instances. Functions run on EC2 instances from a capacity provider, and one execution environment can handle several invocations at once."
     facts: [managed-instances]
-  - id: lambda-091
-    q: "A browser application on another domain calls an AWS Lambda function URL using a custom request header. Which endpoint settings control the permitted origin and header?"
-    a: "Configure the function URL's CORS `AllowOrigins` and `AllowHeaders` settings, along with the required methods."
-    facts: [function-url-cors]
   - id: lambda-093
     q: "An application must call AWS Lambda through a private network endpoint with no public internet path. Can it use a Lambda function URL?"
     a: "No. Function URLs are public internet endpoints and do not support AWS PrivateLink."

@@ -52,10 +52,6 @@ facts:
   - id: rotation-status
     text: GetKeyRotationStatus reports automatic rotation settings and on-demand rotation in progress.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html#rotate-keys
-  - id: config-rule
-    text: The cmk-backing-key-rotation-enabled managed Config rule checks whether automatic rotation is enabled
-      and has no parameters.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/cmk-backing-key-rotation-enabled.html
   - id: flexible-date
     text: Custom automatic rotation periods and on-demand rotation were introduced in April 2024.
     source: https://aws.amazon.com/about-aws/whats-new/2024/04/aws-kms-automatic-key-rotation/
@@ -106,15 +102,6 @@ cards:
       - auto-eligible
       - old-material
       - rotation-id
-  - id: kms-022
-    q: A team requires a 180-day AWS KMS automatic rotation period. Can the managed Config rotation rule enforce
-      that age through a parameter?
-    a: No. Configure the eligible key period, then use a custom age check if needed.
-      `cmk-backing-key-rotation-enabled` has no parameters and checks enablement, not rotation age.
-    trap: true
-    facts:
-      - auto-range
-      - config-rule
   - id: kms-087
     q: "An application identifies its AWS KMS key by an alias during manual key replacement. What can the administrator change without rewriting the application, and where must the new target be?"
     a: "Repoint the alias to a compatible replacement key in the same account and Region. The alias is independent of its original key."

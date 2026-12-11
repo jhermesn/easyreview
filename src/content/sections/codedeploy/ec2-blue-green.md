@@ -177,14 +177,6 @@ cards:
     facts:
       - rollback-traffic
       - terminate
-  - id: codedeploy-051
-    q: A CodeDeploy EC2 blue/green deployment installed successfully but became Stopped without moving
-      users. Which setting explains this?
-    a: The manual traffic-rerouting wait expired. Choose whether to reroute traffic before that wait
-      runs out.
-    trap: true
-    facts:
-      - choose
   - id: codedeploy-052
     q: A team wants CodeDeploy to provision an EC2 blue/green replacement fleet from its current Auto
       Scaling group. Which option fits?

@@ -95,6 +95,7 @@
               "sections": [
                 "cloudtrail/basics",
                 "vpc/flow-logs",
+                "vpc/design-details",
                 "vpc/operations-in-depth-2",
                 "route53/public-dns-query-logging",
                 "s3/inventory-and-access-logging",
@@ -166,6 +167,7 @@
               "text": "Determine and configure appropriate log sources based on network design, threats, and attacks (for example, VPC Flow Logs, transit gateway flow logs, Amazon Route 53 Resolver logs).",
               "sections": [
                 "vpc/flow-logs",
+                "vpc/design-details",
                 "vpc/operations-in-depth-2",
                 "route53/operations-in-depth",
                 "route53/resolver-dns-firewall",
@@ -185,6 +187,7 @@
               "text": "Analyze the functionality, permissions, and configuration of resources (for example, Lambda function logging, Amazon API Gateway logging, health checks, Amazon CloudFront logging).",
               "sections": [
                 "lambda/execution-roles-and-resource-policies",
+                "lambda/design-details",
                 "lambda/operations-in-depth-2",
                 "api-gateway/integrations-and-monitoring",
                 "cloudfront/cache-behaviors-and-policies",
@@ -202,6 +205,7 @@
                 "cloudtrail/log-delivery-and-encryption",
                 "cloudtrail/operations-in-depth-2",
                 "vpc/flow-logs",
+                "vpc/design-details",
                 "vpc/operations-in-depth-2",
                 "config/recorders-and-configuration-history",
                 "cloudwatch/log-encryption-and-data-protection"
@@ -292,6 +296,7 @@
                 "ebs/snapshots-and-cross-az-recovery",
                 "s3/object-lock",
                 "vpc/flow-logs",
+                "vpc/design-details",
                 "vpc/operations-in-depth-2",
                 "reference-architectures/incident-response-and-forensics"
               ]
@@ -330,6 +335,7 @@
               "text": "Respond to affected resources by containing and eradicating threats, and recover resources (for example, by implementing network containment controls, restoring backups).",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details",
                 "vpc/operations-in-depth-2",
                 "incident-response/forensic-evidence-and-containment",
                 "backup/plans-vaults-and-recovery-points",
@@ -450,8 +456,10 @@
               "text": "Apply instance profiles, service roles, and execution roles appropriately to authorize compute workloads.",
               "sections": [
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-2",
                 "iam/passrole-and-service-linked-roles",
                 "lambda/execution-roles-and-resource-policies",
+                "lambda/design-details",
                 "lambda/operations-in-depth-2",
                 "ecs/task-and-execution-roles",
                 "eks/pod-identity",
@@ -535,6 +543,7 @@
               "text": "Design and troubleshoot appropriate network controls to permit or prevent network traffic as required (for example, security groups, network ACLs, AWS Network Firewall).",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details",
                 "vpc/operations-in-depth-2",
                 "vpc/security-basics",
                 "vpc/more-essentials",
@@ -583,6 +592,7 @@
                 "vpc/security-groups-and-network-acls",
                 "vpc/operations-in-depth-2",
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "network-firewall/firewall-endpoints-and-routing",
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "multi-account-strategy/account-boundaries-and-shared-services",
@@ -625,6 +635,7 @@
                 "iam/credentials-and-mfa",
                 "iam/design-details",
                 "iam/saml-and-oidc-federation",
+                "iam/design-details-2",
                 "iam/operations-in-depth-2",
                 "directory-service/basics",
                 "reference-architectures/secure-multi-account-access",
@@ -674,6 +685,7 @@
                 "iam/cross-account-roles-and-resource-policies",
                 "iam/external-id-and-mfa-conditions",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-2",
                 "iam/resource-policy-principal-edge-cases",
                 "reference-architectures/secure-multi-account-access",
                 "s3/public-access-and-object-ownership",
@@ -681,6 +693,7 @@
                 "efs/operations-in-depth",
                 "api-gateway/authentication-and-api-keys",
                 "lambda/invocation-and-retries",
+                "lambda/design-details",
                 "lambda/operations-in-depth-2"
               ]
             },
@@ -689,7 +702,8 @@
               "kind": "skill",
               "text": "Design attribute-based access control (ABAC) and role-based access control (RBAC) strategies (for example, by configuring resource access based on tags or attributes).",
               "sections": [
-                "iam/rbac-and-abac"
+                "iam/rbac-and-abac",
+                "iam/design-details-2"
               ]
             },
             {
@@ -699,6 +713,7 @@
               "sections": [
                 "iam/permissions-boundaries-and-session-policies",
                 "iam/policy-evaluation",
+                "iam/design-details-2",
                 "iam/users-groups-and-policies",
                 "iam/design-details",
                 "iam/more-essentials-2",
@@ -714,6 +729,7 @@
               "text": "Analyze authorization failures to determine causes or effects (for example, IAM Policy Simulator, IAM Access Analyzer).",
               "sections": [
                 "iam/policy-evaluation",
+                "iam/design-details-2",
                 "iam/more-essentials",
                 "iam/operations-in-depth-2",
                 "iam/access-analyzer"
@@ -792,11 +808,13 @@
                 "kms/more-essentials",
                 "kms/envelope-encryption-and-context",
                 "kms/key-policies-and-grants",
+                "kms/design-details",
                 "kms/custom-key-stores",
                 "kms/operations-in-depth-2",
                 "cloudhsm/basics",
                 "cloudhsm/dedicated-hsm-workloads",
                 "s3/encryption-and-bucket-keys",
+                "s3/design-details-3",
                 "ebs/encryption-and-regional-copies",
                 "ebs/operations-in-depth-2",
                 "rds/encryption-authentication-and-maintenance",
@@ -893,7 +911,8 @@
               "text": "Describe the differences between imported key material and AWS generated key material.",
               "sections": [
                 "kms/imported-key-material",
-                "kms/key-rotation"
+                "kms/key-rotation",
+                "kms/design-details"
               ]
             },
             {
@@ -915,6 +934,7 @@
                 "kms/operations-in-depth-2",
                 "kms/multi-region-keys",
                 "kms/key-rotation",
+                "kms/design-details",
                 "kms/key-disablement-and-deletion",
                 "private-ca/private-certificates-and-trust",
                 "acm/basics",
@@ -1019,6 +1039,7 @@
               "sections": [
                 "cloudformation/stack-tags",
                 "iam/rbac-and-abac",
+                "iam/design-details-2",
                 "service-catalog/template-constraints-and-tagoptions"
               ]
             },

@@ -41,14 +41,6 @@ facts:
   - id: alarm-definition
     text: A CloudWatch metric alarm evaluates a metric against a threshold over time.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html#CloudWatch_Alarms
-  - id: alarm-poll-default
-    text: ignorePollAlarmFailure defaults to false, stopping deployment if CodeDeploy cannot retrieve
-      CloudWatch alarm status; true allows it to continue.
-    source: https://docs.aws.amazon.com/codedeploy/latest/APIReference/API_AlarmConfiguration.html#CodeDeploy-Type-AlarmConfiguration-ignorePollAlarmFailure
-  - id: alarm-override
-    text: CreateDeployment can override a deployment group's alarm configuration, and the caller needs
-      the UpdateDeploymentGroup IAM permission to specify the override.
-    source: https://docs.aws.amazon.com/codedeploy/latest/APIReference/API_CreateDeployment.html#CodeDeploy-CreateDeployment-request-overrideAlarmConfiguration
   - id: alarm-role
     text: CodeDeploy alarm monitoring requires CloudWatch access on the service role, including
       cloudwatch:DescribeAlarms.
@@ -87,21 +79,6 @@ cards:
     facts:
       - manual
       - new-deployment
-  - id: codedeploy-063
-    q: A CodeDeploy deployment cannot retrieve its CloudWatch alarm status. What happens by default,
-      and which option allows it to continue?
-    a: The deployment stops by default. Set ignorePollAlarmFailure to true to continue when alarm
-      status cannot be retrieved.
-    facts:
-      - alarm-poll-default
-  - id: codedeploy-064
-    q: A CodeDeploy operator must deploy a known working revision while overriding a deployment group's
-      CloudWatch alarm configuration. What permission is required for the override?
-    a: The CreateDeployment caller also needs codedeploy:UpdateDeploymentGroup. Specify
-      overrideAlarmConfiguration for that deployment.
-    facts:
-      - alarm-override
-      - manual
   - id: codedeploy-068
     q: A CodeDeploy deployment group must stop a release when a CloudWatch alarm activates. What
       permission must the CodeDeploy service role have to monitor the alarm?

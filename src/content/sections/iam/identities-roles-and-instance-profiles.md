@@ -68,9 +68,6 @@ facts:
   - id: role-session-duration
     text: "An AssumeRole session lasts one hour by default and can be set from 15 minutes up to the role's maximum session duration; role chaining, using one role's credentials to assume another, limits the session to one hour."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html
-  - id: iam-paths
-    text: Optional IAM paths organize users, groups, roles, and customer managed policies in a folder-like hierarchy and become part of their ARNs.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html
   - id: cli-precedence
     text: The AWS CLI checks credential sources in precedence order, selecting shared credentials files before EC2 instance-profile metadata credentials when both exist.
     source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html#configure-precedence
@@ -136,10 +133,6 @@ cards:
     q: "How is an IAM instance profile created when an EC2 role is configured in the console versus the CLI or API?"
     a: "The console creates a profile with the same name; CLI and API users create it separately."
     facts: [profile-creation]
-  - id: iam-145
-    q: How can an organization group IAM roles by department or workload inside their ARNs?
-    a: Assign an optional IAM path when creating the roles. Paths form a hierarchy inside the ARN and can be referenced in policies.
-    facts: [iam-paths]
   - id: iam-146
     q: An EC2 instance has an attached IAM role, yet an AWS CLI command on that instance uses an old IAM user key. Why?
     a: The AWS CLI checks shared credentials files before EC2 instance-profile metadata. Remove or override the higher-priority credentials so it uses the instance role.

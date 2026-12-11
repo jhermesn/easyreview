@@ -56,18 +56,6 @@ facts:
   - id: createkey-initial-policy
     text: A principal permitted to call CreateKey can define the initial key policy during creation and grant itself permissions to the key.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html
-  - id: principal-org-id
-    text: A KMS key policy can use the aws:PrincipalOrgID or aws:PrincipalOrgPaths condition key so that only principals in a given organization or organizational unit get the listed actions.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/allow-org-ou-to-use-key.html#allow-org-ou-to-use-key
-  - id: principal-is-aws-service
-    text: The global condition key aws:PrincipalIsAWSService evaluates to true when the caller is an AWS service principal rather than an IAM user or role.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalisawsservice
-  - id: grant-for-aws-resource
-    text: The kms:GrantIsForAWSResource condition key restricts CreateGrant, ListGrants, and RevokeGrant to requests made by an integrated AWS service on the principal's behalf.
-    source: https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-grant-is-for-aws-resource
-  - id: via-service
-    text: "The string condition key kms:ViaService restricts listed KMS key permissions to requests made through a named integrated AWS service and Region, using ec2.<region>.amazonaws.com for EBS integration."
-    source: https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-via-service
   - id: source-vpce
     text: "A KMS key policy can use aws:SourceVpce to restrict key operations to a specific interface VPC endpoint, though requests from integrated AWS services do not come through that endpoint and can fail unless exempted."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/vpce-policy-condition.html
@@ -77,12 +65,6 @@ facts:
   - id: tag-alias-authorization
     text: "KMS supports attribute-based access control through tags and aliases on customer managed keys; permissions to change those attributes can therefore change key access."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/abac.html#about-abac-kms
-  - id: sign-permission
-    text: "Creating a digital signature with an asymmetric KMS signing key requires kms:Sign permission."
-    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html
-  - id: verify-permission
-    text: "Checking a digital signature through the KMS Verify API requires kms:Verify permission."
-    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_Verify.html
   - id: managed-service-scope
     text: "An AWS managed KMS key belongs to the customer account but can be used only through its associated AWS service; aliases such as aws/redshift identify that service."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-key
@@ -162,24 +144,6 @@ cards:
     facts:
       - creator-no-auto-access
       - createkey-initial-policy
-  - id: kms-056
-    q: "How can a KMS key policy allow principals across all accounts in an AWS organization while exempting AWS service principals from a Deny rule?"
-    a: "Match `aws:PrincipalOrgID` to the organization ID in an Allow statement, and check `aws:PrincipalIsAWSService` to identify or exempt AWS service principals."
-    facts:
-      - principal-org-id
-      - principal-is-aws-service
-  - id: kms-057
-    q: "How do you allow an IAM role to let EC2 and EBS create grants on a KMS key for encrypted volumes without letting the role create arbitrary grants directly?"
-    a: "Add `kms:GrantIsForAWSResource` set to `true` on the key policy statement for `kms:CreateGrant`, `kms:ListGrants`, and `kms:RevokeGrant`."
-    facts:
-      - grant-services
-      - grant-for-aws-resource
-  - id: kms-058
-    q: "A KMS key policy must allow a role to use a KMS key only through Amazon EBS in us-east-1, not via direct KMS API calls. Which condition key and value fit?"
-    a: "Use `kms:ViaService` with `ec2.us-east-1.amazonaws.com`.\nEC2 is the service identifier used for Amazon EBS integration."
-    trap: true
-    facts:
-      - via-service
   - id: kms-059
     q: "A KMS key policy restricts all key actions with aws:SourceVpce to an application VPC endpoint, and encrypted EBS or RDS operations start failing. Why?"
     a: "Calls that an integrated service such as EBS makes to KMS for you can fail a VPC or VPC endpoint condition, even when the original request came through that endpoint.\nWrite the condition so it doesn't apply to those service calls, or use a separate key for service-integrated encryption."
@@ -194,14 +158,6 @@ cards:
     q: "An AWS KMS team wants policies to select customer managed keys by tags or aliases. What access model fits, and which administrative permissions become security-sensitive?"
     a: "Attribute-based access control (ABAC). Restrict tag and alias management because changing those attributes can allow or deny key use."
     facts: [tag-alias-authorization]
-  - id: kms-081
-    q: "An AWS KMS signing system separates release publishers from KMS-based signature checkers. Which permission should publishers receive for signature creation?"
-    a: "`kms:Sign` on the asymmetric signing key. Grant verification separately to callers that only check signatures."
-    facts: [sign-permission, verify-permission]
-  - id: kms-082
-    q: "A release checker must validate digital signatures through AWS KMS without creating signatures. Which KMS permission does it need?"
-    a: "`kms:Verify` on the asymmetric signing key. Signature creation is authorized separately."
-    facts: [verify-permission]
   - id: kms-077
     q: "Can an AWS managed KMS key for Amazon Redshift be used directly for an unrelated application?"
     a: "No. An AWS managed key can be used only through its associated AWS service."

@@ -30,18 +30,6 @@ facts:
   - id: log-write
     text: The execution role needs logs:PutLogEvents to send function logs to CloudWatch Logs.
     source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-loggroups.html#monitoring-cloudwatchlogs-loggroups
-  - id: efs-auth
-    text: For EFS IAM client authorization, EFS evaluates the file-system resource policy together with the client identity policy.
-    source: https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html#iam-access-control-nfs-efs
-  - id: efs-actions
-    text: EFS ClientMount grants read access, ClientWrite grants write access, and ClientRootAccess grants root-user access.
-    source: https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html#efs-filesystempolicy-actions
-  - id: efs-policy-allow
-    text: For same-account EFS IAM client authorization, an allow in either identity or file-system policy can grant an action; an allow in both is not required.
-    source: https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html#iam-access-control-nfs-efs
-  - id: policy-explicit-deny
-    text: An explicit deny in an applicable IAM identity or resource policy overrides an allow.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#reference_policies_evaluation-logic
   - id: rds-pg-invoke
     text: "RDS for PostgreSQL can invoke Lambda functions through the aws_lambda extension once the instance has an outbound network path to Lambda and an IAM role allowed to invoke the function."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL-Lambda.html#PostgreSQL-Lambda
@@ -51,18 +39,12 @@ facts:
   - id: lambda-log-stream-permission
     text: A Lambda execution role needs logs:CreateLogStream to create a CloudWatch Logs stream.
     source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html#monitoring-cloudwatchlogs-prereqs
-  - id: lambda-url-scp-auth
-    text: An SCP can use lambda:FunctionUrlAuthType to deny creation or updates of Lambda function URLs with a specified authentication type.
-    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html#urls-governance
   - id: function-url-required-actions
     text: "Since October 2025, newly created Lambda function URLs need authorization for both lambda:InvokeFunctionUrl and lambda:InvokeFunction."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html
   - id: function-url-auth-modes
     text: "Choosing NONE authentication for a Lambda function URL allows anonymous callers only after the function resource policy grants public invocation."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html#urls-auth-none
-  - id: function-url-cross-account
-    text: "A caller in another account invoking a Lambda function URL with AWS_IAM needs both invocation actions in its identity policy and corresponding permission in the target function resource policy."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html#urls-auth-iam
 diagrams:
   - id: lambda-permission-directions
     title: Invocation permission and execution permission have different owners
@@ -130,15 +112,6 @@ cards:
     facts:
       - execution-role
       - basic-logs
-  - id: lambda-033
-    q: A same-account Lambda client uses IAM authorization for EFS. Must both its role policy and the EFS file-system policy contain an allow for every action?
-    a: No. EFS evaluates the policies together; an allow in either can grant an action. ClientMount grants read access, while ClientWrite grants write access. An applicable explicit deny still overrides an allow.
-    trap: true
-    facts:
-      - efs-auth
-      - efs-policy-allow
-      - efs-actions
-      - policy-explicit-deny
   - id: lambda-070
     q: "An application in one AWS account must invoke a Lambda function in another account. Which permissions are required?"
     a: "Grant access in the function resource-based policy and give the caller corresponding Lambda API permission."
@@ -151,18 +124,10 @@ cards:
     q: A Lambda function cannot create a CloudWatch Logs stream. Which execution role permission should the team check?
     a: Check logs:CreateLogStream on the execution role.
     facts: [lambda-log-stream-permission]
-  - id: lambda-086
-    q: How can an organization prevent creation or updates of Lambda function URLs that do not use AWS_IAM authentication?
-    a: Use an SCP that denies the URL configuration actions when lambda:FunctionUrlAuthType is not AWS_IAM.
-    facts: [lambda-url-scp-auth]
   - id: lambda-088
     q: "An AWS Lambda function URL uses NONE authentication, but unauthenticated requests receive HTTP 403. What access control should the team inspect?"
     a: "The function resource-based policy. NONE skips authentication, but public access still needs permission for both required invocation actions."
     facts: [function-url-auth-modes, function-url-required-actions]
-  - id: lambda-089
-    q: "A role in another AWS account has both Lambda function URL invocation actions in its identity policy. What target-side permission is still required for AWS_IAM access?"
-    a: "A function resource-based policy allowing that caller to use both lambda:InvokeFunctionUrl and lambda:InvokeFunction. Cross-account URL access requires both sides."
-    facts: [function-url-cross-account]
 revised:
   - date: 2026-12-10
     note: Added function URL authorization requirements, exact logging permissions, and execution-environment log stream reuse.

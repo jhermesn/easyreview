@@ -40,10 +40,6 @@ facts:
     text: Supported trace-map nodes can link to associated CloudWatch logs; this is not supported for
       every node type.
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-console-servicemap.html
-  - id: downstream
-    text: A trace-level error filter can miss errors handled by an upstream application; service() and
-      edge() filters can search downstream issues.
-    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-console-filters.html#console-filters-complex
 cards:
   - id: xray-020
     q: How does X-Ray classify HTTP failures, and what colors indicate them on the service map?
@@ -70,14 +66,6 @@ cards:
     facts:
       - map
       - timeline
-  - id: xray-032
-    q: A service handles downstream failures and returns success, so an X-Ray error filter misses the
-      failing dependency. How should the team refine its search?
-    a: Use service() or edge() conditions for downstream issues. A trace-level error condition does not
-      necessarily capture an error handled before the final response.
-    facts:
-      - downstream
-    trap: true
   - id: xray-033
     q: An analyst needs to inspect one failed X-Ray request with a known trace ID. What should the
       analyst open?
@@ -85,11 +73,6 @@ cards:
     facts:
       - search
       - timeline
-  - id: xray-034
-    q: "An upstream application handles a downstream error, so an AWS X-Ray trace-level error filter misses it. How can an operator find the downstream issue?"
-    a: "Use service() or edge() filters to search for downstream issues."
-    facts:
-      - downstream
 ---
 X-Ray analysis connects an application's symptoms to the service work recorded for a request. The trace map shows dependencies and their health; the timeline shows where a selected request spent its time.
 
