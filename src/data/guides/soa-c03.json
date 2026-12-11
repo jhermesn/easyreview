@@ -229,7 +229,8 @@
                 "eks/pod-and-node-scaling",
                 "lambda/concurrency-controls",
                 "reference-architectures/three-tier-web-application",
-                "reference-architectures/container-microservices"
+                "reference-architectures/container-microservices",
+                "ec2-auto-scaling/lifecycle-hooks"
               ]
             },
             {
@@ -339,7 +340,8 @@
               "sections": [
                 "s3/versioning-and-delete-markers",
                 "fsx-for-windows/smb-directory-integration-and-availability",
-                "fsx-for-openzfs/nfs-snapshots-and-clones"
+                "fsx-for-openzfs/nfs-snapshots-and-clones",
+                "s3/replication"
               ]
             },
             {
@@ -576,7 +578,8 @@
               "text": "Implement and enforce a data classification scheme.",
               "sections": [
                 "macie/sensitive-data-discovery-and-jobs",
-                "iam/rbac-and-abac"
+                "iam/rbac-and-abac",
+                "cloudwatch/log-encryption-and-data-protection"
               ]
             },
             {
@@ -710,7 +713,8 @@
                 "route53/public-zone-delegation",
                 "route53/private-hosted-zones",
                 "route53/resolver-endpoints-and-rules",
-                "reference-architectures/hybrid-network-hub"
+                "reference-architectures/hybrid-network-hub",
+                "ses/email-sending"
               ]
             },
             {

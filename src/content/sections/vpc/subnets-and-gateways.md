@@ -65,6 +65,12 @@ facts:
   - id: peer-private-path
     text: "VPC peering connects two VPCs over private IP addresses without a gateway or VPN connection."
     source: https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html
+  - id: vpc-bpa-modes
+    text: "VPC Block Public Access blocks internet gateway traffic for a whole Region of an account: bidirectional mode blocks traffic in and out, and ingress-only mode blocks inbound internet traffic while NAT gateways and egress-only internet gateways keep outbound connections working."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html
+  - id: vpc-bpa-exclusions
+    text: "A VPC Block Public Access exclusion exempts a chosen VPC or subnet from the account setting and allows it bidirectional or egress-only internet access."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html
 cards:
   - id: vpc-026
     q: What is an Amazon VPC subnet, and how many Availability Zones can one subnet span?
@@ -133,6 +139,14 @@ cards:
     q: "Does an Amazon VPC internet gateway require separate deployments per Availability Zone to achieve high availability?"
     a: "No. The internet gateway is horizontally scaled, redundant, and highly available across the VPC."
     facts: [igw]
+  - id: vpc-162
+    q: "A VPC has an internet gateway and NAT gateways. A CloudOps engineer must block all inbound internet traffic while instances keep outbound access, with the least effort. What should the engineer turn on?"
+    a: "VPC Block Public Access in ingress-only mode. It blocks inbound internet traffic, while NAT gateways and egress-only internet gateways still allow outbound connections."
+    facts: [vpc-bpa-modes]
+  - id: vpc-163
+    q: "VPC Block Public Access is on for an account, but one public subnet must stay reachable from the internet. What allows it?"
+    a: "An exclusion for that subnet (or its VPC), which exempts it from the account setting."
+    facts: [vpc-bpa-exclusions]
 revised:
   - date: 2026-11-23
     note: The NAT card now tests maintenance responsibility.
@@ -171,6 +185,7 @@ The internet gateway scales horizontally across the VPC and is redundant and hig
 
 ### Exam cues
 
+- If the question says block inbound internet traffic to a VPC that has an internet gateway, with the least effort, think VPC Block Public Access in ingress-only mode, because NAT gateways and egress-only internet gateways keep outbound access working.
 - If the question says connect two VPCs over private IP addresses without a VPN, think VPC peering, because it connects the VPCs directly.
 - If the question says outbound IPv6 internet access without inbound initiated connections, think an egress-only internet gateway, because it blocks connections initiated from the internet.
 - If the question says web servers reachable from the internet, think public subnet with an internet gateway, public addresses and permitted security rules, because a gateway alone does not allow traffic.
