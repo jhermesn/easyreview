@@ -96,12 +96,11 @@ facts:
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_definition_parameters.html#sd-schedulingstrategy
 cards:
   - id: cloudwatch-036
-    q: Which CloudWatch Container Insights approach does AWS recommend for a new EKS cluster?
-    a: OTel Container Insights. It uses PromQL-queryable metrics and requires EKS 1.28+ and
-      amazon-cloudwatch-observability add-on v6.2.0+.
+    q: A team needs to monitor CPU, memory and network usage for containers in Amazon EKS. Which CloudWatch feature can collect this information?
+    a: Use CloudWatch Container Insights to collect container metrics and logs, including resource and diagnostic information.
     facts:
-      - ci-otel
-      - ci-versions
+      - ci-purpose
+      - ci-resource
   - id: cloudwatch-077
     q: Which log groups does the documented CloudWatch Fluent Bit setup use for EKS application, host,
       and node-service logs?
@@ -184,6 +183,10 @@ diagrams:
     steps:
       - Fluent Bit collects container files, host files, and node-service journals.
       - Fluent Bit publishes to application, host, and dataplane log groups.
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [cloudwatch-036]
 ---
 Container Insights collects performance measurements and logs from container workloads such as ECS and EKS. It helps locate resource pressure and container failures across the workload's layers.
 

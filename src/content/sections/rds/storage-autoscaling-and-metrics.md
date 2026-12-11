@@ -70,12 +70,6 @@ facts:
   - id: guru-support-end
     text: Customers signed up before October 29, 2026 can use DevOps Guru until support ends on September 30, 2027.
     source: https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html
-  - id: apply-configuration-recommendations
-    text: Active RDS configuration recommendations can be applied immediately, deferred to the maintenance window, or dismissed.
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/monitoring-recommendations.html
-  - id: investigate-performance-recommendations
-    text: For proactive or reactive RDS performance recommendations, review the proposed cause and carry out the suggested remediation.
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/monitoring-recommendations.html
 cards:
   - id: rds-001
     q: An RDS DB instance is slow while disk requests accumulate. Which CloudWatch metrics distinguish
@@ -131,13 +125,9 @@ cards:
     q: Amazon RDS needs proactive performance advice and anomaly-based insights. Which features provide these?
     a: Performance Insights with paid retention provides proactive recommendations. DevOps Guru for RDS adds anomaly-based insights, but it is closed to new customers since October 29, 2026 and its support ends September 30, 2027.
     facts: [proactive-insights, guru-insights, guru-new-customers-blocked, guru-support-end]
-  - id: rds-128
-    q: An Amazon RDS recommendation identifies a performance issue. Should it be treated like an immediately applicable configuration change?
-    a: Review its cause and perform the remediation. Configuration recommendations separately allow immediate application or a maintenance window.
-    facts: [apply-configuration-recommendations, investigate-performance-recommendations]
 ---
 
-RDS storage autoscaling grows a DB instance's allocated disk space when free space stays low. It addresses storage capacity up to a configured ceiling. CloudWatch metrics separately show disk queues, operation times, CPU use, and connections.
+RDS storage autoscaling automatically grows a DB instance's allocated disk space up to a configured ceiling. CloudWatch metrics separately show disk queues, operation times, CPU use, and connections.
 
 ### How it works
 
@@ -148,8 +138,7 @@ RDS storage autoscaling grows a DB instance's allocated disk space when free spa
 
 ### Exam cues
 
-- If the question says act on RDS performance advice, think cause review and remediation, because performance recommendations require investigation. Configuration advice can be applied now or during maintenance.
-- If the question says unpredictable disk growth, think storage autoscaling with a suitable maximum, because RDS can increase allocation when its low-space conditions are met.
+- If the question says unpredictable disk growth, think storage autoscaling with a suitable maximum, because RDS can automatically increase allocated storage up to that limit.
 - If the question says rising disk queues and slow queries, think queue, latency, IOPS, and throughput metrics together, because they describe different parts of disk activity. IOPS means operations per second; throughput means bytes transferred per second.
 - If the question says CPU and memory use by process, think Enhanced Monitoring, because its process list reports both.
 - If the question says identify SQL statements behind database load, think CloudWatch Database Insights, because it can filter load by SQL statement.

@@ -157,9 +157,9 @@ cards:
     a: "Delivery status logging for those endpoints."
     facts: [delivery-status]
   - id: sns-035
-    q: "How can a two-way AWS End User Messaging SMS number route customer replies for processing with Amazon SNS?"
-    a: "Send incoming message bodies to an SNS topic."
-    facts: [sms-replies-sns]
+    q: "An application needs to send each event to several independent SQS queues. How can Amazon SNS support this design?"
+    a: "Publish each event to an SNS topic with the SQS queues as subscribers. The topic can deliver the message to each queue."
+    facts: [fanout]
   - id: sns-039
     q: "A response application in a private VPC must publish to Amazon SNS without internet connectivity. Which access path fits, and does it make private IP addresses valid topic subscribers?"
     a: "An SNS interface VPC endpoint. It provides private service connectivity, but it does not enable subscriptions to private IP addresses."
@@ -228,6 +228,10 @@ diagrams:
       - The publisher sends one message to SNS.
       - SNS pushes the message to the first subscribed queue.
       - SNS also pushes the message to the other subscribed queue; each application polls its own queue.
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [sns-035]
 ---
 Amazon SNS is a publish/subscribe service: a publisher sends a message to a topic, and subscriptions connect that topic to recipient endpoints. Fan-out means delivering a publication to several independent subscribers.
 

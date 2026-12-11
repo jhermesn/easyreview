@@ -66,16 +66,11 @@ cards:
       - retry-backoff
       - catch-input
   - id: step-functions-004
-    q: What are the rules and exclusions for States.ALL in Step Functions Retry and Catch?
-    a: Place States.ALL alone in ErrorEquals in the last retrier or catcher. It does not handle
-      States.DataLimitExceeded or States.Runtime. Explicitly naming States.DataLimitExceeded permits
-      handling it; States.TaskFailed excludes States.Timeout.
-    trap: true
+    q: An AWS Step Functions task can fail temporarily. How can the workflow retry the task and then move to a recovery step if the error persists?
+    a: Configure Retry and Catch on the task. Step Functions applies a matching retry before selecting a matching catch transition.
     facts:
-      - all-placement
-      - wildcard-exclusions
-      - explicit-data-limit
-      - taskfailed-timeout
+      - retry-catch-scope
+      - retry-first
   - id: step-functions-005
     q: What happens when a Step Functions state fails without effective Retry or Catch handling?
     a: The execution fails. Task, Parallel, and Map can have catchers, but top-level execution failures
@@ -93,12 +88,14 @@ cards:
       - retry-jitter
       - retry-cap
   - id: step-functions-013
-    q: A Step Functions recovery state needs both the original request and the error. What should a
-      JSONPath Catch configure?
-    a: A ResultPath such as $.error. This adds the error to the input; leaving ResultPath at its default
-      $ replaces the input.
+    q: An AWS Step Functions workflow needs a recovery step to receive both the original request and error information. What can it do?
+    a: Configure the Catch result to merge the error information into the original input.
     facts:
       - catch-input
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [step-functions-004, step-functions-013]
 ---
 
 Step Functions error handling lets a workflow repeat failed work or move to a recovery step. A retrier defines how to try again; a catcher chooses a fallback state after retry handling cannot resolve the error.

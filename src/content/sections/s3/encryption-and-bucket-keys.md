@@ -101,12 +101,6 @@ facts:
   - id: default-encryption-existing
     text: "Setting bucket default encryption leaves the encryption of objects already stored in the bucket unchanged."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
-  - id: client-wrapping-key
-    text: "The Amazon S3 Encryption Client supports wrapping keys including AWS KMS keys and raw AES or RSA keys, subject to client language support."
-    source: https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/concepts.html
-  - id: client-unique-data-key
-    text: "The Amazon S3 Encryption Client generates a unique symmetric data key locally to encrypt each object before upload."
-    source: https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/concepts.html
   - id: sse-s3-header
     text: "An S3 upload can explicitly request SSE-S3 with the x-amz-server-side-encryption header set to AES256."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-encryption.html
@@ -171,10 +165,6 @@ cards:
     q: "Data must be encrypted with a company-specific algorithm and keys before AWS ever receives it. Which S3 encryption option fits?"
     a: "Client-side encryption. The client encrypts the data before upload, so S3 stores only ciphertext. SSE-S3, SSE-KMS and SSE-C all encrypt on the S3 side with AES-256."
     facts: [client-side]
-  - id: s3-152
-    q: "With SSE-S3, does every object in a bucket share one encryption key?"
-    a: "No. Each object gets its own unique key, and S3 encrypts those keys with a root key that it rotates regularly."
-    facts: [sse-s3-unique-key]
   - id: s3-167
     q: "S3 administrators must manage a bucket of SSE-KMS objects without being able to read the data. How?"
     a: "Give them S3 permissions but no kms:Decrypt on the KMS key. Reading an SSE-KMS object needs both S3 access and kms:Decrypt."
@@ -196,14 +186,6 @@ cards:
     q: "An Amazon S3 bucket changes its default encryption to SSE-KMS. Does that change objects already stored there?"
     a: "No. Existing objects keep their encryption settings; changing the default does not update them."
     facts: [default-encryption-existing]
-  - id: s3-222
-    q: "Which wrapping keys can the Amazon S3 Encryption Client use?"
-    a: "AWS KMS keys or raw AES or RSA keys, subject to client language support."
-    facts: [client-wrapping-key]
-  - id: s3-243
-    q: "How does the Amazon S3 Encryption Client encrypt each object before uploading it to Amazon S3?"
-    a: "It generates a unique symmetric data key locally per object, encrypts the data, and wraps that data key with the configured wrapping key."
-    facts: [client-unique-data-key, client-wrapping-key]
   - id: s3-226
     q: "Which request header value explicitly selects SSE-S3 for an Amazon S3 upload?"
     a: "Set x-amz-server-side-encryption to AES256."
@@ -233,7 +215,7 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 
 ### How it works
 
-1. Choose S3-managed keys for the base encryption behavior or AWS Key Management Service (KMS) keys for key access control and auditing. Previously unencrypted objects need a separate copy operation to encrypt them.
+1. Choose S3-managed keys for the base encryption behavior or AWS Key Management Service (KMS) keys for key access control and auditing. Automatic encryption of new uploads does not encrypt previously stored unencrypted objects.
 2. Use a customer managed KMS key when sharing SSE-KMS objects across accounts. The AWS managed S3 key cannot provide that cross-account sharing.
 3. Set bucket default encryption for uploads without explicit encryption settings. Enforce strict requirements with a bucket-policy deny, because request settings can override the default.
 4. Enable Bucket Keys for SSE-KMS request savings. Existing eligible SSE-KMS objects can use `UpdateObjectEncryption` to enable Bucket Keys without a data copy. Fewer KMS calls also mean fewer KMS CloudTrail events.
@@ -253,7 +235,7 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 - If the question says uploads fail despite default SSE-S3 encryption, think a policy requiring the explicit header, because a request without it is denied.
 - If the question says an S3 request supplies its own encryption key, think SSE-C customer algorithm, key and key MD5 headers.
 - If the question says explicitly request SSE-S3 on upload, think the encryption header with AES256, because that value selects SSE-S3.
-- If the question says encrypt before sending to S3 with a local key or KMS key, think the S3 Encryption Client, because it generates a unique data key per object and wraps it with either key type.
+- If the question says encrypt data before sending it to S3, think client-side encryption, because S3 receives ciphertext.
 - If the question says S3 KMS request costs are high, think Bucket Keys, because a short-lived bucket-level key reduces calls to KMS.
 - If the question says S3 uploads must explicitly request KMS encryption, think a bucket-policy deny for a missing or different encryption header, because a default is overridable.
 - If the question says S3 encrypted objects must be shared across accounts, think a customer managed KMS key, because the AWS managed S3 key cannot support that sharing.

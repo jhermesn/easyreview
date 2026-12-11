@@ -64,9 +64,9 @@ cards:
     a: "Private VPC endpoints configured for the gateway's AWS connections and data transfers."
     facts: [private-endpoints]
   - id: storage-gateway-019
-    q: "Can a customer buy a new AWS Storage Gateway Hardware Appliance, and how long are existing appliances supported?"
-    a: "AWS stopped offering it on May 12, 2025. Existing appliances receive support until May 2028."
-    facts: [hardware-end]
+    q: "An on-premises application needs NFS or SMB file access to data stored in Amazon S3. Which AWS Storage Gateway option fits?"
+    a: "Use S3 File Gateway. It exposes S3 objects through NFS or SMB file shares and can run as an on-premises virtual appliance."
+    facts: [file-protocols, deployment]
   - id: storage-gateway-020
     q: "A team runs an AWS Storage Gateway as an on-premises virtual machine and wants to customize it with extra software. What does AWS advise?"
     a: "Do not change the appliance software. Treat it as a managed virtual machine that updates through the gateway's own update mechanism."
@@ -123,6 +123,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [storage-gateway-020]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [storage-gateway-019]
 ---
 S3 File Gateway lets existing applications use shared files while storing their data as S3 objects. Network File System (NFS) and Server Message Block (SMB) are protocols for accessing files over a network. Think of the gateway as a file interface backed by an S3 bucket.
 

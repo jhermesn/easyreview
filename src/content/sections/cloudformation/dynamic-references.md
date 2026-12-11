@@ -103,15 +103,18 @@ cards:
     facts:
       - secret-refresh
   - id: cloudformation-166
-    q: A CloudFormation stack fails to resolve a dynamic reference whose pattern ends with a
-      backslash. Why did resolution fail?
-    a: CloudFormation cannot resolve a dynamic reference that ends with a backslash.
+    q: A CloudFormation template needs an encrypted password from Parameter Store. How can it avoid storing the password in the template?
+    a: Use a secure dynamic reference for a supported resource property. CloudFormation stores the reference and retrieves the SecureString.
     facts:
-      - trailing-backslash
+      - ssm-secure
   - id: cloudformation-167
     q: "A CloudFormation template needs a plaintext configuration value stored as a Systems Manager Parameter Store String. Which dynamic reference type should it use?"
     a: "Use `ssm`. The `ssm-secure` reference is for encrypted SecureString values."
     facts: [ssm-plaintext, ssm-secure]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [cloudformation-166]
 ---
 A dynamic reference tells CloudFormation where to retrieve a value from external storage. This keeps a password out of the template while letting a supported resource receive it during provisioning.
 

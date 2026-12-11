@@ -34,6 +34,7 @@
                 "iam/saml-and-oidc-federation",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-2",
                 "iam/roles-basics",
                 "iam/more-essentials-2",
                 "directory-service/managed-ad-ad-connector-and-simple-ad",
@@ -60,6 +61,7 @@
                 "iam/more-essentials-2",
                 "iam/more-essentials",
                 "iam/policy-evaluation",
+                "iam/design-details-2",
                 "iam/access-analyzer",
                 "iam/root-user"
               ]
@@ -94,8 +96,10 @@
                 "iam/roles-basics",
                 "iam/more-essentials-2",
                 "iam/rbac-and-abac",
+                "iam/design-details-2",
                 "iam/permissions-boundaries-and-session-policies",
-                "lambda/execution-roles-and-resource-policies"
+                "lambda/execution-roles-and-resource-policies",
+                "lambda/design-details"
               ]
             },
             {
@@ -105,6 +109,7 @@
               "sections": [
                 "iam/cross-account-roles-and-resource-policies",
                 "iam/rbac-and-abac",
+                "iam/design-details-2",
                 "iam/external-id-and-mfa-conditions",
                 "reference-architectures/secure-multi-account-access",
                 "ecs/task-and-execution-roles"
@@ -133,9 +138,11 @@
               "sections": [
                 "iam/cross-account-roles-and-resource-policies",
                 "kms/key-policies-and-grants",
+                "kms/design-details",
                 "s3/public-access-and-object-ownership",
                 "s3/design-details",
                 "lambda/execution-roles-and-resource-policies",
+                "lambda/design-details",
                 "reference-architectures/secure-multi-account-access"
               ]
             },
@@ -146,6 +153,7 @@
               "sections": [
                 "directory-service/managed-ad-ad-connector-and-simple-ad",
                 "iam/saml-and-oidc-federation",
+                "iam/design-details-2",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "reference-architectures/secure-multi-account-access"
               ]
@@ -164,6 +172,7 @@
                 "secrets-manager/managed-and-lambda-rotation",
                 "systems-manager/parameter-store-tiers-and-policies",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-2",
                 "iam/roles-basics",
                 "iam/more-essentials-2",
                 "secrets-manager/secret-versions-and-runtime-access",
@@ -189,6 +198,7 @@
                 "vpc/security-groups-and-network-acls",
                 "network-firewall/firewall-endpoints-and-routing",
                 "vpc/flow-logs",
+                "vpc/design-details",
                 "vpc/security-basics",
                 "vpc/more-essentials",
                 "route53/resolver-dns-firewall",
@@ -244,6 +254,7 @@
                 "vpc/security-basics",
                 "vpc/more-essentials",
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "vpc/subnets-and-gateways",
                 "vpc/ip-addressing-and-nat-instances",
                 "reference-architectures/three-tier-web-application",
@@ -257,6 +268,7 @@
               "sections": [
                 "vpc/subnets-and-gateways",
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details",
                 "vpc/security-basics",
                 "vpc/more-essentials",
                 "multi-account-strategy/account-boundaries-and-shared-services",
@@ -308,6 +320,7 @@
                 "s3/public-access-and-object-ownership",
                 "s3/design-details",
                 "iam/policy-evaluation",
+                "iam/design-details-2",
                 "macie/sensitive-data-discovery-and-jobs",
                 "cloudtrail/trails-and-event-selectors",
                 "cloudfront/origin-access-control",
@@ -352,6 +365,7 @@
               "sections": [
                 "kms/key-policies-and-grants",
                 "kms/key-rotation",
+                "kms/design-details",
                 "kms/multi-region-keys",
                 "cloudhsm/dedicated-hsm-workloads",
                 "kms/custom-key-stores"
@@ -381,7 +395,9 @@
                 "kms/encryption-at-rest-and-in-transit",
                 "kms/more-essentials",
                 "kms/envelope-encryption-and-context",
+                "kms/design-details",
                 "s3/encryption-and-bucket-keys",
+                "s3/design-details-3",
                 "ebs/encryption-and-regional-copies",
                 "rds/encryption-authentication-and-maintenance",
                 "rds/design-details",
@@ -406,7 +422,8 @@
               "kind": "skill",
               "text": "Implementing access policies for encryption keys",
               "sections": [
-                "kms/key-policies-and-grants"
+                "kms/key-policies-and-grants",
+                "kms/design-details"
               ]
             },
             {
@@ -441,6 +458,7 @@
               "text": "Rotating encryption keys and renewing certificates",
               "sections": [
                 "kms/key-rotation",
+                "kms/design-details",
                 "acm/renewal-imports-and-exports",
                 "secrets-manager/managed-and-lambda-rotation"
               ]
@@ -602,6 +620,7 @@
               "text": "Serverless technologies and patterns (for example, AWS Fargate, AWS Lambda)",
               "sections": [
                 "lambda/invocation-and-retries",
+                "lambda/design-details",
                 "lambda/basics",
                 "lambda/concurrency-controls",
                 "fargate/compute-and-isolation",
@@ -724,6 +743,7 @@
               "text": "Determining when to use serverless technologies and patterns",
               "sections": [
                 "lambda/invocation-and-retries",
+                "lambda/design-details",
                 "lambda/basics",
                 "fargate/compute-and-isolation",
                 "fargate/basics",
@@ -814,6 +834,7 @@
               "text": "Basic networking concepts (for example, route tables)",
               "sections": [
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "vpc/subnets-and-gateways",
                 "vpc/ip-addressing-and-nat-instances"
               ]
@@ -1196,6 +1217,7 @@
               "text": "Serverless technologies and patterns (for example, AWS Lambda, Fargate)",
               "sections": [
                 "lambda/invocation-and-retries",
+                "lambda/design-details",
                 "lambda/basics",
                 "lambda/vpc-connectivity",
                 "fargate/compute-and-isolation",
@@ -1480,6 +1502,7 @@
                 "vpc/ip-addressing-and-nat-instances",
                 "vpc/subnets-and-gateways",
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "ec2/ip-addresses-and-network-interfaces"
               ]
             },
@@ -1664,6 +1687,7 @@
                 "glue/data-integration-and-catalog",
                 "athena/partitions-and-columnar-formats",
                 "s3/encryption-and-bucket-keys",
+                "s3/design-details-3",
                 "reference-architectures/streaming-data-lake"
               ]
             },
@@ -2434,7 +2458,8 @@
               "text": "NAT gateways (for example, NAT instance costs compared with NAT gateway costs)",
               "sections": [
                 "vpc/ip-addressing-and-nat-instances",
-                "vpc/route-tables-and-peering"
+                "vpc/route-tables-and-peering",
+                "vpc/design-details"
               ]
             },
             {
@@ -2456,6 +2481,7 @@
               "sections": [
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "reference-architectures/hybrid-network-hub"
               ]
             },
@@ -2478,6 +2504,7 @@
               "text": "Configuring appropriate NAT gateway types for a network (for example, a single shared NAT gateway compared with NAT gateways for each Availability Zone)",
               "sections": [
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "vpc/subnets-and-gateways",
                 "vpc/ip-addressing-and-nat-instances"
               ]
@@ -2532,6 +2559,7 @@
                 "billing-and-cost-management/data-transfer-costs",
                 "billing-and-cost-management/design-details",
                 "vpc/flow-logs",
+                "vpc/design-details",
                 "vpc/security-basics",
                 "vpc/more-essentials",
                 "vpc/gateway-endpoints-and-endpoint-policies",

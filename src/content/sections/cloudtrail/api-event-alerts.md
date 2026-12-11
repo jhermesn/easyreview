@@ -163,14 +163,11 @@ cards:
       - config-remediation
       - resume-trail
   - id: cloudtrail-038
-    q: A team forwards CloudTrail read-only management events to another EventBridge bus. Which rules
-      need the special management-event state?
-    a: Both the forwarding rule on the default bus and the matching rule on the destination bus need
-      ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS.
-    trap: true
+    q: A team needs an alert when a security group configuration changes. How can it use CloudTrail and CloudWatch?
+    a: Use a CloudWatch Logs metric filter to match the CloudTrail events, then configure an alarm and SNS notification.
     facts:
-      - eventbridge-bus
-      - read-rule
+      - metric-filter
+      - security-alert
   - id: cloudtrail-039
     q: A team wants new CloudWatch log groups subscribed to Firehose automatically. How can it react to
       their creation using CloudTrail?
@@ -202,6 +199,10 @@ cards:
     q: "A security team monitors AWS CloudTrail for a threshold number of Amazon EC2 StartInstances API calls in a time window. What alerting path fits, and does that count equal the number of instances started?"
     a: "Use a CloudWatch Logs metric filter for StartInstances, a CloudWatch alarm for the time window, and SNS notifications. A call can start multiple instances, so API-call count is not an instance count."
     facts: [metric-filter, security-alert, start-instances-batch]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [cloudtrail-038]
 ---
 CloudTrail events can drive notifications or automated responses. A metric filter counts log records matching a pattern; an alarm evaluates that metric. EventBridge uses rules to match events on an event bus, the place events enter its routing system, and sends matches to targets. CloudWatch alert examples · EventBridge integration
 

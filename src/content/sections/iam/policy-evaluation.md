@@ -63,9 +63,6 @@ facts:
     text: A Deny using aws:RequestedRegion can restrict endpoint Regions; NotAction exempts listed global-service
       actions from that deny.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html#reference_policies_examples_aws_deny-requested-region
-  - id: notaction-no-grant
-    text: A Deny statement with NotAction does not grant the excluded actions.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html#reference_policies_examples_aws_deny-requested-region
   - id: launch-ami
     text: ec2:RunInstances supports resource permissions on image ARNs and conditions such as ec2:Owner to
       restrict AMI selection.
@@ -151,13 +148,6 @@ cards:
     a: DateGreaterThan and DateLessThan on aws:CurrentTime.
     facts:
       - date-window
-  - id: iam-035
-    q: A Region deny policy blocks IAM administration through its global endpoint. What should the author review?
-    a: Use NotAction exceptions for the required global-service actions in the aws:RequestedRegion deny. Separate
-      policies must still allow those actions.
-    facts:
-      - region-deny
-      - notaction-no-grant
   - id: iam-036
     q: A team permits EC2 launches but wants to restrict the machine images developers use. What IAM mechanism
       applies?
@@ -246,7 +236,7 @@ For resource matching, use the service's ARN format:
 - If the question says several identities need the same policy, think customer managed policy, because it is reusable and an edit applies to every attached identity. Inline policies belong to one identity and are deleted with it.
 - If the question says `s3:GetObject` is allowed but objects remain inaccessible, think resource ARN matching, because a bucket ARN differs from an object ARN. `s3:ListBucket` targets the bucket; object actions target object paths.
 - If the question says a user can list Amazon S3 buckets but cannot browse their contents, think `s3:ListBucket` on the bucket ARN, because `s3:ListAllMyBuckets` only enumerates the requester's buckets.
-- If the question says a Region restriction breaks a global service, think `NotAction` exceptions in the `aws:RequestedRegion` deny, because global endpoints can be outside the approved Regions.
+- If the question says restrict endpoint Regions, think an explicit deny using `aws:RequestedRegion`, because it can restrict endpoint Regions.
 - If the question says developers may launch only approved machine images (AMIs), think image ARN restrictions on `ec2:RunInstances`, because that action supports image resource permissions and conditions such as `ec2:Owner`.
 - If the question says a conditional Allow was added to restrict an existing broad Allow, think explicit Deny, because a separate Allow does not narrow another Allow.
 
@@ -255,7 +245,6 @@ For resource matching, use the service's ARN format:
 - `StringEquals` matches exact values. `StringLike` accepts wildcards. Both are case sensitive.
 - An explicit deny wins. Root's initial access is the exception to implicit deny, not a reason to ignore applicable controls.
 - Boundaries, session policies, SCPs and RCPs grant no permissions themselves.
-- Excluding an action from a `NotAction` deny does not allow it.
 - S3 bucket ARNs leave the Region and account fields empty.
 
 > **Trap:** A boundary Allow cannot substitute for a policy that grants access.

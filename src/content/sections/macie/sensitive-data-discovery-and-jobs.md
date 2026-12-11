@@ -6,6 +6,9 @@ revised:
   - date: 2026-12-10
     note: Macie policy findings require a security-reducing change after Macie is enabled; unchanged pre-existing conditions do not generate those findings.
     cards: [macie-001, macie-006]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [macie-021, macie-025]
 facts:
   - id: s3-scope
     text: Macie inventories S3 general purpose buckets, evaluates security and access settings, and discovers sensitive data in S3 objects.
@@ -132,18 +135,18 @@ cards:
     a: "A discovery results repository in S3 encrypted with an AWS KMS key, then query the stored results with Amazon Athena."
     facts: [job-records, results-repository]
   - id: macie-021
-    q: "Amazon Macie detects both credentials and personal information in one S3 object. Which sensitive data finding type covers the combination?"
-    a: "SensitiveData:S3Object/Multiple. Other types distinguish credentials, financial information, personal information, and custom identifier matches."
-    facts: [sensitive-finding-categories]
+    q: "A security team uses Amazon Macie to classify sensitive data in S3. What kinds of data can managed data identifiers detect?"
+    a: "They detect categories including credentials, financial information and personal information."
+    facts: [managed-identifiers]
   - id: macie-023
     q: "Amazon Macie reports S3BucketEncryptionDisabled for an S3 bucket. Are new uploads stored without server-side encryption?"
     a: "No. The bucket reverted to baseline SSE-S3 encryption, so new objects remain encrypted with an S3 managed key."
     trap: true
     facts: [encryption-reset-finding]
   - id: macie-025
-    q: "An Amazon Macie administrator wants a quick ranking of which S3 buckets hold the most sensitive data. What does automated sensitive data discovery provide for each bucket?"
-    a: "A sensitivity score and matching label: -1 for classification errors, or 1 through 99 automatically.\nOnly a manual override assigns 100."
-    facts: [bucket-sensitivity-score, bucket-classification-error, bucket-manual-score]
+    q: "A security team needs a quick way to prioritize monitored S3 buckets for sensitive data review. What does Amazon Macie automated discovery provide?"
+    a: "It assigns each monitored bucket a sensitivity score and a corresponding label."
+    facts: [bucket-sensitivity-score]
 ---
 
 Amazon Macie discovers sensitive content in S3 general purpose buckets and monitors bucket security settings. Personally identifiable information (PII) means data that can identify a person. Macie separates risks in access settings from sensitive content found inside objects.

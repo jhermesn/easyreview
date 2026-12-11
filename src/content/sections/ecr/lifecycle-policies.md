@@ -80,14 +80,15 @@ cards:
       - any-last
       - rule-priority
   - id: ecr-016
-    q: An ECR image is old enough for expiration but is referenced by a multi-architecture manifest
-      list. Why might it remain?
-    a: The manifest list must be deleted or archived first. Referenced images cannot expire while that
-      dependency remains.
-    trap: true
+    q: A team wants to automate cleanup of old images in a private Amazon ECR repository and review the impact first. What should it use?
+    a: Use an ECR lifecycle policy and preview the images it would affect before applying it.
     facts:
-      - manifest-dependency
-      - manifest-list
+      - lifecycle-cleanup
+      - preview-first
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [ecr-016]
 ---
 An ECR lifecycle policy removes images that meet retention rules, so a repository does not keep every build indefinitely. Expiration means deleting an image. A preview shows the affected images before the policy takes effect.
 

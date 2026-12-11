@@ -39,6 +39,7 @@
               "text": "Configuring code, image, and artifact repositories",
               "sections": [
                 "codecommit/repositories-and-git-access",
+                "codecommit/operations-in-depth",
                 "codeartifact/domains-and-repositories",
                 "ecr/repositories-and-image-tags",
                 "ecr/operations-in-depth",
@@ -93,6 +94,7 @@
                 "deployment-strategies/traffic-shifting-and-health-gates",
                 "deployment-strategies/rollback-and-schema-compatibility",
                 "codedeploy/rollbacks",
+                "codedeploy/operations-in-depth",
                 "reference-architectures/canary-release-with-automatic-rollback"
               ]
             }
@@ -368,6 +370,7 @@
                 "cloudformation/auto-scaling-update-policies",
                 "codedeploy/applications-and-deployment-groups",
                 "codedeploy/deployment-configurations",
+                "codedeploy/operations-in-depth",
                 "codedeploy/auto-scaling-integration",
                 "ec2-auto-scaling/instance-refresh",
                 "ec2-auto-scaling/refresh-checkpoints-and-rollback",
@@ -414,6 +417,7 @@
               "sections": [
                 "cloudformation/change-sets-and-update-behavior",
                 "cloudformation/deletion-and-replacement-policies",
+                "cloudformation/operations-in-depth-2",
                 "codepipeline/cloudformation-actions",
                 "cdk/context-and-lookups",
                 "cloudformation/alarm-rollback-triggers",
@@ -438,11 +442,13 @@
               "sections": [
                 "cloudformation/template-structure-and-dependencies",
                 "cloudformation/parameters-mappings-and-conditions",
+                "cloudformation/operations-in-depth-2",
                 "sam/templates-and-globals",
                 "sam/build-package-and-deploy",
                 "cdk/apps-stacks-and-constructs",
                 "cdk/synthesis-and-deployment",
                 "cdk/bootstrap-resources-and-roles",
+                "cdk/operations-in-depth",
                 "cdk/development-and-resource-management-commands",
                 "cloudformation/service-roles-and-capabilities"
               ]
@@ -851,6 +857,7 @@
               "sections": [
                 "event-processing-patterns/routing-queuing-and-streaming",
                 "lambda/invocation-and-retries",
+                "lambda/design-details",
                 "lambda/operations-in-depth-2",
                 "lambda/basics",
                 "lambda/operations-in-depth",
@@ -1101,6 +1108,7 @@
                 "cloudwatch/operations-in-depth-2",
                 "cloudwatch/operations-in-depth",
                 "xray/service-instrumentation",
+                "xray/operations-in-depth-2",
                 "cloudwatch/cross-account-observability",
                 "cloudwatch/real-user-monitoring",
                 "cloudwatch/container-insights",
@@ -1323,7 +1331,9 @@
               "text": "Configuring AWS X-Ray for different services (for example, containers, Amazon API Gateway, Lambda)",
               "sections": [
                 "xray/service-instrumentation",
+                "xray/operations-in-depth-2",
                 "adot/instrumentation-collectors-and-exporters",
+                "adot/operations-in-depth",
                 "xray/sampling-rules"
               ]
             },
@@ -1373,6 +1383,7 @@
                 "eventbridge/event-buses-and-patterns",
                 "eventbridge/operations-in-depth",
                 "lambda/invocation-and-retries",
+                "lambda/design-details",
                 "lambda/operations-in-depth-2",
                 "lambda/basics",
                 "lambda/operations-in-depth"
@@ -1698,6 +1709,7 @@
               "sections": [
                 "observability-strategy/incident-correlation-and-bottlenecks",
                 "xray/trace-analysis-and-retention",
+                "xray/operations-in-depth-2",
                 "xray/annotations-metadata-and-groups"
               ]
             },
@@ -1750,6 +1762,7 @@
                 "iam/policy-evaluation",
                 "iam/permissions-boundaries-and-session-policies",
                 "iam/saml-and-oidc-federation",
+                "iam/design-details-2",
                 "iam/operations-in-depth",
                 "api-gateway/authentication-and-api-keys",
                 "iam/root-user",
@@ -1766,6 +1779,7 @@
               "text": "Identity federation techniques (for example, using IAM identity providers and AWS IAM Identity Center)",
               "sections": [
                 "iam/saml-and-oidc-federation",
+                "iam/design-details-2",
                 "iam/operations-in-depth-2",
                 "iam/operations-in-depth",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
@@ -1798,6 +1812,7 @@
               "text": "Designing policies to enforce least privilege access",
               "sections": [
                 "iam/policy-evaluation",
+                "iam/design-details-2",
                 "iam/access-analyzer",
                 "iam/operations-in-depth",
                 "iam/resource-policy-principal-edge-cases",
@@ -1815,6 +1830,7 @@
               "text": "Implementing role-based and attribute-based access control patterns",
               "sections": [
                 "iam/rbac-and-abac",
+                "iam/design-details-2",
                 "iam/operations-in-depth"
               ]
             },
@@ -1835,6 +1851,7 @@
               "text": "Managing permissions to control access to human and machine identities (for example, enabling multi-factor authentication [MFA], AWS STS, IAM profiles)",
               "sections": [
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-2",
                 "iam/roles-basics",
                 "iam/more-essentials-2",
                 "iam/sts-sessions-and-role-chaining",
@@ -1843,6 +1860,7 @@
                 "ecs/task-and-execution-roles",
                 "eks/pod-identity",
                 "lambda/execution-roles-and-resource-policies",
+                "lambda/design-details",
                 "lambda/operations-in-depth-2",
                 "secrets-manager/cross-account-access",
                 "systems-manager/session-manager",
@@ -1883,8 +1901,10 @@
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "vpc/operations-in-depth",
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "vpc/subnets-and-gateways",
-                "network-firewall/operations-in-depth"
+                "network-firewall/operations-in-depth",
+                "waf/web-acl-logs"
               ]
             },
             {
@@ -1908,8 +1928,11 @@
                 "kms/key-policies-and-grants",
                 "kms/operations-in-depth-2",
                 "kms/key-rotation",
+                "kms/design-details",
+                "kms/operations-in-depth-3",
                 "kms/operations-in-depth",
                 "s3/encryption-and-bucket-keys",
+                "s3/design-details-3",
                 "s3/public-access-and-object-ownership",
                 "cloudfront/origin-access-control",
                 "cloudfront/basics",
@@ -1958,6 +1981,8 @@
               "text": "Encrypting data in transit and data at rest (for example, AWS KMS, AWS CloudHSM, ACM)",
               "sections": [
                 "kms/envelope-encryption-and-context",
+                "kms/design-details",
+                "kms/operations-in-depth-3",
                 "cloudhsm/dedicated-hsm-workloads",
                 "cloudhsm/operations-in-depth",
                 "acm/public-certificates-and-domain-validation",
@@ -2022,6 +2047,7 @@
                 "waf/managed-and-rate-based-rules",
                 "waf/operations-in-depth",
                 "s3/encryption-and-bucket-keys",
+                "s3/design-details-3",
                 "s3/public-access-and-object-ownership",
                 "s3/operations-in-depth-2",
                 "trusted-advisor/checks-and-event-notifications",
@@ -2050,6 +2076,7 @@
                 "config/operations-in-depth",
                 "cloudformation/drift-detection-and-remediation",
                 "vpc/flow-logs",
+                "vpc/design-details",
                 "vpc/operations-in-depth-2",
                 "vpc/security-basics",
                 "vpc/more-essentials",

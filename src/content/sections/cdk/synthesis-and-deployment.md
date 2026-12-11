@@ -7,10 +7,6 @@ facts:
     text: Synthesis produces a cloud assembly containing CloudFormation templates and deployment
       artifacts such as file and image assets.
     source: https://docs.aws.amazon.com/cdk/v2/guide/deploy.html#deploy-how-synth
-  - id: lifecycle
-    text: The synthesis lifecycle is construction, preparation with Aspects, validation, then synthesis
-      triggered by app.synth().
-    source: https://docs.aws.amazon.com/cdk/v2/guide/deploy.html#deploy-how-synth
   - id: output
     text: The CDK CLI writes the cloud assembly to cdk.out by default.
     source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options
@@ -45,20 +41,6 @@ facts:
   - id: approval-broadening
     text: broadening prompts when changes widen permissions or security group rules.
     source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-deploy.html#ref-cli-cmd-deploy-options
-  - id: alarm-limit
-    text: --rollback-trigger-alarm-arns accepts up to 5 CloudWatch metric alarms.
-    source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-deploy.html#ref-cli-cmd-deploy-options
-  - id: alarms
-    text: An alarm entering ALARM during rollback monitoring causes CloudFormation to roll back the
-      deployment.
-    source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-deploy.html#ref-cli-cmd-deploy-options
-  - id: monitoring
-    text: --monitoring-time-minutes accepts whole numbers from 0 to 180 when used with rollback trigger
-      alarms.
-    source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-deploy.html#ref-cli-cmd-deploy-options
-  - id: monitoring-default
-    text: The monitoring-time default is 0, so alarms are monitored only during deployment.
-    source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-deploy.html#ref-cli-cmd-deploy-options
   - id: deploy-role
     text: DeploymentActionRole submits deployments.
     source: https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-env.html#bootstrapping-env-default
@@ -75,14 +57,6 @@ cards:
       - deployment
       - method
       - direct
-  - id: cdk-002
-    q: What are the AWS CDK synthesis lifecycle phases, and when does deployment start?
-    a: Construction, preparation with Aspects, validation, then synthesis. The CDK app exits before
-      CloudFormation deployment; deploy-time code can use a custom resource.
-    facts:
-      - lifecycle
-      - runtime
-      - custom-resource
   - id: cdk-004
     q: What does the AWS CDK deploy --require-approval option control?
     a: "Approval prompts: any-change, broadening or never. The default broadening prompts when
@@ -98,16 +72,6 @@ cards:
     facts:
       - prepared
       - execute
-  - id: cdk-022
-    q: An AWS CDK team wants CloudFormation to roll back when application alarms fire. Which deployment
-      options apply?
-    a: Use --rollback-trigger-alarm-arns with up to 5 metric alarms. Set --monitoring-time-minutes from
-      0 to 180 for monitoring after completion; the default is 0.
-    facts:
-      - alarm-limit
-      - alarms
-      - monitoring
-      - monitoring-default
   - id: cdk-029
     q: An AWS CDK app must run custom logic after CloudFormation creates a resource. Can ordinary code
       following the construct constructor wait for that creation?
@@ -192,10 +156,8 @@ Synthesis turns a CDK app into deployment files called a cloud assembly. Deploym
 
 ### How it works
 
-1. Construct the app and its resource tree.
-2. Prepare constructs, apply Aspects (operations across that tree), and validate the result.
-3. Synthesize CloudFormation templates and assets into `cdk.out` by default.
-4. Upload assets and submit the template to CloudFormation for deployment.
+1. Synthesize a cloud assembly containing CloudFormation templates and deployment artifacts into `cdk.out` by default.
+2. Upload assets and submit the template to CloudFormation for deployment.
 
 A change set is a proposed CloudFormation update that can be reviewed before execution.
 
@@ -209,13 +171,10 @@ A change set is a proposed CloudFormation update that can be reviewed before exe
 ### Exam cues
 
 - If the question says external tooling must review a proposed stack update, think `prepare-change-set` followed by `execute-change-set`, because preparation does not execute the update.
-- If the question says a health alarm should undo a deployment, think rollback trigger alarms, because CloudFormation monitors them during deployment and the configured monitoring period.
 - If the question says code must react during resource creation, think a custom resource, because the CDK app has already exited.
 
 ### Remember
 
 - `--require-approval` accepts `any-change`, `broadening` and `never`; default `broadening`.
-- Rollback triggers accept up to 5 metric alarms.
-- Post-deployment monitoring is 0 to 180 whole minutes; default 0 monitors only during deployment.
 
 > **Trap:** Template generation and resource creation happen at different times. A CDK constructor cannot wait for a resource that CloudFormation has not deployed yet.

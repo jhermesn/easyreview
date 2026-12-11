@@ -1,0 +1,51 @@
+---
+title: CloudFront logs for troubleshooting
+level: associate
+order: 45
+facts:
+  - id: logs-edge-result-type
+    text: "CloudFront x-edge-result-type response classifications include Hit, Miss, RefreshHit, Error, Redirect, LimitExceeded, CapacityExceeded and LambdaExecutionError."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
+  - id: logs-cache-result-meanings
+    text: "CloudFront logs use Hit for a cached response, Miss for an origin request and RefreshHit for an expired cached object checked with the origin."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
+  - id: logs-error-result
+    text: "CloudFront logs typically use Error for 4xx or 5xx responses, but also use it when a client disconnects before receiving the complete response."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
+cards:
+  - id: cloudfront-078
+    q: "A team sees frequent origin traffic and 5xx failures behind CloudFront and wants to inspect whether requests were served from cache, revalidated, or failed. Which CloudFront log field and values show this?"
+    a: "Inspect `x-edge-result-type`: examples include **Hit** (cached), **Miss** (origin fetch), **RefreshHit** (expired object checked with origin), and **Error** (usually 4xx/5xx or client disconnect).\nOther values include Redirect, LimitExceeded, CapacityExceeded and LambdaExecutionError."
+    facts: [logs-edge-result-type, logs-cache-result-meanings, logs-error-result]
+revised:
+  - date: 2026-12-11
+    note: "CloudFront result classifications include redirects, quota and capacity failures, and Lambda execution failures alongside cache and error results."
+    cards: [cloudfront-078]
+---
+CloudFront logs classify how each response was handled. When investigating origin requests or failed responses, inspect `x-edge-result-type` to distinguish cached delivery, an origin request, and an expired object checked with the origin.
+
+### How it works
+
+1. Read `x-edge-result-type` for the response being investigated. Its classifications include cache outcomes, errors, redirects, and specific failure categories.
+2. Distinguish the cache outcomes: `Hit` means a cached response, `Miss` means an origin request, and `RefreshHit` means an expired cached object was checked with the origin.
+3. Interpret `Error` carefully. It usually accompanies a 4xx or 5xx response, but can also mean that the client disconnected before receiving the complete response.
+4. Look for the other classifications as well: `Redirect`, `LimitExceeded`, `CapacityExceeded`, and `LambdaExecutionError` are possible values. Do not reduce the field to just hits and misses.
+
+### Exam cues
+
+- If the question says distinguish cached responses from origin requests, think `Hit` versus `Miss`, because those values identify the two outcomes.
+- If the question says an expired cached object was checked with the origin, think `RefreshHit`, because that is the classification for this cache outcome.
+- If the question says `Error` proves an origin failure, think client disconnect as another possibility, because an incomplete response can receive that classification too.
+
+### Remember
+
+| Value | Meaning |
+|---|---|
+| `Hit` | Cached response |
+| `Miss` | Origin request |
+| `RefreshHit` | Expired cached object checked with the origin |
+| `Error` | Usually 4xx or 5xx, or an incomplete response after client disconnect |
+
+- Other values include `Redirect`, `LimitExceeded`, `CapacityExceeded`, and `LambdaExecutionError`.
+
+> **Trap:** An `Error` classification alone does not prove that the origin returned an error. A client disconnect before the complete response arrives can produce the same classification.

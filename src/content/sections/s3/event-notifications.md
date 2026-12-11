@@ -6,6 +6,9 @@ revised:
   - date: 2026-12-03
     note: S3 emits ObjectAcl:Put only when the request changes the object's ACL; a request that leaves it unchanged produces no event.
     cards: [s3-128]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [s3-128]
 facts:
   - id: events-purpose
     text: S3 event notifications send messages when configured bucket events occur.
@@ -189,9 +192,9 @@ cards:
     facts:
       - events-lifecycle-delete
   - id: s3-128
-    q: A security team wants a Lambda function to run whenever someone changes an object's ACL in an S3 bucket. Which S3 event type does it subscribe to?
-    a: s3:ObjectAcl:Put, which reports a new or changed object ACL. A request that leaves the ACL unchanged produces no event.
-    facts: [acl-event]
+    q: An application must process new files uploaded to an Amazon S3 bucket with AWS Lambda. How can it start the processing automatically?
+    a: Configure an S3 event notification for object creation that invokes the Lambda function. Grant S3 permission to invoke it.
+    facts: [events-created, events-targets, events-policy]
   - id: s3-166
     q: "An app must start processing as soon as a Glacier Deep Archive restore finishes. Which S3 event type fits?"
     a: "s3:ObjectRestore:Completed, sent to SNS, SQS, Lambda or EventBridge."

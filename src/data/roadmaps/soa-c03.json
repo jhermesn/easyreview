@@ -134,7 +134,6 @@
     "step-functions",
     "deployment-strategies",
     "codedeploy",
-    "codepipeline",
     "codecommit",
     "devops-agent",
     "kiro",

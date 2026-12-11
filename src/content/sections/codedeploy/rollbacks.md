@@ -41,14 +41,6 @@ facts:
   - id: alarm-definition
     text: A CloudWatch metric alarm evaluates a metric against a threshold over time.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html#CloudWatch_Alarms
-  - id: alarm-poll-default
-    text: ignorePollAlarmFailure defaults to false, stopping deployment if CodeDeploy cannot retrieve
-      CloudWatch alarm status; true allows it to continue.
-    source: https://docs.aws.amazon.com/codedeploy/latest/APIReference/API_AlarmConfiguration.html#CodeDeploy-Type-AlarmConfiguration-ignorePollAlarmFailure
-  - id: alarm-override
-    text: CreateDeployment can override a deployment group's alarm configuration, and the caller needs
-      the UpdateDeploymentGroup IAM permission to specify the override.
-    source: https://docs.aws.amazon.com/codedeploy/latest/APIReference/API_CreateDeployment.html#CodeDeploy-CreateDeployment-request-overrideAlarmConfiguration
   - id: alarm-role
     text: CodeDeploy alarm monitoring requires CloudWatch access on the service role, including
       cloudwatch:DescribeAlarms.
@@ -87,21 +79,6 @@ cards:
     facts:
       - manual
       - new-deployment
-  - id: codedeploy-063
-    q: A CodeDeploy deployment cannot retrieve its CloudWatch alarm status. What happens by default,
-      and which option allows it to continue?
-    a: The deployment stops by default. Set ignorePollAlarmFailure to true to continue when alarm
-      status cannot be retrieved.
-    facts:
-      - alarm-poll-default
-  - id: codedeploy-064
-    q: A CodeDeploy operator must deploy a known working revision while overriding a deployment group's
-      CloudWatch alarm configuration. What permission is required for the override?
-    a: The CreateDeployment caller also needs codedeploy:UpdateDeploymentGroup. Specify
-      overrideAlarmConfiguration for that deployment.
-    facts:
-      - alarm-override
-      - manual
   - id: codedeploy-068
     q: A CodeDeploy deployment group must stop a release when a CloudWatch alarm activates. What
       permission must the CodeDeploy service role have to monitor the alarm?
@@ -121,21 +98,18 @@ Rollback releases a previously deployed revision again so the application can re
 3. If rollback triggers, CodeDeploy starts another deployment. An individual release can override its deployment group's rollback settings.
 4. For EC2 in-place rollback, remove files tracked in the cleanup file and install the older revision. For EC2 blue/green, traffic can return to originals that still exist.
 5. For manual recovery, create a deployment that selects a previously deployed revision.
-6. To deploy a known working revision without an alarm configuration blocking it, override the alarm configuration for that deployment. The caller also needs `codedeploy:UpdateDeploymentGroup`.
 
 ### Exam cues
 
 - If the question says rollback created a different deployment ID, think expected behavior, because CodeDeploy records recovery as a new deployment.
 - If the question says latency must trigger automatic recovery, think CloudWatch alarm plus rollback on alarm thresholds, because an alarm alone can stop without recovering.
 - If the question says a rollback must undo script side effects, think explicit recovery logic, because CodeDeploy does not reconcile arbitrary script actions.
-- If the question says CloudWatch alarm status is unavailable, think `ignorePollAlarmFailure`, because its default stops the deployment.
 
 ### Remember
 
 - Automatic rollback uses the last known good revision.
 - A deployment can override the deployment group's rollback configuration.
 - `Continue deployments even if alarm status is unavailable` is the `ignorePollAlarmFailure` option.
-- `ignorePollAlarmFailure` defaults to false. Set it to true to continue without an alarm status.
 - EC2 blue/green traffic recovery needs original instances that have not been terminated.
 
 > **Trap:** A rollback is not a snapshot restore. Files created or external changes made by scripts need their own recovery logic.

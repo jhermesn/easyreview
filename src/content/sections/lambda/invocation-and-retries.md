@@ -78,9 +78,6 @@ facts:
   - id: managed-instances
     text: "Lambda Managed Instances run Lambda functions on EC2 instances defined by a capacity provider with VPC configuration, use EC2 pricing options such as Savings Plans and Reserved Instances, and let one execution environment handle several invocations at once."
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html
-  - id: function-url-cors
-    text: "Lambda function URL CORS settings specify which browser origins, methods, and request headers may access the endpoint."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html#urls-cors
   - id: function-url-public-network
     text: "Lambda function URLs require a public internet access path and do not support AWS PrivateLink."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html
@@ -218,10 +215,6 @@ cards:
     q: "A steady, high-volume AWS Lambda workload should use EC2 Savings Plans and specialized instance types without managing servers. Which Lambda option fits, and how does its concurrency differ?"
     a: "Lambda Managed Instances. Functions run on EC2 instances from a capacity provider, and one execution environment can handle several invocations at once."
     facts: [managed-instances]
-  - id: lambda-091
-    q: "A browser application on another domain calls an AWS Lambda function URL using a custom request header. Which endpoint settings control the permitted origin and header?"
-    a: "Configure the function URL's CORS `AllowOrigins` and `AllowHeaders` settings, along with the required methods."
-    facts: [function-url-cors]
   - id: lambda-093
     q: "An application must call AWS Lambda through a private network endpoint with no public internet path. Can it use a Lambda function URL?"
     a: "No. Function URLs are public internet endpoints and do not support AWS PrivateLink."
@@ -246,7 +239,7 @@ Lambda runs function code in response to invocations, meaning requests to execut
 4. An event source mapping, a Lambda resource that reads a queue or stream, follows its source-specific retry rules. For SQS, configure visibility timeout and the source queue's redrive policy, which moves repeatedly received messages to a failure queue.
 5. Set timeout, memory, and temporary storage for the work. More memory also provides more CPU capacity. Each environment has its own encrypted `/tmp` scratch directory.
 6. For long-running workflows, a Lambda durable function uses checkpoints, saved progress for operations, and replay. Replay reuses completed checkpoint results; waits suspend execution without compute charges.
-7. A function URL exposes a public internet endpoint. It does not support PrivateLink. For browser calls from another domain, configure cross-origin resource sharing (CORS) with the permitted origins, methods, and headers. Reserved concurrency caps simultaneous function executions through the URL; excess requests receive HTTP 429.
+7. A function URL exposes a public internet endpoint. It does not support PrivateLink. Reserved concurrency caps simultaneous function executions through the URL; excess requests receive HTTP 429.
 
 | Invocation path | Result delivery | Function-error retry owner |
 |---|---|---|
@@ -258,7 +251,6 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 
 ### Exam cues
 
-- If the question says a browser on another domain calls a function URL, think its CORS configuration, because it controls permitted browser origins and request headers.
 - If the question says a Lambda endpoint must be private, think a different invocation path, because function URLs require public internet access.
 - If the question says a synchronous Lambda call failed, think caller retry logic, because Lambda does not automatically retry that function error.
 - If the question says CPU-bound Lambda processing is slow, think increasing memory, because CPU capacity scales with memory.

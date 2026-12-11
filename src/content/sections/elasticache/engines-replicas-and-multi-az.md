@@ -229,9 +229,9 @@ cards:
     trap: true
     facts: [memcached, multi-az]
   - id: elasticache-030
-    q: Can an IAM-authenticated Amazon ElastiCache connection reauthenticate inside a MULTI/EXEC transaction?
-    a: No. Data commands can run inside the transaction, but reauthentication must happen outside it.
-    facts: [iam-transaction-reauth]
+    q: A team wants clients to authenticate to Amazon ElastiCache for Valkey or Redis OSS using IAM identities instead of passwords. What can it use?
+    a: Use ElastiCache IAM authentication for Valkey or Redis OSS version 7 or later.
+    facts: [iam-auth]
   - id: elasticache-031
     q: What must a client provide before running commands on an Amazon ElastiCache Redis OSS server protected by AUTH?
     a: The configured authentication token or password.
@@ -240,6 +240,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [elasticache-029]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [elasticache-030]
 ---
 ElastiCache keeps data in memory to serve application reads without repeatedly querying an underlying database. Choose an engine and a deployment type before deciding how to partition data, add replicas, or recover from failure.
 

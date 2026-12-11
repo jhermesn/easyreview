@@ -185,7 +185,8 @@
                 "rds/storage-autoscaling-and-metrics",
                 "rds/proxy-connection-pooling",
                 "rds/read-replicas-and-regional-recovery",
-                "cloudwatch/alarm-evaluation-and-missing-data"
+                "cloudwatch/alarm-evaluation-and-missing-data",
+                "rds/performance-recommendations"
               ]
             },
             {
@@ -442,7 +443,6 @@
               "text": "Use and manage third-party tools to automate resource deployment (for example, Terraform, Git).",
               "sections": [
                 "codecommit/repositories-and-git-access",
-                "codepipeline/stages-actions-and-triggers",
                 "service-catalog/products-portfolios-and-versions",
                 "configuration-management/terraform-operations"
               ]
@@ -546,7 +546,8 @@
               "text": "Implement remediation based on the results of AWS Trusted Advisor security checks.",
               "sections": [
                 "trusted-advisor/basics",
-                "trusted-advisor/checks-and-event-notifications"
+                "trusted-advisor/checks-and-event-notifications",
+                "trusted-advisor/security-check-remediation"
               ]
             },
             {
@@ -630,7 +631,8 @@
                 "config/automation-remediation-and-retries",
                 "eventbridge/event-buses-and-patterns",
                 "security-agent/basics",
-                "security-agent/reviews-and-penetration-tests"
+                "security-agent/reviews-and-penetration-tests",
+                "inspector/findings-reports-and-remediation"
               ]
             }
           ]
@@ -675,6 +677,7 @@
               "sections": [
                 "route53/resolver-dns-firewall",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/web-acl-logs",
                 "waf/managed-and-rate-based-rules",
                 "shield/standard-and-advanced-protection",
                 "network-firewall/firewall-endpoints-and-routing",
@@ -767,7 +770,9 @@
                 "cloudwatch/logs-insights",
                 "athena/s3-log-queries-and-permissions",
                 "cloudfront/ttl-stale-content-and-invalidation",
-                "waf/web-acl-scope-and-rule-actions"
+                "waf/web-acl-scope-and-rule-actions",
+                "waf/web-acl-logs",
+                "cloudfront/logs-for-troubleshooting"
               ]
             },
             {
@@ -776,7 +781,8 @@
               "text": "Identify and remediate CloudFront caching issues.",
               "sections": [
                 "cloudfront/cache-behaviors-and-policies",
-                "cloudfront/ttl-stale-content-and-invalidation"
+                "cloudfront/ttl-stale-content-and-invalidation",
+                "cloudfront/logs-for-troubleshooting"
               ]
             },
             {
@@ -794,7 +800,9 @@
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "client-vpn/remote-user-connectivity",
                 "direct-connect/connections-lags-and-gateways",
-                "reference-architectures/hybrid-network-hub"
+                "reference-architectures/hybrid-network-hub",
+                "direct-connect/connection-troubleshooting",
+                "site-to-site-vpn/tunnel-troubleshooting"
               ]
             },
             {

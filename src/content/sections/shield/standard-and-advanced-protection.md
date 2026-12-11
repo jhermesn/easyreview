@@ -144,9 +144,9 @@ cards:
     a: "The traffic comes from multiple compromised systems. Blocking one sender can leave other sources sending the flood."
     facts: [ddos]
   - id: shield-025
-    q: "A company using AWS Shield Advanced assumes all AWS WAF features are free on its protected resources. Is that correct?"
-    a: "No. Standard web ACL, rule and request fees are included within the covered usage allowance. Features such as Bot Control and usage beyond the allowance incur extra charges."
-    facts: [included-waf-fees]
+    q: "A company needs AWS Shield Advanced to automatically mitigate application layer DDoS attacks. Which AWS service does Shield Advanced use for this protection?"
+    a: "AWS WAF. Shield Advanced can manage WAF protections to count or block attack requests."
+    facts: [waf-integration, automatic-mitigation]
 diagrams: []
 revised:
   - date: 2026-12-10
@@ -158,6 +158,9 @@ revised:
   - date: 2026-11-23
     note: The card now tests where Shield Advanced attack metrics and reports appear.
     cards: [shield-014]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [shield-025]
 ---
 AWS Shield helps keep applications available during a distributed denial of service (DDoS) attack, where many systems flood a target with traffic. Standard protection is automatic. Advanced adds explicitly configured protection for supported resources.
 

@@ -93,12 +93,6 @@ facts:
   - id: private-ipv6
     text: "Amazon VPC supports private IPv6 ranges as well as public IPv6 addresses. AWS does not advertise private IPv6 ranges to the internet and does not permit advertising them there."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html#vpc-ipv6-addresses-private
-  - id: gateway-ingress-inspection
-    text: "A route table associated with an internet gateway or virtual private gateway can direct incoming traffic for a VPC subnet to a security appliance network interface."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html#appliance-routing-configuration
-  - id: local-route-replacement
-    text: "A VPC local route can target an appliance network interface instead of local routing; its target can later be restored to local."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/replace-local-route-target.html
   - id: nat-hybrid-ingress
     text: "Site-to-Site VPN and Direct Connect traffic can reach a NAT gateway through a transit gateway, but cannot reach it through a virtual private gateway or VPC peering."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html
@@ -199,14 +193,6 @@ cards:
     q: "Must an Amazon VPC use publicly advertised IPv6 ranges when its IPv6 workloads need only private connectivity?"
     a: "No. Use private IPv6 ranges, which AWS does not advertise and does not allow to be advertised to the internet."
     facts: [private-ipv6]
-  - id: vpc-139
-    q: "How can an Amazon VPC inspect traffic arriving through its internet gateway before the traffic reaches an application subnet?"
-    a: "Associate a gateway route table with the internet gateway and route the application subnet's incoming traffic to the inspection appliance network interface."
-    facts: [gateway-ingress-inspection]
-  - id: vpc-140
-    q: "An Amazon VPC must send traffic covered by its local route through an appliance. Can the team replace the local route target and restore normal routing later?"
-    a: "Yes. Replace the target with the appliance network interface, then restore the target to `local` when needed."
-    facts: [local-route-replacement]
   - id: vpc-141
     q: "On-premises clients connected by AWS Site-to-Site VPN must reach an Amazon VPC NAT gateway. Which transit connection supports this path?"
     a: "A transit gateway. A virtual private gateway and VPC peering cannot provide this inbound path to the NAT gateway."
@@ -292,7 +278,7 @@ A VPC route table chooses where traffic goes. Each route pairs a destination add
 | Private connectivity through address translation | Private NAT gateway; no Elastic IP or internet egress |
 | Outbound-only IPv6 internet access | Egress-only internet gateway |
 
-Keep the main route table limited to local routing and explicitly associate tables for additional paths. For ingress inspection, associate a route table with the internet gateway or virtual private gateway and target the appliance network interface. A local route can also target that interface and later be restored to `local`.
+Keep the main route table limited to local routing and explicitly associate tables for additional paths.
 
 Private IPv6 ranges are available when workloads need private connectivity; AWS does not advertise those ranges to the internet. For inbound access to a NAT gateway from Site-to-Site VPN or Direct Connect, use a transit gateway rather than a virtual private gateway or VPC peering.
 
@@ -311,8 +297,6 @@ For a NAT instance, use a public subnet with a public IPv4 or Elastic IP address
 
 - Regional NAT in automatic mode covers multiple AZs without public subnets; zonal NAT per AZ is an alternative.
 - Private IPv6 ranges cannot be advertised to the internet from AWS.
-- Local route targets can be replaced with an appliance network interface and restored.
-
 - Each subnet uses one route table; several subnets can share it.
 - IPv6 internet traffic uses public IPv6 addresses directly; IPv4 uses translation at the internet gateway.
 - An egress-only internet gateway is redundant, highly available and horizontally scaled.

@@ -36,9 +36,6 @@ facts:
   - id: route-propagation
     text: "With a virtual private gateway, enable route propagation on the subnet route tables so the VPN static prefixes or BGP routes appear there when the connection is up."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/SetUpVPNConnections.html#vpn-configure-routing
-  - id: cgw-behind-nat
-    text: "If the customer gateway device sits behind NAT, register the NAT device public IP address as the customer gateway address and allow UDP 500 and 4500 for NAT traversal."
-    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/cgw-options.html
   - id: tunnel-auth
     text: "Site-to-Site VPN tunnel endpoints authenticate with a pre-shared key, the default, or with certificates."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-tunnel-authentication-options.html
@@ -60,9 +57,6 @@ facts:
   - id: aws-initiation-ikev2
     text: "AWS-initiated Site-to-Site VPN tunnel startup supports IKEv2 only."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/initiate-vpn-tunnels.html#ike-initiation-rules
-  - id: ike-key-agreement
-    text: "Site-to-Site VPN uses Diffie-Hellman during IKE negotiation to establish temporary keys between the customer gateway device and virtual private gateway."
-    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/CGRequirements.html
   - id: static-remote-prefixes
     text: "For AWS Site-to-Site VPN without BGP route advertisements, select static routing and enter the remote network IP prefixes on the VPN connection."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-static-dynamic.html
@@ -71,9 +65,6 @@ facts:
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-cloudwatch-vpn.html
   - id: vpn-tunnel-logs
     text: "Site-to-Site VPN tunnel logs in CloudWatch Logs record IKE Phase 1 and IPsec Phase 2 negotiation failures, dead peer detection timeouts and BGP session events."
-    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html
-  - id: vpn-ike-ipsec-mismatch
-    text: "Mismatched IKE or IPsec parameters, such as encryption, integrity, Diffie-Hellman group, pre-shared key or traffic selectors, prevent a Site-to-Site VPN tunnel from coming up or passing traffic."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html
   - id: vpn-bgp-limits
     text: "A customer gateway can advertise at most 100 dynamic routes to a VPN on a virtual private gateway, or 1,000 to a VPN on a transit gateway."
@@ -104,9 +95,9 @@ cards:
     a: "The hourly connection charge still applies; data transfer charges add only for traffic sent."
     facts: [vpn-pricing]
   - id: site-to-site-vpn-021
-    q: Must a public AWS Site-to-Site VPN customer gateway have an IP address when using a private certificate from AWS Private CA?
-    a: No. An IP address is not required for that public VPN configuration.
-    facts: [certificate-no-ip]
+    q: A company needs to encrypt traffic between its on-premises network and an AWS VPC. Which connection option fits?
+    a: Use AWS Site-to-Site VPN. It connects the networks using IPsec.
+    facts: [secure-connection]
   - id: site-to-site-vpn-022
     q: "A Site-to-Site VPN design wants AWS to start tunnel negotiation and restart it after a failure, instead of waiting for the on-premises device. What is needed?"
     a: "Set the tunnel options so AWS initiates and restarts IKE negotiation. This works with IKEv2 only, so the on-premises device must support IKEv2."
@@ -128,10 +119,6 @@ cards:
     q: "A Site-to-Site VPN tunnel drops unexpectedly. Which CloudWatch metric alerts on tunnel status, and where can an operator inspect IKE, IPsec, DPD and BGP failure details?"
     a: "Alert on the CloudWatch `TunnelState` metric (`0` means down, `1` means up) and inspect VPN tunnel logs in CloudWatch Logs for IKE, IPsec, dead peer detection and BGP errors."
     facts: [vpn-tunnel-state-metric, vpn-tunnel-logs]
-  - id: site-to-site-vpn-029
-    q: "A Site-to-Site VPN tunnel fails to establish IKE or IPsec, or shows UP without passing traffic. What configuration issues commonly cause this?"
-    a: "Mismatched IKE or IPsec parameters (encryption, integrity, Diffie-Hellman group, pre-shared key) or mismatched traffic selectors on a policy-based firewall."
-    facts: [vpn-ike-ipsec-mismatch]
   - id: site-to-site-vpn-030
     q: "A dynamically routed Site-to-Site VPN tunnel's BGP session drops from Established to Idle after the on-premises router advertises additional prefixes. What limit was likely exceeded?"
     a: "The BGP route advertisement quota: **100 routes** on a virtual private gateway or **1,000 routes** on a transit gateway. Summarize routes to stay within the limit."
@@ -163,6 +150,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [site-to-site-vpn-023]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [site-to-site-vpn-021]
 ---
 Site-to-Site VPN connections use two encrypted tunnels for availability. A virtual private cloud (VPC) is an isolated virtual network in AWS.
 
@@ -171,8 +161,8 @@ Site-to-Site VPN connections use two encrypted tunnels for availability. A virtu
 1. Select an AWS endpoint: a virtual private gateway for one VPC, or a transit gateway for multiple VPCs and on-premises networks.
 2. Configure the customer gateway device. The connection has two tunnels that terminate in different Availability Zones. Both tunnels carry traffic in both directions; AWS normally prefers one for outbound traffic and can fail over to the other.
 3. Configure the customer gateway device and VPC route tables for the traffic path. When the device does not support Border Gateway Protocol (BGP) route advertisements, select static routing and enter the remote network prefixes on the VPN connection.
-4. Internet Key Exchange (IKE) uses Diffie-Hellman to establish temporary shared keys. With IKEv2, AWS can initiate tunnel startup. Configure the dead peer detection (DPD) timeout action if AWS should restart negotiation after a peer stops responding.
-5. Monitor tunnel health with the CloudWatch `TunnelState` metric (`1` up, `0` down) and enable VPN tunnel logs in CloudWatch Logs. Those logs expose IKE Phase 1 and IPsec Phase 2 parameter or traffic-selector mismatches, DPD timeouts and BGP errors such as exceeding the route quota (100 for a virtual private gateway, 1,000 for a transit gateway).
+4. With Internet Key Exchange version 2 (IKEv2), AWS can initiate tunnel startup. Configure the dead peer detection (DPD) timeout action if AWS should restart negotiation after a peer stops responding.
+5. Monitor tunnel health with the CloudWatch `TunnelState` metric (`1` up, `0` down) and VPN tunnel logs in CloudWatch Logs. Those logs record IKE Phase 1 and IPsec Phase 2 negotiation failures, DPD timeouts, and BGP session events. AWS terminates a BGP session when the peer exceeds its prefix limit: 100 routes for a virtual private gateway or 1,000 for a transit gateway.
 
 ### Exam cues
 
@@ -181,7 +171,7 @@ Site-to-Site VPN connections use two encrypted tunnels for availability. A virtu
 - If the question says encrypt Direct Connect traffic without public addresses, think private IP Site-to-Site VPN, because it encrypts traffic over Direct Connect.
 - If the question says a VPN is up but VPC instances cannot reach the remote network, think subnet route tables, because route propagation can add VPN routes for a virtual private gateway.
 - If the question asks for tunnel bandwidth, think standard or Large Bandwidth Tunnels, because their per-tunnel limits differ.
-- If the question says a Site-to-Site VPN tunnel will not establish or drops, think `TunnelState` and VPN tunnel logs in CloudWatch Logs, because they expose IKE/IPsec mismatches, DPD timeouts and BGP session errors.
+- If the question says a Site-to-Site VPN tunnel drops, think `TunnelState` and VPN tunnel logs in CloudWatch Logs, because they report tunnel status, negotiation failures, DPD timeouts, and BGP session events.
 
 ### Remember
 
