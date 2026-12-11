@@ -59,7 +59,14 @@ facts:
   - id: extended-threat-detection
     text: "GuardDuty Extended Threat Detection is enabled by default and correlates signals across data sources, resources and time into findings describing multi-stage attack sequences."
     source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-extended-threat-detection.html
+  - id: root-credential-usage
+    text: "GuardDuty can generate the finding `Policy:IAMUser/RootCredentialUsage` when an API request uses an AWS account root user sign-in credential."
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html#policy-iam-rootcredentialusage
 cards:
+  - id: guardduty-044
+    q: "A security team investigates an API request made with AWS account root user sign-in credentials. Which Amazon GuardDuty finding type can identify this activity?"
+    a: "`Policy:IAMUser/RootCredentialUsage`."
+    facts: [root-credential-usage]
   - id: guardduty-007
     q: A team has not configured a CloudTrail trail or VPC Flow Logs delivery. Can GuardDuty analyze foundational events?
     a: Yes. GuardDuty consumes independent streams without changing the customer's CloudTrail or flow log configuration.
@@ -124,6 +131,7 @@ GuardDuty findings report potential security issues in accounts, workloads, or d
 
 ### Exam cues
 
+- If the question says an API request used root user sign-in credentials, think `Policy:IAMUser/RootCredentialUsage`, because GuardDuty can report that activity.
 - If the question says no trail or VPC flow log delivery exists, think foundational detection still works, because GuardDuty receives independent streams.
 - If the question says scan new S3 objects for malware, think Malware Protection for S3, because S3 Protection focuses on data activity rather than object scanning.
 - If S3 malware scanning cannot access encrypted uploads, check the service role's EventBridge, S3, and KMS permissions.

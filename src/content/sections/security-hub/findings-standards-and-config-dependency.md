@@ -60,7 +60,14 @@ facts:
   - id: post-enable
     text: "Security Hub CSPM collects only findings generated after it is enabled; it does not backfill findings generated earlier."
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html#securityhub-get-started
+  - id: s3-public-access-controls
+    text: "Security Hub CSPM controls S3.1, S3.2, S3.3, and S3.8 check account-level S3 Block Public Access settings, public read access, public write access, and bucket-level Block Public Access settings, respectively, for S3 general purpose buckets."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-1
 cards:
+  - id: security-hub-041
+    q: "A security team needs AWS Security Hub CSPM checks for public read and write access to S3 general purpose buckets and for missing Block Public Access settings. Which controls should it review?"
+    a: "Review S3.2 for public read, S3.3 for public write, S3.1 for account-level settings, and S3.8 for bucket-level settings."
+    facts: [s3-public-access-controls]
   - id: security-hub-001
     q: Which prerequisite supports most AWS Security Hub CSPM control checks when CSPM is enabled without Security Hub?
     a: Enable AWS Config and record the resource types required by the controls in each participating account and Region. When both CSPM and Security Hub are enabled, CSPM creates a service-linked recorder automatically.
@@ -190,6 +197,7 @@ Control findings drive the security scores across enabled controls and within ea
 
 ### Exam cues
 
+- If the question says check public access to S3 general purpose buckets, think CSPM controls S3.1, S3.2, S3.3, and S3.8, because they assess Block Public Access settings and public read or write access.
 - If the question says CSPM without Security Hub has missing control evaluations, think required Config recording, because most AWS controls need recorded resource settings.
 - If the question says collect integration findings without default standards, think `EnableDefaultStandards: false`, because CSPM can be enabled without automatically enabling those standards.
 
