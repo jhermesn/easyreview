@@ -24,6 +24,9 @@ facts:
   - id: action-element
     text: "An IAM Action value joins a service namespace to an operation name, for example s3:GetObject; a wildcard can match multiple operations."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html
+  - id: account-alias
+    text: "An account alias replaces the numeric account ID in the IAM user sign-in URL with an easier name."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/console-account-alias.html#console-account-alias
 cards:
   - id: iam-140
     q: "Why should a team review wildcard resource ARNs in an IAM policy?"
@@ -50,10 +53,14 @@ cards:
     q: "An IAM author needs to recognize an operation such as s3:GetObject and the scope of s3:*. What do these Action values mean?"
     a: "`s3:GetObject` names a service and an operation. `s3:*` matches the actions in that service namespace."
     facts: [action-element]
+  - id: iam-106
+    q: "How can an administrator make an IAM user sign-in URL easier to remember?"
+    a: "Create an account alias to replace the numeric account ID in the sign-in URL."
+    facts: [account-alias]
 revised:
   - date: 2026-11-23
     note: Two cards now cover the account alias and server certificate storage.
-    cards: []
+    cards: [iam-106]
 ---
 IAM controls who can do what in an AWS account. Users are identities for people, groups collect users, and policies hold the permissions. The principle of least privilege decides how much those policies allow.
 
@@ -74,5 +81,6 @@ IAM controls who can do what in an AWS account. Users are identities for people,
 
 - Prefer temporary credentials (roles) over long-term IAM user keys.
 - For IAM users with long-term credentials, require MFA, update access keys and remove unused users and credentials.
+- An account alias replaces the numeric account ID in the IAM user sign-in URL with an easier name.
 
 > **Trap:** AWS managed policies do not always grant least privilege. They cover common use cases and can grant more than a specific task needs.

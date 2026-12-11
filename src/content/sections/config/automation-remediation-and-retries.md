@@ -95,6 +95,9 @@ facts:
   - id: lambda-target
     text: An EventBridge rule can invoke an AWS Lambda function as a target.
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html
+  - id: list-key-metadata
+    text: "IAM ListAccessKeys returns access key metadata including status and creation date."
+    source: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAccessKeys.html
 diagrams:
   - id: config-compliance-flow
     title: Record, evaluate, remediate and aggregate
@@ -271,6 +274,10 @@ cards:
     q: How can AWS Config compliance changes invoke an AWS Lambda function?
     a: Match Config compliance change events with an EventBridge rule that targets the Lambda function.
     facts: [compliance-events, lambda-target]
+  - id: config-060
+    q: "How can a team identify old inactive IAM user access keys that the AWS Config access-keys-rotated rule does not evaluate?"
+    a: "List the user access keys and compare their status and creation dates independently."
+    facts: [list-key-metadata, key-rotation-rule]
 ---
 AWS Config **remediation** corrects a resource that a rule reports as noncompliant. The rule detects the problem; a Systems Manager Automation **runbook**, a document listing corrective actions, performs the fix.
 
@@ -288,6 +295,7 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 - If the question says automatically correct noncompliant resources, think Config remediation plus an Automation runbook, because the evaluation and corrective action have separate responsibilities.
 - If the question says alert on unrestricted incoming SSH but let a person decide the fix, think `restricted-ssh`, EventBridge, SNS, and manual remediation, because automatic correction is not required for notification.
 - If the question says detect old active IAM user access keys, think periodic `access-keys-rotated` with `maxAccessKeyAge`, because it compares key age with the configured threshold.
+- If the question says find old inactive IAM user access keys too, think IAM `ListAccessKeys`, because it returns each key's status and creation date while `access-keys-rotated` checks only active keys.
 - If the question says deploy checks and fixes across member accounts, think an organization conformance pack, because it packages both in the deployment template.
 - If the question says enable S3 server access logging for buckets without it, think `s3-bucket-logging-enabled` and `AWS-ConfigureS3BucketLogging`, because the rule detects missing logging and the runbook can remediate it automatically.
 
