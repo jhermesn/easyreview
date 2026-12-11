@@ -87,6 +87,9 @@ facts:
   - id: customer-prefix-lists
     text: "Customer-managed prefix lists group CIDRs for security group rules and routes and can be shared across accounts. Referencing resources use the latest list version after entries change."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html#managed-prefix-lists-concepts
+  - id: sg-untracked-rule-change
+    text: "An EC2 flow without connection tracking stops immediately when a security group rule change removes its permission; tracked traffic can continue until its connection expires."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#untracked-connections
 cards:
   - id: vpc-002
     q: A VPC subnet ACL allows inbound HTTPS, but a client gets no response. What return-path rule may
@@ -218,6 +221,11 @@ cards:
     q: "A public Amazon VPC application serves clients with different operating systems. How should its network ACL allow response traffic to client ephemeral ports?"
     a: "Choose return-port rules for the client operating systems. The range 1024 through 65535 covers mixed clients; place any narrower deny rules before the broad allow."
     facts: [ephemeral-reply]
+  - id: vpc-161
+    q: "An EC2 SSH connection uses an untracked flow. What happens when its security group rule is removed?"
+    a: "The connection stops immediately. Only tracked flows can continue under existing connection state after a rule change."
+    trap: true
+    facts: [sg-untracked-rule-change]
 revised:
   - date: 2026-11-23
     note: The network ACL card now covers the rule for traffic that matches no numbered rule.

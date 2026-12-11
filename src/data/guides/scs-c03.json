@@ -110,7 +110,8 @@
                 "cloudwatch/log-groups-and-retention",
                 "cloudwatch/subscription-filters-and-central-log-delivery",
                 "reference-architectures/centralized-observability",
-                "cloudwatch/operations-in-depth"
+                "cloudwatch/operations-in-depth",
+                "eks/pod-troubleshooting"
               ]
             },
             {
@@ -513,7 +514,8 @@
                 "network-firewall/firewall-endpoints-and-routing",
                 "route53/resolver-dns-firewall",
                 "firewall-manager/basics",
-                "vpc/operations-in-depth"
+                "vpc/operations-in-depth",
+                "network-firewall/operations-in-depth"
               ]
             },
             {

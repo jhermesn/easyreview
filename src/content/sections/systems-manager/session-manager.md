@@ -59,6 +59,9 @@ facts:
   - id: session-preferences
     text: "Session Manager preferences let administrators configure the Linux session user, KMS channel encryption, session log destinations, inactivity timeouts, and shell startup settings."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-configure-preferences.html
+  - id: bastion-ssh-source
+    text: "For SSH administration of an EC2 bastion, restrict inbound TCP port 22 to the administrator's public address or the approved administration network range."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html#sg-rules-local-access
 cards:
   - id: systems-manager-028
     q: Engineers need Systems Manager shell access without inbound SSH and with an audit trail. What
@@ -107,6 +110,10 @@ cards:
     q: "An AWS Systems Manager administrator needs a designated Linux session user, an inactivity timeout, and session logs in Amazon S3. Where should these controls be configured?"
     a: "Session Manager preferences. Configure Run As, the idle timeout, and the session logging destination there."
     facts: [session-preferences]
+  - id: systems-manager-136
+    q: "A team still uses an EC2 bastion for SSH administration. Which source should its inbound TCP port 22 rule allow?"
+    a: "The administrator's public IP address or an approved administration network range."
+    facts: [bastion-ssh-source]
 ---
 Session Manager opens remote sessions to managed nodes through the agent connection. Native sessions remove the need for an inbound SSH port, SSH keys or a bastion, a separate host used to reach private machines.
 

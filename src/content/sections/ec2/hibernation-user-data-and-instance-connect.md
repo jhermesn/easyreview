@@ -111,6 +111,12 @@ facts:
   - id: serial-access-opt-in
     text: "EC2 Serial Console access starts disabled; an organization must enable account access and grant users access through IAM policies."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html
+  - id: ami-inherited-ssh-key
+    text: "A Linux AMI can retain an instance's SSH public keys, giving their private-key holders access to instances launched from that image. Remove unwanted authorized_keys entries before creating the image."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/building-shared-amis.html#public-amis-install-credentials
+  - id: serial-linux-os-login
+    text: "At the Linux login prompt reached through EC2 Serial Console, use an operating-system account with a password configured on the instance."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console-prerequisites.html#configure-sysrq
 cards:
   - id: ec2-067
     q: A Java application on EC2 takes 20 minutes to load caches after boot. The instances are stopped at night and must resume ready to serve in the morning. Which EC2 feature fits?
@@ -222,6 +228,14 @@ cards:
     q: "A team wants administrators to use the EC2 Serial Console for recovery. Which access controls must it configure first?"
     a: "Enable serial console access for the account and grant the administrators access through IAM policies. Access is disabled by default."
     facts: [serial-access-opt-in]
+  - id: ec2-167
+    q: "A team creates a Linux EC2 AMI from an instance used by an administrator. How can it prevent that administrator's SSH key from granting access to new instances?"
+    a: "Remove the unwanted public key from authorized_keys before creating the AMI. The image can carry that key into new instances."
+    facts: [ami-inherited-ssh-key]
+  - id: ec2-168
+    q: "An administrator reaches a Linux login prompt through EC2 Serial Console. Which credentials are needed at that prompt?"
+    a: "A Linux account username and its configured password. Reaching the serial console does not log the user into the operating system."
+    facts: [serial-linux-os-login]
 ---
 Three EC2 features that change how an instance starts and how you reach it: hibernation keeps memory across a stop, user data configures the first boot, and Instance Connect replaces long-lived SSH keys.
 

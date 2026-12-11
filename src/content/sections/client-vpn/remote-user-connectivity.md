@@ -109,6 +109,12 @@ facts:
   - id: subnet-interfaces
     text: "Associating a subnet with an AWS Client VPN endpoint creates network interfaces in that subnet to carry traffic from VPN clients into the VPC."
     source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html#what-is-components
+  - id: client-route-conflicts
+    text: "More specific local routes can divert AWS Client VPN traffic from its tunnel. Client Route Enforcement detects conflicting entries in the device's main routing table and changes them to follow endpoint routes."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-cre.html#route-conflict-cre
+  - id: saml-client-restriction
+    text: "An AWS Client VPN endpoint that uses SAML federation cannot accept connections from third-party OpenVPN clients."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-user/connect.html
 diagrams:
   - id: client-vpn-subnet-path
     title: Subnet-based remote access path
@@ -252,6 +258,15 @@ cards:
     q: "An AWS Client VPN endpoint is associated with a VPC subnet. How does traffic from connected VPN clients enter the VPC?"
     a: "Through Client VPN network interfaces created in the associated subnet."
     facts: [subnet-interfaces]
+  - id: client-vpn-018
+    q: "An AWS Client VPN user has a local route more specific than a VPN route. Which feature handles conflicting routes in the device's main routing table?"
+    a: "Client Route Enforcement. It monitors for conflicts and updates the affected routes so traffic follows the VPN endpoint configuration."
+    facts: [client-route-conflicts]
+  - id: client-vpn-019
+    q: "Can a user connect to a SAML-federated AWS Client VPN endpoint with a third-party OpenVPN client?"
+    a: "No. SAML federation is a client compatibility restriction; an arbitrary OpenVPN client cannot connect to that endpoint."
+    trap: true
+    facts: [saml-client-restriction]
 ---
 AWS Client VPN gives individual users encrypted access from their devices to AWS and connected on-premises resources. It uses an OpenVPN-based client and Transport Layer Security (TLS), the protocol that encrypts the connection. Site-to-Site VPN connects networks through IPsec, a suite of network encryption protocols.
 
