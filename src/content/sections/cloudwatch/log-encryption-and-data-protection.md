@@ -57,6 +57,9 @@ facts:
   - id: transport
     text: CloudWatch API communication uses TLS to protect data in transit.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/infrastructure-security.html#infrastructure-security
+  - id: findings-metric
+    text: "When a data protection policy finds sensitive data, CloudWatch Logs emits the LogEventsWithFindings metric in the AWS/Logs namespace, which can drive an alarm."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html
 cards:
   - id: cloudwatch-019
     q: What key and policy does a CloudWatch Logs group need for customer managed KMS encryption?
@@ -116,6 +119,10 @@ cards:
     facts:
       - kms-disassociate
       - kms-access
+  - id: cloudwatch-158
+    q: "A medical company must be alerted when any CloudWatch Logs log events contain protected health information. What should a CloudOps engineer set up?"
+    a: "A CloudWatch Logs data protection policy, and a CloudWatch alarm on the LogEventsWithFindings metric that the policy emits."
+    facts: [findings-metric]
 ---
 CloudWatch Logs encrypts stored events by default. A customer managed KMS key gives you control over the encryption key; a data protection policy controls which sensitive fields appear in output.
 
@@ -136,6 +143,7 @@ CloudWatch Logs encrypts stored events by default. A customer managed KMS key gi
 
 ### Exam cues
 
+- If the question says alert when logs contain sensitive data such as PII or PHI, think a data protection policy plus an alarm on LogEventsWithFindings, because the policy emits that metric when it finds matches.
 - If the question says use a customer managed key for stored logs, think KMS association and key policy, because the service needs permission to use that key.
 - If the question says hide sensitive output without changing the app, think data protection policy, because masking applies at egress.
 - If the question says encrypt before transmission to CloudWatch, think client-side envelope encryption, because storage encryption happens after receipt.
