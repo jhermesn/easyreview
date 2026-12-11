@@ -98,12 +98,6 @@ facts:
   - id: replication-filter
     text: "An S3 replication rule can cover all objects or filter them by a key prefix, tags, or both; combined prefix and tag filters must all match."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html#replication-config-optional-filter
-  - id: replication-mrk-resolution
-    text: "S3 Replication multi-Region key resolution automatically selects the matching destination replica KMS key for objects encrypted with an AWS KMS multi-Region key, without specifying a single destination key."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html
-  - id: replication-unencrypted-bucket-key
-    text: "When an unencrypted source object is replicated to a bucket using SSE-KMS with an S3 Bucket Key, S3 encrypts the replica with that destination configuration and its ETag differs from the source."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html#bucket-key-replication
 diagrams:
   - id: s3-cross-region-replication
     title: Cross-account replication for recovery
@@ -281,14 +275,6 @@ cards:
     q: "An Amazon S3 replication rule must copy only keys under reports/ tagged approved=yes. How should it select the objects?"
     a: "Combine the reports/ key-prefix filter and approved=yes tag filter. The object must match both."
     facts: [replication-filter]
-  - id: s3-244
-    q: "How can Amazon S3 Replication encrypt replicas when source objects use multiple different AWS KMS multi-Region keys?"
-    a: "Enable multi-Region key resolution (`UseSourceMultiRegionKey`) in the replication rule.\nS3 automatically selects the matching destination replica key for each multi-Region key."
-    facts: [replication-mrk-resolution]
-  - id: s3-265
-    q: "A legacy unencrypted Amazon S3 object is replicated to a destination using SSE-KMS with a Bucket Key. What encryption and ETag behavior should the design expect?"
-    a: "The replica uses the destination's SSE-KMS Bucket Key configuration and has a different ETag. Do not require matching source and replica ETags for this case."
-    facts: [replication-unencrypted-bucket-key]
 ---
 S3 Replication creates copies in other buckets without making the application upload each copy. It is asynchronous: the original write can finish before its replica is available.
 

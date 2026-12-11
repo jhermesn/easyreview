@@ -63,18 +63,12 @@ facts:
   - id: website-https
     text: CloudFront can provide HTTPS for a static website hosted on S3.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html#WebsiteEndpoints
-  - id: acl-definition
-    text: "An S3 ACL contains grants for a bucket or object; an AWS account grantee is identified by its canonical user ID."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#specifying-grantee
   - id: access-analyzer-s3
     text: "IAM Access Analyzer for S3 reports general purpose buckets that allow access to the public or to other AWS accounts, and a public bucket can be blocked from that page with one action."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-analyzer.html#access-analyzer
   - id: cross-account-policies
     text: "Cross-account S3 access can require permission from both the bucket owner and the caller account."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html
-  - id: put-object-acl
-    text: "The S3 PutObjectAcl operation sets ACL permissions on an existing object."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAcl.html
   - id: website-server-side
     text: "S3 static website hosting supports static pages and client-side scripts but does not run server-side scripts."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/RoutingToS3Bucket.html
@@ -90,9 +84,6 @@ facts:
   - id: bucket-policy-statements
     text: "An S3 bucket policy can contain multiple statements, including a broad read Allow and a separate Deny for a sensitive prefix."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-MFA
-  - id: root-policy-recovery
-    text: "For general purpose buckets, the bucket owner's root principal has a recovery exception for GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy despite a deny in that bucket policy."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html
   - id: mrap-access-controls
     text: "An S3 Multi-Region Access Point has an access policy that works with the destination bucket policy and its own Block Public Access settings; applicable account and bucket public-access blocks still apply."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.html#MultiRegionAccessPointPublicAccess
@@ -151,18 +142,10 @@ cards:
     q: "In the standard cross-account Amazon S3 bucket access model, which accounts must grant permission?"
     a: "The bucket owner grants access in its bucket policy, and the caller account grants its identity permission."
     facts: [cross-account-policies]
-  - id: s3-232
-    q: "Which Amazon S3 operation sets an ACL on an existing object?"
-    a: "PutObjectAcl, when ACLs are enabled."
-    facts: [put-object-acl]
   - id: s3-239
     q: "Can Amazon S3 static website hosting run server-side application scripts?"
     a: "No. Use a separate compute service for server-side logic."
     facts: [website-server-side]
-  - id: s3-250
-    q: "A legacy Amazon S3 workflow grants another AWS account access through an object ACL. Which identifier represents that account?"
-    a: "The account's canonical user ID. An ACL grant identifies an account, rather than an individual IAM user."
-    facts: [acl-definition]
   - id: s3-251
     q: "An Amazon S3 bucket uses Object writer ownership, and another account uploaded an object. Can the bucket owner ignore the object owner's grants or prevent access?"
     a: "Object access still needs the object owner's permission. The bucket owner can prevent access with an explicit bucket-policy deny, even for an object it does not own."
@@ -183,10 +166,6 @@ cards:
     q: "An Amazon S3 bucket needs a read grant for one audience and a stricter condition for a sensitive prefix. Must each rule use a separate bucket policy?"
     a: "No. Combine the rules as statements in the bucket policy. A matching explicit Deny overrides an Allow."
     facts: [bucket-policy-statements]
-  - id: s3-256
-    q: "A general purpose Amazon S3 bucket policy denies the owning account's root principal. Which operations have a bucket-policy recovery exception?"
-    a: "GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy. This exception concerns recovering the bucket policy; it does not grant unrestricted object access."
-    facts: [root-policy-recovery]
   - id: s3-269
     q: "An Amazon S3 Multi-Region Access Point has its own access policy and Block Public Access settings. Can these bypass a public-access block on the destination bucket?"
     a: "No. The access point policy works with the destination bucket policy, and applicable account and bucket Block Public Access settings still restrict the request."

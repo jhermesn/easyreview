@@ -50,6 +50,7 @@
               "text": "AWS Well-Architected Framework",
               "sections": [
                 "well-architected/framework-pillars",
+                "well-architected/more-essentials-2",
                 "well-architected/more-essentials",
                 "well-architected/well-architected-tool"
               ]
@@ -60,6 +61,7 @@
               "text": "Understanding the pillars of the Well-Architected Framework (for example, operational excellence, security, reliability, performance efficiency, cost optimization, sustainability)",
               "sections": [
                 "well-architected/framework-pillars",
+                "well-architected/more-essentials-2",
                 "well-architected/more-essentials"
               ]
             },
@@ -69,6 +71,7 @@
               "text": "Identifying differences between the pillars of the Well-Architected Framework",
               "sections": [
                 "well-architected/framework-pillars",
+                "well-architected/more-essentials-2",
                 "well-architected/more-essentials"
               ]
             }
@@ -94,6 +97,7 @@
               "text": "Resources to support the cloud migration journey",
               "sections": [
                 "cloud-adoption/migration-services",
+                "cloud-adoption/more-essentials-2",
                 "cloud-adoption/migration-planning-tools",
                 "reference-architectures/data-center-migration"
               ]
@@ -209,7 +213,8 @@
               "kind": "knowledge",
               "text": "AWS shared responsibility model",
               "sections": [
-                "shared-responsibility/security-of-and-in-the-cloud"
+                "shared-responsibility/security-of-and-in-the-cloud",
+                "shared-responsibility/more-essentials"
               ]
             },
             {
@@ -218,6 +223,7 @@
               "text": "Recognizing the components of the AWS shared responsibility model",
               "sections": [
                 "shared-responsibility/security-of-and-in-the-cloud",
+                "shared-responsibility/more-essentials",
                 "reference-architectures/web-application-on-aws"
               ]
             },
@@ -226,7 +232,8 @@
               "kind": "skill",
               "text": "Describing the customer's responsibilities on AWS",
               "sections": [
-                "shared-responsibility/security-of-and-in-the-cloud"
+                "shared-responsibility/security-of-and-in-the-cloud",
+                "shared-responsibility/more-essentials"
               ]
             },
             {
@@ -234,7 +241,8 @@
               "kind": "skill",
               "text": "Describing AWS responsibilities",
               "sections": [
-                "shared-responsibility/security-of-and-in-the-cloud"
+                "shared-responsibility/security-of-and-in-the-cloud",
+                "shared-responsibility/more-essentials"
               ]
             },
             {
@@ -242,7 +250,8 @@
               "kind": "skill",
               "text": "Describing responsibilities that the customer and AWS share",
               "sections": [
-                "shared-responsibility/security-of-and-in-the-cloud"
+                "shared-responsibility/security-of-and-in-the-cloud",
+                "shared-responsibility/more-essentials"
               ]
             },
             {
@@ -250,7 +259,8 @@
               "kind": "skill",
               "text": "Describing how AWS responsibilities and customer responsibilities can shift, depending on the service used (for example, Amazon RDS, AWS Lambda, Amazon EC2)",
               "sections": [
-                "shared-responsibility/security-of-and-in-the-cloud"
+                "shared-responsibility/security-of-and-in-the-cloud",
+                "shared-responsibility/more-essentials"
               ]
             }
           ]
@@ -359,7 +369,8 @@
               "sections": [
                 "iam/users-groups-and-policies",
                 "iam/more-essentials",
-                "iam/roles-basics"
+                "iam/roles-basics",
+                "iam/more-essentials-2"
               ]
             },
             {
@@ -376,6 +387,7 @@
               "text": "Principle of least privilege",
               "sections": [
                 "iam/users-groups-and-policies",
+                "iam/more-essentials-2",
                 "iam/more-essentials"
               ]
             },
@@ -404,7 +416,8 @@
               "sections": [
                 "iam/credentials-and-mfa",
                 "iam-identity-center/basics",
-                "iam/roles-basics"
+                "iam/roles-basics",
+                "iam/more-essentials-2"
               ]
             },
             {
@@ -413,6 +426,7 @@
               "text": "Defining groups, users, custom policies, and managed policies in compliance with the principle of least privilege",
               "sections": [
                 "iam/users-groups-and-policies",
+                "iam/more-essentials-2",
                 "iam/more-essentials"
               ]
             },
@@ -438,6 +452,7 @@
               "text": "Understanding the types of identity management (for example, federated)",
               "sections": [
                 "iam/roles-basics",
+                "iam/more-essentials-2",
                 "cognito/user-pools-and-identity-pools",
                 "directory-service/basics"
               ]
@@ -834,6 +849,7 @@
               "text": "Understanding security in a VPC (for example, network ACLs, security groups, Amazon Inspector)",
               "sections": [
                 "vpc/security-basics",
+                "vpc/more-essentials",
                 "inspector/basics",
                 "reference-architectures/web-application-on-aws"
               ]
@@ -1223,6 +1239,7 @@
               "text": "Billing support and information",
               "sections": [
                 "billing-and-cost-management/cost-explorer",
+                "billing-and-cost-management/more-essentials-2",
                 "support/support-center-and-cases",
                 "billing-and-cost-management/credits"
               ]
@@ -1260,7 +1277,8 @@
               "text": "Understanding the appropriate uses and capabilities of AWS Budgets and AWS Cost Explorer",
               "sections": [
                 "billing-and-cost-management/budgets",
-                "billing-and-cost-management/cost-explorer"
+                "billing-and-cost-management/cost-explorer",
+                "billing-and-cost-management/more-essentials-2"
               ]
             },
             {

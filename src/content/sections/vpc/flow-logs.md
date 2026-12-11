@@ -40,24 +40,15 @@ facts:
   - id: not-logged
     text: "VPC Flow Logs exclude traffic to the Amazon DNS server, instance metadata at 169.254.169.254, Amazon Time Sync at 169.254.169.123, DHCP, Windows license activation, and the reserved default VPC router address. Traffic to a custom DNS server is logged."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
-  - id: nlb-endpoint-not-logged
-    text: Flow logs skip the traffic that passes between the network interfaces of a VPC endpoint and of a Network Load Balancer.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
   - id: cwl-insights-flow-query
     text: CloudWatch Logs Insights discovers VPC flow log fields such as srcAddr, dstAddr, action and bytes on its own, so queries can filter and aggregate on them.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData-discoverable-fields.html#CWL_AnalyzeLogData-discoverable-fields
   - id: mirror-non-vpc-filter
     text: "A Traffic Mirroring filter can isolate non-VPC traffic by rejecting egress packets destined for the local VPC CIDR and ingress packets sourced from it, then accepting remaining traffic."
     source: https://docs.aws.amazon.com/vpc/latest/mirroring/Traffic_Mirroring_Scenarios.html#tm-example-non-vpc
-  - id: mirror-source-requester-managed
-    text: "Among requester-managed network interfaces, only those created by Amazon RDS or Amazon ElastiCache are supported as Traffic Mirroring sources."
-    source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-network-limitations.html
   - id: flow-delivery-role
     text: "Publishing VPC Flow Logs to CloudWatch Logs requires an IAM role in the flow log owner's account with permission to publish to the log group and a trust policy that allows the flow logs service to assume it."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-iam-role.html
-  - id: mirror-flow-log-exclusion
-    text: "VPC Flow Logs omit Traffic Mirroring source traffic but record mirrored traffic at the mirror target."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
   - id: mirror-cross-vpc-gwlb
     text: "A Traffic Mirroring design can place the mirror source and a Gateway Load Balancer endpoint in a consumer VPC while the Gateway Load Balancer and monitoring appliances run in a provider VPC."
     source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-targets.html#traffic-mirroring-targets-gwlb
@@ -98,11 +89,6 @@ cards:
     a: "Flow logs **do not record** traffic to instance metadata, the Amazon DNS server, Amazon Time Sync, DHCP, Windows license activation, or the reserved default VPC router address."
     trap: true
     facts: [not-logged]
-  - id: vpc-123
-    q: "A team inspects VPC Flow Logs for traffic between a PrivateLink endpoint network interface and a Network Load Balancer network interface, but finds no records. Why?"
-    a: "VPC Flow Logs exclude traffic between an endpoint network interface and an NLB network interface."
-    trap: true
-    facts: [nlb-endpoint-not-logged]
   - id: vpc-124
     q: "How can a team aggregate VPC Flow Logs stored in CloudWatch Logs by source IP, destination IP, and time window?"
     a: "Run a **CloudWatch Logs Insights** query against the flow log group."
@@ -111,26 +97,10 @@ cards:
     q: "How should a VPC Traffic Mirroring filter capture only traffic entering from or leaving to outside the local VPC?"
     a: "Reject egress to the local VPC CIDR and ingress from the local VPC CIDR in lower-numbered rules, then accept all other traffic."
     facts: [mirror-non-vpc-filter]
-  - id: vpc-126
-    q: "Which requester-managed network interfaces can serve as VPC Traffic Mirroring sources?"
-    a: "Only requester-managed network interfaces created by **Amazon RDS** or **Amazon ElastiCache**."
-    facts: [mirror-source-requester-managed]
   - id: vpc-151
     q: "Amazon VPC Flow Logs cannot publish to a CloudWatch Logs group. Which IAM role requirements should the team check?"
     a: "Check a role in the flow log owner's account with log-publishing permissions and a trust policy allowing the flow logs service to assume it."
     facts: [flow-delivery-role]
-  - id: vpc-152
-    q: "Where do Amazon VPC Flow Logs record Traffic Mirroring traffic: at the mirror source or at the mirror target?"
-    a: "At the mirror target. Flow Logs exclude mirrored source traffic."
-    facts: [mirror-flow-log-exclusion]
-  - id: vpc-153
-    q: "Why are Amazon VPC Flow Logs missing traffic to the reserved default VPC router address?"
-    a: "Traffic to the reserved default VPC router address is excluded from Flow Logs."
-    facts: [not-logged]
-  - id: vpc-154
-    q: "Does the Amazon DNS traffic exclusion in VPC Flow Logs also exclude requests to a team's own DNS server?"
-    a: "No. Traffic to a custom DNS server is logged; traffic to the Amazon DNS server is excluded."
-    facts: [not-logged]
   - id: vpc-159
     q: "An Amazon VPC Traffic Mirroring design must send packet copies to monitoring appliances hosted behind a Gateway Load Balancer in another VPC. Which mirror target fits?"
     a: "A Gateway Load Balancer endpoint in the source's consumer VPC. The Gateway Load Balancer and monitoring appliances can reside in the provider VPC."

@@ -6,9 +6,6 @@ facts:
   - id: purpose
     text: Amazon Detective helps investigate security findings and suspicious activity to identify their root cause.
     source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#what-is-detective
-  - id: core-sources
-    text: Detective core sources include CloudTrail logs, VPC Flow Logs and GuardDuty findings for accounts enrolled in GuardDuty.
-    source: https://docs.aws.amazon.com/detective/latest/userguide/detective-source-data-about.html#source-data-types
   - id: separate-streams
     text: Detective uses independent streams of CloudTrail and VPC flow log events without using existing logging configurations.
     source: https://docs.aws.amazon.com/detective/latest/userguide/detective-source-data-about.html#source-data-types

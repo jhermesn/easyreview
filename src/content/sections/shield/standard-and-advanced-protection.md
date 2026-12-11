@@ -59,9 +59,6 @@ facts:
   - id: api-cloudfront-headers
     text: "AWS recommends placing a Regional API Gateway endpoint behind a customer-managed CloudFront distribution and forwarding all headers when API responses are dynamic and should not be cached."
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/protecting-api-endpoints-bp4.html
-  - id: alb-untracked-sg
-    text: "Configuring matching inbound and outbound ALB security group rules makes eligible flows untracked so a DDoS flood does not exhaust connection tracking capacity."
-    source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/elastic-load-balancing-bp6.html
   - id: dns-reflection
     text: "In a DNS reflection attack, a forged UDP source address directs DNS replies to the victim; replies larger than the requests amplify the traffic arriving at the victim."
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/udp-reflection-attacks.html
@@ -71,12 +68,6 @@ facts:
   - id: included-waf-fees
     text: "Shield Advanced includes standard AWS WAF web ACL, rule and request fees for protected resources up to 50 billion requests per month with the default 1,500 WCU allowance; extra WAF features and excess usage are charged separately."
     source: https://aws.amazon.com/shield/pricing/#Pricing_details
-  - id: attack-volume-metrics
-    text: "Shield Advanced CloudWatch metrics DDoSAttackBitsPerSecond and DDoSAttackPacketsPerSecond apply to layer 3 and 4 events; DDoSAttackRequestsPerSecond is reported for the most significant layer 7 events."
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/shield-metrics.html#ddos-metrics-detection
-  - id: syn-final-ack
-    text: "After replying to a TCP SYN with SYN-ACK, the server waits for the client's final ACK. A SYN flood leaves these handshakes unfinished and consumes connection resources."
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/types-of-ddos-attacks.html
 cards:
   - id: shield-001
     q: How do AWS Shield Standard and Shield Advanced differ?
@@ -136,10 +127,6 @@ cards:
     q: "How should a team protect a dynamic Regional API Gateway endpoint with CloudFront for DDoS resilience without caching API responses?"
     a: "Place the Regional API endpoint behind a customer-managed CloudFront distribution and forward all headers so CloudFront bypasses caching."
     facts: [api-cloudfront-headers]
-  - id: shield-020
-    q: "How can Application Load Balancer security group rules prevent connection-tracking exhaustion during a DDoS flood?"
-    a: "Configure matching inbound and outbound rules so eligible flows are untracked and do not consume connection-tracking table capacity."
-    facts: [alb-untracked-sg]
   - id: shield-021
     q: "An application protected by AWS Shield receives large DNS responses even though it sent no DNS requests. Which DDoS mechanism explains this?"
     a: "DNS reflection with amplification. The attacker puts the victim address in UDP requests so DNS servers send larger replies to the victim."
@@ -160,14 +147,6 @@ cards:
     q: "A company using AWS Shield Advanced assumes all AWS WAF features are free on its protected resources. Is that correct?"
     a: "No. Standard web ACL, rule and request fees are included within the covered usage allowance. Features such as Bot Control and usage beyond the allowance incur extra charges."
     facts: [included-waf-fees]
-  - id: shield-026
-    q: "An AWS Shield Advanced team needs CloudWatch visibility into infrastructure attack volume and major web request floods. Which metrics apply?"
-    a: "Use `DDoSAttackBitsPerSecond` and `DDoSAttackPacketsPerSecond` for layer 3 and 4 events. `DDoSAttackRequestsPerSecond` covers the most significant layer 7 events."
-    facts: [attack-volume-metrics]
-  - id: shield-027
-    q: "During a TCP SYN flood, a server has sent SYN-ACK. Which missing handshake message leaves the connection half open?"
-    a: "The client's final ACK. Incomplete handshakes consume connection resources."
-    facts: [syn-final-ack]
 diagrams: []
 revised:
   - date: 2026-12-10

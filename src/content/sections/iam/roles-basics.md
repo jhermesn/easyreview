@@ -3,9 +3,6 @@ title: "IAM roles basics"
 level: foundational
 order: 5
 facts:
-  - id: session-credential-parts
-    text: "Temporary AWS security credentials have three parts: access key ID, secret access key and session token."
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html
   - id: sts-issues-credentials
     text: "AWS Security Token Service (AWS STS) issues temporary security credentials."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html
@@ -21,15 +18,7 @@ facts:
   - id: ec2-credentials
     text: Applications retrieve temporary role credentials from EC2 instance metadata.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html#roles-usingrole-ec2instance-roles
-  - id: ec2-refresh
-    text: EC2 updates temporary credentials before expiration; SDK instance profile credential providers can
-      retrieve and refresh them.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html#roles-usingrole-ec2instance-roles
 cards:
-  - id: iam-130
-    q: "Which three values make up temporary AWS role credentials?"
-    a: "A session token, plus an access key ID and its secret access key."
-    facts: [session-credential-parts]
   - id: iam-129
     q: "Which AWS service issues temporary security credentials?"
     a: "AWS Security Token Service (AWS STS)."
@@ -42,15 +31,10 @@ cards:
     q: "Employees already sign in to a corporate identity provider. How should they get access to AWS?"
     a: "Through identity federation, which gives them temporary credentials by assuming roles, instead of creating IAM users."
     facts: [prefer-federation, role-basic]
-  - id: iam-017
-    q: "How are temporary IAM role credentials refreshed for an EC2 application?"
-    a: "EC2 updates credentials before expiration; SDK instance profile credential providers can retrieve and refresh them."
-    facts: [ec2-refresh]
-
 revised:
   - date: 2026-11-23
     note: The EC2 role card now tests credential refresh.
-    cards: [iam-017]
+    cards: []
 ---
 An IAM role gives temporary permissions to whoever is allowed to assume it, such as an AWS service, an application or a federated user.
 

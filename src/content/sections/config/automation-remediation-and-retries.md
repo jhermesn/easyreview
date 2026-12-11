@@ -92,15 +92,9 @@ facts:
   - id: s3-logging-remediation
     text: The managed rule s3-bucket-logging-enabled flags buckets without server access logging, and the AWS-ConfigureS3BucketLogging runbook can remediate them automatically.
     source: https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-logging-enabled.html
-  - id: list-key-metadata
-    text: "IAM ListAccessKeys returns access key metadata including status and creation date."
-    source: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAccessKeys.html
   - id: lambda-target
     text: An EventBridge rule can invoke an AWS Lambda function as a target.
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html
-  - id: disable-unrestricted-ssh
-    text: "The Systems Manager Automation runbook AWS-DisableIncomingSSHOnPort22 removes security group rules that permit unrestricted inbound SSH on TCP port 22."
-    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/disable-incoming-ssh.html
 diagrams:
   - id: config-compliance-flow
     title: Record, evaluate, remediate and aggregate
@@ -273,18 +267,10 @@ cards:
     q: "An AWS Config audit needs every configuration change for selected supported resources. Should the team choose daily or continuous recording?"
     a: "Continuous recording. Daily recording retains only the latest changed state over a 24-hour period."
     facts: [recording-flow]
-  - id: config-060
-    q: "How can a team identify old inactive IAM user access keys that the AWS Config access-keys-rotated rule does not evaluate?"
-    a: "List the user access keys and compare their status and creation dates independently."
-    facts: [list-key-metadata, key-rotation-rule]
   - id: config-063
     q: How can AWS Config compliance changes invoke an AWS Lambda function?
     a: Match Config compliance change events with an EventBridge rule that targets the Lambda function.
     facts: [compliance-events, lambda-target]
-  - id: config-067
-    q: "AWS Config flags unrestricted inbound SSH on a security group. Which Systems Manager Automation runbook can remove that exposure?"
-    a: "`AWS-DisableIncomingSSHOnPort22`. Configure it as the remediation action for the security group reported as noncompliant."
-    facts: [disable-unrestricted-ssh, remediation-runbook, ssh-rule]
 ---
 AWS Config **remediation** corrects a resource that a rule reports as noncompliant. The rule detects the problem; a Systems Manager Automation **runbook**, a document listing corrective actions, performs the fix.
 

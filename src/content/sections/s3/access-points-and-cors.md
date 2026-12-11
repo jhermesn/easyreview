@@ -103,15 +103,6 @@ facts:
   - id: ap-no-replication-dest
     text: "An S3 access point cannot serve as the destination for S3 Replication."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
-  - id: ap-https-redirect
-    text: "S3 access points only support HTTPS traffic and redirect incoming HTTP requests to HTTPS."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
-  - id: ap-alias-no-logging
-    text: "S3 access point aliases cannot be used as destinations for AWS CloudTrail logs or S3 server access logs."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-alias.html
-  - id: ap-vpc-immutable
-    text: "Once an S3 access point is created, its VPC configuration cannot be modified."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
   - id: endpoint-console-deny
     text: "A bucket policy that denies requests not using a specified aws:SourceVpce also blocks S3 console access because console requests do not use that endpoint."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html#example-bucket-policies-restrict-accesss-vpc-endpoint
@@ -228,18 +219,6 @@ cards:
     q: "Can an Amazon S3 access point be used as the destination for S3 Replication?"
     a: "No. S3 access points cannot be S3 Replication destinations."
     facts: [ap-no-replication-dest]
-  - id: s3-247
-    q: "What happens when a client sends an HTTP request to an Amazon S3 access point?"
-    a: "S3 redirects the HTTP request to HTTPS.\nAccess points only support HTTPS."
-    facts: [ap-https-redirect]
-  - id: s3-248
-    q: "Can an Amazon S3 access point alias be the destination for CloudTrail or S3 server access logs?"
-    a: "No. Access point aliases are not supported as logging destinations for CloudTrail or S3 server access logs."
-    facts: [ap-alias-no-logging]
-  - id: s3-249
-    q: "How can an administrator change the VPC configuration of an existing Amazon S3 access point?"
-    a: "Delete and recreate the access point.\nIts VPC configuration cannot be changed after creation."
-    facts: [ap-vpc-immutable]
   - id: s3-257
     q: "Two teams share an Amazon S3 bucket but should read and write only their own object prefixes. How can access points separate their grants?"
     a: "Give each team an access point policy scoped to its principal and object prefix. The underlying bucket policy must also permit access."

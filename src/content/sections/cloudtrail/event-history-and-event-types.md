@@ -51,11 +51,6 @@ facts:
   - id: insights-default
     text: CloudTrail trails do not log Insights events by default.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html#understanding-insight-selectors
-  - id: assume-role-correlation
-    text: CloudTrail logs the STS AssumeRole responseElements and subsequent session userIdentity ARN
-      and principalId, letting investigators correlate federated or assumed-role actions back to the
-      caller.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html
 cards:
   - id: cloudtrail-001
     q: A security group was changed outside a CloudFormation deployment yesterday. How can investigators
@@ -102,13 +97,6 @@ cards:
     trap: true
     facts:
       - history-scope
-  - id: cloudtrail-061
-    q: A federated user assumed an IAM role and modified resources. How can investigators trace those
-      actions in CloudTrail back to the original federation session?
-    a: Correlate the assumed-role userIdentity ARN and session name in subsequent events with the
-      preceding STS AssumeRole event and its responseElements.
-    facts:
-      - assume-role-correlation
 ---
 CloudTrail records supported activity in an AWS account so investigators can identify an action and its caller. An API is the interface a tool uses to ask a service to perform an action. CloudTrail events include API calls and some actions such as console sign-ins.
 

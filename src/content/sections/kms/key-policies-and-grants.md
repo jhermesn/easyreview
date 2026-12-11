@@ -183,10 +183,6 @@ cards:
     trap: true
     facts:
       - source-vpce
-  - id: kms-078
-    q: "An AWS KMS administrator must grant key access to several unrelated IAM roles. Can one grant list all those roles as grantees?"
-    a: "No. Each grant has exactly one grantee, either an IAM principal or an AWS service principal. Use separate grants for separate grantees."
-    facts: [grant-purpose]
   - id: kms-079
     q: "An AWS KMS key policy statement names all identities as Principal but must apply only to callers from one AWS account. Which condition narrows it?"
     a: "`kms:CallerAccount`, matched to the required account ID. It scopes the statement to that account's identities."
@@ -203,10 +199,6 @@ cards:
     q: "A release checker must validate digital signatures through AWS KMS without creating signatures. Which KMS permission does it need?"
     a: "`kms:Verify` on the asymmetric signing key. Signature creation is authorized separately."
     facts: [verify-permission]
-  - id: kms-083
-    q: "An AWS KMS service grant is no longer needed after a task finishes. How do grant retirement and revocation differ?"
-    a: "Both remove the grant and its permissions. A principal specified in the grant retires it; an authorized key administrator typically revokes it."
-    facts: [grant-lifecycle]
 ---
 AWS KMS authorizes key management and cryptographic operations, such as encryption and decryption, through key policies, IAM policies, and grants. A key policy is the permission document attached to one key. A principal is the identity making the request, such as a user, role, or AWS service.
 

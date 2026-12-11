@@ -3,9 +3,6 @@ title: Data governance for AI
 level: foundational
 order: 20
 facts:
-  - id: lineage
-    text: Data lineage tracks where data came from and how it was transformed, so you can trace a data element back to its source, reproduce workflows and show audit adherence.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html
   - id: privacy-techniques
     text: Sensitive training data can be protected with data removal, masking, tokenization and principal component analysis (PCA), using anonymized data instead of raw PII where it suffices.
     source: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html
@@ -18,14 +15,7 @@ facts:
   - id: regulations
     text: Generative AI systems that ingest sensitive information raise compliance questions under privacy regulations such as GDPR, CCPA and HIPAA, so compliance teams should be involved early.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html#security-privacy
-  - id: iso42001
-    text: ISO/IEC 42001 is an international standard for establishing, implementing, maintaining and improving an Artificial Intelligence Management System (AIMS).
-    source: https://aws.amazon.com/compliance/iso-42001-faqs/
 cards:
-  - id: ai-security-governance-008
-    q: An auditor asks a team to show which source records fed a model and how they were transformed. Which practice provides this?
-    a: Data lineage tracking.
-    facts: [lineage]
   - id: ai-security-governance-009
     q: A health insurer wants to fine-tune a model on claims without exposing member names and IDs. Which techniques fit?
     a: De-identify the data by masking or tokenizing direct identifiers (or removing them) before training.
@@ -38,10 +28,6 @@ cards:
     q: A team keeps every customer chat log forever in case it's useful for training later. Which governance practice does this break?
     a: Data minimization and lifecycle management. Keep only relevant data and delete it when no longer needed.
     facts: [minimize]
-  - id: ai-security-governance-012
-    q: A company wants certification that its AI management practices meet an international standard. Which standard fits?
-    a: ISO/IEC 42001, for Artificial Intelligence Management Systems.
-    facts: [iso42001]
   - id: ai-security-governance-013
     q: Is encrypting a training dataset enough to make it safe to use PII for training?
     a: "No. Encryption protects data at rest; governance should still remove, mask or tokenize PII the model doesn't need."

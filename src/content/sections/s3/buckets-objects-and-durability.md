@@ -30,16 +30,6 @@ facts:
   - id: transfer-acceleration
     text: S3 Transfer Acceleration speeds up long-distance transfers to a bucket by routing them through CloudFront edge locations.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html
-  - id: audit-data
-    text: CloudTrail S3 data events record object-level API activity such as reads and writes.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html#cloudtrail-logging-s3-info
-  - id: audit-default
-    text: CloudTrail does not log data events by default; they must be enabled and incur additional
-      charges.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html#cloudtrail-logging-s3-info
-  - id: inventory-purpose
-    text: "S3 Inventory produces daily or weekly object and metadata listings for an entire bucket or for keys with a selected prefix."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html#storage-inventory-buckets
   - id: multipart
     text: Multipart upload sends an object as independent parts, in any order and in parallel, which raises throughput and lets you retry only the parts that failed on an unreliable network.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuoverview
@@ -52,9 +42,6 @@ facts:
   - id: request-pricing
     text: "S3 request charges depend on the request type and storage class, including GET and COPY requests."
     source: https://aws.amazon.com/s3/pricing/
-  - id: cors-browser
-    text: "S3 cross-origin resource sharing permits configured browser applications to access resources across origins."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html
   - id: mfa-delete
     text: "S3 MFA Delete requires additional authentication to permanently delete an object version or change bucket versioning state."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html
@@ -79,9 +66,6 @@ facts:
   - id: event-notification-cost
     text: "S3 Event Notifications have no additional S3 notification charge; destination services can incur charges."
     source: https://aws.amazon.com/s3/faqs/
-  - id: mfa-simple-delete
-    text: "An S3 delete request that does not specify a version can succeed without an MFA token in an MFA-enabled bucket."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjects.html
 cards:
   - id: s3-112
     q: What kind of storage is Amazon S3, and what are its two main building blocks?
@@ -117,17 +101,6 @@ cards:
     a: No. S3 is flat; folders in the console are shared key name prefixes.
     trap: true
     facts: [flat]
-  - id: s3-034
-    q: An S3 audit needs object reads recorded while a scheduled job lists bucket contents. Which
-      features fit?
-    a: Enable CloudTrail S3 data events for object activity and S3 Inventory for the listing. Data
-      events are not logged by default; Inventory lists objects and metadata rather than access
-      calls.
-    trap: true
-    facts:
-      - audit-data
-      - audit-default
-      - inventory-purpose
   - id: s3-136
     q: A 3 GB upload to Amazon S3 over a flaky network keeps restarting from zero. What should the client use?
     a: "Multipart upload, so only the failed parts are retried."
@@ -145,10 +118,6 @@ cards:
     q: "What affects the cost of Amazon S3 GET and COPY requests?"
     a: "The request type, storage class and number of requests."
     facts: [request-pricing]
-  - id: s3-214
-    q: "What controls browser access to an Amazon S3 resource from a different origin?"
-    a: "Configure S3 cross-origin resource sharing (CORS)."
-    facts: [cors-browser]
   - id: s3-215
     q: "Which Amazon S3 operations require MFA when MFA Delete is enabled?"
     a: "Permanent version deletion and changes to the bucket versioning state."
@@ -181,10 +150,6 @@ cards:
     q: "Does Amazon S3 charge an additional fee for Event Notifications?"
     a: "No additional S3 notification fee applies; destination services can charge."
     facts: [event-notification-cost]
-  - id: s3-240
-    q: "Does a simple Amazon S3 delete request need an MFA token when MFA Delete is enabled?"
-    a: "A delete request without a version ID can succeed without an MFA token and create a delete marker."
-    facts: [mfa-simple-delete, simple-delete-marker]
 ---
 Amazon S3 stores data as objects in buckets. It is built for any amount of data with very high durability, so it is the default place on AWS for files, backups, data lakes and static website content.
 

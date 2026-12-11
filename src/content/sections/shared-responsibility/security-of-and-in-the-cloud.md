@@ -39,29 +39,13 @@ facts:
   - id: global-infra
     text: "AWS is responsible for the global infrastructure that runs AWS services: the Regions, Availability Zones and edge locations."
     source: https://aws.amazon.com/compliance/shared-responsibility-model/
-  - id: pentest
-    text: Customers may run security assessments and penetration tests on their own resources for permitted services without prior AWS approval; DoS and DDoS tests are prohibited outside AWS's simulated DDoS testing policy.
-    source: https://aws.amazon.com/security/penetration-testing/
   - id: zone-security
     text: "AWS gives service and communications protection, or zone security, as an example of a customer-specific control: the customer may need to route or zone data within specific security environments."
     source: https://aws.amazon.com/compliance/shared-responsibility-model/
   - id: media-destruction
     text: "When a storage device that held customer data reaches the end of its life, AWS decommissions it with a documented media destruction process, as part of security of the cloud."
     source: https://aws.amazon.com/compliance/data-center/controls/
-  - id: pentest-c2
-    text: "AWS requires prior approval for security testing that includes command and control."
-    source: https://aws.amazon.com/security/penetration-testing/
-  - id: pentest-databases
-    text: "AWS lists Amazon RDS and Aurora as permitted services for assessments of customer resources without prior approval, subject to its testing policy."
-    source: https://aws.amazon.com/security/penetration-testing/
-  - id: pentest-unlisted
-    text: Amazon S3, IAM and AWS STS are absent from the AWS permitted services list for security assessments without prior approval.
-    source: https://aws.amazon.com/security/penetration-testing/
 cards:
-  - id: shared-responsibility-017
-    q: "Are Amazon S3, IAM and AWS STS on the AWS list of services permitted for security assessments without prior approval?"
-    a: "No. Consult AWS Support or your account representative about testing services outside the permitted list."
-    facts: [pentest-unlisted, pentest]
   - id: shared-responsibility-001
     q: In the AWS shared responsibility model, what does "security of the cloud" versus "security in the cloud" mean?
     a: "- Of the cloud: AWS protects the infrastructure that runs AWS services, from the facilities to the host OS and virtualization layer\n- In the cloud: the customer secures what it puts and configures there"
@@ -120,14 +104,6 @@ cards:
     q: "What happens to an AWS storage device that held customer data when it reaches end of life?"
     a: "AWS decommissions it with its media destruction process. Disposing of physical media is part of AWS security of the cloud."
     facts: [media-destruction]
-  - id: shared-responsibility-015
-    q: "When does AWS require prior approval for security testing that includes command and control?"
-    a: "Before conducting the test. The AWS penetration testing policy requires prior approval."
-    facts: [pentest-c2]
-  - id: shared-responsibility-016
-    q: "Can customers assess their own Amazon RDS and Aurora resources without prior AWS approval?"
-    a: "Yes, subject to the AWS penetration testing policy and its conditions."
-    facts: [pentest-databases]
 ---
 AWS and the customer share security and compliance. AWS secures the cloud itself: facilities, hardware, network, and the host software that runs the services. The customer secures what it builds in the cloud. The customer's part grows or shrinks with the services it chooses.
 

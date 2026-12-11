@@ -3,17 +3,11 @@ title: Credentials and MFA
 level: foundational
 order: 3
 facts:
-  - id: password-policy-timing
-    text: "Changed IAM password length and character requirements apply when users next change their passwords; expiration settings take effect immediately."
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html#password-policy-rules
   - id: mfa
     text: Multi-factor authentication (MFA) requires a user to provide unique authentication from a device in addition to their sign-in credentials; it can protect the root user and IAM users.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
   - id: phishing-resistant
     text: AWS recommends phishing-resistant MFA such as passkeys and security keys, FIDO-based authenticators that resist phishing, man-in-the-middle and replay attacks better than TOTP options.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
-  - id: eight-devices
-    text: The root user and each IAM user can register up to eight MFA devices of any type, and need only one to sign in.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
   - id: password-policy
     text: An account password policy sets complexity requirements and mandatory rotation periods for IAM user passwords; without one, the default AWS password policy applies.
@@ -55,10 +49,6 @@ facts:
     text: A deactivated IAM user access key can no longer be used in API calls, and an administrator can activate it again later.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html#admin-deactivate-access-key
 cards:
-  - id: iam-135
-    q: "When do changed IAM password length and character requirements affect existing user passwords?"
-    a: "At the next password change. Password expiration settings take effect immediately."
-    facts: [password-policy-timing]
   - id: iam-127
     q: How can an IAM user authenticate an SSH connection to a CodeCommit repository?
     a: Associate the SSH public key with the IAM user and use the matching private key for the connection.
@@ -105,10 +95,6 @@ cards:
     q: Which MFA types does IAM support, and which one needs no extra hardware?
     a: Passkeys and security keys, virtual MFA apps, and hardware TOTP tokens. A virtual MFA app runs on an existing phone or computer.
     facts: [mfa-types]
-  - id: iam-099
-    q: "How many MFA devices can an AWS root user or IAM user register, and how many are needed to sign in?"
-    a: "Up to eight devices can be registered; one is needed to sign in."
-    facts: [eight-devices]
   - id: iam-157
     q: An IAM user access key is found in a public repository. What is the immediate step to stop further use while investigating?
     a: Deactivate the access key. An inactive key can't be used in API calls, and unlike a deleted key it can be activated again if the investigation needs it.
@@ -117,7 +103,7 @@ cards:
 revised:
   - date: 2026-11-23
     note: The MFA card now tests device registration and sign-in limits.
-    cards: [iam-099]
+    cards: []
 ---
 Credentials prove who is calling AWS. People sign in to the console with passwords and MFA; programs use access keys or, better, temporary credentials from roles. Fewer long-term credentials mean less to leak.
 

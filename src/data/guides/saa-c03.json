@@ -35,6 +35,7 @@
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "iam/identities-roles-and-instance-profiles",
                 "iam/roles-basics",
+                "iam/more-essentials-2",
                 "directory-service/managed-ad-ad-connector-and-simple-ad",
                 "reference-architectures/secure-multi-account-access"
               ]
@@ -55,6 +56,8 @@
               "text": "AWS security best practices (for example, the principle of least privilege)",
               "sections": [
                 "iam/users-groups-and-policies",
+                "iam/design-details",
+                "iam/more-essentials-2",
                 "iam/more-essentials",
                 "iam/policy-evaluation",
                 "iam/access-analyzer",
@@ -75,7 +78,8 @@
               "text": "Applying AWS security best practices to IAM users and root users (for example, multi-factor authentication [MFA])",
               "sections": [
                 "iam/root-user",
-                "iam/credentials-and-mfa"
+                "iam/credentials-and-mfa",
+                "iam/design-details"
               ]
             },
             {
@@ -84,9 +88,11 @@
               "text": "Designing a flexible authorization model that includes IAM users, groups, roles, and policies",
               "sections": [
                 "iam/users-groups-and-policies",
+                "iam/design-details",
                 "iam/more-essentials",
                 "iam/identities-roles-and-instance-profiles",
                 "iam/roles-basics",
+                "iam/more-essentials-2",
                 "iam/rbac-and-abac",
                 "iam/permissions-boundaries-and-session-policies",
                 "lambda/execution-roles-and-resource-policies"
@@ -159,6 +165,7 @@
                 "systems-manager/parameter-store-tiers-and-policies",
                 "iam/identities-roles-and-instance-profiles",
                 "iam/roles-basics",
+                "iam/more-essentials-2",
                 "secrets-manager/secret-versions-and-runtime-access",
                 "systems-manager/securestring-encryption"
               ]
@@ -183,6 +190,7 @@
                 "network-firewall/firewall-endpoints-and-routing",
                 "vpc/flow-logs",
                 "vpc/security-basics",
+                "vpc/more-essentials",
                 "route53/resolver-dns-firewall",
                 "network-firewall/stateful-domain-and-suricata-rules"
               ]
@@ -234,6 +242,7 @@
               "sections": [
                 "vpc/security-groups-and-network-acls",
                 "vpc/security-basics",
+                "vpc/more-essentials",
                 "vpc/route-tables-and-peering",
                 "vpc/subnets-and-gateways",
                 "vpc/ip-addressing-and-nat-instances",
@@ -249,6 +258,7 @@
                 "vpc/subnets-and-gateways",
                 "vpc/security-groups-and-network-acls",
                 "vpc/security-basics",
+                "vpc/more-essentials",
                 "multi-account-strategy/account-boundaries-and-shared-services",
                 "systems-manager/session-manager",
                 "reference-architectures/three-tier-web-application"
@@ -607,6 +617,7 @@
               "text": "Storage types with associated characteristics (for example, object, file, block)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -730,8 +741,10 @@
               "text": "Recommending appropriate compute, storage, networking, and database technologies based on requirements",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "elastic-load-balancing/load-balancer-types",
                 "elastic-load-balancing/basics",
                 "rds/managed-vs-self-managed-databases",
@@ -838,8 +851,7 @@
                 "aurora/global-database-switchover-and-failover",
                 "cloudfront/origin-failover",
                 "reference-architectures/multi-region-warm-standby",
-                "dynamodb/global-tables",
-                "route53/alarm-based-health-checks"
+                "dynamodb/global-tables"
               ]
             },
             {
@@ -887,6 +899,7 @@
               "text": "Storage options and characteristics (for example, durability, replication)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/snapshots-and-cross-az-recovery",
@@ -929,6 +942,7 @@
                 "elastic-load-balancing/cross-zone-balancing",
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "ec2-auto-scaling/basics",
+                "ec2-auto-scaling/design-details",
                 "rds/multi-az-and-failover-tests",
                 "aurora/global-database-switchover-and-failover",
                 "route53/dns-failover-and-testing",
@@ -949,7 +963,6 @@
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/metric-filters-and-patterns",
                 "cloudwatch/logs-insights",
-                "route53/alarm-based-health-checks",
                 "elastic-load-balancing/error-metrics-and-access-logs",
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/basics",
@@ -965,9 +978,11 @@
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "rds/multi-az-and-failover-tests",
                 "well-architected/framework-pillars",
+                "well-architected/more-essentials-2",
                 "ec2/ip-addresses-and-network-interfaces",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
                 "ec2-auto-scaling/basics",
+                "ec2-auto-scaling/design-details",
                 "reference-architectures/three-tier-web-application",
                 "availability-targets/static-stability-basics"
               ]
@@ -978,6 +993,7 @@
               "text": "Implementing strategies to ensure the durability and availability of data (for example, backups)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/design-details-2",
                 "s3/versioning-and-delete-markers",
                 "backup/plans-vaults-and-recovery-points",
                 "ebs/snapshots-and-cross-az-recovery",
@@ -1003,6 +1019,7 @@
                 "ec2/automatic-instance-recovery",
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "ec2-auto-scaling/basics",
+                "ec2-auto-scaling/design-details",
                 "route53/dns-failover-and-testing",
                 "elastic-disaster-recovery/replication-and-staging",
                 "sqs/standard-and-fifo-queues",
@@ -1056,6 +1073,7 @@
               "text": "Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -1070,6 +1088,7 @@
               "text": "Storage types with associated characteristics (for example, object, file, block)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -1101,6 +1120,7 @@
               "text": "Determining storage services that can scale to accommodate future needs",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "fsx-for-netapp-ontap/multiprotocol-storage-and-availability"
@@ -1122,6 +1142,7 @@
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "ec2/instance-types",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "lambda/concurrency-controls",
                 "elastic-beanstalk/applications-environments-and-roles",
@@ -1166,7 +1187,8 @@
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "ec2-auto-scaling/lifecycle-hooks",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
-                "ec2-auto-scaling/basics"
+                "ec2-auto-scaling/basics",
+                "ec2-auto-scaling/design-details"
               ]
             },
             {
@@ -1230,6 +1252,7 @@
               "text": "Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "ec2/placement-groups-and-efa",
                 "ec2/accelerated-computing-for-ai",
@@ -1246,6 +1269,7 @@
                 "lambda/concurrency-controls",
                 "compute-optimizer/resource-rightsizing",
                 "ec2/instance-types",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "lambda/memory-timeout-and-snapstart"
               ]
@@ -1757,9 +1781,11 @@
               "sections": [
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/budgets",
+                "billing-and-cost-management/more-essentials-2",
                 "billing-and-cost-management/more-essentials",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "billing-and-cost-management/design-details",
                 "compute-optimizer/resource-rightsizing"
               ]
             },
@@ -1769,6 +1795,7 @@
               "text": "AWS storage services with appropriate use cases (for example, Amazon FSx, Amazon EFS, Amazon S3, Amazon EBS)",
               "sections": [
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -1836,6 +1863,7 @@
               "text": "Storage access patterns",
               "sections": [
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "s3/performance-and-large-uploads",
                 "ebs/multi-attach",
                 "efs/mount-targets-and-access-points"
@@ -1847,6 +1875,7 @@
               "text": "Storage tiering (for example, cold tiering for object storage)",
               "sections": [
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "s3/lifecycle-and-retention",
                 "s3/glacier-retrieval",
                 "s3/design-details",
@@ -1859,6 +1888,7 @@
               "text": "Storage types with associated characteristics (for example, object, file, block)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -1874,7 +1904,8 @@
               "text": "Designing appropriate storage strategies (for example, batch uploads to Amazon S3 compared with individual uploads)",
               "sections": [
                 "s3/performance-and-large-uploads",
-                "s3/storage-classes"
+                "s3/storage-classes",
+                "s3/design-details-2"
               ]
             },
             {
@@ -1897,7 +1928,8 @@
                 "datasync/online-data-transfer",
                 "snow-family/offline-transfer-and-edge-devices",
                 "direct-connect/connections-lags-and-gateways",
-                "billing-and-cost-management/data-transfer-costs"
+                "billing-and-cost-management/data-transfer-costs",
+                "billing-and-cost-management/design-details"
               ]
             },
             {
@@ -1920,6 +1952,7 @@
               "sections": [
                 "s3/lifecycle-and-retention",
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "reference-architectures/cost-optimized-batch-processing"
               ]
             },
@@ -1932,7 +1965,8 @@
                 "s3/glacier-retrieval",
                 "s3/design-details",
                 "storage-gateway/volume-and-tape-gateways",
-                "s3/storage-classes"
+                "s3/storage-classes",
+                "s3/design-details-2"
               ]
             },
             {
@@ -1946,7 +1980,6 @@
                 "storage-gateway/file-gateways",
                 "storage-gateway/basics",
                 "cloud-adoption/migration-services",
-                "cloud-adoption/migration-planning-tools",
                 "transfer-family/basics"
               ]
             },
@@ -1956,6 +1989,7 @@
               "text": "Selecting the appropriate storage tier",
               "sections": [
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -1980,6 +2014,7 @@
               "text": "Selecting the most cost-effective storage service for a workload",
               "sections": [
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "ebs/volume-types",
                 "ebs/basics",
                 "efs/regional-and-one-zone-file-systems",
@@ -2011,9 +2046,11 @@
               "sections": [
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/budgets",
+                "billing-and-cost-management/more-essentials-2",
                 "billing-and-cost-management/more-essentials",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "billing-and-cost-management/design-details",
                 "compute-optimizer/resource-rightsizing",
                 "trusted-advisor/checks-and-event-notifications",
                 "trusted-advisor/basics"
@@ -2072,6 +2109,7 @@
               "text": "Instance types, families, and sizes (for example, memory optimized, compute optimized, virtualization)",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "ec2/accelerated-computing-for-ai"
               ]
@@ -2129,6 +2167,7 @@
                 "fargate/basics",
                 "ec2/purchasing-options",
                 "ec2/instance-types",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "reference-architectures/cost-optimized-batch-processing"
               ]
@@ -2150,6 +2189,7 @@
               "text": "Selecting the appropriate instance family for a workload",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "ec2/accelerated-computing-for-ai"
               ]
@@ -2160,6 +2200,7 @@
               "text": "Selecting the appropriate instance size for a workload",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "compute-optimizer/resource-rightsizing",
                 "scalable-architectures/scaling-state-and-coupling"
@@ -2188,9 +2229,11 @@
               "sections": [
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/budgets",
+                "billing-and-cost-management/more-essentials-2",
                 "billing-and-cost-management/more-essentials",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "billing-and-cost-management/design-details",
                 "compute-optimizer/resource-rightsizing"
               ]
             },
@@ -2367,9 +2410,11 @@
               "sections": [
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/budgets",
+                "billing-and-cost-management/more-essentials-2",
                 "billing-and-cost-management/more-essentials",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "billing-and-cost-management/design-details",
                 "compute-optimizer/resource-rightsizing"
               ]
             },
@@ -2459,6 +2504,7 @@
               "text": "Configuring appropriate network routes to minimize network transfer costs (for example, Region to Region, Availability Zone to Availability Zone, private to public, AWS Global Accelerator, VPC endpoints)",
               "sections": [
                 "billing-and-cost-management/data-transfer-costs",
+                "billing-and-cost-management/design-details",
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "global-accelerator/regional-endpoint-routing",
                 "global-accelerator/basics",
@@ -2485,8 +2531,10 @@
               "text": "Reviewing existing workloads for network optimizations",
               "sections": [
                 "billing-and-cost-management/data-transfer-costs",
+                "billing-and-cost-management/design-details",
                 "vpc/flow-logs",
                 "vpc/security-basics",
+                "vpc/more-essentials",
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "well-architected/well-architected-tool"
               ]

@@ -30,14 +30,8 @@ facts:
   - id: bucket-namespaces
     text: "General purpose bucket names share a global namespace by default and must be unique across all accounts in a partition; a bucket can instead be created in the account regional namespace, a reserved part of that namespace where only the owning account can create buckets."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html#account-regional-gp-buckets
-  - id: bucket-quota
-    text: "An account can create 10,000 general purpose buckets by default, and the quota can be increased."
-    source: https://docs.aws.amazon.com/general/latest/gr/s3.html
   - id: vault-access-and-lock
     text: "An Amazon Glacier vault can use a changeable vault access policy alongside a locked Vault Lock policy, separating routine access grants from immutable compliance restrictions."
-    source: https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html#vault-lock-overview
-  - id: vault-lock-validation
-    text: "Initiating Amazon Glacier Vault Lock starts an in-progress validation period and returns a lock ID that expires after 24 hours; test the policy and complete the lock with that ID within the window."
     source: https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html#vault-lock-overview
 cards:
   - id: s3-169
@@ -75,10 +69,6 @@ cards:
     q: "Must every Amazon S3 general purpose bucket name compete with all other AWS accounts' bucket names?"
     a: "By default, yes, within the partition.\nA bucket created in the account regional namespace uses a reserved part that only the owning account can create buckets in."
     facts: [bucket-namespaces]
-  - id: s3-206
-    q: "How many Amazon S3 general purpose buckets can an account create by default, and is that fixed?"
-    a: "10,000, and the quota can be increased."
-    facts: [bucket-quota]
   - id: s3-262
     q: "An existing Amazon Glacier vault has a locked policy denying archive deletion before a specified age. Does locking that policy prohibit every archive deletion forever?"
     a: "No. The policy stays immutable, but its conditions determine which deletions it denies. An age-based retention rule is not an unconditional permanent deletion ban."
@@ -87,10 +77,6 @@ cards:
     q: "An existing Amazon Glacier vault needs immutable retention controls while its reader permissions change regularly. How should the policies be divided?"
     a: "Put compliance restrictions in the Vault Lock policy and routine access grants in the changeable vault access policy. Both can apply to the same vault."
     facts: [vault-access-and-lock]
-  - id: s3-264
-    q: "A team is configuring immutable retention on an existing Amazon Glacier vault. What validation step belongs before completing Vault Lock?"
-    a: "Test the in-progress policy and complete the lock with its lock ID within 24 hours. The lock ID expires, so validation must precede the final lock."
-    facts: [vault-lock-validation]
 ---
 S3 design choices depend on object size, archive controls and website naming. Check these details before choosing a storage class or setting up a custom domain.
 

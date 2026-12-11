@@ -9,9 +9,6 @@ facts:
   - id: cad-cost-explorer-delay
     text: Cost Anomaly Detection evaluates Cost Explorer data, which can lag usage by up to 24 hours.
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html#manage-ad
-  - id: hub-what
-    text: Cost Optimization Hub consolidates and prioritizes cost optimization recommendations across accounts and Regions, covering rightsizing, idle resource deletion, Savings Plans and Reserved Instances.
-    source: https://docs.aws.amazon.com/cost-management/latest/userguide/cost-optimization-hub.html#cost-optimization-hub
   - id: hub-savings
     text: Cost Optimization Hub estimates savings using your own pricing and discounts and deduplicates overlapping recommendations.
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/cost-optimization-hub.html#cost-optimization-hub
@@ -19,10 +16,6 @@ facts:
     text: "AWS Cost Anomaly Detection can analyze AWS services separately or focus on selected member accounts, cost allocation tags, or cost categories."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html#manage-ad
 cards:
-  - id: billing-and-cost-management-034
-    q: Which AWS feature gives one prioritized list of cost-saving actions (rightsizing, idle resources, Savings Plans, RIs) across all accounts and Regions?
-    a: "Cost Optimization Hub."
-    facts: [hub-what]
   - id: billing-and-cost-management-035
     q: After an anomaly alert, how does AWS Cost Anomaly Detection help find the cause?
     a: "It ranks root causes by dollar impact by service, account, Region and usage type."

@@ -60,18 +60,12 @@ facts:
   - id: old-agent
     text: "The deprecated CloudWatch Logs agent can send log files to CloudWatch Logs but does not support IMDSv2; use the unified CloudWatch agent for IMDSv2."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/QuickStartEC2Instance.html
-  - id: agent-log-flush
-    text: The CloudWatch agent holds logs in memory before sending them; its default log flush interval is 5 seconds.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Configuration-File-Logssection
   - id: agent-network-access
     text: The CloudWatch agent needs HTTPS access to the AWS endpoints for the data it publishes.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/prerequisites.html#CloudWatch-Agent-network-requirements
   - id: agent-network-routes
     text: The CloudWatch agent can reach service endpoints through an internet gateway, NAT gateway, interface VPC endpoint, or proxy.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/prerequisites.html#CloudWatch-Agent-network-requirements
-  - id: agent-linux-file-access
-    text: A non-root CloudWatch agent user on Linux needs read permission on collected log files and execute permission on every directory in their paths.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-common-scenarios.html#CloudWatch-Agent-run-as-user
   - id: agent-cpu-and-io
     text: "On Linux, the CloudWatch agent can report CPU measurements for each core and disk I/O measurements for selected devices."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Linux-section
@@ -87,22 +81,11 @@ facts:
   - id: direct-custom-metrics
     text: "Applications can send custom measurements to CloudWatch through PutMetricData without using the CloudWatch agent."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#publishingDataPoints
-  - id: agent-diagnostic-logs
-    text: "The CloudWatch agent records configuration validation in configuration-validation.log and its operation in amazon-cloudwatch-agent.log."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/troubleshooting-CloudWatch-Agent.html#CloudWatch-Agent-files-and-locations
 cards:
-  - id: cloudwatch-136
-    q: A CloudWatch agent on Linux runs as a non-root user but cannot collect a log file. Which filesystem permissions should be checked?
-    a: Grant the agent user read permission on the file and execute permission on every directory in its path.
-    facts: [agent-linux-file-access]
   - id: cloudwatch-137
     q: A CloudWatch agent has publishing permissions but cannot reach its service endpoints. What else does it need?
     a: HTTPS connectivity to the endpoints used for its data, through a suitable gateway, VPC endpoint, or proxy.
     facts: [agent-network-access, agent-network-routes]
-  - id: cloudwatch-138
-    q: What is the default CloudWatch agent log flush interval?
-    a: Five seconds. The agent holds logs in memory before sending them.
-    facts: [agent-log-flush]
   - id: cloudwatch-005
     q: An EC2 application needs memory use, disk space use, and application log files in CloudWatch.
       What should operators install?
@@ -182,10 +165,6 @@ cards:
     a: "No. It can publish custom metrics through PutMetricData. The CloudWatch agent is another way to collect guest measurements."
     trap: true
     facts: [direct-custom-metrics, guest-metrics]
-  - id: cloudwatch-145
-    q: "A CloudWatch agent fails to start after a configuration change. Which diagnostic logs help distinguish configuration errors from runtime problems?"
-    a: "Check configuration-validation.log for configuration errors and amazon-cloudwatch-agent.log for operational errors."
-    facts: [agent-diagnostic-logs]
 ---
 The CloudWatch agent collects measurements and log files from inside a server. It fills the gap between EC2 host monitoring and what the operating system or application knows, such as memory use and free disk space.
 

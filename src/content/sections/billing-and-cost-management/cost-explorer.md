@@ -33,15 +33,6 @@ facts:
   - id: granularity
     text: "Cost Explorer shows costs at monthly or daily granularity; hourly and resource-level data are optional features."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-granular-data.html
-  - id: extended-history
-    text: "Cost Explorer can add up to 38 months of multi-year data at monthly granularity for an organization, and daily resource-level data for chosen services covering the past 14 days."
-    source: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-multi-year-data.html
-  - id: billing-conductor-chargeback
-    text: "AWS Billing Conductor provides customized cost data for chargeback."
-    source: https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html
-  - id: billing-conductor-invoice
-    text: "AWS Billing Conductor does not change the AWS invoice."
-    source: https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html
   - id: billing-conductor-pricing
     text: "AWS Billing Conductor applies custom pricing to produce pro forma costs for billing groups."
     source: https://docs.aws.amazon.com/billingconductor/latest/userguide/what-is-billingconductor.html
@@ -87,14 +78,6 @@ cards:
     q: "What kind of information can a company analyze with AWS Cost Explorer?"
     a: "Costs and usage, including Reserved Instance reports."
     facts: [purpose]
-  - id: billing-and-cost-management-049
-    q: "A finance team needs to compare AWS costs year over year for the past three years in Cost Explorer. What should it enable?"
-    a: "Multi-year data, which keeps up to 38 months at monthly granularity."
-    facts: [extended-history]
-  - id: billing-and-cost-management-051
-    q: "A company wants custom chargeback data without changing its AWS invoice. Which service fits?"
-    a: "AWS Billing Conductor creates customized chargeback data separately from the AWS invoice."
-    facts: [billing-conductor-chargeback, billing-conductor-invoice]
   - id: billing-and-cost-management-056
     q: "Where can a team review reservation utilization and coverage in AWS Cost Explorer?"
     a: "Use the Cost Explorer reservation reports."

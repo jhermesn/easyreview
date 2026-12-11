@@ -3,24 +3,6 @@ title: Log delivery and encryption
 level: associate
 order: 40
 facts:
-  - id: s3-delivery
-    text: CloudTrail typically delivers logs to S3 about 5 minutes after an API call on average;
-      delivery time is not guaranteed.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/get-and-view-cloudtrail-log-files.html#get-and-view-cloudtrail-log-files
-  - id: cw-delivery
-    text: CloudTrail typically delivers events to CloudWatch Logs in about 5 minutes on average, without
-      a guaranteed delivery time.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html#viewing-events-in-cloudwatch
-  - id: event-order
-    text: CloudTrail events in log files are not in a guaranteed order.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html#cloudtrail-concepts-events
-  - id: event-time
-    text: The eventTime field records when the API request completed in UTC.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html#cloudtrail-event-reference-record-contents
-  - id: console-time
-    text: The CloudWatch console Time UTC column for delivered CloudTrail events shows delivery time,
-      not the original event time.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html#viewing-events-in-cloudwatch
   - id: cw-account
     text: A CloudTrail trail must use a CloudWatch Logs group in the current account; console
       configuration selects a group in the trail home Region.
@@ -34,13 +16,6 @@ facts:
   - id: cw-org-policy
     text: An organization trail requires delivery role permissions for organization log streams.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html#policy-cwl-org
-  - id: cw-org-admin
-    text: Only the management account configures organization trail CloudWatch Logs integration in the
-      console; a delegated administrator uses the CLI or API.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html#send-cloudtrail-events-to-cloudwatch-logs
-  - id: forwarding-cutoff
-    text: CloudTrail does not forward events larger than 256 KB to CloudWatch Logs or EventBridge.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html#send-cloudtrail-events-to-cloudwatch-logs-limitations
   - id: console-encryption
     text: The trail creation console enables SSE-KMS by default; disabling it uses SSE-S3 encryption for
       log and digest files.
@@ -78,21 +53,7 @@ facts:
   - id: stop-trail
     text: "StopLogging suspends API call recording and log delivery for the specified CloudTrail trail."
     source: https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StopLogging.html
-  - id: s3-log-format
-    text: "CloudTrail trail log objects delivered to Amazon S3 use gzip-compressed JSON, identified by the json.gz file suffix."
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-examples.html#cloudtrail-log-filename-format
 cards:
-  - id: cloudtrail-010
-    q: How soon should a CloudTrail event reach S3 or CloudWatch Logs, and which time should
-      investigators use?
-    a: About 5 minutes on average, without a guarantee. Use eventTime for request completion time; the
-      CloudWatch console delivery time and file ordering do not establish event order.
-    facts:
-      - s3-delivery
-      - cw-delivery
-      - event-time
-      - console-time
-      - event-order
   - id: cloudtrail-011
     q: A CloudTrail trail must deliver events to CloudWatch Logs. Which destination and IAM settings are
       needed?
@@ -104,11 +65,6 @@ cards:
       - cw-trust
       - cw-permissions
       - cw-org-policy
-  - id: cloudtrail-012
-    q: Which large CloudTrail events are not forwarded to CloudWatch Logs or EventBridge?
-    a: Events larger than 256 KB. This is the documented CloudTrail forwarding cutoff.
-    facts:
-      - forwarding-cutoff
   - id: cloudtrail-018
     q: An auditor can read the CloudTrail S3 bucket but cannot open its SSE-KMS log files. Which
       additional permission is required?
@@ -123,13 +79,6 @@ cards:
       that requirement.
     facts:
       - kms-region
-  - id: cloudtrail-033
-    q: A delegated administrator cannot configure CloudWatch Logs for a CloudTrail organization trail in
-      the console. What supported route should it use?
-    a: Use the AWS CLI or CloudTrail CreateTrail or UpdateTrail API. Only the management account
-      configures this integration in the console.
-    facts:
-      - cw-org-admin
   - id: cloudtrail-034
     q: What encryption does the CloudTrail creation console select by default, and what happens if that
       option is disabled?
@@ -142,12 +91,6 @@ cards:
     facts:
       - s3-redelivery
       - delivery-errors
-  - id: cloudtrail-048
-    q: A CloudTrail organization trail delivers to S3 but not CloudWatch Logs. Which status field helps identify the CloudWatch failure?
-    a: Inspect LatestCloudWatchLogsDeliveryError with GetTrailStatus, then repair the CloudWatch Logs role policy.
-    facts:
-      - delivery-errors
-      - cw-permissions
   - id: cloudtrail-052
     q: "An organization trail already logs management events, and each account also creates its own trail for them. What does that cost?"
     a: "The extra trails deliver additional copies of management events, which are charged; only one copy is free. S3 storage is billed too."
@@ -162,10 +105,6 @@ cards:
     q: "An AWS CloudTrail administrator calls StopLogging on a trail during an incident. What happens to that trail?"
     a: "API call recording and log file delivery stop for that trail."
     facts: [stop-trail]
-  - id: cloudtrail-068
-    q: "A security tool must parse AWS CloudTrail trail files delivered to Amazon S3. Which file format should it handle?"
-    a: "Gzip-compressed JSON (`.json.gz`)."
-    facts: [s3-log-format]
 ---
 CloudTrail sends audit logs to S3 and can also send selected events to CloudWatch Logs for monitoring. Server-side encryption means the destination encrypts stored files: SSE-KMS uses an AWS KMS key, while SSE-S3 uses keys managed by S3.
 

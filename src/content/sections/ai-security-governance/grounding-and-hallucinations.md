@@ -3,9 +3,6 @@ title: Detecting and reducing hallucinations
 level: foundational
 order: 30
 facts:
-  - id: risk
-    text: A hallucination, a confident but incorrect or fabricated answer, can lead to bad decisions, financial loss or compliance violations, which makes it a reliability and reputational concern for enterprises.
-    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html#security-quality
   - id: cause
     text: Hallucinations come partly from the probabilistic nature of LLMs and partly from missing data; a model without facts to ground a response may make one up.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html#security-quality
@@ -26,18 +23,10 @@ cards:
     q: Name three ways to reduce hallucinations in a generative AI application.
     a: "Any three of: RAG grounding, contextual grounding checks in Bedrock Guardrails, prompts that allow \"I don't know\", cross-checking output with another model, human review."
     facts: [rag, grounding-check, prompt-constraints]
-  - id: ai-security-governance-015
-    q: Why do LLMs hallucinate?
-    a: They generate probable text rather than look up facts, and when they lack grounding data they fill the gap with plausible-sounding content.
-    facts: [cause]
   - id: ai-security-governance-016
     q: An assistant answers questions about policy documents and must never invent policies. Which combination fits on AWS?
     a: RAG with Amazon Bedrock Knowledge Bases, plus Guardrails contextual grounding checks to block answers not supported by the documents.
     facts: [rag, grounding-check]
-  - id: ai-security-governance-017
-    q: Why is a hallucination a business risk and not only a quality issue?
-    a: Wrong answers given to customers or employees can cause financial loss, compliance violations and reputational damage.
-    facts: [risk]
   - id: ai-security-governance-018
     q: Does a bigger model guarantee no hallucinations?
     a: "No. Hallucination comes from probabilistic generation and missing facts; grounding and validation reduce it."

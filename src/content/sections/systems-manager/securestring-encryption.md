@@ -15,13 +15,6 @@ facts:
   - id: secure-default
     text: SecureString uses the AWS managed aws/ssm key if no KMS key is specified.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html#kms-encryption-securestring-standard
-  - id: secure-standard
-    text: Standard SecureString values are encrypted directly with KMS Encrypt.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html#kms-encryption-securestring-standard
-  - id: secure-advanced
-    text: Advanced SecureString uses the AWS Encryption SDK and envelope encryption, with a data key
-      encrypting the value and a KMS key encrypting the data key.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html#secure-string-parameter-kms-encryption
   - id: secure-read
     text: GetParameter with WithDecryption true returns the decrypted plaintext value.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html#parameter-policy-kms-encryption
@@ -42,20 +35,6 @@ facts:
     text: Sharing a SecureString across accounts requires an advanced parameter and a customer managed
       KMS key shared separately with consumers.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html#prereqs
-  - id: secure-reference
-    text: Parameter Store can retrieve Secrets Manager secrets through names beginning
-      /aws/reference/secretsmanager/.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html#integration-ps-secretsmanager
-  - id: secure-reference-apis
-    text: Secrets Manager references support GetParameter and GetParameters, but not GetParametersByPath.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html#integration-ps-secretsmanager-restrictions
-  - id: secure-reference-apis-history
-    text: Secrets Manager references do not support Parameter Store version history.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html#integration-ps-secretsmanager-restrictions
-  - id: secure-reference-auth
-    text: Parameter Store Secrets Manager references honor the secret access policies and do not retain
-      the secret data or metadata.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html#integration-ps-secretsmanager-restrictions
   - id: term-symmetric-key
     text: "Symmetric key: A cryptographic key that uses the same secret material to encrypt and decrypt."
     source: https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/concepts.html#symmetric-key-encryption
@@ -136,24 +115,6 @@ cards:
     trap: true
     facts:
       - secure-share
-  - id: systems-manager-077
-    q: How do standard and advanced Systems Manager SecureString encryption differ?
-    a: "Standard values use KMS Encrypt directly. Advanced values use envelope encryption: a data key
-      encrypts the value and a KMS key protects that data key."
-    facts:
-      - secure-standard
-      - secure-advanced
-  - id: systems-manager-078
-    q: An application already reads Systems Manager parameters but needs a Secrets Manager secret. How
-      can it retrieve the secret through that interface?
-    a: Use GetParameter or GetParameters with /aws/reference/secretsmanager/ followed by the secret
-      name. Secret access policies still apply; GetParametersByPath and Parameter Store history are
-      unsupported for these references.
-    facts:
-      - secure-reference
-      - secure-reference-apis
-      - secure-reference-apis-history
-      - secure-reference-auth
 ---
 A SecureString is a Parameter Store value encrypted with a symmetric AWS KMS key, a key that uses the same secret material to encrypt and decrypt. The parameter name and description remain readable.
 

@@ -24,18 +24,6 @@ facts:
   - id: vm-export
     text: "VM Import/Export can export most EC2 instances as VMs for Citrix Xen, Microsoft Hyper-V or VMware vSphere, storing the image in S3; instances with Windows, SQL Server or AWS Marketplace software cannot be exported."
     source: https://docs.aws.amazon.com/vm-import/latest/userguide/vmexport-limits.html#vmexport-limits
-  - id: migration-factory
-    text: Cloud Migration Factory on AWS coordinates and automates tasks in large-scale migrations.
-    source: https://docs.aws.amazon.com/solutions/cloud-migration-factory-on-aws/
-  - id: transform
-    text: AWS Transform provides tools for modernization and migration across workloads.
-    source: https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html
-  - id: app2container
-    text: AWS App2Container helps move existing applications into containers managed by services including Amazon ECS and Amazon EKS.
-    source: https://docs.aws.amazon.com/app2container/latest/UserGuide/what-is-a2c.html
-  - id: app2container-availability
-    text: AWS App2Container closed to new customers on November 7, 2025.
-    source: https://docs.aws.amazon.com/app2container/latest/UserGuide/what-is-a2c.html
   - id: datasync
     text: AWS DataSync moves file and object data into AWS storage services, out of them and between them.
     source: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
@@ -58,18 +46,6 @@ cards:
     q: Which AWS service collected configuration, usage and network connection data about on-premises servers to plan a migration?
     a: AWS Application Discovery Service. It closed to new customers on November 7, 2025; AWS Transform offers similar capabilities.
     facts: [ads, ads-closed]
-  - id: cloud-adoption-036
-    q: Which AWS solution coordinates and automates tasks across a large migration?
-    a: Cloud Migration Factory on AWS.
-    facts: [migration-factory]
-  - id: cloud-adoption-037
-    q: Which AWS service provides tools to modernize and migrate workloads?
-    a: AWS Transform.
-    facts: [transform]
-  - id: cloud-adoption-038
-    q: Which AWS tool helps move existing applications into containers for Amazon ECS or Amazon EKS?
-    a: AWS App2Container. It closed to new customers on November 7, 2025.
-    facts: [app2container, app2container-availability]
   - id: cloud-adoption-039
     q: Which AWS service transfers files or objects between storage systems and AWS storage services?
     a: AWS DataSync.

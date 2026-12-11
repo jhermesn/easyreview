@@ -54,35 +54,10 @@ facts:
       resource properties and use its ResourceEvaluationId with GetResourceEvaluationSummary to
       retrieve the result.
     source: https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config_turn-on-proactive-rules.html#evaluate-config_turn-on-proactive-rules
-  - id: approved-ami
-    text: The configuration-change rule approved-amis-by-id checks EC2 instances against the amiIds list
-      and marks running instances with unlisted AMIs NON_COMPLIANT.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/approved-amis-by-id.html#approved-amis-by-id
-  - id: encrypted-volume
-    text: The configuration-change rule encrypted-volumes checks attached EBS volumes for encryption and
-      optionally checks the KMS key specified by kmsId.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/encrypted-volumes.html#encrypted-volumes
   - id: trail-check
     text: The periodic cloudtrail-enabled rule reports NON_COMPLIANT if a CloudTrail trail is not
       enabled.
     source: https://docs.aws.amazon.com/config/latest/developerguide/cloudtrail-enabled.html#cloudtrail-enabled
-  - id: s3-public-read
-    text: The s3-bucket-public-read-prohibited rule evaluates public read access using S3 Block Public Access settings, the bucket policy, and bucket ACL.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-read-prohibited.html#s3-bucket-public-read-prohibited
-  - id: s3-public-write
-    text: The s3-bucket-public-write-prohibited rule evaluates public write access using S3 Block Public Access settings, the bucket policy, and bucket ACL.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-write-prohibited.html#s3-bucket-public-write-prohibited
-  - id: s3-public-bucket
-    text: The AWS Config rule `s3-bucket-level-public-access-prohibited` flags public bucket-level settings unless the bucket is listed in excludedPublicBuckets.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-level-public-access-prohibited.html#s3-bucket-level-public-access-prohibited
-  - id: security-hub-integration
-    text: The Config integration sends managed and custom rule evaluations through EventBridge as
-      Security Hub CSPM findings after the integration is activated.
-    source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-internal-providers.html
-  - id: security-hub-exclusions
-    text: The Config integration sends evaluations performed after Security Hub CSPM is enabled and
-      excludes service-linked rules except those created and managed by Control Tower.
-    source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-internal-providers.html
   - id: tag-definition
     text: A tag is a resource label consisting of a key and an optional value.
     source: https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html#required-tags
@@ -117,12 +92,6 @@ facts:
   - id: required-tags-limit
     text: The AWS Config required-tags rule checks up to six tags on a resource.
     source: https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html#required-tags
-  - id: rds-storage-encrypted
-    text: The AWS Config rds-storage-encrypted managed rule checks whether storage encryption is enabled for RDS DB instances.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/rds-storage-encrypted.html
-  - id: rds-cluster-encrypted-at-rest
-    text: The AWS Config rds-cluster-encrypted-at-rest managed rule checks whether RDS DB clusters are encrypted at rest.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/rds-cluster-encrypted-at-rest.html
   - id: s3-default-encryption-kms
     text: The AWS Config s3-default-encryption-kms managed rule flags S3 general-purpose buckets that do not use an AWS KMS key for default encryption.
     source: https://docs.aws.amazon.com/config/latest/developerguide/s3-default-encryption-kms.html
@@ -226,20 +195,6 @@ cards:
     facts:
       - proactive-api
       - proactive-no-enforcement
-  - id: config-031
-    q: A team needs AWS Config to find running EC2 instances launched from images outside an approved
-      AMI ID list. Which rule and parameter fit?
-    a: Use approved-amis-by-id with amiIds. It evaluates configuration changes and marks running
-      instances with unlisted AMIs NON_COMPLIANT.
-    facts:
-      - approved-ami
-  - id: config-032
-    q: A team needs AWS Config to find attached EBS volumes without encryption or using an unapproved
-      KMS key. What should it use?
-    a: Use encrypted-volumes and optionally set kmsId to the required key. Its scope is attached EBS
-      volumes, and its trigger is configuration changes.
-    facts:
-      - encrypted-volume
   - id: config-034
     q: A team wants AWS Config to detect when no CloudTrail trail is enabled. Which managed rule fits,
       and does it run on every change?
@@ -247,19 +202,6 @@ cards:
       every configuration change.
     facts:
       - trail-check
-  - id: config-036
-    q: A security team wants AWS Config managed and custom rule evaluations alongside Security Hub CSPM
-      findings. Which integration is needed?
-    a: Activate the AWS Config integration. It sends evaluations through EventBridge; only evaluations
-      performed after Security Hub CSPM was enabled are sent. Service-linked rules are excluded
-      except Control Tower rules.
-    facts:
-      - security-hub-integration
-      - security-hub-exclusions
-  - id: config-049
-    q: Which AWS Config managed rules check S3 buckets for public read access, public write access, or public bucket-level settings with an exclusion list?
-    a: Use s3-bucket-public-read-prohibited, s3-bucket-public-write-prohibited, and s3-bucket-level-public-access-prohibited, respectively. The first two check Block Public Access, bucket policy, and bucket ACL; the last accepts excludedPublicBuckets.
-    facts: [s3-public-read, s3-public-write, s3-public-bucket]
   - id: config-056
     q: "What does the AWS Config iam-password-policy rule check when a minimum password length is configured?"
     a: "It evaluates the IAM account password policy against the configured requirement."
@@ -276,10 +218,6 @@ cards:
     q: How can AWS Config evaluate an S3 bucket policy against application-specific access requirements?
     a: Use a custom rule to test the bucket policy against those requirements.
     facts: [custom-bucket-policy]
-  - id: config-064
-    q: Which AWS Config managed rules check encryption at rest for RDS DB instances versus RDS DB clusters?
-    a: Use rds-storage-encrypted for RDS DB instances and rds-cluster-encrypted-at-rest for RDS DB clusters.
-    facts: [rds-storage-encrypted, rds-cluster-encrypted-at-rest]
   - id: config-065
     q: Which AWS Config managed rule flags S3 buckets that use SSE-S3 or lack default KMS encryption?
     a: Use s3-default-encryption-kms. It marks general-purpose S3 buckets NON_COMPLIANT unless default encryption uses an AWS KMS key.

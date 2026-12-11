@@ -52,10 +52,12 @@
               "sections": [
                 "guardduty/basics",
                 "guardduty/data-sources-and-threat-findings",
+                "guardduty/operations-in-depth-2",
                 "guardduty/operations-in-depth",
                 "security-hub/automation-rules-and-custom-actions",
                 "macie/basics",
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/operations-in-depth",
                 "cloudwatch/metric-filters-and-patterns",
                 "cloudwatch/anomaly-detection",
                 "cloudwatch/dashboards",
@@ -73,6 +75,7 @@
               "sections": [
                 "config/conformance-packs-and-organization-rules",
                 "config/managed-custom-and-proactive-rules",
+                "config/operations-in-depth-2",
                 "systems-manager/state-manager-associations",
                 "security-hub/findings-standards-and-config-dependency",
                 "inspector/basics",
@@ -92,8 +95,10 @@
               "sections": [
                 "cloudtrail/basics",
                 "vpc/flow-logs",
+                "vpc/operations-in-depth-2",
                 "route53/public-dns-query-logging",
                 "s3/inventory-and-access-logging",
+                "s3/operations-in-depth-2",
                 "elastic-load-balancing/error-metrics-and-access-logs",
                 "waf/operations-in-depth"
               ]
@@ -106,8 +111,10 @@
                 "cloudtrail/organization-trails",
                 "cloudtrail/trails-and-event-selectors",
                 "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/operations-in-depth-2",
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/log-groups-and-retention",
+                "cloudwatch/operations-in-depth-2",
                 "cloudwatch/subscription-filters-and-central-log-delivery",
                 "reference-architectures/centralized-observability",
                 "cloudwatch/operations-in-depth",
@@ -123,6 +130,7 @@
                 "s3/artifact-and-log-bucket-management",
                 "cloudtrail/lake",
                 "cloudtrail/log-integrity-and-protection",
+                "cloudtrail/operations-in-depth-2",
                 "firehose/destinations-and-buffering",
                 "reference-architectures/centralized-observability",
                 "cloudwatch/s3-log-exports"
@@ -158,6 +166,7 @@
               "text": "Determine and configure appropriate log sources based on network design, threats, and attacks (for example, VPC Flow Logs, transit gateway flow logs, Amazon Route 53 Resolver logs).",
               "sections": [
                 "vpc/flow-logs",
+                "vpc/operations-in-depth-2",
                 "route53/operations-in-depth",
                 "route53/resolver-dns-firewall",
                 "transit-gateway/attachments-route-tables-and-sharing",
@@ -176,6 +185,7 @@
               "text": "Analyze the functionality, permissions, and configuration of resources (for example, Lambda function logging, Amazon API Gateway logging, health checks, Amazon CloudFront logging).",
               "sections": [
                 "lambda/execution-roles-and-resource-policies",
+                "lambda/operations-in-depth-2",
                 "api-gateway/integrations-and-monitoring",
                 "cloudfront/cache-behaviors-and-policies",
                 "elastic-load-balancing/error-metrics-and-access-logs",
@@ -188,8 +198,11 @@
               "text": "Remediate misconfiguration of resources (for example, by troubleshooting CloudWatch Agent configurations, troubleshooting missing logs).",
               "sections": [
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/operations-in-depth-2",
                 "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/operations-in-depth-2",
                 "vpc/flow-logs",
+                "vpc/operations-in-depth-2",
                 "config/recorders-and-configuration-history",
                 "cloudwatch/log-encryption-and-data-protection"
               ]
@@ -223,6 +236,7 @@
               "text": "Use AWS service features and capabilities to configure services to be prepared for incidents (for example, by provisioning access, deploying security tools, minimizing the blast radius, configuring AWS Shield Advanced protections).",
               "sections": [
                 "shield/standard-and-advanced-protection",
+                "shield/operations-in-depth",
                 "shield/response-team-and-proactive-engagement",
                 "multi-account-strategy/account-boundaries-and-shared-services",
                 "multi-account-strategy/defense-in-depth-and-audit-architecture",
@@ -247,6 +261,7 @@
               "text": "Use AWS services to automatically remediate incidents (for example, Systems Manager, Automated Forensics Orchestrator for Amazon EC2, AWS Step Functions, Amazon Application Recovery Controller, Lambda functions).",
               "sections": [
                 "config/automation-remediation-and-retries",
+                "config/operations-in-depth-2",
                 "systems-manager/automation-runbooks-and-approvals",
                 "step-functions/basics",
                 "eventbridge/event-buses-and-patterns",
@@ -273,9 +288,11 @@
               "sections": [
                 "incident-response/forensic-evidence-and-containment",
                 "cloudtrail/log-integrity-and-protection",
+                "cloudtrail/operations-in-depth-2",
                 "ebs/snapshots-and-cross-az-recovery",
                 "s3/object-lock",
                 "vpc/flow-logs",
+                "vpc/operations-in-depth-2",
                 "reference-architectures/incident-response-and-forensics"
               ]
             },
@@ -300,6 +317,7 @@
               "sections": [
                 "guardduty/basics",
                 "guardduty/data-sources-and-threat-findings",
+                "guardduty/operations-in-depth-2",
                 "security-hub/findings-standards-and-config-dependency",
                 "detective/finding-investigation",
                 "inspector/ami-scanning-and-finding-prioritization",
@@ -312,11 +330,13 @@
               "text": "Respond to affected resources by containing and eradicating threats, and recover resources (for example, by implementing network containment controls, restoring backups).",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/operations-in-depth-2",
                 "incident-response/forensic-evidence-and-containment",
                 "backup/plans-vaults-and-recovery-points",
                 "backup/vault-lock-and-air-gapped-vaults",
                 "ec2/ami-scope-and-sharing",
                 "iam/credentials-and-mfa",
+                "iam/design-details",
                 "guardduty/organization-enablement-and-response",
                 "reference-architectures/incident-response-and-forensics"
               ]
@@ -330,6 +350,7 @@
                 "detective/finding-investigation",
                 "detective/operations-in-depth",
                 "cloudtrail/event-history-and-event-types",
+                "cloudtrail/operations-in-depth-2",
                 "reference-architectures/incident-response-and-forensics"
               ]
             }
@@ -354,6 +375,7 @@
                 "waf/basics",
                 "shield/basics",
                 "shield/standard-and-advanced-protection",
+                "shield/operations-in-depth",
                 "reference-architectures/edge-protection"
               ]
             },
@@ -366,8 +388,10 @@
                 "cloudfront/signed-urls-and-cookies",
                 "cloudfront/tls-and-field-level-encryption",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/operations-in-depth-2",
                 "waf/managed-and-rate-based-rules",
                 "s3/access-points-and-cors",
+                "s3/operations-in-depth-2",
                 "iot-core/device-connectivity",
                 "shield/response-team-and-proactive-engagement",
                 "api-gateway/endpoint-types-and-throttling",
@@ -381,6 +405,7 @@
               "sections": [
                 "waf/managed-and-rate-based-rules",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/operations-in-depth-2",
                 "cloudfront/cache-behaviors-and-policies",
                 "cloudfront/functions-and-lambda-at-edge",
                 "reference-architectures/edge-protection"
@@ -427,9 +452,9 @@
                 "iam/identities-roles-and-instance-profiles",
                 "iam/passrole-and-service-linked-roles",
                 "lambda/execution-roles-and-resource-policies",
+                "lambda/operations-in-depth-2",
                 "ecs/task-and-execution-roles",
                 "eks/pod-identity",
-                "ec2-auto-scaling/launch-failure-troubleshooting",
                 "codebuild/service-role-and-troubleshooting"
               ]
             },
@@ -442,6 +467,7 @@
                 "inspector/ec2-ecr-and-lambda-scanning",
                 "ecr/image-scanning",
                 "guardduty/data-sources-and-threat-findings",
+                "guardduty/operations-in-depth-2",
                 "inspector/operations-in-depth"
               ]
             },
@@ -466,6 +492,7 @@
               "sections": [
                 "systems-manager/session-manager",
                 "ec2/hibernation-user-data-and-instance-connect",
+                "ec2/operations-in-depth-2",
                 "systems-manager/managed-nodes-and-hybrid-activation"
               ]
             },
@@ -508,7 +535,9 @@
               "text": "Design and troubleshoot appropriate network controls to permit or prevent network traffic as required (for example, security groups, network ACLs, AWS Network Firewall).",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/operations-in-depth-2",
                 "vpc/security-basics",
+                "vpc/more-essentials",
                 "network-firewall/basics",
                 "network-firewall/stateful-domain-and-suricata-rules",
                 "network-firewall/firewall-endpoints-and-routing",
@@ -552,13 +581,15 @@
               "sections": [
                 "vpc/subnets-and-gateways",
                 "vpc/security-groups-and-network-acls",
+                "vpc/operations-in-depth-2",
                 "vpc/route-tables-and-peering",
                 "network-firewall/firewall-endpoints-and-routing",
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "multi-account-strategy/account-boundaries-and-shared-services",
                 "reference-architectures/hybrid-network-hub",
                 "sagemaker-ai/build-train-and-deploy-models",
-                "vpc/ip-addressing-and-nat-instances"
+                "vpc/ip-addressing-and-nat-instances",
+                "vpc/operations-in-depth-3"
               ]
             },
             {
@@ -592,7 +623,9 @@
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "cognito/user-pools-and-identity-pools",
                 "iam/credentials-and-mfa",
+                "iam/design-details",
                 "iam/saml-and-oidc-federation",
+                "iam/operations-in-depth-2",
                 "directory-service/basics",
                 "reference-architectures/secure-multi-account-access",
                 "cognito/operations-in-depth"
@@ -605,8 +638,10 @@
               "sections": [
                 "iam/sts-sessions-and-role-chaining",
                 "iam/roles-basics",
+                "iam/more-essentials-2",
                 "iam/roles-anywhere",
                 "s3/requester-pays-and-presigned-urls",
+                "s3/operations-in-depth-3",
                 "reference-architectures/secure-multi-account-access"
               ]
             },
@@ -616,6 +651,7 @@
               "text": "Troubleshooting authentication issues (for example, CloudTrail, Amazon Cognito, IAM Identity Center permission sets, AWS Directory Service).",
               "sections": [
                 "cloudtrail/event-history-and-event-types",
+                "cloudtrail/operations-in-depth-2",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "directory-service/managed-ad-ad-connector-and-simple-ad",
                 "cognito/user-pools-and-identity-pools",
@@ -641,9 +677,11 @@
                 "iam/resource-policy-principal-edge-cases",
                 "reference-architectures/secure-multi-account-access",
                 "s3/public-access-and-object-ownership",
+                "s3/operations-in-depth-2",
                 "efs/operations-in-depth",
                 "api-gateway/authentication-and-api-keys",
-                "lambda/invocation-and-retries"
+                "lambda/invocation-and-retries",
+                "lambda/operations-in-depth-2"
               ]
             },
             {
@@ -662,7 +700,10 @@
                 "iam/permissions-boundaries-and-session-policies",
                 "iam/policy-evaluation",
                 "iam/users-groups-and-policies",
+                "iam/design-details",
+                "iam/more-essentials-2",
                 "iam/more-essentials",
+                "iam/operations-in-depth-2",
                 "iam/access-analyzer",
                 "iam/operations-in-depth"
               ]
@@ -674,6 +715,7 @@
               "sections": [
                 "iam/policy-evaluation",
                 "iam/more-essentials",
+                "iam/operations-in-depth-2",
                 "iam/access-analyzer"
               ]
             },
@@ -710,7 +752,8 @@
                 "acm/renewal-imports-and-exports",
                 "kms/encryption-at-rest-and-in-transit",
                 "ses/transport-security",
-                "elastic-load-balancing/load-balancer-types"
+                "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/operations-in-depth-2"
               ]
             },
             {
@@ -750,10 +793,12 @@
                 "kms/envelope-encryption-and-context",
                 "kms/key-policies-and-grants",
                 "kms/custom-key-stores",
+                "kms/operations-in-depth-2",
                 "cloudhsm/basics",
                 "cloudhsm/dedicated-hsm-workloads",
                 "s3/encryption-and-bucket-keys",
                 "ebs/encryption-and-regional-copies",
+                "ebs/operations-in-depth-2",
                 "rds/encryption-authentication-and-maintenance",
                 "emr/distributed-processing-workloads",
                 "dynamodb/encryption-and-private-access",
@@ -769,7 +814,9 @@
                 "s3/versioning-and-delete-markers",
                 "backup/vault-lock-and-air-gapped-vaults",
                 "cloudtrail/log-integrity-and-protection",
-                "s3/design-details"
+                "cloudtrail/operations-in-depth-2",
+                "s3/design-details",
+                "s3/operations-in-depth-3"
               ]
             },
             {
@@ -783,6 +830,7 @@
                 "efs/basics",
                 "ebs/snapshot-lifecycle-management",
                 "cloudwatch/log-groups-and-retention",
+                "cloudwatch/operations-in-depth-2",
                 "fsx-for-lustre/parallel-storage-and-s3-integration",
                 "dynamodb/time-to-live"
               ]
@@ -798,6 +846,7 @@
                 "backup/vault-lock-and-air-gapped-vaults",
                 "ebs/snapshot-lifecycle-management",
                 "s3/replication",
+                "s3/operations-in-depth-2",
                 "datasync/basics",
                 "efs/replication-and-failover",
                 "dynamodb/backups-and-point-in-time-recovery",
@@ -820,10 +869,12 @@
                 "secrets-manager/basics",
                 "secrets-manager/managed-and-lambda-rotation",
                 "secrets-manager/secret-versions-and-runtime-access",
+                "secrets-manager/operations-in-depth-2",
                 "secrets-manager/regional-replication",
                 "secrets-manager/cross-account-access",
                 "systems-manager/securestring-encryption",
-                "systems-manager/parameter-store-tiers-and-policies"
+                "systems-manager/parameter-store-tiers-and-policies",
+                "systems-manager/operations-in-depth-2"
               ]
             },
             {
@@ -832,7 +883,8 @@
               "text": "Manage and use imported key material (for example, by managing and rotating imported key material, by managing and configuring external key stores).",
               "sections": [
                 "kms/imported-key-material",
-                "kms/custom-key-stores"
+                "kms/custom-key-stores",
+                "kms/operations-in-depth-2"
               ]
             },
             {
@@ -860,6 +912,7 @@
               "text": "Create and manage encryption keys and certificates across a single AWS Region or multiple Regions (for example, AWS KMS customer managed AWS KMS keys, AWS Private Certificate Authority).",
               "sections": [
                 "kms/key-policies-and-grants",
+                "kms/operations-in-depth-2",
                 "kms/multi-region-keys",
                 "kms/key-rotation",
                 "kms/key-disablement-and-deletion",
@@ -935,7 +988,8 @@
               "text": "Manage AWS account root user credentials (for example, by centralizing root access for member accounts, managing MFA, designing break-glass procedures).",
               "sections": [
                 "iam/root-user",
-                "iam/credentials-and-mfa"
+                "iam/credentials-and-mfa",
+                "iam/design-details"
               ]
             }
           ]
@@ -1008,6 +1062,7 @@
                 "config/managed-custom-and-proactive-rules",
                 "config/conformance-packs-and-organization-rules",
                 "config/automation-remediation-and-retries",
+                "config/operations-in-depth-2",
                 "config/aggregators-and-advanced-queries",
                 "security-hub/basics",
                 "reference-architectures/automated-security-remediation"
@@ -1031,7 +1086,8 @@
               "sections": [
                 "well-architected/well-architected-tool",
                 "well-architected/framework-pillars",
-                "trusted-advisor/checks-and-event-notifications"
+                "trusted-advisor/checks-and-event-notifications",
+                "trusted-advisor/operations-in-depth-2"
               ]
             }
           ]

@@ -51,36 +51,19 @@ facts:
   - id: sns-publish
     text: Messages published to an SNS topic are delivered on an attempted basis to its subscribed endpoints.
     source: https://docs.aws.amazon.com/sns/latest/dg/sns-publishing.html
-  - id: rds-public-snapshots
-    text: "The Trusted Advisor Amazon RDS Public Snapshots security check alerts when an RDS DB snapshot is marked as public."
-    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html
   - id: limit-80
     text: "Trusted Advisor service limit checks turn yellow when usage reaches 80% of a quota."
     source: https://docs.aws.amazon.com/awssupport/latest/user/service-limits.html
   - id: sg-ipv6-skip
     text: "The Trusted Advisor security group specific ports check does not evaluate security group rules for IPv6 traffic."
     source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html
-  - id: describe-checks
-    text: "DescribeTrustedAdvisorChecks lists available Trusted Advisor checks and their metadata."
-    source: https://docs.aws.amazon.com/awssupport/latest/APIReference/API_DescribeTrustedAdvisorChecks.html
   - id: check-severity
     text: "Trusted Advisor uses green for no problems detected, yellow for investigation recommended, and red for action recommended."
     source: https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html#view-check-categories
-  - id: ebs-public-snapshots
-    text: "The Trusted Advisor Amazon EBS Public Snapshots security check identifies snapshots whose permissions expose them publicly."
-    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#amazon-ebs-public-snapshots
   - id: check-categories
     text: "Trusted Advisor sorts its recommendations into six categories: security, fault tolerance, cost optimization, performance, operational excellence and service limits."
     source: https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html#view-check-categories
 cards:
-  - id: trusted-advisor-010
-    q: Which endpoint must an application use for Trusted Advisor operations in the AWS Support API?
-    a: "The US East (N. Virginia) endpoint."
-    facts: [api-endpoint]
-  - id: trusted-advisor-004
-    q: A team wants immediate custom notifications for Trusted Advisor status changes. Where should it create the EventBridge rule?
-    a: "US East (N. Virginia), or us-east-1. Trusted Advisor emits events there; delivery is best effort."
-    facts: [event-region, eventbridge]
   - id: trusted-advisor-002
     q: "Are automatic AWS Trusted Advisor check updates available with Basic Support?"
     a: "No. Basic Support does not include automatic check updates."
@@ -110,22 +93,10 @@ cards:
     q: How can automation select tagged low-utilization EC2 instances from Trusted Advisor events?
     a: "Route check events to Lambda, retrieve EC2 tags for the resource and apply the team's selection policy before acting."
     facts: [low-utilization, eventbridge, ec2-tags-api]
-  - id: trusted-advisor-018
-    q: "Which AWS Trusted Advisor check alerts when an Amazon RDS DB snapshot is public?"
-    a: "The Amazon RDS Public Snapshots security check."
-    facts: [rds-public-snapshots]
-  - id: trusted-advisor-019
-    q: "Which AWS Support API operation lists available Trusted Advisor checks, and how are results retrieved?"
-    a: "DescribeTrustedAdvisorChecks lists checks. DescribeTrustedAdvisorCheckResult retrieves a check result."
-    facts: [describe-checks, result]
   - id: trusted-advisor-020
     q: "A security team is triaging AWS Trusted Advisor results. What do green, yellow and red check statuses mean?"
     a: "Green means no problems detected; yellow recommends investigation; red recommends action."
     facts: [check-severity]
-  - id: trusted-advisor-021
-    q: "A security team needs an AWS Trusted Advisor check for Amazon EBS snapshots exposed to all AWS accounts. Which check fits?"
-    a: "Amazon EBS Public Snapshots, in the Security category."
-    facts: [ebs-public-snapshots]
   - id: trusted-advisor-022
     q: "A team reviews AWS Trusted Advisor recommendations and assumes its categories end with cost, performance, security, fault tolerance and service limits. Which category is missing?"
     a: "Operational Excellence. Trusted Advisor also recommends improvements to operating the AWS environment."
@@ -152,7 +123,7 @@ revised:
     cards: [trusted-advisor-002]
   - date: 2026-11-23
     note: The card now covers the RDS public snapshots check.
-    cards: [trusted-advisor-018]
+    cards: []
 ---
 This section builds on Trusted Advisor basics and covers check access and notifications.
 

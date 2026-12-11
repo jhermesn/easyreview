@@ -82,18 +82,12 @@ facts:
   - id: trust-policy-only
     text: "The only resource-based policy that IAM itself supports is the role trust policy, which says which principals can assume the role."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_resource-based
-  - id: billing-console-gate
-    text: "For Billing console pages governed by Activate IAM Access, the root user enables that account setting when needed and the caller must have suitable IAM permissions; accounts created as AWS Organizations members have the setting enabled by default."
-    source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html#ControllingAccessWebsite-Activate
   - id: s3-arn-fields
     text: "S3 bucket ARNs leave the Region and owning-account fields empty, as in arn:aws:s3:::example-bucket."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html#arns-paths-wildcards
   - id: conditional-allow-union
     text: Allow statements add up, so a narrower or conditional Allow never limits a broader Allow that already applies; an explicit Deny in any applicable policy overrides it.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
-  - id: date-boundary
-    text: DateGreaterThan and DateLessThan exclude their boundary timestamps, whereas DateGreaterThanEquals and DateLessThanEquals include them.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html
   - id: s3-list-account-buckets
     text: "Amazon S3 ListAllMyBuckets enumerates buckets owned by the authenticated requester; it does not list the objects within those buckets."
     source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html#list_s3-action-ListAllMyBuckets
@@ -185,10 +179,6 @@ cards:
     q: "When an IAM policy scopes access to an AWS resource, which components does its ARN identify?"
     a: "The partition, service, Region, owning account and resource. The format is `arn:partition:service:region:account-id:resource`; some resource types leave Region or account fields empty."
     facts: [arn-definition]
-  - id: iam-117
-    q: "An IAM role has billing permissions but cannot open Billing console pages governed by Activate IAM Access. What account setting should the administrator check?"
-    a: "Activate IAM Access. The root user enables the setting when needed; the role also needs appropriate IAM permissions. Organizations-created member accounts enable the setting by default."
-    facts: [billing-console-gate]
   - id: iam-118
     q: "A team edits a customer managed IAM policy shared by several roles. Which roles receive the revised policy permissions?"
     a: "Every role to which that customer managed policy is attached. They share the same standalone policy."
@@ -206,10 +196,6 @@ cards:
     a: No. Allows combine, so the broader Allow still permits other Regions. Use an explicit Deny with `aws:RequestedRegion` to restrict Regions.
     trap: true
     facts: [conditional-allow-union, region-deny]
-  - id: iam-150
-    q: In an IAM date condition, how do DateGreaterThan and DateLessThan treat the exact boundary timestamp compared with DateGreaterThanEquals and DateLessThanEquals?
-    a: "`DateGreaterThan` and `DateLessThan` exclude the boundary timestamp. The `Equals` variants include it."
-    facts: [date-boundary]
   - id: iam-162
     q: "An IAM policy allows s3:ListAllMyBuckets, but a user cannot browse objects in an Amazon S3 bucket. Which separate listing permission is needed?"
     a: "Allow s3:ListBucket on the bucket ARN. ListAllMyBuckets lists the requester's buckets; it does not grant object listing."

@@ -704,6 +704,7 @@
               "text": "Identify AWS services and features to secure AI systems (for example, IAM roles, policies, and permissions; encryption; Amazon Macie; AWS PrivateLink; AWS shared responsibility model; Amazon Bedrock AgentCore Identity; Policy in AgentCore; Amazon Bedrock Guardrails).",
               "sections": [
                 "ai-security-governance/securing-ai-workloads",
+                "ai-security-governance/more-essentials",
                 "bedrock/security-and-monitoring",
                 "iam/users-groups-and-policies",
                 "iam/roles-basics",
@@ -723,6 +724,7 @@
               "text": "Describe the concept of source citation and documenting data origins (for example, data lineage, data cataloging, Amazon SageMaker Model Cards).",
               "sections": [
                 "ai-security-governance/data-governance",
+                "ai-security-governance/more-essentials",
                 "bedrock/knowledge-bases-and-rag",
                 "glue/data-integration-and-catalog",
                 "sagemaker-ai/mlops-and-governance"
@@ -734,6 +736,7 @@
               "text": "Describe best practices for secure data engineering (for example, assessing data quality, implementing privacy-enhancing technologies, data access control, data integrity).",
               "sections": [
                 "ai-security-governance/data-governance",
+                "ai-security-governance/more-essentials",
                 "lake-formation/data-lake-governance",
                 "glue/databrew"
               ]
@@ -744,6 +747,7 @@
               "text": "Describe security and privacy considerations for AI systems (for example, application security, threat detection, vulnerability management, infrastructure protection, prompt injection, encryption at rest and in transit, data leakage prevention, output filtering and validation, audit trail and logging requirements for AI interactions, toxicity).",
               "sections": [
                 "ai-security-governance/securing-ai-workloads",
+                "ai-security-governance/more-essentials",
                 "prompt-engineering/prompt-attacks",
                 "bedrock/guardrails",
                 "bedrock/security-and-monitoring",
@@ -759,6 +763,7 @@
               "text": "Describe hallucination detection methods and grounding techniques to improve output accuracy (for example, Retrieval Augmented Generation [RAG] grounding, output validation, confidence scoring).",
               "sections": [
                 "ai-security-governance/grounding-and-hallucinations",
+                "ai-security-governance/more-essentials",
                 "bedrock/guardrails",
                 "reference-architectures/rag-generative-ai-application"
               ]
@@ -787,6 +792,7 @@
               "text": "Describe data governance strategies (for example, data lifecycles, logging, residency, monitoring, observation, retention).",
               "sections": [
                 "ai-security-governance/data-governance",
+                "ai-security-governance/more-essentials",
                 "s3/lifecycle-basics",
                 "s3/storage-classes",
                 "cloudwatch/basics",
@@ -800,6 +806,7 @@
               "sections": [
                 "ai-security-governance/securing-ai-workloads",
                 "ai-security-governance/data-governance",
+                "ai-security-governance/more-essentials",
                 "well-architected/well-architected-tool"
               ]
             }

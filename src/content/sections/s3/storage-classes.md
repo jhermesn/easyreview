@@ -49,9 +49,6 @@ facts:
   - id: upload-class
     text: "An S3 object upload can specify the storage class; if omitted, a general purpose bucket uses its default storage class, which is S3 Standard unless configured otherwise."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sc-howtoset.html
-  - id: ia-minimum-size
-    text: "S3 Standard-IA charges for at least 128 KB per object and at least 30 days of storage."
-    source: https://aws.amazon.com/s3/pricing/
   - id: one-zone-retrieval
     text: "S3 One Zone-IA charges a per-GB fee for data retrieval."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
@@ -116,10 +113,6 @@ cards:
     q: "Can an Amazon S3 upload choose the storage class for the new object?"
     a: "Yes. Specify the storage class during upload."
     facts: [upload-class]
-  - id: s3-208
-    q: "What minimum storage billing applies to an Amazon S3 Standard-IA object?"
-    a: "At least 128 KB per object and 30 days of storage."
-    facts: [ia-minimum-size]
   - id: s3-209
     q: "Does Amazon S3 One Zone-IA charge for retrieving data?"
     a: "Yes. A per-GB retrieval fee applies."

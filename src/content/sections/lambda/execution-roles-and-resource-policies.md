@@ -63,9 +63,6 @@ facts:
   - id: function-url-cross-account
     text: "A caller in another account invoking a Lambda function URL with AWS_IAM needs both invocation actions in its identity policy and corresponding permission in the target function resource policy."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html#urls-auth-iam
-  - id: execution-environment-log-stream
-    text: "A Lambda execution environment writes to one CloudWatch Logs stream throughout its lifetime, so invocations that reuse that environment share a stream."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html#monitoring-cloudwatchlogs-console
 diagrams:
   - id: lambda-permission-directions
     title: Invocation permission and execution permission have different owners
@@ -158,10 +155,6 @@ cards:
     q: How can an organization prevent creation or updates of Lambda function URLs that do not use AWS_IAM authentication?
     a: Use an SCP that denies the URL configuration actions when lambda:FunctionUrlAuthType is not AWS_IAM.
     facts: [lambda-url-scp-auth]
-  - id: lambda-087
-    q: "A caller has lambda:InvokeFunctionUrl for an AWS Lambda function URL created after October 2025, but requests are denied. Which additional action must be authorized?"
-    a: "lambda:InvokeFunction. New function URLs require both invocation actions from October 2025 onward."
-    facts: [function-url-required-actions]
   - id: lambda-088
     q: "An AWS Lambda function URL uses NONE authentication, but unauthenticated requests receive HTTP 403. What access control should the team inspect?"
     a: "The function resource-based policy. NONE skips authentication, but public access still needs permission for both required invocation actions."
@@ -170,10 +163,6 @@ cards:
     q: "A role in another AWS account has both Lambda function URL invocation actions in its identity policy. What target-side permission is still required for AWS_IAM access?"
     a: "A function resource-based policy allowing that caller to use both lambda:InvokeFunctionUrl and lambda:InvokeFunction. Cross-account URL access requires both sides."
     facts: [function-url-cross-account]
-  - id: lambda-090
-    q: "An AWS Lambda function writes several invocation request IDs into one CloudWatch Logs stream. Does each invocation need a separate stream?"
-    a: "No. One execution environment keeps the same stream for its lifetime; invocations reusing that environment share it."
-    facts: [execution-environment-log-stream]
 revised:
   - date: 2026-12-10
     note: Added function URL authorization requirements, exact logging permissions, and execution-environment log stream reuse.

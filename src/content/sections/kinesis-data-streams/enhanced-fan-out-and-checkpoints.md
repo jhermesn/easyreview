@@ -43,18 +43,7 @@ facts:
     text: Consumers should handle records more than once without unintended extra side effects; this is
       idempotent processing.
     source: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html#kinesis-record-processor-duplicates
-  - id: consumer-latency
-    text: AWS describes enhanced fan-out message propagation delay as typically averaging 70
-      milliseconds.
-    source: https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html#enhanced-consumers
 cards:
-  - id: kinesis-data-streams-022
-    q: Does the typical 70 ms enhanced fan-out propagation figure describe a guaranteed per-record
-      latency?
-    a: No. AWS describes 70 ms as a typical average propagation delay.
-    trap: true
-    facts:
-      - consumer-latency
   - id: kinesis-data-streams-021
     q: A consumer uses enhanced fan-out and then restarts after a failed deployment. Does dedicated
       throughput guarantee exactly-once side effects?

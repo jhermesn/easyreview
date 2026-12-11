@@ -63,24 +63,12 @@ facts:
   - id: data-migration
     text: "Although an existing EBS volume cannot change its encryption status, its data can be migrated between encrypted and unencrypted volumes."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/services-ebs.html#ebs-encrypt
-  - id: snapshot-data-key
-    text: "An EBS volume restored from an owned encrypted snapshot reuses the snapshot data key when it uses the same KMS key; choosing another KMS key creates a new data key."
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/how-ebs-encryption-works.html#how-ebs-encryption-works-encrypted-snapshot
-  - id: fresh-volume-key
-    text: "For a new empty encrypted EBS volume, EBS obtains a unique data key from AWS KMS and stores it encrypted under the selected KMS key."
-    source: https://docs.aws.amazon.com/kms/latest/developerguide/services-ebs.html#ebs-cmk
-  - id: attachment-key
-    text: "Attaching an encrypted EBS volume requires a KMS grant and decryption of its data key; EC2 keeps the plaintext data key in Nitro hardware memory while the volume is attached."
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/how-ebs-encryption-works.html#how-ebs-encryption-works-encrypted-snapshot
   - id: encryption-performance
     text: "Encrypted EBS volumes are expected to deliver the same IOPS as unencrypted volumes, with a small latency impact."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption-requirements.html#ebs-encryption-volume-types
   - id: default-key
     text: "Each Region has an EBS default KMS key, initially the AWS managed key aws/ebs; the account can select a customer managed key as that Regional default."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html#ebs-default-encryption-key
-  - id: empty-before-reuse
-    text: "Amazon EBS makes its logical block devices empty before allocating them for customer use or reuse, using zeroed blocks or cryptographically pseudorandom contents."
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/data-protection.html#data-security
 cards:
   - id: ebs-060
     q: Can an asymmetric AWS KMS key encrypt an Amazon EBS volume?
@@ -148,18 +136,6 @@ cards:
     q: "A team needs the data from an encrypted Amazon EBS volume on an unencrypted volume, and account settings allow unencrypted volumes. What approach is supported?"
     a: "Migrate the data to a separate unencrypted volume. The existing volume keeps its encryption status, and an encrypted snapshot cannot be restored without encryption."
     facts: [data-migration, no-decrypt]
-  - id: ebs-072
-    q: "An Amazon EBS volume is restored from an owned encrypted snapshot. How does the choice of KMS key affect the data key?"
-    a: "The same KMS key reuses the snapshot data key. Selecting a different KMS key generates a new data key."
-    facts: [snapshot-data-key]
-  - id: ebs-073
-    q: "Two new empty encrypted Amazon EBS volumes use the same KMS key. Do they share a data key?"
-    a: "No. Each new volume receives a unique data key, stored encrypted under the selected KMS key."
-    facts: [fresh-volume-key]
-  - id: ebs-074
-    q: "What must happen to the data key when an encrypted Amazon EBS volume is attached to Amazon EC2?"
-    a: "EC2 obtains a KMS grant and has KMS decrypt the data key. The plaintext key stays in Nitro hardware memory while the volume is attached."
-    facts: [attachment-key]
   - id: ebs-075
     q: "A team is considering Amazon EBS encryption for an IOPS-sensitive workload. What performance impact does AWS describe?"
     a: "The same expected IOPS as an unencrypted volume, with a small effect on latency."
@@ -168,10 +144,6 @@ cards:
     q: "A team wants new Amazon EBS volumes in one Region to use its customer managed KMS key by default. What should it configure?"
     a: "Set that customer managed key as the Region's EBS default KMS key. The initial default is the AWS managed key aws/ebs."
     facts: [default-key]
-  - id: ebs-077
-    q: "A security review asks whether a newly allocated Amazon EBS volume can expose a previous customer's stored blocks. What isolation does EBS provide?"
-    a: "Logically empty block devices before customer use or reuse. The raw blocks contain zeroes or cryptographically pseudorandom data."
-    facts: [empty-before-reuse]
 diagrams:
   - id: ebs-encrypted-regional-recovery
     title: Copy an encrypted snapshot before regional recovery

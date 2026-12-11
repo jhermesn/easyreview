@@ -66,9 +66,6 @@ facts:
   - id: cloudhsm-cloudtrail
     text: CloudTrail records CloudHSM control plane API calls, while HSM audit logs track operations on the HSM.
     source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/bp-monitoring.html
-  - id: generate-data-key-pair
-    text: GenerateDataKeyPair requires a symmetric encryption KMS key and cannot use an asymmetric key or a key in a custom key store.
-    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_GenerateDataKeyPair.html
   - id: kms-cloudtrail
     text: AWS CloudTrail records KMS management, cryptographic, and internal API calls.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/logging-using-cloudtrail.html
@@ -223,12 +220,6 @@ cards:
     facts:
       - custom-limits
       - custom-rotation
-  - id: kms-061
-    q: Can you call GenerateDataKeyPair using a KMS key stored in an AWS KMS custom key store?
-    a: No. `GenerateDataKeyPair` requires a symmetric encryption KMS key outside a custom key store.
-    trap: true
-    facts:
-      - generate-data-key-pair
   - id: kms-062
     q: Which AWS service records AWS KMS management and cryptographic API calls for auditing?
     a: AWS CloudTrail records KMS management, cryptographic, and internal API calls.

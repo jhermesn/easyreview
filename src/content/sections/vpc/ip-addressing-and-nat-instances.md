@@ -48,9 +48,6 @@ facts:
   - id: ipv6-sizes
     text: "A VPC supports IPv6 CIDRs from /44 to /60 in steps of four prefix bits, at creation or later. An IPv6 subnet must use a range from an associated VPC IPv6 CIDR."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html#vpc-sizing-ipv6
-  - id: secondary-cidr
-    text: "An additional IPv4 CIDR must not overlap an existing VPC CIDR. A VPC with a CIDR from 10.0.0.0/8 cannot add a CIDR from 172.16.0.0/12 or 192.168.0.0/16."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html#add-cidr-block-restrictions
   - id: nat64
     text: "A NAT gateway translates IPv6 traffic to IPv4 with NAT64. For the subnet with the IPv6-only workloads, enable DNS64 and direct traffic for synthesized destinations in 64:ff9b::/96 to the NAT gateway."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-nat64-dns64.html#nat-gateway-nat64-dns64-walkthrough-internet
@@ -75,9 +72,6 @@ facts:
   - id: subnet-auto-addresses
     text: "Public IPv4 auto-assignment is enabled in default subnets and normally disabled in nondefault subnets; nondefault subnets created by the EC2 launch wizard start with it enabled. IPv6 auto-assignment is a separate setting, disabled by default, that can be changed to assign addresses from the subnet IPv6 CIDR to new network interfaces."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-public-ip.html
-  - id: default-vpc-recreate
-    text: "After deleting a default VPC you can create a new default VPC, provided the Region has none; an existing nondefault VPC cannot be designated as the default."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/work-with-default-vpc.html#create-default-vpc
   - id: secondary-subnets
     text: "A subnet IPv4 CIDR can come from the primary VPC CIDR or an associated secondary IPv4 CIDR."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html#vpc-resize
@@ -164,10 +158,6 @@ cards:
     q: "An Amazon VPC has a /20 subnet. How many IPv4 addresses can resources normally use?"
     a: "4,091. A /20 contains 4,096 addresses, with five reserved in a standard subnet."
     facts: [reserved]
-  - id: vpc-074
-    q: "An Amazon VPC uses 10.20.0.0/16. Can it expand with a secondary CIDR from 172.16.0.0/12?"
-    a: "No. A VPC with a CIDR from 10.0.0.0/8 cannot add a CIDR from either of the other RFC 1918 ranges."
-    facts: [secondary-cidr]
   - id: vpc-075
     q: "An Amazon VPC design uses one regional NAT gateway across three Availability Zones. Does that incur only one hourly gateway charge?"
     a: "No. Regional NAT usage is billed per configured AZ-hour, plus per-GB processing and applicable data transfer charges."
@@ -184,10 +174,6 @@ cards:
     q: "Does an Amazon VPC default subnet automatically assign both public IPv4 and IPv6 addresses?"
     a: "No. Public IPv4 auto-assignment starts enabled in default subnets; IPv6 auto-assignment is separate and starts disabled."
     facts: [subnet-auto-addresses]
-  - id: vpc-082
-    q: "A team deleted its default Amazon VPC. Can it mark an existing custom VPC as the default?"
-    a: "No. Create a new default VPC if the Region has none; an existing custom VPC cannot become the default."
-    facts: [default-vpc-recreate]
   - id: vpc-085
     q: "An Amazon VPC primary IPv4 CIDR has no room for another subnet. How can the team add subnet capacity?"
     a: "Associate a suitable secondary IPv4 CIDR and create the subnet from that range."
@@ -212,10 +198,6 @@ cards:
     q: "An Amazon VPC DHCP option set must direct instances to the Amazon-provided DNS resolver. What domain name server value should it use?"
     a: "`AmazonProvidedDNS` in the DHCP option set."
     facts: [dhcp-amazon-dns]
-  - id: vpc-158
-    q: "A network team wants several Amazon VPCs to use the same DHCP configuration. Must it create a separate option set for each VPC?"
-    a: "No. One DHCP option set can serve multiple VPCs; each VPC can associate with at most one set at a time."
-    facts: [dhcp-association]
   - id: vpc-160
     q: "An Amazon VPC NAT gateway reaches its connection capacity for one destination IP address, port, and protocol. Which address change increases capacity for that destination?"
     a: "Add gateway IP addresses. Each address contributes about 55,000 concurrent connections to that destination combination."

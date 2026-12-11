@@ -48,9 +48,6 @@ facts:
   - id: origin
     text: A CloudFront origin is the backend from which the distribution retrieves content.
     source: https://aws.amazon.com/blogs/security/how-to-enhance-amazon-cloudfront-origin-security-with-aws-waf-and-aws-secrets-manager/
-  - id: rotation-start
-    text: "Secrets Manager RotateSecret starts rotation immediately by default; RotateImmediately set to false defers rotation to the next scheduled window and tests the Lambda rotation configuration with testSecret."
-    source: https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_RotateSecret.html#SecretsManager-RotateSecret-request-RotateImmediately
 cards:
   - id: secrets-manager-001
     q: A database password must rotate automatically with its Secrets Manager value and database kept in
@@ -99,10 +96,6 @@ cards:
       secret JSON.
     facts:
       - attachment
-  - id: secrets-manager-037
-    q: "A team configures AWS Secrets Manager Lambda rotation but wants the credential change to wait until the scheduled window. Which RotateSecret option should it use?"
-    a: "Set `RotateImmediately` to `false`. The default is `true`; deferral still runs `testSecret` to test the rotation configuration."
-    facts: [rotation-start]
 diagrams:
   - id: secret-lambda-rotation-order
     title: Create, apply, test, then promote the pending value

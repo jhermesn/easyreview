@@ -30,9 +30,6 @@ facts:
   - id: trial
     text: First-time GuardDuty use in a Region provides a 30-day free trial for foundational detection.
     source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html#guardduty_data-sources
-  - id: severity
-    text: Finding severity ranges from 1.0 to 10.0, with higher values indicating greater risk.
-    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings-severity.html
   - id: runtime-default
     text: Runtime Monitoring is not enabled by default when GuardDuty is enabled.
     source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-pricing.html#using-guardduty-30-day-free-trial
@@ -59,9 +56,6 @@ facts:
   - id: invited-members
     text: "Amazon GuardDuty administrator accounts can manage members added through AWS Organizations or members that accept an administrator invitation."
     source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_organizations.html#delegated_admin_important
-  - id: iam-anomaly-types
-    text: GuardDuty has distinct anomalous IAM behavior finding types for activities including credential access, discovery and defense evasion.
-    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html
   - id: extended-threat-detection
     text: "GuardDuty Extended Threat Detection is enabled by default and correlates signals across data sources, resources and time into findings describing multi-stage attack sequences."
     source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-extended-threat-detection.html
@@ -75,10 +69,6 @@ cards:
     q: Which GuardDuty protection plans address suspicious S3 data activity and malware in newly uploaded S3 objects?
     a: S3 Protection analyzes data events; Malware Protection for S3 scans newly uploaded objects.
     facts: [optional-s3, optional-malware]
-  - id: guardduty-012
-    q: What does the severity score of an Amazon GuardDuty finding indicate?
-    a: Severity ranges from 1.0 to 10.0, with higher scores indicating greater risk.
-    facts: [severity]
   - id: guardduty-023
     q: A security team needs GuardDuty findings retained beyond the service retention period. What
       should it configure?
@@ -104,10 +94,6 @@ cards:
     q: "An Amazon GuardDuty administrator needs a member relationship with another account. Must membership use AWS Organizations?"
     a: "No. Members can join through AWS Organizations or by accepting the GuardDuty administrator account's invitation."
     facts: [invited-members]
-  - id: guardduty-036
-    q: How does Amazon GuardDuty distinguish anomalous IAM activity across different attack tactics?
-    a: It uses separate finding types, including credential access, discovery and defense evasion.
-    facts: [iam-anomaly-types]
   - id: guardduty-043
     q: "A security team using Amazon GuardDuty needs related suspicious actions across resources to be assessed as a multi-stage attack. Which capability fits, and must it be enabled separately?"
     a: "Extended Threat Detection. It is enabled by default and correlates signals into attack sequence findings."
@@ -115,7 +101,7 @@ cards:
 revised:
   - date: 2026-11-23
     note: The GuardDuty cards now cover severity scores and standalone Malware Protection for S3.
-    cards: [guardduty-012, guardduty-031]
+    cards: [guardduty-031]
 ---
 GuardDuty findings report potential security issues in accounts, workloads, or data.
 

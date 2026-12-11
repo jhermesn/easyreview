@@ -63,9 +63,6 @@ facts:
   - id: saml-console-entry
     text: "For SAML console federation, the browser posts the identity provider assertion to the AWS sign-in endpoint, which obtains temporary role credentials and redirects the browser through a console sign-in URL."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html#enable-console-saml-overview
-  - id: saml-cert-rotation
-    text: When SAML response signature validation fails after an identity provider rotates its signing certificate, update the IAM SAML provider with the new metadata document.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_saml.html
 cards:
   - id: iam-134
     q: "How can Microsoft Active Directory Federation Services provide federated AWS access?"
@@ -113,10 +110,6 @@ cards:
     q: "Employees authenticate through a SAML identity provider and need the AWS Management Console. Which endpoint receives the assertion and opens their role session?"
     a: "The AWS sign-in endpoint. It requests temporary role credentials for the user and redirects the browser to the console using a sign-in URL."
     facts: [saml-console-entry]
-  - id: iam-153
-    q: SAML federation users receive a signature validation error right after their identity provider rotated its signing certificate. What fixes it in IAM?
-    a: Update the IAM SAML identity provider with the new metadata document containing the updated signing certificate.
-    facts: [saml-cert-rotation]
 diagrams:
   - id: iam-federation-exchange
     title: Provider evidence becomes AWS role credentials

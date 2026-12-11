@@ -87,24 +87,15 @@ facts:
   - id: log-best-effort
     text: "AWS WAF delivers request logs on a best-effort basis and may drop records under traffic throttling, so logs might not include every request."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-management.html
-  - id: log-fields
-    text: "In AWS WAF request logs, terminatingRuleId names the rule that ended evaluation and action holds the terminating action (allow, block, CAPTCHA or challenge); rules that only counted show up in nonTerminatingMatchingRules."
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html#logging-fields
   - id: waf-cloudwatch-metrics
     text: "AWS WAF sends web ACL and rule request metrics to Amazon CloudWatch under the AWS/WAFV2 namespace, rather than CloudTrail."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-metrics.html
-  - id: oversize-handling
-    text: "For an oversized request component, AWS WAF can inspect only the available portion with Continue, treat the request as matching with Match, or skip the statement match with No match."
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html
   - id: body-inspection-limits
     text: "AWS WAF body inspection covers the first 8 KB for Application Load Balancer and AppSync. CloudFront, API Gateway, Cognito, App Runner, Verified Access and Bedrock AgentCore Gateway default to 16 KB and support a higher configured limit."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html
   - id: string-match-modes
     text: "AWS WAF string match statements can compare an entire request component, its beginning or ending, a contained string, or a contained word."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-string-match.html#string-match-characteristics
-  - id: custom-request-headers
-    text: "AWS WAF can insert custom request headers for Allow, Count, CAPTCHA and Challenge actions, adding x-amzn-waf- to each configured header name."
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/customizing-the-incoming-request.html
   - id: later-rule-labels
     text: "A matching AWS WAF rule can attach labels that later rules in the same web ACL evaluation inspect; those labels are available only if evaluation continues and do not persist after evaluation ends."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-label-overview.html
@@ -196,18 +187,10 @@ cards:
     a: "No. AWS WAF log delivery is best effort and may drop records during traffic throttling, because WAF prioritizes application traffic handling."
     trap: true
     facts: [log-best-effort]
-  - id: waf-032
-    q: "Which AWS WAF request log fields identify the rule that stopped evaluation and the final action taken?"
-    a: "`terminatingRuleId` names the rule, and `action` records the terminating action (`ALLOW`, `BLOCK`, `CAPTCHA` or `CHALLENGE`). Count matches appear in `nonTerminatingMatchingRules`."
-    facts: [log-fields]
   - id: waf-033
     q: "Where does AWS WAF publish request count metrics for allowed, blocked, and counted traffic?"
     a: "Amazon CloudWatch under the `AWS/WAFV2` namespace, rather than AWS CloudTrail."
     facts: [waf-cloudwatch-metrics]
-  - id: waf-035
-    q: "An AWS WAF rule must block requests when the inspected body exceeds the inspection limit. Which oversize setting and action fit?"
-    a: "Match for oversize handling and Block as the rule action. Continue inspects the available portion; No match treats the statement as not matching."
-    facts: [oversize-handling]
   - id: waf-036
     q: "Does AWS WAF inspect the same default request body size for an Application Load Balancer and a CloudFront distribution?"
     a: "No. ALB body inspection covers 8 KB; CloudFront defaults to 16 KB and allows an increased inspection limit."
@@ -217,10 +200,6 @@ cards:
     q: "An AWS WAF rule must match a URI path starting with a particular string. Which statement and comparison fit?"
     a: "A string match statement using Starts with string. Other comparisons include exact, ends with, contains string and contains word."
     facts: [string-match-modes]
-  - id: waf-038
-    q: "An AWS WAF Count rule should add a classification header to requests that ultimately reach the application. How is the configured header named on the forwarded request?"
-    a: "AWS WAF prefixes the configured name with x-amzn-waf-. Allow, Count, CAPTCHA and Challenge support custom request headers."
-    facts: [custom-request-headers]
   - id: waf-039
     q: "An AWS WAF Count rule labels suspicious requests so another rule can block them. Where must the label match rule run?"
     a: "Later in the same web ACL evaluation. Labels become available after the first rule runs, and evaluation must continue for the later rule to inspect them."

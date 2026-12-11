@@ -81,9 +81,6 @@ facts:
   - id: function-url-cors
     text: "Lambda function URL CORS settings specify which browser origins, methods, and request headers may access the endpoint."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html#urls-cors
-  - id: function-url-qualifiers
-    text: "A Lambda function URL can target an alias or the unpublished $LATEST version, but cannot be attached directly to a numbered published version."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html
   - id: function-url-public-network
     text: "Lambda function URLs require a public internet access path and do not support AWS PrivateLink."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html
@@ -225,11 +222,6 @@ cards:
     q: "A browser application on another domain calls an AWS Lambda function URL using a custom request header. Which endpoint settings control the permitted origin and header?"
     a: "Configure the function URL's CORS `AllowOrigins` and `AllowHeaders` settings, along with the required methods."
     facts: [function-url-cors]
-  - id: lambda-092
-    q: "A team wants an AWS Lambda function URL to serve a published release. Should it attach the URL directly to the numbered function version?"
-    a: "Attach the URL to an alias pointing to the published version. URLs can target an alias or `$LATEST`, but not a numbered version directly."
-    trap: true
-    facts: [function-url-qualifiers]
   - id: lambda-093
     q: "An application must call AWS Lambda through a private network endpoint with no public internet path. Can it use a Lambda function URL?"
     a: "No. Function URLs are public internet endpoints and do not support AWS PrivateLink."

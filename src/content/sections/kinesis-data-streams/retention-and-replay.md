@@ -27,14 +27,6 @@ facts:
     text: AT_TIMESTAMP starts from a specified timestamp; a timestamp older than retained data starts at
       the oldest retained record.
     source: https://docs.aws.amazon.com/kinesis/latest/APIReference/API_GetShardIterator.html#API_GetShardIterator_RequestParameters
-  - id: replay-sequence
-    text: AT_SEQUENCE_NUMBER includes the specified sequence number; AFTER_SEQUENCE_NUMBER starts
-      immediately after it.
-    source: https://docs.aws.amazon.com/kinesis/latest/APIReference/API_GetShardIterator.html#API_GetShardIterator_RequestParameters
-  - id: replay-iterator
-    text: A shard iterator is a read-position token that expires 5 minutes after creation; GetRecords
-      returns NextShardIterator for the following read.
-    source: https://docs.aws.amazon.com/kinesis/latest/APIReference/API_GetShardIterator.html#API_GetShardIterator
   - id: replay-decrease
     text: Reducing retention makes records older than the new retention period inaccessible almost
       immediately.
@@ -43,13 +35,6 @@ facts:
     text: Retention must allow time for consumers to recover from processing bugs or downstream outages
       before records expire.
     source: https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html#kinesis-extended-retention
-  - id: replay-adapter
-    text: The DynamoDB Streams Kinesis Adapter directs KCL API calls to DynamoDB Streams; it does not
-      change that source into Kinesis Data Streams.
-    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.KCLAdapter.html#Streams.KCLAdapter
-  - id: replay-ddb-retention
-    text: DynamoDB Streams retains change records for 24 hours.
-    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html#Streams
 cards:
   - id: kinesis-data-streams-004
     q: What are the default, minimum, and maximum Kinesis Data Streams retention periods?
@@ -91,23 +76,6 @@ cards:
     trap: true
     facts:
       - replay-immutable
-  - id: kinesis-data-streams-017
-    q: Does the DynamoDB Streams Kinesis Adapter provide Kinesis Data Streams retention for DynamoDB
-      change records?
-    a: No. It directs KCL calls to DynamoDB Streams, whose retention is 24 hours. The adapter changes
-      the interface used by the consumer, not the underlying source.
-    trap: true
-    facts:
-      - replay-adapter
-      - replay-ddb-retention
-  - id: kinesis-data-streams-018
-    q: A low-level Kinesis consumer needs to resume immediately after a known sequence number. Which
-      iterator type should it use?
-    a: AFTER_SEQUENCE_NUMBER. AT_SEQUENCE_NUMBER includes that record. Continue subsequent reads with
-      NextShardIterator from GetRecords.
-    facts:
-      - replay-sequence
-      - replay-iterator
 ---
 
 Retention is how long Kinesis keeps a record available after it is written. Replay means reading retained records again from an earlier position. Separate consumer applications can read the same stream independently without changing the stored records.

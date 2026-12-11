@@ -54,9 +54,6 @@ facts:
   - id: acl-within-subnet
     text: "Network ACL rules are evaluated at the subnet boundary, when traffic enters or leaves. They are not evaluated for traffic routed within the same subnet."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html#nacl-basics
-  - id: sg-ingress-api
-    text: "EC2 provides AuthorizeSecurityGroupIngress and RevokeSecurityGroupIngress to add and remove inbound security group rules."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/changing-security-group.html
   - id: rdp-trusted
     text: "AWS recommends limiting RDP security group access to specific trusted IP addresses or ranges."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html
@@ -75,9 +72,6 @@ facts:
   - id: sg-auto-tracked
     text: "Connections through NAT gateways, Network Load Balancers, PrivateLink interface endpoints, Network Firewall endpoints, egress-only internet gateways, Global Accelerator, or Lambda Hyperplane interfaces are automatically tracked regardless of security group rules."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html
-  - id: alb-untracked-connections
-    text: "For public Application Load Balancers, security group rules that allow untracked connections help avoid connection tracking table exhaustion during high-volume traffic."
-    source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/elastic-load-balancing-bp6.html
   - id: security-group-sharing
     text: "A VPC owner can use AWS RAM to share a security group it owns with accounts in the same AWS Organization and Region. Default security groups and groups in a default VPC cannot be shared."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-sharing.html#share-sg-org
@@ -87,9 +81,6 @@ facts:
   - id: customer-prefix-lists
     text: "Customer-managed prefix lists group CIDRs for security group rules and routes and can be shared across accounts. Referencing resources use the latest list version after entries change."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html#managed-prefix-lists-concepts
-  - id: sg-untracked-rule-change
-    text: "An EC2 flow without connection tracking stops immediately when a security group rule change removes its permission; tracked traffic can continue until its connection expires."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#untracked-connections
 cards:
   - id: vpc-002
     q: A VPC subnet ACL allows inbound HTTPS, but a client gets no response. What return-path rule may
@@ -176,10 +167,6 @@ cards:
     q: "Amazon EC2 instances in two VPC subnets exchange requests and responses. Which network ACL directions must allow the traffic?"
     a: "Source outbound and destination inbound for the request; destination outbound and source inbound for the response."
     facts: [acl-stateless]
-  - id: vpc-112
-    q: "Which Amazon EC2 API operations add and remove security group ingress rules?"
-    a: "AuthorizeSecurityGroupIngress adds rules, and RevokeSecurityGroupIngress removes them."
-    facts: [sg-ingress-api]
   - id: vpc-113
     q: "What source should an Amazon EC2 security group allow for RDP administration?"
     a: "The trusted administrator IP address or range."
@@ -201,10 +188,6 @@ cards:
     q: "An administrator removes a security group allow rule, yet an active TCP connection continues until timeout. How can the connection be cut immediately?"
     a: "Block the traffic in either direction with the subnet's stateless network ACL, which interrupts existing tracked connections."
     facts: [acl-breaks-tracked-connection]
-  - id: vpc-132
-    q: "How can a public Application Load Balancer avoid connection tracking table exhaustion under heavy traffic?"
-    a: "Configure its security group to allow untracked connections rather than relying on tracked connection state."
-    facts: [alb-untracked-connections]
   - id: vpc-147
     q: "An Amazon VPC owner wants accounts in its AWS Organization to use a centrally managed security group in shared subnets. Which sharing mechanism fits?"
     a: "Share the security group through AWS RAM within the same Organization and Region. The owner must own both the VPC and the group; default groups and groups in a default VPC are ineligible."
@@ -221,11 +204,6 @@ cards:
     q: "A public Amazon VPC application serves clients with different operating systems. How should its network ACL allow response traffic to client ephemeral ports?"
     a: "Choose return-port rules for the client operating systems. The range 1024 through 65535 covers mixed clients; place any narrower deny rules before the broad allow."
     facts: [ephemeral-reply]
-  - id: vpc-161
-    q: "An EC2 SSH connection uses an untracked flow. What happens when its security group rule is removed?"
-    a: "The connection stops immediately. Only tracked flows can continue under existing connection state after a rule change."
-    trap: true
-    facts: [sg-untracked-rule-change]
 revised:
   - date: 2026-11-23
     note: The network ACL card now covers the rule for traffic that matches no numbered rule.

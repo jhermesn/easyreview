@@ -15,24 +15,9 @@ facts:
   - id: reliability
     text: Reliability is the ability of a workload to perform its intended function correctly and consistently when expected, including operating and testing it through its total lifecycle.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html#definitions
-  - id: cost-optimization
-    text: Cost optimization is the ability to run systems that deliver business value at the lowest price point.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html#definitions
   - id: workload
     text: In the framework, a workload is a set of components that together deliver business value.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html#definitions
-  - id: general-principles
-    text: The general design principles are to stop guessing capacity needs, test systems at production scale, automate with architectural experimentation in mind, consider evolutionary architectures, drive architectures using data, and improve through game days.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html#design-principles
-  - id: game-days
-    text: Game days simulate events in production on a regular schedule to find improvements and build experience in handling events.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html#design-principles
-  - id: loose-coupling
-    text: The reliability pillar recommends loosely coupled dependencies, such as queues, streams and workflows, ideally asynchronous; a monolithic workload is an anti-pattern.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html#rel04-bp02
-  - id: reliability-principles
-    text: "Reliability pillar design principles: automatically recover from failure, test recovery procedures, scale horizontally to increase aggregate workload availability, stop guessing capacity, and manage change through automation."
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html#rel-design-principles
   - id: framework-update-2026
     text: "On November 16, 2026, AWS consolidated the six pillar whitepapers into one Well-Architected Framework document, refreshed nearly all best practices, and split the guidance into Cloud Foundations and Cloud Workloads."
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/release-notes.html#fw-11-16-2026-update
@@ -45,9 +30,6 @@ facts:
   - id: cloud-workloads
     text: "Cloud Workloads holds the six pillars and their workload best practices, which can be evaluated and tracked continually."
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/release-notes.html#release-notes-workloads
-  - id: replace-failed-resource
-    text: A stateless failed component can be replaced instead of repaired as part of Well-Architected reliability practices.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp03.html
 cards:
   - id: well-architected-001
     q: What are the six pillars of the AWS Well-Architected Framework?
@@ -61,23 +43,6 @@ cards:
     q: A company wants to protect data, systems and assets using cloud technologies. Which AWS Well-Architected pillar covers this?
     a: Security.
     facts: [security]
-  - id: well-architected-008
-    q: Which AWS Well-Architected general design principle says to simulate production events regularly to find weaknesses?
-    a: Improve through game days.
-    facts: [game-days, general-principles]
-  - id: well-architected-009
-    q: Is cost optimization in the AWS Well-Architected Framework about spending as little as possible?
-    a: No. It means delivering business value at the lowest price point; the cheapest option can fail other pillars such as reliability.
-    trap: true
-    facts: [cost-optimization]
-  - id: well-architected-017
-    q: A monolithic application fails completely when one component fails. Which Well-Architected recommendation addresses this?
-    a: Loosely coupled dependencies (reliability pillar), for example with Amazon SQS queues between components.
-    facts: [loose-coupling]
-  - id: well-architected-019
-    q: A company runs its Amazon RDS database in multiple Availability Zones so it fails over automatically. Which Well-Architected pillar does this serve?
-    a: "Reliability: automatically recover from failure and remove single points of failure."
-    facts: [reliability-principles, reliability]
   - id: well-architected-020
     q: "What is the AWS Well-Architected Framework used for?"
     a: "It provides best practices and questions for evaluating how well an architecture aligns with AWS guidance."
@@ -86,14 +51,6 @@ cards:
     q: What is a workload in the AWS Well-Architected Framework?
     a: A set of components that together deliver business value.
     facts: [workload]
-  - id: well-architected-025
-    q: "Which AWS Well-Architected pillar recommends scaling horizontally to improve workload availability?"
-    a: "The reliability pillar recommends horizontal scaling to increase availability."
-    facts: [reliability-principles]
-  - id: well-architected-029
-    q: How can an AWS Well-Architected workload recover a failed stateless component?
-    a: Replace the component instead of repairing it in place.
-    facts: [replace-failed-resource]
 revised:
   - date: 2026-11-23
     note: The Well-Architected card now tests the definition of a workload.
