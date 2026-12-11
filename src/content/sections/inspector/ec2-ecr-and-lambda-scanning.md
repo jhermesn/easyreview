@@ -21,6 +21,9 @@ facts:
   - id: cis-scans
     text: "Amazon Inspector CIS scans assess EC2 operating system configuration against Center for Internet Security benchmarks; target instances must be managed by Systems Manager, and a scan configuration selects tagged instances and a one-time or recurring schedule."
     source: https://docs.aws.amazon.com/inspector/latest/user/scanning-cis.html#running-cis-scans
+  - id: findings-report-export
+    text: "Amazon Inspector can export a findings report to an S3 bucket as a CSV or JSON file, encrypted with an AWS KMS key that you choose."
+    source: https://docs.aws.amazon.com/inspector/latest/user/findings-managing-exporting-reports.html
 cards:
   - id: inspector-001
     q: Which AWS service finds vulnerable packages in EC2 instances, private ECR images, and Lambda functions?
@@ -50,6 +53,10 @@ cards:
     q: "A team needs Amazon Inspector to assess EC2 operating system hardening against CIS benchmarks. What should it configure?"
     a: "A CIS scan configuration targeting tagged Systems Manager managed instances. Choose a one-time or recurring scan to assess operating system configuration against the benchmarks."
     facts: [cis-scans]
+  - id: inspector-015
+    q: "A security team needs a CSV or JSON file of its Amazon Inspector findings for review outside the console. What must it provide when it exports the report?"
+    a: "An S3 bucket for the report and an AWS KMS key to encrypt it.\nThe export file format is CSV or JSON."
+    facts: [findings-report-export]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -84,5 +91,6 @@ Amazon Inspector finds vulnerable software and unintended network exposure. A fi
 - EC2 network reachability scans run every 12 hours.
 - ECR enhanced scanning offers scan on push and continuous scanning.
 - Lambda code scanning requires standard scanning.
+- A findings report exports to S3 as CSV or JSON and is encrypted with a KMS key.
 
 > **Trap:** Lambda standard scanning checks dependencies, not custom application code. Add Lambda code scanning to inspect custom code.

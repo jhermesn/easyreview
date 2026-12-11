@@ -73,6 +73,27 @@ facts:
     text: Embedded metric format places custom metric definitions and values inside structured log
       events.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html#CloudWatch_Embedded_Metric_Format
+  - id: ecs-enhanced
+    text: ECS Container Insights with enhanced observability adds container-level metrics and dimensions to cluster, service, and task visibility.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS-cluster.html
+  - id: ecs-enhanced-setting
+    text: Set the ECS containerInsights setting to enhanced to enable enhanced observability; existing clusters can be updated separately.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS-cluster.html#set-container-insights-ECS-cluster-enhanced
+  - id: ecs-host-daemon
+    text: For ECS hosted on EC2, deploy the CloudWatch agent as a daemon service to collect host metrics.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS-instancelevel.html#deploy-container-insights-ECS-instancelevel-taskdefinition
+  - id: ecs-task-policy
+    text: The documented ECS CloudWatch agent task role uses CloudWatchAgentServerPolicy for metric publishing.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS-instancelevel.html#deploy-container-insights-ECS-instancelevel-IAMRoles
+  - id: ecs-execution-policy
+    text: The documented agent task execution role uses AmazonECSTaskExecutionRolePolicy and CloudWatchAgentServerPolicy to launch the agent.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS-instancelevel.html#deploy-container-insights-ECS-instancelevel-IAMRoles
+  - id: ecs-fargate-insights
+    text: Container Insights supports ECS clusters whose tasks run on Fargate.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS.html
+  - id: ecs-fargate-no-daemon
+    text: Fargate does not support ECS DAEMON scheduling, which places a task on each eligible active container instance.
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_definition_parameters.html#sd-schedulingstrategy
 cards:
   - id: cloudwatch-036
     q: Which CloudWatch Container Insights approach does AWS recommend for a new EKS cluster?
@@ -106,6 +127,19 @@ cards:
     facts:
       - ci-otel
       - ci-classic
+  - id: cloudwatch-152
+    q: An ECS team needs CloudWatch visibility down to individual containers rather than only cluster, service, and task summaries. Which setting fits?
+    a: Set containerInsights to enhanced. Update existing clusters as needed to use Container Insights with enhanced observability.
+    facts: [ecs-enhanced, ecs-enhanced-setting]
+  - id: cloudwatch-153
+    q: An ECS cluster on EC2 needs CloudWatch host metrics. How should the collector run, and which permissions does its task role need?
+    a: Run the CloudWatch agent as an ECS daemon service. Its task role needs CloudWatchAgentServerPolicy; the documented execution role also uses AmazonECSTaskExecutionRolePolicy and CloudWatchAgentServerPolicy.
+    facts: [ecs-host-daemon, ecs-task-policy, ecs-execution-policy]
+  - id: cloudwatch-154
+    q: Can an ECS team deploy a CloudWatch agent DAEMON service on Fargate for host metrics?
+    a: No. Fargate does not support DAEMON scheduling. Enable ECS Container Insights for Fargate task and service monitoring.
+    trap: true
+    facts: [ecs-fargate-insights, ecs-fargate-no-daemon, ci-levels]
 diagrams:
   - id: cloudwatch-fluent-bit-delivery
     title: Fluent Bit log delivery on EKS
@@ -159,6 +193,8 @@ Container Insights collects performance measurements and logs from container wor
 2. Meet the OTel prerequisites: EKS 1.28 or later and the `amazon-cloudwatch-observability` add-on v6.2.0 or later. Give the collector the publishing permissions listed in `CloudWatchAgentServerPolicy`.
 3. Collect CPU, memory, disk, and network measurements alongside container diagnostics. Classic builds CloudWatch metrics from performance log events at cluster, node, pod, task, and service levels. A node is a worker machine; a pod groups running containers.
 4. For the documented Fluent Bit log path, deploy its DaemonSet, a Kubernetes controller that runs a collector on each eligible node. Fluent Bit is a log shipper that forwards files and service journals to CloudWatch Logs.
+5. For ECS, select Container Insights with enhanced observability using `containerInsights=enhanced`. It adds container detail; update existing clusters as needed. For EC2 host metrics, run the CloudWatch agent as a daemon service, which places a task on each eligible instance.
+6. Give the agent task role `CloudWatchAgentServerPolicy`. The documented execution role, used to launch the agent, also has `AmazonECSTaskExecutionRolePolicy` and `CloudWatchAgentServerPolicy`. Fargate supports Container Insights but cannot run the EC2 host daemon.
 
 | Log group suffix under `/aws/containerinsights/Cluster_Name/` | Source |
 |---|---|
@@ -171,11 +207,14 @@ Container Insights collects performance measurements and logs from container wor
 - If the question says inspect container resource pressure across workload layers, think Container Insights, because it collects container performance measurements and diagnostics.
 - If the question says new EKS deployment with PromQL queries, think OTel Container Insights, because its metrics use the Prometheus model.
 - If the question says ship EKS application and node log files, think Fluent Bit, because its DaemonSet forwards those logs to CloudWatch Logs.
+- If the question says ECS host metrics on EC2, think CloudWatch agent daemon service, because it collects instance measurements.
+- If the question says ECS container detail on Fargate, think Container Insights with enhanced observability, because Fargate cannot run an EC2 host daemon.
 
 ### Remember
 
 - OTel prerequisites: EKS 1.28+, add-on v6.2.0+.
 - Enhanced Container Insights Classic uses embedded metric format (EMF), structured logs carrying metric definitions. It receives security patches only.
 - The documented Fluent Bit setup reads new log entries from the tail by default. `FluentBitReadFromHead=On` includes existing contents.
+- ECS enhanced observability adds container detail; the EC2 host agent uses daemon scheduling, which Fargate does not support.
 
 > **Trap:** Installing a log shipper does not imply it will replay every existing file. Check where collection starts.

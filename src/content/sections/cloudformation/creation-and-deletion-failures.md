@@ -47,6 +47,27 @@ facts:
   - id: events-by-operation
     text: Every stack operation gets an operation ID; stack events are grouped by it, and describe-events can filter one operation to failed events only (FailedEvents=true) to find the failing resource.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/view-stack-events-by-operation.html
+  - id: update-rollback-failed
+    text: UPDATE_ROLLBACK_FAILED blocks further stack updates until you fix the failure cause and run Continue update rollback to reach UPDATE_ROLLBACK_COMPLETE.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html#using-cfn-updating-stacks-continueupdaterollback
+  - id: resources-to-skip
+    text: When a rollback blocker cannot be fixed, ResourcesToSkip skips only resources that failed during rollback, marking them UPDATE_COMPLETE while requiring manual reconciliation before the next update.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html#using-cfn-updating-stacks-continueupdaterollback
+  - id: common-create-update-failures
+    text: CloudFormation operations require IAM permissions for the underlying services used by the stack.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html
+  - id: resource-quota-failures
+    text: CloudFormation resource creation or replacement can fail when it exceeds a service resource quota.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html
+  - id: subnet-free-addresses
+    text: The EC2 error InsufficientFreeAddressesInSubnet means the subnet lacks enough unused private IP addresses for the request.
+    source: https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html
+  - id: check-subnet-addresses
+    text: EC2 DescribeSubnets reports the number of unused IP addresses in a subnet.
+    source: https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html
+  - id: stopped-instance-addresses
+    text: Private IP addresses assigned to stopped EC2 instances remain unavailable for new requests.
+    source: https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html
 cards:
   - id: cloudformation-041
     q: A CloudFormation stack reaches ROLLBACK_COMPLETE after its first creation failed. How can the
@@ -109,6 +130,18 @@ cards:
     q: A CloudFormation update with nested stacks failed. How does an engineer list only the failed events of that update?
     a: Use describe-events with the update's operation ID and the FailedEvents=true filter.
     facts: [events-by-operation]
+  - id: cloudformation-168
+    q: A CloudFormation stack update fails and stops in UPDATE_ROLLBACK_FAILED. How should an operator recover the stack?
+    a: Fix the underlying cause and run **Continue update rollback** to reach UPDATE_ROLLBACK_COMPLETE. If a rollback-failing resource cannot be fixed, pass it in `ResourcesToSkip`, then manually reconcile it with the template before the next update.
+    facts: [update-rollback-failed, resources-to-skip]
+  - id: cloudformation-169
+    q: A CloudFormation stack fails while creating a subnet-attached resource with an insufficient free addresses error. What caused the failure?
+    a: The subnet lacks enough unused private IP addresses for the request. Check available addresses with EC2 DescribeSubnets; stopping instances does not release their addresses.
+    facts: [subnet-free-addresses, check-subnet-addresses, stopped-instance-addresses]
+revised:
+  - date: 2026-12-11
+    note: "An insufficient subnet address error means the request needs more unused addresses than are available; stopped instances keep their addresses."
+    cards: [cloudformation-169]
 ---
 CloudFormation events explain which resource operation failed and why. Recovery depends on whether creation failed, rollback finished, or deletion left resources behind.
 
@@ -118,6 +151,7 @@ CloudFormation events explain which resource operation failed and why. Recovery 
 2. For EC2 bootstrap, inspect the relevant logs. Bootstrap means the software installation and configuration performed as an instance starts.
 3. If failed creation ends in `ROLLBACK_COMPLETE`, delete and recreate the stack. For investigation and resumption, choose `Preserve successfully provisioned resources` before the operation, then troubleshoot and retry or update.
 4. For `DELETE_FAILED`, fix the blocking resource and retry, retain selected failed resources, or force-delete the stack while leaving undeletable resources and their dependencies.
+5. For `UPDATE_ROLLBACK_FAILED`, fix the rollback blocker (such as permissions, quotas, or out-of-band changes) and run `Continue update rollback`. If a resource cannot be fixed, skip only rollback-failing resources with `ResourcesToSkip` and reconcile them with the template before the next update.
 
 | Linux log | Diagnose |
 |---|---|
@@ -130,11 +164,15 @@ CloudFormation events explain which resource operation failed and why. Recovery 
 - If the question says a non-empty S3 bucket blocks stack deletion, think empty and retry or retain the bucket, because the bucket contents prevent deletion.
 - If the question says a failed initial deployment must be inspected and resumed, think preserve successfully provisioned resources, because automatic rollback would remove the successful creations.
 - If the question says `ROLLBACK_COMPLETE` after the first create, think delete and recreate, because that state allows only deletion.
+- If the question says a stack is stuck in `UPDATE_ROLLBACK_FAILED`, think fix the cause and run `Continue update rollback` (with `ResourcesToSkip` only for unfixable rollback blockers), because further updates are blocked until `UPDATE_ROLLBACK_COMPLETE`.
+- If the question says a stack operation fails on permissions or quotas, think underlying service permissions and resource quotas, because CloudFormation needs both to provision resources.
+- If the question says `InsufficientFreeAddressesInSubnet`, think available private IP addresses in `DescribeSubnets`, because the request needs more unused addresses than the subnet has.
 
 ### Remember
 
 - Missing delete permission or an in-use security group can also prevent deletion.
 - `FORCE_DELETE_STACK` is a recovery option for `DELETE_FAILED`; resources can remain afterward.
 - Termination protection defaults to off, applies through the root stack to nested stacks, and rejects deletion without changing stack status.
+- `ResourcesToSkip` accepts only resources that failed during rollback and marks them `UPDATE_COMPLETE` without aligning them to the template.
 
 > **Trap:** Termination protection does not prevent an update from removing a nested stack. A blocked deletion request does not itself put the stack in DELETE_FAILED.

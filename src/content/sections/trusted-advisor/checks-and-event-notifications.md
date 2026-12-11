@@ -63,6 +63,24 @@ facts:
   - id: check-categories
     text: "Trusted Advisor sorts its recommendations into six categories: security, fault tolerance, cost optimization, performance, operational excellence and service limits."
     source: https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html#view-check-categories
+  - id: security-restrict-ports
+    text: Trusted Advisor recommends replacing overly broad inbound rules with access limited to required addresses.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#security-groups-specific-ports-unrestricted
+  - id: security-root-mfa
+    text: For a root MFA warning, activate MFA on standalone or management accounts.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#mfa-root-account
+  - id: security-member-root
+    text: For Organizations member accounts, centrally removing root credentials avoids managing their root MFA.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#mfa-root-account
+  - id: security-exposed-keys
+    text: Delete exposed keys promptly and investigate unauthorized account activity.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#exposed-access-keys
+  - id: security-bucket-access
+    text: Restrict unnecessary S3 public permissions and enable Block Public Access.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#amazon-s3-bucket-permissions
+  - id: security-human-access
+    text: Trusted Advisor recommends federation through IAM Identity Center for human access.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#iam-password-policy
 cards:
   - id: trusted-advisor-002
     q: "Are automatic AWS Trusted Advisor check updates available with Basic Support?"
@@ -101,6 +119,18 @@ cards:
     q: "A team reviews AWS Trusted Advisor recommendations and assumes its categories end with cost, performance, security, fault tolerance and service limits. Which category is missing?"
     a: "Operational Excellence. Trusted Advisor also recommends improvements to operating the AWS environment."
     facts: [check-categories]
+  - id: trusted-advisor-023
+    q: Trusted Advisor flags exposed credentials. What response follows?
+    a: Delete the keys and investigate unauthorized activity.
+    facts: [security-exposed-keys]
+  - id: trusted-advisor-024
+    q: Trusted Advisor flags root MFA. How does remediation differ for Organizations member accounts?
+    a: Centrally remove member root credentials. Activate MFA on standalone or management accounts.
+    facts: [security-root-mfa, security-member-root]
+  - id: trusted-advisor-025
+    q: Trusted Advisor flags public S3 access and open inbound ports. What changes fit?
+    a: Restrict bucket permissions, enable Block Public Access, and narrow inbound source addresses.
+    facts: [security-bucket-access, security-restrict-ports]
 diagrams:
   - id: trusted-advisor-events
     title: Check status notification
@@ -133,9 +163,18 @@ This section builds on Trusted Advisor basics and covers check access and notifi
 2. Configure notifications: a weekly summary email, an EventBridge rule for check status events, or a CloudWatch metric alarm that sends to an SNS topic.
 3. For scheduled custom notifications, EventBridge Scheduler can invoke Lambda to query check results through the Support API and publish to SNS.
 
+| Security finding | Response |
+|---|---|
+| Open ports | Narrow sources |
+| Root MFA absent | Enable MFA; centrally remove member root credentials |
+| Exposed keys | Delete; investigate usage |
+| Public bucket | Restrict permissions; block public access |
+| Human access | Prefer IAM Identity Center federation |
+
 ### Exam cues
 
 - If the question says a team needs custom check status notifications, think EventBridge in US East (N. Virginia), because Trusted Advisor emits events there. Delivery is best effort.
+- If the question says automate security responses, think EventBridge invoking Lambda, because check events can trigger remediation code.
 - If the question says alert on a check-result metric, think a CloudWatch alarm and SNS, because Trusted Advisor publishes metrics when checks refresh.
 - If the question says notify on a schedule, think EventBridge Scheduler invoking Lambda to query results and publish to SNS, because the Support API exposes check results.
 - If the question says automate selection of low-usage EC2 instances by tag, think check events routed to Lambda, because the function can retrieve resource tags and apply the team's policy before acting. A recommendation alone does not establish that deletion is safe.

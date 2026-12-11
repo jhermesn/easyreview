@@ -50,6 +50,24 @@ facts:
   - id: start-window-timing
     text: A backup rule's cron schedule opens the backup start window, and AWS Backup can begin the job at any time during that window.
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html#backup-window
+  - id: s3-versioning-required
+    text: AWS Backup requires Versioning on the source S3 bucket.
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html#s3-backup-versioning
+  - id: s3-continuous
+    text: Continuous S3 backups provide recovery to a selected time within retention, up to 35 days.
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html#s3-backup-types
+  - id: s3-periodic
+    text: Periodic S3 backups capture snapshots that can be retained beyond the continuous recovery window.
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html#s3-backup-types
+  - id: s3-restore-selection
+    text: AWS Backup can restore a whole S3 bucket or selected items into the source, another existing bucket, or a new bucket.
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-s3.html#s3-restore-console
+  - id: s3-restore-versioning
+    text: The destination bucket for an AWS Backup S3 restore must have Versioning enabled.
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-s3.html#s3-restore-console
+  - id: s3-restore-overwrite
+    text: AWS Backup skips existing S3 objects during restore rather than replacing them.
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-s3.html#s3-restore-considerations
 cards:
   - id: backup-002
     q: What does an AWS Backup plan define, and how are resources selected?
@@ -90,6 +108,14 @@ cards:
     a: No. The cron schedule opens the start window, and AWS Backup can start the job at any point within that window.
     trap: true
     facts: [start-window-timing]
+  - id: backup-037
+    q: An AWS Backup plan must recover an S3 bucket to a chosen time. What prerequisite and backup type fit?
+    a: Enable S3 Versioning and continuous backups. Recovery extends up to 35 days; periodic snapshots support longer retention.
+    facts: [s3-versioning-required, s3-continuous, s3-periodic]
+  - id: backup-038
+    q: AWS Backup must recover selected S3 objects without replacing current objects. What restore options fit?
+    a: Use item-level restore into a versioned source, existing, or new bucket. Existing objects are skipped.
+    facts: [s3-restore-selection, s3-restore-versioning, s3-restore-overwrite]
 ---
 
 AWS Backup schedules and retains backups for assigned AWS resources. A plan is the timetable, a vault is the storage container, and a recovery point is the saved backup you can restore.
@@ -110,6 +136,8 @@ AWS Backup schedules and retains backups for assigned AWS resources. A plan is t
 
 ### Exam cues
 
+- If the question says S3 recovery to a chosen time, think Versioning plus continuous AWS Backup, because S3 protection requires Versioning. Use periodic snapshots for longer retention.
+- If the question says recover selected S3 data, think item-level restore, because AWS Backup supports a subset of a bucket. Choose a versioned destination; existing objects are skipped.
 - If the question says two backup rule start windows overlap, think longer retention, because AWS Backup optimizes overlapping backups under that rule.
 - If the question says a scheduled backup starts later than the cron minute, think start window, because the schedule sets when the window opens rather than an exact launch minute.
 - If the question says restore to a chosen time, think continuous backups, because snapshots only preserve captured states.
@@ -117,6 +145,7 @@ AWS Backup schedules and retains backups for assigned AWS resources. A plan is t
 ### Remember
 
 - Continuous retention: 1 to 35 days.
+- S3 supports both continuous recovery and periodic snapshots. A restore destination also needs Versioning.
 - Eligible cold backups must stay cold for at least 90 days. Schedule deletion at least 90 days after transition.
 - Backups come from plans or on demand. Most frequent schedule: hourly.
 

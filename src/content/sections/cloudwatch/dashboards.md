@@ -41,6 +41,24 @@ facts:
   - id: term-widget
     text: A widget is a dashboard panel that displays data or explanatory text.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/create-and-work-with-widgets.html#create-and-work-with-widgets
+  - id: dash-share-email
+    text: A CloudWatch dashboard can be shared with up to five email recipients who sign in with their own passwords.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-dashboard-sharing.html
+  - id: dash-share-public
+    text: Public dashboard sharing allows viewing by anyone who possesses the URL.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-dashboard-sharing.html
+  - id: dash-share-sso
+    text: SAML single sign-on through Amazon Cognito grants the provider's users access to every CloudWatch dashboard in the account.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-dashboard-sharing.html
+  - id: dash-cross-account-region
+    text: The cross-account cross-Region console can combine metrics from several accounts and Regions in a dashboard in a monitoring account.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Cross-Account-Cross-Region.html
+  - id: dash-cross-role
+    text: Configure CloudWatch-CrossAccountSharingRole in sharing accounts for cross-account cross-Region console access.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Cross-Account-Cross-Region.html#setup_sharing_account
+  - id: dash-observability-region
+    text: CloudWatch cross-account observability links source accounts to a monitoring account for metrics, logs, and traces within a Region.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html
 cards:
   - id: cloudwatch-031
     q: A team needs a CloudWatch dashboard showing CPU, an alarm state, and recent log error counts. How
@@ -73,6 +91,18 @@ cards:
       created or deleted.
     facts:
       - dash-explorer
+  - id: cloudwatch-155
+    q: Which CloudWatch dashboard sharing options support named recipients, public access, and workforce single sign-on?
+    a: Email sharing for up to five recipients, public link sharing, or SAML SSO through Amazon Cognito for all account dashboards.
+    facts: [dash-share-email, dash-share-public, dash-share-sso]
+  - id: cloudwatch-156
+    q: A team needs CloudWatch metrics from several accounts and Regions on one dashboard. Which console feature fits?
+    a: Cross-account cross-Region dashboards in a monitoring account. Configure CloudWatch-CrossAccountSharingRole in the sharing accounts.
+    facts: [dash-cross-account-region, dash-cross-role]
+  - id: cloudwatch-157
+    q: Operators need CloudWatch metrics, logs, and traces across accounts within one Region. Which sharing model fits?
+    a: CloudWatch cross-account observability. Link source accounts to a monitoring account within that Region.
+    facts: [dash-observability-region]
 ---
 A CloudWatch dashboard puts metric graphs, alarm states, and log query results in one view. A widget is an individual panel that displays one of those views.
 
@@ -82,6 +112,8 @@ A CloudWatch dashboard puts metric graphs, alarm states, and log query results i
 2. Add widgets that answer the operational question. Use the table below to choose their contents.
 3. For a log query widget, run a Logs Insights query and choose `Add to dashboard`. The query runs again when the dashboard loads or refreshes.
 4. Keep log queries focused on the necessary log groups and time range. Avoid frequent refreshes, because they repeat query work and increase query charges.
+5. Choose a sharing method for viewers. Single sign-on (SSO) uses an identity provider integrated with Amazon Cognito through Security Assertion Markup Language (SAML).
+6. For metrics across accounts and Regions, configure sharing accounts and a monitoring account for the cross-account cross-Region console. For metrics, logs, and traces across accounts within a Region, use CloudWatch cross-account observability.
 
 | Widget | Use |
 |---|---|
@@ -92,16 +124,25 @@ A CloudWatch dashboard puts metric graphs, alarm states, and log query results i
 | Metrics explorer | Metrics for resources matching tags or properties, following resource changes |
 | Text | Markdown guidance for operators |
 
+| Sharing method | Audience |
+|---|---|
+| Email | Up to five recipients with passwords |
+| Public link | Anyone with the URL |
+| SAML SSO | Provider users; all account dashboards |
+
 ### Exam cues
 
 - If the question says show CPU, alarm state, and log error counts together, think metric, alarm, and Logs Insights widgets, because each supplies a different view.
 - If the question says follow a changing fleet by tags, think metrics explorer, because matching resources are added or removed automatically.
 - If the question says dashboard query usage rose after faster refreshes, think repeated log queries, because every refresh runs them again.
+- If the question says dashboards for SSO users, think SAML through Cognito, because sharing covers all account dashboards.
+- If the question says one metric dashboard across accounts and Regions, think cross-account cross-Region console, because it combines remote metric views.
 
 ### Remember
 
 - Dashboard scope is global within the account; displayed metrics can come from multiple Regions.
 - A dashboard refresh runs its Logs Insights queries and consumes concurrent query capacity.
 - `PutDashboard` replaces the entire dashboard body when updating an existing dashboard.
+- Email sharing supports up to five recipients; public sharing requires only the URL.
 
 > **Trap:** Sending only a new widget to `PutDashboard` replaces the existing contents. Send the complete intended dashboard body.

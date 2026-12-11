@@ -1,0 +1,1361 @@
+{
+  "cert": "soa-c03",
+  "source": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html",
+  "retrieved": "2026-12-11",
+  "domains": [
+    {
+      "id": "d1",
+      "name": "Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": "Implement metrics, alarms, and filters by using AWS monitoring and logging services.",
+          "items": [
+            {
+              "id": "1.1.s1",
+              "kind": "skill",
+              "text": "Use AWS services (for example, Amazon CloudWatch, AWS CloudTrail, Amazon Managed Service for Prometheus) to configure monitoring and logging for workloads (for example, serverless, compute, AI).",
+              "sections": [
+                "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/log-groups-and-retention",
+                "cloudtrail/trails-and-event-selectors",
+                "managed-prometheus/workspaces-ingestion-and-promql",
+                "managed-prometheus/managed-collectors-and-remote-write",
+                "adot/instrumentation-collectors-and-exporters",
+                "lambda/execution-roles-and-resource-policies",
+                "bedrock/security-and-monitoring",
+                "xray/service-instrumentation",
+                "xray/traces-segments-and-propagation",
+                "firehose/destinations-and-buffering",
+                "firehose/delivery-failures-and-backup",
+                "reference-architectures/serverless-event-driven-application"
+              ]
+            },
+            {
+              "id": "1.1.s2",
+              "kind": "skill",
+              "text": "Configure and manage the CloudWatch agent to collect metrics and logs from EC2 instances, Amazon ECS clusters, or Amazon EKS clusters.",
+              "sections": [
+                "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/container-insights"
+              ]
+            },
+            {
+              "id": "1.1.s3",
+              "kind": "skill",
+              "text": "Configure, identify, and troubleshoot CloudWatch alarms that can invoke AWS services directly or through Amazon EventBridge (for example, by creating composite alarms and identifying their invokable actions).",
+              "sections": [
+                "cloudwatch/alarm-evaluation-and-missing-data",
+                "cloudwatch/alarm-actions-and-composite-alarms",
+                "eventbridge/event-buses-and-patterns",
+                "eventbridge/target-retries-and-dead-letter-queues"
+              ]
+            },
+            {
+              "id": "1.1.s4",
+              "kind": "skill",
+              "text": "Create, implement, and manage customizable and shareable CloudWatch dashboards that display metrics and alarms for AWS resources across multiple accounts and AWS Regions.",
+              "sections": [
+                "cloudwatch/dashboards",
+                "managed-grafana/workspaces-authentication-and-data-sources"
+              ]
+            },
+            {
+              "id": "1.1.s5",
+              "kind": "skill",
+              "text": "Configure AWS services to send notifications to Amazon SNS and to invoke alarms that send notifications to Amazon SNS.",
+              "sections": [
+                "sns/topics-subscriptions-and-fan-out",
+                "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/metric-filters-and-patterns",
+                "cloudtrail/api-event-alerts",
+                "health/event-notifications-basics",
+                "managed-prometheus/alerting-rules-and-sns",
+                "reference-architectures/serverless-event-driven-application"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Identify and remediate issues by using monitoring and availability metrics.",
+          "items": [
+            {
+              "id": "1.2.s1",
+              "kind": "skill",
+              "text": "Analyze performance metrics and automate remediation strategies by using AWS services and functionality (for example, CloudWatch, Lambda, AWS Systems Manager, CloudTrail, Kiro, AWS DevOps Agent).",
+              "sections": [
+                "cloudwatch/logs-insights",
+                "cloudwatch/application-signals-and-slos",
+                "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudtrail/api-event-alerts",
+                "eventbridge/event-buses-and-patterns",
+                "systems-manager/automation-runbooks-and-approvals",
+                "systems-manager/opscenter",
+                "xray/trace-analysis-and-retention",
+                "kiro/agentic-development",
+                "devops-agent/basics",
+                "devops-agent/incident-investigations",
+                "kiro/operations-with-mcp"
+              ]
+            },
+            {
+              "id": "1.2.s2",
+              "kind": "skill",
+              "text": "Use EventBridge to route, enrich, and deliver events, and troubleshoot any issues with event bus rules.",
+              "sections": [
+                "eventbridge/event-buses-and-patterns",
+                "eventbridge/pipes-filtering-and-enrichment",
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "reference-architectures/serverless-event-driven-application"
+              ]
+            },
+            {
+              "id": "1.2.s3",
+              "kind": "skill",
+              "text": "Create or run custom and predefined Systems Manager Automation runbooks (for example, by using AWS SDKs or custom scripts) to automate tasks and streamline processes on AWS.",
+              "sections": [
+                "systems-manager/automation-runbooks-and-approvals",
+                "systems-manager/run-command-and-remote-scripts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Implement performance optimization strategies for compute, storage, and database resources.",
+          "items": [
+            {
+              "id": "1.3.s1",
+              "kind": "skill",
+              "text": "Optimize compute resources and remediate performance problems by using performance metrics, resource tags, and AWS tools.",
+              "sections": [
+                "compute-optimizer/resource-rightsizing",
+                "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/dashboards",
+                "ec2/instance-types",
+                "lambda/memory-timeout-and-snapstart",
+                "billing-and-cost-management/cost-explorer",
+                "billing-and-cost-management/cost-allocation-tags",
+                "billing-and-cost-management/cost-and-usage-reports",
+                "ec2/purchasing-options"
+              ]
+            },
+            {
+              "id": "1.3.s2",
+              "kind": "skill",
+              "text": "Analyze Amazon EBS performance metrics, troubleshoot issues, and optimize volume types to improve performance and reduce cost.",
+              "sections": [
+                "ebs/volume-types",
+                "compute-optimizer/resource-rightsizing"
+              ]
+            },
+            {
+              "id": "1.3.s3",
+              "kind": "skill",
+              "text": "Implement and optimize S3 performance strategies (for example, AWS DataSync, S3 Transfer Acceleration, multipart uploads, S3 Lifecycle policies) to enhance data transfer, storage efficiency, and access patterns.",
+              "sections": [
+                "s3/performance-and-large-uploads",
+                "s3/lifecycle-and-retention",
+                "s3/storage-lens",
+                "datasync/online-data-transfer"
+              ]
+            },
+            {
+              "id": "1.3.s4",
+              "kind": "skill",
+              "text": "Evaluate and select shared storage solutions (for example, Amazon EFS, Amazon FSx, Amazon S3 Files), and optimize the solutions (for example, EFS lifecycle policies) for specific use cases and requirements.",
+              "sections": [
+                "efs/regional-and-one-zone-file-systems",
+                "efs/mount-targets-and-access-points",
+                "fsx-for-windows/smb-directory-integration-and-availability",
+                "fsx-for-lustre/parallel-storage-and-s3-integration",
+                "fsx-for-netapp-ontap/multiprotocol-storage-and-availability",
+                "fsx-for-openzfs/nfs-snapshots-and-clones",
+                "storage-gateway/file-gateways",
+                "s3/s3-files"
+              ]
+            },
+            {
+              "id": "1.3.s5",
+              "kind": "skill",
+              "text": "Monitor Amazon RDS metrics (for example, Amazon RDS Performance Insights, CloudWatch alarms) and modify configurations to increase performance efficiency (for example, Performance Insights proactive recommendations, RDS Proxy).",
+              "sections": [
+                "rds/storage-autoscaling-and-metrics",
+                "rds/proxy-connection-pooling",
+                "rds/read-replicas-and-regional-recovery",
+                "cloudwatch/alarm-evaluation-and-missing-data"
+              ]
+            },
+            {
+              "id": "1.3.s6",
+              "kind": "skill",
+              "text": "Implement, monitor, and optimize EC2 instances and their associated storage and networking capabilities (for example, EC2 placement groups).",
+              "sections": [
+                "ec2/instance-types",
+                "ec2/placement-groups-and-efa",
+                "ec2/ip-addresses-and-network-interfaces",
+                "ebs/volume-types",
+                "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "compute-optimizer/resource-rightsizing"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "name": "Reliability and Business Continuity",
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": "Implement scalability and elasticity.",
+          "items": [
+            {
+              "id": "2.1.s1",
+              "kind": "skill",
+              "text": "Configure and manage scaling mechanisms in compute environments.",
+              "sections": [
+                "ec2-auto-scaling/groups-launch-templates-and-az-balance",
+                "ec2-auto-scaling/scaling-policy-selection",
+                "ec2-auto-scaling/target-tracking-metrics-and-warmup",
+                "application-auto-scaling/scalable-targets-and-policies",
+                "ecs/service-auto-scaling",
+                "ecs/capacity-providers",
+                "eks/pod-and-node-scaling",
+                "lambda/concurrency-controls",
+                "reference-architectures/three-tier-web-application",
+                "reference-architectures/container-microservices"
+              ]
+            },
+            {
+              "id": "2.1.s2",
+              "kind": "skill",
+              "text": "Implement caching by using AWS services to enhance dynamic scalability (for example, Amazon CloudFront, Amazon ElastiCache).",
+              "sections": [
+                "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/ttl-stale-content-and-invalidation",
+                "elasticache/engines-replicas-and-multi-az",
+                "elasticache/use-cases-and-engine-choice",
+                "dynamodb/dax-read-caching",
+                "reference-architectures/three-tier-web-application"
+              ]
+            },
+            {
+              "id": "2.1.s3",
+              "kind": "skill",
+              "text": "Configure and manage scaling in AWS managed databases (for example, Amazon RDS, DynamoDB).",
+              "sections": [
+                "rds/storage-autoscaling-and-metrics",
+                "rds/read-replicas-and-regional-recovery",
+                "aurora/storage-replicas-and-auto-scaling",
+                "aurora/serverless-v2-capacity-and-promotion",
+                "dynamodb/capacity-scaling-and-throttling",
+                "application-auto-scaling/scalable-targets-and-policies"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Implement highly available and resilient environments.",
+          "items": [
+            {
+              "id": "2.2.s1",
+              "kind": "skill",
+              "text": "Configure and troubleshoot Elastic Load Balancing (ELB) and Amazon Route 53 health checks.",
+              "sections": [
+                "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/error-metrics-and-access-logs",
+                "ec2-auto-scaling/health-checks-and-grace-periods",
+                "route53/endpoint-and-calculated-health-checks",
+                "route53/alarm-based-health-checks",
+                "route53/alias-records-and-target-health",
+                "route53/dns-failover-and-testing",
+                "reference-architectures/three-tier-web-application",
+                "reference-architectures/multi-region-warm-standby"
+              ]
+            },
+            {
+              "id": "2.2.s2",
+              "kind": "skill",
+              "text": "Configure fault-tolerant systems (for example, Multi-AZ deployments).",
+              "sections": [
+                "ec2-auto-scaling/groups-launch-templates-and-az-balance",
+                "ec2-auto-scaling/health-checks-and-grace-periods",
+                "elastic-load-balancing/cross-zone-balancing",
+                "rds/multi-az-and-failover-tests",
+                "aurora/storage-replicas-and-auto-scaling",
+                "efs/regional-and-one-zone-file-systems",
+                "elasticache/engines-replicas-and-multi-az",
+                "reference-architectures/three-tier-web-application",
+                "application-recovery-controller/zonal-shift-and-autoshift",
+                "reference-architectures/container-microservices"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Implement backup and restore strategies.",
+          "items": [
+            {
+              "id": "2.3.s1",
+              "kind": "skill",
+              "text": "Automate snapshots and backups for AWS resources (for example, EC2 instances, RDS DB instances, EBS volumes, S3 buckets, DynamoDB tables) by using AWS services (for example, AWS Backup).",
+              "sections": [
+                "backup/plans-vaults-and-recovery-points",
+                "ebs/snapshot-lifecycle-management",
+                "rds/backups-and-point-in-time-recovery",
+                "dynamodb/backups-and-point-in-time-recovery",
+                "storage-gateway/volume-and-tape-gateways",
+                "reference-architectures/multi-region-warm-standby"
+              ]
+            },
+            {
+              "id": "2.3.s2",
+              "kind": "skill",
+              "text": "Use various methods to restore databases (for example, point-in-time restore) to meet recovery time objective (RTO), recovery point objective (RPO), and cost requirements.",
+              "sections": [
+                "rds/backups-and-point-in-time-recovery",
+                "dynamodb/backups-and-point-in-time-recovery",
+                "rds/read-replicas-and-regional-recovery",
+                "backup/cross-region-copies-and-pitr-limits",
+                "backup/restore-testing-and-audit-evidence",
+                "disaster-recovery/rto-and-rpo",
+                "disaster-recovery/recovery-strategy-selection",
+                "ebs/fast-snapshot-restore",
+                "reference-architectures/multi-region-warm-standby"
+              ]
+            },
+            {
+              "id": "2.3.s3",
+              "kind": "skill",
+              "text": "Implement versioning for storage services (for example, Amazon S3, Amazon FSx).",
+              "sections": [
+                "s3/versioning-and-delete-markers",
+                "fsx-for-windows/smb-directory-integration-and-availability",
+                "fsx-for-openzfs/nfs-snapshots-and-clones"
+              ]
+            },
+            {
+              "id": "2.3.s4",
+              "kind": "skill",
+              "text": "Follow disaster recovery procedures and best practices (for example, backup and restore, pilot light, warm standby, active/active).",
+              "sections": [
+                "disaster-recovery/rto-and-rpo",
+                "disaster-recovery/recovery-strategy-selection",
+                "disaster-recovery/availability-replication-and-backup",
+                "reference-architectures/multi-region-warm-standby",
+                "route53/dns-failover-and-testing",
+                "backup/restore-testing-and-audit-evidence",
+                "application-recovery-controller/zonal-shift-and-autoshift"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "name": "Deployment, Provisioning, and Automation",
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": "Provision and maintain cloud resources.",
+          "items": [
+            {
+              "id": "3.1.s1",
+              "kind": "skill",
+              "text": "Create and manage AMIs and container images (for example, EC2 Image Builder).",
+              "sections": [
+                "ec2/ami-scope-and-sharing",
+                "ec2-image-builder/recipes-components-and-pipelines",
+                "ec2-image-builder/build-and-test-workflows",
+                "ec2-image-builder/schedules-and-base-image-updates",
+                "ec2-image-builder/launch-template-and-parameter-outputs",
+                "ecr/repositories-and-image-tags",
+                "ecr/lifecycle-policies",
+                "ecr/image-scanning"
+              ]
+            },
+            {
+              "id": "3.1.s2",
+              "kind": "skill",
+              "text": "Create and manage AWS resources by using CloudFormation and the AWS CDK.",
+              "sections": [
+                "cloudformation/template-structure-and-dependencies",
+                "cloudformation/parameters-mappings-and-conditions",
+                "cloudformation/change-sets-and-update-behavior",
+                "cloudformation/deletion-and-replacement-policies",
+                "cloudformation/service-roles-and-capabilities",
+                "cdk/apps-stacks-and-constructs",
+                "cdk/bootstrap-resources-and-roles",
+                "cdk/synthesis-and-deployment"
+              ]
+            },
+            {
+              "id": "3.1.s3",
+              "kind": "skill",
+              "text": "Identify and remediate deployment issues (for example, subnet sizing issues, CloudFormation errors, permissions issues).",
+              "sections": [
+                "cloudformation/creation-and-deletion-failures",
+                "cloudformation/bootstrap-helpers-and-signals",
+                "cloudformation/service-roles-and-capabilities",
+                "cloudformation/change-sets-and-update-behavior",
+                "vpc/ip-addressing-and-nat-instances",
+                "iam/policy-evaluation",
+                "cdk/bootstrap-resources-and-roles",
+                "reference-architectures/container-microservices"
+              ]
+            },
+            {
+              "id": "3.1.s4",
+              "kind": "skill",
+              "text": "Provision and share resources across multiple Regions and accounts (for example, AWS Resource Access Manager [AWS RAM], CloudFormation StackSets).",
+              "sections": [
+                "resource-access-manager/resource-sharing-and-invitations",
+                "ec2/ami-scope-and-sharing",
+                "cloudformation/stacksets-basics"
+              ]
+            },
+            {
+              "id": "3.1.s5",
+              "kind": "skill",
+              "text": "Implement deployment strategies and services.",
+              "sections": [
+                "deployment-strategies/mutable-and-immutable",
+                "deployment-strategies/rollout-capacity-and-cost",
+                "deployment-strategies/traffic-shifting-and-health-gates",
+                "codedeploy/deployment-configurations",
+                "codedeploy/ec2-blue-green",
+                "codedeploy/rollbacks",
+                "reference-architectures/container-microservices"
+              ]
+            },
+            {
+              "id": "3.1.s6",
+              "kind": "skill",
+              "text": "Use and manage third-party tools to automate resource deployment (for example, Terraform, Git).",
+              "sections": [
+                "codecommit/repositories-and-git-access",
+                "codepipeline/stages-actions-and-triggers",
+                "service-catalog/products-portfolios-and-versions",
+                "configuration-management/terraform-operations"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Automate the management of existing resources.",
+          "items": [
+            {
+              "id": "3.2.s1",
+              "kind": "skill",
+              "text": "Use AWS services to automate operational processes (for example, Systems Manager).",
+              "sections": [
+                "systems-manager/managed-nodes-and-hybrid-activation",
+                "systems-manager/automation-runbooks-and-approvals",
+                "systems-manager/run-command-and-remote-scripts",
+                "systems-manager/state-manager-associations",
+                "systems-manager/maintenance-windows",
+                "systems-manager/patch-baselines-and-groups",
+                "systems-manager/patch-compliance-and-remediation",
+                "systems-manager/rate-controls-and-error-thresholds",
+                "step-functions/service-integration-patterns",
+                "step-functions/retry-and-catch"
+              ]
+            },
+            {
+              "id": "3.2.s2",
+              "kind": "skill",
+              "text": "Implement event-driven automation by using AWS services and features (for example, Lambda, S3 Event Notifications, EventBridge, AWS DevOps Agent).",
+              "sections": [
+                "eventbridge/event-buses-and-patterns",
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "s3/event-notifications",
+                "lambda/invocation-and-retries",
+                "lambda/execution-roles-and-resource-policies",
+                "systems-manager/run-command-and-remote-scripts",
+                "sqs/dead-letter-queues-and-redrive",
+                "sqs/visibility-retention-and-polling",
+                "devops-agent/basics",
+                "devops-agent/incident-investigations",
+                "reference-architectures/serverless-event-driven-application"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "name": "Security and Compliance",
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": "Implement and manage security and compliance tools and policies.",
+          "items": [
+            {
+              "id": "4.1.s1",
+              "kind": "skill",
+              "text": "Implement IAM features (for example, password policies, multi-factor authentication [MFA], roles, federated identity, resource policies, policy conditions).",
+              "sections": [
+                "iam/credentials-and-mfa",
+                "iam/design-details",
+                "iam/identities-roles-and-instance-profiles",
+                "iam/cross-account-roles-and-resource-policies",
+                "iam/external-id-and-mfa-conditions",
+                "iam/saml-and-oidc-federation",
+                "iam/policy-evaluation",
+                "reference-architectures/secure-multi-account-access"
+              ]
+            },
+            {
+              "id": "4.1.s2",
+              "kind": "skill",
+              "text": "Troubleshoot and audit access issues by using AWS tools (for example, CloudTrail, IAM Access Analyzer, IAM policy simulator).",
+              "sections": [
+                "cloudtrail/event-history-and-event-types",
+                "iam/access-analyzer",
+                "iam/more-essentials",
+                "iam/policy-evaluation"
+              ]
+            },
+            {
+              "id": "4.1.s3",
+              "kind": "skill",
+              "text": "Implement multi-account strategies securely (for example, AWS Organizations, service control policies, IAM Identity Center).",
+              "sections": [
+                "organizations/accounts-ous-and-consolidated-billing",
+                "organizations/service-control-policies",
+                "iam-identity-center/identity-sources-permission-sets-and-sessions",
+                "iam/cross-account-roles-and-resource-policies",
+                "control-tower/landing-zone-and-shared-accounts",
+                "control-tower/account-factory-basics",
+                "reference-architectures/secure-multi-account-access"
+              ]
+            },
+            {
+              "id": "4.1.s4",
+              "kind": "skill",
+              "text": "Implement remediation based on the results of AWS Trusted Advisor security checks.",
+              "sections": [
+                "trusted-advisor/basics",
+                "trusted-advisor/checks-and-event-notifications"
+              ]
+            },
+            {
+              "id": "4.1.s5",
+              "kind": "skill",
+              "text": "Enforce compliance requirements and continuous monitoring (for example, Region and service selections, AWS Config conformance packs).",
+              "sections": [
+                "config/recorders-and-configuration-history",
+                "config/managed-custom-and-proactive-rules",
+                "config/automation-remediation-and-retries",
+                "organizations/service-control-policies",
+                "control-tower/basics",
+                "config/conformance-packs",
+                "reference-architectures/secure-multi-account-access"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Implement strategies to protect data and infrastructure.",
+          "items": [
+            {
+              "id": "4.2.s1",
+              "kind": "skill",
+              "text": "Implement and enforce a data classification scheme.",
+              "sections": [
+                "macie/sensitive-data-discovery-and-jobs",
+                "iam/rbac-and-abac"
+              ]
+            },
+            {
+              "id": "4.2.s2",
+              "kind": "skill",
+              "text": "Implement, configure, and troubleshoot encryption at rest (for example, AWS KMS).",
+              "sections": [
+                "kms/envelope-encryption-and-context",
+                "kms/key-policies-and-grants",
+                "kms/key-disablement-and-deletion",
+                "kms/key-rotation",
+                "s3/encryption-and-bucket-keys",
+                "ebs/encryption-and-regional-copies",
+                "rds/encryption-authentication-and-maintenance"
+              ]
+            },
+            {
+              "id": "4.2.s3",
+              "kind": "skill",
+              "text": "Implement, configure, and troubleshoot encryption in transit (for example, AWS Certificate Manager [ACM]).",
+              "sections": [
+                "acm/public-certificates-and-domain-validation",
+                "acm/renewal-imports-and-exports",
+                "cloudfront/tls-and-field-level-encryption",
+                "elastic-load-balancing/alb-authentication-and-certificates",
+                "ses/transport-security"
+              ]
+            },
+            {
+              "id": "4.2.s4",
+              "kind": "skill",
+              "text": "Securely store secrets by using AWS services.",
+              "sections": [
+                "secrets-manager/secret-versions-and-runtime-access",
+                "secrets-manager/managed-and-lambda-rotation",
+                "systems-manager/securestring-encryption",
+                "systems-manager/parameter-store-tiers-and-policies",
+                "cloudformation/dynamic-references",
+                "reference-architectures/container-microservices"
+              ]
+            },
+            {
+              "id": "4.2.s5",
+              "kind": "skill",
+              "text": "Configure reports and remediate findings from AWS services (for example, AWS Security Hub, Amazon GuardDuty, AWS Config, Amazon Inspector, AWS Security Agent).",
+              "sections": [
+                "security-hub/findings-standards-and-config-dependency",
+                "security-hub/automation-rules-and-custom-actions",
+                "guardduty/data-sources-and-threat-findings",
+                "inspector/ec2-ecr-and-lambda-scanning",
+                "inspector/ami-scanning-and-finding-prioritization",
+                "config/automation-remediation-and-retries",
+                "eventbridge/event-buses-and-patterns",
+                "security-agent/basics",
+                "security-agent/reviews-and-penetration-tests"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "name": "Networking and Content Delivery",
+      "tasks": [
+        {
+          "id": "5.1",
+          "title": "Implement and optimize networking features and connectivity.",
+          "items": [
+            {
+              "id": "5.1.s1",
+              "kind": "skill",
+              "text": "Configure a VPC (for example, subnets, route tables, network ACLs, security groups, NAT gateways, internet gateway, egress-only internet gateway).",
+              "sections": [
+                "vpc/subnets-and-gateways",
+                "vpc/ip-addressing-and-nat-instances",
+                "vpc/route-tables-and-peering",
+                "vpc/security-groups-and-network-acls",
+                "reference-architectures/three-tier-web-application"
+              ]
+            },
+            {
+              "id": "5.1.s2",
+              "kind": "skill",
+              "text": "Configure private networking connectivity (for example, VPC endpoints, AWS PrivateLink, VPC peering).",
+              "sections": [
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "privatelink/interface-endpoints-and-private-access",
+                "vpc/route-tables-and-peering",
+                "reference-architectures/hybrid-network-hub"
+              ]
+            },
+            {
+              "id": "5.1.s3",
+              "kind": "skill",
+              "text": "Audit AWS network protection services (for example, Route 53 Resolver DNS Firewall, AWS WAF, AWS Shield, AWS Network Firewall) in a single account.",
+              "sections": [
+                "route53/resolver-dns-firewall",
+                "waf/web-acl-scope-and-rule-actions",
+                "waf/managed-and-rate-based-rules",
+                "shield/standard-and-advanced-protection",
+                "network-firewall/firewall-endpoints-and-routing",
+                "network-firewall/stateful-domain-and-suricata-rules"
+              ]
+            },
+            {
+              "id": "5.1.s4",
+              "kind": "skill",
+              "text": "Optimize the cost of network architectures.",
+              "sections": [
+                "billing-and-cost-management/data-transfer-costs",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/ip-addressing-and-nat-instances",
+                "privatelink/interface-endpoints-and-private-access",
+                "direct-connect/connections-lags-and-gateways"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Configure domains, DNS services, and content delivery.",
+          "items": [
+            {
+              "id": "5.2.s1",
+              "kind": "skill",
+              "text": "Configure DNS (for example, Route 53 Resolver).",
+              "sections": [
+                "route53/public-zone-delegation",
+                "route53/private-hosted-zones",
+                "route53/resolver-endpoints-and-rules",
+                "reference-architectures/hybrid-network-hub"
+              ]
+            },
+            {
+              "id": "5.2.s2",
+              "kind": "skill",
+              "text": "Implement Route 53 routing policies, configurations, and query logging.",
+              "sections": [
+                "route53/routing-policies",
+                "route53/alias-records-and-target-health",
+                "route53/dns-failover-and-testing",
+                "route53/public-dns-query-logging",
+                "route53/resolver-query-logging",
+                "reference-architectures/three-tier-web-application",
+                "reference-architectures/multi-region-warm-standby"
+              ]
+            },
+            {
+              "id": "5.2.s3",
+              "kind": "skill",
+              "text": "Configure content and service distribution (for example, CloudFront, AWS Global Accelerator).",
+              "sections": [
+                "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/origin-access-control",
+                "cloudfront/tls-and-field-level-encryption",
+                "cloudfront/origin-failover",
+                "global-accelerator/regional-endpoint-routing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "Troubleshoot network connectivity issues.",
+          "items": [
+            {
+              "id": "5.3.s1",
+              "kind": "skill",
+              "text": "Troubleshoot VPC configurations (for example, subnets, route tables, network ACLs, security groups, transit gateways, NAT gateways).",
+              "sections": [
+                "vpc/ip-addressing-and-nat-instances",
+                "vpc/route-tables-and-peering",
+                "vpc/security-groups-and-network-acls",
+                "vpc/network-access-and-reachability-analyzers",
+                "vpc/flow-logs",
+                "transit-gateway/attachments-route-tables-and-sharing",
+                "reference-architectures/hybrid-network-hub"
+              ]
+            },
+            {
+              "id": "5.3.s2",
+              "kind": "skill",
+              "text": "Collect and interpret networking logs to troubleshoot issues (for example, VPC flow logs, ELB access logs, AWS WAF web ACL logs, CloudFront logs, container logs).",
+              "sections": [
+                "vpc/flow-logs",
+                "elastic-load-balancing/error-metrics-and-access-logs",
+                "cloudwatch/container-insights",
+                "cloudwatch/logs-insights",
+                "athena/s3-log-queries-and-permissions",
+                "cloudfront/ttl-stale-content-and-invalidation",
+                "waf/web-acl-scope-and-rule-actions"
+              ]
+            },
+            {
+              "id": "5.3.s3",
+              "kind": "skill",
+              "text": "Identify and remediate CloudFront caching issues.",
+              "sections": [
+                "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/ttl-stale-content-and-invalidation"
+              ]
+            },
+            {
+              "id": "5.3.s4",
+              "kind": "skill",
+              "text": "Identify and troubleshoot hybrid connectivity issues and private connectivity issues.",
+              "sections": [
+                "direct-connect/design-details",
+                "site-to-site-vpn/tunnels-connectivity-and-bandwidth",
+                "site-to-site-vpn/design-details",
+                "privatelink/interface-endpoints-and-private-access",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/route-tables-and-peering",
+                "route53/resolver-endpoints-and-rules",
+                "transit-gateway/attachments-route-tables-and-sharing",
+                "client-vpn/remote-user-connectivity",
+                "direct-connect/connections-lags-and-gateways",
+                "reference-architectures/hybrid-network-hub"
+              ]
+            },
+            {
+              "id": "5.3.s5",
+              "kind": "skill",
+              "text": "Configure and analyze CloudWatch network monitoring services.",
+              "sections": [
+                "cloudwatch/network-monitoring"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    "AWS Management Console",
+    "AWS CLI",
+    "Infrastructure as code (IaC)",
+    "AWS Well-Architected Framework",
+    "Networking concepts (DNS, TCP, IP, firewalls)",
+    "High availability",
+    "Disaster recovery",
+    "Incident remediation"
+  ],
+  "services": [
+    {
+      "category": "Analytics",
+      "services": [
+        {
+          "name": "Amazon Athena",
+          "unit": "athena"
+        },
+        {
+          "name": "Amazon Data Firehose",
+          "unit": "firehose"
+        }
+      ]
+    },
+    {
+      "category": "Application Integration",
+      "services": [
+        {
+          "name": "Amazon EventBridge",
+          "unit": "eventbridge"
+        },
+        {
+          "name": "Amazon SNS",
+          "unit": "sns"
+        },
+        {
+          "name": "Amazon SQS",
+          "unit": "sqs"
+        },
+        {
+          "name": "AWS Step Functions",
+          "unit": "step-functions"
+        }
+      ]
+    },
+    {
+      "category": "Business Applications",
+      "services": [
+        {
+          "name": "Amazon SES",
+          "unit": "ses"
+        }
+      ]
+    },
+    {
+      "category": "Cloud Financial Management",
+      "services": [
+        {
+          "name": "AWS Cost and Usage Reports",
+          "sections": [
+            "billing-and-cost-management/cost-and-usage-reports"
+          ]
+        },
+        {
+          "name": "AWS Cost Explorer",
+          "sections": [
+            "billing-and-cost-management/cost-explorer"
+          ]
+        },
+        {
+          "name": "Savings Plans",
+          "sections": [
+            "ec2/purchasing-options"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Compute",
+      "services": [
+        {
+          "name": "Amazon EC2",
+          "unit": "ec2"
+        },
+        {
+          "name": "Amazon EC2 Image Builder",
+          "unit": "ec2-image-builder"
+        },
+        {
+          "name": "AWS Lambda",
+          "unit": "lambda"
+        }
+      ]
+    },
+    {
+      "category": "Containers",
+      "services": [
+        {
+          "name": "Amazon ECR",
+          "unit": "ecr"
+        },
+        {
+          "name": "Amazon ECS",
+          "unit": "ecs"
+        },
+        {
+          "name": "Amazon EKS",
+          "unit": "eks"
+        }
+      ]
+    },
+    {
+      "category": "Database",
+      "services": [
+        {
+          "name": "Amazon Aurora",
+          "unit": "aurora"
+        },
+        {
+          "name": "Amazon Aurora Serverless v2",
+          "sections": [
+            "aurora/serverless-v2-capacity-and-promotion"
+          ]
+        },
+        {
+          "name": "Amazon DynamoDB",
+          "unit": "dynamodb"
+        },
+        {
+          "name": "Amazon DynamoDB Accelerator (DAX)",
+          "sections": [
+            "dynamodb/dax-read-caching"
+          ]
+        },
+        {
+          "name": "Amazon ElastiCache",
+          "unit": "elasticache"
+        },
+        {
+          "name": "Amazon RDS",
+          "unit": "rds"
+        },
+        {
+          "name": "Amazon RDS Proxy",
+          "sections": [
+            "rds/proxy-connection-pooling"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Developer Tools",
+      "services": [
+        {
+          "name": "AWS X-Ray",
+          "unit": "xray"
+        },
+        {
+          "name": "Kiro",
+          "unit": "kiro"
+        }
+      ]
+    },
+    {
+      "category": "Machine Learning and Artificial Intelligence",
+      "services": [
+        {
+          "name": "Amazon Bedrock",
+          "unit": "bedrock"
+        }
+      ]
+    },
+    {
+      "category": "Management and Governance",
+      "services": [
+        {
+          "name": "AWS Auto Scaling",
+          "unit": "application-auto-scaling"
+        },
+        {
+          "name": "AWS CDK",
+          "unit": "cdk"
+        },
+        {
+          "name": "AWS CloudFormation",
+          "unit": "cloudformation"
+        },
+        {
+          "name": "AWS CloudTrail",
+          "unit": "cloudtrail"
+        },
+        {
+          "name": "Amazon CloudWatch",
+          "unit": "cloudwatch"
+        },
+        {
+          "name": "AWS Compute Optimizer",
+          "unit": "compute-optimizer"
+        },
+        {
+          "name": "AWS Config",
+          "unit": "config"
+        },
+        {
+          "name": "AWS Control Tower",
+          "unit": "control-tower"
+        },
+        {
+          "name": "AWS DevOps Agent",
+          "unit": "devops-agent"
+        },
+        {
+          "name": "AWS Health Dashboard",
+          "unit": "health"
+        },
+        {
+          "name": "Amazon Managed Grafana",
+          "unit": "managed-grafana"
+        },
+        {
+          "name": "AWS Managed Service for Prometheus",
+          "unit": "managed-prometheus"
+        },
+        {
+          "name": "AWS Organizations",
+          "unit": "organizations"
+        },
+        {
+          "name": "AWS Resource Access Manager (AWS RAM)",
+          "unit": "resource-access-manager"
+        },
+        {
+          "name": "AWS Service Catalog",
+          "unit": "service-catalog"
+        },
+        {
+          "name": "Service control policies (SCPs)",
+          "sections": [
+            "organizations/service-control-policies"
+          ]
+        },
+        {
+          "name": "AWS Systems Manager",
+          "unit": "systems-manager"
+        },
+        {
+          "name": "AWS Trusted Advisor",
+          "unit": "trusted-advisor"
+        },
+        {
+          "name": "Amazon VPC IP Address Manager (IPAM)",
+          "sections": [
+            "vpc/ip-addressing-and-nat-instances"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Migration and Transfer",
+      "services": [
+        {
+          "name": "AWS DataSync",
+          "unit": "datasync"
+        }
+      ]
+    },
+    {
+      "category": "Network and Content Delivery",
+      "services": [
+        {
+          "name": "Amazon Application Recovery Controller",
+          "unit": "application-recovery-controller"
+        },
+        {
+          "name": "AWS Client VPN",
+          "unit": "client-vpn"
+        },
+        {
+          "name": "Amazon CloudFront",
+          "unit": "cloudfront"
+        },
+        {
+          "name": "Elastic IP addresses",
+          "sections": [
+            "ec2/ip-addresses-and-network-interfaces"
+          ]
+        },
+        {
+          "name": "AWS Global Accelerator",
+          "unit": "global-accelerator"
+        },
+        {
+          "name": "AWS PrivateLink",
+          "unit": "privatelink"
+        },
+        {
+          "name": "Amazon Route 53",
+          "unit": "route53"
+        },
+        {
+          "name": "Amazon Route 53 Resolver DNS Firewall",
+          "sections": [
+            "route53/resolver-dns-firewall"
+          ]
+        },
+        {
+          "name": "AWS Site-to-Site VPN",
+          "unit": "site-to-site-vpn"
+        },
+        {
+          "name": "AWS Transit Gateway",
+          "unit": "transit-gateway"
+        },
+        {
+          "name": "Amazon VPC",
+          "unit": "vpc"
+        },
+        {
+          "name": "VPC endpoints",
+          "sections": [
+            "vpc/gateway-endpoints-and-endpoint-policies",
+            "privatelink/interface-endpoints-and-private-access"
+          ]
+        },
+        {
+          "name": "VPC Flow Logs",
+          "sections": [
+            "vpc/flow-logs"
+          ]
+        },
+        {
+          "name": "VPC peering",
+          "sections": [
+            "vpc/route-tables-and-peering"
+          ]
+        },
+        {
+          "name": "VPC Reachability Analyzer",
+          "sections": [
+            "vpc/network-access-and-reachability-analyzers"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Security, Identity, and Compliance",
+      "services": [
+        {
+          "name": "AWS Certificate Manager (ACM)",
+          "unit": "acm"
+        },
+        {
+          "name": "Amazon EC2 security groups",
+          "sections": [
+            "vpc/security-basics",
+            "vpc/security-groups-and-network-acls",
+            "vpc/more-essentials"
+          ]
+        },
+        {
+          "name": "Egress-only internet gateways",
+          "sections": [
+            "vpc/route-tables-and-peering"
+          ]
+        },
+        {
+          "name": "Elastic Load Balancing (ELB)",
+          "unit": "elastic-load-balancing"
+        },
+        {
+          "name": "Amazon GuardDuty",
+          "unit": "guardduty"
+        },
+        {
+          "name": "AWS IAM Access Analyzer",
+          "sections": [
+            "iam/access-analyzer"
+          ]
+        },
+        {
+          "name": "AWS IAM Identity Center",
+          "unit": "iam-identity-center"
+        },
+        {
+          "name": "IAM",
+          "unit": "iam"
+        },
+        {
+          "name": "Amazon Inspector",
+          "unit": "inspector"
+        },
+        {
+          "name": "Internet gateways",
+          "sections": [
+            "vpc/subnets-and-gateways",
+            "vpc/route-tables-and-peering"
+          ]
+        },
+        {
+          "name": "AWS KMS",
+          "unit": "kms"
+        },
+        {
+          "name": "Amazon Macie",
+          "unit": "macie"
+        },
+        {
+          "name": "AWS Network Firewall",
+          "unit": "network-firewall"
+        },
+        {
+          "name": "NAT gateways",
+          "sections": [
+            "vpc/subnets-and-gateways",
+            "vpc/ip-addressing-and-nat-instances",
+            "vpc/route-tables-and-peering"
+          ]
+        },
+        {
+          "name": "Network ACLs",
+          "sections": [
+            "vpc/security-basics",
+            "vpc/security-groups-and-network-acls",
+            "vpc/more-essentials"
+          ]
+        },
+        {
+          "name": "AWS Secrets Manager",
+          "unit": "secrets-manager"
+        },
+        {
+          "name": "AWS Security Agent",
+          "unit": "security-agent"
+        },
+        {
+          "name": "AWS Security Hub",
+          "unit": "security-hub"
+        },
+        {
+          "name": "AWS Shield",
+          "unit": "shield"
+        },
+        {
+          "name": "AWS WAF",
+          "unit": "waf"
+        }
+      ]
+    },
+    {
+      "category": "Storage",
+      "services": [
+        {
+          "name": "AWS Backup",
+          "unit": "backup"
+        },
+        {
+          "name": "Amazon EBS",
+          "unit": "ebs"
+        },
+        {
+          "name": "Amazon EFS",
+          "unit": "efs"
+        },
+        {
+          "name": "Amazon FSx",
+          "sections": [
+            "fsx-for-windows/smb-directory-integration-and-availability",
+            "fsx-for-lustre/parallel-storage-and-s3-integration",
+            "fsx-for-netapp-ontap/multiprotocol-storage-and-availability",
+            "fsx-for-openzfs/nfs-snapshots-and-clones"
+          ]
+        },
+        {
+          "name": "Amazon S3",
+          "unit": "s3"
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "unit": "storage-gateway"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Highly available web tier with health checks and scaling",
+      "items": [
+        "2.1.s1",
+        "2.1.s2",
+        "2.2.s1",
+        "2.2.s2",
+        "5.1.s1",
+        "5.2.s2"
+      ],
+      "section": "reference-architectures/three-tier-web-application"
+    },
+    {
+      "title": "Serverless request tracing and failed event recovery",
+      "items": [
+        "1.1.s1",
+        "1.1.s5",
+        "1.2.s2",
+        "3.2.s2"
+      ],
+      "section": "reference-architectures/serverless-event-driven-application"
+    },
+    {
+      "title": "Container services that scale and recover",
+      "items": [
+        "2.1.s1",
+        "2.2.s2",
+        "3.1.s3",
+        "3.1.s5",
+        "4.2.s4"
+      ],
+      "section": "reference-architectures/container-microservices"
+    },
+    {
+      "title": "Recovery in another Region from a warm standby",
+      "items": [
+        "2.2.s1",
+        "2.3.s1",
+        "2.3.s2",
+        "2.3.s4",
+        "5.2.s2"
+      ],
+      "section": "reference-architectures/multi-region-warm-standby"
+    },
+    {
+      "title": "Workforce and application access across accounts",
+      "items": [
+        "4.1.s1",
+        "4.1.s3",
+        "4.1.s5"
+      ],
+      "section": "reference-architectures/secure-multi-account-access"
+    },
+    {
+      "title": "Hybrid routing and DNS between on premises and VPCs",
+      "items": [
+        "5.1.s2",
+        "5.2.s1",
+        "5.3.s1",
+        "5.3.s4"
+      ],
+      "section": "reference-architectures/hybrid-network-hub"
+    }
+  ]
+}
