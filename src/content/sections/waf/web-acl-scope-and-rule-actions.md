@@ -99,6 +99,9 @@ facts:
   - id: later-rule-labels
     text: "A matching AWS WAF rule can attach labels that later rules in the same web ACL evaluation inspect; those labels are available only if evaluation continues and do not persist after evaluation ends."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-label-overview.html
+  - id: log-terminating-fields
+    text: "In AWS WAF web ACL logs, terminatingRuleId identifies the rule or Default_Action that stopped evaluation, and action records the final decision such as ALLOW or BLOCK."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html#logging-fields
 cards:
   - id: waf-001
     q: Which resource types can AWS WAF protect with a web ACL?
@@ -204,6 +207,10 @@ cards:
     q: "An AWS WAF Count rule labels suspicious requests so another rule can block them. Where must the label match rule run?"
     a: "Later in the same web ACL evaluation. Labels become available after the first rule runs, and evaluation must continue for the later rule to inspect them."
     facts: [later-rule-labels, count]
+  - id: waf-041
+    q: "A valid request was rejected by an AWS WAF web ACL, and the team must identify which rule stopped it. Which web ACL log fields show the deciding rule and final decision?"
+    a: "Check `terminatingRuleId` for the rule (or `Default_Action`) that ended evaluation and `action` for the final decision such as `BLOCK`."
+    facts: [log-terminating-fields, log-destinations]
 diagrams:
   - id: waf-rule-evaluation
     title: Evaluation when no rule terminates
@@ -262,7 +269,7 @@ AWS WAF filters web requests using a web access control list (web ACL), also cal
 2. Match the scope: create CloudFront WAF resources in `us-east-1`, shown as Global (CloudFront). Regional resources need WAF resources in their own Region. Amplify also requires the Global CloudFront Region.
 3. WAF evaluates rules in ascending numeric priority. A terminating action ends evaluation immediately.
 4. If no rule terminates evaluation, WAF applies the configured default action. A matching rule can add labels for later rules in the same evaluation; use a non-terminating action such as Count when later rules need those labels.
-5. Test in staging and use Count with production traffic before enforcement. Enable logs in CloudWatch Logs, S3 or Data Firehose to inspect requests. WAF also publishes request metrics to CloudWatch under `AWS/WAFV2`.
+5. Test in staging and use Count with production traffic before enforcement. Enable logs in CloudWatch Logs, S3 or Data Firehose to inspect requests; check `terminatingRuleId` and `action` to see which rule stopped evaluation and what decision was applied. WAF also publishes request metrics to CloudWatch under `AWS/WAFV2`.
 
 | Action | Effect on evaluation |
 |---|---|
@@ -284,6 +291,7 @@ For an ALB origin behind CloudFront, an origin is the backend serving CloudFront
 - If the question says Count metrics miss requests accepted by an earlier Allow rule, think priority order, because Allow ends evaluation before Count can run.
 - If the question says protect CloudFront with a Regional ACL, think a global ACL created in `us-east-1`, because a Regional ACL has the wrong scope.
 - If the question says audit matching web requests centrally, think WAF logging, because logs can go to CloudWatch Logs, S3 or Firehose.
+- If the question says find which AWS WAF rule blocked a request, think `terminatingRuleId` and `action` in web ACL logs, because they record the rule that stopped evaluation and its final decision.
 - If the question says monitor allowed or blocked WAF request counts, think CloudWatch metrics (`AWS/WAFV2`), because WAF publishes request metrics to CloudWatch rather than CloudTrail.
 - If the question says rotate an origin validation secret, think both CloudFront and the ALB WAF rule, because the sent and accepted values must stay aligned.
 - If the question says reuse an earlier rule's classification, think labels and a later label match rule, because labels become available after the first rule evaluates.
@@ -298,6 +306,7 @@ For an ALB origin behind CloudFront, an origin is the backend serving CloudFront
 - Body inspection: 8 KB for ALB and AppSync; 16 KB by default for the listed configurable services.
 - Labels last only for the current web ACL evaluation.
 - WAF logs can go to CloudWatch Logs, S3 or Data Firehose; delivery is best effort and may drop records under throttling.
+- Web ACL log fields `terminatingRuleId` and `action` show which rule ended evaluation and the decision taken.
 - WAF publishes request metrics to CloudWatch (`AWS/WAFV2`), not CloudTrail.
 - Examples of inspectable parts: method, headers, cookies, URI path, query string, body. AND, OR and NOT combine statements.
 

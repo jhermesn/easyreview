@@ -62,6 +62,12 @@ facts:
   - id: root-credential-usage
     text: "GuardDuty can generate the finding `Policy:IAMUser/RootCredentialUsage` when an API request uses an AWS account root user sign-in credential."
     source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html#policy-iam-rootcredentialusage
+  - id: remediate-ec2-isolate
+    text: To contain a potentially compromised EC2 instance, AWS recommends moving it to a dedicated isolation security group and removing its other security groups, then investigating it.
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html
+  - id: remediate-credentials
+    text: For potentially compromised IAM credentials, find the affected user or role in the finding and remove the attacker's access, for example by rotating or deleting the access keys.
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_remediate.html
 cards:
   - id: guardduty-044
     q: "A security team investigates an API request made with AWS account root user sign-in credentials. Which Amazon GuardDuty finding type can identify this activity?"
@@ -105,6 +111,14 @@ cards:
     q: "A security team using Amazon GuardDuty needs related suspicious actions across resources to be assessed as a multi-stage attack. Which capability fits, and must it be enabled separately?"
     a: "Extended Threat Detection. It is enabled by default and correlates signals into attack sequence findings."
     facts: [extended-threat-detection]
+  - id: guardduty-046
+    q: "Amazon GuardDuty reports a potentially compromised EC2 instance. What containment step does AWS recommend?"
+    a: "Move the instance to a dedicated isolation security group and remove its other security groups, then investigate."
+    facts: [remediate-ec2-isolate]
+  - id: guardduty-047
+    q: "An Amazon GuardDuty finding shows that an IAM user's access keys are being used by an attacker. What should the operator do?"
+    a: "Rotate or delete the affected access keys to remove the attacker's access.\nFirst identify the user or role named in the finding."
+    facts: [remediate-credentials]
 revised:
   - date: 2026-11-23
     note: The GuardDuty cards now cover severity scores and standalone Malware Protection for S3.
@@ -135,6 +149,7 @@ GuardDuty findings report potential security issues in accounts, workloads, or d
 - If the question says no trail or VPC flow log delivery exists, think foundational detection still works, because GuardDuty receives independent streams.
 - If the question says scan new S3 objects for malware, think Malware Protection for S3, because S3 Protection focuses on data activity rather than object scanning.
 - If S3 malware scanning cannot access encrypted uploads, check the service role's EventBridge, S3, and KMS permissions.
+- If the question says a GuardDuty finding shows a compromised EC2 instance, think a dedicated isolation security group, because it contains the instance while you investigate.
 
 ### Remember
 

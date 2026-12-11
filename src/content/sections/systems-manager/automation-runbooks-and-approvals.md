@@ -98,6 +98,39 @@ facts:
   - id: remove-exposed-ssh-key
     text: "To revoke access through a Linux EC2 SSH key, delete its public-key entry from the instance authorized_keys file."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/replacing-key-pair.html
+  - id: custom-schema
+    text: Automation documents use schemaVersion 0.3, with parameters for inputs and mainSteps for actions.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-schemas-features.html#automation-doc-syntax-examples
+  - id: custom-format
+    text: Custom Automation runbooks can be authored as JSON or YAML.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html
+  - id: custom-outputs
+    text: A runbook step can expose named outputs for later steps to consume as inputs.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html
+  - id: custom-api-action
+    text: aws:executeAwsApi invokes most AWS API operations, but excludes operations with streaming inputs or outputs.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-action-executeAwsApi.html
+  - id: custom-script-action
+    text: aws:executeScript can contain Python or PowerShell code inside a runbook.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html
+  - id: custom-branch-action
+    text: aws:branch selects the next runbook step by testing parameter values or earlier step outputs.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-action-branch.html
+  - id: custom-console-start
+    text: The Systems Manager Automation console starts a selected runbook with supplied input parameters.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/running-simple-automations.html#simple-console
+  - id: custom-cli-start
+    text: The CLI start-automation-execution command starts a runbook with its parameters.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/running-simple-automations.html#simple-cli
+  - id: custom-sdk-start
+    text: SDK callers start runbooks with the StartAutomationExecution API.
+    source: https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_StartAutomationExecution.html
+  - id: custom-event-start
+    text: EventBridge can start Automation by targeting a runbook when a rule matches an event.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/running-automations-event-bridge.html
+  - id: custom-assume-role
+    text: A custom runbook's assumeRole field selects its execution role and can reference an input parameter.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-schemas-features.html#automation-doc-syntax-examples
 diagrams:
   - id: ssm-approval-flow
     title: An approval step gates later runbook actions
@@ -273,6 +306,18 @@ cards:
     q: "A Linux EC2 SSH key is exposed. After Systems Manager AWSSupport-ResetAccess generates a replacement key, what must responders do to revoke the old key?"
     a: "Delete the old public key from authorized_keys on the instance. Generating a replacement key does not by itself establish that the old key has been removed."
     facts: [automation-reset-access, remove-exposed-ssh-key]
+  - id: systems-manager-139
+    q: A custom Systems Manager Automation needs an AWS API call, embedded Python, and a conditional next step. Which actions fit?
+    a: Use aws:executeAwsApi, aws:executeScript, and aws:branch, respectively. Pass named outputs between steps.
+    facts: [custom-api-action, custom-script-action, custom-branch-action, custom-outputs]
+  - id: systems-manager-140
+    q: How should a custom Systems Manager Automation declare inputs, actions, and an AutomationAssumeRole parameter?
+    a: Use schemaVersion 0.3, parameters, and mainSteps. Reference AutomationAssumeRole from the top-level assumeRole field.
+    facts: [custom-schema, custom-assume-role]
+  - id: systems-manager-141
+    q: A Systems Manager Automation must run after an AWS event or from application code. How can each caller start it?
+    a: Target the runbook with an EventBridge rule; application code calls StartAutomationExecution. Operators can also use the console or CLI.
+    facts: [custom-event-start, custom-sdk-start, custom-console-start, custom-cli-start]
 ---
 Systems Manager Automation runs a runbook, an ordered set of maintenance or deployment actions. It can coordinate AWS resource operations and pause for a person to approve a step.
 
@@ -288,6 +333,9 @@ For lost Windows administrator access or Linux SSH keys, `AWSSupport-ResetAccess
 
 ### Exam cues
 
+- If the question says author a custom Systems Manager workflow, think JSON or YAML with schema `0.3`, `parameters`, and `mainSteps`, because Automation has its own document schema. Bind `AutomationAssumeRole` through `assumeRole` for role-based execution.
+- If the question says combine API calls, embedded code, node commands, and conditions, think `aws:executeAwsApi`, `aws:executeScript`, `aws:runCommand`, and `aws:branch`, because each action handles a different step. Named outputs carry results forward.
+- If the question says start a runbook after an event, think an EventBridge target, because a matching rule can initiate Automation. Manual callers use the console or CLI; SDK callers use `StartAutomationExecution`.
 - If the question says diagnose or repair Linux SSH access through a runbook, think `AWSSupport-TroubleshootSSH`, because it runs EC2Rescue for Linux.
 - If the question says change an EC2 instance type with a reusable workflow, think `AWS-ResizeInstance`, because the runbook performs that change.
 - If the question says publish the new golden AMI ID, think Automation followed by a Parameter Store update, because the AWS tutorial connects those steps with Lambda.

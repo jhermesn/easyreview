@@ -27,6 +27,15 @@ facts:
   - id: loa-cross-connect
     text: "After a dedicated connection request, AWS issues the LOA-CFA (Letter of Authorization and Connecting Facility Assignment). Your network provider needs it to request the cross connect in that Direct Connect location."
     source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html
+  - id: dx-physical-metrics
+    text: "Direct Connect physical layer issues (cross-connects, transceivers, fiber polarity) show up in ConnectionState (Up or Down), physical error counts and ConnectionLightLevelTx/Rx optical metrics in CloudWatch."
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Troubleshooting.html
+  - id: dx-vif-layer2
+    text: "When a Direct Connect physical connection is up but a virtual interface stays down, check 802.1Q VLAN tagging on the router subinterface and ARP reachability to the AWS peer IP."
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Troubleshooting.html
+  - id: dx-bgp-troubleshooting
+    text: "Direct Connect BGP sessions fail when ASN, peer IP, MD5 password or TCP port 179 firewall rules mismatch, or when advertised routes exceed the private VIF prefix limit (100 IPv4/IPv6 routes), putting BGP into Idle; monitor VirtualInterfaceBgpStatus and VirtualInterfaceBgpPrefixesAccepted in CloudWatch."
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Troubleshooting.html
 cards:
   - id: direct-connect-009
     q: A company needs a 200 Mbps Direct Connect link. Can it order a dedicated connection from AWS at that speed?
@@ -59,6 +68,14 @@ cards:
     a: "No. A LAG uses LACP to combine multiple Direct Connect connections at one location into a single logical connection."
     trap: true
     facts: [lag]
+  - id: direct-connect-023
+    q: "A Direct Connect link is down at the physical layer. Which CloudWatch metrics help verify link state and optical signal health?"
+    a: "Check `ConnectionState` (Up or Down), physical error metrics, and `ConnectionLightLevelTx` / `ConnectionLightLevelRx` optical power levels."
+    facts: [dx-physical-metrics]
+  - id: direct-connect-024
+    q: "A Direct Connect physical connection is up, but the virtual interface is down or its BGP session is stuck in Idle. What should you check?"
+    a: "Check 802.1Q VLAN tagging and ARP for the VIF, then verify BGP ASN, peer IPs, MD5 key, TCP port 179 and the 100-prefix limit on private VIFs using `VirtualInterfaceBgpStatus` and `VirtualInterfaceBgpPrefixesAccepted`."
+    facts: [dx-vif-layer2, dx-bgp-troubleshooting]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -72,6 +89,7 @@ Direct Connect choices come down to speed, who provisions the link, and how far 
 2. Bundle several connections at one location into a LAG for more bandwidth.
 3. Create virtual interfaces; attach a private or transit VIF to a Direct Connect gateway.
 4. Associate virtual private gateways or transit gateways in any Region with that Direct Connect gateway.
+5. Troubleshoot connectivity from Layer 1 upward: inspect `ConnectionState` and `ConnectionLightLevelTx`/`Rx` in CloudWatch for physical or cross-connect issues, verify 802.1Q VLAN tagging and ARP if the VIF is down, and check BGP ASN, peer IPs, MD5 key, TCP port 179, `VirtualInterfaceBgpStatus`, and `VirtualInterfaceBgpPrefixesAccepted` (100-route limit per IPv4/IPv6 family on private VIFs).
 
 | Need | Option |
 |---|---|
@@ -88,6 +106,7 @@ Budget for provisioned port time and data transfer out of AWS. Connection capaci
 - If the question says less than 1 Gbps, think hosted connection.
 - If the question says reach VPCs in several Regions over one Direct Connect, think Direct Connect gateway.
 - If the question says VPCs must talk to each other, a Direct Connect gateway is not the answer; think peering or Transit Gateway.
+- If the question says a Direct Connect link or BGP session is down, think `ConnectionState`, optical light levels, 802.1Q VLAN tagging and `VirtualInterfaceBgpStatus`, because troubleshooting isolates physical, Layer 2 and BGP layers.
 
 ### Remember
 
@@ -96,5 +115,6 @@ Budget for provisioned port time and data transfer out of AWS. Connection capaci
 - Port time remains billable while a provisioned connection is idle.
 - Direct Connect gateway: global, but no VPC-to-VPC routing.
 - Dedicated connection: AWS issues the LOA-CFA; the network provider uses it to order the cross connect.
+- CloudWatch metrics: `ConnectionState`, `ConnectionLightLevelTx`/`Rx`, `VirtualInterfaceBgpStatus` (`1` = Up, `0` = Down), `VirtualInterfaceBgpPrefixesAccepted`.
 
 > **Trap:** Some practice answers say a Direct Connect gateway gives transitive routing between attached VPCs. It doesn't: associations on the same gateway can't send traffic to each other.

@@ -91,7 +91,10 @@
                 "systems-manager/automation-runbooks-and-approvals",
                 "systems-manager/opscenter",
                 "xray/trace-analysis-and-retention",
-                "kiro/agentic-development"
+                "kiro/agentic-development",
+                "devops-agent/basics",
+                "devops-agent/incident-investigations",
+                "kiro/operations-with-mcp"
               ]
             },
             {
@@ -167,7 +170,8 @@
                 "fsx-for-lustre/parallel-storage-and-s3-integration",
                 "fsx-for-netapp-ontap/multiprotocol-storage-and-availability",
                 "fsx-for-openzfs/nfs-snapshots-and-clones",
-                "storage-gateway/file-gateways"
+                "storage-gateway/file-gateways",
+                "s3/s3-files"
               ]
             },
             {
@@ -279,7 +283,8 @@
                 "aurora/storage-replicas-and-auto-scaling",
                 "efs/regional-and-one-zone-file-systems",
                 "elasticache/engines-replicas-and-multi-az",
-                "reference-architectures/three-tier-web-application"
+                "reference-architectures/three-tier-web-application",
+                "application-recovery-controller/zonal-shift-and-autoshift"
               ]
             }
           ]
@@ -335,7 +340,8 @@
                 "disaster-recovery/availability-replication-and-backup",
                 "reference-architectures/multi-region-warm-standby",
                 "route53/dns-failover-and-testing",
-                "backup/restore-testing-and-audit-evidence"
+                "backup/restore-testing-and-audit-evidence",
+                "application-recovery-controller/zonal-shift-and-autoshift"
               ]
             }
           ]
@@ -400,7 +406,8 @@
               "text": "Provision and share resources across multiple Regions and accounts (for example, AWS Resource Access Manager [AWS RAM], CloudFormation StackSets).",
               "sections": [
                 "resource-access-manager/resource-sharing-and-invitations",
-                "ec2/ami-scope-and-sharing"
+                "ec2/ami-scope-and-sharing",
+                "cloudformation/stacksets-basics"
               ]
             },
             {
@@ -423,7 +430,8 @@
               "sections": [
                 "codecommit/repositories-and-git-access",
                 "codepipeline/stages-actions-and-triggers",
-                "service-catalog/products-portfolios-and-versions"
+                "service-catalog/products-portfolios-and-versions",
+                "configuration-management/terraform-operations"
               ]
             }
           ]
@@ -461,7 +469,9 @@
                 "lambda/execution-roles-and-resource-policies",
                 "systems-manager/run-command-and-remote-scripts",
                 "sqs/dead-letter-queues-and-redrive",
-                "sqs/visibility-retention-and-polling"
+                "sqs/visibility-retention-and-polling",
+                "devops-agent/basics",
+                "devops-agent/incident-investigations"
               ]
             }
           ]
@@ -532,7 +542,8 @@
                 "config/managed-custom-and-proactive-rules",
                 "config/automation-remediation-and-retries",
                 "organizations/service-control-policies",
-                "control-tower/basics"
+                "control-tower/basics",
+                "config/conformance-packs"
               ]
             }
           ]
@@ -599,7 +610,9 @@
                 "inspector/ec2-ecr-and-lambda-scanning",
                 "inspector/ami-scanning-and-finding-prioritization",
                 "config/automation-remediation-and-retries",
-                "eventbridge/event-buses-and-patterns"
+                "eventbridge/event-buses-and-patterns",
+                "security-agent/basics",
+                "security-agent/reviews-and-penetration-tests"
               ]
             }
           ]
@@ -684,7 +697,8 @@
                 "route53/routing-policies",
                 "route53/alias-records-and-target-health",
                 "route53/dns-failover-and-testing",
-                "route53/public-dns-query-logging"
+                "route53/public-dns-query-logging",
+                "route53/resolver-query-logging"
               ]
             },
             {
@@ -727,7 +741,9 @@
                 "elastic-load-balancing/error-metrics-and-access-logs",
                 "cloudwatch/container-insights",
                 "cloudwatch/logs-insights",
-                "athena/s3-log-queries-and-permissions"
+                "athena/s3-log-queries-and-permissions",
+                "cloudfront/ttl-stale-content-and-invalidation",
+                "waf/web-acl-scope-and-rule-actions"
               ]
             },
             {
@@ -752,14 +768,17 @@
                 "vpc/route-tables-and-peering",
                 "route53/resolver-endpoints-and-rules",
                 "transit-gateway/attachments-route-tables-and-sharing",
-                "client-vpn/remote-user-connectivity"
+                "client-vpn/remote-user-connectivity",
+                "direct-connect/connections-lags-and-gateways"
               ]
             },
             {
               "id": "5.3.s5",
               "kind": "skill",
               "text": "Configure and analyze CloudWatch network monitoring services.",
-              "sections": []
+              "sections": [
+                "cloudwatch/network-monitoring"
+              ]
             }
           ]
         }
@@ -975,7 +994,7 @@
         },
         {
           "name": "AWS DevOps Agent",
-          "sections": []
+          "unit": "devops-agent"
         },
         {
           "name": "AWS Health Dashboard",
@@ -1037,7 +1056,7 @@
       "services": [
         {
           "name": "Amazon Application Recovery Controller",
-          "sections": []
+          "unit": "application-recovery-controller"
         },
         {
           "name": "AWS Client VPN",
@@ -1198,7 +1217,7 @@
         },
         {
           "name": "AWS Security Agent",
-          "sections": []
+          "unit": "security-agent"
         },
         {
           "name": "AWS Security Hub",

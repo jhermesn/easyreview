@@ -76,6 +76,12 @@ facts:
   - id: cache-size-limit
     text: "CloudFront caches response bodies up to 50 GB."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorS3Origin.html#ResponseS3MaxFileSize
+  - id: logs-standard-realtime
+    text: "CloudFront offers standard access logs for post-hoc analysis and real-time logs delivered within seconds to Kinesis Data Streams for immediate monitoring."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html
+  - id: logs-edge-result-type
+    text: "In CloudFront access logs, x-edge-result-type classifies each response as Hit (from cache), Miss (fetched from origin), RefreshHit (revalidated expired cache), or Error (4xx, 5xx, or viewer disconnect)."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
 cards:
   - id: cloudfront-004
     q: How long does CloudFront cache an object with neither Cache-Control nor Expires in the origin response?
@@ -141,6 +147,14 @@ cards:
     q: "How can CloudFront cache an S3 object larger than 50 GB?"
     a: "Request it in ranges no larger than 50 GB; CloudFront can cache each part."
     facts: [cache-size-limit, cache-range-large]
+  - id: cloudfront-078
+    q: "A team sees frequent origin traffic and 5xx failures behind CloudFront and wants to inspect whether requests were served from cache, revalidated, or failed. Which CloudFront log field and values show this?"
+    a: "Inspect `x-edge-result-type` in CloudFront standard or real-time logs: **Hit** (cached), **Miss** (origin fetch), **RefreshHit** (expired object revalidated), and **Error** (4xx/5xx or client disconnect)."
+    facts: [logs-edge-result-type, logs-standard-realtime]
+  - id: cloudfront-079
+    q: "An operations team needs CloudFront request logs within seconds to troubleshoot a live caching issue rather than waiting for standard log delivery. Which CloudFront logging option fits?"
+    a: "Enable CloudFront real-time logs, which deliver request records within seconds, and inspect `x-edge-result-type` for Hit, Miss, RefreshHit or Error."
+    facts: [logs-standard-realtime, logs-edge-result-type]
 ---
 CloudFront expiration settings control when a stored response needs another origin check. Time to live (TTL) is its freshness duration. A stale object has passed that duration but may still be usable during a refresh or an origin failure.
 
@@ -151,6 +165,7 @@ CloudFront expiration settings control when a stored response needs another orig
 3. After expiry, CloudFront can check with the origin. `304 Not Modified` means the cached version is still current; `200 OK` supplies a new version. CloudFront can also evict, or remove, an infrequently used object before expiry to free space.
 4. Origin stale directives allow continued delivery from an expired copy. Background refresh uses `stale-while-revalidate`; origin failure uses `stale-if-error`. Each has a duration limit and remains bounded by maximum TTL.
 5. To replace a file before expiry, invalidate its CloudFront path or publish a versioned file name, a new name for a new revision. Invalidation removes edge copies; versioned names also avoid selecting old browser or proxy copies.
+6. To diagnose caching behavior and origin errors, enable standard access logs or real-time logs (delivered within seconds to Kinesis Data Streams). Check `x-edge-result-type` to see whether CloudFront returned `Hit` (from cache), `Miss` (fetched from origin), `RefreshHit` (revalidated an expired object), or `Error` (4xx, 5xx, or viewer disconnect).
 
 | Origin instruction | CloudFront effect |
 |---|---|
@@ -166,6 +181,7 @@ CloudFront expiration settings control when a stored response needs another orig
 - If the question says users see old assets after an invalidation, think versioned file names, because browser and proxy caches are outside that invalidation.
 - If the question says serve content during origin failure, think `stale-if-error`, because an expired cached copy can satisfy the request within its limits.
 - If the question says different browser and CloudFront freshness durations, think `max-age` plus `s-maxage`, because the origin can set them separately.
+- If the question says diagnose CloudFront cache hits, revalidations or origin errors, think `x-edge-result-type` in standard or real-time logs, because it classifies each response as `Hit`, `Miss`, `RefreshHit` or `Error`.
 
 ### Remember
 
@@ -173,5 +189,6 @@ CloudFront expiration settings control when a stored response needs another orig
 - Without a cache policy, the initial default TTL is 24 hours; it is configurable.
 - Minimum, default and maximum TTLs all set to 0 disable caching.
 - Invalidation paths support `*`. Versioned names avoid invalidation charges.
+- CloudFront `x-edge-result-type` values: `Hit`, `Miss`, `RefreshHit`, `Error`.
 
 > **Trap:** A minimum TTL above 0 overrides origin `private`, `no-cache` and `no-store` for that minimum. Set minimum TTL to 0 to respect those directives.

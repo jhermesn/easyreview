@@ -61,6 +61,9 @@ facts:
   - id: encryption-reset-finding
     text: "Macie's S3BucketEncryptionDisabled finding reports that bucket default encryption was reset to S3's baseline SSE-S3 encryption, which still encrypts new objects with an S3 managed key."
     source: https://docs.aws.amazon.com/macie/latest/user/findings-types.html#findings-policy-types
+  - id: bucket-sensitivity-score
+    text: "With automated sensitive data discovery, Macie gives each monitored S3 bucket a sensitivity score from 1 to 100 and a matching label, and an administrator can override the calculated score."
+    source: https://docs.aws.amazon.com/macie/latest/user/sensitivity-scoring.html
 cards:
   - id: macie-001
     q: Which AWS service discovers personally identifiable information in S3 objects and reports bucket security issues?
@@ -131,6 +134,10 @@ cards:
     a: "No. The bucket reverted to baseline SSE-S3 encryption, so new objects remain encrypted with an S3 managed key."
     trap: true
     facts: [encryption-reset-finding]
+  - id: macie-025
+    q: "An Amazon Macie administrator wants a quick ranking of which S3 buckets hold the most sensitive data. What does automated sensitive data discovery provide for each bucket?"
+    a: "A sensitivity score from 1 to 100 with a matching label.\nThe administrator can override the calculated score when needed."
+    facts: [bucket-sensitivity-score]
 ---
 
 Amazon Macie discovers sensitive content in S3 general purpose buckets and monitors bucket security settings. Personally identifiable information (PII) means data that can identify a person. Macie separates risks in access settings from sensitive content found inside objects.
@@ -169,6 +176,7 @@ Sensitive data findings distinguish credentials, financial information, personal
 - Jobs run once, daily, weekly, or monthly.
 - After the initial run, periodic jobs examine newly created or changed objects.
 - Allow lists suppress matching text even when a data identifier matches it.
+- Automated discovery gives each bucket a sensitivity score from 1 to 100; an administrator can override it.
 - S3BucketEncryptionDisabled means a reset to SSE-S3, not unencrypted new uploads.
 - Macie skips objects with unsupported storage classes (such as S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive) or unsupported file formats and missing filename extensions.
 
