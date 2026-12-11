@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER vpc/operations-in-depth-2"
+title: "Flow log gaps and connection tracking"
 level: professional
 order: 110
 facts:
@@ -60,18 +60,33 @@ cards:
     trap: true
     facts: [sg-untracked-rule-change]
 ---
-PLACEHOLDER first paragraph.
+Some VPC traffic never shows up in Flow Logs, and a few security group behaviors surprise teams during incidents. This section covers the blind spots of flow logging, which interfaces Traffic Mirroring accepts, and how connection tracking decides whether a rule change takes effect at once. A useful model: flow logs show most traffic, not all of it, so a missing record is not proof that nothing happened.
 
 ### How it works
 
-PLACEHOLDER
+1. Flow Logs skip several kinds of traffic. These include traffic to the Amazon DNS server, instance metadata at 169.254.169.254, Amazon Time Sync at 169.254.169.123, DHCP, Windows license activation, and the reserved default VPC router address. Traffic to a custom DNS server is logged.
+2. Flow Logs also skip traffic between the network interfaces of a VPC endpoint and a Network Load Balancer.
+3. Traffic Mirroring copies packets from a source interface. Flow Logs omit the mirror source traffic but record the mirrored traffic at the mirror target. Among requester-managed network interfaces, only those created by Amazon RDS or Amazon ElastiCache can be mirror sources.
+4. Security group rules are managed through the EC2 operations `AuthorizeSecurityGroupIngress` (add inbound rules) and `RevokeSecurityGroupIngress` (remove them).
+5. A flow that has no connection tracking stops at once when a rule change removes its permission. Tracked traffic can continue until its connection expires. For public Application Load Balancers, rules that allow untracked connections help avoid exhausting the connection tracking table during high-volume traffic.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says flow logs show no records between a PrivateLink endpoint and a Network Load Balancer, think a documented exclusion, because that traffic is not logged.
+- If the question says which requester-managed interfaces can be mirrored, think RDS or ElastiCache, because only those are supported.
+- If the question says where mirrored traffic appears in flow logs, think the mirror target, because the source side is omitted.
+- If the question says logs are missing router address or Amazon DNS traffic, think excluded traffic, but a custom DNS server is logged.
+- If the question says add or remove inbound security group rules by API, think the Authorize and Revoke ingress operations.
+- If the question says a public Application Load Balancer risks connection tracking exhaustion, think security group rules that allow untracked connections.
+- If the question says a removed rule must cut a connection right away, think an untracked flow, because it stops immediately.
 
 ### Remember
 
-PLACEHOLDER
+- Not logged: Amazon DNS server, 169.254.169.254, 169.254.169.123, DHCP, Windows license activation, default VPC router address.
+- Custom DNS server traffic is logged.
+- Endpoint to Network Load Balancer interface traffic is not logged.
+- Mirrored traffic is recorded at the target, not the source.
+- Requester-managed mirror sources: RDS or ElastiCache only.
+- Untracked flows end immediately on rule removal. Tracked flows can last until expiry.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** An empty flow log search does not prove no traffic flowed. Check the exclusions first, and do not assume that removing a security group rule always ends an open connection, because tracked connections can outlast the change.

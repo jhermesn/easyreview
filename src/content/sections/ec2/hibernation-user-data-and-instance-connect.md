@@ -205,12 +205,7 @@ Three EC2 features that change how an instance starts and how you reach it: hibe
 - If the question says an exposed SSH key was deleted from EC2, think existing access remains, because deleting the key pair leaves the instance's public key in place.
 - If the question says Instance Connect Endpoint access fails, think outbound endpoint rules and inbound instance rules, because both security groups must allow management traffic.
 - If the question says require IMDSv2 without disrupting older applications, think `MetadataNoToken`, because it shows remaining IMDSv1 calls.
-- If the question says an Instance Connect Endpoint in every Availability Zone of one VPC, think one endpoint for the VPC, because the per-VPC quota cannot be increased.
-- If the question says a Linux EC2 private key is lost, think a temporary instance and the EBS root volume, because a new public key can be added to authorized_keys.
 - If the question says code on an EC2 instance lost its role credentials after IMDS was turned off, think instance metadata, because the SDKs and CLI read role credentials from it.
-- If the question says only trusted Linux users should reach EC2 instance metadata, think iptables owner rules, because they match the user running a process.
-- If the question says verify an EC2 SSH host, think compare its displayed fingerprint with the instance fingerprint, because a mismatch can indicate an impostor.
-- If the question says reset a Windows EC2 password with EC2Launch v2, think verify the agent and use a temporary instance to delete .run-once, because once tasks run again after the root volume is restored.
 - If the question says an EC2 application needs its own addresses, think instance metadata, because it exposes local and assigned public IPv4 addresses.
 - If the question says long warm-up time and instances stopped on a schedule, think hibernation.
 - If the question says install software at launch, think user data; for fixed, slow installs, bake them into a golden AMI.
@@ -222,7 +217,6 @@ Three EC2 features that change how an instance starts and how you reach it: hibe
 - Hibernation: enable at launch, encrypted EBS root, Linux RAM under 150 GiB.
 - User data: 16 KB; Linux scripts run as root, first boot only by default, with repeated execution configurable.
 - Instance Connect key lives 60 seconds in instance metadata.
-- One EC2 Instance Connect Endpoint per VPC; the quota is not adjustable.
 - Metadata defaults can require IMDSv2; launch settings take precedence over account and AMI defaults.
 
 > **Trap:** Hibernation can't be added to a running instance that was launched without it. It must be enabled at launch.

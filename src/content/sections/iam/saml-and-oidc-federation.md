@@ -198,7 +198,6 @@ Federation lets an identity provider, the system that authenticates a person or 
 - If the question says external CI needs access without stored AWS keys, think OIDC role federation, because its token can be exchanged for temporary credentials.
 - If the question says workforce authentication already produces SAML assertions, think SAML role federation, because AWS can use that identity evidence without a separate IAM user for each person.
 - If the question says mobile or web users include guests who need limited AWS access, think Cognito identity pool, because it supplies role-controlled temporary AWS credentials.
-- If the question says SAML signature validation fails after an IdP certificate rotation, think updating the IAM SAML provider metadata document, because IAM validates assertions against the stored certificate.
 
 ### Remember
 

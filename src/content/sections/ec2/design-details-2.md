@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ec2/design-details-2"
+title: Launch defaults and AMI snapshots
 level: associate
 order: 120
 facts:
@@ -27,18 +27,24 @@ cards:
     a: A default subnet in the Region's default VPC.
     facts: [default-subnet]
 ---
-PLACEHOLDER first paragraph.
+EC2 applies default behaviors when you launch an instance or create an EBS-backed Amazon Machine Image (AMI). Knowing which subnet AWS picks, how Linux user data scripts run, and which volumes are captured in an AMI prevents configuration and backup surprises.
 
 ### How it works
 
-PLACEHOLDER
+1. When you launch an EC2 instance without specifying a subnet in a Region that has a default VPC, AWS selects a default subnet.
+2. On Linux, EC2 user data scripts run as root on the first boot by default. If a script must run on later restarts, configure the instance to run user data again.
+3. When you create an EBS-backed AMI from an EC2 instance, EC2 creates snapshots of both the root volume and any attached EBS volumes.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says an EC2 launch omits a subnet in a Region with a default VPC, think a default subnet, because AWS selects one automatically.
+- If the question says a Linux user data script needs to run on every reboot, think configuring repeated execution, because user data runs only on first boot by default.
+- If the question says creating an EBS-backed AMI from an instance with attached data volumes, think snapshots of all attached EBS volumes, because EC2 snapshots the root volume and attached EBS volumes.
 
 ### Remember
 
-PLACEHOLDER
+- On Linux, user data scripts run as root and only on the first boot by default.
+- Creating an EBS-backed AMI snapshots the root volume and attached EBS volumes.
+- Omitting a subnet at launch in a Region with a default VPC causes AWS to select a default subnet.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** On Linux, user data scripts do not need sudo because they already run as root, and they do not run on subsequent reboots unless you configure the instance to run them again.

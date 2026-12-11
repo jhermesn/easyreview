@@ -93,12 +93,12 @@ cards:
     a: No. An IP address is not required for that public VPN configuration.
     facts: [certificate-no-ip]
   - id: site-to-site-vpn-022
-    q: "A Site-to-Site VPN design requires AWS to bring up a tunnel and restart negotiation after dead peer detection. Which settings and IKE version fit?"
-    a: "Configure the startup and DPD timeout actions for AWS initiation and restart. AWS-initiated startup requires IKEv2."
+    q: "A Site-to-Site VPN design wants AWS to start tunnel negotiation and restart it after a failure, instead of waiting for the on-premises device. What is needed?"
+    a: "Set the tunnel options so AWS initiates and restarts IKE negotiation. This works with IKEv2 only, so the on-premises device must support IKEv2."
     facts: [aws-tunnel-initiation, aws-initiation-ikev2]
   - id: site-to-site-vpn-023
-    q: "How does IKE establish temporary shared key material between a Site-to-Site VPN customer gateway device and virtual private gateway?"
-    a: "Through Diffie-Hellman key agreement during IKE negotiation."
+    q: "A security review asks how a Site-to-Site VPN protects the keys of its IPsec tunnel between the customer gateway device and the virtual private gateway. What is the answer?"
+    a: "The two ends use Diffie-Hellman during IKE negotiation to create temporary keys. The keys are not sent over the link."
     facts: [ike-key-agreement]
   - id: site-to-site-vpn-024
     q: "Are the two tunnels in an AWS Site-to-Site VPN assigned one direction each?"
@@ -129,6 +129,10 @@ diagrams:
       - The first tunnel reaches the AWS gateway.
       - Configure the second encrypted tunnel for redundancy.
       - The second tunnel reaches the AWS gateway in another Availability Zone.
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [site-to-site-vpn-022, site-to-site-vpn-023]
 ---
 Site-to-Site VPN connections use two encrypted tunnels for availability. A virtual private cloud (VPC) is an isolated virtual network in AWS.
 

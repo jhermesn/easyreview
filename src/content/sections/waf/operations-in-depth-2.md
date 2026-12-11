@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER waf/operations-in-depth-2"
+title: "Log fields, oversize handling and request headers"
 level: professional
 order: 40
 facts:
@@ -26,18 +26,28 @@ cards:
     a: "AWS WAF prefixes the configured name with x-amzn-waf-. Allow, Count, CAPTCHA and Challenge support custom request headers."
     facts: [custom-request-headers]
 ---
-PLACEHOLDER first paragraph.
+AWS WAF gives you three controls that matter once a web ACL is running in production: request logs that show which rule decided each request, oversize handling for components larger than the inspection limit, and custom request headers that carry a verdict to the application. Think of them as the audit trail, the edge case and the hand-off.
 
 ### How it works
 
-PLACEHOLDER
+1. In request logs, `terminatingRuleId` names the rule that ended evaluation, and `action` holds the terminating action: allow, block, CAPTCHA or challenge.
+2. A rule that only counted does not end evaluation. Its match is listed in `nonTerminatingMatchingRules`.
+3. When a request component is larger than WAF can inspect, the statement's oversize handling decides the outcome. Continue inspects only the available portion. Match treats the request as matching. No match skips the statement match.
+4. The rule action then applies to the match. Pairing Match with Block rejects requests whose component is oversized.
+5. Allow, Count, CAPTCHA and Challenge can insert custom request headers. WAF adds `x-amzn-waf-` to each configured header name, so the application sees the prefixed name.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says find which rule stopped a request and what happened to it, think the `terminatingRuleId` and `action` log fields, because they record the terminating rule and its action.
+- If the question says find rules that matched but did not stop evaluation, think `nonTerminatingMatchingRules`, because counted matches are listed there.
+- If the question says block requests whose body is beyond the inspection limit, think Match oversize handling with a Block action, because Continue inspects only the available portion.
+- If the question says a Count rule must tag requests that still reach the application, think a custom request header, because Count supports them and WAF adds the `x-amzn-waf-` prefix.
 
 ### Remember
 
-PLACEHOLDER
+- `terminatingRuleId` is the deciding rule; `action` is the terminating action.
+- Counted matches appear in `nonTerminatingMatchingRules`.
+- Oversize handling options: Continue, Match, No match.
+- Custom request headers work with Allow, Count, CAPTCHA and Challenge, and get the `x-amzn-waf-` prefix.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Continue is not a safe choice for oversized components. It inspects only the portion WAF can see, so a rule that must reject oversized requests needs Match with Block, and No match lets the statement skip the request.

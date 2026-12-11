@@ -279,13 +279,12 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 1. Associate a managed or custom Automation runbook with a supported Config rule. For rules created by a conformance pack, put the remediation in the pack template and update the pack. Direct `PutRemediationConfigurations` does not support service-linked rules, including organization rules.
 2. Supply the runbook's parameters. A **static parameter** stays fixed; a **dynamic parameter** receives the noncompliant resource ID at runtime.
 3. Choose manual or automatic remediation. Manual waits for an operator to select resources and start the action. Automatic starts for reported noncompliance and requires `AutomationAssumeRole`, the IAM role whose permissions Automation uses.
-4. For unrestricted inbound SSH, pair `restricted-ssh` with `AWS-DisableIncomingSSHOnPort22`, a runbook that removes unrestricted TCP port 22 security group rules. Configure retries for failed automatic actions within a time window.
+4. Configure retries for failed automatic actions within a time window.
 5. For notifications, match `aws.config` events of type `Config Rules Compliance Change` in EventBridge and target an SNS topic, a channel for publishing messages to subscribers. `ComplianceChangeNotification` identifies a changed compliance result. This notification path is separate from automatic remediation.
 
 ### Exam cues
 
 - If the question says invoke Lambda after an AWS Config compliance change, think an EventBridge rule, because it can match the event and target the function.
-- If the question says find old inactive IAM keys, think ListAccessKeys and compare creation dates, because access-keys-rotated evaluates active keys.
 - If the question says automatically correct noncompliant resources, think Config remediation plus an Automation runbook, because the evaluation and corrective action have separate responsibilities.
 - If the question says alert on unrestricted incoming SSH but let a person decide the fix, think `restricted-ssh`, EventBridge, SNS, and manual remediation, because automatic correction is not required for notification.
 - If the question says detect old active IAM user access keys, think periodic `access-keys-rotated` with `maxAccessKeyAge`, because it compares key age with the configured threshold.
@@ -294,7 +293,6 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 
 ### Remember
 
-- `AWS-DisableIncomingSSHOnPort22` removes unrestricted inbound SSH rules from security groups.
 - Recording covers selected supported resource types. Continuous recording captures changes as they happen; daily recording retains only the latest changed state over 24 hours.
 - `access-keys-rotated` defaults to 90 days and excludes root user keys.
 - `restricted-ssh` checks unrestricted SSH from `0.0.0.0/0` or `::/0`, meaning any IPv4 or IPv6 address. It has both change and periodic triggers.

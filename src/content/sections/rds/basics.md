@@ -6,6 +6,9 @@ revised:
   - date: 2026-11-22
     note: Multi-AZ DB clusters have readable standby instances as well as failover support.
     cards: []
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [rds-118]
 facts:
   - id: multi-az-basic
     text: "An RDS Multi-AZ deployment keeps a standby DB instance in another Availability Zone for failover; in the one-standby form the standby does not serve reads."
@@ -41,9 +44,9 @@ cards:
     a: "A Multi-AZ DB cluster has two reader instances that serve reads and can become the writer."
     facts: [cluster-readers]
   - id: rds-118
-    q: "What do Amazon RDS event notifications report?"
-    a: "Events in categories associated with RDS resources."
-    facts: [resource-events]
+    q: "How many reader instances does an Amazon RDS Multi-AZ DB cluster have, and what two roles do they serve?"
+    a: "Two reader instances in separate Availability Zones. They serve read queries and act as failover targets."
+    facts: [cluster-readers]
   - id: rds-121
     q: "Can an Amazon RDS Multi-AZ DB cluster be created in the AWS Management Console?"
     a: "Yes. Choose Multi-AZ DB cluster when creating a database in the RDS console."

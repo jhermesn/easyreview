@@ -75,18 +75,22 @@ cards:
     a: "Amazon Rekognition can detect protective equipment such as head, face and hand covers in images."
     facts: [ppe-detection]
   - id: rekognition-009
-    q: Does an Amazon Rekognition face collection store the original image bytes when IndexFaces adds a face?
-    a: No. It stores facial feature information and metadata without the image bytes.
+    q: "Can Amazon Rekognition celebrity recognition identify private company employees in images without building a face collection?"
+    a: "No. Celebrity recognition identifies well-known people; for other faces, you search a face collection."
     trap: true
-    facts: [collection-features]
+    facts: [celebrity-recognition]
   - id: rekognition-010
     q: How can an application call Amazon Rekognition privately from a VPC without an internet gateway?
     a: Use an interface VPC endpoint for Rekognition.
     facts: [private-endpoint]
   - id: rekognition-011
-    q: What inputs does Amazon Rekognition use to search a stored video for known faces?
-    a: A face collection and a video stored in Amazon S3.
-    facts: [face-search-video]
+    q: "Which AWS AI service can detect text inside images and videos without requiring machine learning expertise?"
+    a: "Amazon Rekognition detects text, objects and unsafe content in images and videos with no ML expertise required."
+    facts: [purpose, features]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [rekognition-009, rekognition-011]
 ---
 Amazon Rekognition analyzes images and videos: what objects and scenes appear, whether there is text or unsafe content, and whose face it is. It works through an API, with no models to build.
 

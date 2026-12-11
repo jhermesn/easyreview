@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER iam/operations-in-depth-2"
+title: IAM limits, billing access, dates and certificates
 level: professional
 order: 160
 facts:
@@ -44,18 +44,30 @@ revised:
     note: Two cards now cover the account alias and server certificate storage.
     cards: [iam-107]
 ---
-PLACEHOLDER first paragraph.
+Some IAM problems come from account settings and stored configuration, not from policy logic. A group quota, a billing console setting, a date boundary, an expired signing certificate or a missing ACM Region can each block work even when the policies look right.
 
 ### How it works
 
-PLACEHOLDER
+1. IAM sets a quota on the number of user groups in an account. Check the quota in the IAM quotas reference before planning many groups.
+2. For Billing console pages governed by **Activate IAM Access**, the root user enables that account setting when needed. The caller also needs suitable IAM permissions. Accounts created as AWS Organizations members have the setting enabled by default.
+3. In date conditions, `DateGreaterThan` and `DateLessThan` exclude the boundary timestamp. `DateGreaterThanEquals` and `DateLessThanEquals` include it.
+4. When SAML federation fails signature validation after the identity provider rotates its signing certificate, update the IAM SAML provider with the new metadata document.
+5. Store SSL/TLS server certificates in ACM where possible. IAM can also store them, and must be used in Regions that ACM does not support.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says an account cannot create more groups, think the group quota, because IAM limits user groups per account.
+- If the question says a role with billing permissions cannot open certain Billing pages, think **Activate IAM Access**, because the root user enables it and the caller also needs IAM permissions.
+- If the question says a time window must include its exact end time, think the `Equals` date operators, because the plain ones exclude the boundary.
+- If the question says SAML users fail signature validation after a certificate rotation, think updating the IAM SAML provider metadata, because the new signing certificate must reach IAM.
+- If the question says a server certificate is needed in a Region without ACM, think IAM certificate storage, because IAM must be used there.
 
 ### Remember
 
-PLACEHOLDER
+- Group count is limited by an account quota.
+- Organizations member accounts start with Activate IAM Access enabled.
+- `DateGreaterThan` and `DateLessThan` exclude the boundary; the `Equals` forms include it.
+- Fix SAML signature failures after rotation with the new metadata document.
+- ACM is preferred for server certificates; IAM is the fallback in unsupported Regions.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Billing permissions in a policy are not enough on their own. For pages governed by Activate IAM Access, the account setting must also be enabled.

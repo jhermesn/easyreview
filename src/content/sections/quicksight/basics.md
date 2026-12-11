@@ -11,13 +11,17 @@ facts:
     source: https://docs.aws.amazon.com/timestream/latest/developerguide/Quicksight.html#Quicksight.create-connection
 cards:
   - id: quicksight-011
-    q: "Which AWS service helps an analytics team visualize data from connected sources?"
-    a: "AWS Quick Sight (part of AWS Quick) provides business intelligence and visualization, including dashboards and embedded analytics."
+    q: "A data analytics team needs an AWS business intelligence service to connect data sources, build interactive dashboards, and embed analytics in applications. Which service fits?"
+    a: "AWS Quick Sight, the business intelligence feature of AWS Quick."
     facts: [bi]
   - id: quicksight-012
-    q: "Which AWS visualization service can build dashboards from Amazon Timestream data?"
-    a: "AWS Quick Sight can connect to Timestream and analyze its data in dashboards."
-    facts: [timestream-source]
+    q: "A team stores time-series metrics in Amazon Timestream and wants interactive dashboards to analyze them. Which AWS analytics service can connect to Timestream for visualization?"
+    a: "AWS Quick Sight can connect directly to Amazon Timestream data for analysis and interactive dashboards."
+    facts: [timestream-source, bi]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [quicksight-011, quicksight-012]
 ---
 AWS Quick Sight is AWS's business intelligence service for dashboards and visual analysis.
 

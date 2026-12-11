@@ -59,16 +59,11 @@ cards:
     a: "A network ACL controls inbound and outbound traffic at the subnet level."
     facts: [nacl-basic]
   - id: vpc-007
-    q: What do VPC Flow Logs record, and where can the records be published?
-    a: IP traffic metadata such as addresses, ports, protocol, bytes, and ACCEPT or REJECT, at VPC,
-      subnet, or network-interface scope. Publish to CloudWatch Logs, S3, or Data Firehose. Packet
-      contents are not captured, and collection is outside the traffic path.
+    q: "Why do VPC security groups not require an opposite-direction rule for return traffic when an inbound request is allowed?"
+    a: "Security groups are stateful: they track connections and automatically allow response traffic back."
     facts:
-      - flow-scope
-      - flow-destinations
-      - flow-fields
-      - flow-no-payload
-      - flow-outside-path
+      - sg-basic
+      - sg-stateful
   - id: vpc-001
     q: How do VPC security groups and network ACLs differ?
     a: Security groups protect associated resources, track connections, and have allow rules only.
@@ -81,6 +76,10 @@ cards:
       - acl-subnet
       - acl-stateless
       - acl-order
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [vpc-007]
 ---
 A VPC has two built-in network filters: security groups around instances and network ACLs around subnets.
 
@@ -92,8 +91,6 @@ A VPC has two built-in network filters: security groups around instances and net
 
 ### Exam cues
 
-- If the question says members of the default security group can communicate, think its default inbound self-reference.
-- If the question says no security group was specified for an EC2 instance, think the VPC default security group, because EC2 associates it at launch.
 - If the question says instance-level firewall, think security group.
 - If the question says subnet-level allow and deny rules, think network ACL.
 

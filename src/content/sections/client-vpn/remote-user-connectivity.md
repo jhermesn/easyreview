@@ -259,14 +259,18 @@ cards:
     a: "Through Client VPN network interfaces created in the associated subnet."
     facts: [subnet-interfaces]
   - id: client-vpn-018
-    q: "An AWS Client VPN user has a local route more specific than a VPN route. Which feature handles conflicting routes in the device's main routing table?"
-    a: "Client Route Enforcement. It monitors for conflicts and updates the affected routes so traffic follows the VPN endpoint configuration."
-    facts: [client-route-conflicts]
+    q: "How should you configure target subnets for a subnet-based AWS Client VPN endpoint to provide redundancy?"
+    a: "Associate at least two target subnets in the same VPC across different Availability Zones."
+    facts: [redundancy, subnet]
   - id: client-vpn-019
     q: "Can a user connect to a SAML-federated AWS Client VPN endpoint with a third-party OpenVPN client?"
     a: "No. SAML federation is a client compatibility restriction; an arbitrary OpenVPN client cannot connect to that endpoint."
     trap: true
     facts: [saml-client-restriction]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [client-vpn-018]
 ---
 AWS Client VPN gives individual users encrypted access from their devices to AWS and connected on-premises resources. It uses an OpenVPN-based client and Transport Layer Security (TLS), the protocol that encrypts the connection. Site-to-Site VPN connects networks through IPsec, a suite of network encryption protocols.
 

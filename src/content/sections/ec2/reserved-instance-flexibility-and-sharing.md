@@ -72,13 +72,17 @@ cards:
     a: All Upfront, which pays the entire reservation term in advance.
     facts: [upfront-discount, payment-options]
   - id: ec2-143
-    q: Can an All Upfront EC2 Convertible Reserved Instance be exchanged for a No Upfront Convertible Reserved Instance?
-    a: No. All Upfront and Partial Upfront reservations cannot be exchanged for No Upfront reservations.
-    facts: [convertible-payment-exchange]
+    q: Which Amazon EC2 Reserved Instance term length gives a bigger discount, one year or three years?
+    a: Three years. Reserved Instances are bought for one-year or three-year terms, and the three-year term gives a larger discount.
+    facts: [term]
   - id: ec2-146
     q: How does the upfront payment generally affect the discount for an EC2 Reserved Instance?
     a: Paying more upfront generally increases the savings.
     facts: [upfront-payment-discount]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ec2-143]
 ---
 Reserved Instances are discounts on EC2 usage that matches their attributes. Their scope decides how flexible the discount is and whether it reserves capacity. In AWS Organizations, the discount can be shared across accounts.
 

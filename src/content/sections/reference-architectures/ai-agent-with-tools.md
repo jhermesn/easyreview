@@ -153,14 +153,17 @@ cards:
     a: "**Policy in AgentCore**, which checks each tool request through AgentCore Gateway against deterministic rules written in Cedar."
     facts: [policy]
   - id: reference-architectures-223
-    q: "A team starting a new agent project plans to use Amazon Bedrock Agents. What should it know?"
-    a: "Bedrock Agents became **Agents Classic** and closed to new customers on July 30, 2026. AWS recommends **AgentCore** for new agents."
-    trap: true
-    facts: [agents-classic]
+    q: "Which business tasks are well suited to agentic AI?"
+    a: "Research and development support, code transformation, incident response automation and customer service automation."
+    facts: [use-cases]
   - id: reference-architectures-224
     q: "Where should an agent keep the OAuth tokens and API keys its tools need?"
     a: "In **AgentCore Identity**'s token vault, encrypted with AWS KMS keys and access-controlled, not in the agent's code or prompts."
     facts: [identity, vault]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [reference-architectures-223]
 ---
 Agent questions describe an assistant that must take actions, such as looking up orders or opening tickets, and ask how it reasons, reaches tools, remembers and stays safe. This design shows a customer service agent on Amazon Bedrock AgentCore.
 

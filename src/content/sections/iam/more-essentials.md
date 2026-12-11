@@ -106,7 +106,6 @@ IAM offers different policy types and tools to manage and review permissions. Us
 
 ### Exam cues
 
-- If the question says an account cannot create more IAM groups, think the account group quota, because IAM limits the number of groups.
 - If the question says build a policy from recorded user or role activity, think IAM Access Analyzer policy generation, because it uses CloudTrail activity.
 - If the question says a reusable policy you can edit, think customer managed policy, because it can be attached to many identities.
 - If the question says a person changes jobs, think changing their group memberships, because an administrator can move the user from the old groups to the new ones.

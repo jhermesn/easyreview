@@ -139,41 +139,30 @@ cards:
     a: "Reference a Systems Manager parameter for the AMI ID and update the parameter."
     facts: [parameter-ami]
 ---
-An Auto Scaling group maintains a chosen amount of EC2 capacity and replaces instances that terminate unexpectedly. A launch template is its versioned recipe for new instances, including the machine image, instance type and security groups. A machine image supplies the software to boot the instance; security groups are network traffic rules for its connections.
+An Auto Scaling group uses a launch template as its versioned recipe for new EC2 instances, including the machine image, instance type, and security groups. A machine image supplies the software to boot the instance, while security groups control incoming and outgoing network traffic.
 
 ### How it works
 
-1. Set minimum, desired and maximum capacity. The group attempts to maintain desired capacity within those limits.
-2. Select subnets in the Availability Zones to use. An Availability Zone is an isolated location within a Region; a subnet belongs to one zone.
-3. Choose an Availability Zone distribution strategy. Balanced best effort is the default and can launch in another healthy zone after a failure. Balanced only keeps retrying the affected zone.
-4. With balanced best effort, if a zone becomes unavailable, the group can launch in other enabled zones. When it rebalances, it launches replacements before terminating existing instances. Capacity shortages can still prevent launches; additional instance types or zones provide more places to find capacity. A load balancer distributes application requests among the instances.
-5. During scale-in, which means removing capacity, zone balance normally takes priority. Within the eligible zone, the default termination policy removes outdated configurations first, then considers the next billing hour and breaks remaining ties randomly. Unhealthy instances bypass this policy.
-6. Put the AMI in the launch template; instance types can be supplied when the group is created.
-7. Updating the launch template affects new instances, not existing ones. Use instance refresh to replace the fleet.
-
-| Termination choice | Selection rule |
-|---|---|
-| Default | Launch configurations, other templates, then oldest current-template version |
-| OldestInstance | Oldest instance |
-| NewestInstance | Newest instance |
-| AllocationStrategy | Keep capacity aligned with the configured allocation strategy |
-| Custom Lambda | Return instance IDs ready to terminate based on application state |
+1. Create a launch template with the AMI, instance type, subnet, key pair, and security groups. Launch template versions are immutable, so any change creates a new version.
+2. Point the Auto Scaling group at the default, the latest, or a specific version of its launch template for scale-out.
+3. Reference a Systems Manager parameter for the AMI ID in the launch template when you want to update the AMI without creating a new template version.
+4. Select subnets in the Availability Zones to use. An Availability Zone is an isolated location within a Region, and each subnet belongs to one zone. Balanced best effort and balanced only aim for an even instance distribution across enabled Availability Zones.
+5. Attach a load balancer to distribute application traffic among group instances; Auto Scaling registers newly launched instances with the attached load balancer automatically.
+6. Updating a launch template applies only to new instances. Existing instances keep their original configuration until replaced, such as by an instance refresh. Instances marked unhealthy bypass termination policy evaluation.
 
 ### Exam cues
 
 - If the question says update an Auto Scaling group AMI without changing its launch template, think a Systems Manager parameter, because the template can resolve the current parameter value.
-- If the question says a zone fails under balanced best effort, think replacement capacity in other enabled zones, because the group attempts to maintain desired capacity.
-- If preserving zone balance matters more than launching elsewhere, choose balanced only.
-- If the question says a newer instance was removed under OldestInstance, think zone balance, because it takes priority over age.
-- If the question says only idle workers should be selected for scale-in, think a Lambda custom termination policy, because it can use application state to return candidates.
-- If the question says phase out instances from an earlier configuration during scale-in, think OldestLaunchTemplate or OldestLaunchConfiguration, because they terminate noncurrent configurations first.
+- If the question says existing instances still run an old AMI after switching launch templates, think instance refresh, because template updates apply only to new instances.
+- If the question says new instances should automatically pick up every new launch template version, think the Latest version setting, because default or pinned versions do not follow new versions.
+- If the question says an Auto Scaling group must scale on memory utilization, think the CloudWatch agent, because EC2 does not publish memory metrics on its own.
+- If the question says an Auto Scaling group has an attached Application Load Balancer, think automatic target registration, because Auto Scaling registers its instances automatically.
 
 ### Remember
 
-- Minimum <= desired <= maximum capacity.
-- Rebalancing launches before terminating.
-- Default rebalancing headroom is 10% of maximum capacity or one instance, whichever is greater. An instance maintenance policy can set replacement thresholds.
-- Launch template versions are immutable; changes make a new version.
-- Auto Scaling registers instances with its attached load balancer.
+- Launch template versions are immutable; changes create a new version.
+- Default rebalancing headroom is 10% of maximum capacity or one instance, whichever is greater. An instance maintenance policy can control replacement thresholds.
+- Auto Scaling registers instances with its attached load balancer automatically.
+- EC2 Auto Scaling has no additional fee beyond the EC2 instances, CloudWatch, and other resources it uses.
 
-> **Trap:** A termination policy does not override zone balance or protect an unhealthy instance from replacement.
+> **Trap:** Updating a launch template does not modify existing versions or replace running instances, and unhealthy instances bypass termination policy evaluation.

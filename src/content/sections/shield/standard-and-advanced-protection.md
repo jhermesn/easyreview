@@ -166,7 +166,7 @@ AWS Shield helps keep applications available during a distributed denial of serv
 1. Shield Standard protects against common network and transport attacks. These target network capacity or connections at layers 3 and 4. Web request floods target the application at layer 7.
 2. Subscribe to Advanced and select resources to protect, or apply a Firewall Manager policy. A subscription alone does not enroll resources.
 3. For application protection, use a WAF web access control list (web ACL), which is a collection of request filtering rules. Automatic application layer mitigation can count or block attack requests.
-4. Use Advanced reports and CloudWatch metrics such as `DDoSDetected` to examine events and trigger alarms. Protection groups let Shield consider several protected resources together. For DDoS-resilient architectures, place Regional API endpoints behind a customer-managed CloudFront distribution forwarding all headers for dynamic content, and use matching ALB security group rules so eligible flows remain untracked.
+4. Use Advanced reports and CloudWatch metrics such as `DDoSDetected` to examine events and trigger alarms. Protection groups let Shield consider several protected resources together. For DDoS-resilient architectures, place Regional API endpoints behind a customer-managed CloudFront distribution forwarding all headers for dynamic content.
 
 | Resource | Advanced protection target |
 |---|---|
@@ -176,7 +176,7 @@ AWS Shield helps keep applications available during a distributed denial of serv
 
 DNS reflection uses forged UDP source addresses to send amplified replies to a victim. SYN floods hold connection attempts half open. Application floods send valid-looking requests at a rate that denies service. Multiple compromised senders mean blocking one address can leave the flood running.
 
-Protection-group criteria can include newly protected matching resources automatically; resource protection must already be configured. In CloudWatch, `DDoSAttackBitsPerSecond` and `DDoSAttackPacketsPerSecond` describe layer 3 and 4 events. `DDoSAttackRequestsPerSecond` is reported for the most significant layer 7 events.
+Protection-group criteria can include newly protected matching resources automatically; resource protection must already be configured.
 
 Shield Advanced includes standard WAF charges on protected resources within the covered allowance of 50 billion requests per month and default 1,500 WCU limits. Additional features and excess usage are billed separately.
 
@@ -186,7 +186,6 @@ Shield Advanced includes standard WAF charges on protected resources within the 
 - If the question says DDoS-related scaling charges, think Advanced cost protection eligibility, because credits depend on protection and required controls being in place before the attack.
 - If the question says alarm when Shield Advanced detects an attack, think the `DDoSDetected` CloudWatch metric, because it turns nonzero when Shield detects a possible DDoS event.
 - If the question says protect a dynamic Regional API behind CloudFront, think forwarding all headers on a customer-managed CloudFront distribution, because it skips caching while keeping edge DDoS protection.
-- If the question says an ALB exhausts connection tracking under a DDoS flood, think untracked security group rules, because matching inbound and outbound rules avoid tracking eligible flows.
 
 ### Remember
 

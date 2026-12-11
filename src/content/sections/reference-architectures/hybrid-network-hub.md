@@ -130,9 +130,14 @@ cards:
     trap: true
     facts: [peer-nontransitive, tgw-hub]
   - id: reference-architectures-083
-    q: Ten workload accounts must resolve corporate domain names through one outbound endpoint in a shared services account. How do the rules reach their VPCs?
-    a: "Share the **Resolver forwarding rules** through **AWS RAM**, then associate them with each VPC."
-    facts: [rules-ram, resolver-endpoints]
+    q: A company has one Direct Connect connection and adds a Site-to-Site VPN as a backup. Does this remove the single point of failure for its primary private path?
+    a: "No. The Site-to-Site VPN only backs up over the internet.\nFor maximum resiliency on the private Direct Connect path, deploy separate connections on separate devices in more than one Direct Connect location."
+    trap: true
+    facts: [vpn-backup, dx-max-resiliency]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [reference-architectures-083]
 ---
 Hybrid questions describe a data center that must reach many VPCs reliably and privately. The common answer is a hub: one transit gateway that every VPC attaches to, Direct Connect as the main path from the data center, a VPN as the backup, and Route 53 Resolver endpoints so names resolve in both directions.
 

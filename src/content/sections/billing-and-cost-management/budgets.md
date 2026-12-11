@@ -50,8 +50,6 @@ AWS Budgets tracks costs against a spending target and can alert on actual or fo
 
 ### Exam cues
 
-- If the question says a new AWS Budgets forecast is unavailable, think insufficient usage history, because budget forecasts require about five weeks of usage data.
-- If the question says alert when reservation utilization or coverage falls below a target, think a reservation budget, because its threshold tracks the selected measure.
 - If the question says alert before spending passes a limit, think AWS Budgets with a forecast alert, because it can alert before the cost accrues.
 - If the question says alert on spending already incurred, think an actual spend alert, because it tracks costs after they accrue.
 

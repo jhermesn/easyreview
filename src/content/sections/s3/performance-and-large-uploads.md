@@ -107,9 +107,10 @@ cards:
     a: "No S3 data transfer charge applies."
     facts: [same-region-free]
   - id: s3-225
-    q: "Can one Amazon S3 GET request retrieve multiple byte ranges?"
-    a: "No. Use separate GET requests for the ranges."
-    facts: [single-range]
+    q: "A team wants to enable S3 Transfer Acceleration on a bucket named `logs.example.com`. Why will Transfer Acceleration not work with this bucket?"
+    a: "S3 Transfer Acceleration requires a DNS-compliant bucket name with no periods."
+    trap: true
+    facts: [ta-endpoint]
   - id: s3-230
     q: "How can Amazon S3 Batch Operations run custom code for objects in a manifest?"
     a: "Use its Lambda invocation operation."
@@ -118,6 +119,9 @@ revised:
   - date: 2026-11-21
     note: Amazon S3 now supports at least 11,000 GET/HEAD requests per second per prefix, up from 5,500, and recommends a hash character at the start of key names to spread load.
     cards: [s3-132]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [s3-225]
 ---
 Amazon S3 scales per prefix, so performance problems are usually design problems: one hot prefix, single-stream uploads, or long-distance transfers.
 

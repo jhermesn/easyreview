@@ -129,10 +129,10 @@ cards:
       - command-doc
       - command-version
   - id: systems-manager-041
-    q: A custom Systems Manager command document must run another SSM document from GitHub. Which
-      plugins belong in sequence?
-    a: Use aws:downloadContent with sourceType GitHub and repository sourceInfo, then aws:runDocument
-      with documentType LocalPath and the downloaded document path.
+    q: A team wants Systems Manager Run Command to run an SSM document that is stored in a GitHub
+      repository. How should the custom command document be built?
+    a: First download the content from GitHub with aws:downloadContent, then run it with
+      aws:runDocument. The download step puts the document on the node, and the run step executes it from that local path.
     facts:
       - command-download
       - command-execute
@@ -167,6 +167,10 @@ cards:
     facts:
       - send-command
       - command-target
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [systems-manager-041]
 ---
 Run Command executes a document on managed nodes so an operator can apply the same action across a fleet. A document is a reusable recipe of steps with inputs supplied when it runs.
 

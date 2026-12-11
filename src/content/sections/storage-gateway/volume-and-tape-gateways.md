@@ -84,8 +84,8 @@ cards:
       - iscsi
       - not-objects
   - id: storage-gateway-013
-    q: "What are the size and count limits for virtual tapes in an AWS Tape Gateway?"
-    a: "From 100 GiB to 15 TiB per tape. One gateway holds at most 1,500 tapes, up to 1 PiB altogether."
+    q: "A company plans to move a large backup archive to virtual tapes on an AWS Tape Gateway. Which gateway limit should it check when sizing the design?"
+    a: "One gateway holds at most 1,500 virtual tapes and 1 PiB in total, so a larger archive needs more gateways. Each tape is 100 GiB to 15 TiB."
     facts: [tape-limits]
 diagrams:
   - id: storage-tape-archive
@@ -131,6 +131,9 @@ diagrams:
 revised:
   - date: 2026-11-23
     note: The card now covers virtual tape limits.
+    cards: [storage-gateway-013]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [storage-gateway-013]
 ---
 Volume Gateway gives existing servers block storage, which they access as disks. Tape Gateway gives backup software a virtual tape library, a software replacement for tape drives and a tape changer. Both use iSCSI, a protocol that sends storage commands over an IP network.

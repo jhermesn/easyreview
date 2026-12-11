@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cloudformation/operations-in-depth"
+title: Configuration order and creation signals
 level: professional
 order: 240
 facts:
@@ -57,18 +57,26 @@ cards:
     facts:
       - wait-handle
 ---
-PLACEHOLDER first paragraph.
+CloudFormation can order bootstrap configuration and control creation signals for supported resources. Configuration keys define the work, while creation policies and wait-condition handles provide ways to coordinate signals.
 
 ### How it works
 
-PLACEHOLDER
+1. Call `cfn-init`, typically from EC2 user data. `Fn::Base64` encodes a string for the `UserData` property.
+2. Define a configset to order multiple config keys and select it when calling `cfn-init`. Without a selected configset, `cfn-init` looks for a key named `config`.
+3. Within each config key, `cfn-init` processes packages, groups, users, sources, files, commands, and services, in that order.
+4. Use a CreationPolicy on a supported resource. For an Auto Scaling group, `AutoScalingCreationPolicy.MinSuccessfulInstancesPercent` sets the success percentage.
+5. A WaitConditionHandle provides a presigned S3 URL for signals. The sender needs access to the CloudFormation-specific S3 bucket.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says install packages and then run a separate application configuration, think `configSets`, because it orders config keys.
+- If the question says encode EC2 user data, think `Fn::Base64`, because it encodes the `UserData` string.
+- If the question says a wait-condition signal from a private instance does not arrive, think S3 bucket access, because the handle uses a presigned S3 URL.
 
 ### Remember
 
-PLACEHOLDER
+- CreationPolicy supports `AWS::EC2::Instance`, `AWS::AutoScaling::AutoScalingGroup`, `AWS::CloudFormation::WaitCondition`, and `AWS::AppStream::Fleet`.
+- `AutoScalingCreationPolicy.MinSuccessfulInstancesPercent` defaults to 100.
+- Without a selected configset, `cfn-init` looks for `config`.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A CloudFormation interface endpoint alone does not provide the S3 response path for a wait-condition handle. Check access to the CloudFormation-specific S3 bucket.

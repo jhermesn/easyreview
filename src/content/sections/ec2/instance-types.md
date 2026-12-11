@@ -169,7 +169,6 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 ### Exam cues
 
 - If the question says an EC2 instance needs a persistent public IPv4 address, think an Elastic IP address, because it is optional and can be moved.
-- If the question says launch an EC2 instance without specifying a subnet, think a default subnet when a default VPC exists, because AWS can select one.
 - If the question says launch a replacement with an EC2 instance's customizations, think an AMI created from the instance, because it can launch another instance.
 - If the question says launch the same EC2 image in another Region, think copy the AMI first, because an AMI is regional.
 - If the question says configure an EC2 instance at launch, think user data, because it can run configuration scripts.

@@ -139,13 +139,16 @@ cards:
     a: Amazon Macie discovers sensitive S3 data; Amazon Detective helps investigate security findings.
     facts: [macie, detective]
   - id: observability-strategy-017
-    q: How can a team continually export CloudWatch metrics to S3?
-    a: Use a CloudWatch metric stream, with JSON or OpenTelemetry output.
-    facts: [metric-stream]
+    q: A multi-account workload needs centralized visibility into metrics, logs, and traces from a single monitoring account, plus dependency maps and SLO tracking for application performance. Which CloudWatch capabilities meet these requirements?
+    a: Enable CloudWatch cross-account observability so the central monitoring account can view metrics, logs, and traces from linked source accounts, and use Application Signals for correlated traces, dependency maps, and service level objectives (SLOs).
+    facts: [cross-account, application-signals, slo]
 revised:
   - date: 2026-11-23
     note: The card now covers compliance evaluation with AWS Config.
     cards: [observability-strategy-005]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [observability-strategy-017]
 ---
 Observability uses measurements, records, and request traces to understand how a workload behaves. Choose a tool by the question and where the data lives.
 

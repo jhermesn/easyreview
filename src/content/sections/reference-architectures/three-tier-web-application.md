@@ -138,9 +138,9 @@ cards:
     a: "An Aurora cluster with an **Aurora Replica in another AZ**. The replica serves reads and is the failover target, and the cluster volume already keeps copies in three AZs."
     facts: [aurora-replicas, aurora-storage]
   - id: reference-architectures-006
-    q: The domain example.com must point at a CloudFront distribution. Why does the team use a Route 53 alias record instead of a CNAME?
-    a: "A CNAME is not allowed at the **zone apex**. An alias record can point example.com at the distribution."
-    facts: [alias-apex]
+    q: A read-heavy three-tier web application on Amazon Aurora needs more read capacity without duplicating storage across instances. How can Aurora scale reads?
+    a: "Add **Aurora Replicas** (up to 15) across Availability Zones.\nThey share the same cluster volume, serve read traffic, and provide failover targets."
+    facts: [aurora-replicas, aurora-storage]
   - id: reference-architectures-007
     q: Users of an Auto Scaling web tier are logged out whenever an instance is terminated. Which change fits a highly available three-tier design?
     a: "Move session state to a shared store such as **ElastiCache** (or DynamoDB), so any instance can serve any user."
@@ -158,14 +158,17 @@ cards:
     a: "**AWS Certificate Manager (ACM)**: it issues and renews certificates and deploys them to integrated services such as CloudFront and Elastic Load Balancing."
     facts: [acm, acm-integrated]
   - id: reference-architectures-071
-    q: "An Amazon RDS DB instance was created without encryption, and compliance now requires encryption at rest. Can the team turn it on in place?"
-    a: "No. Copy a manual snapshot with **encryption enabled** and restore it (or use a blue/green deployment with an encrypted green environment). The KMS key is chosen at creation."
-    trap: true
-    facts: [rds-kms, rds-encrypt-existing]
+    q: "During an Availability Zone outage, an EC2 Auto Scaling group behind an Application Load Balancer loses half its instances. How does Auto Scaling restore capacity?"
+    a: "EC2 Auto Scaling marks the unreachable instances unhealthy, replaces them, and launches new instances in the surviving Availability Zones."
+    facts: [asg-multi-az]
   - id: reference-architectures-072
     q: "An Auto Scaling group behind an ALB should keep average CPU near 50 percent as traffic changes, without hand-built alarms. Which scaling policy fits?"
     a: "A **target tracking** policy on average CPU with a target of 50. It adjusts capacity and manages its own CloudWatch alarms."
     facts: [target-tracking]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [reference-architectures-006, reference-architectures-071]
 ---
 The classic architecture question describes a web application that must stay up through an Availability Zone failure, scale with traffic, resist attacks and keep its data private. The answer combines a protected edge layer, a load-balanced stateless tier and an encrypted managed database, each placed in at least two zones.
 

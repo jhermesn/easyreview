@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER s3/operations-in-depth-2"
+title: "Access point limits, log layout, ACL grants and replica encryption"
 level: professional
 order: 210
 facts:
@@ -75,18 +75,35 @@ cards:
     a: "The replica uses the destination's SSE-KMS Bucket Key configuration and has a different ETag. Do not require matching source and replica ETags for this case."
     facts: [replication-unencrypted-bucket-key]
 ---
-PLACEHOLDER first paragraph.
+This section covers fine print that audit and security reviews of S3 depend on: what S3 access points cannot do, where server access logs can go and how they are laid out, how legacy ACL grants work, what the bucket owner's root principal can still do after a lockout, and how replication handles some encryption cases. Each item is a narrow rule, so the useful habit is to know the exact boundary.
 
 ### How it works
 
-PLACEHOLDER
+1. An access point only supports HTTPS, and S3 redirects incoming HTTP requests to HTTPS. Its VPC configuration cannot be modified after creation, so a change means a new access point. Its alias cannot be a destination for CloudTrail logs or S3 server access logs.
+2. Server access logs can go to a CloudWatch Logs log group through CloudWatch Logs vended log delivery. For logs in a bucket, you can set a destination key prefix and date-based partitions. The date in the partition comes from either the S3 event time or the log delivery time, so choose the one that matches how the logs will be queried.
+3. For legacy ACL workflows, the PutObjectAcl operation sets ACL permissions on an existing object. An ACL holds grants for a bucket or object, and an AWS account grantee is identified by its canonical user ID.
+4. If a general purpose bucket policy denies the owning account, the bucket owner's root principal still has a recovery exception for GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy.
+5. For replication of objects encrypted with AWS KMS multi-Region keys, multi-Region key resolution selects the matching destination replica key automatically, so no single destination key is named. When an unencrypted source object is replicated to a bucket that uses SSE-KMS with an S3 Bucket Key, S3 encrypts the replica with the destination configuration, and its ETag differs from the source.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a client sends HTTP to an S3 access point, think redirect to HTTPS, because access points only support HTTPS.
+- If the question says an access point alias is the target for CloudTrail or server access logs, think not supported, because aliases cannot be those destinations.
+- If the question says change the VPC of an existing access point, think recreate it, because the VPC configuration cannot be modified.
+- If the question says S3 server access logs must reach a CloudWatch Logs log group, think CloudWatch Logs vended log delivery, because it supports that destination.
+- If the question says logs must be grouped by the day requests happened, think date-based partitions using S3 event time, because delivery time groups them by when files arrive.
+- If the question says set an ACL on an existing object, think PutObjectAcl, because it sets ACL permissions on that object.
+- If the question says an ACL grant names another AWS account, think its canonical user ID, because that identifies an account grantee.
+- If the question says a bucket policy locked out the owner, think the root principal recovery exception, because it covers only the three bucket policy operations.
+- If the question says replicated objects use different multi-Region KMS keys, think multi-Region key resolution, because S3 picks the matching destination key.
+- If the question says an unencrypted source object lands in an SSE-KMS Bucket Key destination, think destination encryption and a different ETag, because S3 encrypts the replica with that configuration.
 
 ### Remember
 
-PLACEHOLDER
+- Access points: HTTPS only, HTTP is redirected, VPC configuration fixed after creation, alias not usable for CloudTrail or server access log destinations.
+- Server access logs can use CloudWatch Logs vended log delivery, a destination key prefix, and partitions by event time or delivery time.
+- PutObjectAcl sets ACL permissions on an existing object; account grantees use the canonical user ID.
+- Root principal recovery covers GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy on general purpose buckets.
+- Do not expect matching ETags when an unencrypted source is replicated to an SSE-KMS Bucket Key destination.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A bucket policy deny on the owning account does not remove the root principal's ability to recover the bucket policy, but this exception is limited to those three operations.

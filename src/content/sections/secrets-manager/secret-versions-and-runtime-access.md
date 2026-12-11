@@ -71,7 +71,7 @@ Secrets Manager stores encrypted credentials separately from application code. A
 
 ### How it works
 
-1. Store a string or binary value. A JSON object, a set of named key-value pairs, can hold related fields such as a username and password. The value size quota is 65,536 bytes.
+1. Store a string or binary value. A JSON object, a set of named key-value pairs, can hold related fields such as a username and password.
 2. Secrets Manager encrypts the stored value with a KMS encryption key. A value change creates a new version, which is a saved copy of the encrypted value.
 3. Use staging labels, names attached to versions, to identify their roles.
 
@@ -81,25 +81,19 @@ Secrets Manager stores encrypted credentials separately from application code. A
    | AWSPREVIOUS | Previous value |
    | AWSPENDING | Value being prepared during rotation |
 
-4. For private access from a VPC-connected Lambda function, create a Secrets Manager interface VPC endpoint. Enable private DNS to retain the standard Regional service name. Call GetSecretValue with permission to read the secret and, for a customer managed key, permission to decrypt with that key. A VersionId selects a specific version; VersionStage selects a label. If both are supplied, they must agree. Retrieval creates a CloudTrail audit event.
+4. For private access from a VPC-connected Lambda function, create a Secrets Manager interface VPC endpoint. Enable private DNS to retain the standard Regional service name. Call GetSecretValue with permission to read the secret and, for a customer managed key, permission to decrypt with that key. Retrieval creates a CloudTrail audit event.
 5. Account for how the consumer receives updates. ECS environment injection happens at container startup, so rotated values require new tasks. Environment variables are available to code, logs, and debugging tools inside the container.
-6. A tool that accepts Parameter Store references can use /aws/reference/secretsmanager/ followed by the secret name with GetParameter or GetParameters. This passes the request through to Secrets Manager and preserves its access controls.
-
-Existing CodeGuru Reviewer repository associations can find unprotected secrets and guide replacement with Secrets Manager references. Since November 7, 2025, CodeGuru Reviewer has not accepted new repository associations.
 
 ### Exam cues
 
 - If the question says read the current password without pinning a version, think GetSecretValue without version selectors, because AWSCURRENT is the default.
 - If the question says ECS kept the old password after rotation, think new tasks, because startup injection does not refresh a running container.
-- If the question says use an existing Parameter Store integration for a Secrets Manager value, think the reserved reference path, because Parameter Store passes through the request.
 
 ### Remember
 
 - An interface VPC endpoint supplies a private Secrets Manager connection; private DNS preserves the standard service name.
-- Secret value quota: 65,536 bytes.
 - Retrieval requires secretsmanager:GetSecretValue and, for a customer managed key, kms:Decrypt.
 - GetSecretValue defaults to AWSCURRENT.
 - AWSPREVIOUS is a version label, not a command that changes the database password.
-- CodeGuru Reviewer accepts only existing repository associations as of November 7, 2025.
 
 > **Trap:** Updating a Secrets Manager version does not refresh an environment variable already injected into a running ECS container.

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER trusted-advisor/operations-in-depth-2"
+title: "API endpoints, events and snapshot checks"
 level: professional
 order: 30
 facts:
@@ -50,18 +50,28 @@ revised:
     note: The card now covers the RDS public snapshots check.
     cards: [trusted-advisor-018]
 ---
-PLACEHOLDER first paragraph.
+Trusted Advisor exposes check metadata and results through the AWS Support API, emits check status changes to EventBridge, and includes security checks for publicly exposed Amazon RDS and Amazon EBS snapshots. Because both the Support API operations and EventBridge event emission run out of US East (N. Virginia), automation and custom notifications must target `us-east-1`.
 
 ### How it works
 
-PLACEHOLDER
+1. Call `DescribeTrustedAdvisorChecks` against the US East (N. Virginia) Support API endpoint to list available checks and their metadata.
+2. Call `DescribeTrustedAdvisorCheckResult` against the US East (N. Virginia) endpoint to retrieve check results. This operation returns existing results and does not generate updated ones.
+3. For immediate custom notifications, create an EventBridge rule in US East (N. Virginia) (`us-east-1`) to match Trusted Advisor check status changes and invoke targets such as Lambda or SNS. Event delivery is best effort.
+4. Monitor public snapshot exposure with the Security checks: Amazon RDS Public Snapshots alerts when an RDS DB snapshot is marked as public, and Amazon EBS Public Snapshots identifies EBS snapshots whose permissions expose them publicly.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says an application calls Trusted Advisor operations in the AWS Support API, think the US East (N. Virginia) endpoint, because Trusted Advisor operations in the Support API require that endpoint.
+- If the question says a team needs immediate custom notifications for Trusted Advisor check status changes, think an EventBridge rule in US East (N. Virginia) (`us-east-1`), because Trusted Advisor emits events there with best-effort delivery and rules can invoke Lambda or SNS.
+- If the question says list available Trusted Advisor checks and retrieve results, think `DescribeTrustedAdvisorChecks` followed by `DescribeTrustedAdvisorCheckResult`, because `DescribeTrustedAdvisorChecks` lists checks and metadata while `DescribeTrustedAdvisorCheckResult` returns results without generating updates.
+- If the question says detect when an Amazon RDS DB snapshot is public, think the Amazon RDS Public Snapshots security check, because it alerts when an RDS DB snapshot is marked as public.
+- If the question says detect Amazon EBS snapshots exposed to all AWS accounts, think the Amazon EBS Public Snapshots security check, because it identifies snapshots whose permissions expose them publicly.
 
 ### Remember
 
-PLACEHOLDER
+- Support API endpoint for Trusted Advisor operations: US East (N. Virginia).
+- EventBridge region for Trusted Advisor events: US East (N. Virginia) (`us-east-1`); delivery is best effort.
+- `DescribeTrustedAdvisorChecks` lists available checks and metadata; `DescribeTrustedAdvisorCheckResult` returns results without generating updated results.
+- Public snapshot security checks: Amazon RDS Public Snapshots (RDS DB snapshots marked as public) and Amazon EBS Public Snapshots (EBS snapshots whose permissions expose them publicly).
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Calling `DescribeTrustedAdvisorCheckResult` or creating an EventBridge rule outside US East (N. Virginia) misses Trusted Advisor API operations and events, and `DescribeTrustedAdvisorCheckResult` only returns existing results without refreshing them.

@@ -65,7 +65,7 @@ Two ways to share S3 data without opening the bucket: Requester Pays moves the b
 
 1. Requester Pays: the owner enables it on the bucket; requesters authenticate and send `x-amz-request-payer` to accept charges.
 2. Presigned URL: a backend signs a URL for one object, one HTTP method and an expiry. Successful signing does not prove access; the signer must have permission when the URL is used.
-3. Anyone holding the URL can attempt its operation until it expires or the signing credentials stop being valid. Signing does not establish that the object exists. For an absent key, `GetObject` returns 404 with `s3:ListBucket`, or 403 without that permission.
+3. Anyone holding the URL can attempt its operation until it expires or the signing credentials stop being valid.
 
 ### Exam cues
 
@@ -75,7 +75,6 @@ Two ways to share S3 data without opening the bucket: Requester Pays moves the b
 
 ### Remember
 
-- A missing-object GET returns 404 with `s3:ListBucket`, or 403 without it.
 - Requester Pays: requester pays requests and transfer, owner pays storage, no anonymous access.
 - Presigned URL: up to 12 hours in the console, 7 days with CLI or SDK, shorter if signed with temporary credentials.
 

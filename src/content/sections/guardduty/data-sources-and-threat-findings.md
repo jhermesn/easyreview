@@ -124,7 +124,6 @@ GuardDuty findings report potential security issues in accounts, workloads, or d
 
 ### Exam cues
 
-- If the question says an anomalous IAM API call, think the GuardDuty finding type and its activity category, because different tactics have distinct findings.
 - If the question says no trail or VPC flow log delivery exists, think foundational detection still works, because GuardDuty receives independent streams.
 - If the question says scan new S3 objects for malware, think Malware Protection for S3, because S3 Protection focuses on data activity rather than object scanning.
 - If S3 malware scanning cannot access encrypted uploads, check the service role's EventBridge, S3, and KMS permissions.
@@ -134,7 +133,6 @@ GuardDuty findings report potential security issues in accounts, workloads, or d
 - Extended Threat Detection is enabled by default and correlates attack sequences.
 - Multi-account membership can use AWS Organizations or accepted GuardDuty administrator invitations.
 - First-time foundational detection has a 30-day trial per Region.
-- Finding severity is 1.0 to 10.0; higher numbers indicate greater risk.
 - Malware Protection for S3 can be used without enabling GuardDuty.
 - Findings are retained for 90 days. New active findings are exported to EventBridge within about 5 minutes.
 

@@ -238,7 +238,7 @@ Private NAT can connect overlapping workload networks when you introduce separat
 
 NAT costs include provisioned hours, processed GB and applicable data transfer. Regional NAT hourly charges accrue per configured AZ. For an address that stays allocated to the account, choose an Elastic IP instead of an automatically assigned public IPv4 address.
 
-Default VPCs can be extended with additional CIDRs and subnets. A deleted default VPC can be replaced by a new default VPC if the Region has none.
+Default VPCs can be extended with additional CIDRs and subnets.
 
 ### Exam cues
 

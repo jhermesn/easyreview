@@ -246,7 +246,7 @@ Lambda runs function code in response to invocations, meaning requests to execut
 4. An event source mapping, a Lambda resource that reads a queue or stream, follows its source-specific retry rules. For SQS, configure visibility timeout and the source queue's redrive policy, which moves repeatedly received messages to a failure queue.
 5. Set timeout, memory, and temporary storage for the work. More memory also provides more CPU capacity. Each environment has its own encrypted `/tmp` scratch directory.
 6. For long-running workflows, a Lambda durable function uses checkpoints, saved progress for operations, and replay. Replay reuses completed checkpoint results; waits suspend execution without compute charges.
-7. A function URL exposes a public internet endpoint for an alias or `$LATEST`. It does not support PrivateLink. For browser calls from another domain, configure cross-origin resource sharing (CORS) with the permitted origins, methods, and headers. Reserved concurrency caps simultaneous function executions through the URL; excess requests receive HTTP 429.
+7. A function URL exposes a public internet endpoint. It does not support PrivateLink. For browser calls from another domain, configure cross-origin resource sharing (CORS) with the permitted origins, methods, and headers. Reserved concurrency caps simultaneous function executions through the URL; excess requests receive HTTP 429.
 
 | Invocation path | Result delivery | Function-error retry owner |
 |---|---|---|
@@ -266,7 +266,6 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 
 ### Remember
 
-- Function URLs attach to an alias or `$LATEST`, not directly to a numbered version.
 - Function URL concurrency limits use the function's reserved concurrency.
 - Function-error retries: 2 by default, configurable from 0 to 2.
 - Timeout: 3 seconds by default, normally 1 through 1,800 seconds (900 until November 2026). Lambda Managed Instances permit up to 5,400 seconds for asynchronous and event source mapping invocations except Amazon MQ and Amazon DocumentDB.

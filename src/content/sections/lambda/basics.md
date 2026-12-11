@@ -30,9 +30,9 @@ cards:
     a: Lambda@Edge.
     facts: [edge, edge-events]
   - id: lambda-081
-    q: Can an AWS Lambda function use a container image stored in Amazon ECR?
-    a: Yes. The ECR repository must be in the same Region as the function.
-    facts: [image-ecr]
+    q: "How does billing work for AWS Lambda compute resources?"
+    a: "You pay only for the compute resources used when your code runs, with no servers to provision or manage."
+    facts: [serverless-2]
   - id: lambda-071
     q: "A small piece of code must run each time a file lands in an S3 bucket, with no servers to manage. Which service fits?"
     a: "AWS Lambda, triggered by the S3 event."
@@ -49,6 +49,10 @@ cards:
     q: Who patches and scales the servers that run AWS Lambda functions?
     a: AWS. Lambda is serverless; you manage only your code.
     facts: [serverless-2]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [lambda-081]
 ---
 AWS Lambda runs your code when an event happens, with no servers for you to manage.
 

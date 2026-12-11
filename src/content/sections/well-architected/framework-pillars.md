@@ -48,12 +48,15 @@ cards:
     a: "It provides best practices and questions for evaluating how well an architecture aligns with AWS guidance."
     facts: [framework]
   - id: well-architected-021
-    q: What is a workload in the AWS Well-Architected Framework?
-    a: A set of components that together deliver business value.
-    facts: [workload]
+    q: A team wants to protect its data and systems from threats, while another team wants to ensure its application performs consistently and is tested across its lifecycle. Which AWS Well-Architected Framework pillars apply to each?
+    a: Security for protecting data, systems, and assets; Reliability for consistent performance and lifecycle testing.
+    facts: [security, reliability]
 revised:
   - date: 2026-11-23
     note: The Well-Architected card now tests the definition of a workload.
+    cards: [well-architected-021]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [well-architected-021]
 ---
 The AWS Well-Architected Framework is AWS's set of best practices for cloud architectures. It is organized in six pillars and comes with questions that show how well a workload follows them.
@@ -69,22 +72,15 @@ The AWS Well-Architected Framework is AWS's set of best practices for cloud arch
 |---|---|
 | Security | Protect data, systems and assets |
 | Reliability | Perform the intended function correctly and consistently |
-| Cost optimization | Deliver business value at the lowest price point |
 
-The other pillars are operational excellence, performance efficiency and sustainability.
+The other pillars are operational excellence, performance efficiency, cost optimization and sustainability.
 
 Since November 16, 2026, the framework is one document in two parts. Cloud Foundations covers what an organization sets up once for all workloads (accounts, identity, observability, inventory, security, cost, networking), and Cloud Workloads holds the six pillars.
 
-The general design principles apply across pillars: stop guessing capacity, test at production scale, automate to experiment, evolve the architecture, decide with data, and improve through game days.
-
 ### Exam cues
 
-- If the question says a stateless component has failed, think replacement, because a new component can restore it without repairing the failed one in place.
 - If the question says recover from failure or work consistently, think reliability.
-- If the question says lowest price point for the value delivered, think cost optimization.
 - If the question says protect data, systems and assets, think security.
-- If the question says simulate production events to find improvements, think game days.
-- If the question says reduce dependencies between components, think loosely coupled dependencies under reliability.
 - If the question says organization-wide setup before the first workload, such as a landing zone, think Well-Architected Cloud Foundations.
 
 ### Remember
@@ -92,6 +88,5 @@ The general design principles apply across pillars: stop guessing capacity, test
 - Six pillars; sustainability is the sixth.
 - November 16, 2026: one framework document, split into Cloud Foundations (seven capabilities) and Cloud Workloads (the pillars).
 - A workload is a set of components that deliver business value.
-- Game days simulate production events to practice handling them.
 
-> **Trap:** Reliability includes both performing the intended function consistently and testing recovery procedures.
+> **Trap:** Reliability is more than uptime. It covers performing the intended function correctly and consistently, including operating and testing the workload through its lifecycle.

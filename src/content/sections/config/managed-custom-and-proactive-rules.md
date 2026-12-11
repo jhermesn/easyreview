@@ -239,20 +239,15 @@ An AWS Config **rule** compares resource settings with desired conditions and re
 | Hybrid | Both on changes and periodically |
 
 4. Use **detective evaluation** for deployed resources and **proactive evaluation** for proposed properties before deployment. A pipeline must enforce its own rejection decision.
-5. To see evaluations as Security Hub CSPM findings, activate the AWS Config integration. It sends managed and custom evaluations through EventBridge. A **finding** is a security or compliance report about a resource.
 
 ### Exam cues
 
 - If the question says check a security group or bucket policy against custom requirements, think an AWS Config custom rule, because it can evaluate those resource settings.
 - If the question says required-tags misses a resource, think resource type and recorded tags, because the rule has a defined scope and Config does not record tags for every type.
 - If the question says check the account password policy minimum length, think the AWS Config iam-password-policy rule, because it evaluates the policy against configured requirements.
-- If the question says find running EC2 instances using unapproved images, think `approved-amis-by-id` with `amiIds`, because it compares their Amazon Machine Image (AMI) IDs with the approved list. An AMI provides the software needed to start an instance.
-- If the question says check encryption on attached EBS volumes, think `encrypted-volumes`, because it checks encryption and can require the KMS key in `kmsId`.
 - If the question says detect that no CloudTrail trail is enabled, think `cloudtrail-enabled`, because it checks that condition periodically. Evaluation alone does not configure a fix.
 - If the question says check recorded properties without writing a Lambda function, think a Guard custom policy rule, because the policy expresses the check.
 - If the question says reject noncompliant proposed infrastructure before deployment, think proactive evaluation plus a pipeline decision, because Config supplies a result without blocking deployment.
-- If the question says check S3 public read or write access, think `s3-bucket-public-read-prohibited` or `s3-bucket-public-write-prohibited`. Both consider Block Public Access, the bucket policy, and the bucket access control list (ACL). For public bucket-level settings with exclusions, think `s3-bucket-level-public-access-prohibited` and `excludedPublicBuckets`.
-- If the question says audit RDS encryption at rest, think `rds-storage-encrypted` for DB instances and `rds-cluster-encrypted-at-rest` for DB clusters, because separate managed rules evaluate instances and clusters.
 - If the question says verify S3 buckets use KMS default encryption, think `s3-default-encryption-kms`, because it flags buckets without KMS default encryption.
 
 ### Remember
@@ -260,8 +255,5 @@ An AWS Config **rule** compares resource settings with desired conditions and re
 - The required-tags rule checks up to six tags on a resource.
 - Trigger type and evaluation mode answer different questions: when to run and which resource state to assess.
 - Proactive evaluation does not remediate or prevent deployment.
-- The Security Hub CSPM integration sends evaluations performed after Security Hub CSPM was enabled. Service-linked rules are excluded except rules created and managed by Control Tower.
 
 > **Trap:** A rule reports noncompliance; a remediation action performs the fix. A proactive result is not a deployment block.
-
-> **Trap:** `encrypted-volumes` checks attached volumes. Do not assume it checks every unattached volume.

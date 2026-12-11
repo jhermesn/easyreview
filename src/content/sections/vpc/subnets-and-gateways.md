@@ -105,9 +105,9 @@ cards:
     trap: true
     facts: [vpc-region]
   - id: vpc-049
-    q: "How many internet gateways can be attached to an Amazon VPC at one time?"
-    a: "One internet gateway."
-    facts: [vpc-quotas]
+    q: "A company wants a central hub to route traffic between multiple Amazon VPCs, VPN connections, and AWS Direct Connect. Which component should it use?"
+    a: "A transit gateway. It acts as a central hub that routes traffic across VPCs, VPN connections, and Direct Connect."
+    facts: [peering-tgw]
   - id: vpc-050
     q: "What route distinguishes a VPN-only Amazon VPC subnet?"
     a: "It routes to a Site-to-Site VPN connection through a virtual private gateway and has no route to an internet gateway."
@@ -122,9 +122,9 @@ cards:
       - gateway-routes
       - gateway-region
   - id: vpc-109
-    q: "A VPC needs outbound IPv6 internet access without allowing internet hosts to initiate connections. Which gateway fits?"
-    a: "An egress-only internet gateway."
-    facts: [egress-only-ipv6]
+    q: "Why does AWS recommend placing most resources in private subnets rather than public subnets inside an Amazon VPC?"
+    a: "To protect AWS resources from direct internet exposure. Private subnets do not route directly to an internet gateway."
+    facts: [private-recommended, public-private]
   - id: vpc-110
     q: "How can two Amazon VPCs communicate over private IP addresses without a VPN connection?"
     a: "Use a VPC peering connection."
@@ -143,6 +143,9 @@ revised:
   - date: 2026-11-23
     note: The subnet card now tests VPN-only routing.
     cards: [vpc-050]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [vpc-049, vpc-109]
 ---
 Amazon VPC is your own isolated network in AWS. Inside it, subnets split the address range by Availability Zone, route tables steer traffic, and gateways connect the VPC to the internet, other networks or AWS services.
 

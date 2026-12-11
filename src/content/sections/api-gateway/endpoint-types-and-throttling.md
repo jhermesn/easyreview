@@ -77,9 +77,9 @@ cards:
     a: "Turn on API Gateway stage caching. Responses are served from the cache for the TTL, which defaults to 300 seconds and goes up to 3,600 seconds."
     facts: [stage-cache]
   - id: api-gateway-047
-    q: "A mobile app needs a serverless GraphQL API that reads and writes several DynamoDB tables. Which service fits better than API Gateway?"
-    a: "AWS AppSync, a managed GraphQL service; pipeline resolvers can combine operations on several tables for one field."
-    facts: [appsync]
+    q: "An Amazon CloudFront distribution sits in front of a Regional API Gateway endpoint for dynamic content without caching. How should you configure the cache behavior?"
+    a: "Configure CloudFront to forward all request headers to the Regional API Gateway origin."
+    facts: [cloudfront-forward-headers, regional]
   - id: api-gateway-056
     q: "A VPC has an execute-api interface endpoint with private DNS enabled, and workloads inside it can no longer reach a public API Gateway API's default URL. Why, and what is one workaround?"
     a: "Private DNS overrides `*.execute-api.<region>.amazonaws.com` in the VPC to point at the interface endpoint.\nPut a public custom domain name in front of the public API, or disable private DNS on the endpoint."
@@ -97,6 +97,10 @@ cards:
     q: "An application uses an interface VPC endpoint in one AWS account to invoke a private Amazon API Gateway REST API in another account. What must the API owner configure?"
     a: "An API resource policy authorizing that endpoint. Use `aws:SourceVpce` to restrict access to the intended VPC endpoint."
     facts: [cross-account-endpoint]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [api-gateway-047]
 ---
 API Gateway endpoint type decides where requests enter AWS, and throttling decides how many get through.
 

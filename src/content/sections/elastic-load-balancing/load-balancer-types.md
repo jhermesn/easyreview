@@ -499,7 +499,6 @@ An internet-facing load balancer can front the web tier while an internal load b
 - If the question says encrypt both connections through an NLB while terminating client TLS, think a TLS listener and TLS target group, because each connection needs its own TLS configuration.
 - If the question says TCP IP targets see the NLB address, think client IP preservation, because it defaults to disabled for that target type and protocol.
 - If the question says millions of requests per second at the transport layer, think Network Load Balancer, because it supports that scale with low latency.
-- If the question says two listeners on one load balancer port, think DuplicateListener, because the port is already in use.
 - If the question says route by method or query string, think ALB conditions, because they inspect HTTP request fields.
 - If the question says gradually expose a release, think weighted forward actions, because group weights divide matching requests.
 - If the question says the application must decrypt TLS, think an NLB TCP listener on port 443, because it passes encrypted traffic through.

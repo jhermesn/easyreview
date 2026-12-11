@@ -59,7 +59,7 @@ IAM controls who can do what in an AWS account. Users are identities for people,
 
 ### How it works
 
-1. Create identities. AWS prefers roles and IAM Identity Center users with temporary credentials; an IAM user has long-term credentials.
+1. Create identities. AWS prefers roles with temporary credentials; an IAM user has long-term credentials.
 2. Collect users with the same job into a group.
 3. Attach policies to the group, user or role. A policy lists allowed or denied actions on resources.
 4. Start from AWS managed policies, then narrow them into customer managed policies that give only what each job needs.
@@ -67,17 +67,12 @@ IAM controls who can do what in an AWS account. Users are identities for people,
 ### Exam cues
 
 - If the question says an IAM resource wildcard grants access too broadly, think multiple matching resources, because an ARN wildcard can extend the scope.
-- If the question says grant permission to upload an S3 object, think s3:PutObject, because adding an object requires that permission.
 - If the question says many users need the same permissions, think IAM group, because a group policy gives its permissions to each user in the group.
 - If the question says only the permissions needed for a task, think least privilege, because it limits actions on specific resources under specific conditions.
-- If the question says a friendly IAM user sign-in URL, think account alias, because it replaces the numeric account ID in the URL.
-- If the question says store a server certificate, think AWS Certificate Manager (ACM), because it is preferred; use IAM in Regions ACM does not support.
-- If the question says grant broad service access without IAM or Organizations administration, think `PowerUserAccess`, because it excludes most IAM, Organizations, and Account management actions.
 
 ### Remember
 
 - Prefer temporary credentials (roles) over long-term IAM user keys.
 - For IAM users with long-term credentials, require MFA, update access keys and remove unused users and credentials.
-- An IAM user belongs to one account. Credentials: console password, access keys, both, or none yet when created through the CLI or API.
 
 > **Trap:** AWS managed policies do not always grant least privilege. They cover common use cases and can grant more than a specific task needs.

@@ -33,33 +33,24 @@ cards:
     a: The customer. AWS secures the infrastructure that runs the service.
     facts: [least-privilege, data-policy]
 ---
-Securing AI starts by asking how much of the solution you own. The Generative AI Security Scoping Matrix answers that in five scopes, and the controls follow: least privilege, private networking, encryption and data policies.
+AI workloads need controls for sensitive data, model access and communications. These controls help protect training data and prompts.
 
 ### How it works
 
-| Scope | You use | You own |
-|---|---|---|
-| 1 Consumer app | A public generative AI service | Only what you type in |
-| 2 Enterprise app | A vendor app with AI features | The contract and your data |
-| 3 Pre-trained model | Your app on a third-party FM (e.g. via Bedrock) | App, prompts, data |
-| 4 Fine-tuned model | A third-party FM tuned on your data | Plus the custom model |
-| 5 Self-trained model | A model trained from scratch | Everything |
-
-1. Classify data and decide which categories may reach prompts or training.
-2. Grant least-privilege IAM access to models, knowledge bases and data stores.
-3. Keep traffic private (AWS PrivateLink) and encrypt data at rest (AWS KMS) and in transit (TLS).
-4. Find sensitive data with Amazon Macie; log with CloudTrail and model invocation logging.
+1. Classify data and restrict which categories can be used for training and inference.
+2. Grant least-privilege access to foundation model endpoints and use private network communication between models and applications.
+3. Encrypt training and fine-tuning datasets and vector databases at rest, with fine-grained access controls. Protect prompts, outputs and retrieved context in transit with TLS.
 
 ### Exam cues
 
-- If the question says public chatbot and confidential data, think scope 1; keep confidential data out.
-- If the question says fine-tune a provider's model, think scope 4.
-- If the question says private connectivity to the model API, think AWS PrivateLink.
-- If the question says find PII in S3 training data, think Amazon Macie.
+- If the question says public consumer app and confidential data, use public, non-proprietary data because the provider may use submissions to improve its models.
+- If the question asks how to protect prompts in transit, think TLS.
+- If the question asks how to protect training data or vector databases at rest, think encryption and fine-grained access controls.
+- If the question asks how to reduce privacy risks in prompts, think data classification and restrictions on personal information.
 
 ### Remember
 
-- Five scopes, by ownership; five disciplines, by concern.
-- Encrypt training data, fine-tuning data and vector stores; TLS for prompts and context.
+- Grant least-privilege access to foundation model endpoints.
+- Encrypt datasets and vector databases at rest, and protect prompts and retrieved context in transit.
 
-> **Trap:** Moving from scope 3 to 5 adds responsibility. Every extra piece you own, you must secure.
+> **Trap:** Encryption alone does not decide which sensitive data should be used. Data governance policies also restrict data used for training and inference.

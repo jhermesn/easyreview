@@ -215,7 +215,7 @@ Security groups and network ACLs build on the VPC security basics with rule eval
 ### How it works
 
 1. An ACL evaluates rule numbers from lowest to highest and stops at the first match. Every subnet associates with one ACL at a time, and an ACL change affects every subnet associated with it, including subnets sharing the default ACL.
-2. Security group permissions combine across attached groups. Stateful connection tracking keeps existing connections alive until timeout even after a rule is removed, whereas a stateless subnet ACL deny in either direction breaks them immediately. Some paths (such as NAT gateways, NLBs, PrivateLink interface endpoints, and Network Firewall endpoints) are automatically tracked regardless of security group rules; for public ALBs, allowing untracked connections helps avoid connection tracking exhaustion.
+2. Security group permissions combine across attached groups. Stateful connection tracking keeps existing connections alive until timeout even after a rule is removed, whereas a stateless subnet ACL deny in either direction breaks them immediately. Some paths (such as NAT gateways, NLBs, PrivateLink interface endpoints, and Network Firewall endpoints) are automatically tracked regardless of security group rules.
 3. Allow the client's ephemeral ports in ACL return-path rules. The client selects these temporary ports when it opens a connection.
 
 ACL rules match protocol, applicable ports and a source CIDR inbound or destination CIDR outbound. They do not accept security group IDs.
@@ -232,7 +232,6 @@ A VPC owner can also share its eligible security groups through AWS RAM with acc
 
 ### Exam cues
 
-- If the question says automate security group ingress changes, think the EC2 ingress authorization and revoke APIs, because they add and remove inbound rules.
 - If the question says allow RDP administration, think trusted administrator IP ranges, because broad inbound access exposes the service.
 - If the question says configure FTP for AWS Transfer Family, think control and data channel rules, because the two channels use different ports.
 - If the question says block an IP range for an entire subnet, think an early ACL deny rule, because security groups cannot express deny rules.

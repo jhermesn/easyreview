@@ -128,9 +128,6 @@ IT controls are split the same way:
 
 ### Exam cues
 
-- If the question says assess S3, IAM or STS, think the AWS permitted services list, because these services are not listed for testing without prior approval.
-- If the question says assess owned RDS or Aurora resources, think the AWS permitted services list, because both appear on it subject to the testing policy.
-- If the question says a security test includes command and control, think prior AWS approval, because the testing policy requires it.
 - If the question says data center, hardware or physical security, think AWS.
 - If the question says guest OS patches on Amazon EC2, security groups or IAM users, think customer.
 - If the question says patching on Amazon RDS or AWS Lambda, think AWS.

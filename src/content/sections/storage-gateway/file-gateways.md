@@ -68,8 +68,8 @@ cards:
     a: "AWS stopped offering it on May 12, 2025. Existing appliances receive support until May 2028."
     facts: [hardware-end]
   - id: storage-gateway-020
-    q: "Should an administrator install arbitrary software inside an AWS Storage Gateway appliance?"
-    a: "No. Treat it as a managed virtual machine and use the AWS gateway update mechanism."
+    q: "A team runs an AWS Storage Gateway as an on-premises virtual machine and wants to customize it with extra software. What does AWS advise?"
+    a: "Do not change the appliance software. Treat it as a managed virtual machine that updates through the gateway's own update mechanism."
     facts: [managed-appliance]
   - id: storage-gateway-021
     q: "Does the size of an S3 File Gateway cache guarantee that files stay cached for a fixed time?"
@@ -120,6 +120,9 @@ revised:
   - date: 2026-11-23
     note: The card now covers file path to object key mapping.
     cards: [storage-gateway-009]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [storage-gateway-020]
 ---
 S3 File Gateway lets existing applications use shared files while storing their data as S3 objects. Network File System (NFS) and Server Message Block (SMB) are protocols for accessing files over a network. Think of the gateway as a file interface backed by an S3 bucket.
 

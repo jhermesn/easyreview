@@ -56,13 +56,16 @@ cards:
     a: "AWS Batch runs batch jobs and manages the underlying infrastructure."
     facts: [purpose]
   - id: batch-006
-    q: "Can AWS Batch jobs use EC2 Reserved Instances?"
-    a: "Yes. Batch can use Reserved Instances with ECS Managed Instances."
-    facts: [reserved-instances]
+    q: "Which AWS compute options can AWS Batch use to run containerized jobs?"
+    a: "Amazon EC2 instances (including Spot), AWS Fargate or ECS Managed Instances."
+    facts: [capacity-types]
 revised:
   - date: 2026-11-19
     note: The maximum Lambda function timeout is now 1,800 seconds (30 minutes), up from 900 seconds (15 minutes).
     cards: [batch-004]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [batch-006]
 ---
 AWS Batch runs batch jobs: units of work, such as simulations or data processing, that run to completion without user interaction. You submit jobs; Batch finds and provisions the compute and spreads the work.
 

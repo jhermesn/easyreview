@@ -119,7 +119,7 @@ VPC Flow Logs record information about IP traffic at network interfaces. They he
 2. Select CloudWatch Logs, S3, or Data Firehose as the destination. Collection happens outside the traffic path.
 3. Aggregate traffic into flow records containing addresses, ports, protocol, counts, times, an action, and a logging status. Metadata describes a connection; it does not contain the application data inside packets.
 4. Compare request and response records. An accepted request followed by a rejected reply can point to a subnet ACL missing its return-path rule. Use CloudWatch Logs Insights to query and aggregate flow logs by source, destination, and time.
-5. For full packet inspection, use Traffic Mirroring on supported interfaces (including requester-managed interfaces from RDS or ElastiCache). Mirror filters can reject local-VPC CIDR traffic and accept the rest to mirror only non-VPC traffic.
+5. For full packet inspection, use Traffic Mirroring on supported interfaces. Mirror filters can reject local-VPC CIDR traffic and accept the rest to mirror only non-VPC traffic.
 
 For monitoring appliances in another VPC, a mirror source can send packet copies to a Gateway Load Balancer endpoint in its consumer VPC. The Gateway Load Balancer and its monitoring appliances reside in the provider VPC.
 
@@ -130,7 +130,7 @@ For monitoring appliances in another VPC, a mirror source can send packet copies
 
 For CloudWatch Logs delivery, supply an IAM role in the flow log owner's account with publishing permissions and a trust policy allowing the flow logs service to assume it. Missing delivery permissions can prevent publication.
 
-Flow Logs exclude traffic to the reserved default VPC router address and to the Amazon DNS server. Traffic to custom DNS servers is logged. Mirrored source traffic is excluded; mirrored traffic is visible at the mirror target.
+Flow Logs exclude traffic to the reserved default VPC router address and to the Amazon DNS server. Traffic to custom DNS servers is logged.
 
 ### Exam cues
 
@@ -143,13 +143,9 @@ Flow Logs exclude traffic to the reserved default VPC router address and to the 
 ### Remember
 
 - Router-address and Amazon DNS traffic are excluded, while custom DNS traffic is logged.
-- Mirrored traffic is recorded at the target, not the source.
-
 - Default maximum aggregation interval: ten minutes. One minute is selectable. This is a capture window; publication adds delay.
 - Nitro instance interfaces aggregate in one minute or less. Nitro is the EC2 platform used by those instances.
 - Collection and publication can take several minutes; this is not a real-time stream.
 - Out-of-path collection does not affect traffic throughput or latency.
-- Flow logs exclude traffic between an endpoint network interface and a Network Load Balancer network interface.
-- Only requester-managed interfaces created by RDS or ElastiCache are supported as Traffic Mirroring sources.
 
 > **Trap:** `REJECT` alone does not name a particular security rule or prove that an ACL caused the rejection. Examine both directions and the applicable controls.

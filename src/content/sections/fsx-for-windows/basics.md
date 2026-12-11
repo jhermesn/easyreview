@@ -22,15 +22,19 @@ cards:
     a: Either AWS Managed Microsoft AD or a Microsoft Active Directory domain the customer runs.
     facts: [active-directory]
   - id: fsx-for-windows-004
-    q: "Which SMB versions does Amazon FSx for Windows File Server support?"
-    a: "SMB versions 2.0 through 3.1.1."
-    facts: [smb]
+    q: "Does a team need to manage Windows file server hardware or OS patching when using Amazon FSx for Windows File Server?"
+    a: "No. Amazon FSx for Windows File Server provides fully managed Microsoft Windows file servers with a native Windows file system."
+    trap: true
+    facts: [windows-files]
 revised:
   - date: 2026-11-23
     note: The directory card now tests the supported Active Directory types.
     cards: [fsx-for-windows-001]
   - date: 2026-11-23
     note: The SMB card now tests the supported protocol versions.
+    cards: [fsx-for-windows-004]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [fsx-for-windows-004]
 ---
 Amazon FSx for Windows File Server gives Windows workloads managed file shares.

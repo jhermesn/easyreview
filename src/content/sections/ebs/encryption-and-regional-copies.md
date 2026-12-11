@@ -226,8 +226,6 @@ To encrypt an existing unencrypted disk, take a snapshot, make an encrypted copy
 | Share an encrypted snapshot | Customer managed key plus snapshot and key permissions | A default AWS managed key snapshot needs an associated customer managed key first |
 | Evaluate attached-volume encryption | AWS Config `encrypted-volumes` | Optional `kmsId` checks the expected key |
 
-When an encrypted volume is attached, EC2 obtains a KMS grant, decrypts the data key and keeps the plaintext key in Nitro hardware memory for the attachment. A new empty volume gets a unique data key. Restoring an owned encrypted snapshot reuses its data key when the KMS key is unchanged; a different KMS key creates a new data key.
-
 ### Exam cues
 
 - If the question says choose a KMS key for EBS encryption, think a symmetric encryption key, because EBS does not support asymmetric keys for volume encryption.
@@ -237,8 +235,6 @@ When an encrypted volume is attached, EC2 obtains a KMS grant, decrypts the data
 - If the question says an encrypted snapshot must be shared with another account, think a customer managed key and both permissions, because snapshot permission alone is insufficient.
 
 ### Remember
-
-- EBS presents logically empty block devices before customer use or reuse; raw blocks are zeroed or contain cryptographically pseudorandom data.
 
 - You cannot change the key attached to an existing EBS volume or snapshot.
 - Snapshot copies can use a different key.

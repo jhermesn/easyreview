@@ -44,9 +44,13 @@ cards:
     a: "Amazon Comprehend Medical, the clinical-text version of Comprehend."
     facts: [comprehend-medical]
   - id: comprehend-009
-    q: "Which Amazon Comprehend Medical operation detects protected health information in clinical text?"
-    a: "DetectPHI."
-    facts: [medical-detect-phi]
+    q: "Which AWS service can detect and redact personally identifiable information (PII) in text?"
+    a: "Amazon Comprehend, which detects PII entities in English or Spanish text and can locate or redact them."
+    facts: [pii-detection]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [comprehend-009]
 ---
 Amazon Comprehend reads text and tells you what's in it: the people, places and organizations mentioned, key phrases, the language and the sentiment. It needs no machine learning expertise.
 

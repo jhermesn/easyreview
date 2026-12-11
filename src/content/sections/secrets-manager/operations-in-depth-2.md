@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER secrets-manager/operations-in-depth-2"
+title: "Secret selection, references, and limits"
 level: professional
 order: 70
 facts:
@@ -64,18 +64,29 @@ cards:
       - discovery-date
     trap: true
 ---
-PLACEHOLDER first paragraph.
+Secrets Manager provides additional controls for scheduling rotation, targeting specific secret versions, staying within payload limits, and integrating with other AWS services. Understanding these options helps you handle operational edge cases, bridge Parameter Store integrations, and avoid deprecated secret-scanning paths.
 
 ### How it works
 
-PLACEHOLDER
+1. Calling `RotateSecret` starts rotation immediately by default. Setting `RotateImmediately` to `false` defers the rotation to the next scheduled window while still running `testSecret` to test the Lambda rotation configuration.
+2. Calling `GetSecretValue` lets you select a specific version with `VersionId` or a staging label with `VersionStage`, where `AWSCURRENT` marks the current version, `AWSPREVIOUS` marks the previous version, and `AWSPENDING` marks a pending rotation version. If you provide both `VersionId` and `VersionStage`, they must identify the same version.
+3. Keep each secret value within the Secrets Manager size quota of 65,536 bytes.
+4. For tools that use Parameter Store, retrieve a Secrets Manager secret through the reserved `/aws/reference/secretsmanager/` path using `GetParameter` or `GetParameters`. Parameter Store enforces the secret's permissions and does not retain secret data.
+5. Existing CodeGuru Reviewer repository associations can integrate with Secrets Manager to find unprotected secrets in code and guide replacing hardcoded values. Since November 7, 2025, CodeGuru Reviewer cannot create new repository associations and works only with existing ones.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says Lambda rotation should wait until the scheduled window rather than changing credentials immediately, think `RotateSecret` with `RotateImmediately` set to `false`, because deferral waits for the next window while testing the configuration with `testSecret`.
+- If the question says an application needs the previous secret version for troubleshooting, think `VersionStage` set to `AWSPREVIOUS`, because `AWSPREVIOUS` identifies the previous version.
+- If the question says a deployment tool only accepts Parameter Store references for a credential stored in Secrets Manager, think `/aws/reference/secretsmanager/` with `GetParameter` or `GetParameters`, because Parameter Store enforces the secret permissions and does not retain the data.
+- If the question says a team wants to create a new CodeGuru Reviewer repository association to scan for hardcoded secrets, think no, because since November 7, 2025, CodeGuru Reviewer can be used only with existing repository associations.
 
 ### Remember
 
-PLACEHOLDER
+- `RotateSecret` starts rotation immediately by default; `RotateImmediately: false` defers to the next scheduled window and runs `testSecret`.
+- `GetSecretValue` accepts `VersionId` or `VersionStage` (`AWSCURRENT`, `AWSPREVIOUS`, `AWSPENDING`), and both must identify the same version if provided together.
+- Secret value size quota: 65,536 bytes.
+- Parameter Store `/aws/reference/secretsmanager/` references enforce Secrets Manager permissions and do not retain secret data.
+- Since November 7, 2025, CodeGuru Reviewer cannot create new repository associations.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** You cannot create a new CodeGuru Reviewer repository association to discover hardcoded secrets as of November 7, 2025; only existing associations can use its Secrets Manager integration. Also, if you provide both `VersionId` and `VersionStage` to `GetSecretValue`, they must identify the same version.

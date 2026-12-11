@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ebs/operations-in-depth-2"
+title: Data keys and block isolation
 level: professional
 order: 80
 facts:
@@ -33,18 +33,27 @@ cards:
     a: "Logically empty block devices before customer use or reuse. The raw blocks contain zeroes or cryptographically pseudorandom data."
     facts: [empty-before-reuse]
 ---
-PLACEHOLDER first paragraph.
+Amazon EBS isolates logical block devices before customer allocation and manages a separate data key for each encrypted volume. AWS KMS protects the stored data key, while Amazon EC2 holds the decrypted plaintext key only in Nitro hardware memory during attachment.
 
 ### How it works
 
-PLACEHOLDER
+1. Before allocating a logical block device for customer use or reuse, Amazon EBS makes it empty using zeroed blocks or cryptographically pseudorandom contents.
+2. When you create a new empty encrypted EBS volume, EBS obtains a unique data key from AWS KMS and stores it encrypted under the selected KMS key.
+3. When you restore an EBS volume from an owned encrypted snapshot, EBS reuses the snapshot's data key if you select the same KMS key, or creates a new data key if you choose a different KMS key.
+4. When you attach an encrypted EBS volume to an EC2 instance, EC2 obtains a KMS grant and has KMS decrypt the data key, keeping the plaintext data key in Nitro hardware memory while the volume is attached.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says two new empty encrypted EBS volumes use the same KMS key, think separate unique data keys, because EBS obtains a new data key from AWS KMS for each new empty volume.
+- If the question says an EBS volume is restored from an owned encrypted snapshot using a different KMS key, think a new data key, because the snapshot data key is reused only when the KMS key stays the same.
+- If the question says what happens to the encryption key when attaching an encrypted EBS volume to EC2, think a KMS grant and Nitro hardware memory, because EC2 decrypts the data key via a grant and keeps the plaintext key in Nitro hardware memory while attached.
+- If the question says a security review asks whether a newly allocated EBS volume could expose a previous customer's blocks, think logically empty block devices, because EBS initializes blocks with zeroes or cryptographically pseudorandom contents before use or reuse.
 
 ### Remember
 
-PLACEHOLDER
+- Each new empty encrypted EBS volume gets its own unique data key, stored encrypted under the selected KMS key.
+- Restoring an owned encrypted snapshot reuses the snapshot data key with the same KMS key, and creates a new data key with a different KMS key.
+- Attaching an encrypted EBS volume requires a KMS grant; EC2 keeps the plaintext data key in Nitro hardware memory while the volume is attached.
+- Amazon EBS makes logical block devices empty with zeroed blocks or cryptographically pseudorandom contents before customer use or reuse.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Using the same KMS key for multiple new empty encrypted volumes does not mean those volumes share a data key. Each new empty volume receives a unique data key, and restoring an owned encrypted snapshot under a different KMS key also creates a new data key.

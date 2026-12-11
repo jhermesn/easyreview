@@ -25,13 +25,16 @@ cards:
     a: It continuously copies disk block changes from source servers to a target staging area.
     facts: [agent]
   - id: elastic-disaster-recovery-014
-    q: "Where can an AWS Elastic Disaster Recovery operator see a source server replication progress and lag?"
-    a: "The source server recovery dashboard."
-    facts: [recovery-dashboard]
+    q: "Can AWS Elastic Disaster Recovery protect cloud-based applications as well as on-premises servers?"
+    a: "Yes. It recovers both on-premises and cloud-based applications running on supported server operating systems."
+    facts: [scope]
 revised:
   - date: 2026-11-23
     note: One card now tests what the replication agent copies.
     cards: [elastic-disaster-recovery-001]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [elastic-disaster-recovery-014]
 ---
 AWS Elastic Disaster Recovery replicates servers into AWS so they can be recovered quickly.
 

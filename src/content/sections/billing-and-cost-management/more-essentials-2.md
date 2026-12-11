@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER billing-and-cost-management/more-essentials-2"
+title: Spend alerts and chargeback
 level: foundational
 order: 100
 facts:
@@ -33,18 +33,24 @@ cards:
     a: "AWS Billing Conductor creates customized chargeback data separately from the AWS invoice."
     facts: [billing-conductor-chargeback, billing-conductor-invoice]
 ---
-PLACEHOLDER first paragraph.
+AWS offers tools to detect unusual spending, monitor reservation targets, and produce custom chargeback data. Each addresses a different cost management need.
 
 ### How it works
 
-PLACEHOLDER
+1. AWS Cost Anomaly Detection uses machine learning to detect unusual spending patterns, accounting for seasonality and natural growth to reduce false alerts.
+2. It sends individual alerts or aggregated reports by email or to Amazon SNS. Amazon Q Developer in chat applications can forward SNS alerts to a Slack channel.
+3. An AWS Budgets reservation budget alerts when utilization or coverage falls below its configured threshold.
+4. AWS Billing Conductor provides customized cost data for chargeback without changing the AWS invoice.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says detect an unexpected spending pattern, think AWS Cost Anomaly Detection, because it uses machine learning to identify unusual spend.
+- If the question says alert when reservation coverage or utilization falls below a target, think a reservation budget, because it monitors the configured threshold.
+- If the question says create custom chargeback data without changing the AWS invoice, think AWS Billing Conductor, because it provides separate customized cost data.
 
 ### Remember
 
-PLACEHOLDER
+- Anomaly alerts can arrive individually or in aggregated reports by email or Amazon SNS.
+- Reservation budgets can alert on coverage or utilization.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** AWS Billing Conductor's customized chargeback data does not change the AWS invoice.

@@ -30,9 +30,13 @@ cards:
     trap: true
     facts: [inventory-history]
   - id: config-055
-    q: "How can AWS Config retain Systems Manager patch compliance history?"
-    a: "Enable recording for the Systems Manager patch compliance resource type."
-    facts: [patch-history]
+    q: "How does AWS Config help a team understand dependencies before changing an AWS resource?"
+    a: "AWS Config shows how AWS resources relate to each other, along with their configurations and change history."
+    facts: [inventory-history]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [config-055]
 ---
 AWS Config keeps an inventory of AWS resources with their configuration history, and checks them against rules for compliance.
 

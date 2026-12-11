@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cloud-adoption/more-essentials-2"
+title: Migration and modernization tools
 level: foundational
 order: 60
 facts:
@@ -29,18 +29,22 @@ cards:
     a: AWS App2Container. It closed to new customers on November 7, 2025.
     facts: [app2container, app2container-availability]
 ---
-PLACEHOLDER first paragraph.
+AWS offers tools for coordinating migrations, modernizing workloads and moving applications into containers. Each addresses a different migration need.
 
 ### How it works
 
-PLACEHOLDER
+1. Cloud Migration Factory on AWS coordinates and automates tasks in large migrations.
+2. AWS Transform provides tools for modernization and migration across workloads.
+3. AWS App2Container helps move existing applications into containers managed by services including Amazon ECS and Amazon EKS.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says coordinate tasks across a large migration, think Cloud Migration Factory on AWS, because it automates those tasks.
+- If the question says modernize and migrate workloads, think AWS Transform, because it provides tools for both.
+- If the question says move existing applications into containers for Amazon ECS or Amazon EKS, think AWS App2Container, because it helps containerize applications.
 
 ### Remember
 
-PLACEHOLDER
+- AWS App2Container closed to new customers on November 7, 2025.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** AWS App2Container helps move applications into containers, but it closed to new customers on November 7, 2025.

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER sdks/operations-in-depth"
+title: "Pagination tokens and retry modes"
 level: professional
 order: 20
 facts:
@@ -42,18 +42,28 @@ cards:
     a: Adaptive mode. Its rate limiter is shared by requests using the client.
     facts: [retry-adaptive, retry-opt-in]
 ---
-PLACEHOLDER first paragraph.
+Application code calling AWS APIs at scale must collect every page of a multi-part response and recover from throttling without stalling unrelated traffic. Treat `NextToken` (or a supported paginator) as the mechanism that walks through all available items, and retry modes as the rules that control backoff, attempt limits, and client-level rate limiting.
 
 ### How it works
 
-PLACEHOLDER
+1. Paginated calls such as Systems Manager `DescribeInstanceInformation` return a `NextToken` for the next set of items. Supply that token in the next request and repeat until `NextToken` is empty, or use a supported paginator such as the Boto3 paginator for `DescribeInstanceInformation`.
+2. `DescribeInstanceInformation` does not return stopped or terminated nodes, so missing instances in those states are excluded by the API rather than missed by pagination.
+3. Under the documented 2026 retry behavior (enabled with `AWS_NEW_RETRIES_2026=true` until it becomes the default), standard retry mode sends the initial request without delay, then retries using exponential backoff with jitter within a retry quota.
+4. Adaptive retry mode adds a per-client rate limiter on top of standard retries. Because that rate limiter is shared across the client, throttling on one resource can delay initial requests and slow unaffected resources sharing the same client.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a Systems Manager `DescribeInstanceInformation` script misses nodes, think `NextToken` pagination (or a supported paginator) and node state, because the call returns the next set only until `NextToken` is empty and never returns stopped or terminated nodes.
+- If the question says an SDK script receives throttling errors while paging through results, think standard retry mode with exponential backoff and jitter, because the SDK manages retry delays and retry quotas.
+- If the question says throttling on one resource slows requests to other unaffected resources on the same client, think adaptive retry mode, because its per-client rate limiter can delay initial requests for all requests using that client.
+- If the question asks for default maximum attempts under the documented 2026 retry behavior, think 3 total attempts in general and 4 for DynamoDB and DynamoDB Streams, because those counts include the initial request and require `AWS_NEW_RETRIES_2026=true` until it becomes the default.
 
 ### Remember
 
-PLACEHOLDER
+- `DescribeInstanceInformation` returns `NextToken` until no further items remain, and omits stopped or terminated nodes.
+- Boto3 provides a paginator for `DescribeInstanceInformation` responses.
+- The documented 2026 retry behavior requires `AWS_NEW_RETRIES_2026=true` until it becomes the default; earlier behavior differs in backoff timing, retry quota costs, and service defaults.
+- Under the documented 2026 behavior, the general default is 3 total attempts (including the initial request); DynamoDB and DynamoDB Streams default to 4.
+- Standard mode does not delay the initial request; adaptive mode can delay initial requests through its per-client rate limiter.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Adaptive retry mode can slow unaffected workloads on a shared SDK client because its rate limiter applies per client and can delay initial requests. Also, missing stopped or terminated nodes from `DescribeInstanceInformation` is normal API behavior, not an unfollowed `NextToken`.

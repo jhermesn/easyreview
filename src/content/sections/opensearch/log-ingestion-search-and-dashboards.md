@@ -115,13 +115,17 @@ cards:
     a: "An IP-based domain access policy. For VPC domains, use security groups for IP restrictions."
     facts: [public-domain-policy]
   - id: opensearch-015
-    q: "How do data nodes in an Amazon OpenSearch Service VPC domain without dedicated coordinator nodes receive private network addresses?"
-    a: "OpenSearch Service creates an elastic network interface for each data node and assigns it a private IP address from the subnet."
-    facts: [vpc-node-interfaces]
+    q: "A team needs log search and analytics for an infrequent, unpredictable workload without manually sizing cluster nodes. Which Amazon OpenSearch option fits?"
+    a: "Amazon OpenSearch Serverless collections.\nThey scale compute automatically for infrequent or unpredictable workloads and are always encrypted."
+    facts: [serverless]
   - id: opensearch-016
     q: "Security analysts already store logs in Amazon OpenSearch Service and want to investigate them interactively using SQL. Which interface fits?"
     a: "SQL Workbench in OpenSearch Dashboards. It runs on-demand SQL queries against the indexed data and displays the results."
     facts: [sql-query]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [opensearch-015]
 ---
 
 Amazon OpenSearch Service manages search and analytics clusters for workloads such as application log analysis. OpenSearch Dashboards visualizes the data.

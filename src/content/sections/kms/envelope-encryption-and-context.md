@@ -244,13 +244,11 @@ Envelope encryption protects data with a data key and protects that data key wit
 
 Encryption context is optional non-secret key-value information authenticated with symmetric-key ciphertext. It binds meaning to the encrypted value: changing or omitting the original context prevents decryption. Context can also limit access in policies and grants. It appears in plaintext in CloudTrail, so keep secrets out of it.
 
-Choose a symmetric KMS key for data encryption through integrated AWS services. For asymmetric keys, choose the key type and usage at creation: `KeySpec` selects the material, and `KeyUsage` fixes the purpose. An RSA key handles encryption/decryption or signing/verification. A NIST elliptic-curve key configured for `KEY_AGREEMENT` can derive a shared secret with a peer.
+Choose a symmetric KMS key for data encryption through integrated AWS services, because those integrations do not support asymmetric KMS keys.
 
-For signatures, KMS uses the private signing key. A verifier checks authenticity and integrity with the matching public key and signing algorithm, either in KMS or externally. Downloading the public key requires `kms:GetPublicKey`; recipients can then use the shared public key outside KMS.
+For signatures, KMS uses the private signing key. A verifier checks authenticity and integrity with the matching public key and signing algorithm, either in KMS or externally.
 
-For symmetric ciphertext created by KMS, `Decrypt` can identify the key from ciphertext metadata. Providing the intended key is recommended, and the caller still needs `kms:Decrypt` permission.
-
-The AWS Encryption SDK supports client-side envelope encryption with KMS wrapping keys or other supported keys, including raw AES-GCM and RSA keys. A wrapping key protects a data key. By default, the SDK generates a new data key for each encryption operation. Optional data key caching reduces KMS calls, latency, and cost by reusing keys. Its caching cryptographic materials manager requires a maximum cache-entry age and enforces message-count and byte-count limits; the latter use defaults unless configured. Use caching only when its benefits justify key reuse.
+The AWS Encryption SDK supports client-side envelope encryption with KMS wrapping keys or other supported keys, including raw AES-GCM and RSA keys. A wrapping key protects a data key. By default, the SDK generates a new data key for each encryption operation. Optional data key caching reduces KMS calls, latency, and cost by reusing keys. Use caching only when its benefits justify the security cost of key reuse.
 
 Applicable symmetric cryptographic operations share a request quota across keys in each account and Region. Creating more keys in the same account and Region does not provide separate quotas; reduce calls or request a quota increase.
 

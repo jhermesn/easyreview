@@ -23,9 +23,13 @@ cards:
     trap: true
     facts: [outbound]
   - id: ecs-083
-    q: "Does Amazon ECS Anywhere support Windows Server 2022 external instances after August 7, 2026?"
-    a: "No. Support for the listed Windows Server versions ended on that date."
-    facts: [windows-ended]
+    q: "An application runs on on-premises virtual machines and generates outbound traffic without needing inbound load balancing. How can a team manage those containers from the Amazon ECS control plane?"
+    a: "Register the on-premises virtual machines as external instances in an Amazon ECS cluster using ECS Anywhere.\nECS Anywhere suits outbound or data-processing workloads because service load balancing is not supported."
+    facts: [what, outbound]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ecs-083]
 ---
 ECS Anywhere extends an ECS cluster to servers you own: the same task definitions and console, with the containers running on premises.
 

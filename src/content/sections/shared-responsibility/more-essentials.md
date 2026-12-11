@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER shared-responsibility/more-essentials"
+title: Penetration testing
 level: foundational
 order: 20
 facts:
@@ -29,18 +29,26 @@ cards:
     a: "Yes, subject to the AWS penetration testing policy and its conditions."
     facts: [pentest-databases]
 ---
-PLACEHOLDER first paragraph.
+Customers can run security assessments and penetration tests on their own resources for permitted AWS services without prior AWS approval, subject to the AWS penetration testing policy. Not every service or test method is permitted without approval: some services are absent from the permitted list, DoS and DDoS tests are prohibited outside AWS's simulated DDoS testing policy, and tests that include command and control require prior approval.
 
 ### How it works
 
-PLACEHOLDER
+1. **Check the permitted services list:** Customers can assess their own resources for permitted services, such as Amazon RDS and Aurora, without prior AWS approval, subject to the testing policy.
+2. **Check for unlisted services:** Services absent from the permitted list, including Amazon S3, IAM and AWS STS, are not covered for security assessments without prior approval.
+3. **Check prohibited and approval-required activities:** AWS requires prior approval for security testing that includes command and control, and prohibits DoS and DDoS tests outside AWS's simulated DDoS testing policy.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says assess Amazon S3, IAM or AWS STS, think the AWS permitted services list, because these services are absent from it for testing without prior approval.
+- If the question says assess owned Amazon RDS or Aurora resources, think permitted without prior AWS approval, because AWS lists both on the permitted services list subject to its testing policy.
+- If the question says a security test includes command and control, think prior AWS approval, because the AWS penetration testing policy requires it.
+- If the question says DoS or DDoS testing, think prohibited outside AWS's simulated DDoS testing policy, because general DoS and DDoS tests are not permitted.
 
 ### Remember
 
-PLACEHOLDER
+- Permitted services (including Amazon RDS and Aurora): test customer-owned resources without prior AWS approval, subject to the testing policy.
+- Absent from the permitted list: Amazon S3, IAM and AWS STS.
+- Prior approval required: security testing that includes command and control.
+- Prohibited: DoS and DDoS tests outside AWS's simulated DDoS testing policy.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Permission to test your own resources on permitted services does not cover every AWS service or test method. Amazon S3, IAM and AWS STS are absent from the permitted list, and security testing that includes command and control requires prior AWS approval.

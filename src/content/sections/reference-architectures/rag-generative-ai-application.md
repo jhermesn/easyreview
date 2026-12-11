@@ -115,26 +115,26 @@ diagrams:
       - "If the response is not grounded in the retrieved sources, or contains blocked content such as PII, the guardrail intervenes instead of returning it."
 cards:
   - id: reference-architectures-196
-    q: "A company wants a chatbot that answers from its own documents without retraining a foundation model. Which approach and AWS feature fit?"
-    a: "**Retrieval augmented generation (RAG)** with **Amazon Bedrock Knowledge Bases**: retrieve relevant content, add it to the prompt, then generate."
-    facts: [rag, kb]
+    q: "How can a team apply consistent content filtering and sensitive-data safeguards across different foundation models in Amazon Bedrock?"
+    a: "Use **Amazon Bedrock Guardrails**, which applies configurable safeguards to both user inputs and model responses across foundation models."
+    facts: [guardrails]
   - id: reference-architectures-197
-    q: "Must the company fine-tune or retrain the model every time its documents change?"
-    a: "No. With RAG, a knowledge base re-ingests the documents; the model itself is not retrained."
-    trap: true
-    facts: [kb, ingestion]
+    q: "Which three types of attacks does the Amazon Bedrock Guardrails prompt attack filter detect?"
+    a: "**Jailbreaks** (bypassing model safety), **prompt injection** (overriding developer instructions) and **prompt leakage** (extracting the system prompt)."
+    facts: [prompt-attacks]
   - id: reference-architectures-198
-    q: "Why are documents split into chunks and turned into embeddings before RAG?"
-    a: "**Chunks** fit the model's context window, and **embeddings** are vectors that let the system find text with similar meaning to the question."
-    facts: [chunking, embedding, context-window, ingestion]
+    q: "How should a team protect datasets, vector databases, prompts and outputs in a generative AI RAG application?"
+    a: "Encrypt datasets and vector databases **at rest** with fine-grained access controls, and protect prompts, outputs and retrieved context **in transit** with TLS."
+    facts: [encryption]
   - id: reference-architectures-199
-    q: "At question time, what does a knowledge base do before calling the model?"
-    a: "It turns the question into a vector, retrieves the most similar chunks from the vector store and adds them to the prompt. RetrieveAndGenerate does both steps."
-    facts: [runtime, apis]
+    q: "Is Amazon Bedrock model invocation logging enabled by default, and where does it send request and response logs when turned on?"
+    a: "No, it is **disabled by default**. When enabled, it sends full request data, response data and metadata to Amazon CloudWatch Logs or Amazon S3."
+    trap: true
+    facts: [invocation-logging]
   - id: reference-architectures-200
-    q: "Which AWS services can store the vectors of a Bedrock knowledge base?"
-    a: "**Amazon OpenSearch Service** (recommended, including Serverless), **Aurora PostgreSQL** or **RDS for PostgreSQL**, and **Amazon S3 Vectors**, among others."
-    facts: [vector-stores, s3-vectors]
+    q: "How does RAG with Amazon Bedrock Knowledge Bases help an assistant answer from company data while reducing hallucinations?"
+    a: "It retrieves relevant company sources and adds them to the prompt without retraining the model, grounding answers in verified data."
+    facts: [rag, kb]
   - id: reference-architectures-201
     q: "The assistant sometimes gives confident answers that are not in the company documents. What reduces and detects this?"
     a: "RAG grounds answers in retrieved sources, and **Guardrails contextual grounding checks** flag responses that are not grounded or relevant."
@@ -156,6 +156,10 @@ cards:
     a: "No. Providers have **no access** to the model deployment accounts. Under shared responsibility, the customer controls its content, access and settings."
     trap: true
     facts: [provider-access, bedrock-shared]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [reference-architectures-196, reference-architectures-197, reference-architectures-198, reference-architectures-199, reference-architectures-200]
 ---
 AI Practitioner questions describe an assistant that must answer from company data, stay accurate and protect sensitive information, and ask which concept or AWS feature does each job. This design shows retrieval augmented generation end to end on Amazon Bedrock.
 

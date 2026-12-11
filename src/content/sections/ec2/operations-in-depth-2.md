@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ec2/operations-in-depth-2"
+title: Instance access recovery and local controls
 level: professional
 order: 130
 facts:
@@ -63,18 +63,30 @@ cards:
     a: "A Linux account username and its configured password. Reaching the serial console does not log the user into the operating system."
     facts: [serial-linux-os-login]
 ---
-PLACEHOLDER first paragraph.
+Operating EC2 instances at scale requires procedures to recover locked-out hosts and controls to verify identity and limit local access. When key pairs or administrator credentials are lost, or when network access is broken, recovery depends on offline root-volume edits or serial-port access alongside host-level and VPC-level boundaries.
 
 ### How it works
 
-PLACEHOLDER
+1. Linux SSH key recovery: stop the EBS-backed instance, detach its root volume, and attach it to a temporary instance. Add a new public key to `authorized_keys` on that volume, then reattach the root volume and start the original instance.
+2. Windows password reset (EC2Launch v2): verify that the EC2Launch v2 agent is installed and running, then stop the instance and detach its root volume. Attach the volume as a secondary volume to a temporary instance in the same Availability Zone that runs a different Windows version to avoid disk signature collisions.
+3. Delete the EC2Launch v2 `.run-once` file on the attached volume so once tasks run again. Reattach the root volume, start the original instance, and retrieve the new administrator password using the instance key pair.
+4. Host identity and IMDS filtering: compare the SSH host fingerprint shown during connection with the fingerprint obtained from the instance to verify its identity. On Linux, configure `iptables` owner rules to restrict Instance Metadata Service (IMDS) access by process user and allow only selected users.
+5. Serial console and endpoint limits: at a Linux login prompt reached through the EC2 Serial Console, sign in with an operating-system account that has a password configured on the instance. When planning private connectivity with EC2 Instance Connect Endpoint, account for the limit of one endpoint per VPC.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a Linux EC2 private key is lost, think temporary instance and root volume, because adding a new public key to `authorized_keys` restores SSH access on EBS-backed instances.
+- If the question says reset a Windows EC2 password with EC2Launch v2, think verify the agent and delete `.run-once` on a temporary instance of a different Windows version, because once tasks run again after the root volume is reattached.
+- If the question says verify an EC2 SSH host before trusting the connection, think compare the displayed SSH host fingerprint with the fingerprint obtained from the instance, because matching fingerprints help verify host identity.
+- If the question says restrict EC2 instance metadata access to specific Linux users, think `iptables` owner rules, because they filter local IMDS requests by process user.
+- If the question says deploy an EC2 Instance Connect Endpoint in each Availability Zone of a VPC, think one endpoint per VPC, because the per-VPC quota is fixed at one and cannot be increased.
+- If the question says a Linux login prompt appears in the EC2 Serial Console, think an OS account with a configured password, because reaching the serial console does not log you into the operating system.
 
 ### Remember
 
-PLACEHOLDER
+- Only one EC2 Instance Connect Endpoint is allowed per VPC, and this quota cannot be increased.
+- For EC2Launch v2 password resets, the temporary Windows instance must be in the same Availability Zone and use a different Windows version to avoid disk signature collisions.
+- Linux IMDS access can be restricted per process user with `iptables` owner rules.
+- EC2 Serial Console Linux login requires an OS account with a configured password on the instance.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** You cannot deploy one EC2 Instance Connect Endpoint per Availability Zone inside the same VPC; the limit is one endpoint per VPC and is not adjustable. Also, for Windows EC2Launch v2 password resets, using a temporary instance with the same Windows version risks disk signature collisions.

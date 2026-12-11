@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER kms/operations-in-depth-2"
+title: Key types, data key reuse and grant limits
 level: professional
 order: 105
 facts:
@@ -72,18 +72,33 @@ cards:
     a: "Both remove the grant and its permissions. A principal specified in the grant retires it; an authorized key administrator typically revokes it."
     facts: [grant-lifecycle]
 ---
-PLACEHOLDER first paragraph.
+A few KMS details decide whether a design works: which key type each API accepts, how long the Encryption SDK reuses a data key, how Decrypt finds its key, and how grants end. Each is fixed by a rule that is easy to assume wrongly.
 
 ### How it works
 
-PLACEHOLDER
+1. Pick the key type at creation. `KeySpec` selects the key material and `KeyUsage` selects the allowed purpose. Both are fixed afterward, so an RSA key serves either encryption/decryption or signing/verification, never both. A NIST elliptic-curve key pair set to `KEY_AGREEMENT` derives a shared secret with a peer public key, so ECC is not only for signatures. See CreateKey and DeriveSharedSecret.
+2. Match the API to the key. `GenerateDataKeyPair` needs a symmetric encryption KMS key. It cannot use an asymmetric key or a key in a custom key store. See GenerateDataKeyPair.
+3. Share an asymmetric public key by calling `GetPublicKey`, which needs `kms:GetPublicKey`. The downloaded key can be used outside KMS for compatible operations. See GetPublicKey.
+4. For symmetric ciphertext that KMS produced, `Decrypt` can recover the key identifier from the ciphertext metadata. Naming the intended key is still recommended, and the caller needs `kms:Decrypt` either way. See Decrypt.
+5. The AWS Encryption SDK normally creates a new data key for every encryption operation. Optional data key caching reuses keys to cut KMS requests, latency, and cost, and is worth using only when that gain justifies the security cost of reuse. See data key caching.
+6. When caching is on, the caching cryptographic materials manager requires a maximum cache-entry age. It also enforces message-count and byte-count limits, which use defaults unless configured. See cache security thresholds.
+7. A grant allows chosen operations on one KMS key without a policy edit, for exactly one grantee: an IAM principal or an AWS service principal. Several grantees need several grants. Retiring or revoking a grant removes its permissions. A principal named in the grant retires it, and a key administrator typically revokes it. See grants.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says one RSA key must both encrypt and sign, think two keys, because KeyUsage cannot change after creation.
+- If the question says derive a shared secret with a peer, think an elliptic-curve key with `KEY_AGREEMENT`, because that usage combines the KMS private key with the peer public key.
+- If the question says generate a data key pair from a custom key store key, think it fails, because the API needs a symmetric encryption key outside a custom store.
+- If the question says external verifiers need a public key, think `kms:GetPublicKey`, because the downloaded key works outside KMS.
+- If the question says Decrypt omits the key ID, think it can still work with `kms:Decrypt`, because KMS reads the key from the ciphertext metadata.
+- If the question says limit reuse of cached data keys, think cache-entry age plus message and byte limits, because caching trades security for fewer KMS calls.
+- If the question says one grant should cover several unrelated roles, think separate grants, because a grant has one grantee.
 
 ### Remember
 
-PLACEHOLDER
+- Caching: maximum cache-entry age is required; message-count and byte-count limits have defaults.
+- Without caching, the SDK makes a new data key for each encryption operation.
+- `KeySpec` and `KeyUsage` cannot be changed after creation.
+- One grantee per grant; retire and revoke both remove the permissions.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Omitting the key ID from Decrypt does not remove the permission requirement. KMS can find the key in the ciphertext metadata, but the caller still needs `kms:Decrypt`.

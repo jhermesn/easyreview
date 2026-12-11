@@ -108,7 +108,6 @@ Data transfer pricing depends on direction and distance. Data coming in from the
 
 ### Exam cues
 
-- If the question says an internet upload uses S3 Transfer Acceleration, think a possible acceleration charge, because acceleration pricing is separate; AWS waives it when it expects no speed improvement over a regular upload.
 - If the question says copy objects between S3 buckets in one Region, think no data transfer charge, because S3 does not charge for that transfer; request charges can still apply.
 - If the question says uploading data to AWS costs, think free inbound.
 - If the question says copying data to another Region, think charged out of the source Region.
@@ -121,6 +120,5 @@ Data transfer pricing depends on direction and distance. Data coming in from the
 - 100 GB out to the internet free per month, across all services and Regions (except China and GovCloud).
 - Cross-AZ for EC2: 0.01 USD/GB each way.
 - S3 to an AWS service in the same Region: free.
-- S3 Transfer Acceleration has separate pricing; uploads expected to gain no speed incur no acceleration charge.
 
 > **Trap:** Multi-AZ designs are not free of transfer costs. Replication and traffic between AZs are charged for many services.

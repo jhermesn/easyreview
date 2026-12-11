@@ -92,8 +92,6 @@ CloudTrail log file integrity validation gives auditors evidence that delivered 
 
 ### Remember
 
-- CloudTrail signs with a Region-specific private key; validators use its public key.
-
 - Hash: SHA-256. Digest signature: SHA-256 with RSA. Digest delivery: hourly.
 - Enabling digest delivery and running validation are separate actions.
 - MFA Delete adds protection for digest files.

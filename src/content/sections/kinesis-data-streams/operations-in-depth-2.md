@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER kinesis-data-streams/operations-in-depth-2"
+title: Iterators, adapters, and key mapping
 level: professional
 order: 50
 facts:
@@ -60,18 +60,29 @@ revised:
     note: The partition key card now tests whether the default shard mapping can be overridden.
     cards: [kinesis-data-streams-002]
 ---
-PLACEHOLDER first paragraph.
+Some Kinesis Data Streams details are easy to assume and wrong. This section covers four of them: how far the typical enhanced fan-out delay can be trusted, what the DynamoDB Streams Kinesis Adapter really changes, where a low-level reader resumes, and whether a producer can steer a record to a shard.
 
 ### How it works
 
-PLACEHOLDER
+1. Enhanced fan-out propagation delay is described by AWS as typically averaging 70 ms. Treat it as an average, not a promise for each record.
+2. The DynamoDB Streams Kinesis Adapter directs KCL API calls to DynamoDB Streams. The source stays DynamoDB Streams, which retains change records for 24 hours, so the adapter gives no Kinesis retention.
+3. A low-level reader gets a shard iterator, a read-position token that expires 5 minutes after creation. `GetRecords` returns `NextShardIterator` for the following read.
+4. To resume from a known sequence number, `AT_SEQUENCE_NUMBER` includes that record and `AFTER_SEQUENCE_NUMBER` starts immediately after it.
+5. On the write side, Kinesis maps a record to a shard by taking an MD5 hash of the partition key. The same key maps to the same shard unless that default is explicitly overridden.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a guaranteed per-record latency from enhanced fan-out, think no, because 70 ms is a typical average propagation delay.
+- If the question says the Kinesis adapter gives DynamoDB change records longer retention, think 24 hours from DynamoDB Streams, because the adapter changes the consumer interface, not the source.
+- If the question says resume right after a known sequence number, think `AFTER_SEQUENCE_NUMBER`, because `AT_SEQUENCE_NUMBER` reads that record again.
+- If the question says a producer must place a record on a particular shard, think the default MD5 partition key mapping can be explicitly overridden.
 
 ### Remember
 
-PLACEHOLDER
+- Enhanced fan-out propagation delay: typically averages 70 ms.
+- DynamoDB Streams retention: 24 hours, also through the Kinesis Adapter.
+- Shard iterator: expires after 5 minutes; continue with `NextShardIterator`.
+- `AT_SEQUENCE_NUMBER` includes the record; `AFTER_SEQUENCE_NUMBER` starts after it.
+- Partition key mapping: MD5 hash to a shard hash range, same key to same shard by default.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** The adapter lets KCL code read DynamoDB Streams, but it does not turn that source into Kinesis Data Streams. Retention stays at 24 hours.

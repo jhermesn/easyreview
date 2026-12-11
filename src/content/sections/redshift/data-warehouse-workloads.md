@@ -80,9 +80,9 @@ cards:
     a: "Amazon Redshift Serverless automatically provisions resources and scales warehouse capacity."
     facts: [warehouse-purpose, warehouse-serverless]
   - id: redshift-006
-    q: Which Amazon Redshift command writes query results to files in S3?
-    a: UNLOAD writes query results to files in S3.
-    facts: [warehouse-unload]
+    q: "A team wants Amazon Redshift traffic to S3 to stay within its VPC through an S3 VPC endpoint. Which feature enables this, and what is its limitation with Redshift Spectrum?"
+    a: "Enable enhanced VPC routing on the Redshift cluster or Serverless workgroup with an S3 VPC endpoint in the same Region.\nRedshift Spectrum cannot use enhanced VPC routing."
+    facts: [warehouse-routing-support, warehouse-endpoint, warehouse-spectrum-routing]
   - id: redshift-007
     q: How does Amazon Redshift use massively parallel processing to run a query?
     a: Compute nodes run the same compiled query segments on different parts of the data.
@@ -106,6 +106,9 @@ revised:
   - date: 2026-11-23
     note: The card now covers how massively parallel processing runs queries.
     cards: [redshift-007]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [redshift-006]
 ---
 Redshift warehouse workloads build on the basics with capacity, processing, and recovery choices.
 

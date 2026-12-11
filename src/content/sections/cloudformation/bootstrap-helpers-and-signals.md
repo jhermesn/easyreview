@@ -145,8 +145,8 @@ CloudFormation bootstrap helpers configure EC2 software, while signals report wh
 
 ### How it works
 
-1. Ensure the instance image contains the helpers or install `aws-cfn-bootstrap`. Call the helpers explicitly from bootstrap, typically EC2 user data. `Fn::Base64` encodes the user-data string.
-2. Call `cfn-init` to apply `AWS::CloudFormation::Init` metadata. A configset, an ordered list of configuration keys, controls multiple phases through `configSets`.
+1. Ensure the instance image contains the helpers or install `aws-cfn-bootstrap`. Call the helpers explicitly.
+2. Call `cfn-init` to apply `AWS::CloudFormation::Init` metadata.
 3. After configuration succeeds or fails, report the result with `cfn-signal` or `SignalResource`. A `CreationPolicy` waits for the required successes and fails creation on a failure signal or timeout.
 4. For later metadata changes, configure `cfn-hup` to run an action such as calling `cfn-init` again.
 
@@ -156,19 +156,15 @@ CloudFormation bootstrap helpers configure EC2 software, while signals report wh
 | `cfn-signal` | Report readiness or failure |
 | `cfn-hup` | Detect metadata changes and run configured actions |
 
-Within each config key, the order is packages, groups, users, sources, files, commands, then services. `sources` downloads and unpacks an archive. Use separate config keys in a configset when a different overall order is needed.
+`sources` downloads and unpacks an archive.
 
 ### Exam cues
 
 - If the question says wait for EC2 application setup, think `CreationPolicy` plus `cfn-signal`, because instance provisioning alone does not report software readiness.
 - If the question says apply changed metadata to a running instance, think `cfn-hup`, because metadata updates do not invoke `cfn-init` automatically.
-- If the question says coordinate installation phases, think `configSets`, because it orders configuration keys.
 
 ### Remember
 
 - `ResourceSignal.Count` defaults to 1; `Timeout` defaults to `PT5M`, maximum 12 hours, starting after stabilization.
-- CreationPolicy supports EC2 Instance, Auto Scaling AutoScalingGroup, CloudFormation WaitCondition, and AppStream Fleet.
-- Auto Scaling creation success percentage defaults to 100.
-- Without a selected configset, `cfn-init` looks for a key named `config`.
 
 > **Trap:** A WaitConditionHandle uses a presigned S3 URL, which is a URL authorized for a specific request. The sender needs S3 reachability. A WaitCondition using CreationPolicy can instead use SignalResource. Keep the two signaling paths separate.

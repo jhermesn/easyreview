@@ -149,10 +149,10 @@
     },
     {
       "id": "dynamodb-081",
-      "q": "How does the AWS Encryption SDK protect both confidentiality and origin authenticity for client-side encrypted messages?",
-      "a": "It uses authenticated encryption and optional digital signatures.\n- Authenticated encryption protects confidentiality and integrity, while digital signatures verify message origin.",
+      "q": "A company wants a DynamoDB global table with replicas in different AWS accounts. Which consistency mode supports a multi-account setup?",
+      "a": "Multi-Region eventual consistency (MREC).\nGlobal tables support multi-account configurations, while MRSC supports same-account configurations only.",
       "facts": [
-        "aws-encryption-sdk-signing"
+        "accounts"
       ]
     }
   ],
@@ -193,6 +193,15 @@
       ],
       "steps": [
         "A write accepted in Region A replicates asynchronously to Region B; both replicas accept application writes."
+      ]
+    }
+  ],
+  "revised": [
+    {
+      "date": "2026-12-11",
+      "note": "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth.",
+      "cards": [
+        "dynamodb-081"
       ]
     }
   ]

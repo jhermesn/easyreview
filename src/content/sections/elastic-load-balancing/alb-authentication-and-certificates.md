@@ -72,14 +72,11 @@ An Application Load Balancer can do two jobs that apps often repeat: signing use
 2. Unauthenticated users are redirected to the identity provider; after sign-in, the ALB sets a secure session cookie.
 3. For several domains, add their certificates to the HTTPS listener's certificate list; the client's SNI hostname selects the certificate.
 4. Select a security policy for the listener's TLS protocol versions and cipher suites, the cryptographic algorithms used by the connection. Check both compliance requirements and the capabilities of clients that must connect.
-5. For forward secrecy, which protects past sessions if a long-term key is exposed, choose a TLS 1.3-only policy or one whose ciphers all use ECDHE or TLS 1.3 key exchange. ECDHE uses temporary elliptic-curve Diffie-Hellman keys. Connections using RSA key exchange do not have forward secrecy.
-6. If targets use HTTPS, ALB derives the backend TLS policy from listener policies. It can select TLS 1.3, FIPS or post-quantum variants; the backend policy cannot be chosen independently.
 
 ### Exam cues
 
 - If the question says require specific TLS versions and ciphers, think an HTTPS listener security policy, because it determines what clients can negotiate.
 - If the question says a stricter TLS policy breaks older clients, think protocol and cipher compatibility, because the selected policy must also support those clients.
-- If the question says backend TLS always uses the 2016 policy, think listener policy selection, because newer listener policies can select newer backend policies.
 - If the question says an ALB must decrypt client HTTPS traffic, think an HTTPS listener, because it terminates the client connection.
 - If the question says add a domain to an ACM certificate, think request and validate a new certificate, because existing certificates cannot change their domain names.
 - If the question says sign users in at the load balancer, social or corporate identities, no app changes, think ALB authentication with Cognito or OIDC.
@@ -91,7 +88,5 @@ An Application Load Balancer can do two jobs that apps often repeat: signing use
 - Authentication actions need an HTTPS listener.
 - Cognito user pools bring social and SAML identities; OIDC IdPs connect directly.
 - SNI lets one listener serve many certificates.
-- Omitted HTTPS security policy: console uses `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`; CLI, CloudFormation and CDK use `ELBSecurityPolicy-2016-08`.
-- Forward secrecy requires TLS 1.3 or ECDHE key exchange on every permitted connection.
 
 > **Trap:** Sign-in at the load balancer is an Application Load Balancer listener rule action, and only on HTTPS. An HTTP listener, or a load balancer type without listener rules for it, can't do it.

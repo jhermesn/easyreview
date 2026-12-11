@@ -100,13 +100,19 @@
       "id": "dynamodb-014",
       "q": "A DynamoDB LSI query repeatedly fetches extra attributes from the table. How can the team reduce those reads?",
       "a": "Project required attributes with INCLUDE or ALL. This trades index storage for fewer base table fetches.",
-      "facts": ["projection", "fetch"]
+      "facts": [
+        "projection",
+        "fetch"
+      ]
     },
     {
       "id": "dynamodb-054",
-      "q": "How many local secondary indexes can a DynamoDB table have?",
-      "a": "**Five**, a fixed quota. LSIs are also created only with the table.",
-      "facts": ["lsi-limit", "lsi"]
+      "q": "A DynamoDB table has a local secondary index, and one partition key will grow beyond 10 GB across the base table and index entries. What design constraint applies?",
+      "a": "An LSI item collection is limited to **10 GB** per partition key, including the base table and local index entries.\nUse a global secondary index instead if a partition key can exceed 10 GB.",
+      "facts": [
+        "collection",
+        "gsi"
+      ]
     },
     {
       "id": "dynamodb-001",
@@ -193,6 +199,15 @@
       "facts": [
         "projection-cost",
         "gsi-projected-only"
+      ]
+    }
+  ],
+  "revised": [
+    {
+      "date": "2026-12-11",
+      "note": "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth.",
+      "cards": [
+        "dynamodb-054"
       ]
     }
   ]

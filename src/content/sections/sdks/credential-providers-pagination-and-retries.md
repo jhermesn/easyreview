@@ -80,15 +80,15 @@ AWS software development kits (SDKs) provide libraries for application code to c
 
 1. The SDK searches its credential provider chain, an ordered list of credential sources, until it finds valid credentials. Supported providers and order vary by SDK. Standardized providers attempt to renew expired credentials.
 2. On Amazon EC2, the instance metadata service (IMDS) can provide temporary credentials for the instance role, an IAM identity with permissions. An earlier valid source can take precedence. Containerized applications on Amazon ECS or EKS can use the container credential provider.
-3. For paginated operations, process each page and send its continuation token in the next request until no token remains. A supported paginator can make those calls for you.
-4. With the documented 2026 retry behavior enabled, standard mode retries eligible transient errors and throttling errors. Throttling occurs when a service rejects a request due to rate limits. Standard mode uses exponential backoff, increasing delays on average, and jitter, randomizing each delay. A retry quota, a token budget for retries, can stop retries; non-retryable errors return immediately.
+3. Many operations split results into pages. For example, the Java 2.x SDK can request subsequent pages automatically or use a response token for manual pagination, while the AWS CLI normally retrieves all available items for supported paginated commands unless `--no-paginate` is passed.
+4. With the documented 2026 retry behavior enabled (`AWS_NEW_RETRIES_2026=true` until it becomes the default), eligible transient and throttling errors (rate-limit rejections) can be retried. Non-retryable errors such as access denied are returned immediately.
 
 ### Exam cues
 
 - If the question says an EC2 application must avoid embedded keys, think instance role and IMDS provider, because the SDK can obtain temporary role credentials.
-- If the question says the AWS CLI on an EC2 instance uses unexpected credentials instead of the instance role, think shared credentials file or environment variables, because the CLI checks them before EC2 instance metadata.
-- If the question says a Systems Manager node list is incomplete, think pagination, because `DescribeInstanceInformation` returns a token for the next set. Stopped and terminated nodes are not returned by that operation.
-- If the question says one throttled resource slows unrelated requests on the same client, think adaptive retry mode, because its rate limiter is per client.
+- If the question says an EC2 application uses unexpected credentials instead of its instance role, think an earlier source in the SDK credential provider chain, because the chain stops at the first valid credentials before reaching IMDS.
+- If the question says the AWS CLI on an EC2 instance uses unexpected credentials instead of the instance role, think the shared credentials file, because the AWS CLI checks it before EC2 instance metadata.
+- If the question says an Amazon ECS or EKS application must avoid embedded keys, think the container credential provider, because it obtains credentials for containerized applications.
 - If the question says access is denied, think fix permissions, not retries, because access denied is non-retryable.
 
 ### Remember
@@ -96,7 +96,5 @@ AWS software development kits (SDKs) provide libraries for application code to c
 - `DescribeInstanceInformation` defaults to 10 items per call; `MaxResults` accepts 5 through 50.
 - The AWS CLI normally retrieves all pages for supported commands; `--no-paginate` makes only the first call.
 - The documented 2026 retry behavior requires `AWS_NEW_RETRIES_2026=true` until it becomes the default. Older behavior differs.
-- Under that behavior, the general default is 3 total attempts, including the initial request; DynamoDB and DynamoDB Streams default to 4.
-- Standard mode does not delay the first request. Adaptive mode can delay it.
 
-> **Trap:** A page size is not the whole result set. Follow the continuation token or use a supported paginator.
+> **Trap:** Attaching an IAM role to an EC2 instance does not guarantee the SDK or AWS CLI will use it. An earlier valid credential source, such as the shared credentials file, stops the chain before IMDS is checked.

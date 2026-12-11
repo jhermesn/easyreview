@@ -122,9 +122,14 @@ cards:
       - ecs-capacity-base
       - ecs-capacity-weight
   - id: ecs-082
-    q: "Which metric controls ECS managed scaling of an EC2 Auto Scaling group capacity provider?"
-    a: "CapacityProviderReservation compares needed instance capacity with running instances."
-    facts: [reservation-metric]
+    q: "Can a single Amazon ECS capacity provider strategy split tasks between an EC2 Auto Scaling group capacity provider and a Fargate capacity provider?"
+    a: "No. A cluster can have both Auto Scaling group and Fargate capacity providers, but a single strategy cannot mix those two provider types."
+    trap: true
+    facts: [ecs-capacity-mix]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ecs-082]
 ---
 
 A capacity provider connects ECS task demand to the compute that runs it. For EC2, managed scaling adjusts an Auto Scaling group, the collection of hosts that can grow or shrink as tasks need capacity.

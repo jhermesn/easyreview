@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER lambda/operations-in-depth-2"
+title: "Function URL targets, new auth actions and log streams"
 level: professional
 order: 110
 facts:
@@ -27,18 +27,25 @@ cards:
     trap: true
     facts: [function-url-qualifiers]
 ---
-PLACEHOLDER first paragraph.
+A Lambda function URL is an HTTPS endpoint that is gated by Lambda permissions, and its behavior changed in October 2025. This section covers which actions a caller needs on a new URL, which function version a URL can point to, and how Lambda groups invocation logs into CloudWatch Logs streams.
 
 ### How it works
 
-PLACEHOLDER
+1. A function URL targets an alias or the unpublished `$LATEST` version. It cannot be attached directly to a numbered published version. To serve a release, point an alias at the published version and attach the URL to the alias.
+2. Since October 2025, a newly created function URL needs authorization for both `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction`. Allowing only the first action leaves requests denied.
+3. When the function runs, its execution environment writes to one CloudWatch Logs stream for the whole lifetime of that environment.
+4. Invocations that reuse the same environment therefore share one stream. Several request IDs in one stream are expected, and they do not mean a stream was created per invocation.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a caller has `lambda:InvokeFunctionUrl` on a URL created after October 2025 and is still denied, think the missing `lambda:InvokeFunction` authorization, because new URLs require both actions.
+- If the question says a URL must serve a published release, think an alias pointing at that version, because a URL cannot be attached to a numbered version directly.
+- If the question says one log stream holds many invocation request IDs, think execution environment reuse, because a stream lasts as long as its environment.
 
 ### Remember
 
-PLACEHOLDER
+- New function URLs (October 2025 onward) need both `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction`.
+- URL targets: an alias or `$LATEST`. Not a numbered version.
+- One execution environment keeps one log stream for its lifetime, shared by the invocations that reuse it.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Attaching a function URL to a numbered version looks like the natural way to publish a release, but a URL can only target an alias or `$LATEST`.

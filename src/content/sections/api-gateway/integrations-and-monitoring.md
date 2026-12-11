@@ -43,9 +43,13 @@ cards:
     a: "**Configure CORS on the HTTP API.** API Gateway then answers preflight OPTIONS requests automatically and adds the CORS headers."
     facts: [http-api-cors]
   - id: api-gateway-051
-    q: "An Amazon API Gateway REST API with a Lambda proxy integration returns 502 Bad Gateway although the function runs without error. What is a likely cause?"
-    a: "The function's response is not in the proxy format (statusCode, headers, body), so API Gateway rejects it."
-    facts: [proxy-502]
+    q: "An Amazon API Gateway REST API calls multiple HTTP backends that share a similar format, and you want to transform requests and responses with reusable templates. Which integration type fits?"
+    a: "Use a custom HTTP integration (or Lambda custom integration for Lambda) with mapping templates.\nYou can reuse those mappings across backends with similar formats."
+    facts: [custom-mapping, integration-types]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [api-gateway-051]
 ---
 An integration connects an API method to its backend. The integration type decides how much mapping you configure.
 

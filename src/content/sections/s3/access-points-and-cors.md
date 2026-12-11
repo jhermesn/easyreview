@@ -232,7 +232,7 @@ S3 access points give a shared bucket separate named entry points and permission
 
 ### How it works
 
-1. Create an access point for each required access policy or private-network boundary. Scope each team's object grants by principal and key prefix. For a VPC, a private AWS network, restrict the point to that VPC; its VPC configuration cannot be changed after creation. The access point policy and bucket policy work together, and cross-account access points still require permission from the bucket owner.
+1. Create an access point for each required access policy or private-network boundary. Scope each team's object grants by principal and key prefix. For a VPC, a private AWS network, restrict the point to that VPC. The access point policy and bucket policy work together, and cross-account access points still require permission from the bucket owner.
 2. For browser access, configure CORS. When a preflight check is needed, the browser sends `OPTIONS` before the actual request.
 3. Authorize the actual request independently. A VPC endpoint provides private connectivity to AWS services. A bucket-policy deny outside a specified `aws:SourceVpce` blocks console access too, because console requests do not use that endpoint.
 4. For temporary sharing, issue a presigned URL for a specific object and operation. A presigned `PUT` lets a recipient upload without AWS credentials, but does not outlive its signing credentials.
@@ -253,7 +253,7 @@ S3 access points give a shared bucket separate named entry points and permission
 - An endpoint-only bucket-policy deny also blocks requests from the S3 console.
 - CORS does not grant object permissions. A different protocol, host, or port is a different origin.
 - Access points are for object operations, not bucket administration.
-- Access points only support HTTPS (redirecting HTTP to HTTPS), cannot be S3 Replication destinations, and their aliases cannot receive CloudTrail or S3 server access logs.
+- Access points cannot be S3 Replication destinations.
 - Signature Version 4 (SigV4) signs AWS API requests. CLI or SDK SigV4 presigned URLs can last up to 7 days only while their signing credentials remain valid. Treat URLs as bearer tokens.
 - A presigned upload to an existing key replaces its current data; versioning determines whether earlier versions remain.
 - Since November 2025, Object Lambda is restricted to existing customers and selected partner solutions.

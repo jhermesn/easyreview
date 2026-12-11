@@ -105,7 +105,6 @@ AWS Cost Explorer is the analysis tool for past and forecast costs. It charts sp
 - If the question says estimate future AWS usage from past usage, think Cost Explorer forecasts, because they use historical usage.
 - If the question says review reservation coverage and utilization, think Cost Explorer reservation reports, because they show both measures.
 - If the question says apply custom prices to a billing group, think AWS Billing Conductor, because its pro forma billing data uses configured pricing.
-- If the question says allocate customized costs to teams without changing the AWS invoice, think AWS Billing Conductor, because it supplies separate chargeback data.
 - If the question says visualize, analyze or understand cost trends, think AWS Cost Explorer.
 - If the question says Reserved Instance purchase recommendations, think Cost Explorer.
 - If the question says underutilized EC2 instances across accounts, think Cost Explorer rightsizing recommendations, because they show them in one view.
@@ -115,6 +114,5 @@ AWS Cost Explorer is the analysis tool for past and forecast costs. It charts sp
 - 13 months of history, 18 months of forecast.
 - Console free; API 0.01 USD per paginated request.
 - Granularity: monthly or daily; hourly and resource-level data are optional.
-- Optional history: 38 months of monthly multi-year data; 14 days of daily resource-level data.
 
 > **Trap:** Cost Explorer can't be turned off after it's enabled; that's not a reason to avoid it, since the console is free.

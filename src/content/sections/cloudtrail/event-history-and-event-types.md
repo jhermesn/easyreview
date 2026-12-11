@@ -119,7 +119,6 @@ CloudTrail records supported activity in an AWS account so investigators can ide
 - If the question says a security group changed outside a deployment, think CloudTrail management events, because the event identifies the caller and action.
 - If the question says the change occurred more than 90 days ago, think previously retained trail logs or an event data store, because Event history has a fixed window.
 - If the question says an object was downloaded, think data events, because object operations are data plane activity.
-- If the question says trace assumed-role or federated actions back to who initiated the session, think correlate `userIdentity` session details with the `AssumeRole` STS response, because CloudTrail records both the caller and the assumed session ID.
 
 ### Remember
 

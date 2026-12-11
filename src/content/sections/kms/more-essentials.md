@@ -60,10 +60,10 @@ cards:
     trap: true
     facts: [key-charges]
   - id: kms-077
-    q: "A team finds an AWS managed KMS key with an aws/redshift alias. Can its application use the key directly for unrelated data encryption?"
-    a: "No. An AWS managed key is used on behalf of its associated service, even though it exists in the customer account."
+    q: "Does Amazon S3 charge an extra fee or add performance overhead when it applies default SSE-S3 encryption to new object uploads?"
+    a: "No. Since January 5, 2023, Amazon S3 encrypts all new object uploads with SSE-S3 (AES-256) at no additional cost and with no performance impact."
     trap: true
-    facts: [managed-service-scope]
+    facts: [s3-default]
 revised:
   - date: 2026-12-03
     note: New EFS file systems are encrypted by default since September 4, 2026, and existing unencrypted systems must be replicated to add encryption.
@@ -71,6 +71,9 @@ revised:
   - date: 2026-12-09
     note: The EFS documentation now dates default encryption of new file systems to December 2026, not September 4, 2026.
     cards: [kms-044]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [kms-077]
 ---
 AWS services offer encryption defaults and settings for stored data. Knowing which service applies a default and who controls a key helps you choose the right setting. S3 defaults · KMS keys
 

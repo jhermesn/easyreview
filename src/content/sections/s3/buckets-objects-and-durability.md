@@ -168,7 +168,6 @@ Amazon S3 stores data as objects in buckets. It is built for any amount of data 
 
 ### Exam cues
 
-- If the question says a simple S3 delete adds a marker, think no MFA token is required for that request, because MFA Delete protects permanent version deletion.
 - If the question says estimate S3 Event Notifications cost, think destination service charges, because S3 does not add a notification charge.
 - If the question says accelerate a long-distance S3 download, think Transfer Acceleration, because the acceleration endpoint supports GET as well as PUT.
 - If the question says estimate S3 internet transfer costs, think free inbound transfer and priced outbound transfer, because the directions are billed differently.
@@ -177,7 +176,6 @@ Amazon S3 stores data as objects in buckets. It is built for any amount of data 
 - If the question says prevent object deletion, think an explicit deny in the S3 bucket policy, because it restricts delete permissions.
 - If the question says delete an S3 object without a version ID, think delete marker, because versioning preserves the prior version.
 - If the question says protect permanent version deletion with another authentication factor, think S3 MFA Delete, because it protects version deletion and versioning state changes.
-- If the question says a browser application needs a resource from another origin, think S3 CORS, because it controls permitted cross-origin requests.
 - If the question says estimate S3 request costs, think request type and storage class, because their rates differ.
 - If the question says store unlimited files, backups or static web content, think Amazon S3.
 - If the question says highest durability, think S3's 11 nines.

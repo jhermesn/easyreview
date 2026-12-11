@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER well-architected/more-essentials-2"
+title: "Design principles, cost and recovery"
 level: foundational
 order: 40
 facts:
@@ -51,18 +51,34 @@ cards:
     a: Replace the component instead of repairing it in place.
     facts: [replace-failed-resource]
 ---
-PLACEHOLDER first paragraph.
+This section covers the general design principles of the AWS Well-Architected Framework, what cost optimization means, and the reliability pillar's habits for surviving failure. The idea: good design avoids guessing, tests often, and treats failure as normal.
 
 ### How it works
 
-PLACEHOLDER
+1. Apply the general design principles: stop guessing capacity needs, test systems at production scale, automate with experimentation in mind, consider evolutionary architectures, drive architectures using data, and improve through game days.
+2. Run game days: simulate events in production on a regular schedule to find improvements and build experience in handling events.
+3. For cost optimization, aim to run systems that deliver business value at the lowest price point.
+4. For reliability, use loosely coupled dependencies such as queues, streams and workflows, ideally asynchronous. A monolithic workload is an anti-pattern.
+5. Follow the reliability design principles: automatically recover from failure, test recovery procedures, scale horizontally to increase aggregate workload availability, stop guessing capacity, and manage change through automation.
+6. When a stateless component fails, replace it instead of repairing it.
+
+Reliability is the ability of a workload to perform its intended function correctly and consistently when expected, including operating and testing it through its total lifecycle.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says simulate production events regularly to find weaknesses, think game days, because that is a general design principle.
+- If the question says lowest price point for the business value delivered, think cost optimization, because it is about value, not the smallest bill.
+- If the question says one failed component brings down a monolith, think loosely coupled dependencies under reliability.
+- If the question says automatic failover or recovery, think reliability, because it recovers automatically from failure.
+- If the question says scale horizontally for availability, think reliability.
+- If the question says a stateless component failed, think replacing it, not repairing it.
 
 ### Remember
 
-PLACEHOLDER
+- Six general design principles; the last is improve through game days.
+- Cost optimization means business value at the lowest price point.
+- Reliability favors loose coupling, ideally asynchronous.
+- Reliability principles: recover automatically, test recovery, scale horizontally, stop guessing capacity, automate change.
+- Replace a failed stateless component instead of repairing it.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Cost optimization does not mean spending as little as possible. The cheapest option can weaken other pillars such as reliability.

@@ -84,31 +84,25 @@ Retention is how long Kinesis keeps a record available after it is written. Repl
 
 1. Choose retention long enough for a consumer to recover from bugs or a downstream outage. The default and minimum are 24 hours; the maximum is 365 days.
 2. Keep in mind that a stored record is immutable: its bytes and order cannot be changed after writing.
-3. Select a starting position for each shard. A shard iterator is the token that identifies that read position for the low-level API.
-4. Call `GetRecords` and continue with its returned `NextShardIterator`. The iterator expires after 5 minutes, so it is a read token rather than long-term saved progress.
-5. Replay while the required data is retained. Reducing retention can make older records inaccessible almost immediately.
+3. Select a starting position for each shard with an iterator type.
+4. Replay while the required data is retained. Reducing retention can make older records inaccessible almost immediately.
 
 | Iterator type | Starting point |
 |---|---|
 | `TRIM_HORIZON` | Oldest retained record |
 | `LATEST` | Just after the most recent record |
 | `AT_TIMESTAMP` | Specified time, bounded by retained data |
-| `AT_SEQUENCE_NUMBER` | Includes the specified record |
-| `AFTER_SEQUENCE_NUMBER` | Immediately after the specified record |
 
 ### Exam cues
 
 - If the question says replay everything still available after a bug fix, think `TRIM_HORIZON`, because it starts at the oldest retained record.
 - If the question says process only events arriving after the reader starts, think `LATEST`, because it skips the retained history.
 - If the question says recover from an outage longer than the default window, think longer retention before records expire, because consumers can recover only while data remains accessible.
-- If the question says a DynamoDB Streams Kinesis Adapter extends retention, think the original DynamoDB Streams source, because the adapter only redirects the consumer interface.
 
 ### Remember
 
 - Kinesis retention: 24 hours by default and minimum; 8760 hours or 365 days maximum.
 - Retention beyond 24 hours costs extra.
-- Shard iterators expire after 5 minutes.
 - `AT_TIMESTAMP` older than the retention boundary starts at the oldest retained record.
-- DynamoDB Streams still retains change records for 24 hours when read through its Kinesis Adapter.
 
 > **Trap:** Reducing retention can remove access to data immediately. A later replay position cannot recover records that are already outside the retention window.

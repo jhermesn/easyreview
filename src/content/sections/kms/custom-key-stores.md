@@ -260,7 +260,6 @@ Place a CloudHSM backing cluster in the same AWS account and Region as its KMS k
 
 - Custom stores support symmetric encryption keys only.
 - No asymmetric or HMAC keys, imported material, multi-Region keys, automatic rotation, or on-demand rotation.
-- `GenerateDataKeyPair` requires a symmetric encryption KMS key outside a custom key store.
 - CloudTrail records KMS management, cryptographic, and internal API calls.
 - Standard-store availability SLA: 99.999 percent. The KMS comparison lists no KMS availability SLA for custom stores.
 - Custom stores add cost, operational work, and lower performance.

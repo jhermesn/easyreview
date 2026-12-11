@@ -25,14 +25,18 @@ cards:
     a: "Use an AWS WAF policy to manage web ACLs and their rule groups for in-scope resources."
     facts: [waf-web-acls]
   - id: firewall-manager-013
-    q: "An AWS Firewall Manager WAF policy is set to identify noncompliant resources without auto remediation. What happens to in-scope resources?"
-    a: "Firewall Manager reports them as noncompliant and creates the policy's web ACL, but does not associate it with them."
-    facts: [waf-auto-remediate]
+    q: "Besides AWS WAF rules, which other security protections can AWS Firewall Manager manage centrally across accounts?"
+    a: "AWS Shield Advanced, VPC security groups, network ACLs and AWS Network Firewall."
+    facts: [central-rules]
   - id: firewall-manager-014
-    q: "An AWS Firewall Manager WAF policy auto remediates and is set to remove existing web ACL associations. Which existing associations does it leave in place?"
-    a: "Associations with web ACLs that another active Firewall Manager policy manages."
+    q: "Does AWS Firewall Manager inspect and filter incoming network traffic directly?"
+    a: "No. AWS Firewall Manager centrally manages protections such as AWS WAF, Shield Advanced, security groups, network ACLs and Network Firewall across accounts."
     trap: true
-    facts: [waf-replace-acl]
+    facts: [central-rules]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [firewall-manager-013, firewall-manager-014]
 ---
 AWS Firewall Manager applies firewall protections across the accounts of an organization from one place.
 

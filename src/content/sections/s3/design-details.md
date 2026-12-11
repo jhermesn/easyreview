@@ -85,7 +85,7 @@ S3 design choices depend on object size, archive controls and website naming. Ch
 1. Standard has neither a minimum storage duration nor a minimum billable object size. One Zone-IA adds per-GB retrieval fees, while retrieval in Standard has no per-GB fee. For small objects in Standard-IA or One Zone-IA, account for the minimum billed object size and storage duration.
 2. For S3 Intelligent-Tiering, objects smaller than 128 KB stay in Frequent Access without automatic tiering or a monitoring and automation fee.
 3. For Glacier Flexible Retrieval or Deep Archive, include the metadata billed for each archived object.
-4. For an existing standalone Amazon Glacier vault, separate routine access grants in a changeable vault access policy from compliance restrictions in a Vault Lock policy. Initiate the lock, validate the policy, and complete it with the lock ID within 24 hours. Once locked, the policy cannot be changed or deleted; its conditions determine which deletions it denies. An age-based retention rule does not prohibit deletion forever. The standalone service is closed to new customers; AWS recommends S3 Glacier storage classes.
+4. For an existing standalone Amazon Glacier vault, separate routine access grants in a changeable vault access policy from compliance restrictions in a Vault Lock policy. Once locked, the policy cannot be changed or deleted; its conditions determine which deletions it denies. An age-based retention rule does not prohibit deletion forever. The standalone service is closed to new customers; AWS recommends S3 Glacier storage classes.
 5. For an S3 static website using a Route 53 alias, match the bucket name to the custom domain, such as `example.com`.
 
 ### Exam cues
@@ -98,13 +98,11 @@ S3 design choices depend on object size, archive controls and website naming. Ch
 
 ### Remember
 
-- Vault Lock validation uses an in-progress lock ID with a 24-hour lifetime.
 - A locked policy is immutable; archive deletion still depends on its retention conditions.
 - Standard has no minimum billed size or storage duration and no per-GB retrieval fee. One Zone-IA has per-GB retrieval fees.
 - Intelligent-Tiering objects below 128 KB incur no monitoring and automation fee.
 - Standard-IA and One Zone-IA bill each object for at least 128 KB and 30 days, even if deleted earlier.
 - Each object in Glacier Deep Archive or Flexible Retrieval adds 40 KB of metadata: 8 KB at the S3 Standard rate and 32 KB at the archive rate.
 - Bucket names: global namespace per partition by default, or the account regional namespace reserved to one account.
-- Default bucket quota: 10,000 general purpose buckets per account, adjustable.
 
 > **Trap:** A small object in Intelligent-Tiering does not move to Infrequent Access just because it is rarely read. Objects below 128 KB remain in Frequent Access.

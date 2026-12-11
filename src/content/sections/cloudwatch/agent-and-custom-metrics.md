@@ -175,13 +175,12 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 3. Give each log file collection entry its destination group and stream. An entry's retention setting applies to the entire destination log group. Start the agent to send the data.
 4. Use Systems Manager for fleet management and Parameter Store to hold the configuration.
 5. For application metrics carried in logs, emit embedded metric format (EMF), structured log data containing metric definitions. CloudWatch extracts those metrics asynchronously without a separate PutMetricData call. Applications can also publish custom measurements directly through PutMetricData.
-6. If data is missing, compare the configured Region and log group with the console view. Inspect `configuration-validation.log` for configuration errors and `amazon-cloudwatch-agent.log` for runtime problems, then check publishing permissions and endpoint access.
+6. If data is missing, compare the configured Region and log group with the console view, then check publishing permissions and endpoint access.
 
 ### Exam cues
 
 - If the question says monitor one application process, think procstat, because it collects process measurements using a PID file, process name, or command line to select the workload.
 - If the question says the agent runs but logs are missing, think destination settings as well as permissions and connectivity, because the configured Region or log group may differ from the console view.
-- If the question says a non-root Linux agent cannot read logs, think file and directory permissions, because the user must read the files and traverse their paths.
 - If the question says the CloudWatch agent cannot send data, think endpoint connectivity as well as IAM permissions, because publishing needs HTTPS access through a route such as an internet gateway, NAT gateway, interface VPC endpoint, or proxy.
 - If the question says scale an Auto Scaling group on memory, think CloudWatch agent aggregation by AutoScalingGroupName, because the group needs a shared memory metric.
 - If the question says IMDSv2 and log collection, think the unified CloudWatch agent, because the deprecated Logs agent does not support IMDSv2.
@@ -194,7 +193,6 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 
 - File collection entries can use different log groups and streams; retention applies to the whole group.
 - PutMetricData lets an application publish its own measurements without installing the agent.
-- The agent's default log flush interval is 5 seconds.
 - Traditional agent metrics use `CWAgent` by default and incur custom metric charges.
 - EMF publishing needs `logs:PutLogEvents`, without `cloudwatch:PutMetricData`.
 - Cardinality means the number of distinct dimension combinations. Each EMF combination creates a custom metric.

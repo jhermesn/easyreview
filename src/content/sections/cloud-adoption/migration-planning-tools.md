@@ -17,9 +17,9 @@ facts:
     source: https://aws.amazon.com/migration-evaluator/
 cards:
   - id: cloud-adoption-030
-    q: "Which AWS migration services send status updates to AWS Migration Hub?"
-    a: "AWS Application Migration Service and AWS Database Migration Service."
-    facts: [dms-tracking]
+    q: "How does Migration Evaluator help a company size workloads before migrating to AWS?"
+    a: "It discovers over-provisioned on-premises instances and builds a data-driven business case for AWS."
+    facts: [evaluator]
   - id: cloud-adoption-024
     q: Does AWS Migration Hub itself copy servers to AWS?
     a: No. It discovers, plans and tracks migrations; tools such as AWS Application Migration Service and AWS DMS do the moving.
@@ -44,6 +44,9 @@ revised:
   - date: 2026-11-23
     note: The Migration Evaluator card now tests the licensing options it compares.
     cards: [cloud-adoption-031]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cloud-adoption-030]
 ---
 Migration planning tools help a company build a business case for AWS and follow application migrations. Migration Evaluator supports the business case, while AWS Migration Hub provides one place to plan and track migrations.
 

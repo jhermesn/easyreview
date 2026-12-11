@@ -5,6 +5,9 @@ order: 10
 revised:
   - date: 2026-12-10
     note: KMS keys in a CloudHSM key store can be used with AWS services that support symmetric encryption KMS keys.
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cloudhsm-016, cloudhsm-017]
 facts:
   - id: dedicated
     text: CloudHSM provides single-tenant hardware security modules that process cryptographic operations and store cryptographic keys.
@@ -127,13 +130,13 @@ cards:
     a: "AWS CloudHSM, which stores the TDE master encryption key."
     facts: [tde]
   - id: cloudhsm-016
-    q: "An application on an EC2 instance cannot connect to or use keys in an AWS CloudHSM cluster. What two requirements must be met?"
-    a: "Network access via the cluster security group (TCP ports 2223-2225) and valid HSM user credentials.\nHSM users are managed separately from IAM."
-    facts: [cluster-sg, users]
+    q: "A workload requires FIPS 140-2 or 140-3 level 3 validated hardware and end-to-end encrypted data plane traffic that AWS cannot see. Which service meets this requirement?"
+    a: "AWS CloudHSM in FIPS mode.\nIf you do not need to operate dedicated HSMs, AWS KMS provides managed encryption keys."
+    facts: [fips-level, control, kms-choice]
   - id: cloudhsm-017
-    q: "An Oracle Database installation on Amazon EC2 needs to keep its TDE master key in AWS CloudHSM. Which integration does AWS document?"
-    a: "The CloudHSM PKCS #11 library integrates Oracle Database on EC2 with the HSM cluster."
-    facts: [tde]
+    q: "Web servers must offload SSL/TLS private-key cryptographic operations while keeping their private keys in a dedicated HSM. How can AWS CloudHSM help?"
+    a: "Use AWS CloudHSM to offload SSL/TLS private-key work while keeping those private keys stored in the HSM cluster."
+    facts: [ssl-offload]
   - id: cloudhsm-018
     q: "A company operates an issuing certificate authority and needs dedicated HSM storage for its certificate-signing private key. How can AWS CloudHSM help?"
     a: "Store the certificate authority signing key in the CloudHSM cluster."

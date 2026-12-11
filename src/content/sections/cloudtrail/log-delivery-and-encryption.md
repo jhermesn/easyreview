@@ -113,23 +113,17 @@ CloudTrail sends audit logs to S3 and can also send selected events to CloudWatc
 1. Configure the trail destination and encryption. The trail creation console enables SSE-KMS by default; disabling it selects SSE-S3.
 2. For SSE-KMS, choose a key in the bucket Region and authorize CloudTrail to generate data keys and describe the key. Readers need S3 read access and KMS decrypt permission. A disabled key or incorrect key policy blocks delivery.
 3. For CloudWatch Logs, select a log group in the current account and trail home Region. A log group holds related event streams. Give CloudTrail a role it can assume with `logs:CreateLogStream` and `logs:PutLogEvents` on those streams, and include organization stream permissions for an organization trail. The trail delivers the management, data, and Insights events it is configured to log.
-4. Allow for delivery delay and inspect `eventTime` when reconstructing events. CloudTrail files have no guaranteed event order. The CloudWatch console time column shows delivery time.
-5. If delivery fails, inspect `GetTrailStatus`. `LatestDeliveryError` reports S3 errors, while `LatestCloudWatchLogsDeliveryError` reports CloudWatch Logs errors. The S3 error field does not report request timeouts.
+4. If delivery fails, inspect `GetTrailStatus`. `LatestDeliveryError` reports S3 errors, while `LatestCloudWatchLogsDeliveryError` reports CloudWatch Logs errors. The S3 error field does not report request timeouts.
 
 ### Exam cues
 
 - If the question says S3 access works but encrypted audit files cannot be read, think KMS decrypt permission, because reading the bucket and decrypting its files are separate permissions.
 - If the question says delivery stopped after a key was disabled, think restore the KMS configuration, because encrypted log delivery depends on an available, authorized key.
-- If the question says a delegated administrator needs organization trail log integration, think CLI or API, because console configuration is limited to the management account.
 - If the question says S3 delivery failed after changing a trail prefix, think update the S3 bucket policy `Resource` ARN prefix, because `s3:PutObject` is scoped to the old prefix.
 
 ### Remember
 
-- Trail files in S3 are gzip-compressed JSON (`.json.gz`).
 - `StopLogging` stops recording and delivery for the specified trail.
-
-- S3 and CloudWatch Logs delivery average about 5 minutes; neither timing is guaranteed.
-- CloudTrail does not forward events larger than 256 KB to CloudWatch Logs or EventBridge.
 - The KMS key Region follows the S3 bucket Region.
 - CloudTrail retries delivery to a misconfigured S3 destination for 30 days; attempted deliveries are subject to standard CloudTrail charges.
 

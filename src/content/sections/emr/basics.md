@@ -32,9 +32,13 @@ cards:
     a: "Amazon EMR."
     facts: [big-data, data-transform]
   - id: emr-016
-    q: "Can an Amazon EMR 7.x cluster use the bundled SageMaker Spark SDK component?"
-    a: "No. The bundled component is unavailable in EMR 7.x and later."
-    facts: [sagemaker-sdk-release]
+    q: "Can an Apache Spark workload on Amazon EMR include Amazon SageMaker stages in a machine learning pipeline?"
+    a: "Yes. Amazon SageMaker Spark can build Spark machine learning pipelines using SageMaker stages."
+    facts: [sagemaker-spark]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [emr-016]
 ---
 Amazon EMR runs big data frameworks such as Hadoop and Spark on managed clusters.
 

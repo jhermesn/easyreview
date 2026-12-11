@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER macie/operations-in-depth"
+title: "Policy findings and suppression"
 level: professional
 order: 30
 facts:
@@ -29,18 +29,32 @@ cards:
     a: "Review archived findings. Suppression archives the finding automatically, and it remains available for up to 90 days."
     facts: [suppressed-findings]
 ---
-PLACEHOLDER first paragraph.
+Amazon Macie policy findings tell responders that a bucket became less private after Macie was enabled. Two of them matter for access changes: one for public exposure and one for sharing outside the organization. Suppression rules then keep known noise out of the active list without deleting it.
 
 ### How it works
 
-PLACEHOLDER
+1. Macie is enabled and watches bucket ACLs and bucket policies. Policy findings cover security or privacy reductions caused by changes after that point, not conditions that were already there.
+2. A change that grants anonymous access, or access to all authenticated IAM identities, produces S3BucketPublic.
+3. A change that shares the bucket with an account outside the centrally managed Macie organization produces S3BucketSharedExternally.
+4. Sensitive data findings are a separate kind: they report sensitive data detected in objects.
+5. A suppression rule archives matching findings automatically. The suppressed findings stay available for review for up to 90 days.
+
+| Finding | Change reported |
+|---|---|
+| S3BucketPublic | ACL or bucket policy grants anonymous access or access to all authenticated IAM identities |
+| S3BucketSharedExternally | ACL or policy shares access with an account outside the Macie organization |
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a bucket policy was changed to allow anonymous access, think S3BucketPublic, because it reports grants to anonymous users or all authenticated IAM identities.
+- If the question says a bucket now shares data with an account outside the Macie organization, think S3BucketSharedExternally, because it reports external sharing changes.
+- If the question says where to review findings hidden by a suppression rule, think archived findings, because suppression archives them and keeps them for up to 90 days.
 
 ### Remember
 
-PLACEHOLDER
+- S3BucketPublic: anonymous users or all authenticated IAM identities.
+- S3BucketSharedExternally: an account outside the Macie organization.
+- Policy findings follow changes made after Macie is enabled.
+- Suppressed findings remain reviewable for up to 90 days.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A suppression rule does not delete a finding. It archives it, and it stays reviewable for up to 90 days.

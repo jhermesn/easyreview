@@ -34,29 +34,23 @@ cards:
     trap: true
     facts: [privacy-techniques, minimize]
 ---
-Data governance decides what data AI may use, where it lives, how long it's kept and how its history is tracked. Good governance makes models auditable and keeps regulated data under control.
+Data governance helps control which data AI uses, where it is processed and how long it is kept. It also helps protect sensitive data used for training.
 
 ### How it works
 
-| Practice | Purpose |
-|---|---|
-| Classification and usage policy | Decide which data may reach prompts or training |
-| Lineage and cataloging | Trace sources and transformations for audits |
-| De-identification | Mask, tokenize or remove PII |
-| Lifecycle and retention | Keep only what's needed, delete the rest |
-| Residency | Keep data and processing in required locations |
-| Logging and monitoring | Record access and changes (CloudTrail) |
+1. Keep data relevant to the use case and remove it when it is no longer needed.
+2. Protect sensitive training data by removing, masking or tokenizing identifiers, or using anonymized data where it suffices.
+3. Consider residency requirements when choosing where data is processed, and involve compliance teams early when sensitive information is involved.
 
 ### Exam cues
 
-- If the question says trace data origins and transformations, think data lineage.
-- If the question says where data physically lives, think residency; how long it's kept, think retention.
-- If the question says train without exposing identities, think masking or tokenization.
-- If the question says AI management system standard, think ISO/IEC 42001.
+- If the question asks where data is processed, think residency; if it asks how long data is kept, think retention.
+- If the question asks how to train without exposing identities, think masking, tokenization or removal of identifiers.
+- If the question says data is kept indefinitely, think minimization and lifecycle management.
 
 ### Remember
 
-- Lineage supports audits and reproducibility.
-- Minimize data: keep only relevant data, redact PII, delete when done.
+- Keep only relevant data, redact it when necessary and delete it when no longer needed.
+- Amazon Bedrock geographic cross-Region inference keeps processing within a geographic boundary such as the US or EU.
 
-> **Trap:** Data residency isn't the same as data sovereignty or retention; residency is only about location.
+> **Trap:** Data residency and retention answer different questions: where data is processed versus how long it is kept.

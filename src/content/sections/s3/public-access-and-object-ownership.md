@@ -178,12 +178,11 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 
 1. Apply Block Public Access at the account level or through an organization policy for a shared baseline. Turning off a block does not itself grant access. S3 combines it with bucket and access point settings using the most restrictive result.
 2. Keep Bucket owner enforced for policy-based access. It makes the bucket owner own all objects and disables ACL authorization.
-3. For a legacy ACL workflow, distinguish Bucket owner preferred from Object writer. Preferred needs `bucket-owner-full-control` on a new cross-account upload to transfer ownership. Object writer leaves grants with the uploading account; a bucket-policy deny still applies to its objects. ACL account grants use canonical user IDs.
+3. For a legacy ACL workflow, distinguish Bucket owner preferred from Object writer. Preferred needs `bucket-owner-full-control` on a new cross-account upload to transfer ownership. Object writer leaves grants with the uploading account; a bucket-policy deny still applies to its objects.
 4. Deny insecure client requests with `aws:SecureTransport: false`. When appropriate, exclude AWS service principals using `aws:PrincipalIsAWSService: false` so redacted service network context does not block delivery.
 5. Treat website endpoints separately from REST endpoints: they serve publicly readable website content over HTTP, including the configured index document. Use CloudFront when HTTPS delivery is required.
 
 6. Combine bucket-policy statements for different principals, resources, and conditions. An anonymous read grant depends on public-access settings. For a sensitive prefix, require MFA-backed temporary credentials with `aws:MultiFactorAuthAge`.
-7. For bucket-policy recovery, the owning account's root principal has an exception for `GetBucketPolicy`, `PutBucketPolicy`, and `DeleteBucketPolicy` against a deny in that policy. This is a specific recovery exception.
 
 | Object Ownership | Who owns an uploaded object? | ACLs |
 |---|---|---|
@@ -194,7 +193,6 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 ### Exam cues
 
 - If the question says add server-side logic to an S3 static website, think a separate compute service, because S3 does not run server-side scripts.
-- If the question says update the ACL of an existing S3 object, think PutObjectAcl, because it sets object ACL permissions.
 - If the question says an external account cannot access an S3 bucket, think check both bucket and identity permissions, because both accounts must grant access in this model.
 - If the question says an S3 bucket must stay private even after a public grant, think Block Public Access, because its applicable settings override public permissions.
 - If the question says S3 cross-account uploads must belong to the bucket owner without ACL management, think Bucket owner enforced, because it disables ACLs and gives that owner all objects.

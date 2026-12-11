@@ -68,30 +68,23 @@ cards:
       - pipeline-role-override
       - pipeline-pass-role
 ---
-The CodeBuild service role is the permission identity used for operations CodeBuild performs on your behalf. Troubleshooting starts by finding the failed phase, then checking its commands, permissions, and network access.
+The CodeBuild service role is the permission identity used for operations CodeBuild performs on your behalf. Troubleshooting starts by finding the failed phase, then checking its permissions and network access.
 
 ### How it works
 
 1. Allow `codebuild.amazonaws.com` to assume the service role through its trust policy, the policy naming who may use the role. Grant only the required permissions.
 2. Open the build details in the console or call `BatchGetBuilds`. Inspect phase type, status, and error context alongside CloudWatch Logs or S3 logs.
 3. For S3 reads, inspect `s3:GetObject` and `s3:GetObjectVersion` on the required objects. If the bucket requires `aws:sourceVpce`, use that permitted VPC endpoint. For CloudWatch logging, inspect `logs:CreateLogGroup`, `logs:CreateLogStream`, and `logs:PutLogEvents`.
-4. Use CloudWatch metrics to study recurring failures or duration changes. Use `ProjectName`, a metric filter identifying the project, for project metrics; omit dimensions for account metrics.
-5. To reproduce build commands locally, use the CodeBuild local agent with Git, Docker, the build image, and the local build script.
-6. For a shared project, a CodePipeline action can override its service role with a role in the project account. The pipeline editor and pipeline service role both need `iam:PassRole`, and the override role must trust CodeBuild.
+4. For a shared project, a CodePipeline action can override its service role with a role in the project account. The pipeline editor and pipeline service role both need `iam:PassRole`, and the override role must trust CodeBuild.
 
 ### Exam cues
 
 - If the question says a build cannot read private S3 scripts, think the CodeBuild service role and bucket restrictions, because that role authorizes the read and an endpoint restriction also controls its path.
-- If the question says failures or build time are increasing, think CloudWatch metrics, because they record results and duration over time.
-- If the question says developers need to reproduce build commands locally, think the local agent, because it runs builds using Docker.
-- If the question says react when a build changes state, think EventBridge's `CodeBuild Build State Change`, because CodeBuild sends that event directly.
 - If the question says shared CodeBuild projects need separate pipeline permissions, think `ServiceRoleArnOverride`, because each pipeline can pass its own scoped role.
 
 ### Remember
 
 - Service role trust principal: `codebuild.amazonaws.com`.
-- `FailedBuilds` counts client-error and timeout failures.
-- `Duration` is measured in seconds.
-- Local agent prerequisites include Git and Docker.
+- Override role: in the project account, trusts CodeBuild, and `iam:PassRole` is needed by the pipeline editor and pipeline service role.
 
 > **Trap:** Adding permissions to a developer identity does not add them to the CodeBuild service role. Inspect the identity actually used by the build.

@@ -262,7 +262,7 @@ AWS WAF filters web requests using a web access control list (web ACL), also cal
 2. Match the scope: create CloudFront WAF resources in `us-east-1`, shown as Global (CloudFront). Regional resources need WAF resources in their own Region. Amplify also requires the Global CloudFront Region.
 3. WAF evaluates rules in ascending numeric priority. A terminating action ends evaluation immediately.
 4. If no rule terminates evaluation, WAF applies the configured default action. A matching rule can add labels for later rules in the same evaluation; use a non-terminating action such as Count when later rules need those labels.
-5. Test in staging and use Count with production traffic before enforcement. Enable logs in CloudWatch Logs, S3 or Data Firehose to inspect requests, matched rules (`terminatingRuleId`, `ruleGroupList`) and the resulting `action`. WAF also publishes request metrics to CloudWatch under `AWS/WAFV2`.
+5. Test in staging and use Count with production traffic before enforcement. Enable logs in CloudWatch Logs, S3 or Data Firehose to inspect requests. WAF also publishes request metrics to CloudWatch under `AWS/WAFV2`.
 
 | Action | Effect on evaluation |
 |---|---|
@@ -275,9 +275,7 @@ A token records client verification. A Regional ACL can protect an ALB, Elastic 
 
 String match statements compare an entire request component, its beginning or ending, a contained string, or a contained word. For request bodies, ALB and AppSync inspection covers the first 8 KB. CloudFront, API Gateway, Cognito, App Runner, Verified Access and Bedrock AgentCore Gateway default to 16 KB and allow a higher configured limit.
 
-For an oversized component, Continue inspects the available portion, Match treats the request as matching, and No match treats the statement as not matching. Combine Match with Block to reject requests whose inspected component is oversized.
-
-Allow, Count, CAPTCHA and Challenge can insert custom request headers. WAF adds `x-amzn-waf-` to their configured names. Labels remain within web ACL evaluation; custom request headers can accompany requests forwarded to the application.
+Labels remain within web ACL evaluation and do not persist after it ends.
 
 For an ALB origin behind CloudFront, an origin is the backend serving CloudFront's requests. CloudFront can add a secret header that the ALB's WAF rule requires. Rotate the CloudFront header and the ALB rule together so direct requests without the secret remain blocked.
 
@@ -285,10 +283,9 @@ For an ALB origin behind CloudFront, an origin is the backend serving CloudFront
 
 - If the question says Count metrics miss requests accepted by an earlier Allow rule, think priority order, because Allow ends evaluation before Count can run.
 - If the question says protect CloudFront with a Regional ACL, think a global ACL created in `us-east-1`, because a Regional ACL has the wrong scope.
-- If the question says audit matching web requests centrally, think WAF logging, because logs can go to CloudWatch Logs, S3 or Firehose and record `terminatingRuleId` and `action`.
+- If the question says audit matching web requests centrally, think WAF logging, because logs can go to CloudWatch Logs, S3 or Firehose.
 - If the question says monitor allowed or blocked WAF request counts, think CloudWatch metrics (`AWS/WAFV2`), because WAF publishes request metrics to CloudWatch rather than CloudTrail.
 - If the question says rotate an origin validation secret, think both CloudFront and the ALB WAF rule, because the sent and accepted values must stay aligned.
-- If the question says block requests with bodies beyond the inspection limit, think Match oversize handling with Block, because Continue inspects only the available portion.
 - If the question says reuse an earlier rule's classification, think labels and a later label match rule, because labels become available after the first rule evaluates.
 - If the question says block countries or SQL injection, think AWS WAF, because it has geo match and SQL injection rule statements.
 
@@ -299,7 +296,7 @@ For an ALB origin behind CloudFront, an origin is the backend serving CloudFront
 - Allow and Block stop evaluation. Count continues.
 - CAPTCHA and Challenge depend on token validity.
 - Body inspection: 8 KB for ALB and AppSync; 16 KB by default for the listed configurable services.
-- Custom request headers receive the `x-amzn-waf-` prefix. Labels last only for the current web ACL evaluation.
+- Labels last only for the current web ACL evaluation.
 - WAF logs can go to CloudWatch Logs, S3 or Data Firehose; delivery is best effort and may drop records under throttling.
 - WAF publishes request metrics to CloudWatch (`AWS/WAFV2`), not CloudTrail.
 - Examples of inspectable parts: method, headers, cookies, URI path, query string, body. AND, OR and NOT combine statements.

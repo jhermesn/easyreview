@@ -40,7 +40,6 @@ Amazon GuardDuty watches account activity and logs for signs of attack and repor
 
 ### Exam cues
 
-- If the question says block threats associated with GuardDuty findings, think Network Firewall active threat defense, because its managed rule group can block those threats.
 - If the question says intelligent threat detection or compromised credentials, think GuardDuty.
 
 ### Remember

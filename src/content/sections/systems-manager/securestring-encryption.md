@@ -121,23 +121,18 @@ A SecureString is a Parameter Store value encrypted with a symmetric AWS KMS key
 ### How it works
 
 1. Choose the default AWS managed `aws/ssm` key or a customer managed key, whose policy you control.
-2. For standard values, Parameter Store calls KMS `Encrypt` directly. For advanced values, it uses envelope encryption: a data key encrypts the value and a KMS key protects that data key.
+2. Writing a standard `SecureString` requires `kms:Encrypt`; writing an advanced `SecureString` requires `kms:GenerateDataKey`.
 3. Retrieve with `GetParameter` and `WithDecryption: true` when plaintext is needed. Authorize both parameter retrieval and `kms:Decrypt`.
-4. For a Secrets Manager reference, use `/aws/reference/secretsmanager/` followed by the secret name. Parameter Store passes through the request and honors the secret access policies.
 
 ### Exam cues
 
 - If the question says parameter retrieval works but decryption fails, think KMS permissions, because retrieval and decryption are separate permissions.
 - If the question says custom key policy or cross-account SecureString sharing is required, think a customer managed key, because the `aws/ssm` key policy cannot be changed.
-- If the question says reuse a parameter-reading integration for a Secrets Manager secret, think the reserved reference path, because Parameter Store supports that pass-through retrieval.
 
 ### Remember
 
 - Only symmetric KMS encryption keys are supported.
 - Standard writes need `kms:Encrypt`; advanced writes need `kms:GenerateDataKey`; decrypted reads need `kms:Decrypt`.
 - Cross-account SecureString sharing requires an advanced parameter and separate customer managed key access.
-- Secret references support `GetParameter` and `GetParameters`, not recursive path retrieval or Parameter Store history.
 
 > **Trap:** Encrypting a SecureString does not hide its parameter name or description.
-
-> **Trap:** The Secrets Manager reference path does not bypass the secret access policy.

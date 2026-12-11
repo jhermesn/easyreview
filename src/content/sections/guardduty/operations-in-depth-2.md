@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER guardduty/operations-in-depth-2"
+title: "Finding types, severity, and active defense"
 level: professional
 order: 40
 facts:
@@ -30,18 +30,24 @@ revised:
     note: The GuardDuty cards now cover severity scores and standalone Malware Protection for S3.
     cards: [guardduty-012]
 ---
-PLACEHOLDER first paragraph.
+Amazon GuardDuty assigns each finding a severity score, classifies anomalous IAM activity by attack tactic, and pairs with AWS Network Firewall to block threats associated with certain findings.
 
 ### How it works
 
-PLACEHOLDER
+1. GuardDuty assigns each finding a severity score from 1.0 to 10.0, with higher values indicating greater risk.
+2. For anomalous IAM behavior, GuardDuty uses distinct finding types for activities including credential access, discovery, and defense evasion.
+3. To block threats associated with certain GuardDuty findings, add the `AttackInfrastructure` active threat defense managed rule group to an AWS Network Firewall policy.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says block threats associated with GuardDuty findings using AWS Network Firewall, think the `AttackInfrastructure` active threat defense managed rule group, because it can be added to a firewall policy to block those threats.
+- If the question says assess or prioritize GuardDuty findings by risk, think the 1.0 to 10.0 severity score, because higher values indicate greater risk.
+- If the question says distinguish anomalous IAM activity across attack tactics, think separate GuardDuty IAM finding types, because credential access, discovery, and defense evasion have distinct finding types.
 
 ### Remember
 
-PLACEHOLDER
+- Finding severity ranges from 1.0 to 10.0, with higher values indicating greater risk.
+- Anomalous IAM behavior has distinct finding types for activities including credential access, discovery, and defense evasion.
+- AWS Network Firewall uses its `AttackInfrastructure` active threat defense managed rule group to block threats associated with certain GuardDuty findings.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** GuardDuty does not group all anomalous IAM activity under one generic finding type, and GuardDuty itself does not block traffic; use distinct IAM finding types to identify tactics and AWS Network Firewall's `AttackInfrastructure` managed rule group to block associated threats.

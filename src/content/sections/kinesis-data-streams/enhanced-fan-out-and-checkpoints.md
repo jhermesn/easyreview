@@ -161,6 +161,5 @@ Enhanced fan-out gives each registered consumer its own shard read throughput. K
 - Shared reads: 2 MB/s total per shard. Enhanced fan-out: up to 2 MB/s per consumer per shard.
 - Standard and Provisioned: up to 20 registered enhanced fan-out consumers per stream.
 - November 2025: AWS announced up to 50 for On-demand Advantage in supported Regions.
-- Enhanced fan-out propagation typically averages 70 ms; it is not a per-record guarantee.
 
 > **Trap:** Enhanced fan-out does not make processing exactly once. Dedicated read capacity and saved checkpoints still require duplicate-safe side effects.

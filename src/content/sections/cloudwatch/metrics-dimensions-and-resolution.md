@@ -92,15 +92,10 @@ cards:
       - high-resolution-publish
       - high-resolution-alarms
   - id: cloudwatch-003
-    q: How long does CloudWatch retain traditional metric data at each granularity?
-    a: "Sub-minute: 3 hours. One minute: 15 days. Five minutes: 63 days. One hour: 455 days. Older data
-      is aggregated before it finally expires."
+    q: If an application publishes custom CloudWatch metrics in us-east-1, where are those metrics stored and available?
+    a: In us-east-1 only. Traditional CloudWatch metrics belong to the Region where they are created.
     facts:
-      - retention-subminute
-      - retention-minute
-      - retention-five-minute
-      - retention-hour
-      - retention-rollup
+      - metric-region
   - id: cloudwatch-004
     q: An EC2 fleet uses basic monitoring, but its CloudWatch CPU alarm needs fresh data each minute.
       What should change?
@@ -123,6 +118,10 @@ cards:
     a: "Graph the usage metric, add the metric math expression m1/SERVICE_QUOTA(m1)*100, and create an alarm on it with a threshold of 80 that notifies the SNS topic."
     facts:
       - quota-percent-alarm
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cloudwatch-003]
 ---
 CloudWatch metrics store measurements over time, such as CPU use or request latency, the delay a request experiences. For traditional metrics, the namespace is the container, the metric name is the measurement, and dimensions are name and value pairs identifying what was measured.
 

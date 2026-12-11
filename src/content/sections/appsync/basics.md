@@ -33,18 +33,22 @@ cards:
     a: AWS AppSync. Its GraphQL API can access multiple data sources through one endpoint.
     facts: [service, multiple-sources]
   - id: appsync-002
-    q: A web app needs to publish events and deliver them to subscribed clients over WebSockets. Which AWS AppSync API fits?
-    a: An AppSync Event API. Clients subscribe to channels to receive published events.
-    facts: [events-publish, events-subscribe, channel]
+    q: A web or mobile app needs a serverless service for publish-subscribe event APIs. Which AWS service fits?
+    a: AWS AppSync, which provides serverless GraphQL and publish-subscribe APIs.
+    facts: [service]
   - id: appsync-003
-    q: How does an AWS AppSync GraphQL API differ from an Amazon API Gateway REST API?
-    a: GraphQL lets clients specify the data they need. API Gateway REST APIs use HTTP methods and stateless communication.
-    facts: [graphql-selection, rest]
+    q: When should a team choose AWS AppSync over an Amazon API Gateway REST API?
+    a: Choose AWS AppSync when clients need GraphQL to specify the data they need, or publish-subscribe APIs.\nChoose Amazon API Gateway for REST APIs.
+    facts: [service, graphql-selection, rest]
   - id: appsync-004
     q: Does choosing Amazon API Gateway rule out WebSocket APIs when comparing it with AWS AppSync?
     a: No. API Gateway also offers WebSocket APIs for stateful two-way communication.
     trap: true
     facts: [gateway-websocket]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [appsync-002, appsync-003]
 ---
 AWS AppSync provides managed GraphQL APIs for accessing application data and Event APIs for publishing and subscribing to real-time events. It helps applications retrieve data from several sources or deliver updates to connected clients.
 

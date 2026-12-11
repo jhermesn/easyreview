@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cloudtrail/operations-in-depth-2"
+title: Investigation and delivery details
 level: professional
 order: 100
 facts:
@@ -93,18 +93,28 @@ cards:
     a: "The public key matching CloudTrail's signing key for that Region. CloudTrail signs with the private key; validation uses the public key."
     facts: [digest-signature]
 ---
-PLACEHOLDER first paragraph.
+CloudTrail investigation depends on connecting session identities, request times and delivered files. Delivery and signature details help investigators interpret the evidence and diagnose missing events.
 
 ### How it works
 
-PLACEHOLDER
+1. For an assumed role, correlate the subsequent event's `userIdentity` ARN and principal ID with the earlier STS `AssumeRole` response to trace actions back to the caller.
+2. Read S3 trail files as gzip-compressed JSON. Use `eventTime`, the UTC request completion time, when reconstructing activity. Log file events are not guaranteed to be ordered.
+3. For an organization trail, a delegated administrator configures CloudWatch Logs integration through the CLI or API. Check the delivery role for `logs:CreateLogStream` and `logs:PutLogEvents` on the intended streams.
+4. Inspect `GetTrailStatus` for delivery errors. `LatestDeliveryError` reports S3 errors, while `LatestCloudWatchLogsDeliveryError` reports CloudWatch Logs errors. The S3 field does not report request timeouts.
+5. Verify a digest signature with the public key matching CloudTrail's private signing key for that Region. A digest includes the previous digest signature when one exists.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a federated user assumed a role before making changes, think correlation with the STS response, because later session identity fields connect the actions to the caller.
+- If the question says an organization trail reaches S3 but not CloudWatch Logs, think `LatestCloudWatchLogsDeliveryError` and the delivery role permissions, because the destinations have separate error fields.
+- If the question says a delegated administrator cannot configure the integration in the console, think CLI or API, because only the management account can configure it there.
+- If the question says a forensic validator needs a digest signature key, think the matching public key for the Region, because CloudTrail signs with a Region-specific private key.
 
 ### Remember
 
-PLACEHOLDER
+- Delivery to S3 and CloudWatch Logs averages about 5 minutes, with no guaranteed delivery time.
+- The CloudWatch console's Time UTC column shows delivery time. The S3 file suffix is `.json.gz`.
+- Events larger than 256 KB are not forwarded to CloudWatch Logs or EventBridge.
+- Digest signatures use SHA-256 with RSA.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** CloudWatch console delivery time and the order of events in a log file do not establish when requests completed. Use `eventTime`.

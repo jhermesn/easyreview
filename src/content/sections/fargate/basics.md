@@ -19,13 +19,17 @@ cards:
     a: "Set CPU and memory per task."
     facts: [serverless-containers]
   - id: fargate-018
-    q: "How much ephemeral storage does an Amazon ECS Fargate Linux task receive by default on platform version 1.4.0 or later?"
-    a: "At least 20 GiB."
-    facts: [linux-ephemeral-storage]
+    q: "Does a team need to provision or scale Amazon EC2 clusters when running containers on AWS Fargate?"
+    a: "No. AWS Fargate runs containers without provisioning, configuring or scaling clusters of EC2 instances."
+    trap: true
+    facts: [serverless-containers]
 revised:
   - date: 2026-11-23
     note: The card now asks which resources are set per task.
     cards: [fargate-003]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [fargate-018]
 ---
 AWS Fargate is serverless compute for containers: you run tasks without managing servers.
 

@@ -232,8 +232,6 @@ For resource matching, use the service's ARN format:
 |---|---|
 | S3 bucket | `arn:aws:s3:::bucket-name` |
 
-Billing console access also has an account setting. For pages governed by **Activate IAM Access**, the root user enables IAM access when needed, and the caller still requires a suitable IAM policy. Member accounts created by Organizations have the setting enabled by default.
-
 ### Exam cues
 
 - If the question says an IAM action cannot be scoped to a resource ARN, think Resource wildcard, because the action applies to all resources in the service.
@@ -252,6 +250,5 @@ Billing console access also has an account setting. For pages governed by **Acti
 - Boundaries, session policies, SCPs and RCPs grant no permissions themselves.
 - Excluding an action from a `NotAction` deny does not allow it.
 - S3 bucket ARNs leave the Region and account fields empty.
-- Activating IAM billing access does not grant billing permissions by itself.
 
 > **Trap:** A boundary Allow cannot substitute for a policy that grants access.

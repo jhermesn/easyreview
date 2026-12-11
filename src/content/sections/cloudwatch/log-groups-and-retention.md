@@ -100,7 +100,6 @@ CloudWatch Logs stores timestamped events from applications and infrastructure. 
 
 ### Remember
 
-- A supported log group retention setting is 2,192 days.
 - Default retention: indefinite. Streams per group: no limit.
 - An applicable account-level policy overrides the group's own retention setting.
 - Among overlapping account policies, the longest retention wins; NEVER_EXPIRE is longest.

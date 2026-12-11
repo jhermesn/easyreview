@@ -142,12 +142,10 @@ Amazon Macie discovers sensitive content in S3 general purpose buckets and monit
 3. Select managed data identifiers, the built-in detection criteria, or custom identifiers for proprietary patterns. Jobs can use all managed identifiers, an inclusion or exclusion list, or none when using custom criteria. A regular expression is a text pattern; optional nearby keywords refine a custom match.
 4. Add allow lists for text or patterns that should be ignored. Review sensitive data findings and discovery results, including analysis errors and objects with no detection. Store discovery results in an S3 repository encrypted with an AWS KMS key for long-term retention and Athena queries.
 
-Sensitive data findings distinguish credentials, financial information, personal information and custom identifier matches. A Multiple finding covers combinations of these categories. Suppression rules archive matching findings automatically; investigators can still review them for up to 90 days.
+Sensitive data findings distinguish credentials, financial information, personal information and custom identifier matches. A Multiple finding covers combinations of these categories.
 
 | Policy finding | Change reported |
 |---|---|
-| S3BucketPublic | ACL or policy grants anonymous access or access to all authenticated IAM identities |
-| S3BucketSharedExternally | ACL or policy shares the bucket outside the Macie organization |
 | S3BlockPublicAccessDisabled | All bucket-level Block Public Access settings disabled; other access controls still apply |
 | S3BucketEncryptionDisabled | Default encryption reset to baseline SSE-S3; new objects remain encrypted |
 
@@ -171,7 +169,6 @@ Sensitive data findings distinguish credentials, financial information, personal
 - Jobs run once, daily, weekly, or monthly.
 - After the initial run, periodic jobs examine newly created or changed objects.
 - Allow lists suppress matching text even when a data identifier matches it.
-- Suppression rules archive findings; suppressed findings remain reviewable for up to 90 days.
 - S3BucketEncryptionDisabled means a reset to SSE-S3, not unencrypted new uploads.
 - Macie skips objects with unsupported storage classes (such as S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive) or unsupported file formats and missing filename extensions.
 

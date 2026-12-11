@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ai-security-governance/more-essentials"
+title: AI governance and risk essentials
 level: foundational
 order: 50
 facts:
@@ -55,18 +55,35 @@ cards:
     trap: true
     facts: [scopes, matrix]
 ---
-PLACEHOLDER first paragraph.
+AI governance includes tracing data, managing AI practices, understanding unreliable answers and choosing security controls for a workload.
 
 ### How it works
 
-PLACEHOLDER
+1. Track data origins and transformations with data lineage to trace sources, reproduce workflows and support audits.
+2. Use ISO/IEC 42001 as the international standard for establishing and improving an Artificial Intelligence Management System.
+3. Recognize that a large language model (LLM) can produce a confident but incorrect answer, called a hallucination. Probabilistic generation and missing grounding data can contribute; the result can cause financial loss, compliance violations or reputational harm. See AWS guidance on hallucinations.
+4. Use the Generative AI Security Scoping Matrix to group a workload by model and data ownership and identify applicable security controls.
+
+The matrix describes five scopes:
+
+| Scope | Workload |
+|---|---|
+| 1 | Public consumer app |
+| 2 | Enterprise app with embedded generative AI |
+| 3 | Your app on a pre-trained third-party model |
+| 4 | A fine-tuned third-party model |
+| 5 | A model trained from scratch |
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question asks for the source and transformations of training data, think data lineage, because it traces data through a workflow.
+- If the question asks for an AI management system standard, think ISO/IEC 42001, because it covers establishing and improving that system.
+- If the question asks why an LLM invents an answer, think probabilistic generation and missing grounding data.
+- If the question asks which security controls apply to a generative AI workload, think the scoping matrix, because it groups workloads by ownership.
 
 ### Remember
 
-PLACEHOLDER
+- Hallucinations can lead to bad decisions, financial loss, compliance violations and reputational harm.
+- The matrix has five scopes and five disciplines: governance and compliance, legal and privacy, risk management, controls, and resilience.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Owning a model and its training data does not mean less security responsibility. A model trained from scratch has more of the workload under its owner's responsibility than an app using a pre-trained third-party model.

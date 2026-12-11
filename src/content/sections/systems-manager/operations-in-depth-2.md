@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER systems-manager/operations-in-depth-2"
+title: Parameter Store internals and references
 level: professional
 order: 200
 facts:
@@ -66,18 +66,27 @@ revised:
     note: The hierarchy card now tests the maximum number of levels in a parameter name.
     cards: [systems-manager-071]
 ---
-PLACEHOLDER first paragraph.
+Parameter Store organizes configuration values into slash-separated hierarchies, separates standard and advanced tiers with distinct encryption mechanisms, and can proxy reads to AWS Secrets Manager. Understanding these internals prevents unexpected access failures, irreversible tier choices, and unsupported API calls.
 
 ### How it works
 
-PLACEHOLDER
+1. Organize parameter names into hierarchies of up to 15 levels separated by forward slashes, and use `GetParametersByPath` to return all parameters under a chosen level.
+2. Upgrade a standard parameter to advanced when needed; once a parameter is in the advanced tier, it cannot be changed back to standard.
+3. Encrypt `SecureString` values according to their tier: standard `SecureString` parameters encrypt values directly with KMS `Encrypt`, while advanced `SecureString` parameters use the AWS Encryption SDK and envelope encryption (a data key encrypts the value and a KMS key encrypts that data key).
+4. Retrieve Secrets Manager secrets through Parameter Store using names starting with `/aws/reference/secretsmanager/`. Parameter Store passes through `GetParameter` and `GetParameters` requests, honors the secret access policies, and retains neither secret data nor metadata.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says an application must read a Secrets Manager secret through its existing Parameter Store interface, think `/aws/reference/secretsmanager/` with `GetParameter` or `GetParameters`, because Parameter Store resolves the reference while enforcing the secret access policies.
+- If the question says a Secrets Manager reference fails when listing a path or querying old versions, think unsupported reference operations, because references do not support `GetParametersByPath` or Parameter Store version history.
+- If the question says an advanced parameter's value becomes smaller and a team wants to revert to standard, think no downgrade possible, because standard parameters can become advanced but advanced parameters cannot change back to standard.
+- If the question asks how standard and advanced `SecureString` encryption differ, think direct KMS `Encrypt` versus envelope encryption with the AWS Encryption SDK, because only advanced `SecureString` uses a data key protected by a KMS key.
 
 ### Remember
 
-PLACEHOLDER
+- Parameter hierarchies support up to 15 levels separated by forward slashes.
+- Standard parameters can become advanced, but advanced parameters cannot be changed back to standard.
+- Standard `SecureString` uses KMS `Encrypt` directly; advanced `SecureString` uses the AWS Encryption SDK and envelope encryption.
+- Secrets Manager references (`/aws/reference/secretsmanager/`) support `GetParameter` and `GetParameters`, not `GetParametersByPath` or Parameter Store version history, and do not retain secret data or metadata.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Shrinking an advanced parameter's value does not allow downgrading it to standard, and reading a Secrets Manager secret through `/aws/reference/secretsmanager/` neither bypasses the secret access policies nor works with `GetParametersByPath`.

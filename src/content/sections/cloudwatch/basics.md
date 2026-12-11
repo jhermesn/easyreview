@@ -43,8 +43,8 @@ cards:
     trap: true
     facts: [monitors]
   - id: cloudwatch-113
-    q: A company wants an email when its estimated AWS charges pass 500 USD, using CloudWatch. What does it set up, and in which Region?
-    a: A CloudWatch billing alarm on EstimatedCharges with an SNS notification, created in US East (N. Virginia) after turning on billing alerts.
+    q: Which Amazon CloudWatch feature notifies a team via Amazon SNS when estimated AWS charges exceed a chosen threshold?
+    a: A CloudWatch billing alarm.
     facts: [billing-alarm]
   - id: cloudwatch-114
     q: Which AWS service monitors resource utilization, application performance and operational health of AWS resources?
@@ -54,6 +54,10 @@ cards:
     q: "An Amazon CloudWatch dashboard must show the highest observed Amazon EC2 CPU utilization during each selected time period. Which statistic fits?"
     a: "Maximum. Minimum shows the lowest sample and Average summarizes the samples over the period."
     facts: [metric-period-statistics]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cloudwatch-113]
 ---
 Amazon CloudWatch is the monitoring service of AWS: it collects metrics and logs from resources and applications and acts on them with alarms and dashboards.
 

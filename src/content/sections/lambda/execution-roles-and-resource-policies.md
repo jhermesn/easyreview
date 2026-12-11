@@ -176,7 +176,7 @@ A Lambda execution role is an AWS Identity and Access Management (IAM) role that
 2. Grant the role the actions the function needs, such as accessing a table or writing logs. `AWSLambdaBasicExecutionRole` supplies `logs:CreateLogGroup`, `logs:CreateLogStream`, and `logs:PutLogEvents`.
 3. For an AWS service or another account to invoke the function, add the appropriate function resource-policy grant. Restrict service grants with `SourceArn` and `SourceAccount`, the source resource identifier and owning account.
 4. For cross-account invocation, also authorize the caller to invoke the target through its own permissions. An Amazon Resource Name (ARN) identifies the function, version, alias, or source resource in a policy.
-5. Configure logging destinations and role permissions together. The default log group, a container for log streams, is `/aws/lambda/<function name>` and is created on first invocation. Multiple functions can share a custom group; its streams identify function, version, and execution environment. Each execution environment keeps its stream for its lifetime, so reused environments write multiple invocations to the same stream.
+5. Configure logging destinations and role permissions together. The default log group, a container for log streams, is `/aws/lambda/<function name>` and is created on first invocation. Multiple functions can share a custom group; its streams identify function, version, and execution environment.
 6. For function URLs, choose `AWS_IAM` to authenticate and authorize callers through IAM. `NONE` permits unauthenticated access only when the function resource policy grants public invocation. URLs created from October 2025 require both `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction`; cross-account IAM access needs both actions allowed by the caller's identity policy and the function resource policy.
 
 For EFS file access using IAM client authorization, EFS evaluates the role's identity policy and the file-system resource policy together. In the same account, an allow in either can grant access; both do not need matching allows. An applicable explicit deny still overrides an allow. `ClientMount` permits reading, `ClientWrite` permits writing, and `ClientRootAccess` permits root-user access.
@@ -193,7 +193,6 @@ For EFS file access using IAM client authorization, EFS evaluates the role's ide
 
 ### Remember
 
-- A log stream follows the execution environment, so it can contain multiple invocations.
 - New function URLs require both invocation actions from October 2025.
 - Role trust: `lambda.amazonaws.com`.
 - Code access: execution role. Caller access: resource policy, with caller permissions also required for cross-account invocation.

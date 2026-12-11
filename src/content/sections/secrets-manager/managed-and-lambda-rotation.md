@@ -223,8 +223,7 @@ Secret rotation periodically changes a credential in both Secrets Manager and it
    | Lambda rotation | A configured function updates the secret and target | Required |
 
 2. For Lambda database rotation, choose a strategy. Single user changes one user's password. Alternating users switches between an original and cloned user, with a separate privileged secret to create the clone. Both credentials remain valid after alternating-users rotation.
-3. When calling `RotateSecret`, immediate rotation is the default. Set `RotateImmediately` to `false` to wait for the scheduled window; Secrets Manager still tests the Lambda rotation configuration with `testSecret`.
-4. For a CloudFormation database secret, use AWS::SecretsManager::SecretTargetAttachment to add the connection information needed for rotation to the secret JSON.
+3. For a CloudFormation database secret, use AWS::SecretsManager::SecretTargetAttachment to add the connection information needed for rotation to the secret JSON.
 
 Managed external secrets launched in November 2025.
 
@@ -238,7 +237,6 @@ Managed external secrets launched in November 2025.
 
 ### Remember
 
-- `RotateSecret` defaults to immediate rotation; `RotateImmediately: false` waits for the next window and tests the configuration.
 - Single-user rotation keeps open database connections but can briefly affect new authentication.
 - Alternating users requires a separate privileged secret for cloning.
 - Managed rotation for supported services and managed external secrets rotation do not require a Lambda function.
