@@ -93,8 +93,8 @@ facts:
     text: "The AWSSupport-TroubleshootSSH runbook uses EC2Rescue for Linux to check or repair common SSH connectivity problems; offline repair requires explicit permission and can stop and start the instance."
     source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshootssh.html
   - id: windows-run-command-password
-    text: "On a Windows EC2 instance already configured for Systems Manager, EC2Rescue can reset the local Administrator password through Run Command without stopping the instance."
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-ec2reset.html#automation-ec2reset-executing
+    text: "On a Windows EC2 instance managed by Systems Manager, the EC2Rescue Run Command document's ResetAccess action resets the local Administrator password on that instance and saves the random new password in Parameter Store under /EC2Rescue/Password/<instance ID>."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2rw-ssm.html#ec2rw-ssm
   - id: remove-exposed-ssh-key
     text: "To revoke access through a Linux EC2 SSH key, delete its public-key entry from the instance authorized_keys file."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/replacing-key-pair.html
@@ -266,8 +266,8 @@ cards:
     a: "Use `AWSSupport-TroubleshootSSH`. It runs EC2Rescue for Linux; offline repair must be explicitly allowed and can stop and start the instance."
     facts: [automation-troubleshoot-ssh]
   - id: systems-manager-137
-    q: "A Windows EC2 instance is managed by Systems Manager and its local Administrator password needs recovery without stopping it. Which recovery method fits?"
-    a: "Use EC2Rescue through Systems Manager Run Command to reset access while the instance stays running."
+    q: "A Windows EC2 instance is managed by Systems Manager and its local Administrator password is lost. How can an administrator reset it on the instance through Run Command, and where is the new password?"
+    a: "Run the EC2Rescue Run Command document with the ResetAccess action. The new random password is stored in Parameter Store under /EC2Rescue/Password/<instance ID>."
     facts: [windows-run-command-password]
   - id: systems-manager-138
     q: "A Linux EC2 SSH key is exposed. After Systems Manager AWSSupport-ResetAccess generates a replacement key, what must responders do to revoke the old key?"
