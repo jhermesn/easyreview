@@ -15,7 +15,14 @@ facts:
   - id: cad-monitor-scope
     text: "AWS Cost Anomaly Detection can analyze AWS services separately or focus on selected member accounts, cost allocation tags, or cost categories."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html#manage-ad
+  - id: cad-alert-frequency
+    text: "AWS Cost Anomaly Detection subscriptions send individual alerts through an SNS topic or daily and weekly summaries by email."
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html#ad-create-a-subscription
 cards:
+  - id: billing-and-cost-management-060
+    q: "A finance team wants each AWS Cost Anomaly Detection alert as soon as it is detected, while managers want a weekly summary. Which subscription frequencies and channels should they choose?"
+    a: "Use individual alerts with an Amazon SNS topic for each detected anomaly and weekly summaries by email for managers."
+    facts: [cad-alert-frequency]
   - id: billing-and-cost-management-035
     q: After an anomaly alert, how does AWS Cost Anomaly Detection help find the cause?
     a: "It ranks root causes by dollar impact by service, account, Region and usage type."
@@ -41,6 +48,7 @@ AWS Cost Anomaly Detection helps investigate unusual spending. Cost Optimization
 
 ### Exam cues
 
+- If the question says send each cost anomaly alert promptly and also provide summaries, think individual SNS alerts and daily or weekly email summaries, because subscriptions offer those frequencies and channels.
 - If the question says investigate an anomaly's cause, think Cost Anomaly Detection, because it ranks root causes by dollar impact.
 - If the question says unexpected spend alerts may take up to a day to fire, think Cost Anomaly Detection, because Cost Explorer data can lag usage by up to 24 hours.
 - If the question says monitor a team identified by a cost allocation tag, think a Cost Anomaly Detection tag scope, because a monitor can focus on selected tags.

@@ -57,6 +57,9 @@ facts:
   - id: multicast
     text: "Transit Gateway can route multicast traffic between subnets of attached VPCs, acting as the multicast router for senders and receivers."
     source: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-multicast-overview.html#tgw-multicast-overview
+  - id: transit-flow-logs
+    text: "Transit Gateway Flow Logs capture information about IP traffic going to and from a transit gateway."
+    source: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-flow-logs.html#tgw-flow-logs
 diagrams:
   - id: transit-gateway-routing
     title: Traffic between attached VPCs
@@ -73,6 +76,10 @@ diagrams:
       - The source subnet route sends remote traffic to the transit gateway.
       - The source attachment's associated route table selects the destination attachment.
 cards:
+  - id: transit-gateway-011
+    q: "A security team needs traffic records for IP flows through an AWS Transit Gateway connecting VPCs. Which feature should it enable?"
+    a: "Transit Gateway Flow Logs capture IP traffic information for the gateway."
+    facts: [transit-flow-logs]
   - id: transit-gateway-001
     q: How do Transit Gateway route tables segment traffic?
     a: "Associate each attachment with at most one route table and propagate its routes to one or more tables. Separate tables can isolate groups of attachments. VPC subnet routes are also required."
@@ -125,6 +132,7 @@ AWS Transit Gateway is a Regional virtual router that connects virtual private c
 
 ### Exam cues
 
+- If the question says record IP traffic through a transit gateway, think Transit Gateway Flow Logs, because they capture information about traffic going to and from the gateway.
 - If the question says attached VPC address ranges overlap, think renumbering, because Transit Gateway does not route between overlapping VPC CIDR blocks, the notation used for IP address ranges.
 - If the question says a stateful firewall must keep a flow in one Availability Zone, think appliance mode, because it keeps the flow on the same appliance attachment zone.
 - If the question says a participant needs to change the shared gateway's route table, think gateway owner, because participants cannot change its tables or associations.
