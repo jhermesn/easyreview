@@ -42,13 +42,17 @@ cards:
     trap: true
     facts: [ra-static]
   - id: vpc-121
-    q: In a Network Access Scope, how are findings selected?
-    a: Paths that match at least one match condition and none of the exclusion conditions.
-    facts: [naa-scope]
+    q: A security team wants to find AWS network paths that expose resources through an internet gateway. Which tool can help?
+    a: Use Network Access Analyzer to identify unintended access by comparing network paths with defined access requirements.
+    facts: [naa-purpose, naa-use-cases]
   - id: vpc-122
     q: A security team needs security findings for EC2 instances with exposed ports reachable through an internet gateway or VPC peering. Which service capability should it enable?
     a: Amazon Inspector network reachability scanning. It identifies exposed TCP and UDP paths from VPC edges to EC2 instances.
     facts: [inspector-reach]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [vpc-121]
 ---
 Two analyzers reason about VPC configuration without sending traffic. Network Access Analyzer asks "what access exists that I did not intend?". Reachability Analyzer asks "can A reach B, and if not, why?".
 

@@ -68,7 +68,6 @@ Role-based access control (RBAC) assigns permissions by job function. Attribute-
 - If the question says allow termination only for tagged EC2 instances, think a resource tag condition, because EC2 termination supports that restriction.
 - If the question says project resources grow frequently, think ABAC tag matching, because matching resources can be covered without listing each new ARN.
 - If the question says each IAM user gets an S3 home path, think a policy variable such as `${aws:username}` in the object ARN plus `s3:prefix` on `s3:ListBucket`, because listing and object access use different resource scopes.
-- If the question says federated role access fails with that home-path policy, think unavailable `aws:username`, because a role request does not have that IAM user attribute.
 
 ### Remember
 

@@ -186,25 +186,17 @@ AWS KMS authorizes key management and cryptographic operations, such as encrypti
 
 Programmatic creation without a supplied policy produces the account-delegation statement. The creator receives no automatic permissions unless the initial policy passed to `CreateKey` grants them.
 
-Condition keys further narrow key policies and grants:
-- `aws:PrincipalOrgID` limits access or grants to principals in a specific AWS organization.
-- `aws:PrincipalIsAWSService` distinguishes AWS service principals from IAM users and roles.
-- `kms:GrantIsForAWSResource` limits grant management to integrated AWS services acting for a principal.
-- `kms:ViaService` restricts key operations to requests routed through a named service and Region, such as `ec2.<region>.amazonaws.com` for EBS.
-- `aws:SourceVpce` constrains requests to a specific interface VPC endpoint, which blocks integrated AWS services unless exempted.
+The `aws:SourceVpce` condition key restricts requests to a specific interface VPC endpoint. Requests from integrated AWS services can fail unless exempted.
 
 Each grant has exactly one grantee, either an IAM principal or an AWS service principal. Retiring and revoking both remove the grant and its permissions. Retirement is performed by an authorized principal specified in the grant; revocation is typically performed by a key administrator.
 
 Use `kms:CallerAccount` to limit a policy statement to identities from a particular account. Attribute-based access control (ABAC) can select customer managed keys through tags and aliases. Restrict who can change those attributes because changes can alter key access.
-
-For asymmetric digital signatures, authorize signing and KMS-based verification separately: signature creation requires `kms:Sign`, while the `Verify` API requires `kms:Verify`.
 
 ### Exam cues
 
 - If the question says IAM allows decrypt but KMS denies it, think key-policy delegation and explicit denies, because an IAM allow needs the key policy's permission to delegate.
 - If the question says another account must use a key, think both owning key policy and caller IAM policy, because neither policy alone completes policy-based cross-account access.
 - If the question says a service needs access for a task, think a grant, because the service can use and retire that permission without editing policies.
-- If the question says restrict KMS key use to EBS in a Region, think `kms:ViaService` with `ec2.<region>.amazonaws.com`, because EBS integrates through the EC2 service identifier.
 - If the question says integrated AWS services fail after adding `aws:SourceVpce`, think service-principal exemptions, because AWS services do not call KMS through your VPC endpoint.
 
 ### Remember

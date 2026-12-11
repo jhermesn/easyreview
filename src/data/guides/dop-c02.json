@@ -1903,7 +1903,8 @@
                 "vpc/route-tables-and-peering",
                 "vpc/design-details",
                 "vpc/subnets-and-gateways",
-                "network-firewall/operations-in-depth"
+                "network-firewall/operations-in-depth",
+                "waf/web-acl-logs"
               ]
             },
             {

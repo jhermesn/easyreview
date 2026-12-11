@@ -72,9 +72,6 @@ facts:
   - id: vpn-tunnel-logs
     text: "Site-to-Site VPN tunnel logs in CloudWatch Logs record IKE Phase 1 and IPsec Phase 2 negotiation failures, dead peer detection timeouts and BGP session events."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html
-  - id: vpn-ike-ipsec-mismatch
-    text: "Mismatched IKE or IPsec parameters, such as encryption, integrity, Diffie-Hellman group, pre-shared key or traffic selectors, prevent a Site-to-Site VPN tunnel from coming up or passing traffic."
-    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html
   - id: vpn-bgp-limits
     text: "A customer gateway can advertise at most 100 dynamic routes to a VPN on a virtual private gateway, or 1,000 to a VPN on a transit gateway."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html
@@ -104,9 +101,9 @@ cards:
     a: "The hourly connection charge still applies; data transfer charges add only for traffic sent."
     facts: [vpn-pricing]
   - id: site-to-site-vpn-021
-    q: Must a public AWS Site-to-Site VPN customer gateway have an IP address when using a private certificate from AWS Private CA?
-    a: No. An IP address is not required for that public VPN configuration.
-    facts: [certificate-no-ip]
+    q: A company needs to encrypt traffic between its on-premises network and an AWS VPC. Which connection option fits?
+    a: Use AWS Site-to-Site VPN. It connects the networks using IPsec.
+    facts: [secure-connection]
   - id: site-to-site-vpn-022
     q: "A Site-to-Site VPN design wants AWS to start tunnel negotiation and restart it after a failure, instead of waiting for the on-premises device. What is needed?"
     a: "Set the tunnel options so AWS initiates and restarts IKE negotiation. This works with IKEv2 only, so the on-premises device must support IKEv2."
@@ -128,10 +125,6 @@ cards:
     q: "A Site-to-Site VPN tunnel drops unexpectedly. Which CloudWatch metric alerts on tunnel status, and where can an operator inspect IKE, IPsec, DPD and BGP failure details?"
     a: "Alert on the CloudWatch `TunnelState` metric (`0` means down, `1` means up) and inspect VPN tunnel logs in CloudWatch Logs for IKE, IPsec, dead peer detection and BGP errors."
     facts: [vpn-tunnel-state-metric, vpn-tunnel-logs]
-  - id: site-to-site-vpn-029
-    q: "A Site-to-Site VPN tunnel fails to establish IKE or IPsec, or shows UP without passing traffic. What configuration issues commonly cause this?"
-    a: "Mismatched IKE or IPsec parameters (encryption, integrity, Diffie-Hellman group, pre-shared key) or mismatched traffic selectors on a policy-based firewall."
-    facts: [vpn-ike-ipsec-mismatch]
   - id: site-to-site-vpn-030
     q: "A dynamically routed Site-to-Site VPN tunnel's BGP session drops from Established to Idle after the on-premises router advertises additional prefixes. What limit was likely exceeded?"
     a: "The BGP route advertisement quota: **100 routes** on a virtual private gateway or **1,000 routes** on a transit gateway. Summarize routes to stay within the limit."
@@ -163,6 +156,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [site-to-site-vpn-023]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [site-to-site-vpn-021]
 ---
 Site-to-Site VPN connections use two encrypted tunnels for availability. A virtual private cloud (VPC) is an isolated virtual network in AWS.
 

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cdk/operations-in-depth"
+title: Deployment operations
 level: professional
 order: 100
 facts:
@@ -97,18 +97,26 @@ cards:
       - monitoring
       - monitoring-default
 ---
-PLACEHOLDER first paragraph.
+AWS CDK deployment operations involve bootstrap roles, synthesis and CloudFormation monitoring. Knowing which role or phase handles each task helps diagnose deployment issues and protect pipelines.
 
 ### How it works
 
-PLACEHOLDER
+1. Export the bootstrap template with `cdk bootstrap --show-template` for deployment with CloudFormation tools such as StackSets or Control Tower. Enable `--termination-protection` and re-run `cdk bootstrap` when an upgrade is needed.
+2. The CDK app goes through construction, preparation with Aspects, validation and synthesis triggered by `app.synth()`. The app exits before CloudFormation deployment starts.
+3. The CDK CLI assumes `DeploymentActionRole` for deployment, including across accounts. CloudFormation uses `CloudFormationExecutionRole` to provision resources.
+4. `FilePublishingRole` uploads and deletes file assets in the bootstrap S3 bucket, `ImagePublishingRole` publishes image assets to the bootstrap ECR repository, and `LookupRole` provides read-only access for context lookups.
+5. Configure `--rollback-trigger-alarm-arns` and `--monitoring-time-minutes` to monitor CloudWatch metric alarms. An alarm entering ALARM during rollback monitoring causes CloudFormation to roll back the deployment.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says many accounts need bootstrap resources, think export the template for StackSets or Control Tower, because CloudFormation tools can deploy it.
+- If the question says code must run during deployment, think a CloudFormation custom resource, because the CDK app has already exited.
+- If the question says an application alarm should trigger rollback, think rollback trigger alarms and a monitoring period, because CloudFormation rolls back when an alarm enters ALARM during monitoring.
 
 ### Remember
 
-PLACEHOLDER
+- Rollback triggers accept up to 5 CloudWatch metric alarms.
+- The monitoring period accepts whole minutes from 0 to 180. The default is 0, which monitors alarms only during deployment.
+- Re-running `cdk bootstrap` upgrades the stack if needed and otherwise makes no change.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Do not delete a bootstrap stack to upgrade it. Deletion breaks its pipeline and has no general recovery solution. Use termination protection against accidental deletion.

@@ -95,7 +95,6 @@ A deployment configuration defines how quickly CodeDeploy updates instances and 
 2. CodeDeploy updates batches allowed by that configuration and evaluates its success rules.
 3. For EC2 blue/green, apply the rules when installing on replacements and registering them with the load balancer.
 4. If the rollout must progress by Availability Zone, a separate AWS location within a Region, use a custom zonal configuration. Optionally wait after each zone before progressing.
-5. To restart the last successful EC2/On-Premises in-place revision without downloading a new one, use `RESTART` mode. Do not provide a revision or set `updateOutdatedInstancesOnly` to true.
 
 | EC2/On-Premises configuration | Deployment pace | Success rule |
 |---|---|---|
@@ -105,10 +104,8 @@ A deployment configuration defines how quickly CodeDeploy updates instances and 
 
 ### Exam cues
 
-- If the question says nine instances use HalfAtATime, think batches of up to four and at least five successes, because the two calculations round in different directions.
 - If the question says protect each Availability Zone during an EC2 in-place release, think custom zonal configuration, because predefined configurations do not support it.
-- If the question says protect half of each Auto Scaling group, think beyond HalfAtATime alone, because its count covers the whole deployment group.
-- If the question says an older custom in-place configuration times out after eight hours, check its creation date, because configurations created in June 2023 or later have a 12-hour limit.
+- If the question says minimize simultaneous updates, think OneAtATime, because it deploys to one instance at a time.
 
 ### Remember
 
@@ -117,7 +114,6 @@ A deployment configuration defines how quickly CodeDeploy updates instances and 
 - Zonal configuration supports EC2 in-place deployments only.
 - Without a zonal monitor duration, the next zone starts immediately.
 - A deployment group permits one concurrent deployment.
-- The in-place limit is 12 hours for predefined configurations and custom configurations created in June 2023 or later, but eight hours for older custom configurations.
 
 > **Trap:** A successful AllAtOnce deployment can still contain failed instances. Its success threshold is one instance.
 

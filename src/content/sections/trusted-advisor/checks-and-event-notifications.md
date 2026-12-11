@@ -66,12 +66,6 @@ facts:
   - id: security-restrict-ports
     text: Trusted Advisor recommends replacing overly broad inbound rules with access limited to required addresses.
     source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#security-groups-specific-ports-unrestricted
-  - id: security-root-mfa
-    text: For a root MFA warning, activate MFA on standalone or management accounts.
-    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#mfa-root-account
-  - id: security-member-root
-    text: For Organizations member accounts, centrally removing root credentials avoids managing their root MFA.
-    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#mfa-root-account
   - id: security-exposed-keys
     text: Delete exposed keys promptly and investigate unauthorized account activity.
     source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#exposed-access-keys
@@ -123,10 +117,6 @@ cards:
     q: Trusted Advisor flags exposed credentials. What response follows?
     a: Delete the keys and investigate unauthorized activity.
     facts: [security-exposed-keys]
-  - id: trusted-advisor-024
-    q: Trusted Advisor flags root MFA. How does remediation differ for Organizations member accounts?
-    a: Centrally remove member root credentials. Activate MFA on standalone or management accounts.
-    facts: [security-root-mfa, security-member-root]
   - id: trusted-advisor-025
     q: Trusted Advisor flags public S3 access and open inbound ports. What changes fit?
     a: Restrict bucket permissions, enable Block Public Access, and narrow inbound source addresses.

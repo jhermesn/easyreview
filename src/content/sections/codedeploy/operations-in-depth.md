@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER codedeploy/operations-in-depth"
+title: Deployment operations
 level: professional
 order: 120
 facts:
@@ -92,18 +92,27 @@ cards:
       - alarm-override
       - manual
 ---
-PLACEHOLDER first paragraph.
+CodeDeploy deployment operations control how releases proceed and how operators recover a previous revision. The configuration, deployment mode, traffic choice, and alarm settings each affect a different part of the release.
 
 ### How it works
 
-PLACEHOLDER
+1. For `HalfAtATime`, count instances across the deployment group, including all its Auto Scaling groups. With nine instances, CodeDeploy deploys to up to four together and requires at least five successes.
+2. To restart the last successful revision without downloading a new one, use `RESTART` for an EC2/On-Premises in-place deployment. Do not specify a revision or set `updateOutdatedInstancesOnly` to true.
+3. For an EC2 blue/green deployment, the manual rerouting choice waits for an operator. If the wait expires, CodeDeploy marks the deployment `Stopped`.
+4. If CodeDeploy cannot retrieve CloudWatch alarm status, it stops the deployment by default. Set `ignorePollAlarmFailure` to true to let it continue.
+5. For manual rollback, create a deployment using a previously deployed revision. To override the deployment group's alarm configuration in `CreateDeployment`, the caller also needs `codedeploy:UpdateDeploymentGroup`.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says nine instances use `HalfAtATime`, think up to four together and at least five successes, because the batch and success counts differ.
+- If the question says restart the last successful revision without a download, think `RESTART`, because it supports EC2/On-Premises in-place deployments.
+- If the question says a blue/green deployment stopped before traffic moved, think an expired manual rerouting wait, because CodeDeploy stops when that wait expires.
+- If the question says deploy a previous revision with a different alarm configuration, think manual rollback with an alarm override, because `CreateDeployment` supports the override when the caller has the required permission.
 
 ### Remember
 
-PLACEHOLDER
+- `HalfAtATime` counts across the deployment group, not separately per Auto Scaling group.
+- EC2/On-Premises in-place deployments have a 12-hour limit with predefined configurations and custom configurations created in June 2023 or later. Older custom configurations have an eight-hour limit.
+- `ignorePollAlarmFailure` defaults to false. Set it to true to continue when alarm status is unavailable.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** `HalfAtATime` does not calculate half separately for each Auto Scaling group. `RESTART` also rejects a specified revision and `updateOutdatedInstancesOnly` set to true.

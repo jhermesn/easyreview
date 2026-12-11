@@ -215,7 +215,7 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 
 ### How it works
 
-1. Choose S3-managed keys for the base encryption behavior or AWS Key Management Service (KMS) keys for key access control and auditing. Previously unencrypted objects need a separate copy operation to encrypt them.
+1. Choose S3-managed keys for the base encryption behavior or AWS Key Management Service (KMS) keys for key access control and auditing. Automatic encryption of new uploads does not encrypt previously stored unencrypted objects.
 2. Use a customer managed KMS key when sharing SSE-KMS objects across accounts. The AWS managed S3 key cannot provide that cross-account sharing.
 3. Set bucket default encryption for uploads without explicit encryption settings. Enforce strict requirements with a bucket-policy deny, because request settings can override the default.
 4. Enable Bucket Keys for SSE-KMS request savings. Existing eligible SSE-KMS objects can use `UpdateObjectEncryption` to enable Bucket Keys without a data copy. Fewer KMS calls also mean fewer KMS CloudTrail events.
@@ -235,7 +235,7 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 - If the question says uploads fail despite default SSE-S3 encryption, think a policy requiring the explicit header, because a request without it is denied.
 - If the question says an S3 request supplies its own encryption key, think SSE-C customer algorithm, key and key MD5 headers.
 - If the question says explicitly request SSE-S3 on upload, think the encryption header with AES256, because that value selects SSE-S3.
-- If the question says encrypt before sending to S3 with a local key or KMS key, think the S3 Encryption Client, because it generates a unique data key per object and wraps it with either key type.
+- If the question says encrypt data before sending it to S3, think client-side encryption, because S3 receives ciphertext.
 - If the question says S3 KMS request costs are high, think Bucket Keys, because a short-lived bucket-level key reduces calls to KMS.
 - If the question says S3 uploads must explicitly request KMS encryption, think a bucket-policy deny for a missing or different encryption header, because a default is overridable.
 - If the question says S3 encrypted objects must be shared across accounts, think a customer managed KMS key, because the AWS managed S3 key cannot support that sharing.

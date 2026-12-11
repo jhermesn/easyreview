@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER vpc/design-details"
+title: Traffic inspection and FTP ports
 level: associate
 order: 130
 facts:
@@ -33,18 +33,25 @@ cards:
     a: "Port 21 for control and ports 8192 through 8200 for data."
     facts: [ftp-transfer-ports]
 ---
-PLACEHOLDER first paragraph.
+VPC traffic inspection can use Traffic Mirroring filters and routes to security appliances. An AWS Transfer Family FTP server in a VPC also needs separate control and data ports.
 
 ### How it works
 
-PLACEHOLDER
+1. To mirror traffic outside the local VPC, reject egress destined for the local VPC CIDR and ingress sourced from it in lower-numbered filter rules. Accept the remaining traffic.
+2. To direct incoming subnet traffic to a security appliance, associate a route table with the internet gateway or virtual private gateway and target the appliance network interface.
+3. To send traffic covered by a local route through an appliance, replace the local route target with the appliance network interface. Restore the target to `local` when needed.
+4. For an AWS Transfer Family FTP server in a VPC, configure TCP port 21 for control and ports 8192 through 8200 for data.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says mirror only traffic outside the local VPC, think reject local CIDR traffic first, because the remaining traffic can then be accepted.
+- If the question says inspect incoming traffic before it reaches a subnet, think a gateway route table targeting the appliance network interface, because it can direct the subnet's incoming traffic to the appliance.
+- If the question says send local-route traffic through an appliance temporarily, think replace the local route target, because it can later be restored to `local`.
+- If the question says configure FTP for AWS Transfer Family, think separate control and data ports, because the channels use different TCP ports.
 
 ### Remember
 
-PLACEHOLDER
+- Traffic Mirroring rejects local VPC CIDR destinations on egress and local VPC CIDR sources on ingress before accepting the remaining traffic.
+- AWS Transfer Family FTP uses TCP 21 for control and 8192 through 8200 for data.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** FTP control and data use different ports. Allowing TCP 21 alone does not cover the data channel ports.

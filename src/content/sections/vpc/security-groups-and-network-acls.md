@@ -226,7 +226,6 @@ A VPC owner can also share its eligible security groups through AWS RAM with acc
 ### Exam cues
 
 - If the question says allow RDP administration, think trusted administrator IP ranges, because broad inbound access exposes the service.
-- If the question says configure FTP for AWS Transfer Family, think control and data channel rules, because the two channels use different ports.
 - If the question says block an IP range for an entire subnet, think an early ACL deny rule, because security groups cannot express deny rules.
 - If the question says inbound access works but replies fail, think the ACL return path, because responses need their own allow rule and the correct client ports.
 - If the question says editing the default ACL broke another subnet, think shared ACL association, because an ACL affects every subnet associated with it.
@@ -237,7 +236,6 @@ A VPC owner can also share its eligible security groups through AWS RAM with acc
 
 - AWS maintains service prefix lists; customers maintain and can share their own CIDR lists.
 - Security group sharing requires the sharing account to own both the VPC and the group.
-- AWS Transfer Family FTP uses TCP 21 for control and 8192 through 8200 for data.
 - Between subnets, allow source outbound and destination inbound traffic, then both reverse directions for replies.
 - Numbered ACL rules: 1 to 32766. The asterisk rule denies unmatched traffic.
 - A new custom security group starts with no inbound rules and an allow-all outbound rule.

@@ -146,17 +146,9 @@ Federation lets an identity provider, the system that authenticates a person or 
 ### How it works
 
 1. Configure the provider and a role trust policy. For direct IAM SAML federation, upload the provider metadata into IAM and create the trusted role with its permissions.
-2. Authenticate with the provider. Exchange the SAML assertion through `AssumeRoleWithSAML`, or an OIDC token through `AssumeRoleWithWebIdentity`. These calls do not require AWS access keys for authentication.
-3. For SAML console access, post the assertion to the AWS sign-in endpoint. It requests temporary credentials on the user's behalf and redirects the browser to the console.
-4. Restrict OIDC trust to the provider and appropriate claims, the fields in the token. `aud` is its intended audience; `sub` is its subject. For GitHub Actions, restrict `aud` to `sts.amazonaws.com` and `sub` to approved repositories or branches.
-5. Use the returned temporary role credentials for AWS requests. For application users, including guests, a Cognito identity pool can provide credentials controlled by IAM roles.
-
-| Input or need | STS operation |
-|---|---|
-| SAML assertion | `AssumeRoleWithSAML` |
-| OIDC token | `AssumeRoleWithWebIdentity` |
-| Custom broker holding IAM user credentials | `GetFederationToken` |
-| IAM user needs MFA temporary credentials | `GetSessionToken` |
+2. Exchange an OIDC provider token for temporary role credentials through `AssumeRoleWithWebIdentity`. The caller does not need AWS security credentials.
+3. Restrict OIDC trust to the provider and appropriate claims, the fields in the token. `aud` is its intended audience; `sub` is its subject. For GitHub Actions, restrict `aud` to `sts.amazonaws.com` and `sub` to approved repositories or branches.
+4. For application users, including guests, a Cognito identity pool can provide credentials controlled by IAM roles. If an identity store does not support SAML, a custom identity broker can authenticate users and request temporary credentials from AWS STS.
 
 ### Exam cues
 
@@ -168,7 +160,6 @@ Federation lets an identity provider, the system that authenticates a person or 
 ### Remember
 
 - For centrally managed workforce access to multiple accounts, consider IAM Identity Center.
-- SAML console federation uses the AWS sign-in endpoint.
 - IAM rejects GitHub trust policies whose `token.actions.githubusercontent.com:sub` is absent, null or solely a wildcard.
 
 > **Trap:** A shared OIDC provider alone does not restrict access to your repository. Scope the audience and subject.

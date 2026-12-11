@@ -65,9 +65,9 @@ facts:
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-1
 cards:
   - id: security-hub-041
-    q: "A security team needs AWS Security Hub CSPM checks for public read and write access to S3 general purpose buckets and for missing Block Public Access settings. Which controls should it review?"
-    a: "Review S3.2 for public read, S3.3 for public write, S3.1 for account-level settings, and S3.8 for bucket-level settings."
-    facts: [s3-public-access-controls]
+    q: "A security team wants to assess S3 public access and Block Public Access settings against security controls. Which AWS service can run these checks?"
+    a: "Use AWS Security Hub CSPM security controls to check public read and write access and account and bucket Block Public Access settings."
+    facts: [cspm-purpose, s3-public-access-controls]
   - id: security-hub-001
     q: Which prerequisite supports most AWS Security Hub CSPM control checks when CSPM is enabled without Security Hub?
     a: Enable AWS Config and record the resource types required by the controls in each participating account and Region. When both CSPM and Security Hub are enabled, CSPM creates a service-linked recorder automatically.
@@ -176,6 +176,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [security-hub-038]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [security-hub-041]
 ---
 Security Hub CSPM findings and standards build on its basic security overview. A finding is a record of a security check or detection. A control is one security check requirement; a standard groups related controls. CSPM uses AWS Security Finding Format (ASFF), a shared structure for findings from different sources.
 

@@ -81,7 +81,7 @@ X-Ray analysis connects an application's symptoms to the service work recorded f
 1. Select a service node or connection with high latency or failures on the trace map.
 2. Narrow the trace list by URL, response code, or other summary fields. Search by trace ID when investigating a known request.
 3. Open a trace and inspect the segment and subsegment timeline for the slow operation or failing call.
-4. Open associated CloudWatch logs where the node supports them. Use service() or edge() filters when a downstream error was handled before the final response.
+4. Open associated CloudWatch logs where the node supports them.
 
 | Classification | HTTP response | Service-map color |
 |---|---|---|
@@ -89,12 +89,11 @@ X-Ray analysis connects an application's symptoms to the service work recorded f
 | Fault | 5xx server response | Red |
 | Throttle | 429 | Purple |
 
-Successful calls appear green on the service map. An error handled inside the application can be absent from a trace-level error search even though its downstream call failed.
+Successful calls appear green on the service map.
 
 ### Exam cues
 
 - If the question says locate the slow downstream operation, think trace timeline, because segment and subsegment durations show the recorded work.
-- If the question says a dependency failed but the application returned success, think service() or edge() filters, because trace-level status can hide a handled downstream failure.
 - If the question says an analyst only needs to inspect traces, think AWSXrayReadOnlyAccess, because it is the read-only X-Ray managed policy.
 
 ### Remember
@@ -104,4 +103,4 @@ Successful calls appear green on the service map. An error handled inside the ap
 - Error: 4xx. Fault: 5xx. Throttle: 429.
 - Associated logs are available for supported node types, not every node.
 
-> **Trap:** A successful final response does not prove every downstream call succeeded. Inspect service or edge conditions and the trace timeline for handled failures.
+> **Trap:** Throttling is a 429 client error, but the service map shows it in purple rather than the yellow used for client errors.

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER codecommit/operations-in-depth"
+title: Access, encryption and storage choices
 level: professional
 order: 60
 facts:
@@ -45,18 +45,25 @@ cards:
     a: The AWS managed KMS key aws/codecommit. A customer managed key can be specified instead.
     facts: [default-encryption-key]
 ---
-PLACEHOLDER first paragraph.
+CodeCommit protects repository data with encryption and supports role-based access for federated users and users in other AWS accounts. Choosing the right Git connection and storage service matters when credentials rotate or workloads change frequently.
 
 ### How it works
 
-PLACEHOLDER
+1. CodeCommit encrypts stored repository data and uses HTTPS or SSH to encrypt connections. It uses the AWS managed KMS key `aws/codecommit` unless a customer managed key is specified.
+2. A federated identity receives the permissions of its associated IAM role after authentication. For temporary or federated access, use git-remote-codecommit, which AWS recommends, or the AWS CLI credential helper.
+3. To access a repository in another account, assume a role for repository access and use git-remote-codecommit.
+4. Consider the workload before storing it in Git. Frequently changing large files, database data, audit trails and backups can degrade Git performance. AWS suggests Amazon S3 for large-file versioning or audit trails and Amazon DynamoDB for database workloads.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a federated developer has temporary credentials, think git-remote-codecommit or the AWS CLI credential helper, because both support temporary access.
+- If the question says a repository is in another account, think assume a role for repository access and use git-remote-codecommit, because the role provides repository permissions.
+- If the question says large files change frequently or audit trails need storage, think Amazon S3, because Git performance can degrade with those workloads.
+- If the question says database workload, think Amazon DynamoDB, because AWS suggests it for database workloads instead of CodeCommit.
 
 ### Remember
 
-PLACEHOLDER
+- The default encryption key is the AWS managed key `aws/codecommit`; a customer managed key can be specified instead.
+- Repository data is encrypted at rest and sent over encrypted HTTPS or SSH connections.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Static HTTPS Git credentials and SSH cannot use rotating or temporary credentials. Choose git-remote-codecommit or the AWS CLI credential helper for temporary access.

@@ -70,7 +70,6 @@ CodeCommit hosts private Git repositories so a team can track file history witho
 1. Create the repository in an AWS Region and use its regional Git endpoint.
 2. Choose an authentication method, which proves the caller's identity. An IAM role is an identity with permissions that a caller can assume; federation lets an external sign-in use that role. Temporary credentials authorize access for a limited lifetime.
 3. Clone the repository to make a local copy. Record local changes as commits, then push those commits to CodeCommit.
-4. CodeCommit encrypts stored data with AWS KMS, which manages encryption keys. HTTPS and SSH encrypt the network connection.
 
 | Git access method | Identity and credentials | Use when |
 |---|---|---|
@@ -82,14 +81,10 @@ CodeCommit hosts private Git repositories so a team can track file history witho
 ### Exam cues
 
 - If the question says a federated developer needs CodeCommit access, think git-remote-codecommit or the AWS CLI credential helper, because both support temporary credentials.
-- If the question says the repository belongs to another account, think assume a repository-access role in that account, because its permissions authorize access.
-- If the question says large files change frequently or audit records accumulate continuously, think S3, because Git history can make those workloads slower over time.
 
 ### Remember
 
 - New customer sign-ups reopened on November 24, 2025, following the July 2024 de-emphasis.
-- The default repository encryption key is `aws/codecommit`; a customer managed key is optional.
 - Use the Git endpoint for the repository's Region.
-- CodeCommit encrypts data at rest and in transit.
 
 > **Trap:** An SSH key or static Git password does not make temporary credentials usable. Use git-remote-codecommit or the AWS CLI credential helper for temporary or federated access.

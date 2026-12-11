@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER lambda/design-details"
+title: EFS and function URL access
 level: associate
 order: 120
 facts:
@@ -47,18 +47,27 @@ cards:
     a: "Configure the function URL's CORS `AllowOrigins` and `AllowHeaders` settings, along with the required methods."
     facts: [function-url-cors]
 ---
-PLACEHOLDER first paragraph.
+Lambda clients and function URLs use different access controls for file systems, callers, and browser requests. Knowing which policy or setting applies helps identify the missing permission or configuration.
 
 ### How it works
 
-PLACEHOLDER
+1. For Amazon EFS IAM client authorization, EFS evaluates the client identity policy together with the file-system resource policy. In the same account, an allow in either policy can grant an action; an applicable explicit deny overrides an allow.
+2. Choose the EFS client actions for the access needed: `ClientMount` grants read access, `ClientWrite` grants write access, and `ClientRootAccess` grants root-user access.
+3. For cross-account access to a Lambda function URL using `AWS_IAM`, allow both `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction` in the caller's identity policy and grant corresponding permissions in the function resource policy.
+4. Use a service control policy (SCP) with `lambda:FunctionUrlAuthType` to deny function URL creation or updates with a specified authentication type.
+5. Configure cross-origin resource sharing (CORS) on the function URL to specify permitted browser origins, methods, and request headers.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a same-account Lambda client needs EFS read access, think `ClientMount` allowed in either the identity or file-system policy, because EFS evaluates both policies together.
+- If the question says an organization must prevent function URLs without `AWS_IAM`, think an SCP using `lambda:FunctionUrlAuthType`, because it can deny unwanted URL configurations.
+- If the question says a cross-account caller has both URL invocation actions in its identity policy, think the target function resource policy, because it must also grant corresponding permissions.
+- If the question says a browser on another domain sends a custom header to a function URL, think CORS settings, because they specify permitted origins and headers.
 
 ### Remember
 
-PLACEHOLDER
+- EFS client actions distinguish read, write, and root-user access.
+- Cross-account `AWS_IAM` function URL access needs both invocation actions on the caller and corresponding target-side permissions.
+- Function URL CORS settings specify origins, methods, and request headers.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Same-account EFS IAM client authorization does not require an allow in both policies. An applicable explicit deny still overrides an allow.

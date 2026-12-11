@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER xray/operations-in-depth-2"
+title: Daemon networking and downstream filters
 level: professional
 order: 70
 facts:
@@ -57,18 +57,25 @@ cards:
     facts:
       - downstream
 ---
-PLACEHOLDER first paragraph.
+X-Ray trace collection and analysis depend on the collection path and the scope of a filter. ECS daemon networking determines how the application reaches the daemon, while downstream filters help find errors handled by an upstream application.
 
 ### How it works
 
-PLACEHOLDER
+1. Run an X-Ray daemon container alongside the ECS application and use the task role to authorize trace uploads.
+2. For the documented bridge setup, link the application to the daemon and set `AWS_XRAY_DAEMON_ADDRESS` to the daemon address. The documented awsvpc setup omits the link, `hostPort`, and address variable.
+3. The daemon receives raw segment data on UDP port 2000 and relays it to the X-Ray API. OpenTelemetry collectors and the CloudWatch agent are alternatives with their own configured trace receivers.
+4. When an upstream application handles a downstream error, search for downstream issues with `service()` or `edge()` filters. A trace-level error filter can miss the handled error.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says an ECS application uses bridge networking with the daemon, think container link and `AWS_XRAY_DAEMON_ADDRESS`, because the documented bridge setup uses both.
+- If the question says an OpenTelemetry collector receives traces, think its configured receivers, because UDP port 2000 describes the X-Ray daemon receiver.
+- If the question says an upstream application handled a dependency error, think `service()` or `edge()` filters, because a trace-level error filter can miss it.
 
 ### Remember
 
-PLACEHOLDER
+- X-Ray daemon receiver: UDP port 2000.
+- ECS task role: authorizes daemon trace uploads.
+- Documented awsvpc setup: no bridge link, `hostPort`, or `AWS_XRAY_DAEMON_ADDRESS`.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A trace-level error filter can miss a downstream error handled by an upstream application. Use `service()` or `edge()` filters to search for the downstream issue.

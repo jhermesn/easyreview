@@ -212,14 +212,11 @@ cards:
     facts:
       - node-greengrass
   - id: systems-manager-039
-    q: What are the default expiration and registration limit for a Systems Manager hybrid activation?
-    a: 24 hours and one registration. Expiration can be up to 30 days ahead, with a registration limit
-      up to 1000 per activation.
+    q: A company wants to manage on-premises servers with AWS Systems Manager. How are the servers registered?
+    a: Create a hybrid activation and use its activation ID and code to register the servers running SSM Agent.
     facts:
-      - node-activation-expiry
-      - node-activation-expiry-maximum
-      - node-activation-count
-      - node-activation-count-maximum
+      - node-activation
+      - node-agent
   - id: systems-manager-086
     q: An operator is preparing IAM roles for EC2 and hybrid Systems Manager nodes. Which service does
       each role trust?
@@ -254,6 +251,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [systems-manager-129]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [systems-manager-039]
 ---
 A Systems Manager managed node is a machine configured to receive management actions through SSM Agent. The agent is the software on the machine that connects it to Systems Manager.
 

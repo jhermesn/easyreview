@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER iam/design-details-2"
+title: IAM paths, Region denies, and federation
 level: associate
 order: 170
 facts:
@@ -82,18 +82,32 @@ cards:
     a: "The AWS sign-in endpoint. It requests temporary role credentials for the user and redirects the browser to the console using a sign-in URL."
     facts: [saml-console-entry]
 ---
-PLACEHOLDER first paragraph.
+IAM paths organize identities and policies in a hierarchy within their Amazon Resource Names (ARNs). Region restrictions and federation settings address different access needs: limiting endpoint Regions and obtaining temporary credentials.
 
 ### How it works
 
-PLACEHOLDER
+1. Use an optional path to organize IAM users, groups, roles and customer managed policies. The path becomes part of the ARN.
+2. Restrict endpoint Regions with a deny using `aws:RequestedRegion`. Use `NotAction` to exclude listed global-service actions from that deny.
+3. For federation, a SAML identity provider authenticates the user and issues an assertion. `AssumeRoleWithSAML` exchanges it for temporary role credentials. An OpenID Connect (OIDC) provider token is exchanged through `AssumeRoleWithWebIdentity`.
+4. For SAML console access, the browser posts the assertion to the AWS sign-in endpoint. The endpoint obtains temporary role credentials and redirects the browser through a console sign-in URL.
+
+| Need | AWS STS operation |
+|---|---|
+| SAML assertion | `AssumeRoleWithSAML` |
+| OIDC token | `AssumeRoleWithWebIdentity` |
+| Custom broker using IAM user long-term credentials | `GetFederationToken` |
+| User credentials with MFA information | `GetSessionToken` |
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says group roles by department in their ARNs, think IAM paths, because paths form a hierarchy in those ARNs.
+- If the question says a Region deny blocks global-service actions, think `NotAction` exceptions, because listed actions are excluded from that deny.
+- If the question says a federated role uses an S3 home-directory policy built for IAM users, think `aws:username`, because that variable is unavailable in role requests. SAML and OIDC providers can pass identity attributes as session tags.
+- If the question says a SAML user needs the AWS Management Console, think the AWS sign-in endpoint, because it receives the assertion and obtains temporary role credentials.
 
 ### Remember
 
-PLACEHOLDER
+- `AssumeRoleWithSAML` and `AssumeRoleWithWebIdentity` do not require existing AWS credentials for the call.
+- `GetSessionToken` returns credentials based on the calling user's permissions and can include MFA authentication information.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Excluding an action from a `NotAction` deny does not grant that action.

@@ -112,7 +112,7 @@ VPC Flow Logs record information about IP traffic at network interfaces. They he
 2. Select CloudWatch Logs, S3, or Data Firehose as the destination. Collection happens outside the traffic path.
 3. Aggregate traffic into flow records containing addresses, ports, protocol, counts, times, an action, and a logging status. Metadata describes a connection; it does not contain the application data inside packets.
 4. Compare request and response records. An accepted request followed by a rejected reply can point to a subnet ACL missing its return-path rule. Use CloudWatch Logs Insights to query and aggregate flow logs by source, destination, and time.
-5. For full packet inspection, use Traffic Mirroring on supported interfaces. Mirror filters can reject local-VPC CIDR traffic and accept the rest to mirror only non-VPC traffic.
+5. For packet content inspection, use Traffic Mirroring on supported interfaces.
 
 For monitoring appliances in another VPC, a mirror source can send packet copies to a Gateway Load Balancer endpoint in its consumer VPC. The Gateway Load Balancer and its monitoring appliances reside in the provider VPC.
 
@@ -131,7 +131,6 @@ Flow Logs exclude traffic to the reserved default VPC router address and to the 
 - If the question says read an HTTP body, think packet contents are unavailable in Flow Logs, because records contain metadata only.
 - If the question says GuardDuty already runs but audit logs need retention, think configure your own flow logs, because GuardDuty's separate stream is not exposed for retention.
 - If the question says query and group CloudWatch flow logs by source, destination, and time, think CloudWatch Logs Insights, because it aggregates flow log fields.
-- If the question says mirror only non-local VPC traffic, think mirror filter rules that reject local-VPC CIDR egress and ingress before accepting remaining traffic.
 
 ### Remember
 

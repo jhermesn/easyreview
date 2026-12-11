@@ -116,9 +116,9 @@ cards:
     a: "**AWS Step Functions**. A workflow (state machine) runs each step and shows where every execution is."
     facts: [step-functions]
   - id: reference-architectures-013
-    q: A new serverless application on DynamoDB has unpredictable traffic and no capacity estimate. Which throughput mode fits?
-    a: "**On-demand**, the default and recommended mode for most workloads. There is no capacity to plan."
-    facts: [ddb-on-demand]
+    q: A serverless application must route events to multiple consumers without coupling them to the producer. Which AWS service fits?
+    a: Use Amazon EventBridge. Its event bus receives events and delivers them to targets.
+    facts: [eventbridge]
   - id: reference-architectures-073
     q: "A serverless API in API Gateway (REST) receives SQL injection attempts. Can AWS WAF protect it directly, without CloudFront in front?"
     a: "Yes. A **regional AWS WAF web ACL** can be associated with an API Gateway REST API."
@@ -136,6 +136,10 @@ cards:
     a: "Report **partial batch failures** from the function, returning only the failed message IDs, so successful messages are not processed again."
     trap: true
     facts: [sqs-lambda]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [reference-architectures-013]
 ---
 A serverless design answers questions that ask for no servers to manage, cost that follows usage and components that scale on their own. The pieces fit in two halves: a synchronous path that serves the user, and an asynchronous path that does slower work after the response.
 

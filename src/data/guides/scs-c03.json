@@ -101,7 +101,8 @@
                 "s3/inventory-and-access-logging",
                 "s3/operations-in-depth-2",
                 "elastic-load-balancing/error-metrics-and-access-logs",
-                "waf/operations-in-depth"
+                "waf/operations-in-depth",
+                "waf/web-acl-logs"
               ]
             },
             {

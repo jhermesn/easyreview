@@ -127,14 +127,11 @@ KMS rotation changes key material, the secret cryptographic value behind a key, 
 
 Custom automatic periods and on-demand rotation arrived in April 2024. AWS managed keys rotate annually; customers cannot change that setting.
 
-The Config managed rule `cmk-backing-key-rotation-enabled` checks automatic rotation enablement and has no parameters.
-
 An alias is an independent Regional resource associated with one KMS key in the same account and Region. For manual replacement, repoint it to a compatible new key so applications using that alias can keep their existing reference. The original key remains a separate resource.
 
 ### Exam cues
 
 - If the question says rotate every 180 days, think a custom automatic period on an eligible symmetric key, because the allowed range is 90 to 2560 days.
-- If the question says enforce a maximum rotation age with the managed Config rule, think a custom age check, because the rule only tests enablement and has no parameters.
 - If the question says rotation should rewrite all stored ciphertext, think a separate data re-encryption process, because KMS rotation does not rewrite data or data keys.
 
 ### Remember

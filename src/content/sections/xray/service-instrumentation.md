@@ -167,7 +167,7 @@ Instrumentation records application work so X-Ray can connect and analyze it. It
 ### How it works
 
 1. Instrument the application with OpenTelemetry, the framework AWS recommends for producing tracing data. Existing applications may use X-Ray tracing libraries, also called X-Ray SDKs.
-2. Choose the collection path. The X-Ray daemon receives SDK segments over UDP, the network protocol used for segment delivery, on port 2000. OpenTelemetry collectors use their own configured receivers. The CloudWatch agent can also collect traces from EC2 and on-premises servers.
+2. Choose the collection path. The X-Ray daemon receives SDK segments over UDP, the network protocol used for segment delivery, on port 2000. The CloudWatch agent can also collect traces from EC2 and on-premises servers.
 3. Give the uploader permission to send traces. An ECS daemon uses the task role, the identity assigned to application containers. Lambda uses its execution role.
 4. Enable managed tracing where needed: Active for Lambda, and stage tracing plus redeployment for API Gateway REST APIs.
 
@@ -179,7 +179,7 @@ Instrumentation records application work so X-Ray can connect and analyze it. It
 | EC2 or on-premises | Instrumentation plus authorized collector, agent, or daemon |
 | Elastic Beanstalk | XRayEnabled runs the daemon |
 
-A sidecar is a supporting container alongside the application. In the documented ECS bridge setup, link the daemon and set AWS_XRAY_DAEMON_ADDRESS. The awsvpc setup omits the link, hostPort, and address variable. These are different container networking configurations.
+A sidecar is a supporting container alongside the application.
 
 Since February 25, 2026, the X-Ray SDKs and daemon are in maintenance with security fixes only. AWS recommends OpenTelemetry. This support notice concerns the instrumentation components.
 
@@ -193,7 +193,7 @@ Since February 25, 2026, the X-Ray SDKs and daemon are in maintenance with secur
 
 - Lambda permissions: xray:PutTraceSegments and xray:PutTelemetryRecords, included in AWSXRayDaemonWriteAccess.
 - CloudFormation Lambda: TracingConfig with Mode: Active. SAM: Tracing: Active.
-- X-Ray daemon receiver: UDP 2000. This is not a universal OpenTelemetry receiver setting.
+- X-Ray daemon receiver: UDP 2000.
 - API Gateway X-Ray support is for REST APIs.
 
 > **Trap:** PassThrough does not automatically emit Lambda traces even when the upstream header requests sampling. Enable Active tracing for native Lambda segments.

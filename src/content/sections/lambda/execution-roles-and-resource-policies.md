@@ -142,15 +142,13 @@ A Lambda execution role is an AWS Identity and Access Management (IAM) role that
 3. For an AWS service or another account to invoke the function, add the appropriate function resource-policy grant. Restrict service grants with `SourceArn` and `SourceAccount`, the source resource identifier and owning account.
 4. For cross-account invocation, also authorize the caller to invoke the target through its own permissions. An Amazon Resource Name (ARN) identifies the function, version, alias, or source resource in a policy.
 5. Configure logging destinations and role permissions together. The default log group, a container for log streams, is `/aws/lambda/<function name>` and is created on first invocation. Multiple functions can share a custom group; its streams identify function, version, and execution environment.
-6. For function URLs, choose `AWS_IAM` to authenticate and authorize callers through IAM. `NONE` permits unauthenticated access only when the function resource policy grants public invocation. URLs created from October 2025 require both `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction`; cross-account IAM access needs both actions allowed by the caller's identity policy and the function resource policy.
+6. For function URLs, `NONE` permits unauthenticated access only when the function resource policy grants public invocation. URLs created from October 2025 require both `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction`.
 
-For EFS file access using IAM client authorization, EFS evaluates the role's identity policy and the file-system resource policy together. In the same account, an allow in either can grant access; both do not need matching allows. An applicable explicit deny still overrides an allow. `ClientMount` permits reading, `ClientWrite` permits writing, and `ClientRootAccess` permits root-user access.
 
 ### Exam cues
 
 - If the question says a Lambda URL with `NONE` returns HTTP 403, think resource-policy permissions, because skipping authentication does not grant public access.
 - If the question says a new Lambda URL allows only `lambda:InvokeFunctionUrl`, think the additional `lambda:InvokeFunction` grant, because URLs created from October 2025 require both actions.
-- If the question says enforce IAM authentication for Lambda function URLs across an organization, think an SCP using `lambda:FunctionUrlAuthType`, because it can deny unwanted URL configurations.
 - If the question says a Lambda function cannot create a log stream, think `logs:CreateLogStream` on its execution role, because that permission allows stream creation.
 - If the question says Lambda can run but cannot write a table, think execution role, because it controls the function's AWS resource access.
 - If the question says another account cannot invoke Lambda, think caller permissions plus function resource policy, because cross-account access needs both sides.
@@ -162,7 +160,6 @@ For EFS file access using IAM client authorization, EFS evaluates the role's ide
 - Role trust: `lambda.amazonaws.com`.
 - Code access: execution role. Caller access: resource policy, with caller permissions also required for cross-account invocation.
 - Logs need `logs:PutLogEvents`; changing the log-group name does not itself grant that permission.
-- EFS IAM authorization combines identity and file-system policies.
 - S3 notifications need the function's resource-based policy to allow S3 to invoke it.
 
 > **Trap:** Giving the execution role permission to write to a service does not grant that service permission to invoke the function.

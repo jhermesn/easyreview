@@ -156,10 +156,8 @@ Synthesis turns a CDK app into deployment files called a cloud assembly. Deploym
 
 ### How it works
 
-1. Construct the app and its resource tree.
-2. Prepare constructs, apply Aspects (operations across that tree), and validate the result.
-3. Synthesize CloudFormation templates and assets into `cdk.out` by default.
-4. Upload assets and submit the template to CloudFormation for deployment.
+1. Synthesize a cloud assembly containing CloudFormation templates and deployment artifacts into `cdk.out` by default.
+2. Upload assets and submit the template to CloudFormation for deployment.
 
 A change set is a proposed CloudFormation update that can be reviewed before execution.
 
@@ -173,13 +171,10 @@ A change set is a proposed CloudFormation update that can be reviewed before exe
 ### Exam cues
 
 - If the question says external tooling must review a proposed stack update, think `prepare-change-set` followed by `execute-change-set`, because preparation does not execute the update.
-- If the question says a health alarm should undo a deployment, think rollback trigger alarms, because CloudFormation monitors them during deployment and the configured monitoring period.
 - If the question says code must react during resource creation, think a custom resource, because the CDK app has already exited.
 
 ### Remember
 
 - `--require-approval` accepts `any-change`, `broadening` and `never`; default `broadening`.
-- Rollback triggers accept up to 5 metric alarms.
-- Post-deployment monitoring is 0 to 180 whole minutes; default 0 monitors only during deployment.
 
 > **Trap:** Template generation and resource creation happen at different times. A CDK constructor cannot wait for a resource that CloudFormation has not deployed yet.

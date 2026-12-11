@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER adot/operations-in-depth"
+title: Direct export and collector pipelines
 level: professional
 order: 20
 facts:
@@ -80,18 +80,26 @@ cards:
       - collector-service-pipelines
       - collector-role
 ---
-PLACEHOLDER first paragraph.
+ADOT can export telemetry directly from a supported SDK or through a collector. A collector receives telemetry, processes it, and exports it to a destination.
 
 ### How it works
 
-PLACEHOLDER
+1. For direct trace export, configure a supported ADOT SDK to send to the X-Ray OpenTelemetry Protocol (OTLP) traces endpoint. Enable Transaction Search, use HTTP, and configure credentials. The documented setup grants `AWSXrayWriteOnlyPolicy` to the application role; ADOT discovers credentials through AWS SDK credential providers.
+2. For collector export, configure a receiver. An OTLP receiver accepts telemetry from OpenTelemetry SDKs, while a Prometheus receiver scrapes metrics from compatible endpoints.
+3. Configure processors as needed to batch, filter, sample, or add and remove attributes before export. Connect the receiver, processors, and exporter under `service.pipelines`; activate extensions under `service.extensions`.
+4. Export the telemetry. For example, `prometheusremotewrite` sends scraped metrics to an Amazon Managed Service for Prometheus workspace.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a supported SDK must send traces to X-Ray without a collector, think direct OTLP export, because the SDK can send to the X-Ray endpoint.
+- If the question says direct trace export fails with Transaction Search disabled, think enable Transaction Search, because the X-Ray OTLP endpoint requires it for spans.
+- If the question says a collector receives traces but its exporter is absent from the pipeline, think `service.pipelines`, because the receiver, processors, and exporter must be connected there.
+- If the question says Prometheus metrics need to reach a workspace, think Prometheus receiver and `prometheusremotewrite`, because one scrapes the metrics and the other exports them.
 
 ### Remember
 
-PLACEHOLDER
+- Collector sequence: receiver, processors, exporter.
+- X-Ray OTLP traces endpoint: `https://xray.<region>.amazonaws.com/v1/traces`.
+- AWS OTLP endpoints support HTTP, not gRPC.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Direct export removes the collector, but sending spans to the X-Ray OTLP endpoint still requires Transaction Search, credentials, and the documented permissions.

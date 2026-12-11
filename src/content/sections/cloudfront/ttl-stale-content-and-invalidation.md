@@ -82,12 +82,6 @@ facts:
   - id: logs-edge-result-type
     text: "CloudFront x-edge-result-type response classifications include Hit, Miss, RefreshHit, Error, Redirect, LimitExceeded, CapacityExceeded and LambdaExecutionError."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
-  - id: logs-cache-result-meanings
-    text: "CloudFront logs use Hit for a cached response, Miss for an origin request and RefreshHit for an expired cached object checked with the origin."
-    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
-  - id: logs-error-result
-    text: "CloudFront logs typically use Error for 4xx or 5xx responses, but also use it when a client disconnects before receiving the complete response."
-    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
 cards:
   - id: cloudfront-004
     q: How long does CloudFront cache an object with neither Cache-Control nor Expires in the origin response?
@@ -153,10 +147,6 @@ cards:
     q: "How can CloudFront cache an S3 object larger than 50 GB?"
     a: "Request it in ranges no larger than 50 GB; CloudFront can cache each part."
     facts: [cache-size-limit, cache-range-large]
-  - id: cloudfront-078
-    q: "A team sees frequent origin traffic and 5xx failures behind CloudFront and wants to inspect whether requests were served from cache, revalidated, or failed. Which CloudFront log field and values show this?"
-    a: "Inspect `x-edge-result-type`: examples include **Hit** (cached), **Miss** (origin fetch), **RefreshHit** (expired object checked with origin), and **Error** (usually 4xx/5xx or client disconnect).\nOther values include Redirect, LimitExceeded, CapacityExceeded and LambdaExecutionError."
-    facts: [logs-edge-result-type, logs-cache-result-meanings, logs-error-result]
   - id: cloudfront-079
     q: "An operations team needs CloudFront request logs within seconds to troubleshoot a live caching issue rather than waiting for standard log delivery. Which CloudFront logging option fits?"
     a: "Enable CloudFront real-time logs, which deliver request records to Kinesis Data Streams within seconds, and inspect `x-edge-result-type` for values such as Hit, Miss, RefreshHit or Error."
@@ -164,7 +154,7 @@ cards:
 revised:
   - date: 2026-12-11
     note: "CloudFront result classifications include redirects, quota and capacity failures, and Lambda execution failures alongside cache and error results."
-    cards: [cloudfront-078, cloudfront-079]
+    cards: [cloudfront-079]
 ---
 CloudFront expiration settings control when a stored response needs another origin check. Time to live (TTL) is its freshness duration. A stale object has passed that duration but may still be usable during a refresh or an origin failure.
 

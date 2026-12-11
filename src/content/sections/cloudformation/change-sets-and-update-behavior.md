@@ -237,7 +237,6 @@ A CloudFormation change set is a preview of a proposed stack operation. It separ
 - `Replacement`: `True`, `False`, or `Conditional`.
 - `RequiresRecreation`: `Never`, `Conditionally`, or `Always`.
 - A `CREATE` change set leaves the stack in `REVIEW_IN_PROGRESS` with no provisioned resources until execution.
-- For policy, condition, or output-only changes that report no updates, add or modify resource `Metadata` in the update.
 
 > **Trap:** Passing change set creation checks does not guarantee successful execution. Runtime conditions can still fail.
 

@@ -89,27 +89,17 @@ Bootstrapping prepares an AWS account and Region for CDK deployments. It creates
 
 1. Bootstrap each target environment, meaning each account and Region.
 2. CloudFormation creates `CDKToolkit` by default, including an S3 bucket, ECR repository, IAM roles and an SSM parameter that records the bootstrap version.
-3. The CDK CLI uses separate roles for lookups, file publishing, image publishing and deployment. CloudFormation uses its service role to create resources.
-4. Re-run `cdk bootstrap` to upgrade the stack when needed. Enable `--termination-protection` to prevent accidental deletion.
-
-| Role | Purpose |
-|---|---|
-| `CloudFormationExecutionRole` | Let CloudFormation provision resources |
-| `DeploymentActionRole` | Submit deployments, including across accounts |
-| `FilePublishingRole` | Publish files to S3 |
-| `ImagePublishingRole` | Publish images to ECR |
-| `LookupRole` | Read environment information for context |
+3. Re-run `cdk bootstrap` to upgrade the stack when needed. Enable `--termination-protection` to prevent accidental deletion.
 
 ### Exam cues
 
 - If the question says the bootstrap version parameter is missing, think bootstrap the intended environment, because the deployment expects its supporting stack.
 - If the question says a CDK Pipeline reports invalid principals in the target, think missing bootstrap roles, because the policy references roles that may not exist.
-- If the question says many accounts need identical bootstrap resources, think export the template and use StackSets, because the template can be deployed with CloudFormation tools.
 
 ### Remember
 
-- Default stack name: `CDKToolkit`. Default bootstrap roles: five.
+- Default stack name: `CDKToolkit`.
 - The unbootstrapped exception requires no assets and a template under 51,200 bytes.
 - Re-running bootstrap upgrades when needed; otherwise it makes no change.
 
-> **Trap:** Deleting the bootstrap stack deletes supporting resources and breaks the pipeline. AWS documents no general recovery solution; update the stack in place.
+> **Trap:** Deleting the bootstrap stack breaks the pipeline. AWS documents no general recovery solution; update the stack in place.

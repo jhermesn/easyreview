@@ -278,7 +278,7 @@ A VPC route table chooses where traffic goes. Each route pairs a destination add
 | Private connectivity through address translation | Private NAT gateway; no Elastic IP or internet egress |
 | Outbound-only IPv6 internet access | Egress-only internet gateway |
 
-Keep the main route table limited to local routing and explicitly associate tables for additional paths. For ingress inspection, associate a route table with the internet gateway or virtual private gateway and target the appliance network interface. A local route can also target that interface and later be restored to `local`.
+Keep the main route table limited to local routing and explicitly associate tables for additional paths.
 
 Private IPv6 ranges are available when workloads need private connectivity; AWS does not advertise those ranges to the internet. For inbound access to a NAT gateway from Site-to-Site VPN or Direct Connect, use a transit gateway rather than a virtual private gateway or VPC peering.
 
@@ -297,8 +297,6 @@ For a NAT instance, use a public subnet with a public IPv4 or Elastic IP address
 
 - Regional NAT in automatic mode covers multiple AZs without public subnets; zonal NAT per AZ is an alternative.
 - Private IPv6 ranges cannot be advertised to the internet from AWS.
-- Local route targets can be replaced with an appliance network interface and restored.
-
 - Each subnet uses one route table; several subnets can share it.
 - IPv6 internet traffic uses public IPv6 addresses directly; IPv4 uses translation at the internet gateway.
 - An egress-only internet gateway is redundant, highly available and horizontally scaled.

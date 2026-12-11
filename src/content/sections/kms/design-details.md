@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER kms/design-details"
+title: KMS design controls
 level: associate
 order: 115
 facts:
@@ -90,18 +90,29 @@ cards:
       - auto-range
       - config-rule
 ---
-PLACEHOLDER first paragraph.
+AWS KMS and the AWS Encryption SDK offer controls for key reuse, signatures, access, and rotation. Choose each control for the operation or permission it needs to govern.
 
 ### How it works
 
-PLACEHOLDER
+1. The AWS Encryption SDK normally creates a data key for each encryption operation. Optional caching reuses data keys to reduce KMS requests, latency, and cost, at the security cost of reuse. The SDK can also use wrapping keys outside KMS, including raw AES-GCM and RSA keys.
+2. An asymmetric KMS signing key uses its private key to sign. A verifier uses the matching public key and signing algorithm to check authenticity and integrity, in KMS or outside it. Signing requires `kms:Sign`; verification through KMS requires `kms:Verify`.
+3. In a key policy, use `aws:PrincipalOrgID` or `aws:PrincipalOrgPaths` to scope listed actions to principals in an organization or organizational unit. Use `aws:PrincipalIsAWSService` to identify AWS service principals when writing a Deny exception.
+4. AWS services commonly create grants for tasks and retire them afterward. `kms:GrantIsForAWSResource` limits grant management requests to those made by an integrated service on a principal's behalf. `kms:ViaService` limits listed key permissions to requests through a named service and Region.
+5. Choose an automatic rotation period within the supported range. The AWS Config managed rule `cmk-backing-key-rotation-enabled` checks whether automatic rotation is enabled, but has no parameters for an age limit.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says frequent data key requests are slowing an application, think data key caching, because reuse can reduce KMS calls at a security cost.
+- If the question says customers must check a signed release without calling KMS, think the public key and matching signing algorithm, because verification can happen outside KMS.
+- If the question says allow an organization while exempting AWS service principals from a Deny, think `aws:PrincipalOrgID` and `aws:PrincipalIsAWSService`, because they identify the organization and service callers.
+- If the question says a service may create grants on a principal's behalf, think `kms:GrantIsForAWSResource`, because it limits the listed grant operations to integrated service requests.
+- If the question says use a key only through EBS in a Region, think `kms:ViaService` with `ec2.<region>.amazonaws.com`, because EBS uses the EC2 service identifier.
+- If the question says enforce a rotation age, think a separate age check, because the managed Config rule checks enablement without a period parameter.
 
 ### Remember
 
-PLACEHOLDER
+- A custom automatic rotation period can be 90 to 2560 days.
+- `kms:Sign` authorizes signing; `kms:Verify` authorizes verification through KMS.
+- The SDK can use supported wrapping keys outside KMS.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Enabling the managed Config rotation rule does not enforce a specific rotation period. The rule has no parameters.

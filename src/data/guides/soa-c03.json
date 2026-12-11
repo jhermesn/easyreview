@@ -675,6 +675,7 @@
               "sections": [
                 "route53/resolver-dns-firewall",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/web-acl-logs",
                 "waf/managed-and-rate-based-rules",
                 "shield/standard-and-advanced-protection",
                 "network-firewall/firewall-endpoints-and-routing",
@@ -767,7 +768,8 @@
                 "cloudwatch/logs-insights",
                 "athena/s3-log-queries-and-permissions",
                 "cloudfront/ttl-stale-content-and-invalidation",
-                "waf/web-acl-scope-and-rule-actions"
+                "waf/web-acl-scope-and-rule-actions",
+                "waf/web-acl-logs"
               ]
             },
             {

@@ -161,9 +161,13 @@ cards:
     a: "**AD Connector**, which redirects directory requests to the existing Active Directory without caching it in AWS."
     facts: [ds-proxy, identity-source]
   - id: reference-architectures-277
-    q: "An IAM Identity Center instance created after November 15, 2023 uses the Identity Center directory. What is its default multi-factor authentication setting?"
-    a: "MFA is enabled by default for that directory identity source."
-    facts: [directory-mfa-default]
+    q: "A company uses an external identity provider for employees who need access to multiple AWS accounts. How can IAM Identity Center provide that access?"
+    a: "Use the external identity provider for sign-in and assign permission sets to users or groups for the AWS accounts."
+    facts: [saml-sign-in, permission-set]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [reference-architectures-277]
 ---
 Multi-account security questions combine four access paths: people from a corporate directory, applications that cross account boundaries, outside vendors, and guardrails that no account can switch off. The design puts identity and policy in the management account, logs in a separate account, and workloads in member accounts under an OU.
 

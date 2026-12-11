@@ -161,7 +161,6 @@ To create a Parameter Store parameter, declare an `AWS::SSM::Parameter` resource
 ### Remember
 
 - `UsePreviousValue` preserves the SSM key, not the old resolved value.
-- SSM parameter types resolve during change set creation; execution uses that resolved value.
 - `Fn::Cidr` accepts a count from 1 to 256.
 - `Fn::GetAZs` can filter out zones without default subnets; its result order can change.
 

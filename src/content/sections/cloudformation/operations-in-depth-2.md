@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cloudformation/operations-in-depth-2"
+title: Stack updates and resource retention
 level: professional
 order: 250
 facts:
@@ -36,18 +36,23 @@ cards:
     facts:
       - ssm-change-set
 ---
-PLACEHOLDER first paragraph.
+CloudFormation stack operations can require extra steps when an update is not recognized, a stack needs a new name, or a parameter value changes after a change set is created.
 
 ### How it works
 
-PLACEHOLDER
+1. If policy, condition, or output-only changes produce `No updates to perform`, add or modify a resource `Metadata` attribute to trigger the update.
+2. To move resources to a stack with a new name, set `DeletionPolicy: Retain` on them, delete the old stack, and import the retained resources into a new stack.
+3. When creating a change set, CloudFormation resolves SSM parameter types. Executing that change set uses the values resolved at creation.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says policy, condition, or output changes are not recognized, think resource `Metadata`, because adding or modifying it can trigger the update.
+- If the question says a stack needs a new name while keeping its resources, think retain and import, because a stack cannot be renamed.
+- If the question says a Parameter Store value changed after change set creation, think the earlier resolved value, because execution uses the value from creation.
 
 ### Remember
 
-PLACEHOLDER
+- A stack cannot be renamed. Move its retained resources into a new stack with the desired name.
+- Create a new change set to resolve a later SSM parameter value.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Executing an existing change set does not pick up a Parameter Store value changed after the change set was created.
