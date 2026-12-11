@@ -38,6 +38,12 @@ facts:
   - id: "emrfs-custom-key"
     text: "EMRFS client-side encryption can use a custom Java key provider to decrypt S3 objects after download."
     source: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-data-encryption-options.html"
+  - id: "sagemaker-spark"
+    text: "Amazon SageMaker Spark can build Spark machine learning pipelines using SageMaker stages."
+    source: "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-sagemaker.html"
+  - id: "sagemaker-sdk-release"
+    text: "The bundled SageMaker Spark SDK component is unavailable in Amazon EMR 7.x and later."
+    source: "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-sagemaker.html"
 diagrams:
   - id: emr-node-roles
     title: EMR on EC2 node roles
@@ -110,6 +116,14 @@ cards:
     q: "How can Amazon EMR decrypt client-side encrypted S3 objects with an application supplied key?"
     a: "Configure EMRFS client-side encryption with a custom Java key provider."
     facts: [emrfs-custom-key]
+  - id: emr-016
+    q: "How does the Amazon EMR release affect use of the bundled Amazon SageMaker Spark SDK for Spark machine learning pipelines?"
+    a: "SageMaker Spark can build Spark machine learning pipelines with SageMaker stages. The bundled SDK component is unavailable in Amazon EMR 7.x and later."
+    facts: [sagemaker-spark, sagemaker-sdk-release]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [emr-016]
 ---
 
 Amazon EMR is a managed platform for running distributed data processing frameworks such as Apache Spark and Hadoop. The examples below use EMR on EC2, where a cluster is a group of machines working on the data.

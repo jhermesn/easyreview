@@ -9,9 +9,6 @@ facts:
   - id: general-principles
     text: The general design principles are to stop guessing capacity needs, test systems at production scale, automate with architectural experimentation in mind, consider evolutionary architectures, drive architectures using data, and improve through game days.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html#design-principles
-  - id: cost-optimization
-    text: Cost optimization is the ability to run systems that deliver business value at the lowest price point.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html#definitions
   - id: loose-coupling
     text: The reliability pillar recommends loosely coupled dependencies, such as queues, streams and workflows, ideally asynchronous; a monolithic workload is an anti-pattern.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html#rel04-bp02
@@ -29,11 +26,6 @@ cards:
     q: Which AWS Well-Architected general design principle says to simulate production events regularly to find weaknesses?
     a: Improve through game days.
     facts: [game-days, general-principles]
-  - id: well-architected-009
-    q: Is cost optimization in the AWS Well-Architected Framework about spending as little as possible?
-    a: No. It means delivering business value at the lowest price point.
-    trap: true
-    facts: [cost-optimization]
   - id: well-architected-017
     q: A monolithic application fails completely when one component fails. Which Well-Architected recommendation addresses this?
     a: Loosely coupled dependencies (reliability pillar), for example with Amazon SQS queues between components.
@@ -53,7 +45,7 @@ cards:
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [well-architected-009]
+    cards: []
 ---
 This section covers the general design principles of the AWS Well-Architected Framework, what cost optimization means, and the reliability pillar's habits for surviving failure. The idea: good design avoids guessing, tests often, and treats failure as normal.
 

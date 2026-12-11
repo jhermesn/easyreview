@@ -33,6 +33,9 @@ facts:
   - id: replication-unencrypted-bucket-key
     text: "When an unencrypted source object is replicated to a bucket using SSE-KMS with an S3 Bucket Key, S3 encrypts the replica with that destination configuration and its ETag differs from the source."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html#bucket-key-replication
+  - id: ta-endpoint
+    text: "Transfer Acceleration requires an enabled bucket with a DNS-compliant name without periods. Use bucket-name.s3-accelerate.amazonaws.com, or bucket-name.s3-accelerate.dualstack.amazonaws.com for IPv6."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration-requirements
 cards:
   - id: s3-247
     q: "What happens when a client sends an HTTP request to an Amazon S3 access point?"
@@ -74,6 +77,15 @@ cards:
     q: "A legacy unencrypted Amazon S3 object is replicated to a destination using SSE-KMS with a Bucket Key. What encryption and ETag behavior should the design expect?"
     a: "The replica uses the destination's SSE-KMS Bucket Key configuration and has a different ETag. Do not require matching source and replica ETags for this case."
     facts: [replication-unencrypted-bucket-key]
+  - id: s3-225
+    q: "A team wants to enable S3 Transfer Acceleration on a bucket named `logs.example.com`. Why will Transfer Acceleration not work with this bucket?"
+    a: "S3 Transfer Acceleration requires a DNS-compliant bucket name with no periods."
+    trap: true
+    facts: [ta-endpoint]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [s3-225]
 ---
 This section covers fine print that audit and security reviews of S3 depend on: what S3 access points cannot do, where server access logs can go and how they are laid out, how legacy ACL grants work, what the bucket owner's root principal can still do after a lockout, and how replication handles some encryption cases. Each item is a narrow rule, so the useful habit is to know the exact boundary.
 

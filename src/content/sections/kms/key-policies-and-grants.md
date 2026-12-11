@@ -83,6 +83,9 @@ facts:
   - id: verify-permission
     text: "Checking a digital signature through the KMS Verify API requires kms:Verify permission."
     source: https://docs.aws.amazon.com/kms/latest/APIReference/API_Verify.html
+  - id: managed-service-scope
+    text: "An AWS managed KMS key belongs to the customer account but can be used only through its associated AWS service; aliases such as aws/redshift identify that service."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-key
 diagrams:
   - id: kms-cross-account-policy-access
     title: Cross-account policy access requires permission on both sides
@@ -199,6 +202,15 @@ cards:
     q: "A release checker must validate digital signatures through AWS KMS without creating signatures. Which KMS permission does it need?"
     a: "`kms:Verify` on the asymmetric signing key. Signature creation is authorized separately."
     facts: [verify-permission]
+  - id: kms-077
+    q: "Can an AWS managed KMS key for Amazon Redshift be used directly for an unrelated application?"
+    a: "No. An AWS managed key can be used only through its associated AWS service."
+    trap: true
+    facts: [managed-service-scope]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [kms-077]
 ---
 AWS KMS authorizes key management and cryptographic operations, such as encryption and decryption, through key policies, IAM policies, and grants. A key policy is the permission document attached to one key. A principal is the identity making the request, such as a user, role, or AWS service.
 

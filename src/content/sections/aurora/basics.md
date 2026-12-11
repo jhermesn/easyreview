@@ -15,9 +15,6 @@ facts:
   - id: self-healing
     text: "Aurora storage continuously scans data blocks and disks for errors and replaces damaged components automatically."
     source: https://docs.aws.amazon.com/rds/latest/auroraextendedcontent/aurora-features-availability.html#aurora-features-fault-tolerant
-  - id: postgres-json
-    text: "Aurora PostgreSQL supports the JSON and JSONB data types for JSON documents."
-    source: https://docs.aws.amazon.com/dms/latest/oracle-to-aurora-postgresql-migration-playbook/chap-oracle-aurora-pg.special.json.html
   - id: aurora-performance-scope
     text: AWS describes Aurora throughput relative to PostgreSQL and MySQL on the Aurora product page.
     source: https://aws.amazon.com/rds/aurora/
@@ -35,18 +32,13 @@ cards:
     a: "No. Aurora storage continuously scans for errors and automatically replaces damaged components."
     trap: true
     facts: [self-healing]
-  - id: aurora-053
-    q: "An application on Amazon Aurora PostgreSQL must store JSON documents in table columns. Which data types support them?"
-    a: "JSON and JSONB. Aurora PostgreSQL supports both data types for JSON documents."
-    trap: true
-    facts: [postgres-json]
 revised:
   - date: 2026-12-03
     note: Aurora maintenance can be applied immediately or use cluster or instance windows, and optional OS updates require customer action.
     cards: [aurora-031]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [aurora-052, aurora-053]
+    cards: [aurora-052]
 ---
 Amazon Aurora is AWS's MySQL- and PostgreSQL-compatible relational database, managed through Amazon RDS.
 

@@ -9,9 +9,6 @@ facts:
   - id: outbound
     text: ECS Anywhere external instances suit applications that generate outbound traffic or process data, because service load balancing isn't supported for them.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html#ecs-anywhere-considerations
-  - id: windows-ended
-    text: "From August 7, 2026, ECS Anywhere no longer supports Windows Server 2022, 2019, 2016 or 20H2 on external instances."
-    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html#ecs-anywhere-supported-os
 cards:
   - id: ecs-072
     q: A company wants to run containerized batch jobs on its own on-premises servers but manage them from the same Amazon ECS control plane as its cloud tasks. Which feature fits?
@@ -22,15 +19,10 @@ cards:
     a: "No. Service load balancing isn't supported for external instances, so they suit outbound or data processing workloads."
     trap: true
     facts: [outbound]
-  - id: ecs-083
-    q: "A company wants to register its on-premises Windows Server machines as Amazon ECS Anywhere external instances. Is this supported?"
-    a: "No. ECS Anywhere support for Windows Server 2022, 2019, 2016 and 20H2 on external instances ended on August 7, 2026."
-    trap: true
-    facts: [windows-ended]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [ecs-083]
+    cards: []
 ---
 ECS Anywhere extends an ECS cluster to servers you own: the same task definitions and console, with the containers running on premises.
 

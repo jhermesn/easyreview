@@ -45,6 +45,9 @@ facts:
   - id: throttle-definition
     text: Throttling errors indicate that a service rejected a request because of rate limits.
     source: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html#error-classification
+  - id: direct-api
+    text: "Direct HTTPS requests to AWS APIs can be signed with temporary credentials and their session token."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html
 cards:
   - id: sdks-002
     q: An EC2 application needs AWS credentials without embedded access keys. Which SDK provider can supply role credentials?
@@ -73,6 +76,14 @@ cards:
     a: "The shared credentials file.\n- In the AWS CLI credential precedence order, the shared credentials file is checked before EC2 instance metadata."
     trap: true
     facts: [cli-precedence]
+  - id: sdks-011
+    q: "How can an application authenticate a direct HTTPS request to an AWS API using temporary credentials?"
+    a: "Sign the request with the temporary credentials and include their session token."
+    facts: [direct-api]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [sdks-011]
 ---
 AWS software development kits (SDKs) provide libraries for application code to call AWS services. Credential providers supply credentials for requests, pagination retrieves results in portions, and retries handle eligible temporary failures.
 

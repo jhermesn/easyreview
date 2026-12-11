@@ -27,9 +27,6 @@ facts:
   - id: key-charges
     text: "Customer managed KMS keys have storage and usage charges; AWS managed keys have no key-storage charge, but their API requests can still incur charges."
     source: https://aws.amazon.com/kms/pricing/
-  - id: managed-service-scope
-    text: "An AWS managed KMS key belongs to the customer account but can be used only through its associated AWS service; aliases such as aws/redshift identify that service."
-    source: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-key
 cards:
   - id: kms-041
     q: A company uploads new objects to Amazon S3 without configuring encryption. Are they stored unencrypted?
@@ -59,11 +56,6 @@ cards:
     a: "No. AWS managed keys avoid key-storage charges, but requests can still be charged. Customer managed keys have storage and usage charges."
     trap: true
     facts: [key-charges]
-  - id: kms-077
-    q: "Can an AWS managed KMS key for Amazon Redshift be used directly for an unrelated application?"
-    a: "No. An AWS managed key can be used only through its associated AWS service."
-    trap: true
-    facts: [managed-service-scope]
 revised:
   - date: 2026-12-03
     note: New EFS file systems are encrypted by default since September 4, 2026, and existing unencrypted systems must be replicated to add encryption.
@@ -73,7 +65,7 @@ revised:
     cards: [kms-044]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [kms-077]
+    cards: []
 ---
 AWS services offer encryption defaults and settings for stored data. Knowing which service applies a default and who controls a key helps you choose the right setting. S3 defaults · KMS keys
 

@@ -10,9 +10,6 @@ facts:
     text: EC2 updates temporary credentials before expiration; SDK instance profile credential providers can
       retrieve and refresh them.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html#roles-usingrole-ec2instance-roles
-  - id: s3-putobject
-    text: "The s3:PutObject permission is required to add an object to an S3 bucket."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
   - id: user-credentials
     text: "An IAM user is an identity in one AWS account with a name and credentials; you choose a console password, access keys or both, and a user created through the CLI or API starts with no credentials."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html#id_users_creds
@@ -26,10 +23,6 @@ cards:
     a: "EC2 updates credentials before expiration; SDK instance profile credential providers can retrieve and refresh them."
     facts: [ec2-refresh]
 
-  - id: iam-138
-    q: "Which IAM permission is required to add an object to an Amazon S3 bucket?"
-    a: "s3:PutObject."
-    facts: [s3-putobject]
   - id: iam-126
     q: "Does every IAM user need a console password?"
     a: "No. An IAM user can have a console password, access keys or both.\nA user created through the CLI or API starts with no credentials."
