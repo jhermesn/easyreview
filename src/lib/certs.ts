@@ -107,7 +107,6 @@ export const certs: Cert[] = [
     level: 'specialty',
     page: awsCert('certified-security-specialty'),
     guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html',
-    draft: true,
     domains: [
       { id: 'd1', name: 'Detection', weight: 16 },
       { id: 'd2', name: 'Incident Response', weight: 14 },
