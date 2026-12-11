@@ -9,6 +9,9 @@ facts:
   - id: selection
     text: GraphQL clients can specify the data they need in a request.
     source: https://docs.aws.amazon.com/appsync/latest/devguide/graphql-overview.html
+  - id: multiple-sources
+    text: An AppSync GraphQL API can access multiple data sources through one endpoint.
+    source: https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html
   - id: resolver
     text: An AppSync resolver is code attached to a schema field that determines how to resolve the field.
     source: https://docs.aws.amazon.com/appsync/latest/devguide/resolver-components.html
