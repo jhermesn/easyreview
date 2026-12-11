@@ -15,9 +15,9 @@ cards:
     a: "AWS Quick Sight, the business intelligence feature of AWS Quick."
     facts: [bi]
   - id: quicksight-012
-    q: "A team stores time-series metrics in Amazon Timestream and wants interactive dashboards to analyze them. Which AWS analytics service can connect to Timestream for visualization?"
-    a: "AWS Quick Sight can connect directly to Amazon Timestream data for analysis and interactive dashboards."
-    facts: [timestream-source, bi]
+    q: "Can AWS Quick Sight connect to Amazon Timestream data for analysis and dashboards?"
+    a: "Yes. AWS Quick Sight can connect to Amazon Timestream data for analysis and dashboards."
+    facts: [timestream-source]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

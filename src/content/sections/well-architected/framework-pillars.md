@@ -48,9 +48,9 @@ cards:
     a: "It provides best practices and questions for evaluating how well an architecture aligns with AWS guidance."
     facts: [framework]
   - id: well-architected-021
-    q: A team wants to protect its data and systems from threats, while another team wants to ensure its application performs consistently and is tested across its lifecycle. Which AWS Well-Architected Framework pillars apply to each?
-    a: Security for protecting data, systems, and assets; Reliability for consistent performance and lifecycle testing.
-    facts: [security, reliability]
+    q: A team is setting up organization-wide capabilities before production workloads. Which part of the AWS Well-Architected Framework guides this setup?
+    a: Cloud Foundations covers organization-wide capabilities needed before production workloads.
+    facts: [cloud-foundations]
 revised:
   - date: 2026-11-23
     note: The Well-Architected card now tests the definition of a workload.

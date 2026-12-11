@@ -33,7 +33,7 @@ cards:
     a: "Logically empty block devices before customer use or reuse. The raw blocks contain zeroes or cryptographically pseudorandom data."
     facts: [empty-before-reuse]
 ---
-Amazon EBS isolates logical block devices before customer allocation and manages a separate data key for each encrypted volume. AWS KMS protects the stored data key, while Amazon EC2 holds the decrypted plaintext key only in Nitro hardware memory during attachment.
+Amazon EBS isolates logical block devices before customer allocation. Each new empty encrypted volume gets a unique data key; a volume restored from an owned encrypted snapshot can reuse the snapshot data key. AWS KMS protects the stored data key, while Amazon EC2 holds the decrypted plaintext key only in Nitro hardware memory during attachment.
 
 ### How it works
 

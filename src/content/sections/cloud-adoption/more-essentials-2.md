@@ -33,9 +33,13 @@ AWS offers tools for coordinating migrations, modernizing workloads and moving a
 
 ### How it works
 
-1. Cloud Migration Factory on AWS coordinates and automates tasks in large migrations.
-2. AWS Transform provides tools for modernization and migration across workloads.
-3. AWS App2Container helps move existing applications into containers managed by services including Amazon ECS and Amazon EKS.
+| Tool | Purpose |
+|---|---|
+| Cloud Migration Factory on AWS | Coordinates and automates tasks in large migrations |
+| AWS Transform | Provides tools for modernization and migration across workloads |
+| AWS App2Container | Helps move applications into containers managed by services including Amazon ECS and Amazon EKS |
+
+App2Container closed to new customers on November 7, 2025.
 
 ### Exam cues
 

@@ -73,9 +73,9 @@ cards:
     a: "Run Command, Session Manager, Automation and Parameter Store."
     facts: [no-ssh]
   - id: systems-manager-124
-    q: "Can AWS Systems Manager operate on servers running outside AWS, such as on premises or in other clouds?"
-    a: "Yes. AWS Systems Manager centrally views, manages and operates nodes in AWS, on premises and in other clouds."
-    facts: [manage-nodes]
+    q: "What does a server need to become a managed node in AWS Systems Manager?"
+    a: "SSM Agent must be installed on the server and able to reach Systems Manager."
+    facts: [agent-required]
   - id: systems-manager-125
     q: "How can a CloudWatch alarm create an operational work item in AWS Systems Manager?"
     a: "Configure the alarm to create an OpsCenter OpsItem when it enters ALARM."

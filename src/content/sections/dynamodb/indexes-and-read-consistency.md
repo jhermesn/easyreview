@@ -108,10 +108,9 @@
     {
       "id": "dynamodb-054",
       "q": "A DynamoDB table has a local secondary index, and one partition key will grow beyond 10 GB across the base table and index entries. What design constraint applies?",
-      "a": "An LSI item collection is limited to **10 GB** per partition key, including the base table and local index entries.\nUse a global secondary index instead if a partition key can exceed 10 GB.",
+      "a": "An LSI item collection is limited to **10 GB** per partition key, including the base table and local index entries.",
       "facts": [
-        "collection",
-        "gsi"
+        "collection"
       ]
     },
     {

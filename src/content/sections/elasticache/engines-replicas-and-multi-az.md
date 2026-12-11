@@ -224,7 +224,7 @@ cards:
     a: "IAM authentication (Valkey or Redis OSS 7 and later), with access granted by IAM policies."
     facts: [iam-auth]
   - id: elasticache-029
-    q: A team needs an in-memory cache that replicates data across Availability Zones with automatic failover. Should it choose node-based Memcached?
+    q: A team needs an in-memory cache that replicates data across Availability Zones with automatic failover. Should it choose Amazon ElastiCache node-based Memcached?
     a: "No. Node-based Memcached partitions data across nodes without replicating between them.\nChoose Valkey or Redis OSS with Multi-AZ for replication and automatic failover."
     trap: true
     facts: [memcached, multi-az]

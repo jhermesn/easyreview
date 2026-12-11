@@ -34,7 +34,7 @@ cards:
     a: "AWS Lake Formation provides centralized governance and fine-grained access control for data lake data."
     facts: [what]
   - id: lake-formation-005
-    q: "How can a data team share Data Catalog tables and underlying data lake data with another AWS account while keeping fine-grained access control?"
+    q: "How can AWS Lake Formation share AWS Glue Data Catalog tables and underlying Amazon S3 data with another AWS account while keeping fine-grained access control?"
     a: "Use AWS Lake Formation with AWS RAM to share Data Catalog resources across accounts or organizations with fine-grained permissions."
     facts: [cross-account]
 revised:

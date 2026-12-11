@@ -75,7 +75,7 @@ Some Kinesis Data Streams details are easy to assume and wrong. This section cov
 - If the question says a guaranteed per-record latency from enhanced fan-out, think no, because 70 ms is a typical average propagation delay.
 - If the question says the Kinesis adapter gives DynamoDB change records longer retention, think 24 hours from DynamoDB Streams, because the adapter changes the consumer interface, not the source.
 - If the question says resume right after a known sequence number, think `AFTER_SEQUENCE_NUMBER`, because `AT_SEQUENCE_NUMBER` reads that record again.
-- If the question says a producer must place a record on a particular shard, think the default MD5 partition key mapping can be explicitly overridden.
+- If the question says a producer must place a record on a particular shard, think an explicit override of the partition key mapping, because Kinesis normally maps the key hash to a shard hash range.
 
 ### Remember
 

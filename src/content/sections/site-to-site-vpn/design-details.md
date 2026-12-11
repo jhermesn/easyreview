@@ -83,7 +83,7 @@ cards:
     facts: [tunnel-sa-pair]
   - id: site-to-site-vpn-026
     q: "A company wants dynamic BGP routing over AWS Site-to-Site VPN. What must its on-premises customer gateway device support?"
-    a: "Route-based VPN. The device must bind the IPsec tunnel to a logical interface used for BGP peering. Otherwise use static routing."
+    a: "Route-based VPN. The device must bind the IPsec tunnel to a logical interface used for BGP peering."
     facts: [route-based-interface]
 revised:
   - date: 2026-12-11

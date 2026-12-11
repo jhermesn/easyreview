@@ -130,10 +130,9 @@ cards:
     trap: true
     facts: [peer-nontransitive, tgw-hub]
   - id: reference-architectures-083
-    q: A company has one Direct Connect connection and adds a Site-to-Site VPN as a backup. Does this remove the single point of failure for its primary private path?
-    a: "No. The Site-to-Site VPN only backs up over the internet.\nFor maximum resiliency on the private Direct Connect path, deploy separate connections on separate devices in more than one Direct Connect location."
-    trap: true
-    facts: [vpn-backup, dx-max-resiliency]
+    q: A company uses Route 53 Resolver forwarding rules for corporate DNS across several AWS accounts. How can it share the rules with those accounts?
+    a: "Share the Resolver forwarding rules through AWS Resource Access Manager (AWS RAM)."
+    facts: [rules-ram]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

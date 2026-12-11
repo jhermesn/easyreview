@@ -90,7 +90,7 @@ A few KMS details decide whether a design works: which key type each API accepts
 - If the question says derive a shared secret with a peer, think an elliptic-curve key with `KEY_AGREEMENT`, because that usage combines the KMS private key with the peer public key.
 - If the question says generate a data key pair from a custom key store key, think it fails, because the API needs a symmetric encryption key outside a custom store.
 - If the question says external verifiers need a public key, think `kms:GetPublicKey`, because the downloaded key works outside KMS.
-- If the question says Decrypt omits the key ID, think it can still work with `kms:Decrypt`, because KMS reads the key from the ciphertext metadata.
+- If the question says Decrypt omits the key ID for symmetric ciphertext produced by KMS, think it can still work with `kms:Decrypt`, because KMS reads the key from the ciphertext metadata.
 - If the question says limit reuse of cached data keys, think cache-entry age plus message and byte limits, because caching trades security for fewer KMS calls.
 - If the question says one grant should cover several unrelated roles, think separate grants, because a grant has one grantee.
 
@@ -101,4 +101,4 @@ A few KMS details decide whether a design works: which key type each API accepts
 - `KeySpec` and `KeyUsage` cannot be changed after creation.
 - One grantee per grant; retire and revoke both remove the permissions.
 
-> **Trap:** Omitting the key ID from Decrypt does not remove the permission requirement. KMS can find the key in the ciphertext metadata, but the caller still needs `kms:Decrypt`.
+> **Trap:** Omitting the key ID from Decrypt does not remove the permission requirement. For symmetric ciphertext produced by KMS, KMS can find the key in the ciphertext metadata, but the caller still needs `kms:Decrypt`.

@@ -54,6 +54,10 @@ cards:
     a: "The matrix identifies applicable security controls based on model and data ownership. A self-trained model is scope 5; an app using a pre-trained third-party model is scope 3."
     trap: true
     facts: [scopes, matrix]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ai-security-governance-007]
 ---
 AI governance includes tracing data, managing AI practices, understanding unreliable answers and choosing security controls for a workload.
 

@@ -50,6 +50,10 @@ cards:
     q: How can an AWS Well-Architected workload recover a failed stateless component?
     a: Replace the component instead of repairing it in place.
     facts: [replace-failed-resource]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [well-architected-009]
 ---
 This section covers the general design principles of the AWS Well-Architected Framework, what cost optimization means, and the reliability pillar's habits for surviving failure. The idea: good design avoids guessing, tests often, and treats failure as normal.
 

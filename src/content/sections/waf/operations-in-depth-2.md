@@ -12,6 +12,12 @@ facts:
   - id: custom-request-headers
     text: "AWS WAF can insert custom request headers for Allow, Count, CAPTCHA and Challenge actions, adding x-amzn-waf- to each configured header name."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/customizing-the-incoming-request.html
+  - id: count
+    text: "When a Count rule matches, AWS WAF records the request and proceeds to the following rules."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-rule-actions.html
+  - id: block
+    text: "A Block match ends AWS WAF evaluation and prevents the request from reaching the protected resource."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-rule-actions.html
 cards:
   - id: waf-032
     q: "Which AWS WAF request log fields identify the rule that stopped evaluation and the final action taken?"
@@ -20,7 +26,7 @@ cards:
   - id: waf-035
     q: "An AWS WAF rule must block requests when the inspected body exceeds the inspection limit. Which oversize setting and action fit?"
     a: "Match for oversize handling and Block as the rule action. Continue inspects the available portion; No match treats the statement as not matching."
-    facts: [oversize-handling]
+    facts: [oversize-handling, block]
   - id: waf-038
     q: "An AWS WAF Count rule should add a classification header to requests that ultimately reach the application. How is the configured header named on the forwarded request?"
     a: "AWS WAF prefixes the configured name with x-amzn-waf-. Allow, Count, CAPTCHA and Challenge support custom request headers."
@@ -50,4 +56,4 @@ AWS WAF gives you three controls that matter once a web ACL is running in produc
 - Oversize handling options: Continue, Match, No match.
 - Custom request headers work with Allow, Count, CAPTCHA and Challenge, and get the `x-amzn-waf-` prefix.
 
-> **Trap:** Continue is not a safe choice for oversized components. It inspects only the portion WAF can see, so a rule that must reject oversized requests needs Match with Block, and No match lets the statement skip the request.
+> **Trap:** For a rule that must reject every oversized component, Continue inspects only the portion WAF can see. Use Match with Block; No match skips the statement match.

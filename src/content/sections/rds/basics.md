@@ -44,9 +44,9 @@ cards:
     a: "A Multi-AZ DB cluster has two reader instances that serve reads and can become the writer."
     facts: [cluster-readers]
   - id: rds-118
-    q: "How many reader instances does an Amazon RDS Multi-AZ DB cluster have, and what two roles do they serve?"
-    a: "Two reader instances in separate Availability Zones. They serve read queries and act as failover targets."
-    facts: [cluster-readers]
+    q: "A team wants notifications about events associated with Amazon RDS resources. What should it use?"
+    a: "Amazon RDS event notifications, which report events in categories associated with RDS resources."
+    facts: [resource-events]
   - id: rds-121
     q: "Can an Amazon RDS Multi-AZ DB cluster be created in the AWS Management Console?"
     a: "Yes. Choose Multi-AZ DB cluster when creating a database in the RDS console."

@@ -50,4 +50,4 @@ Amazon GuardDuty assigns each finding a severity score, classifies anomalous IAM
 - Anomalous IAM behavior has distinct finding types for activities including credential access, discovery, and defense evasion.
 - AWS Network Firewall uses its `AttackInfrastructure` active threat defense managed rule group to block threats associated with certain GuardDuty findings.
 
-> **Trap:** GuardDuty does not group all anomalous IAM activity under one generic finding type, and GuardDuty itself does not block traffic; use distinct IAM finding types to identify tactics and AWS Network Firewall's `AttackInfrastructure` managed rule group to block associated threats.
+> **Trap:** GuardDuty does not group all anomalous IAM activity under one generic finding type. Use distinct IAM finding types to identify tactics and AWS Network Firewall's `AttackInfrastructure` managed rule group to block associated threats.

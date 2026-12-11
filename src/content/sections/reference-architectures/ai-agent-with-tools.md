@@ -153,9 +153,9 @@ cards:
     a: "**Policy in AgentCore**, which checks each tool request through AgentCore Gateway against deterministic rules written in Cedar."
     facts: [policy]
   - id: reference-architectures-223
-    q: "Which business tasks are well suited to agentic AI?"
-    a: "Research and development support, code transformation, incident response automation and customer service automation."
-    facts: [use-cases]
+    q: "A customer service assistant must plan actions, call external tools and adapt its next steps to resolve a request autonomously. What kind of AI system fits?"
+    a: "An AI agent. It can reason toward a goal and use tools across multiple steps."
+    facts: [agent, how-much]
   - id: reference-architectures-224
     q: "Where should an agent keep the OAuth tokens and API keys its tools need?"
     a: "In **AgentCore Identity**'s token vault, encrypted with AWS KMS keys and access-controlled, not in the agent's code or prompts."

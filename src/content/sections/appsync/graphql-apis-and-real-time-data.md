@@ -71,8 +71,8 @@ cards:
     facts: [mutation, subscription-trigger, websocket]
   - id: appsync-008
     q: A mobile client needs to request only specific fields from DynamoDB, Lambda, and OpenSearch through a single API endpoint. How does AWS AppSync support this?
-    a: AppSync provides a GraphQL API where clients specify the exact data they need.\nResolvers connect fields to supported data sources such as DynamoDB, Lambda, OpenSearch, HTTP endpoints, and relational databases.
-    facts: [selection, dynamodb, lambda, opensearch, http, relational]
+    a: "AppSync provides a GraphQL API where clients specify the exact data they need.\nResolvers connect fields to supported data sources such as DynamoDB, Lambda, OpenSearch, HTTP endpoints, and relational databases."
+    facts: [selection, multiple-sources, resolver, dynamodb, lambda, opensearch, http, relational]
   - id: appsync-009
     q: Which authorization modes can protect an AWS AppSync GraphQL API?
     a: API keys, AWS Lambda, AWS IAM, OpenID Connect and Amazon Cognito user pools.
