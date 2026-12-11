@@ -10,7 +10,7 @@ facts:
     text: "AWS Budgets requires about five weeks of usage data to generate budget forecasts."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html
   - id: extended-history
-    text: "Cost Explorer can add up to 38 months of multi-year data at monthly granularity for an organization, and daily resource-level data for chosen services covering the past 14 days."
+    text: "For an organization, Cost Explorer can extend history to 38 months of monthly data across multiple years, and daily resource-level data for chosen services covering the past 14 days."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-multi-year-data.html
   - id: s3-transfer-acceleration
     text: "Amazon S3 Transfer Acceleration pricing is additional to data transfer pricing, but AWS waives the acceleration charge for an upload it expects will be no faster than a regular S3 transfer."

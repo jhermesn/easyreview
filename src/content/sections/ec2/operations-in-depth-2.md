@@ -67,7 +67,7 @@ Operating EC2 instances at scale requires procedures to recover locked-out hosts
 
 ### How it works
 
-1. Linux SSH key recovery: stop the EBS-backed instance, detach its root volume, and attach it to a temporary instance. Add a new public key to `authorized_keys` on that volume, then reattach the root volume and start the original instance.
+1. Linux SSH key recovery: stop the EBS-backed instance, detach its root volume, and mount that volume on a temporary helper instance. Add a new public key to `authorized_keys` on that volume, then reattach the root volume and start the original instance.
 2. Windows password reset (EC2Launch v2): verify that the EC2Launch v2 agent is installed and running, then stop the instance and detach its root volume. Attach the volume as a secondary volume to a temporary instance in the same Availability Zone that runs a different Windows version to avoid disk signature collisions.
 3. Delete the EC2Launch v2 `.run-once` file on the attached volume so once tasks run again. Reattach the root volume, start the original instance, and retrieve the new administrator password using the instance key pair.
 4. Host identity and IMDS filtering: compare the SSH host fingerprint shown during connection with the fingerprint obtained from the instance to verify its identity. On Linux, configure `iptables` owner rules to restrict Instance Metadata Service (IMDS) access by process user and allow only selected users.

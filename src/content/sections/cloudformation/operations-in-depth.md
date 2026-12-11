@@ -63,7 +63,7 @@ CloudFormation can order bootstrap configuration and control creation signals fo
 
 1. Call `cfn-init`, typically from EC2 user data. `Fn::Base64` encodes a string for the `UserData` property.
 2. Define a configset to order multiple config keys and select it when calling `cfn-init`. Without a selected configset, `cfn-init` looks for a key named `config`.
-3. Within each config key, `cfn-init` processes packages, groups, users, sources, files, commands, and services, in that order.
+3. Within each config key, `cfn-init` works through a fixed order of keys: packages, groups, users, sources, files, commands, then services.
 4. Use a CreationPolicy on a supported resource. For an Auto Scaling group, `AutoScalingCreationPolicy.MinSuccessfulInstancesPercent` sets the success percentage.
 5. A WaitConditionHandle provides a presigned S3 URL for signals. The sender needs access to the CloudFormation-specific S3 bucket.
 

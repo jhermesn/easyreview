@@ -7,7 +7,7 @@ facts:
     text: "Changed IAM password length and character requirements apply when users next change their passwords; expiration settings take effect immediately."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html#password-policy-rules
   - id: eight-devices
-    text: The root user and each IAM user can register up to eight MFA devices of any type, and need only one to sign in.
+    text: The root user and every IAM user can each hold as many as eight MFA devices, in any mix of types, and one device is enough to sign in.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
   - id: power-user-access
     text: The PowerUserAccess AWS managed policy grants broad access across AWS services while excluding most IAM, Organizations, and Account management actions.

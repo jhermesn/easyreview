@@ -43,7 +43,7 @@ Temporary role credentials and IAM user credentials work differently, and basic 
 
 ### How it works
 
-1. Temporary AWS security credentials have three parts: an access key ID, a secret access key, and a session token.
+1. Temporary AWS security credentials have three parts: a session token plus an access key ID and its secret access key.
 2. On EC2, the instance updates temporary credentials before they expire, and SDK instance profile credential providers retrieve and refresh them for your application.
 3. An IAM user is an identity in one AWS account and can use a console password, access keys, or both; a user created through the CLI or API starts with no credentials.
 4. To add an object to an Amazon S3 bucket, the caller needs the `s3:PutObject` permission.

@@ -4,7 +4,7 @@ level: foundational
 order: 50
 facts:
   - id: lineage
-    text: Data lineage tracks where data came from and how it was transformed, so you can trace a data element back to its source, reproduce workflows and show audit adherence.
+    text: Data lineage tracks where data came from and how it was transformed, which lets teams follow any data element to its origin, rerun workflows and prove audit adherence.
     source: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html
   - id: iso42001
     text: ISO/IEC 42001 is an international standard for establishing, implementing, maintaining and improving an Artificial Intelligence Management System (AIMS).

@@ -19,7 +19,7 @@ facts:
     text: "Reliability pillar design principles: automatically recover from failure, test recovery procedures, scale horizontally to increase aggregate workload availability, stop guessing capacity, and manage change through automation."
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html#rel-design-principles
   - id: reliability
-    text: Reliability is the ability of a workload to perform its intended function correctly and consistently when expected, including operating and testing it through its total lifecycle.
+    text: Reliability means a workload does what it is meant to do, correctly and consistently, whenever it is expected to, and covers operating and testing it across its whole lifecycle.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html#definitions
   - id: replace-failed-resource
     text: A stateless failed component can be replaced instead of repaired as part of Well-Architected reliability practices.
@@ -62,7 +62,7 @@ This section covers the general design principles of the AWS Well-Architected Fr
 5. Follow the reliability design principles: automatically recover from failure, test recovery procedures, scale horizontally to increase aggregate workload availability, stop guessing capacity, and manage change through automation.
 6. When a stateless component fails, replace it instead of repairing it.
 
-Reliability is the ability of a workload to perform its intended function correctly and consistently when expected, including operating and testing it through its total lifecycle.
+Reliability means a workload does what it is meant to do, correctly and consistently, whenever it is expected to, and covers operating and testing it across its whole lifecycle.
 
 ### Exam cues
 

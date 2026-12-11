@@ -23,8 +23,8 @@ facts:
       secret permissions and does not retain secret data.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html#integration-ps-secretsmanager-restrictions
   - id: discovery
-    text: CodeGuru Reviewer integrates with Secrets Manager to find unprotected secrets in code and
-      guide replacement of hardcoded values.
+    text: CodeGuru Reviewer works with Secrets Manager to detect secrets left unprotected in code and
+      guide moving hardcoded values into Secrets Manager.
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating-codeguru.html
   - id: discovery-date
     text: Since November 7, 2025, CodeGuru Reviewer cannot create new repository associations and can be

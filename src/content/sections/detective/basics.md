@@ -24,7 +24,7 @@ cards:
     facts: [investigate]
   - id: detective-002
     q: How does Amazon Detective help security analysts investigate suspicious activity?
-    a: It collects log data and uses machine learning, statistical analysis and graph theory to build visualizations that trace findings to their root cause.
+    a: It collects log data and applies graph theory, statistical analysis and machine learning to build visualizations that trace findings to their root cause.
     facts: [investigate, analysis-methods]
 revised:
   - date: 2026-12-11

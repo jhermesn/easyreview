@@ -40,7 +40,7 @@ Amazon EBS isolates logical block devices before customer allocation and manages
 1. Before allocating a logical block device for customer use or reuse, Amazon EBS makes it empty using zeroed blocks or cryptographically pseudorandom contents.
 2. When you create a new empty encrypted EBS volume, EBS obtains a unique data key from AWS KMS and stores it encrypted under the selected KMS key.
 3. When you restore an EBS volume from an owned encrypted snapshot, EBS reuses the snapshot's data key if you select the same KMS key, or creates a new data key if you choose a different KMS key.
-4. When you attach an encrypted EBS volume to an EC2 instance, EC2 obtains a KMS grant and has KMS decrypt the data key, keeping the plaintext data key in Nitro hardware memory while the volume is attached.
+4. When an encrypted EBS volume is attached to an EC2 instance, EC2 obtains a KMS grant and has KMS decrypt the data key, keeping the plaintext data key in Nitro hardware memory while the volume is attached.
 
 ### Exam cues
 

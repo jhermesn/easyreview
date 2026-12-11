@@ -23,7 +23,7 @@ cards:
     facts: [active-directory]
   - id: fsx-for-windows-004
     q: "Does a team need to manage Windows file server hardware or OS patching when using Amazon FSx for Windows File Server?"
-    a: "No. Amazon FSx for Windows File Server provides fully managed Microsoft Windows file servers with a native Windows file system."
+    a: "No. Amazon FSx for Windows File Server is a fully managed service that runs Microsoft Windows file servers with a native Windows file system."
     trap: true
     facts: [windows-files]
 revised:
