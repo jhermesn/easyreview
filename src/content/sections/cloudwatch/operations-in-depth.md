@@ -96,7 +96,7 @@ facts:
       dimension combinations.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html#dimension-combinations
   - id: putmetricdata-timestamps
-    text: "PutMetricData accepts data point timestamps up to two weeks in the past and up to two hours in the future."
+    text: "PutMetricData accepts data point timestamps from as far back as two weeks and as far ahead as two hours."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricData.html#API_PutMetricData
 cards:
   - id: cloudwatch-035

@@ -36,6 +36,9 @@ facts:
   - id: regional-table
     text: "A DynamoDB table without global tables is Regional."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-global-table-design.html
+  - id: on-demand-capacity
+    text: "DynamoDB on-demand mode automatically adjusts table read and write capacity to traffic, without customer server administration."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html#Introduction
 cards:
   - id: dynamodb-049
     q: "Which AWS database service is a serverless, fully managed NoSQL database?"
@@ -66,6 +69,10 @@ cards:
     q: "Does an Amazon DynamoDB table replicate across Regions without global tables?"
     a: "No. A table without global tables is Regional; global tables replicate across Regions."
     facts: [regional-table, global-tables]
+  - id: dynamodb-092
+    q: "Which Amazon DynamoDB capacity mode handles changing request traffic without planning read and write capacity?"
+    a: "On-demand mode. DynamoDB adjusts capacity automatically, with no servers for the customer to manage."
+    facts: [on-demand-capacity]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -81,6 +88,7 @@ Amazon DynamoDB is a serverless NoSQL database for fast key-value and document a
 
 ### Exam cues
 
+- If the question says serverless NoSQL with capacity that follows unpredictable traffic, think DynamoDB on-demand mode, because it adjusts read and write capacity automatically.
 - If the question says a DynamoDB table grows as items are added, think automatic storage expansion, because DynamoDB increases storage as needed.
 - If the question says replicate DynamoDB data between Regions, think global tables, because a table without them is Regional.
 - If the question says serverless NoSQL or key-value at any scale, think DynamoDB.

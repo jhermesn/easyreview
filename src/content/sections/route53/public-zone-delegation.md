@@ -118,7 +118,7 @@ A public hosted zone holds DNS records for a domain. You can host DNS with one p
 
 ### How it works
 
-1. If the domain is registered elsewhere, create a public hosted zone in Route 53.
+1. If another registrar holds the domain, set up a public hosted zone for it in Route 53.
 2. At the registrar, configure the four name servers assigned to that hosted zone. These are its authoritative servers, meaning they supply its DNS answers.
 3. Add the records needed for the application. Creating a zone without updating delegation does not make the registrar use it.
 4. When registering through Route 53, Route 53 creates the zone and updates the domain's name servers for you.

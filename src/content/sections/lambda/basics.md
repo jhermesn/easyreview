@@ -24,6 +24,9 @@ facts:
   - id: image-ecr
     text: A Lambda function can use a container image stored in an Amazon ECR repository in the same Region.
     source: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-create
+  - id: five-minute-task
+    text: "A five-minute job fits within Lambda's configurable function timeout; set the timeout high enough for the expected work."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html#configuration-timeout
 cards:
   - id: lambda-080
     q: Which Lambda feature runs code at AWS locations close to CloudFront viewers?
@@ -49,6 +52,10 @@ cards:
     q: Who patches and scales the servers that run AWS Lambda functions?
     a: AWS. Lambda is serverless; you manage only your code.
     facts: [serverless-2]
+  - id: lambda-100
+    q: "Can an AWS Lambda function handle a scheduled task expected to finish in five minutes?"
+    a: "Yes. Set the function timeout to allow the expected runtime and a margin for variation."
+    facts: [five-minute-task]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -66,6 +73,7 @@ Lambda@Edge runs functions for CloudFront events near viewers without servers to
 
 ### Exam cues
 
+- If the question says a scheduled task lasts five minutes, think Lambda with an adequate timeout, because that runtime is within the configurable limit.
 - If the question says run code on an event without managing servers, think Lambda.
 - If the question says run code near CloudFront viewers, think Lambda@Edge, because its functions run at nearby AWS locations.
 

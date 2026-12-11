@@ -4,7 +4,7 @@ level: foundational
 order: 30
 facts:
   - id: purpose
-    text: AWS Cost and Usage Reports (AWS CUR) contain the most comprehensive set of AWS cost and usage data available and are published to an Amazon S3 bucket you own.
+    text: AWS Cost and Usage Reports (AWS CUR) hold the most detailed cost and usage data AWS offers and are published to an Amazon S3 bucket you own.
     source: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html#what-is-cur
   - id: granularity
     text: CUR breaks costs down by the hour, day or month, by product or resource, and by tags you define, with a line item for each combination of product, usage type and operation.

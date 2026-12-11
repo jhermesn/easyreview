@@ -22,6 +22,12 @@ facts:
   - id: cluster-console
     text: "A Multi-AZ DB cluster can be created in the Amazon RDS console."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/create-multi-az-db-cluster.html#create-multi-az-db-cluster
+  - id: automatic-endpoint-failover
+    text: "When an RDS Multi-AZ DB instance fails over, RDS redirects its existing DNS name to the standby automatically; applications must reconnect."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html#Concepts.MultiAZ.Failover
+  - id: replica-promotion-recovery
+    text: "Recovering a failed RDS primary with a DB instance read replica requires promoting the replica and directing database traffic to it."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Promote.html
 cards:
   - id: rds-073
     q: "An RDS database must survive the loss of an Availability Zone. Which feature fits?"
@@ -44,6 +50,14 @@ cards:
     q: "Can an Amazon RDS Multi-AZ DB cluster be created in the AWS Management Console?"
     a: "Yes. Choose Multi-AZ DB cluster when creating a database in the RDS console."
     facts: [cluster-console]
+  - id: rds-129
+    q: "An Amazon RDS database needs automatic recovery from an AZ failure while retaining its endpoint name. Which deployment fits?"
+    a: "A Multi-AZ DB instance deployment. RDS redirects the endpoint to the standby; applications reconnect using the same name."
+    facts: [automatic-endpoint-failover]
+  - id: rds-130
+    q: "Does an Amazon RDS DB instance read replica automatically replace a failed primary like a Multi-AZ standby?"
+    a: "No. Promote the read replica and redirect database traffic to the promoted instance."
+    facts: [replica-promotion-recovery]
 ---
 Amazon RDS improves availability with Multi-AZ standbys and scales reads with read replicas.
 
@@ -55,6 +69,8 @@ Amazon RDS improves availability with Multi-AZ standbys and scales reads with re
 
 ### Exam cues
 
+- If the question says recover a failed RDS primary using a read replica, think promotion and traffic redirection, because it is not automatic Multi-AZ failover.
+- If the question says automatic RDS failover with the same endpoint name, think Multi-AZ DB instance, because RDS updates DNS to the standby.
 - If the question says create a Multi-AZ RDS DB cluster interactively, think the RDS console, because it supports creating the cluster.
 - If the question says an RDS Multi-AZ deployment must serve reads from its standby capacity, think a Multi-AZ DB cluster, because its two readers serve reads and support failover.
 - If the question says high availability for RDS, think Multi-AZ.
