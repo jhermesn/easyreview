@@ -41,7 +41,6 @@ Amazon EMR runs big data frameworks such as Hadoop and Spark on managed clusters
 ### Exam cues
 
 - If the question says Spark data processing and transformation, think Amazon EMR, because it runs Spark and can transform data.
-- If the question says SageMaker Spark integration on EMR, check the release, because the bundled SDK component is unavailable from EMR 7.x.
 - If the question says Hadoop or Spark, think EMR.
 - If the question says run analytics without managing clusters, think EMR Serverless, because it provides a serverless runtime.
 

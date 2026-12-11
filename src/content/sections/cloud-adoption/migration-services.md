@@ -33,6 +33,9 @@ facts:
   - id: vm-export-formats
     text: VM Import/Export supports VHD, VMDK and raw image export formats.
     source: https://docs.aws.amazon.com/vm-import/latest/userguide/limits-image-export.html
+  - id: mgn-test
+    text: "AWS Transform MGN can launch test instances so teams can check migrated servers before cutover."
+    source: https://docs.aws.amazon.com/mgn/latest/ug/launching-test-servers.html
 cards:
   - id: cloud-adoption-023
     q: Which AWS service does AWS recommend first for a lift-and-shift migration of servers?
@@ -55,12 +58,15 @@ cards:
     a: Yes. The agent supports EC2 instances and supported on-premises servers.
     facts: [discovery-agent-ec2]
   - id: cloud-adoption-041
-    q: Which AWS capability exports Amazon EC2 instances as VM images for on-premises virtualization platforms?
-    a: VM Import/Export, which stores the exported VM image in Amazon S3.
-    facts: [vm-export]
+    q: "Before cutover, how can a team check that a server migrated with AWS Transform MGN works on AWS?"
+    a: "Launch and check a test instance before cutover."
+    facts: [mgn-test]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cloud-adoption-041]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [cloud-adoption-041]
 ---
 AWS migration services help discover on-premises servers and move them to AWS. Some were renamed or closed to new customers, so exam questions may use older names.

@@ -98,7 +98,6 @@ AWS Systems Manager is the operations hub for servers: it patches, runs commands
 - If the question says install operating system patches on managed Windows servers, think Patch Manager, because it scans and installs patches.
 - If the question says report patch and configuration association compliance, think Systems Manager Compliance, because it displays both kinds of data.
 - If the question says run commands on managed on-premises servers, think Run Command, because it supports hybrid managed nodes.
-- If the question says keep the full output of Run Command executions, think an S3 bucket or CloudWatch Logs as the output destination, because the console shows only part of it.
 - If the question says guided sizing and deployment of a third-party application, think AWS Launch Wizard, because it guides the selection of AWS resources.
 - If the question says deploy application configuration changes without redeploying code, think AWS AppConfig, because it manages configuration deployments.
 - If the question says create an operational work item from a CloudWatch alarm, think OpsCenter, because the alarm can create an OpsItem.

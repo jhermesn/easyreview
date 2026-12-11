@@ -15,6 +15,13 @@
       "cards": [
         "dynamodb-083"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Flashcards that went beyond this section's depth were rewritten to test a different fact.",
+      "cards": [
+        "dynamodb-083"
+      ]
     }
   ],
   "facts": [
@@ -177,10 +184,10 @@
     },
     {
       "id": "dynamodb-083",
-      "q": "How can a team prevent accidental or unauthorized deletion of a production Amazon DynamoDB table?",
-      "a": "Enable DynamoDB deletion protection, which is off by default.\nAn authorized administrator must turn the property off before the table can be deleted.",
+      "q": "A team wants to analyze an Amazon DynamoDB table in Amazon S3 without consuming table read capacity. What can it use?",
+      "a": "Export a point within the point-in-time recovery window to Amazon S3. The export consumes no table read capacity.",
       "facts": [
-        "deletion-protection"
+        "export"
       ]
     }
   ],

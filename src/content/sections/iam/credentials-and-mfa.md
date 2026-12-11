@@ -48,11 +48,14 @@ facts:
   - id: deactivate-exposed-key
     text: A deactivated IAM user access key can no longer be used in API calls, and an administrator can activate it again later.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html#admin-deactivate-access-key
+  - id: mfa-scope
+    text: "Enabling MFA for the AWS account root user does not enable MFA for IAM users, whose credentials have separate MFA settings."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
 cards:
   - id: iam-127
-    q: "How does a user physically authenticate with a hardware TOTP token versus a FIDO security key for AWS MFA?"
-    a: "A hardware TOTP token displays a six-digit code on a separate device, while a FIDO security key is a physical device that plugs into your computer."
-    facts: [mfa-devices]
+    q: "Does enabling MFA for the AWS account root user also enable it for IAM users?"
+    a: "No. Each identity has its own MFA configuration."
+    facts: [mfa-scope]
   - id: iam-128
     q: Does an EC2 instance key pair sign AWS API requests?
     a: No. The key pair helps connect to the instance. AWS access keys sign programmatic API requests.
@@ -106,6 +109,9 @@ revised:
     cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [iam-127]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [iam-127]
 ---
 Credentials prove who is calling AWS. People sign in to the console with passwords and MFA; programs use access keys or, better, temporary credentials from roles. Fewer long-term credentials mean less to leak.

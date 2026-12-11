@@ -33,13 +33,11 @@ ECS Anywhere extends an ECS cluster to servers you own: the same task definition
 
 ### Exam cues
 
-- If the question says register a Windows Server 2022 external instance with ECS Anywhere after August 7, 2026, think unsupported, because support ended on that date.
 - If the question says run ECS tasks on premises with one control plane, think ECS Anywhere.
 - If the question says on-premises tasks must receive load-balanced inbound traffic, ECS Anywhere is a poor fit.
 
 ### Remember
 
-- ECS Anywhere support for Windows Server 2022, 2019, 2016 and 20H2 ended August 7, 2026.
 - External instances join an existing ECS cluster.
 - No service load balancing; best for outbound or processing work.
 

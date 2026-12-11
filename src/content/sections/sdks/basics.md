@@ -26,7 +26,6 @@ AWS SDKs let programs call AWS services from languages such as Python, Java and 
 
 ### Exam cues
 
-- If the question says sign a direct HTTPS request with temporary AWS credentials, think request signing and the session token, because an SDK is not required.
 - If the question says call AWS services from application code, think an AWS SDK.
 
 ### Remember

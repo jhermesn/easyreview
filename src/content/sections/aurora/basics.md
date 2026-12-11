@@ -51,7 +51,6 @@ Amazon Aurora is AWS's MySQL- and PostgreSQL-compatible relational database, man
 ### Exam cues
 
 - If the question says apply an Aurora performance comparison to every RDS engine, think engine-specific comparison, because the published claim describes Aurora.
-- If the question says an Aurora PostgreSQL database must store JSON documents, think JSON or JSONB, because PostgreSQL supports both data types.
 - If the question says Aurora storage detects a damaged block, think self-healing storage, because Aurora scans and replaces damaged components automatically.
 - If the question says MySQL- or PostgreSQL-compatible managed database built by AWS, think Aurora.
 

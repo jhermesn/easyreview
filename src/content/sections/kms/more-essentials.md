@@ -76,7 +76,7 @@ AWS services offer encryption defaults and settings for stored data. Knowing whi
 3. From December 2026 onward, new EFS file systems are encrypted by default. Encryption cannot be changed after creation; replicate an unencrypted file system to an encrypted one.
 4. Choose a KMS key type by who controls it. You create and control customer managed keys; an AWS service creates AWS managed keys in your account and owns AWS owned keys.
 
-An AWS managed key is in your account but is used only through its associated service, identified by an alias such as `aws/redshift`. You can view its key policy but cannot change it. AWS managed keys have no key-storage charge, though API requests can still be charged; customer managed keys have storage and usage charges.
+You can view an AWS managed key policy but cannot change it. AWS managed keys have no key-storage charge, though API requests can still be charged; customer managed keys have storage and usage charges.
 
 ### Exam cues
 

@@ -56,7 +56,6 @@ Amazon RDS improves availability with Multi-AZ standbys and scales reads with re
 ### Exam cues
 
 - If the question says create a Multi-AZ RDS DB cluster interactively, think the RDS console, because it supports creating the cluster.
-- If the question says monitor RDS resource events, think RDS event notifications, because they publish events in resource categories.
 - If the question says an RDS Multi-AZ deployment must serve reads from its standby capacity, think a Multi-AZ DB cluster, because its two readers serve reads and support failover.
 - If the question says high availability for RDS, think Multi-AZ.
 - If the question says too many reads, think read replicas.

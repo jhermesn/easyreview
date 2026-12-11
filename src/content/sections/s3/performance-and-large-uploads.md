@@ -145,6 +145,6 @@ Amazon S3 scales per prefix, so performance problems are usually design problems
 
 - At least 3,500 writes and 11,000 reads per second per prefix (5,500 reads until November 2026).
 - Single PUT up to 5 GB; multipart up to 50 TB, parts 1 to 10,000.
-- Transfer Acceleration: enable on bucket, `s3-accelerate` endpoint, no periods in the name, extra charges may apply. IPv6 clients use `bucket-name.s3-accelerate.dualstack.amazonaws.com`.
+- Transfer Acceleration can add data transfer charges.
 
 > **Trap:** Abandoned multipart uploads keep their parts until completed or stopped. Add a lifecycle rule that aborts incomplete multipart uploads.

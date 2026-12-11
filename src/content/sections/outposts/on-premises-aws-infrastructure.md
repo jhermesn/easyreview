@@ -50,12 +50,15 @@ cards:
     a: "The customer. They provide physical security, power, cooling and network at the site; AWS manages the rack hardware, hypervisor and services."
     facts: [outposts-responsibility]
   - id: outposts-006
-    q: "Which AWS Outposts rack routing option supports overlapping CIDR ranges between the VPC and the on-premises network?"
-    a: "Customer-owned IP routing. It uses address translation; direct VPC routing does not support overlapping CIDR ranges."
-    facts: [coip-overlap, direct-routing-overlap]
+    q: "How does an AWS Outposts rack connect its subnets to the on-premises network?"
+    a: "Through its local gateway."
+    facts: [local-gateway]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [outposts-006]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [outposts-006]
 ---
 AWS Outposts puts AWS hardware in your data center. You run AWS services there with the same APIs and tools as in a Region, for workloads that need low latency to on-premises systems or must process data locally.

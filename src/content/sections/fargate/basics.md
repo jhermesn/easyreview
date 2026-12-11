@@ -37,7 +37,6 @@ AWS Fargate is serverless compute for containers: you run tasks without managing
 
 ### Remember
 
-- Fargate Linux platform version 1.4.0 or later: at least 20 GiB of ephemeral storage by default.
 - You choose CPU and memory per task.
 
 > **Trap:** Fargate is not a separate orchestrator; it is the serverless way to run ECS (or EKS) workloads.

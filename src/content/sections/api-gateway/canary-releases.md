@@ -164,6 +164,5 @@ A canary release tests a new REST API deployment with a share of real requests o
 - `percentTraffic` accepts 0.0 through 100.0 inclusive.
 - Canary caching requires both `useStageCache` and an enabled stage cache.
 - Different deployments cache separately; equivalent requests to the same deployment share a cache key.
-- Remove canary settings before associating the stage with another non-canary deployment.
 
 > **Trap:** Setting canary traffic to 100% sends all requests to it but does not perform the documented promotion steps. Promotion also updates the stage's deployment and variables.

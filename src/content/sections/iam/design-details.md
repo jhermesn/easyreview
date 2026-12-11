@@ -23,27 +23,23 @@ revised:
     note: The MFA card now tests device registration and sign-in limits.
     cards: []
 ---
-Three small IAM details show up in design questions: when a password policy change reaches existing users, how many MFA devices one identity can hold, and which managed policy gives broad service access without IAM administration. Each one is a short rule you can recall on sight.
+IAM design questions can cover when password policy changes affect users and which managed policy grants broad service access without IAM administration.
 
 ### How it works
 
 1. **Password policy changes.** If an administrator changes the length or character requirements, existing users are held to them when they next change their password. Expiration settings take effect immediately.
-2. **MFA devices.** The root user and each IAM user can register up to eight MFA devices of any type. Only one is needed to sign in.
-3. **PowerUserAccess.** This AWS managed policy grants broad access across AWS services but leaves out most IAM, Organizations and Account management actions.
+2. **PowerUserAccess.** This AWS managed policy grants broad access across AWS services but leaves out most IAM, Organizations and Account management actions.
 
 ### Exam cues
 
 - If the question says password length or character rules were tightened, think they apply at each user's next password change, because existing passwords are not forced to change at once.
 - If the question says password expiration was changed, think immediate effect, because expiration settings apply right away.
-- If the question says how many MFA devices a user can have, think up to eight, because the root user and IAM users can register that many.
-- If the question says a user lost one of several MFA devices, think any one registered device still works, because only one is needed to sign in.
 - If the question says broad service access but no IAM, Organizations or Account management, think `PowerUserAccess`, because it excludes most of those actions.
 
 ### Remember
 
 - Length and character changes: apply at the next password change.
 - Expiration changes: apply immediately.
-- MFA: up to eight devices per root user or IAM user, one needed to sign in.
 - `PowerUserAccess` excludes most IAM, Organizations and Account management actions.
 
 > **Trap:** A tighter password policy does not lock out or reset existing users right away. Only the expiration settings act immediately; length and character rules wait for the next password change.

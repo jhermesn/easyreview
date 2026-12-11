@@ -18,6 +18,9 @@ facts:
   - id: warehouse-purpose
     text: Amazon Redshift is a managed cloud data warehouse that supports SQL-based tools and business intelligence applications.
     source: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html#welcome
+  - id: encryption-default
+    text: "Amazon Redshift encrypts databases at rest by default, including cluster snapshots."
+    source: https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-db-encryption.html
 cards:
   - id: redshift-012
     q: "Which AWS analytics service provides a managed data warehouse for large datasets?"
@@ -32,9 +35,9 @@ cards:
     a: Use Redshift Spectrum to query the files directly.
     facts: [spectrum]
   - id: redshift-016
-    q: "An Amazon Redshift team loads semi-structured JSON data into a table. Which data type holds it?"
-    a: "The SUPER data type. Amazon Redshift can load JSON data into SUPER columns."
-    facts: [super-json]
+    q: "How does Amazon Redshift protect a database and its snapshots at rest by default?"
+    a: "Amazon Redshift encrypts the database and its snapshots by default."
+    facts: [encryption-default]
   - id: redshift-001
     q: Which AWS service provides a managed SQL data warehouse for analytics?
     a: Amazon Redshift provides a managed cloud warehouse for SQL and business intelligence tools.
@@ -42,6 +45,9 @@ cards:
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [redshift-016]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [redshift-016]
 ---
 Amazon Redshift is AWS's data warehouse for analytics on large datasets.

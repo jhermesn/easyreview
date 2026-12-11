@@ -47,23 +47,21 @@ revised:
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: []
 ---
-This section covers the general design principles of the AWS Well-Architected Framework, what cost optimization means, and the reliability pillar's habits for surviving failure. The idea: good design avoids guessing, tests often, and treats failure as normal.
+This section covers the general design principles of the AWS Well-Architected Framework and the reliability pillar's habits for surviving failure. The idea: good design avoids guessing, tests often, and treats failure as normal.
 
 ### How it works
 
 1. Apply the general design principles: stop guessing capacity needs, test systems at production scale, automate with experimentation in mind, consider evolutionary architectures, drive architectures using data, and improve through game days.
 2. Run game days: simulate events in production on a regular schedule to find improvements and build experience in handling events.
-3. For cost optimization, aim to run systems that deliver business value at the lowest price point.
-4. For reliability, use loosely coupled dependencies such as queues, streams and workflows, ideally asynchronous. A monolithic workload is an anti-pattern.
-5. Follow the reliability design principles: automatically recover from failure, test recovery procedures, scale horizontally to increase aggregate workload availability, stop guessing capacity, and manage change through automation.
-6. When a stateless component fails, replace it instead of repairing it.
+3. For reliability, use loosely coupled dependencies such as queues, streams and workflows, ideally asynchronous. A monolithic workload is an anti-pattern.
+4. Follow the reliability design principles: automatically recover from failure, test recovery procedures, scale horizontally to increase aggregate workload availability, stop guessing capacity, and manage change through automation.
+5. When a stateless component fails, replace it instead of repairing it.
 
 Reliability means a workload does what it is meant to do, correctly and consistently, whenever it is expected to, and covers operating and testing it across its whole lifecycle.
 
 ### Exam cues
 
 - If the question says simulate production events regularly to find weaknesses, think game days, because that is a general design principle.
-- If the question says lowest price point for the business value delivered, think cost optimization, because it is about value, not the smallest bill.
 - If the question says one failed component brings down a monolith, think loosely coupled dependencies under reliability, because the pillar recommends them and treats a monolith as an anti-pattern.
 - If the question says automatic failover or recovery, think reliability, because it recovers automatically from failure.
 - If the question says scale horizontally for availability, think reliability, because its design principles recommend horizontal scaling for aggregate availability.
@@ -72,9 +70,8 @@ Reliability means a workload does what it is meant to do, correctly and consiste
 ### Remember
 
 - Six general design principles; the last is improve through game days.
-- Cost optimization means business value at the lowest price point.
 - Reliability favors loose coupling, ideally asynchronous.
 - Reliability principles: recover automatically, test recovery, scale horizontally, stop guessing capacity, automate change.
 - Replace a failed stateless component instead of repairing it.
 
-> **Trap:** Cost optimization is about delivering business value at the lowest price point, not simply spending as little as possible.
+> **Trap:** Reliability is not just about recovering from failure. It also includes testing recovery procedures.

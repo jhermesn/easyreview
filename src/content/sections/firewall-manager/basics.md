@@ -36,13 +36,12 @@ AWS Firewall Manager applies firewall protections across the accounts of an orga
 ### How it works
 
 1. Define a policy, for example a set of AWS WAF rules.
-2. Firewall Manager checks matching resources in every account. With auto remediation, it associates the policy web ACL, and it can also remove existing associations unless another active Firewall Manager policy manages them.
-3. New resources and accounts get the policy too.
+2. Firewall Manager manages web ACLs and rule groups for in-scope resources.
+3. With auto remediation, it can remove existing web ACL associations unless another active Firewall Manager policy manages them.
 
 ### Exam cues
 
 - If the question says apply WAF rule groups across protected resources, think a Firewall Manager WAF policy, because it manages their web ACLs.
-- If the question says Firewall Manager flags resources without attaching a web ACL, think auto remediation is off, because the identify-only option does not associate ACLs.
 - If the question says remediation left an existing web ACL association in place, think another active Firewall Manager policy, because the policy never removes associations another policy manages.
 - If the question says the same firewall rules across many accounts, think Firewall Manager.
 

@@ -129,13 +129,11 @@ cards:
       - command-doc
       - command-version
   - id: systems-manager-041
-    q: A team wants Systems Manager Run Command to run an SSM document that is stored in a GitHub
-      repository. How should the custom command document be built?
-    a: First download the content from GitHub with aws:downloadContent, then run it with
-      aws:runDocument. The download step puts the document on the node, and the run step executes it from that local path.
+    q: Can a team use an Amazon SNS FIFO topic for AWS Systems Manager Run Command status notifications?
+    a: No. Run Command status notifications do not support SNS FIFO topics.
+    trap: true
     facts:
-      - command-download
-      - command-execute
+      - command-notify-fifo
   - id: systems-manager-042
     q: A Systems Manager command produces more output than its default response shows. How can a team
       retain all output and receive failure alerts?
@@ -170,6 +168,9 @@ cards:
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [systems-manager-041]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [systems-manager-041]
 ---
 Run Command executes a document on managed nodes so an operator can apply the same action across a fleet. A document is a reusable recipe of steps with inputs supplied when it runs.
