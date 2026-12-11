@@ -810,6 +810,7 @@
                 "kms/envelope-encryption-and-context",
                 "kms/key-policies-and-grants",
                 "kms/design-details",
+                "kms/operations-in-depth-3",
                 "kms/custom-key-stores",
                 "kms/operations-in-depth-2",
                 "cloudhsm/basics",
@@ -913,7 +914,8 @@
               "sections": [
                 "kms/imported-key-material",
                 "kms/key-rotation",
-                "kms/design-details"
+                "kms/design-details",
+                "kms/operations-in-depth-3"
               ]
             },
             {
@@ -936,6 +938,7 @@
                 "kms/multi-region-keys",
                 "kms/key-rotation",
                 "kms/design-details",
+                "kms/operations-in-depth-3",
                 "kms/key-disablement-and-deletion",
                 "private-ca/private-certificates-and-trust",
                 "acm/basics",

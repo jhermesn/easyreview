@@ -1929,6 +1929,7 @@
                 "kms/operations-in-depth-2",
                 "kms/key-rotation",
                 "kms/design-details",
+                "kms/operations-in-depth-3",
                 "kms/operations-in-depth",
                 "s3/encryption-and-bucket-keys",
                 "s3/design-details-3",
@@ -1981,6 +1982,7 @@
               "sections": [
                 "kms/envelope-encryption-and-context",
                 "kms/design-details",
+                "kms/operations-in-depth-3",
                 "cloudhsm/dedicated-hsm-workloads",
                 "cloudhsm/operations-in-depth",
                 "acm/public-certificates-and-domain-validation",
