@@ -58,6 +58,9 @@ facts:
   - id: mirror-flow-log-exclusion
     text: "VPC Flow Logs omit Traffic Mirroring source traffic but record mirrored traffic at the mirror target."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
+  - id: mirror-cross-vpc-gwlb
+    text: "A Traffic Mirroring design can place the mirror source and a Gateway Load Balancer endpoint in a consumer VPC while the Gateway Load Balancer and monitoring appliances run in a provider VPC."
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-targets.html#traffic-mirroring-targets-gwlb
 cards:
   - id: vpc-021
     q: A team wants to inspect HTTP request bodies from historical VPC Flow Logs. Can it do that?
@@ -128,6 +131,10 @@ cards:
     q: "Does the Amazon DNS traffic exclusion in VPC Flow Logs also exclude requests to a team's own DNS server?"
     a: "No. Traffic to a custom DNS server is logged; traffic to the Amazon DNS server is excluded."
     facts: [not-logged]
+  - id: vpc-159
+    q: "An Amazon VPC Traffic Mirroring design must send packet copies to monitoring appliances hosted behind a Gateway Load Balancer in another VPC. Which mirror target fits?"
+    a: "A Gateway Load Balancer endpoint in the source's consumer VPC. The Gateway Load Balancer and monitoring appliances can reside in the provider VPC."
+    facts: [mirror-cross-vpc-gwlb]
 revised:
   - date: 2026-12-10
     note: "Added delivery-role requirements and clarified custom DNS, router-address, and mirrored-traffic logging."
@@ -143,6 +150,8 @@ VPC Flow Logs record information about IP traffic at network interfaces. They he
 3. Aggregate traffic into flow records containing addresses, ports, protocol, counts, times, an action, and a logging status. Metadata describes a connection; it does not contain the application data inside packets.
 4. Compare request and response records. An accepted request followed by a rejected reply can point to a subnet ACL missing its return-path rule. Use CloudWatch Logs Insights to query and aggregate flow logs by source, destination, and time.
 5. For full packet inspection, use Traffic Mirroring on supported interfaces (including requester-managed interfaces from RDS or ElastiCache). Mirror filters can reject local-VPC CIDR traffic and accept the rest to mirror only non-VPC traffic.
+
+For monitoring appliances in another VPC, a mirror source can send packet copies to a Gateway Load Balancer endpoint in its consumer VPC. The Gateway Load Balancer and its monitoring appliances reside in the provider VPC.
 
 | Field value | Meaning |
 |---|---|

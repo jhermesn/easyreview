@@ -74,6 +74,9 @@ facts:
   - id: attack-volume-metrics
     text: "Shield Advanced CloudWatch metrics DDoSAttackBitsPerSecond and DDoSAttackPacketsPerSecond apply to layer 3 and 4 events; DDoSAttackRequestsPerSecond is reported for the most significant layer 7 events."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/shield-metrics.html#ddos-metrics-detection
+  - id: syn-final-ack
+    text: "After replying to a TCP SYN with SYN-ACK, the server waits for the client's final ACK. A SYN flood leaves these handshakes unfinished and consumes connection resources."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/types-of-ddos-attacks.html
 cards:
   - id: shield-001
     q: How do AWS Shield Standard and Shield Advanced differ?
@@ -161,6 +164,10 @@ cards:
     q: "An AWS Shield Advanced team needs CloudWatch visibility into infrastructure attack volume and major web request floods. Which metrics apply?"
     a: "Use `DDoSAttackBitsPerSecond` and `DDoSAttackPacketsPerSecond` for layer 3 and 4 events. `DDoSAttackRequestsPerSecond` covers the most significant layer 7 events."
     facts: [attack-volume-metrics]
+  - id: shield-027
+    q: "During a TCP SYN flood, a server has sent SYN-ACK. Which missing handshake message leaves the connection half open?"
+    a: "The client's final ACK. Incomplete handshakes consume connection resources."
+    facts: [syn-final-ack]
 diagrams: []
 revised:
   - date: 2026-12-10

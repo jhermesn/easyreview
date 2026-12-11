@@ -43,6 +43,11 @@
       "id": "index-key",
       "text": "DynamoDB local and global secondary indexes use the base table encryption key.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.html#encryption.usagenotes.tabledata"
+    },
+    {
+      "id": "dax-key-restriction",
+      "text": "Customer managed KMS keys cannot encrypt DynamoDB Accelerator (DAX) clusters at rest.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.html#encryption.usagenotes.encryptiontypes"
     }
   ],
   "cards": [
@@ -104,6 +109,22 @@
       "facts": [
         "endpoint-cost"
       ]
+    },
+    {
+      "id": "dynamodb-091",
+      "q": "A security standard requires customer managed KMS keys for every stored copy of DynamoDB data. Can a DynamoDB Accelerator (DAX) cluster meet that encryption requirement?",
+      "a": "No. DAX cluster encryption at rest does not support customer managed KMS keys.",
+      "trap": true,
+      "facts": [
+        "dax-key-restriction"
+      ]
+    }
+  ],
+  "revised": [
+    {
+      "date": "2026-12-10",
+      "note": "DAX cluster encryption notes now distinguish its customer managed key restriction from DynamoDB table key choices.",
+      "cards": []
     }
   ]
 }
@@ -113,7 +134,7 @@ Amazon DynamoDB protects stored data with encryption and provides VPC endpoints 
 ### How it works
 
 1. DynamoDB encrypts table data and related resources at rest, including secondary indexes, streams, global tables and backups. Both kinds of secondary index use the base table's encryption key.
-2. Choose an AWS managed key to view the key and audit its use in AWS CloudTrail. Choose a customer managed key when you also need to manage the key policy.
+2. Choose an AWS managed key to view the key and audit its use in AWS CloudTrail. Choose a customer managed key when you also need to manage the key policy. DynamoDB Accelerator (DAX), the in-memory cache for DynamoDB, cannot use customer managed keys for cluster encryption at rest.
 3. A table using a customer managed key can use transactions. DynamoDB temporarily stores a transaction request copy under an AWS owned key for durability.
 4. Use a gateway endpoint for VPC access through a route table, or an interface endpoint for access using private IP addresses, including from on premises. Both keep traffic on the AWS network.
 5. For a DynamoDB interface endpoint, configure the client with its endpoint-specific URL. Avoid private DNS overrides of DynamoDB endpoint names.
@@ -128,6 +149,7 @@ Amazon DynamoDB protects stored data with encryption and provides VPC endpoints 
 ### Remember
 
 - Local and global secondary indexes use the base table's encryption key.
+- DAX clusters do not support customer managed KMS keys for encryption at rest.
 - Gateway endpoints have no endpoint charge; interface endpoints are billed.
 
 > **Trap:** A customer managed table key does not encrypt the temporary transaction request copy. DynamoDB uses an AWS owned key for that copy.

@@ -69,6 +69,9 @@ facts:
   - id: ebs-public-snapshots
     text: "The Trusted Advisor Amazon EBS Public Snapshots security check identifies snapshots whose permissions expose them publicly."
     source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#amazon-ebs-public-snapshots
+  - id: check-categories
+    text: "Trusted Advisor sorts its recommendations into six categories: security, fault tolerance, cost optimization, performance, operational excellence and service limits."
+    source: https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html#view-check-categories
 cards:
   - id: trusted-advisor-010
     q: Which endpoint must an application use for Trusted Advisor operations in the AWS Support API?
@@ -123,6 +126,10 @@ cards:
     q: "A security team needs an AWS Trusted Advisor check for Amazon EBS snapshots exposed to all AWS accounts. Which check fits?"
     a: "Amazon EBS Public Snapshots, in the Security category."
     facts: [ebs-public-snapshots]
+  - id: trusted-advisor-022
+    q: "A team reviews AWS Trusted Advisor recommendations and assumes its categories end with cost, performance, security, fault tolerance and service limits. Which category is missing?"
+    a: "Operational Excellence. Trusted Advisor also recommends improvements to operating the AWS environment."
+    facts: [check-categories]
 diagrams:
   - id: trusted-advisor-events
     title: Check status notification
@@ -151,7 +158,7 @@ This section builds on Trusted Advisor basics and covers check access and notifi
 
 ### How it works
 
-1. Review check results and recommended actions: green means no problems detected, yellow recommends investigation, and red recommends action. The low-utilization EC2 check identifies instances for cost review; the console can filter results by resource tag. The Amazon EBS Public Snapshots security check identifies publicly exposed snapshots.
+1. Review recommendations in all six categories: security, fault tolerance, cost optimization, performance, operational excellence and service limits. Check results use green for no problems detected, yellow for investigation recommended, and red for action recommended. The low-utilization EC2 check identifies instances for cost review; the console can filter results by resource tag. The Amazon EBS Public Snapshots security check identifies publicly exposed snapshots.
 2. Configure notifications: a weekly summary email, an EventBridge rule for check status events, or a CloudWatch metric alarm that sends to an SNS topic.
 3. For scheduled custom notifications, EventBridge Scheduler can invoke Lambda to query check results through the Support API and publish to SNS.
 

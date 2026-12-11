@@ -93,6 +93,9 @@ facts:
   - id: root-policy-recovery
     text: "For general purpose buckets, the bucket owner's root principal has a recovery exception for GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy despite a deny in that bucket policy."
     source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html
+  - id: mrap-access-controls
+    text: "An S3 Multi-Region Access Point has an access policy that works with the destination bucket policy and its own Block Public Access settings; applicable account and bucket public-access blocks still apply."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.html#MultiRegionAccessPointPublicAccess
 cards:
   - id: s3-017
     q: How can an S3 administrator block public access even when bucket-level permissions grant it?
@@ -184,6 +187,11 @@ cards:
     q: "A general purpose Amazon S3 bucket policy denies the owning account's root principal. Which operations have a bucket-policy recovery exception?"
     a: "GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy. This exception concerns recovering the bucket policy; it does not grant unrestricted object access."
     facts: [root-policy-recovery]
+  - id: s3-269
+    q: "An Amazon S3 Multi-Region Access Point has its own access policy and Block Public Access settings. Can these bypass a public-access block on the destination bucket?"
+    a: "No. The access point policy works with the destination bucket policy, and applicable account and bucket Block Public Access settings still restrict the request."
+    trap: true
+    facts: [mrap-access-controls]
 ---
 S3 separates public-access safeguards from object ownership. Block Public Access limits public grants; Object Ownership decides who owns uploaded objects and whether access control lists (ACLs), lists of grants attached to resources, are used.
 
@@ -215,6 +223,7 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 
 ### Remember
 
+- A Multi-Region Access Point, a shared entry point for buckets in multiple Regions, has its own policy and Block Public Access settings. The destination bucket policy and applicable account and bucket public-access blocks still govern requests.
 - ACL permissions are `READ`, `WRITE`, `READ_ACP`, `WRITE_ACP`, and `FULL_CONTROL`. Bucket `READ` lists objects; object `READ` retrieves data and metadata. Bucket `WRITE` permits object creation.
 - `BlockPublicAcls` rejects new public ACLs; `IgnorePublicAcls` ignores their grants.
 - `BlockPublicPolicy` rejects new public policies; `RestrictPublicBuckets` restricts access when a policy is public.

@@ -94,6 +94,7 @@ Incident response on AWS means containing the resource, preserving evidence and 
 4. Share the evidence to a separate forensic account and analyze it there.
 5. Use Amazon Detective to trace the root cause, then recover from a known-good image.
 
+
 ### Exam cues
 
 - If the question says preserve evidence, think memory dump and snapshots before termination.

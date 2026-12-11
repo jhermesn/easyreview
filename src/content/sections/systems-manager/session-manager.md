@@ -56,6 +56,12 @@ facts:
   - id: session-remote-forwarding
     text: "Session Manager can tunnel a local client port through a managed node to a reachable remote host and port; that remote host need not be Systems Manager managed, and the managed-node channel avoids a public inbound listener."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-remote-port-forwarding
+  - id: session-preferences
+    text: "Session Manager preferences let administrators configure the Linux session user, KMS channel encryption, session log destinations, inactivity timeouts, and shell startup settings."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-configure-preferences.html
+  - id: bastion-ssh-source
+    text: "For SSH administration of an EC2 bastion, restrict inbound TCP port 22 to the administrator's public address or the approved administration network range."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html#sg-rules-local-access
 cards:
   - id: systems-manager-028
     q: Engineers need Systems Manager shell access without inbound SSH and with an audit trail. What
@@ -100,6 +106,14 @@ cards:
     q: "A private database host has no SSM Agent, but an EC2 managed node can reach it. How can an administrator connect through AWS Systems Manager without exposing a public listener?"
     a: "Use Session Manager port forwarding to a remote host. Map a local client port to the database host and port through the managed node; the database host need not be managed."
     facts: [session-remote-forwarding, session-access]
+  - id: systems-manager-135
+    q: "An AWS Systems Manager administrator needs a designated Linux session user, an inactivity timeout, and session logs in Amazon S3. Where should these controls be configured?"
+    a: "Session Manager preferences. Configure Run As, the idle timeout, and the session logging destination there."
+    facts: [session-preferences]
+  - id: systems-manager-136
+    q: "A team still uses an EC2 bastion for SSH administration. Which source should its inbound TCP port 22 rule allow?"
+    a: "The administrator's public IP address or an approved administration network range."
+    facts: [bastion-ssh-source]
 ---
 Session Manager opens remote sessions to managed nodes through the agent connection. Native sessions remove the need for an inbound SSH port, SSH keys or a bastion, a separate host used to reach private machines.
 
@@ -108,6 +122,7 @@ Session Manager opens remote sessions to managed nodes through the agent connect
 1. Use IAM policies to authorize the user and target node. IAM is the permissions system that controls AWS actions.
 2. Open a browser or CLI session. The channel uses TLS 1.2, encryption for data in transit, with optional additional KMS encryption.
 3. Configure S3 or CloudWatch Logs for native session data. CloudTrail captures session API calls; EventBridge can respond to those API events.
+4. Use Session Manager preferences to configure Run As for a designated Linux operating-system user, additional KMS encryption, logging destinations, idle timeouts, and shell startup settings.
 
 Port forwarding to a remote host maps a local client port through a managed node to a reachable host and destination port. The remote host need not run SSM Agent. The managed-node channel avoids exposing an inbound public listener, but connectivity and name resolution from the managed node to the destination must work.
 
@@ -117,6 +132,7 @@ Port forwarding to a remote host maps a local client port through a managed node
 
 ### Remember
 
+- Session preferences configure Run As, encryption, logs, idle timeouts, and shell startup settings.
 - Linux and macOS default to `ssm-user`, which is added to `sudoers`, the configuration granting privileged command access.
 - CloudTrail API records and session content logs are different outputs.
 - A bastion host (jump box) is a single, internet-exposed access point to a private network; Session Manager removes the need for it.

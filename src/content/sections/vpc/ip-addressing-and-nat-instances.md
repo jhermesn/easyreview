@@ -31,7 +31,7 @@ facts:
     text: Regional NAT gateways don't offer private connectivity; for private NAT use cases AWS recommends zonal NAT gateways.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html#when-to-use-regional-nat-gateways
   - id: regional-nat-ips
-    text: A regional NAT gateway supports up to 32 IP addresses per Availability Zone, compared with 8 for a zonal NAT gateway, and each address adds about 55,000 concurrent connections to one destination.
+    text: A regional NAT gateway supports up to 32 IP addresses per Availability Zone, compared with 8 for a zonal NAT gateway, and each address adds about 55,000 concurrent connections per destination IP address, port, and protocol combination.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html#benefits
   - id: ipam
     text: "Amazon VPC IP Address Manager (IPAM) plans, tracks and monitors address usage and can automatically assign VPC CIDRs according to business rules."
@@ -70,7 +70,7 @@ facts:
     text: "A DHCP option set supplies settings such as DNS servers, domain names, NTP time servers and NetBIOS name servers to VPC clients."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html#CreatingaDHCPOptionSet
   - id: dhcp-association
-    text: "A VPC can use one DHCP option set at a time or none; choosing no option set disables domain name resolution in that VPC."
+    text: "One DHCP option set can serve multiple VPCs, but each VPC can use only one set at a time or none; choosing no option set disables domain name resolution in that VPC."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html#ChangingDHCPOptionsofaVPC
   - id: subnet-auto-addresses
     text: "Public IPv4 auto-assignment is enabled in default subnets and normally disabled in nondefault subnets; nondefault subnets created by the EC2 launch wizard start with it enabled. IPv6 auto-assignment is a separate setting, disabled by default, that can be changed to assign addresses from the subnet IPv6 CIDR to new network interfaces."
@@ -90,6 +90,9 @@ facts:
   - id: private-nat-overlap
     text: "Private NAT can connect workloads in overlapping VPC ranges by translating traffic into a separate routable address range. The AWS design routes translated traffic through Transit Gateway to a load balancer in the destination VPC routable range."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-scenarios.html#private-nat-overlapping-networks
+  - id: dhcp-amazon-dns
+    text: "Set the DHCP option set's domain name servers to AmazonProvidedDNS when VPC instances should use the Amazon-provided DNS resolver."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html#CreatingaDHCPOptionSet
 cards:
   - id: vpc-036
     q: "How many usable IPv4 addresses does a standard Amazon VPC /24 subnet have?"
@@ -205,6 +208,18 @@ cards:
     q: "Two Amazon VPCs contain overlapping workload CIDRs. How can private NAT enable one workload to call a service in the other VPC?"
     a: "Translate the source through a private NAT gateway in a separate routable range, then route through Transit Gateway to a load balancer in the destination VPC routable range."
     facts: [private-nat-overlap]
+  - id: vpc-157
+    q: "An Amazon VPC DHCP option set must direct instances to the Amazon-provided DNS resolver. What domain name server value should it use?"
+    a: "`AmazonProvidedDNS` in the DHCP option set."
+    facts: [dhcp-amazon-dns]
+  - id: vpc-158
+    q: "A network team wants several Amazon VPCs to use the same DHCP configuration. Must it create a separate option set for each VPC?"
+    a: "No. One DHCP option set can serve multiple VPCs; each VPC can associate with at most one set at a time."
+    facts: [dhcp-association]
+  - id: vpc-160
+    q: "An Amazon VPC NAT gateway reaches its connection capacity for one destination IP address, port, and protocol. Which address change increases capacity for that destination?"
+    a: "Add gateway IP addresses. Each address contributes about 55,000 concurrent connections to that destination combination."
+    facts: [regional-nat-ips]
 revised:
   - date: 2026-11-23
     note: The regional NAT card now tests private connectivity support.
@@ -231,7 +246,7 @@ VPC addressing mistakes are hard to fix later, and NAT choices trade operations 
 | Security groups | No | No | Yes |
 | Port forwarding, bastion | No | No | Yes |
 
-Use DHCP option sets for custom DNS or time servers; a VPC can have one associated set or none. Public IPv4 and IPv6 auto-assignment are separate subnet settings. Default subnets start with public IPv4 auto-assignment enabled and IPv6 auto-assignment disabled.
+Use DHCP option sets for custom DNS or time servers. One set can serve multiple VPCs; each VPC can have one associated set or none. Set the domain name servers to `AmazonProvidedDNS` to use the Amazon-provided resolver. Public IPv4 and IPv6 auto-assignment are separate subnet settings. Default subnets start with public IPv4 auto-assignment enabled and IPv6 auto-assignment disabled.
 
 Expand IPv4 capacity with secondary VPC CIDRs and create subnets from either primary or secondary ranges. IPv6 CIDRs can be added after VPC creation; subnet ranges must come from a VPC IPv6 block. IPAM can assign VPC CIDRs according to business rules.
 
@@ -251,6 +266,8 @@ Default VPCs can be extended with additional CIDRs and subnets. A deleted defaul
 
 ### Remember
 
+- A DHCP option set can serve multiple VPCs; each VPC uses at most one set.
+- NAT connection capacity is per IP address and destination IP, port, and protocol combination; more gateway addresses increase that capacity.
 - VPC CIDR /16 to /28; add more blocks later.
 - Standard IPv4 subnets reserve the first four addresses and the last. IPv4 BYOIP permits all addresses. A standard /20 has 4,091 usable addresses.
 - Regional NAT gateway since November 2025: no public subnet, one NAT ID across AZs; zonal for private NAT. Automatic mode manages addresses and AZ expansion; manual mode leaves both to you.

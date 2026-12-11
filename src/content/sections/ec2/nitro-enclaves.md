@@ -4,7 +4,7 @@ level: professional
 order: 110
 facts:
   - id: isolation
-    text: "A Nitro Enclave receives CPU and memory from its parent EC2 instance, which cannot access those isolated resources."
+    text: "A Nitro Enclave is a virtual machine with its own kernel and CPU and memory partitioned from its parent EC2 instance; the parent cannot access those isolated resources."
     source: https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave-concepts.html#term-enclave
   - id: restrictions
     text: "Nitro Enclaves have no persistent storage, interactive access, or external network connection."
@@ -39,12 +39,17 @@ cards:
     a: "No. Nitro Enclaves have neither persistent storage nor interactive access."
     trap: true
     facts: [restrictions]
+  - id: ec2-166
+    q: "Does an AWS Nitro Enclave use the parent Amazon EC2 instance's operating-system kernel to process sensitive data?"
+    a: "No. The enclave has its own kernel and isolated CPU and memory that the parent cannot access."
+    trap: true
+    facts: [isolation]
 ---
 AWS Nitro Enclaves creates isolated virtual machines from Amazon EC2 instances to process sensitive data. An enclave gets its own compute resources and is separated from its parent instance.
 
 ### How it works
 
-1. A parent EC2 instance supplies CPU and memory to an enclave. The parent cannot access the enclave's isolated CPU and memory.
+1. A parent EC2 instance supplies CPU and memory to an enclave. The enclave runs its own kernel, and the parent cannot access its isolated CPU and memory.
 2. The enclave communicates with its parent through vsock, a local socket channel. It has no direct external network connection, persistent storage, or interactive access.
 3. For AWS Key Management Service (AWS KMS) calls, a proxy on the parent uses the parent's network connection.
 4. The Nitro Hypervisor signs an attestation document containing enclave measurements. An AWS KMS key policy can require matching measurements before allowing a key operation.
@@ -57,6 +62,7 @@ AWS Nitro Enclaves creates isolated virtual machines from Amazon EC2 instances t
 
 ### Remember
 
+- Each enclave has its own kernel.
 - Enclaves have no persistent storage or interactive access.
 - Vsock connects an enclave to its parent. The KMS proxy runs on the parent.
 - AWS KMS key policies can use enclave measurements as conditions.

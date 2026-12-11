@@ -49,6 +49,9 @@ facts:
   - id: trailing-backslash
     text: CloudFormation cannot resolve a dynamic reference that ends with a backslash character.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html#dynamic-references-considerations
+  - id: ssm-plaintext
+    text: "CloudFormation uses the ssm dynamic reference to retrieve Parameter Store String or StringList values."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm.html#dynamic-references-ssm-pattern
 cards:
   - id: cloudformation-033
     q: Does NoEcho prevent a CloudFormation parameter from appearing in Outputs or Metadata?
@@ -105,6 +108,10 @@ cards:
     a: CloudFormation cannot resolve a dynamic reference that ends with a backslash.
     facts:
       - trailing-backslash
+  - id: cloudformation-167
+    q: "A CloudFormation template needs a plaintext configuration value stored as a Systems Manager Parameter Store String. Which dynamic reference type should it use?"
+    a: "Use `ssm`. The `ssm-secure` reference is for encrypted SecureString values."
+    facts: [ssm-plaintext, ssm-secure]
 ---
 A dynamic reference tells CloudFormation where to retrieve a value from external storage. This keeps a password out of the template while letting a supported resource receive it during provisioning.
 
@@ -116,6 +123,7 @@ A dynamic reference tells CloudFormation where to retrieve a value from external
 
 | Reference or resource | Use |
 |---|---|
+| `ssm` | Retrieve a plaintext Parameter Store String or StringList |
 | `ssm-secure` | Retrieve an encrypted Parameter Store SecureString for a supported property |
 | `secretsmanager` | Retrieve a secret or a JSON field; a versionless reference uses `AWSCURRENT`, the current version label |
 | `ManageMasterUserPassword` on an RDS DBCluster | Let RDS manage its master password with Secrets Manager; omit `MasterUserPassword` |
@@ -129,6 +137,7 @@ A dynamic reference tells CloudFormation where to retrieve a value from external
 
 ### Remember
 
+- Use `ssm` for plaintext Parameter Store values and `ssm-secure` for supported SecureString properties.
 - A template supports up to 60 dynamic references.
 - Secure dynamic references do not work in custom resources. Dynamic references do not work in `AWS::CloudFormation::Init` or EC2 `UserData`.
 - A dynamic reference ending with a backslash (`\`) cannot be resolved.
