@@ -79,7 +79,22 @@ export const certs: Cert[] = [
     ],
   },
   { id: 'dva-c03', code: 'DVA-C03', name: 'Developer - Associate', level: 'associate', page: awsCert('certified-developer-associate'), domains: [] },
-  { id: 'soa-c03', code: 'SOA-C03', name: 'CloudOps Engineer - Associate', level: 'associate', page: awsCert('certified-cloudops-engineer-associate'), domains: [] },
+  {
+    id: 'soa-c03',
+    code: 'SOA-C03',
+    name: 'CloudOps Engineer - Associate',
+    level: 'associate',
+    page: awsCert('certified-cloudops-engineer-associate'),
+    guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html',
+    draft: true,
+    domains: [
+      { id: 'd1', name: 'Monitoring, Logging, Analysis, Remediation, and Performance Optimization', weight: 22 },
+      { id: 'd2', name: 'Reliability and Business Continuity', weight: 22 },
+      { id: 'd3', name: 'Deployment, Provisioning, and Automation', weight: 22 },
+      { id: 'd4', name: 'Security and Compliance', weight: 16 },
+      { id: 'd5', name: 'Networking and Content Delivery', weight: 18 },
+    ],
+  },
   { id: 'dea-c01', code: 'DEA-C01', name: 'Data Engineer - Associate', level: 'associate', page: awsCert('certified-data-engineer-associate'), domains: [] },
   { id: 'mla-c02', code: 'MLA-C02', name: 'Machine Learning Engineer - Associate', level: 'associate', page: awsCert('certified-machine-learning-engineer-associate'), domains: [], note: 'MLA-C01 is being replaced by MLA-C02' },
   {
