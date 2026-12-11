@@ -32,9 +32,9 @@ cards:
     a: Use Redshift Spectrum to query the files directly.
     facts: [spectrum]
   - id: redshift-016
-    q: "How can a team run Amazon Redshift analytics without provisioning or managing data warehouse capacity?"
-    a: "Use Amazon Redshift Serverless, which runs the data warehouse without managing capacity."
-    facts: [warehouse]
+    q: "An Amazon Redshift team loads semi-structured JSON data into a table. Which data type holds it?"
+    a: "The SUPER data type. Amazon Redshift can load JSON data into SUPER columns."
+    facts: [super-json]
   - id: redshift-001
     q: Which AWS service provides a managed SQL data warehouse for analytics?
     a: Amazon Redshift provides a managed cloud warehouse for SQL and business intelligence tools.

@@ -85,9 +85,9 @@ cards:
     a: "OpsCenter manages OpsItems."
     facts: [opscenter-purpose]
   - id: systems-manager-129
-    q: "How do Amazon CloudWatch alarms and AWS Systems Manager OpsCenter work together during operational incidents?"
-    a: "A CloudWatch alarm can create an OpsCenter OpsItem when it enters ALARM, centralizing investigation and resolution."
-    facts: [opscenter-alarm, opscenter-purpose]
+    q: "The AWS Systems Manager Run Command console shows only the start of a long command output. How can a team keep the full output?"
+    a: "Send the command output to an Amazon S3 bucket or to Amazon CloudWatch Logs. The console keeps only the beginning of the output."
+    facts: [run-command-history]
 revised:
   - date: 2026-11-23
     note: The managed node card now tests the agent and service connectivity requirements.

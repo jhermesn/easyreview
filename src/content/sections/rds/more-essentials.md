@@ -72,9 +72,9 @@ cards:
     a: Buy RDS reserved DB instances for a three-year term with Partial Upfront or All Upfront payment, subject to instance-class offerings. No Upfront is limited to one-year reservations.
     facts: [reserved-db]
   - id: rds-057
-    q: "A company has a legacy packaged application that needs OS and database customization, but the team still wants automated administration. Which AWS database option fits?"
-    a: "Amazon RDS Custom. It gives administrators access to customize the database environment and OS while automating administration tasks."
-    facts: [rds-custom]
+    q: "A company runs Amazon RDS for Oracle under License Included and now wants to use Oracle licenses it already owns. What should it do?"
+    a: "Modify the DB instance to switch it to the Bring Your Own License (BYOL) model. RDS for Oracle supports both licensing models and lets you switch between them."
+    facts: [oracle-byol]
   - id: rds-058
     q: "Which RDS engine lets a company bring its own existing database licenses?"
     a: "RDS for Oracle, which offers Bring Your Own License as well as License Included."

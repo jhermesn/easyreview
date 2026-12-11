@@ -36,10 +36,10 @@ cards:
     trap: true
     facts: [self-healing]
   - id: aurora-053
-    q: "Is Amazon Aurora a NoSQL database for unstructured key-value workloads?"
-    a: "No. Amazon Aurora is a fully managed relational database engine compatible with MySQL and PostgreSQL."
+    q: "An application on Amazon Aurora PostgreSQL must store JSON documents in table columns. Which data types support them?"
+    a: "JSON and JSONB. Aurora PostgreSQL supports both data types for JSON documents."
     trap: true
-    facts: [relational]
+    facts: [postgres-json]
 revised:
   - date: 2026-12-03
     note: Aurora maintenance can be applied immediately or use cluster or instance windows, and optional OS updates require customer action.
