@@ -185,7 +185,8 @@
                 "rds/storage-autoscaling-and-metrics",
                 "rds/proxy-connection-pooling",
                 "rds/read-replicas-and-regional-recovery",
-                "cloudwatch/alarm-evaluation-and-missing-data"
+                "cloudwatch/alarm-evaluation-and-missing-data",
+                "rds/performance-recommendations"
               ]
             },
             {
@@ -546,7 +547,8 @@
               "text": "Implement remediation based on the results of AWS Trusted Advisor security checks.",
               "sections": [
                 "trusted-advisor/basics",
-                "trusted-advisor/checks-and-event-notifications"
+                "trusted-advisor/checks-and-event-notifications",
+                "trusted-advisor/security-check-remediation"
               ]
             },
             {
@@ -630,7 +632,8 @@
                 "config/automation-remediation-and-retries",
                 "eventbridge/event-buses-and-patterns",
                 "security-agent/basics",
-                "security-agent/reviews-and-penetration-tests"
+                "security-agent/reviews-and-penetration-tests",
+                "inspector/findings-reports-and-remediation"
               ]
             }
           ]
@@ -769,7 +772,8 @@
                 "athena/s3-log-queries-and-permissions",
                 "cloudfront/ttl-stale-content-and-invalidation",
                 "waf/web-acl-scope-and-rule-actions",
-                "waf/web-acl-logs"
+                "waf/web-acl-logs",
+                "cloudfront/logs-for-troubleshooting"
               ]
             },
             {
@@ -778,7 +782,8 @@
               "text": "Identify and remediate CloudFront caching issues.",
               "sections": [
                 "cloudfront/cache-behaviors-and-policies",
-                "cloudfront/ttl-stale-content-and-invalidation"
+                "cloudfront/ttl-stale-content-and-invalidation",
+                "cloudfront/logs-for-troubleshooting"
               ]
             },
             {
@@ -796,7 +801,9 @@
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "client-vpn/remote-user-connectivity",
                 "direct-connect/connections-lags-and-gateways",
-                "reference-architectures/hybrid-network-hub"
+                "reference-architectures/hybrid-network-hub",
+                "direct-connect/connection-troubleshooting",
+                "site-to-site-vpn/tunnel-troubleshooting"
               ]
             },
             {

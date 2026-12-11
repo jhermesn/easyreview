@@ -127,7 +127,7 @@ cards:
     facts: [proactive-insights, guru-insights, guru-new-customers-blocked, guru-support-end]
 ---
 
-RDS storage autoscaling grows a DB instance's allocated disk space when free space stays low. It addresses storage capacity up to a configured ceiling. CloudWatch metrics separately show disk queues, operation times, CPU use, and connections.
+RDS storage autoscaling automatically grows a DB instance's allocated disk space up to a configured ceiling. CloudWatch metrics separately show disk queues, operation times, CPU use, and connections.
 
 ### How it works
 
@@ -138,8 +138,7 @@ RDS storage autoscaling grows a DB instance's allocated disk space when free spa
 
 ### Exam cues
 
-- If the question says act on RDS performance advice, think cause review and remediation, because performance recommendations require investigation. Configuration advice can be applied now or during maintenance.
-- If the question says unpredictable disk growth, think storage autoscaling with a suitable maximum, because RDS can increase allocation when its low-space conditions are met.
+- If the question says unpredictable disk growth, think storage autoscaling with a suitable maximum, because RDS can automatically increase allocated storage up to that limit.
 - If the question says rising disk queues and slow queries, think queue, latency, IOPS, and throughput metrics together, because they describe different parts of disk activity. IOPS means operations per second; throughput means bytes transferred per second.
 - If the question says CPU and memory use by process, think Enhanced Monitoring, because its process list reports both.
 - If the question says identify SQL statements behind database load, think CloudWatch Database Insights, because it can filter load by SQL statement.

@@ -80,10 +80,9 @@ Amazon Inspector finds vulnerable software and unintended network exposure. A fi
 
 ### Remember
 
-- Hybrid package scanning uses Systems Manager Agent or EBS snapshots; CIS scans require Systems Manager managed instances.
+- CIS scans require Systems Manager managed instances.
 - EC2 network reachability scans run every 12 hours.
 - ECR enhanced scanning offers scan on push and continuous scanning.
 - Lambda code scanning requires standard scanning.
-- A findings report exports to S3 as CSV or JSON and is encrypted with a KMS key.
 
 > **Trap:** Lambda standard scanning checks dependencies, not custom application code. Add Lambda code scanning to inspect custom code.

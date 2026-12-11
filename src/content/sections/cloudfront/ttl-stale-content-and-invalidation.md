@@ -165,7 +165,7 @@ CloudFront expiration settings control when a stored response needs another orig
 3. After expiry, CloudFront can check with the origin. `304 Not Modified` means the cached version is still current; `200 OK` supplies a new version. CloudFront can also evict, or remove, an infrequently used object before expiry to free space.
 4. Origin stale directives allow continued delivery from an expired copy. Background refresh uses `stale-while-revalidate`; origin failure uses `stale-if-error`. Each has a duration limit and remains bounded by maximum TTL.
 5. To replace a file before expiry, invalidate its CloudFront path or publish a versioned file name, a new name for a new revision. Invalidation removes edge copies; versioned names also avoid selecting old browser or proxy copies.
-6. To diagnose caching behavior and origin errors, enable standard access logs or real-time logs (delivered within seconds to Kinesis Data Streams). The `x-edge-result-type` field includes `Hit` (from cache), `Miss` (origin request), `RefreshHit` (expired object checked with the origin), and `Error` (usually 4xx, 5xx, or viewer disconnect). Other values cover redirects, quota and capacity failures, and Lambda execution failures.
+6. For request records within seconds, use real-time logs delivered to Kinesis Data Streams. The `x-edge-result-type` field includes cache and error classifications.
 
 | Origin instruction | CloudFront effect |
 |---|---|
@@ -181,7 +181,7 @@ CloudFront expiration settings control when a stored response needs another orig
 - If the question says users see old assets after an invalidation, think versioned file names, because browser and proxy caches are outside that invalidation.
 - If the question says serve content during origin failure, think `stale-if-error`, because an expired cached copy can satisfy the request within its limits.
 - If the question says different browser and CloudFront freshness durations, think `max-age` plus `s-maxage`, because the origin can set them separately.
-- If the question says diagnose CloudFront cache hits, revalidations or origin errors, think `x-edge-result-type` in standard or real-time logs, because it reports response classifications such as `Hit`, `Miss`, `RefreshHit` and `Error`.
+- If the question says inspect CloudFront request logs within seconds, think real-time logs, because they deliver records to Kinesis Data Streams within that time.
 
 ### Remember
 

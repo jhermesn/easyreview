@@ -71,11 +71,10 @@ Direct Connect choices come down to speed, who provisions the link, and how far 
 
 ### How it works
 
-1. Order a dedicated connection from AWS (1 to 400 Gbps) or a hosted connection from a Partner (50 Mbps to 25 Gbps). A Direct Connect Partner can extend the office or data center network to the connection location.
-2. Bundle several connections at one location into a LAG for more bandwidth.
-3. Create virtual interfaces; attach a private or transit VIF to a Direct Connect gateway.
-4. Associate virtual private gateways or transit gateways in any Region with that Direct Connect gateway.
-5. Troubleshoot connectivity from Layer 1 upward: inspect `ConnectionState` and `ConnectionLightLevelTx`/`Rx` in CloudWatch for physical or cross-connect issues, verify 802.1Q VLAN tagging and ARP if the VIF is down, and check BGP ASN, peer IPs, MD5 key, TCP port 179, `VirtualInterfaceBgpStatus`, and `VirtualInterfaceBgpPrefixesAccepted`. Private VIFs accept 100 routes per IPv4/IPv6 family by default, configurable up to 1,000 per family with prefix controls.
+1. Order a dedicated connection from AWS (1, 10, 100, or 400 Gbps) or a hosted connection from a Direct Connect Partner (50 Mbps to 25 Gbps). A Partner can extend the office or data center network to the connection location.
+2. For a dedicated connection, give the network provider the Letter of Authorization and Connecting Facility Assignment (LOA-CFA) that AWS issues. The provider needs it to request the cross connect at that location.
+3. Bundle several connections at one location into a link aggregation group (LAG). It uses Link Aggregation Control Protocol (LACP) to combine them into one logical connection with more bandwidth.
+4. Use a Direct Connect gateway to reach VPCs through virtual private gateways or transit gateways in different Regions, except China Regions.
 
 | Need | Option |
 |---|---|
@@ -83,16 +82,14 @@ Direct Connect choices come down to speed, who provisions the link, and how far 
 | 1, 10, 100 or 400 Gbps from AWS | Dedicated connection |
 | More bandwidth at one location | LAG |
 | One link to VPCs in many Regions | Direct Connect gateway |
-| Survive a location failure | Connections at two or more locations |
 
 Budget for provisioned port time and data transfer out of AWS. Connection capacity affects the port price; keeping a port provisioned incurs charges even without traffic.
 
 ### Exam cues
 
-- If the question says less than 1 Gbps, think hosted connection.
-- If the question says reach VPCs in several Regions over one Direct Connect, think Direct Connect gateway.
-- If the question says VPCs must talk to each other, a Direct Connect gateway is not the answer; think peering or Transit Gateway.
-- If the question says a Direct Connect link or BGP session is down, think `ConnectionState`, optical light levels, 802.1Q VLAN tagging and `VirtualInterfaceBgpStatus`, because troubleshooting isolates physical, Layer 2 and BGP layers.
+- If the question says less than 1 Gbps, think hosted connection, because dedicated connections start at 1 Gbps.
+- If the question says reach VPCs in several Regions over one Direct Connect connection, think Direct Connect gateway, because it is global and supports gateway associations across Regions except China Regions.
+- If the question says attached VPCs must talk to each other, think the Direct Connect gateway's routing restriction, because it does not route between its gateway associations.
 
 ### Remember
 
@@ -101,6 +98,5 @@ Budget for provisioned port time and data transfer out of AWS. Connection capaci
 - Port time remains billable while a provisioned connection is idle.
 - Direct Connect gateway: global, but no VPC-to-VPC routing.
 - Dedicated connection: AWS issues the LOA-CFA; the network provider uses it to order the cross connect.
-- CloudWatch metrics: `ConnectionState`, `ConnectionLightLevelTx`/`Rx`, `VirtualInterfaceBgpStatus` (`1` = Up, `0` = Down), `VirtualInterfaceBgpPrefixesAccepted`.
 
-> **Trap:** Some practice answers say a Direct Connect gateway gives transitive routing between attached VPCs. It doesn't: associations on the same gateway can't send traffic to each other.
+> **Trap:** A shared Direct Connect gateway does not provide VPC-to-VPC routing. Its gateway associations cannot send traffic to each other through it.

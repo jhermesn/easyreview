@@ -36,9 +36,6 @@ facts:
   - id: route-propagation
     text: "With a virtual private gateway, enable route propagation on the subnet route tables so the VPN static prefixes or BGP routes appear there when the connection is up."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/SetUpVPNConnections.html#vpn-configure-routing
-  - id: cgw-behind-nat
-    text: "If the customer gateway device sits behind NAT, register the NAT device public IP address as the customer gateway address and allow UDP 500 and 4500 for NAT traversal."
-    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/cgw-options.html
   - id: tunnel-auth
     text: "Site-to-Site VPN tunnel endpoints authenticate with a pre-shared key, the default, or with certificates."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-tunnel-authentication-options.html
@@ -60,9 +57,6 @@ facts:
   - id: aws-initiation-ikev2
     text: "AWS-initiated Site-to-Site VPN tunnel startup supports IKEv2 only."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/initiate-vpn-tunnels.html#ike-initiation-rules
-  - id: ike-key-agreement
-    text: "Site-to-Site VPN uses Diffie-Hellman during IKE negotiation to establish temporary keys between the customer gateway device and virtual private gateway."
-    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/CGRequirements.html
   - id: static-remote-prefixes
     text: "For AWS Site-to-Site VPN without BGP route advertisements, select static routing and enter the remote network IP prefixes on the VPN connection."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-static-dynamic.html
@@ -167,8 +161,8 @@ Site-to-Site VPN connections use two encrypted tunnels for availability. A virtu
 1. Select an AWS endpoint: a virtual private gateway for one VPC, or a transit gateway for multiple VPCs and on-premises networks.
 2. Configure the customer gateway device. The connection has two tunnels that terminate in different Availability Zones. Both tunnels carry traffic in both directions; AWS normally prefers one for outbound traffic and can fail over to the other.
 3. Configure the customer gateway device and VPC route tables for the traffic path. When the device does not support Border Gateway Protocol (BGP) route advertisements, select static routing and enter the remote network prefixes on the VPN connection.
-4. Internet Key Exchange (IKE) uses Diffie-Hellman to establish temporary shared keys. With IKEv2, AWS can initiate tunnel startup. Configure the dead peer detection (DPD) timeout action if AWS should restart negotiation after a peer stops responding.
-5. Monitor tunnel health with the CloudWatch `TunnelState` metric (`1` up, `0` down) and enable VPN tunnel logs in CloudWatch Logs. Those logs expose IKE Phase 1 and IPsec Phase 2 parameter or traffic-selector mismatches, DPD timeouts and BGP errors such as exceeding the route quota (100 for a virtual private gateway, 1,000 for a transit gateway).
+4. With Internet Key Exchange version 2 (IKEv2), AWS can initiate tunnel startup. Configure the dead peer detection (DPD) timeout action if AWS should restart negotiation after a peer stops responding.
+5. Monitor tunnel health with the CloudWatch `TunnelState` metric (`1` up, `0` down) and VPN tunnel logs in CloudWatch Logs. Those logs record IKE Phase 1 and IPsec Phase 2 negotiation failures, DPD timeouts, and BGP session events. AWS terminates a BGP session when the peer exceeds its prefix limit: 100 routes for a virtual private gateway or 1,000 for a transit gateway.
 
 ### Exam cues
 
@@ -177,7 +171,7 @@ Site-to-Site VPN connections use two encrypted tunnels for availability. A virtu
 - If the question says encrypt Direct Connect traffic without public addresses, think private IP Site-to-Site VPN, because it encrypts traffic over Direct Connect.
 - If the question says a VPN is up but VPC instances cannot reach the remote network, think subnet route tables, because route propagation can add VPN routes for a virtual private gateway.
 - If the question asks for tunnel bandwidth, think standard or Large Bandwidth Tunnels, because their per-tunnel limits differ.
-- If the question says a Site-to-Site VPN tunnel will not establish or drops, think `TunnelState` and VPN tunnel logs in CloudWatch Logs, because they expose IKE/IPsec mismatches, DPD timeouts and BGP session errors.
+- If the question says a Site-to-Site VPN tunnel drops, think `TunnelState` and VPN tunnel logs in CloudWatch Logs, because they report tunnel status, negotiation failures, DPD timeouts, and BGP session events.
 
 ### Remember
 

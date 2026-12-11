@@ -35,4 +35,33 @@ revised:
     note: "Private VIF prefix limits default to 100 per address family and can be configured up to 1,000 with prefix controls."
     cards: [direct-connect-024]
 ---
-PLACEHOLDER
+Direct Connect troubleshooting separates physical connection problems from virtual interface and routing-session problems. Start with the connection state, then check the virtual interface and its Border Gateway Protocol (BGP) session to isolate where connectivity fails.
+
+### How it works
+
+1. Inspect CloudWatch connection metrics for physical problems. Use `ConnectionState`, `ConnectionErrorCount`, and the transmit and receive optical readings, `ConnectionLightLevelTx` and `ConnectionLightLevelRx`, to investigate the cross-connect, transceiver, or fiber.
+2. If the physical connection is up but the virtual interface is down, check 802.1Q VLAN tagging on the router subinterface. Also check Address Resolution Protocol (ARP) reachability to the AWS peer IP address.
+3. If the BGP session cannot establish, compare both autonomous system numbers (ASNs), peer IP addresses, and the MD5 key. Check firewall access for TCP port 179 and ephemeral ports.
+4. Read `VirtualInterfaceBgpStatus` and `VirtualInterfaceBgpPrefixesAccepted` to inspect session state and accepted route counts. Compare private virtual interface prefix counts with the configured limit for each address family.
+
+### Exam cues
+
+- If the question says the physical connection is down, think connection state, error counts, and optical readings, because those help investigate physical connection problems.
+- If the question says the link is up but its virtual interface is down, think VLAN tagging and ARP, because physical connectivity alone does not establish the virtual interface.
+- If the question says BGP cannot establish, think ASNs, peer addresses, MD5, and firewall ports, because each is part of the session troubleshooting checks.
+- If the question says a private virtual interface has many routes, think accepted prefix counts and the configured limit, because the quota applies separately to IPv4 and IPv6.
+
+### Remember
+
+| Metric | Meaning |
+|---|---|
+| `ConnectionState` | `1` up, `0` down |
+| `ConnectionErrorCount` | Connection errors |
+| `ConnectionLightLevelTx`, `ConnectionLightLevelRx` | Transmit and receive optical readings |
+| `VirtualInterfaceBgpStatus` | `1` up, `0` down |
+| `VirtualInterfaceBgpPrefixesAccepted` | Accepted prefix count |
+
+- Private virtual interfaces default to 100 prefixes per address family, configurable up to 1,000 with prefix controls.
+- BGP firewall checks include TCP 179 and ephemeral ports.
+
+> **Trap:** An up physical connection does not establish that the virtual interface or BGP session is up. Check VLAN tagging and ARP before investigating BGP parameters and accepted prefixes.
