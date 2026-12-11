@@ -44,10 +44,14 @@ cards:
     trap: true
     facts: [workspaces, email-calendar]
   - id: workmail-005
-    q: Can a new customer sign up for Amazon WorkMail after April 30, 2026?
-    a: No. WorkMail stopped accepting new customers on that date. AWS will end support on March 31, 2027.
+    q: "A company that does not use Amazon WorkMail yet wants to adopt it for business email. Can it sign up?"
+    a: "No. Amazon WorkMail stopped accepting new customers on April 30, 2026, and AWS ends support on March 31, 2027."
     trap: true
     facts: [new-customers, end-support]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [workmail-005]
 ---
 Amazon WorkMail provides managed business email and calendars. It supports existing email clients and corporate directories.
 

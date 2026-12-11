@@ -98,10 +98,6 @@ facts:
       different sequence numbers; an application-level key can identify duplicates.
     source: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html#kinesis-record-processor-duplicates-producer
 cards:
-  - id: kinesis-data-streams-002
-    q: Can a Kinesis Data Streams producer override the default partition key mapping to a shard?
-    a: Yes. The default MD5 partition key mapping can be explicitly overridden.
-    facts: [shard-hash]
   - id: kinesis-data-streams-001
     q: What sustained write and shared-read capacity does one Kinesis Data Streams shard provide?
     a: "Writes: 1 MB/s or 1000 records/s. Shared reads: 2 MB/s with up to 5 GetRecords calls/s.
@@ -174,7 +170,7 @@ cards:
 revised:
   - date: 2026-11-23
     note: The partition key card now tests whether the default shard mapping can be overridden.
-    cards: [kinesis-data-streams-002]
+    cards: []
   - date: 2026-11-23
     note: Two cards now cover encryption at rest and TLS for Kinesis API connections.
     cards: [kinesis-data-streams-023, kinesis-data-streams-025]

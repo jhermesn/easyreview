@@ -178,12 +178,6 @@ facts:
   - id: nlb-low-latency
     text: A Network Load Balancer can serve high request volumes with low latency.
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html
-  - id: listener-idempotent
-    text: CreateListener calls with identical settings succeed without creating multiple listeners.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_CreateListener.html#API_CreateListener
-  - id: listener-port-unique
-    text: CreateListener returns DuplicateListener when a conflicting listener already uses the specified port on the load balancer.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_CreateListener.html#API_CreateListener_Errors
   - id: alb-fail-open
     text: An ALB target group with only unhealthy registered targets fails open and routes to those targets.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
@@ -352,10 +346,6 @@ cards:
     a: "Only test.example.com. The wildcard needs a label in front of example.com, so the bare domain does not match. Host matching ignores case."
     trap: true
     facts: [host-wildcard]
-  - id: elastic-load-balancing-064
-    q: Are Application Load Balancer host and path condition matches case-sensitive?
-    a: Host matching is not case-sensitive, while path patterns are case-sensitive.
-    facts: [host-wildcard]
   - id: elastic-load-balancing-065
     q: "An NLB target group registers EC2 instances by instance ID. Which IP address receives the traffic?"
     a: "The primary private IP address of each instance primary network interface, not a public or Elastic IP."
@@ -393,10 +383,6 @@ cards:
     q: Which Elastic Load Balancing type handles millions of requests per second at the transport layer?
     a: A Network Load Balancer, which handles high request volumes with low latency.
     facts: [nlb-high-throughput, nlb-low-latency]
-  - id: elastic-load-balancing-086
-    q: An Elastic Load Balancing listener already uses a port. What happens when CreateListener requests a different listener on that port?
-    a: CreateListener returns a DuplicateListener error. A request with identical settings is idempotent.
-    facts: [listener-port-unique, listener-idempotent]
   - id: elastic-load-balancing-094
     q: "An Application Load Balancer terminates client HTTPS but forwards to an HTTP target group. Is the connection to the targets encrypted?"
     a: "No. With an HTTP target group the connection from the load balancer to targets is unencrypted. Use an HTTPS target group when target traffic must be encrypted."
@@ -467,7 +453,7 @@ diagrams:
 revised:
   - date: 2026-11-23
     note: The card now compares case sensitivity for host and path conditions.
-    cards: [elastic-load-balancing-064]
+    cards: []
 ---
 An Elastic Load Balancing listener is the entry point that accepts connections on a configured protocol and port. A target group is a set of destinations, such as EC2 instances, to which listener rules can send traffic.
 
@@ -513,7 +499,6 @@ An internet-facing load balancer can front the web tier while an internal load b
 - If the question says encrypt both connections through an NLB while terminating client TLS, think a TLS listener and TLS target group, because each connection needs its own TLS configuration.
 - If the question says TCP IP targets see the NLB address, think client IP preservation, because it defaults to disabled for that target type and protocol.
 - If the question says millions of requests per second at the transport layer, think Network Load Balancer, because it supports that scale with low latency.
-- If the question says two listeners on one load balancer port, think DuplicateListener, because the port is already in use.
 - If the question says route by method or query string, think ALB conditions, because they inspect HTTP request fields.
 - If the question says gradually expose a release, think weighted forward actions, because group weights divide matching requests.
 - If the question says the application must decrypt TLS, think an NLB TCP listener on port 443, because it passes encrypted traffic through.

@@ -58,15 +58,11 @@ cards:
     trap: true
     facts: [records-actions]
   - id: cloudtrail-019
-    q: What does CloudTrail Insights detect, and which management events must be recorded first?
-    a: Call-rate or error-rate deviations from a learned baseline. Management call-rate Insights need
-      write events; error-rate Insights need read or write events, or both. Enable Insights
-      explicitly.
+    q: Does AWS CloudTrail only record actions taken in the AWS Management Console?
+    a: No. CloudTrail records actions from the console, CLI, SDKs and APIs taken by users, roles and AWS services.
+    trap: true
     facts:
-      - insights-baseline
-      - insights-write
-      - insights-errors
-      - insights-opt-in
+      - records-actions
   - id: cloudtrail-058
     q: "A team creates a CloudTrail trail in the console and needs S3 object data events. What must it configure?"
     a: "The console creates a multi-Region trail, but data events must be selected explicitly."
@@ -75,6 +71,10 @@ cards:
     q: Is there a CloudTrail charge for the first copy of management events delivered in each Region?
     a: No. CloudTrail delivers the first copy in each Region without a CloudTrail charge.
     facts: [trail-management-cost]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cloudtrail-019]
 ---
 AWS CloudTrail is the audit log of an AWS account: it records who did what, when and from where through the console, CLI, SDKs and APIs.
 

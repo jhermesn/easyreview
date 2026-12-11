@@ -33,15 +33,6 @@ facts:
   - id: tls-client-compatibility
     text: "Application Load Balancer security policies can restrict TLS versions for compliance or allow deprecated ciphers needed by legacy clients."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html#tls-security-policies
-  - id: tls-forward-secrecy
-    text: "Application Load Balancer policies provide forward secrecy when they allow only TLS 1.3 or all their ciphers use ECDHE or TLS 1.3 key exchange; connections using RSA key exchange lack that protection."
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html#tls-security-policies
-  - id: tls-policy-defaults
-    text: "For an Application Load Balancer HTTPS listener created without an explicit security policy, the console uses ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09, while the CLI, CloudFormation and CDK use ELBSecurityPolicy-2016-08."
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
-  - id: backend-tls-policy
-    text: "Application Load Balancer selects the backend TLS security policy from its listener policies; it cannot be selected independently, and TLS 1.3, FIPS and post-quantum listener policies can select newer backend policies than ELBSecurityPolicy-2016-08."
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
 cards:
   - id: elastic-load-balancing-088
     q: Where does an Application Load Balancer HTTPS listener decrypt client traffic?
@@ -72,18 +63,6 @@ cards:
     q: "An Application Load Balancer must meet a TLS compliance requirement while serving older clients. What should the team check before changing the policy?"
     a: "Check that the policy meets the required protocol restrictions and supports the ciphers those clients need."
     facts: [tls-client-compatibility]
-  - id: elastic-load-balancing-091
-    q: "An Application Load Balancer requires forward secrecy for every negotiated connection. Which security policies fit?"
-    a: "Use a TLS 1.3-only policy or one whose ciphers all use ECDHE or TLS 1.3 key exchange. Avoid policies that permit RSA key exchange."
-    facts: [tls-forward-secrecy]
-  - id: elastic-load-balancing-092
-    q: "An Application Load Balancer HTTPS listener is recreated with CloudFormation after being configured through the console. Will omitting its security policy preserve the same default?"
-    a: "No. The console defaults to ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09; CloudFormation, CLI and CDK default to ELBSecurityPolicy-2016-08. Set the required policy explicitly."
-    facts: [tls-policy-defaults]
-  - id: elastic-load-balancing-093
-    q: "An Application Load Balancer uses HTTPS targets and a TLS 1.3 listener policy. Must its backend connections use ELBSecurityPolicy-2016-08?"
-    a: "No. ALB derives the backend policy from the listener policies, including TLS 1.3, FIPS and post-quantum variants. You cannot choose a backend policy independently."
-    facts: [backend-tls-policy]
 ---
 An Application Load Balancer can do two jobs that apps often repeat: signing users in, and serving the right TLS certificate for each domain.
 
@@ -93,14 +72,11 @@ An Application Load Balancer can do two jobs that apps often repeat: signing use
 2. Unauthenticated users are redirected to the identity provider; after sign-in, the ALB sets a secure session cookie.
 3. For several domains, add their certificates to the HTTPS listener's certificate list; the client's SNI hostname selects the certificate.
 4. Select a security policy for the listener's TLS protocol versions and cipher suites, the cryptographic algorithms used by the connection. Check both compliance requirements and the capabilities of clients that must connect.
-5. For forward secrecy, which protects past sessions if a long-term key is exposed, choose a TLS 1.3-only policy or one whose ciphers all use ECDHE or TLS 1.3 key exchange. ECDHE uses temporary elliptic-curve Diffie-Hellman keys. Connections using RSA key exchange do not have forward secrecy.
-6. If targets use HTTPS, ALB derives the backend TLS policy from listener policies. It can select TLS 1.3, FIPS or post-quantum variants; the backend policy cannot be chosen independently.
 
 ### Exam cues
 
 - If the question says require specific TLS versions and ciphers, think an HTTPS listener security policy, because it determines what clients can negotiate.
 - If the question says a stricter TLS policy breaks older clients, think protocol and cipher compatibility, because the selected policy must also support those clients.
-- If the question says backend TLS always uses the 2016 policy, think listener policy selection, because newer listener policies can select newer backend policies.
 - If the question says an ALB must decrypt client HTTPS traffic, think an HTTPS listener, because it terminates the client connection.
 - If the question says add a domain to an ACM certificate, think request and validate a new certificate, because existing certificates cannot change their domain names.
 - If the question says sign users in at the load balancer, social or corporate identities, no app changes, think ALB authentication with Cognito or OIDC.
@@ -112,7 +88,5 @@ An Application Load Balancer can do two jobs that apps often repeat: signing use
 - Authentication actions need an HTTPS listener.
 - Cognito user pools bring social and SAML identities; OIDC IdPs connect directly.
 - SNI lets one listener serve many certificates.
-- Omitted HTTPS security policy: console uses `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`; CLI, CloudFormation and CDK use `ELBSecurityPolicy-2016-08`.
-- Forward secrecy requires TLS 1.3 or ECDHE key exchange on every permitted connection.
 
 > **Trap:** Sign-in at the load balancer is an Application Load Balancer listener rule action, and only on HTTPS. An HTTP listener, or a load balancer type without listener rules for it, can't do it.

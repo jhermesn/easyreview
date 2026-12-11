@@ -61,13 +61,18 @@ cards:
     a: "SSE-S3 (keys that Amazon S3 manages) protects the images by default."
     facts: [repository-encryption-default]
   - id: ecr-029
-    q: "An Amazon ECR repository must use AWS KMS for image encryption. How does ECR obtain permission to encrypt and decrypt with the selected key?"
-    a: "ECR creates KMS grants that authorize the repository encryption and decryption operations."
-    facts: [repository-kms-grants]
+    q: "A team creates a new Amazon ECR repository without specifying tag mutability. Can a CI/CD pipeline overwrite an existing image tag by default?"
+    a: "Yes. ECR defaults to MUTABLE tags, which allow tag overwrites.\nSet tag mutability to IMMUTABLE to prevent overwriting existing tags."
+    trap: true
+    facts: [mutable-default, immutable-tags]
   - id: ecr-030
     q: "An Amazon ECR repository uses Amazon S3-managed encryption keys, but a new requirement calls for AWS KMS. Can its encryption configuration be updated in place?"
     a: "No. Create a repository with the required encryption configuration and move the images to it."
     facts: [repository-encryption-fixed]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ecr-029]
 ---
 Amazon ECR stores container images in repositories. A registry is the collection of repositories for an account. An image tag is a name used to select an image; an image digest is the SHA-256 content identifier of its manifest, the image description used to retrieve it.
 

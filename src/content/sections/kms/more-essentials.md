@@ -60,8 +60,8 @@ cards:
     trap: true
     facts: [key-charges]
   - id: kms-077
-    q: "A team finds an AWS managed KMS key with an aws/redshift alias. Can its application use the key directly for unrelated data encryption?"
-    a: "No. An AWS managed key is used on behalf of its associated service, even though it exists in the customer account."
+    q: "Can an AWS managed KMS key for Amazon Redshift be used directly for an unrelated application?"
+    a: "No. An AWS managed key can be used only through its associated AWS service."
     trap: true
     facts: [managed-service-scope]
 revised:
@@ -71,6 +71,9 @@ revised:
   - date: 2026-12-09
     note: The EFS documentation now dates default encryption of new file systems to December 2026, not September 4, 2026.
     cards: [kms-044]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [kms-077]
 ---
 AWS services offer encryption defaults and settings for stored data. Knowing which service applies a default and who controls a key helps you choose the right setting. S3 defaults · KMS keys
 

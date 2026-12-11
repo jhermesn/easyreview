@@ -15,9 +15,13 @@ cards:
     a: "The AWS SDK for Java, a library that calls AWS APIs from code."
     facts: [sdk-libraries]
   - id: sdks-011
-    q: "Must an application use an AWS SDK to sign a direct HTTPS API request with temporary credentials?"
-    a: "No. It can sign the request directly and include the session token."
+    q: "How can an application authenticate a direct HTTPS request to an AWS API using temporary credentials?"
+    a: "Sign the request with the temporary credentials and include their session token."
     facts: [direct-api]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [sdks-011]
 ---
 AWS SDKs let programs call AWS services from languages such as Python, Java and JavaScript.
 

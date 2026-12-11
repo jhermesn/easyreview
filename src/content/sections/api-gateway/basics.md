@@ -25,9 +25,13 @@ cards:
     a: Yes. A REST API can use an AWS service integration as a Kinesis proxy.
     facts: [aws-integration]
   - id: api-gateway-055
-    q: "What extra usage should a team include when estimating API Gateway WebSocket and REST API cache costs?"
-    a: "Include WebSocket connection minutes and hourly charges for an enabled REST API cache."
-    facts: [websocket-cost, cache-cost]
+    q: "Which API types can a team create and manage with Amazon API Gateway?"
+    a: "REST, HTTP and WebSocket APIs at any scale."
+    facts: [apis]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [api-gateway-055]
 ---
 Amazon API Gateway is a managed front door for APIs that call Lambda functions or other backends.
 

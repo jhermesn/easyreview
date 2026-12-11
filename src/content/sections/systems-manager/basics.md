@@ -53,9 +53,9 @@ cards:
     a: "AWS Systems Manager centrally manages and operates nodes across these environments."
     facts: [manage-nodes]
   - id: systems-manager-108
-    q: What does a node need to become managed by AWS Systems Manager?
-    a: SSM Agent must be installed and able to reach Systems Manager.
-    facts: [agent-required]
+    q: "Can AWS Systems Manager give an operations team a single view of servers across multiple AWS accounts and on-premises environments?"
+    a: "Yes. Systems Manager provides a centralized view to see and manage EC2 instances, on-premises servers and other managed nodes across an organization's accounts."
+    facts: [central-view]
   - id: systems-manager-120
     q: "Which Systems Manager tool scans for missing patches and installs patches on managed Windows Server nodes?"
     a: "Patch Manager."
@@ -69,13 +69,13 @@ cards:
     a: "Use Run Command."
     facts: [run-command-hybrid]
   - id: systems-manager-123
-    q: "Which AWS service guides sizing and deployment of AWS resources for third-party applications?"
-    a: "AWS Launch Wizard."
-    facts: [launch-wizard]
+    q: "Which four AWS Systems Manager tools help teams run commands, open shells, automate tasks and store configuration values without SSH or bastion hosts?"
+    a: "Run Command, Session Manager, Automation and Parameter Store."
+    facts: [no-ssh]
   - id: systems-manager-124
-    q: "Which AWS service deploys application configuration changes without redeploying application code?"
-    a: "AWS AppConfig."
-    facts: [appconfig-changes]
+    q: "What does a server need to become a managed node in AWS Systems Manager?"
+    a: "SSM Agent must be installed on the server and able to reach Systems Manager."
+    facts: [agent-required]
   - id: systems-manager-125
     q: "How can a CloudWatch alarm create an operational work item in AWS Systems Manager?"
     a: "Configure the alarm to create an OpsCenter OpsItem when it enters ALARM."
@@ -85,13 +85,16 @@ cards:
     a: "OpsCenter manages OpsItems."
     facts: [opscenter-purpose]
   - id: systems-manager-129
-    q: "How can an administrator keep the full output of Systems Manager Run Command executions?"
-    a: "Send the command output to an Amazon S3 bucket or to CloudWatch Logs. The console shows only the first part of it."
+    q: "The AWS Systems Manager Run Command console shows only the start of a long command output. How can a team keep the full output?"
+    a: "Send the command output to an Amazon S3 bucket or to Amazon CloudWatch Logs. The console keeps only the beginning of the output."
     facts: [run-command-history]
 revised:
   - date: 2026-11-23
     note: The managed node card now tests the agent and service connectivity requirements.
     cards: [systems-manager-108]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [systems-manager-108, systems-manager-123, systems-manager-124, systems-manager-129]
 ---
 AWS Systems Manager is the operations hub for servers: it patches, runs commands, opens sessions and stores parameters for EC2 instances and on-premises machines.
 

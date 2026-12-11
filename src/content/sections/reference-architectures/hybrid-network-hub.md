@@ -130,9 +130,13 @@ cards:
     trap: true
     facts: [peer-nontransitive, tgw-hub]
   - id: reference-architectures-083
-    q: Ten workload accounts must resolve corporate domain names through one outbound endpoint in a shared services account. How do the rules reach their VPCs?
-    a: "Share the **Resolver forwarding rules** through **AWS RAM**, then associate them with each VPC."
-    facts: [rules-ram, resolver-endpoints]
+    q: A company uses Route 53 Resolver forwarding rules for corporate DNS across several AWS accounts. How can it share the rules with those accounts?
+    a: "Share the Resolver forwarding rules through AWS Resource Access Manager (AWS RAM)."
+    facts: [rules-ram]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [reference-architectures-083]
 ---
 Hybrid questions describe a data center that must reach many VPCs reliably and privately. The common answer is a hub: one transit gateway that every VPC attaches to, Direct Connect as the main path from the data center, a VPN as the backup, and Route 53 Resolver endpoints so names resolve in both directions.
 

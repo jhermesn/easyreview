@@ -103,15 +103,6 @@ facts:
   - id: ap-no-replication-dest
     text: "An S3 access point cannot serve as the destination for S3 Replication."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
-  - id: ap-https-redirect
-    text: "S3 access points only support HTTPS traffic and redirect incoming HTTP requests to HTTPS."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
-  - id: ap-alias-no-logging
-    text: "S3 access point aliases cannot be used as destinations for AWS CloudTrail logs or S3 server access logs."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-alias.html
-  - id: ap-vpc-immutable
-    text: "Once an S3 access point is created, its VPC configuration cannot be modified."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
   - id: endpoint-console-deny
     text: "A bucket policy that denies requests not using a specified aws:SourceVpce also blocks S3 console access because console requests do not use that endpoint."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html#example-bucket-policies-restrict-accesss-vpc-endpoint
@@ -228,18 +219,6 @@ cards:
     q: "Can an Amazon S3 access point be used as the destination for S3 Replication?"
     a: "No. S3 access points cannot be S3 Replication destinations."
     facts: [ap-no-replication-dest]
-  - id: s3-247
-    q: "What happens when a client sends an HTTP request to an Amazon S3 access point?"
-    a: "S3 redirects the HTTP request to HTTPS.\nAccess points only support HTTPS."
-    facts: [ap-https-redirect]
-  - id: s3-248
-    q: "Can an Amazon S3 access point alias be the destination for CloudTrail or S3 server access logs?"
-    a: "No. Access point aliases are not supported as logging destinations for CloudTrail or S3 server access logs."
-    facts: [ap-alias-no-logging]
-  - id: s3-249
-    q: "How can an administrator change the VPC configuration of an existing Amazon S3 access point?"
-    a: "Delete and recreate the access point.\nIts VPC configuration cannot be changed after creation."
-    facts: [ap-vpc-immutable]
   - id: s3-257
     q: "Two teams share an Amazon S3 bucket but should read and write only their own object prefixes. How can access points separate their grants?"
     a: "Give each team an access point policy scoped to its principal and object prefix. The underlying bucket policy must also permit access."
@@ -253,7 +232,7 @@ S3 access points give a shared bucket separate named entry points and permission
 
 ### How it works
 
-1. Create an access point for each required access policy or private-network boundary. Scope each team's object grants by principal and key prefix. For a VPC, a private AWS network, restrict the point to that VPC; its VPC configuration cannot be changed after creation. The access point policy and bucket policy work together, and cross-account access points still require permission from the bucket owner.
+1. Create an access point for each required access policy or private-network boundary. Scope each team's object grants by principal and key prefix. For a VPC, a private AWS network, restrict the point to that VPC. The access point policy and bucket policy work together, and cross-account access points still require permission from the bucket owner.
 2. For browser access, configure CORS. When a preflight check is needed, the browser sends `OPTIONS` before the actual request.
 3. Authorize the actual request independently. A VPC endpoint provides private connectivity to AWS services. A bucket-policy deny outside a specified `aws:SourceVpce` blocks console access too, because console requests do not use that endpoint.
 4. For temporary sharing, issue a presigned URL for a specific object and operation. A presigned `PUT` lets a recipient upload without AWS credentials, but does not outlive its signing credentials.
@@ -274,7 +253,7 @@ S3 access points give a shared bucket separate named entry points and permission
 - An endpoint-only bucket-policy deny also blocks requests from the S3 console.
 - CORS does not grant object permissions. A different protocol, host, or port is a different origin.
 - Access points are for object operations, not bucket administration.
-- Access points only support HTTPS (redirecting HTTP to HTTPS), cannot be S3 Replication destinations, and their aliases cannot receive CloudTrail or S3 server access logs.
+- Access points cannot be S3 Replication destinations.
 - Signature Version 4 (SigV4) signs AWS API requests. CLI or SDK SigV4 presigned URLs can last up to 7 days only while their signing credentials remain valid. Treat URLs as bearer tokens.
 - A presigned upload to an existing key replaces its current data; versioning determines whether earlier versions remain.
 - Since November 2025, Object Lambda is restricted to existing customers and selected partner solutions.

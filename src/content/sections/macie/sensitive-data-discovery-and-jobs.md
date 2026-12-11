@@ -49,12 +49,6 @@ facts:
   - id: job-identifier-selection
     text: "A Macie discovery job can use every managed data identifier, an explicit inclusion or exclusion list, or no managed identifiers when using custom detection criteria."
     source: https://docs.aws.amazon.com/macie/latest/APIReference/jobs.html#jobs-model-createclassificationjobrequest
-  - id: bucket-public-change
-    text: "Macie reports S3BucketPublic when a bucket ACL or bucket policy changes to grant access to anonymous users or to all authenticated IAM identities."
-    source: https://docs.aws.amazon.com/macie/latest/user/findings-types.html#findings-policy-types
-  - id: bucket-external-sharing
-    text: "Macie reports S3BucketSharedExternally when a bucket ACL or policy changes to share access with an account outside the centrally managed Macie organization."
-    source: https://docs.aws.amazon.com/macie/latest/user/findings-types.html#findings-policy-types
   - id: bucket-public-block-disabled
     text: "Macie's S3BlockPublicAccessDisabled finding means all bucket-level Block Public Access settings were turned off; account-level settings and other access policies still affect actual public access."
     source: https://docs.aws.amazon.com/macie/latest/user/findings-types.html#findings-policy-types
@@ -64,9 +58,6 @@ facts:
   - id: sensitive-finding-categories
     text: "Macie sensitive data finding types distinguish credentials, financial information, personal information, custom identifier matches, and combinations of these categories."
     source: https://docs.aws.amazon.com/macie/latest/user/findings-types.html#findings-sensitive-data-types
-  - id: suppressed-findings
-    text: "A Macie suppression rule archives matching findings automatically; the suppressed findings remain available for review for up to 90 days."
-    source: https://docs.aws.amazon.com/macie/latest/user/findings-suppression-view-findings.html
   - id: encryption-reset-finding
     text: "Macie's S3BucketEncryptionDisabled finding reports that bucket default encryption was reset to S3's baseline SSE-S3 encryption, which still encrypts new objects with an S3 managed key."
     source: https://docs.aws.amazon.com/macie/latest/user/findings-types.html#findings-policy-types
@@ -122,14 +113,6 @@ cards:
     q: "An Amazon Macie discovery job should inspect proprietary identifiers without using any managed data identifiers. Which configuration fits?"
     a: "Select no managed data identifiers and specify the custom data identifiers for the job. Other selection modes use all managed identifiers or include or exclude selected ones."
     facts: [job-identifier-selection, custom-identifiers]
-  - id: macie-017
-    q: "An S3 bucket policy is changed after Amazon Macie is enabled to allow anonymous access. Which Macie finding identifies this change?"
-    a: "S3BucketPublic, a policy finding for an ACL or bucket policy change granting anonymous access or access to all authenticated IAM identities."
-    facts: [bucket-public-change, finding-types]
-  - id: macie-018
-    q: "An S3 bucket policy starts sharing data with an account outside the Amazon Macie organization. Which Macie finding should responders investigate?"
-    a: "S3BucketSharedExternally, the policy finding for a change that shares the bucket outside the Macie organization."
-    facts: [bucket-external-sharing, finding-types]
   - id: macie-019
     q: "Amazon Macie reports S3BlockPublicAccessDisabled after an S3 bucket configuration change. Does that alone prove the bucket is publicly accessible?"
     a: "No. All bucket-level Block Public Access settings were disabled, but account-level settings and other access policies still determine public access."
@@ -143,10 +126,6 @@ cards:
     q: "Amazon Macie detects both credentials and personal information in one S3 object. Which sensitive data finding type covers the combination?"
     a: "SensitiveData:S3Object/Multiple. Other types distinguish credentials, financial information, personal information, and custom identifier matches."
     facts: [sensitive-finding-categories]
-  - id: macie-022
-    q: "An Amazon Macie suppression rule matches a finding. Where can investigators review it, and for how long?"
-    a: "Review archived findings. Suppression archives the finding automatically, and it remains available for up to 90 days."
-    facts: [suppressed-findings]
   - id: macie-023
     q: "Amazon Macie reports S3BucketEncryptionDisabled for an S3 bucket. Are new uploads stored without server-side encryption?"
     a: "No. The bucket reverted to baseline SSE-S3 encryption, so new objects remain encrypted with an S3 managed key."
@@ -163,12 +142,10 @@ Amazon Macie discovers sensitive content in S3 general purpose buckets and monit
 3. Select managed data identifiers, the built-in detection criteria, or custom identifiers for proprietary patterns. Jobs can use all managed identifiers, an inclusion or exclusion list, or none when using custom criteria. A regular expression is a text pattern; optional nearby keywords refine a custom match.
 4. Add allow lists for text or patterns that should be ignored. Review sensitive data findings and discovery results, including analysis errors and objects with no detection. Store discovery results in an S3 repository encrypted with an AWS KMS key for long-term retention and Athena queries.
 
-Sensitive data findings distinguish credentials, financial information, personal information and custom identifier matches. A Multiple finding covers combinations of these categories. Suppression rules archive matching findings automatically; investigators can still review them for up to 90 days.
+Sensitive data findings distinguish credentials, financial information, personal information and custom identifier matches. A Multiple finding covers combinations of these categories.
 
 | Policy finding | Change reported |
 |---|---|
-| S3BucketPublic | ACL or policy grants anonymous access or access to all authenticated IAM identities |
-| S3BucketSharedExternally | ACL or policy shares the bucket outside the Macie organization |
 | S3BlockPublicAccessDisabled | All bucket-level Block Public Access settings disabled; other access controls still apply |
 | S3BucketEncryptionDisabled | Default encryption reset to baseline SSE-S3; new objects remain encrypted |
 
@@ -192,7 +169,6 @@ Sensitive data findings distinguish credentials, financial information, personal
 - Jobs run once, daily, weekly, or monthly.
 - After the initial run, periodic jobs examine newly created or changed objects.
 - Allow lists suppress matching text even when a data identifier matches it.
-- Suppression rules archive findings; suppressed findings remain reviewable for up to 90 days.
 - S3BucketEncryptionDisabled means a reset to SSE-S3, not unencrypted new uploads.
 - Macie skips objects with unsupported storage classes (such as S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive) or unsupported file formats and missing filename extensions.
 

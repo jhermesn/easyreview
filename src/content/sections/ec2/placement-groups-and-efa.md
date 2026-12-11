@@ -70,9 +70,14 @@ cards:
     a: OS bypass lets applications communicate with the EFA device without passing through the operating system kernel.
     facts: [efa-os-bypass]
   - id: ec2-133
-    q: On Windows EC2 instances, which applications can use the EFA device of an EFA with ENA interface?
-    a: AWS Cloud Digital Interface SDK applications. Other applications use its ENA capability.
-    facts: [efa-windows-cdi]
+    q: Can a team launch EC2 Dedicated Hosts inside a placement group?
+    a: No. Dedicated Hosts cannot be launched in placement groups.
+    trap: true
+    facts: [no-dedicated-hosts]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ec2-133]
 ---
 Placement groups tell EC2 how to place instances on hardware: close together for speed, apart for resilience.
 

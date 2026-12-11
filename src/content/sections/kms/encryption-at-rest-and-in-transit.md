@@ -32,9 +32,9 @@ facts:
     source: https://docs.aws.amazon.com/launchwizard/latest/userguide/launch-wizard-security.html
 cards:
   - id: kms-050
-    q: Can AWS Launch Wizard for SAP use a customer managed KMS key to encrypt EBS volumes?
-    a: Yes. Launch Wizard for SAP supports customer managed KMS keys for EBS encryption.
-    facts: [launch-wizard-sap]
+    q: "How does AWS PrivateLink help protect data in transit between a VPC and AWS services?"
+    a: "It keeps traffic on the Amazon backbone network instead of sending it over the public internet."
+    facts: [privatelink]
   - id: kms-038
     q: How does AWS encryption at rest differ from encryption in transit?
     a: "- At rest: protects stored data, such as in Amazon S3, Amazon EBS or a database\n- In transit: protects data moving between systems, usually with TLS"
@@ -55,6 +55,10 @@ cards:
     q: "Which AWS service creates and controls encryption keys that can protect an Amazon RDS database?"
     a: "AWS Key Management Service (AWS KMS) creates and controls keys and integrates with Amazon RDS encryption."
     facts: [kms, kms-integration]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [kms-050]
 ---
 Encryption protects data in two states. Data at rest sits in storage; data in transit moves between systems. AWS services offer encryption for both, and the customer decides how to use it. Data at rest · Data in transit
 

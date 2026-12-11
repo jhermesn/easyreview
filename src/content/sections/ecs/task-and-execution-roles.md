@@ -173,12 +173,10 @@ cards:
       - ecs-roles-registry
       - ecs-roles-registry-kms
   - id: ecs-062
-    q: An ECS team wants to restrict task-role trust against confused deputy access to its account.
-      Can aws:SourceArn be restricted to one ECS cluster?
-    a: No. Use aws:SourceAccount or a wildcard ECS aws:SourceArn; a specific cluster is not supported.
-    trap: true
+    q: A security team wants to prevent containers on the same host from accessing each other's IAM task credentials or EC2 instance metadata. Which ECS launch type provides task-level credential isolation by default?
+    a: "AWS Fargate.\nFargate isolates each task, whereas on EC2 containers on the same host can potentially access other task credentials and instance metadata."
     facts:
-      - ecs-roles-trust-scope
+      - ecs-roles-isolation
   - id: ecs-063
     q: "An application running in an Amazon ECS task needs AWS API permissions. Which role should carry them?"
     a: "Use the task IAM role. It supplies temporary AWS credentials to application code in the task."
@@ -204,10 +202,10 @@ cards:
       - ecs-roles-instance
       - ecs-roles-instance-trust
   - id: ecs-071
-    q: ECS tasks on EC2 with the awslogs driver send no logs, and the task has no execution role. Which role needs logs:PutLogEvents?
-    a: The container instance role (or the task execution role, if one is assigned). The task role is for the application's own calls.
+    q: An ECS task running on EC2 has a task IAM role without S3 permissions, while the EC2 container instance role has S3 access. Can the application's AWS SDK calls use the EC2 instance role to read S3?
+    a: "No. SDK calls using a task role do not inherit permissions from the EC2 container instance role.\nAdd the required S3 permissions to the task IAM role."
     trap: true
-    facts: [awslogs-role]
+    facts: [ecs-roles-no-inherit, ecs-roles-task]
   - id: ecs-079
     q: Who can access a Secrets Manager value injected into an Amazon ECS container environment variable?
     a: Applications in the container, container logs and debugging tools can access the environment variable.
@@ -216,6 +214,10 @@ cards:
     q: "An Amazon ECS service injects a Systems Manager Parameter Store value into container environment variables. How should it pick up an updated parameter?"
     a: "Force a new service deployment or launch replacement tasks. Running containers keep the value injected when they started."
     facts: [ecs-roles-parameter-refresh]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ecs-062, ecs-071]
 ---
 
 ECS separates application permissions from the permissions needed to start a task. An IAM role is an assumable identity with permissions and temporary credentials; its trust policy defines who may assume it.

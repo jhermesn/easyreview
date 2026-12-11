@@ -24,18 +24,6 @@ facts:
   - id: vm-export
     text: "VM Import/Export can export most EC2 instances as VMs for Citrix Xen, Microsoft Hyper-V or VMware vSphere, storing the image in S3; instances with Windows, SQL Server or AWS Marketplace software cannot be exported."
     source: https://docs.aws.amazon.com/vm-import/latest/userguide/vmexport-limits.html#vmexport-limits
-  - id: migration-factory
-    text: Cloud Migration Factory on AWS coordinates and automates tasks in large-scale migrations.
-    source: https://docs.aws.amazon.com/solutions/cloud-migration-factory-on-aws/
-  - id: transform
-    text: AWS Transform provides tools for modernization and migration across workloads.
-    source: https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html
-  - id: app2container
-    text: AWS App2Container helps move existing applications into containers managed by services including Amazon ECS and Amazon EKS.
-    source: https://docs.aws.amazon.com/app2container/latest/UserGuide/what-is-a2c.html
-  - id: app2container-availability
-    text: AWS App2Container closed to new customers on November 7, 2025.
-    source: https://docs.aws.amazon.com/app2container/latest/UserGuide/what-is-a2c.html
   - id: datasync
     text: AWS DataSync moves file and object data into AWS storage services, out of them and between them.
     source: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
@@ -58,18 +46,6 @@ cards:
     q: Which AWS service collected configuration, usage and network connection data about on-premises servers to plan a migration?
     a: AWS Application Discovery Service. It closed to new customers on November 7, 2025; AWS Transform offers similar capabilities.
     facts: [ads, ads-closed]
-  - id: cloud-adoption-036
-    q: Which AWS solution coordinates and automates tasks across a large migration?
-    a: Cloud Migration Factory on AWS.
-    facts: [migration-factory]
-  - id: cloud-adoption-037
-    q: Which AWS service provides tools to modernize and migrate workloads?
-    a: AWS Transform.
-    facts: [transform]
-  - id: cloud-adoption-038
-    q: Which AWS tool helps move existing applications into containers for Amazon ECS or Amazon EKS?
-    a: AWS App2Container. It closed to new customers on November 7, 2025.
-    facts: [app2container, app2container-availability]
   - id: cloud-adoption-039
     q: Which AWS service transfers files or objects between storage systems and AWS storage services?
     a: AWS DataSync.
@@ -79,15 +55,19 @@ cards:
     a: Yes. The agent supports EC2 instances and supported on-premises servers.
     facts: [discovery-agent-ec2]
   - id: cloud-adoption-041
-    q: Which image formats can VM Import/Export use when exporting an image?
-    a: VHD, VMDK and raw.
-    facts: [vm-export-formats]
+    q: Which AWS capability exports Amazon EC2 instances as VM images for on-premises virtualization platforms?
+    a: VM Import/Export, which stores the exported VM image in Amazon S3.
+    facts: [vm-export]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cloud-adoption-041]
 ---
 AWS migration services help discover on-premises servers and move them to AWS. Some were renamed or closed to new customers, so exam questions may use older names.
 
 ### How it works
 
-1. **Discovery:** AWS Application Discovery Service collects server configuration, usage and network connections, so servers can be grouped into applications.
+1. **Discovery:** AWS Application Discovery Service collects server configuration, usage and network connections to plan migrations.
 2. **Move servers:** AWS Application Migration Service replicates servers continuously and launches them on AWS with short cutovers.
 
 | Service | Stage | Status (November 2026) |
@@ -97,14 +77,12 @@ AWS migration services help discover on-premises servers and move them to AWS. S
 
 AWS Transform provides similar capabilities to Application Discovery Service.
 
-Cloud Migration Factory coordinates large migrations. AWS Transform provides modernization and migration tools. AWS App2Container moves existing applications into containers and closed to new customers on November 7, 2025. AWS DataSync transfers file or object data between storage systems. The Discovery Agent supports EC2 and on-premises servers. VM Import/Export supports VHD, VMDK and raw image exports.
+AWS DataSync transfers file or object data between storage systems. The Discovery Agent supports EC2 and supported on-premises servers. VM Import/Export supports VHD, VMDK and raw image exports.
 
 ### Exam cues
 
 - If the question says lift and shift servers with minimal downtime, think AWS Application Migration Service.
 - If the question says discover on-premises servers and their dependencies, think AWS Application Discovery Service.
-- If the question says coordinate a large migration, think Cloud Migration Factory, because it automates migration tasks.
-- If the question says move an existing application into containers, think AWS App2Container, because it prepares applications for container services.
 - If the question says transfer files or objects between storage systems, think AWS DataSync, because it moves file and object data into, out of and between AWS storage services.
 
 ### Remember
@@ -112,4 +90,4 @@ Cloud Migration Factory coordinates large migrations. AWS Transform provides mod
 - Application Migration Service cutovers typically take minutes.
 - Application Discovery Service stopped accepting new customers on November 7, 2025.
 
-> **Trap:** AWS DMS moves databases, not servers. A question about migrating whole servers points to AWS Application Migration Service.
+> **Trap:** Application Discovery Service closed to new customers on November 7, 2025. AWS Transform provides similar capabilities.

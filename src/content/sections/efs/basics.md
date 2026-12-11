@@ -49,13 +49,11 @@ cards:
     a: "Amazon EFS, a shared, elastic file system."
     facts: [shared-files]
   - id: efs-012
-    q: What are the documented EFS lifecycle transition defaults for IA and Archive?
-    a: After 30 days without access in Standard for IA, and after 90 days for Archive. Archive requires
-      Elastic throughput.
+    q: Does a team need to pre-provision storage capacity before storing files in Amazon EFS?
+    a: No. Amazon EFS is serverless and fully elastic, growing automatically to petabytes as files are added.
+    trap: true
     facts:
-      - lifecycle-ia
-      - lifecycle-archive
-      - archive-requires-elastic
+      - shared-files
   - id: efs-001
     q: Which AWS service gives Linux clients shared POSIX file storage across AZs, and what network
       access does it need?
@@ -76,9 +74,13 @@ cards:
     a: "Connect to its VPC through AWS Direct Connect or Site-to-Site VPN."
     facts: [on-premises]
   - id: efs-029
-    q: "What is the longest selectable EFS lifecycle interval for moving files from Standard to IA or Archive?"
-    a: "365 days since the files were last accessed in Standard."
-    facts: [lifecycle-maximum]
+    q: "What happens to a Regional Amazon EFS file system if one Availability Zone becomes unavailable?"
+    a: "It remains available because Regional EFS stores data redundantly across multiple Availability Zones in the Region."
+    facts: [regional-placement]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [efs-012, efs-029]
 ---
 Amazon Elastic File System (Amazon EFS) is a shared file system that grows and shrinks with the files stored in it.
 

@@ -143,9 +143,10 @@ cards:
     trap: true
     facts: [sp-hourly, cr-billing]
   - id: ec2-127
-    q: Can a customer purchase new EC2 Scheduled Instances?
-    a: No. Scheduled Instances are no longer available for purchase.
-    facts: [scheduled-unavailable]
+    q: Does an Amazon EC2 Dedicated Instance provide the same physical host visibility and per-core licensing support as a Dedicated Host?
+    a: No. Dedicated Instances run on single-tenant hardware, but only Dedicated Hosts give host-level visibility, placement control and per-core software licensing.
+    trap: true
+    facts: [dedicated-instance, dedicated-host]
   - id: ec2-128
     q: How do EC2 Spot Instance prices change as spare capacity supply and demand change?
     a: They adjust gradually with long-term trends in supply and demand.
@@ -155,6 +156,10 @@ cards:
     a: No. The request can fail if EC2 lacks sufficient capacity.
     trap: true
     facts: [capacity-request-failure]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ec2-127]
 ---
 Amazon EC2 charges the same instance in different ways depending on how much you commit and how much interruption you accept. Choosing well can cut compute costs sharply.
 

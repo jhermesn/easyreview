@@ -56,24 +56,9 @@ facts:
   - id: service-encryption-key
     text: "For data encryption through an AWS service integrated with KMS, select a symmetric encryption KMS key; those integrations do not support asymmetric KMS keys."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html#symmetric-asymmetric
-  - id: cache-security-thresholds
-    text: "The AWS Encryption SDK caching cryptographic materials manager requires a maximum cache-entry age and also enforces message-count and byte-count limits, which use defaults unless configured."
-    source: https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/thresholds.html
-  - id: decrypt-key-identification
-    text: "For symmetric ciphertext created by KMS, Decrypt can recover the key identifier from ciphertext metadata, but specifying the intended key is recommended and kms:Decrypt authorization is still required."
-    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html#KMS-Decrypt-request-KeyId
   - id: data-key-caching
     text: "The AWS Encryption SDK normally creates a new data key for each encryption operation. Optional data key caching reuses keys to reduce KMS requests, latency, and cost; use it only when the benefit justifies the security cost of reuse."
     source: https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/data-key-caching.html
-  - id: public-key-download
-    text: "Downloading an asymmetric KMS public key through GetPublicKey requires kms:GetPublicKey permission; the downloaded key can be shared for compatible operations outside KMS."
-    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html
-  - id: ecc-key-agreement
-    text: "A NIST elliptic-curve KMS key pair configured for KEY_AGREEMENT can derive a shared secret using the peer public key; ECC is not limited to digital signatures."
-    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_DeriveSharedSecret.html
-  - id: key-type-and-usage
-    text: "KeySpec selects KMS key material and KeyUsage selects its allowed purpose; both are fixed at creation, so an RSA key serves encryption/decryption or signing/verification, not both."
-    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_CreateKey.html#KMS-CreateKey-request-KeyUsage
   - id: signature-verification
     text: "A KMS asymmetric digital signature uses the private key; the matching public key and signing algorithm let a verifier check message integrity and authenticity in KMS or outside it."
     source: https://docs.aws.amazon.com/kms/latest/APIReference/API_Verify.html
@@ -228,32 +213,10 @@ cards:
     q: "An application stores data in an AWS service integrated with AWS KMS for encryption at rest. Should it choose a symmetric or asymmetric KMS key?"
     a: "A symmetric encryption KMS key. AWS service integrations for data encryption do not support asymmetric KMS keys."
     facts: [service-encryption-key]
-  - id: kms-064
-    q: "An application uses AWS Encryption SDK data key caching to reduce AWS KMS requests. Which controls limit reuse of a cached key?"
-    a: "Set a maximum cache-entry age, and configure message-count and byte-count limits as needed. Age is required; the other thresholds have defaults."
-    facts: [cache-security-thresholds]
-  - id: kms-065
-    q: "An application omits KeyId when calling AWS KMS Decrypt on KMS-produced symmetric ciphertext. Can decryption work without identifying the key in the request?"
-    a: "Yes, with kms:Decrypt permission. KMS can identify the key from the ciphertext metadata, though supplying the intended key is recommended."
-    trap: true
-    facts: [decrypt-key-identification]
   - id: kms-066
     q: "An AWS Encryption SDK application is limited by frequent AWS KMS data-key requests. Which optional design can reduce those calls, and what security tradeoff does it introduce?"
     a: "Data key caching. It can reduce KMS calls, latency, and cost, but reuses data keys, so bound reuse with cache security thresholds."
     facts: [data-key-caching]
-  - id: kms-067
-    q: "A build system must download an asymmetric AWS KMS public key to distribute to external verifiers. Which KMS permission does the downloader need?"
-    a: "`kms:GetPublicKey`. Once downloaded, the public key can be shared for compatible verification outside KMS."
-    facts: [public-key-download]
-  - id: kms-068
-    q: "An application needs AWS KMS to derive a shared secret with a peer using a NIST elliptic-curve key pair. Which key usage should it select?"
-    a: "`KEY_AGREEMENT`. DeriveSharedSecret combines the KMS private key with the peer public key."
-    facts: [ecc-key-agreement]
-  - id: kms-069
-    q: "An application needs an RSA AWS KMS key for encryption and another for digital signatures. Can it reuse one key by changing KeyUsage after creation?"
-    a: "No. Choose separate RSA keys with ENCRYPT_DECRYPT and SIGN_VERIFY. KeyUsage fixes the purpose, while KeySpec fixes the material type; neither can be changed."
-    trap: true
-    facts: [key-type-and-usage]
   - id: kms-070
     q: "A software distributor signs releases with an asymmetric AWS KMS key. How can customers check authenticity and detect modified releases without calling KMS?"
     a: "Verify the signature with the downloaded public key and matching signing algorithm. KMS signs with the private key; public-key verification checks authenticity and integrity."
@@ -268,10 +231,6 @@ cards:
     a: "No. The SDK supports other wrapping keys, including raw AES-GCM and RSA keys. The application must protect and manage those keys."
     trap: true
     facts: [sdk-wrapping-keys]
-  - id: kms-089
-    q: "An application uses the AWS Encryption SDK without data key caching. Does each encryption operation reuse the previous data key?"
-    a: "No. The SDK generates a new data key for each encryption operation by default. Caching is an optional choice that permits reuse."
-    facts: [data-key-caching]
 ---
 Envelope encryption protects data with a data key and protects that data key with a KMS key. A data key is a symmetric key, one secret used for both encryption and decryption. The file stays in the application; KMS protects the smaller key.
 
@@ -285,13 +244,11 @@ Envelope encryption protects data with a data key and protects that data key wit
 
 Encryption context is optional non-secret key-value information authenticated with symmetric-key ciphertext. It binds meaning to the encrypted value: changing or omitting the original context prevents decryption. Context can also limit access in policies and grants. It appears in plaintext in CloudTrail, so keep secrets out of it.
 
-Choose a symmetric KMS key for data encryption through integrated AWS services. For asymmetric keys, choose the key type and usage at creation: `KeySpec` selects the material, and `KeyUsage` fixes the purpose. An RSA key handles encryption/decryption or signing/verification. A NIST elliptic-curve key configured for `KEY_AGREEMENT` can derive a shared secret with a peer.
+Choose a symmetric KMS key for data encryption through integrated AWS services, because those integrations do not support asymmetric KMS keys.
 
-For signatures, KMS uses the private signing key. A verifier checks authenticity and integrity with the matching public key and signing algorithm, either in KMS or externally. Downloading the public key requires `kms:GetPublicKey`; recipients can then use the shared public key outside KMS.
+For signatures, KMS uses the private signing key. A verifier checks authenticity and integrity with the matching public key and signing algorithm, either in KMS or externally.
 
-For symmetric ciphertext created by KMS, `Decrypt` can identify the key from ciphertext metadata. Providing the intended key is recommended, and the caller still needs `kms:Decrypt` permission.
-
-The AWS Encryption SDK supports client-side envelope encryption with KMS wrapping keys or other supported keys, including raw AES-GCM and RSA keys. A wrapping key protects a data key. By default, the SDK generates a new data key for each encryption operation. Optional data key caching reduces KMS calls, latency, and cost by reusing keys. Its caching cryptographic materials manager requires a maximum cache-entry age and enforces message-count and byte-count limits; the latter use defaults unless configured. Use caching only when its benefits justify key reuse.
+The AWS Encryption SDK supports client-side envelope encryption with KMS wrapping keys or other supported keys, including raw AES-GCM and RSA keys. A wrapping key protects a data key. By default, the SDK generates a new data key for each encryption operation. Optional data key caching reduces KMS calls, latency, and cost by reusing keys. Use caching only when its benefits justify the security cost of key reuse.
 
 Applicable symmetric cryptographic operations share a request quota across keys in each account and Region. Creating more keys in the same account and Region does not provide separate quotas; reduce calls or request a quota increase.
 

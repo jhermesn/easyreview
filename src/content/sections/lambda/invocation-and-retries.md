@@ -81,9 +81,6 @@ facts:
   - id: function-url-cors
     text: "Lambda function URL CORS settings specify which browser origins, methods, and request headers may access the endpoint."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html#urls-cors
-  - id: function-url-qualifiers
-    text: "A Lambda function URL can target an alias or the unpublished $LATEST version, but cannot be attached directly to a numbered published version."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html
   - id: function-url-public-network
     text: "Lambda function URLs require a public internet access path and do not support AWS PrivateLink."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html
@@ -225,11 +222,6 @@ cards:
     q: "A browser application on another domain calls an AWS Lambda function URL using a custom request header. Which endpoint settings control the permitted origin and header?"
     a: "Configure the function URL's CORS `AllowOrigins` and `AllowHeaders` settings, along with the required methods."
     facts: [function-url-cors]
-  - id: lambda-092
-    q: "A team wants an AWS Lambda function URL to serve a published release. Should it attach the URL directly to the numbered function version?"
-    a: "Attach the URL to an alias pointing to the published version. URLs can target an alias or `$LATEST`, but not a numbered version directly."
-    trap: true
-    facts: [function-url-qualifiers]
   - id: lambda-093
     q: "An application must call AWS Lambda through a private network endpoint with no public internet path. Can it use a Lambda function URL?"
     a: "No. Function URLs are public internet endpoints and do not support AWS PrivateLink."
@@ -254,7 +246,7 @@ Lambda runs function code in response to invocations, meaning requests to execut
 4. An event source mapping, a Lambda resource that reads a queue or stream, follows its source-specific retry rules. For SQS, configure visibility timeout and the source queue's redrive policy, which moves repeatedly received messages to a failure queue.
 5. Set timeout, memory, and temporary storage for the work. More memory also provides more CPU capacity. Each environment has its own encrypted `/tmp` scratch directory.
 6. For long-running workflows, a Lambda durable function uses checkpoints, saved progress for operations, and replay. Replay reuses completed checkpoint results; waits suspend execution without compute charges.
-7. A function URL exposes a public internet endpoint for an alias or `$LATEST`. It does not support PrivateLink. For browser calls from another domain, configure cross-origin resource sharing (CORS) with the permitted origins, methods, and headers. Reserved concurrency caps simultaneous function executions through the URL; excess requests receive HTTP 429.
+7. A function URL exposes a public internet endpoint. It does not support PrivateLink. For browser calls from another domain, configure cross-origin resource sharing (CORS) with the permitted origins, methods, and headers. Reserved concurrency caps simultaneous function executions through the URL; excess requests receive HTTP 429.
 
 | Invocation path | Result delivery | Function-error retry owner |
 |---|---|---|
@@ -274,14 +266,12 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 
 ### Remember
 
-- Function URLs attach to an alias or `$LATEST`, not directly to a numbered version.
 - Function URL concurrency limits use the function's reserved concurrency.
 - Function-error retries: 2 by default, configurable from 0 to 2.
 - Timeout: 3 seconds by default, normally 1 through 1,800 seconds (900 until November 2026). Lambda Managed Instances permit up to 5,400 seconds for asynchronous and event source mapping invocations except Amazon MQ and Amazon DocumentDB.
 - Memory: 128 MB by default, 128 through 10,240 MB in 1-MB steps. At 1,769 MB, CPU capacity equals one virtual CPU (vCPU).
 - Temporary storage: 512 through 10,240 MB in 1-MB steps, per environment.
 - Durable executions can last up to one year. In November 2026 the default running-execution quota rose from one million to five million per account, with twice that new quota in N. Virginia, Oregon, and Ireland.
-- Lambda: no servers to manage, pay for what you use; S3 and DynamoDB events can trigger it.
 - Lambda pricing: requests plus duration (GB-seconds); free tier 1 million requests and 400,000 GB-seconds a month.
 - Lambda Managed Instances: EC2 capacity from a capacity provider, EC2 pricing options, several invocations per environment.
 

@@ -55,9 +55,14 @@ cards:
     a: "A Direct Connect Partner can extend the company network to the location."
     facts: [partner-extension]
   - id: direct-connect-021
-    q: "AWS has approved a new AWS Direct Connect dedicated connection. Which document must the network provider use to order a cross connect at that Direct Connect location?"
-    a: "The LOA-CFA (Letter of Authorization and Connecting Facility Assignment)."
-    facts: [loa-cross-connect]
+    q: "Can a link aggregation group (LAG) combine AWS Direct Connect connections across two different Direct Connect locations?"
+    a: "No. A LAG uses LACP to combine multiple Direct Connect connections at one location into a single logical connection."
+    trap: true
+    facts: [lag]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [direct-connect-021]
 ---
 Direct Connect choices come down to speed, who provisions the link, and how far it reaches.
 

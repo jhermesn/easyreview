@@ -59,9 +59,6 @@ facts:
   - id: api-cloudfront-headers
     text: "AWS recommends placing a Regional API Gateway endpoint behind a customer-managed CloudFront distribution and forwarding all headers when API responses are dynamic and should not be cached."
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/protecting-api-endpoints-bp4.html
-  - id: alb-untracked-sg
-    text: "Configuring matching inbound and outbound ALB security group rules makes eligible flows untracked so a DDoS flood does not exhaust connection tracking capacity."
-    source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/elastic-load-balancing-bp6.html
   - id: dns-reflection
     text: "In a DNS reflection attack, a forged UDP source address directs DNS replies to the victim; replies larger than the requests amplify the traffic arriving at the victim."
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/udp-reflection-attacks.html
@@ -71,12 +68,6 @@ facts:
   - id: included-waf-fees
     text: "Shield Advanced includes standard AWS WAF web ACL, rule and request fees for protected resources up to 50 billion requests per month with the default 1,500 WCU allowance; extra WAF features and excess usage are charged separately."
     source: https://aws.amazon.com/shield/pricing/#Pricing_details
-  - id: attack-volume-metrics
-    text: "Shield Advanced CloudWatch metrics DDoSAttackBitsPerSecond and DDoSAttackPacketsPerSecond apply to layer 3 and 4 events; DDoSAttackRequestsPerSecond is reported for the most significant layer 7 events."
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/shield-metrics.html#ddos-metrics-detection
-  - id: syn-final-ack
-    text: "After replying to a TCP SYN with SYN-ACK, the server waits for the client's final ACK. A SYN flood leaves these handshakes unfinished and consumes connection resources."
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/types-of-ddos-attacks.html
 cards:
   - id: shield-001
     q: How do AWS Shield Standard and Shield Advanced differ?
@@ -136,10 +127,6 @@ cards:
     q: "How should a team protect a dynamic Regional API Gateway endpoint with CloudFront for DDoS resilience without caching API responses?"
     a: "Place the Regional API endpoint behind a customer-managed CloudFront distribution and forward all headers so CloudFront bypasses caching."
     facts: [api-cloudfront-headers]
-  - id: shield-020
-    q: "How can Application Load Balancer security group rules prevent connection-tracking exhaustion during a DDoS flood?"
-    a: "Configure matching inbound and outbound rules so eligible flows are untracked and do not consume connection-tracking table capacity."
-    facts: [alb-untracked-sg]
   - id: shield-021
     q: "An application protected by AWS Shield receives large DNS responses even though it sent no DNS requests. Which DDoS mechanism explains this?"
     a: "DNS reflection with amplification. The attacker puts the victim address in UDP requests so DNS servers send larger replies to the victim."
@@ -160,14 +147,6 @@ cards:
     q: "A company using AWS Shield Advanced assumes all AWS WAF features are free on its protected resources. Is that correct?"
     a: "No. Standard web ACL, rule and request fees are included within the covered usage allowance. Features such as Bot Control and usage beyond the allowance incur extra charges."
     facts: [included-waf-fees]
-  - id: shield-026
-    q: "An AWS Shield Advanced team needs CloudWatch visibility into infrastructure attack volume and major web request floods. Which metrics apply?"
-    a: "Use `DDoSAttackBitsPerSecond` and `DDoSAttackPacketsPerSecond` for layer 3 and 4 events. `DDoSAttackRequestsPerSecond` covers the most significant layer 7 events."
-    facts: [attack-volume-metrics]
-  - id: shield-027
-    q: "During a TCP SYN flood, a server has sent SYN-ACK. Which missing handshake message leaves the connection half open?"
-    a: "The client's final ACK. Incomplete handshakes consume connection resources."
-    facts: [syn-final-ack]
 diagrams: []
 revised:
   - date: 2026-12-10
@@ -187,7 +166,7 @@ AWS Shield helps keep applications available during a distributed denial of serv
 1. Shield Standard protects against common network and transport attacks. These target network capacity or connections at layers 3 and 4. Web request floods target the application at layer 7.
 2. Subscribe to Advanced and select resources to protect, or apply a Firewall Manager policy. A subscription alone does not enroll resources.
 3. For application protection, use a WAF web access control list (web ACL), which is a collection of request filtering rules. Automatic application layer mitigation can count or block attack requests.
-4. Use Advanced reports and CloudWatch metrics such as `DDoSDetected` to examine events and trigger alarms. Protection groups let Shield consider several protected resources together. For DDoS-resilient architectures, place Regional API endpoints behind a customer-managed CloudFront distribution forwarding all headers for dynamic content, and use matching ALB security group rules so eligible flows remain untracked.
+4. Use Advanced reports and CloudWatch metrics such as `DDoSDetected` to examine events and trigger alarms. Protection groups let Shield consider several protected resources together. For DDoS-resilient architectures, place Regional API endpoints behind a customer-managed CloudFront distribution forwarding all headers for dynamic content.
 
 | Resource | Advanced protection target |
 |---|---|
@@ -197,7 +176,7 @@ AWS Shield helps keep applications available during a distributed denial of serv
 
 DNS reflection uses forged UDP source addresses to send amplified replies to a victim. SYN floods hold connection attempts half open. Application floods send valid-looking requests at a rate that denies service. Multiple compromised senders mean blocking one address can leave the flood running.
 
-Protection-group criteria can include newly protected matching resources automatically; resource protection must already be configured. In CloudWatch, `DDoSAttackBitsPerSecond` and `DDoSAttackPacketsPerSecond` describe layer 3 and 4 events. `DDoSAttackRequestsPerSecond` is reported for the most significant layer 7 events.
+Protection-group criteria can include newly protected matching resources automatically; resource protection must already be configured.
 
 Shield Advanced includes standard WAF charges on protected resources within the covered allowance of 50 billion requests per month and default 1,500 WCU limits. Additional features and excess usage are billed separately.
 
@@ -207,7 +186,6 @@ Shield Advanced includes standard WAF charges on protected resources within the 
 - If the question says DDoS-related scaling charges, think Advanced cost protection eligibility, because credits depend on protection and required controls being in place before the attack.
 - If the question says alarm when Shield Advanced detects an attack, think the `DDoSDetected` CloudWatch metric, because it turns nonzero when Shield detects a possible DDoS event.
 - If the question says protect a dynamic Regional API behind CloudFront, think forwarding all headers on a customer-managed CloudFront distribution, because it skips caching while keeping edge DDoS protection.
-- If the question says an ALB exhausts connection tracking under a DDoS flood, think untracked security group rules, because matching inbound and outbound rules avoid tracking eligible flows.
 
 ### Remember
 

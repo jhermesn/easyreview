@@ -35,9 +35,9 @@ facts:
     source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#detective-related-services
 cards:
   - id: detective-001
-    q: Which optional Amazon Detective source package ingests Security Hub CSPM findings?
-    a: The AWS security findings package.
-    facts: [security-findings]
+    q: A security analyst sees a GuardDuty threat finding in GuardDuty or Security Hub CSPM and wants to investigate its root cause over time. Which service should they pivot to?
+    a: Amazon Detective. It uses event data and machine learning to build an interactive behavior graph for investigating findings and suspicious activity.
+    facts: [purpose, graph, pivot, guardduty]
   - id: detective-003
     q: A security team needs to investigate related findings and affected resources together. What Amazon Detective feature helps?
     a: Finding groups. They bring related findings and entities together for investigation.
@@ -76,6 +76,9 @@ diagrams:
 revised:
   - date: 2026-11-23
     note: The card now covers the optional AWS security findings source package.
+    cards: [detective-001]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [detective-001]
 ---
 

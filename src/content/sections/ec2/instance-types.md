@@ -30,9 +30,6 @@ facts:
   - id: mac-instances
     text: "EC2 Mac instances run macOS on Apple hardware for building, testing and signing apps for Apple platforms such as iPhone, iPad and Mac; they run only on Dedicated Hosts with a 24-hour minimum allocation."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-mac-instances.html#ec2-mac-instances
-  - id: user-data-root
-    text: On Linux, EC2 user data scripts run as root on the first boot by default; the instance can be configured to run them again on later restarts.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html#user-data-shell-scripts
   - id: stop-loss
     text: Stopping, hibernating or terminating an instance erases its instance store data.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html#instance-store-lifetime
@@ -81,12 +78,6 @@ facts:
   - id: ami-instance-recovery
     text: An AMI created from a customized EC2 instance can launch another instance with those customizations.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html
-  - id: ami-volume-snapshots
-    text: Creating an EBS-backed AMI from an EC2 instance creates snapshots of its root volume and attached EBS volumes.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html
-  - id: default-subnet
-    text: If a Region has a default VPC and no subnet is specified for an EC2 launch, AWS selects a default subnet.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html
 cards:
   - id: ec2-030
     q: A company runs a web server that uses CPU, memory and network in roughly equal amounts. Which EC2 instance category fits?
@@ -121,11 +112,6 @@ cards:
     q: "A team needs cloud machines to build and sign its iOS app. Which EC2 option fits?"
     a: "EC2 Mac instances, which run macOS on Apple hardware. They run on Dedicated Hosts, billed per host with a 24-hour minimum."
     facts: [mac-instances]
-  - id: ec2-070
-    q: A user data script on an EC2 instance uses sudo, and an admin expects it to run on every reboot. What is wrong with both assumptions?
-    a: "On Linux, user data runs as root and only on first boot by default. Configure repeated execution if it must run on later restarts."
-    trap: true
-    facts: [user-data-root]
   - id: ec2-001
     q: What happens to EC2 instance store data when its instance stops, hibernates or terminates?
     a: It is erased. Use instance store for temporary data, and copy anything that must survive to persistent storage.
@@ -162,14 +148,6 @@ cards:
     q: How can a team use a customized EC2 instance to prepare a replacement instance?
     a: Create an AMI from the customized instance and launch a replacement from that AMI.
     facts: [ami-instance-recovery]
-  - id: ec2-141
-    q: What happens to attached EBS volumes when EC2 creates an EBS-backed AMI from an instance?
-    a: EC2 creates snapshots of the root and attached EBS volumes.
-    facts: [ami-volume-snapshots]
-  - id: ec2-144
-    q: What subnet can EC2 select when a launch does not specify one and a default VPC exists?
-    a: A default subnet in the Region's default VPC.
-    facts: [default-subnet]
 ---
 An EC2 instance type sets the CPU, memory, storage and networking of a virtual server. Types are grouped into categories by what they're good at, so the first choice is the category that matches the workload.
 
@@ -191,7 +169,6 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 ### Exam cues
 
 - If the question says an EC2 instance needs a persistent public IPv4 address, think an Elastic IP address, because it is optional and can be moved.
-- If the question says launch an EC2 instance without specifying a subnet, think a default subnet when a default VPC exists, because AWS can select one.
 - If the question says launch a replacement with an EC2 instance's customizations, think an AMI created from the instance, because it can launch another instance.
 - If the question says launch the same EC2 image in another Region, think copy the AMI first, because an AMI is regional.
 - If the question says configure an EC2 instance at launch, think user data, because it can run configuration scripts.

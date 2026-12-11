@@ -12,39 +12,12 @@ facts:
   - id: distribution
     text: Balanced best effort and balanced only aim for an even instance distribution across enabled Availability Zones.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-availability-zone-balanced.html
-  - id: az-recovery
-    text: With balanced best effort, if an Availability Zone becomes unavailable, Auto Scaling can launch instances in other enabled zones and rebalance when the zone recovers.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html#AutoScalingBehavior.Rebalancing
-  - id: rebalancing-order
-    text: Availability Zone rebalancing launches replacement instances before terminating existing instances.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html#AutoScalingBehavior.InstanceUsage
   - id: rebalancing-headroom
     text: By default, Availability Zone rebalancing can temporarily exceed maximum capacity by 10 percent or one instance, whichever is greater; an instance maintenance policy can control replacement thresholds.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html#AutoScalingBehavior.InstanceUsage
   - id: load-balancer
     text: A load balancer distributes application traffic among instances in an Auto Scaling group.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html#auto-scaling-benefits
-  - id: termination-zone
-    text: For scale-in under balanced distribution, Auto Scaling prioritizes Availability Zone balance before applying termination policies to eligible instances.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#ec2-auto-scaling-termination-policies
-  - id: termination-default
-    text: For a launch-template group, the default termination policy prioritizes launch configurations, then other launch templates, then the oldest version of the current template.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#default-termination-policy
-  - id: termination-tie
-    text: After configuration criteria, the default termination policy chooses instances closest to the next billing hour and breaks remaining ties randomly.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#default-termination-policy
-  - id: termination-options
-    text: OldestInstance prioritizes the oldest eligible instance for termination.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#predefined-termination-policies
-  - id: termination-newest
-    text: NewestInstance prioritizes the newest eligible instance for termination.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#predefined-termination-policies
-  - id: termination-allocation
-    text: AllocationStrategy prioritizes terminations that align remaining capacity with the configured allocation strategy.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#predefined-termination-policies
-  - id: termination-custom
-    text: A Lambda custom termination policy returns instance IDs ready for termination; its input includes capacity to terminate and suggested instances.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/lambda-custom-termination-policy.html#lambda-custom-termination-policy
   - id: termination-unhealthy
     text: Instances marked unhealthy bypass termination policy evaluation.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#ec2-auto-scaling-termination-policies
@@ -54,30 +27,13 @@ facts:
   - id: security-group
     text: A security group controls incoming and outgoing network traffic for associated EC2 instances.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html#ec2-security-groups
-  - id: capacity-failure
-    text: An EC2 instance type or Availability Zone capacity shortage can prevent Auto Scaling launches; using more instance types or zones can help.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ts-as-instancelaunchfailure.html#ts-as-instancelaunchfailure
-  - id: az-strategies
-    text: Balanced best effort is the default and tries another healthy zone after a launch failure; balanced only
-      keeps retrying the affected zone to preserve balance.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AvailabilityZoneDistribution.html#API_AvailabilityZoneDistribution_Contents
-  - id: template-requirements
-    text: A launch template for an Auto Scaling group must specify an AMI; instance types can be supplied when
-      creating the group. Multiple instance types and mixed purchase options require a launch template.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html
   - id: template-update
     text: A new launch template applies to new instances; existing instances keep their original configuration
       until replaced, for example by instance refresh.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/update-auto-scaling-group.html#update-auto-scaling-instances
-  - id: termination-oldest-config
-    text: "OldestLaunchConfiguration terminates instances on a noncurrent launch configuration first. OldestLaunchTemplate terminates instances on a noncurrent launch template first, then those on the oldest version of the current template."
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#predefined-termination-policies
   - id: no-fee
     text: EC2 Auto Scaling has no additional fee beyond the EC2 instances, CloudWatch and other resources it uses.
     source: https://aws.amazon.com/ec2/autoscaling/pricing/
-  - id: mixed-scale-in
-    text: In a group with mixed instance purchase options, scale-in first picks whether to terminate Spot or On-Demand capacity to match the allocation, then applies AZ balance and the termination policy.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html
   - id: template-version
     text: "An Auto Scaling group can launch from the default, the latest or a specific version of its launch template when it scales out."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-launch-template.html
@@ -155,74 +111,12 @@ diagrams:
       - The load balancer distributes requests to instances in one zone.
       - Instances in another zone also serve requests.
 cards:
-  - id: ec2-auto-scaling-021
-    q: An Availability Zone used by an EC2 Auto Scaling group with balanced best effort becomes unavailable. How does recovery work, and what can block it?
-    a: It can launch replacements in other enabled zones. When balance is restored, rebalancing launches instances before terminating others. Capacity shortages can still prevent launches; using more instance types or zones can help.
-    trap: true
-    facts:
-      - az-recovery
-      - rebalancing-order
-      - capacity-failure
-  - id: ec2-auto-scaling-030
-    q: An EC2 Auto Scaling group uses OldestInstance, but removes a newer instance in a crowded zone. Why?
-    a: Availability Zone balance takes priority over the termination policy. The policy is applied to eligible candidates after choosing the zone.
-    trap: true
-    facts:
-      - termination-zone
-      - termination-options
-      - termination-newest
-      - termination-allocation
-  - id: ec2-auto-scaling-031
-    q: Which configuration order does the EC2 Auto Scaling default termination policy prefer in a launch-template group?
-    a: Launch configurations, other launch templates, then the oldest version of the current template. Billing-hour proximity and random selection resolve remaining ties.
-    facts:
-      - termination-default
-      - termination-tie
-  - id: ec2-auto-scaling-032
-    q: An EC2 Auto Scaling application must select idle workers for scale-in using application state. Which feature can choose candidates?
-    a: A Lambda custom termination policy. It evaluates the supplied candidates and returns the IDs ready for termination.
-    facts:
-      - termination-custom
-  - id: ec2-auto-scaling-033
-    q: Which EC2 Auto Scaling termination policies prioritize the oldest instance, newest instance or configured allocation strategy?
-    a: OldestInstance, NewestInstance and AllocationStrategy, respectively.
-    facts:
-      - termination-options
-      - termination-newest
-      - termination-allocation
-  - id: ec2-auto-scaling-071
-    q: An EC2 Auto Scaling group must keep Availability Zones balanced even if launches fail in one zone. Which
-      distribution strategy should it use?
-    a: Balanced only. It retries the affected zone; the default balanced best effort can launch in another healthy
-      zone.
-    facts:
-      - az-strategies
-  - id: ec2-auto-scaling-073
-    q: An EC2 Auto Scaling group needs Spot and On-Demand instances across multiple instance types. What must its
-      launch template include?
-    a: Use a launch template with an AMI. Instance types can be specified when creating the group.
-    facts:
-      - template-requirements
   - id: ec2-auto-scaling-076
     q: An EC2 Auto Scaling group switches to a new launch template, but existing instances still use the old AMI.
       How can the fleet be updated?
     a: Start an instance refresh. The updated template applies to new instances, not existing ones.
     facts:
       - template-update
-  - id: ec2-auto-scaling-078
-    q: "An Auto Scaling group moved to a new launch template, and scale-in must remove instances from the old configuration first. Which termination policies target that?"
-    a: "OldestLaunchTemplate, or OldestLaunchConfiguration for groups on launch configurations. Zone balance is still applied before either policy."
-    facts:
-      - termination-oldest-config
-      - termination-zone
-  - id: ec2-auto-scaling-079
-    q: "An EC2 Auto Scaling group spans multiple Availability Zones. How can it respond when one zone becomes unavailable?"
-    a: "With balanced best effort, it can launch instances in other enabled zones and rebalance when the zone recovers."
-    facts: [az-recovery]
-  - id: ec2-auto-scaling-080
-    q: After a scale-in, an Auto Scaling group with Spot and On-Demand instances is briefly uneven across AZs. Why?
-    a: Scale-in first keeps the Spot and On-Demand allocation, then balances AZs and applies the termination policy.
-    facts: [mixed-scale-in]
   - id: ec2-auto-scaling-086
     q: "A team wants new instances in an Auto Scaling group to use each new launch template version automatically. Which version setting fits?"
     a: "**Latest**. The group can use the default, the latest or a specific version; a pinned or default version does not follow new versions."
@@ -245,41 +139,30 @@ cards:
     a: "Reference a Systems Manager parameter for the AMI ID and update the parameter."
     facts: [parameter-ami]
 ---
-An Auto Scaling group maintains a chosen amount of EC2 capacity and replaces instances that terminate unexpectedly. A launch template is its versioned recipe for new instances, including the machine image, instance type and security groups. A machine image supplies the software to boot the instance; security groups are network traffic rules for its connections.
+An Auto Scaling group uses a launch template as its versioned recipe for new EC2 instances, including the machine image, instance type, and security groups. A machine image supplies the software to boot the instance, while security groups control incoming and outgoing network traffic.
 
 ### How it works
 
-1. Set minimum, desired and maximum capacity. The group attempts to maintain desired capacity within those limits.
-2. Select subnets in the Availability Zones to use. An Availability Zone is an isolated location within a Region; a subnet belongs to one zone.
-3. Choose an Availability Zone distribution strategy. Balanced best effort is the default and can launch in another healthy zone after a failure. Balanced only keeps retrying the affected zone.
-4. With balanced best effort, if a zone becomes unavailable, the group can launch in other enabled zones. When it rebalances, it launches replacements before terminating existing instances. Capacity shortages can still prevent launches; additional instance types or zones provide more places to find capacity. A load balancer distributes application requests among the instances.
-5. During scale-in, which means removing capacity, zone balance normally takes priority. Within the eligible zone, the default termination policy removes outdated configurations first, then considers the next billing hour and breaks remaining ties randomly. Unhealthy instances bypass this policy.
-6. Put the AMI in the launch template; instance types can be supplied when the group is created.
-7. Updating the launch template affects new instances, not existing ones. Use instance refresh to replace the fleet.
-
-| Termination choice | Selection rule |
-|---|---|
-| Default | Launch configurations, other templates, then oldest current-template version |
-| OldestInstance | Oldest instance |
-| NewestInstance | Newest instance |
-| AllocationStrategy | Keep capacity aligned with the configured allocation strategy |
-| Custom Lambda | Return instance IDs ready to terminate based on application state |
+1. Create a launch template with the AMI, instance type, subnet, key pair, and security groups. Launch template versions are immutable, so any change creates a new version.
+2. Point the Auto Scaling group at the default, the latest, or a specific version of its launch template for scale-out.
+3. Reference a Systems Manager parameter for the AMI ID in the launch template when you want to update the AMI without creating a new template version.
+4. Select subnets in the Availability Zones to use. An Availability Zone is an isolated location within a Region, and each subnet belongs to one zone. Balanced best effort and balanced only aim for an even instance distribution across enabled Availability Zones.
+5. Attach a load balancer to distribute application traffic among group instances; Auto Scaling registers newly launched instances with the attached load balancer automatically.
+6. Updating a launch template applies only to new instances. Existing instances keep their original configuration until replaced, such as by an instance refresh. Instances marked unhealthy bypass termination policy evaluation.
 
 ### Exam cues
 
 - If the question says update an Auto Scaling group AMI without changing its launch template, think a Systems Manager parameter, because the template can resolve the current parameter value.
-- If the question says a zone fails under balanced best effort, think replacement capacity in other enabled zones, because the group attempts to maintain desired capacity.
-- If preserving zone balance matters more than launching elsewhere, choose balanced only.
-- If the question says a newer instance was removed under OldestInstance, think zone balance, because it takes priority over age.
-- If the question says only idle workers should be selected for scale-in, think a Lambda custom termination policy, because it can use application state to return candidates.
-- If the question says phase out instances from an earlier configuration during scale-in, think OldestLaunchTemplate or OldestLaunchConfiguration, because they terminate noncurrent configurations first.
+- If the question says existing instances still run an old AMI after switching launch templates, think instance refresh, because template updates apply only to new instances.
+- If the question says new instances should automatically pick up every new launch template version, think the Latest version setting, because default or pinned versions do not follow new versions.
+- If the question says an Auto Scaling group must scale on memory utilization, think the CloudWatch agent, because EC2 does not publish memory metrics on its own.
+- If the question says an Auto Scaling group has an attached Application Load Balancer, think automatic target registration, because Auto Scaling registers its instances automatically.
 
 ### Remember
 
-- Minimum <= desired <= maximum capacity.
-- Rebalancing launches before terminating.
-- Default rebalancing headroom is 10% of maximum capacity or one instance, whichever is greater. An instance maintenance policy can set replacement thresholds.
-- Launch template versions are immutable; changes make a new version.
-- Auto Scaling registers instances with its attached load balancer.
+- Launch template versions are immutable; changes create a new version.
+- Default rebalancing headroom is 10% of maximum capacity or one instance, whichever is greater. An instance maintenance policy can control replacement thresholds.
+- Auto Scaling registers instances with its attached load balancer automatically.
+- EC2 Auto Scaling has no additional fee beyond the EC2 instances, CloudWatch, and other resources it uses.
 
-> **Trap:** A termination policy does not override zone balance or protect an unhealthy instance from replacement.
+> **Trap:** Updating a launch template does not modify existing versions or replace running instances, and unhealthy instances bypass termination policy evaluation.

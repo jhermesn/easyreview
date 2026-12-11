@@ -81,9 +81,10 @@ cards:
     a: "Control findings come from CSPM security checks; integrations provide other findings."
     facts: [finding-origin]
   - id: security-hub-010
-    q: "What format does AWS Security Hub CSPM use to process security findings?"
-    a: "AWS Security Finding Format (ASFF), a standardized JSON structure derived from JSON Schema."
-    facts: [asff]
+    q: "Does AWS Security Hub CSPM backfill findings generated before it was enabled?"
+    a: "No. It collects only findings generated after enablement."
+    trap: true
+    facts: [post-enable]
   - id: security-hub-011
     q: "A team wants AWS Config rule evaluations included in AWS Security Hub CSPM findings. Which integration should it activate?"
     a: "The AWS Config integration sends managed and custom rule evaluations as CSPM findings through EventBridge."
@@ -103,9 +104,9 @@ cards:
     a: "Export findings to Amazon S3. CSPM deletes active findings after 90 days without updates and archived findings after 30 days without updates."
     facts: [finding-retention]
   - id: security-hub-038
-    q: "A team enables AWS Security Hub CSPM and expects findings generated before enablement to appear automatically. Will CSPM backfill them?"
-    a: "No. CSPM detects and consolidates findings generated after enablement; earlier findings are not backfilled."
-    facts: [post-enable]
+    q: "A team uses daily AWS Config recording with Security Hub CSPM and notices that resource configuration changes do not immediately generate control findings. Why?"
+    a: "Daily AWS Config recording can delay change-triggered control findings until the 24-hour recording period ends."
+    facts: [daily-recording]
 diagrams:
   - id: security-hub-config-integration
     title: Config rule results imported as CSPM findings
@@ -162,6 +163,9 @@ revised:
   - date: 2026-11-23
     note: The finding card now tests the origin of control and integration findings.
     cards: [security-hub-007]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [security-hub-010, security-hub-038]
 ---
 Security Hub CSPM findings and standards build on its basic security overview. A finding is a record of a security check or detection. A control is one security check requirement; a standard groups related controls. CSPM uses AWS Security Finding Format (ASFF), a shared structure for findings from different sources.
 

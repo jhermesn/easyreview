@@ -224,9 +224,10 @@ cards:
     a: "IAM authentication (Valkey or Redis OSS 7 and later), with access granted by IAM policies."
     facts: [iam-auth]
   - id: elasticache-029
-    q: How long can an IAM-authenticated Amazon ElastiCache connection remain open without reauthentication, and how long is its authentication token valid?
-    a: The connection disconnects after 12 hours without renewal. An IAM authentication token is valid for 15 minutes.
-    facts: [iam-token-expiry, iam-connection-expiry]
+    q: A team needs an in-memory cache that replicates data across Availability Zones with automatic failover. Should it choose Amazon ElastiCache node-based Memcached?
+    a: "No. Node-based Memcached partitions data across nodes without replicating between them.\nChoose Valkey or Redis OSS with Multi-AZ for replication and automatic failover."
+    trap: true
+    facts: [memcached, multi-az]
   - id: elasticache-030
     q: Can an IAM-authenticated Amazon ElastiCache connection reauthenticate inside a MULTI/EXEC transaction?
     a: No. Data commands can run inside the transaction, but reauthentication must happen outside it.
@@ -235,6 +236,10 @@ cards:
     q: What must a client provide before running commands on an Amazon ElastiCache Redis OSS server protected by AUTH?
     a: The configured authentication token or password.
     facts: [auth-password]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [elasticache-029]
 ---
 ElastiCache keeps data in memory to serve application reads without repeatedly querying an underlying database. Choose an engine and a deployment type before deciding how to partition data, add replicas, or recover from failure.
 

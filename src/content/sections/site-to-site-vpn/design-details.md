@@ -77,14 +77,18 @@ cards:
     trap: true
     facts: [second-cgw]
   - id: site-to-site-vpn-025
-    q: "A policy-based customer gateway device creates separate security association pairs for each traffic policy on an AWS Site-to-Site VPN tunnel. Is that compatible with the AWS tunnel limit?"
-    a: "No. Each tunnel supports only one inbound and one outbound security association. Configure the device within that single pair."
+    q: "A company wants to reuse an on-premises firewall that opens a separate security association for each traffic policy. Can it connect to AWS Site-to-Site VPN as it is?"
+    a: "Not as it is. Each tunnel allows only one inbound and one outbound security association, so the device must fit all traffic into that single pair. Check this before choosing the device."
     trap: true
     facts: [tunnel-sa-pair]
   - id: site-to-site-vpn-026
-    q: "A customer gateway device must use BGP with AWS Site-to-Site VPN. Which route-based VPN capability does the device need?"
-    a: "Bind the IPsec tunnel to a logical interface that supports BGP peering."
+    q: "A company wants dynamic BGP routing over AWS Site-to-Site VPN. What must its on-premises customer gateway device support?"
+    a: "Route-based VPN. The device must bind the IPsec tunnel to a logical interface used for BGP peering."
     facts: [route-based-interface]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [site-to-site-vpn-025, site-to-site-vpn-026]
 ---
 AWS Site-to-Site VPN design choices affect tunnel redundancy, routing and bandwidth. A customer gateway is the AWS resource that describes the physical or software customer gateway device.
 

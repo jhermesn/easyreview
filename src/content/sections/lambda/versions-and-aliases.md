@@ -232,9 +232,9 @@ cards:
     facts: [layer-version]
     trap: true
   - id: lambda-095
-    q: "A deployment pipeline must let consumers verify who published a code package and whether its contents changed. Which AWS service provides the digital signature?"
-    a: "AWS Signer. Consumers can validate the signature to check the package's publisher and integrity."
-    facts: [signer-code-trust]
+    q: "Can a team use a weighted AWS Lambda alias to run a canary deployment between an existing ZIP-packaged version and a new container-image version of the same function?"
+    a: "No. Changing an existing Lambda function between ZIP and container-image packaging requires creating a new function, and a weighted alias only routes between up to two published versions of the same function."
+    facts: [package-type, weighted-alias]
   - id: lambda-096
     q: "A team is choosing between ZIP and container-image deployment packages for AWS Lambda. Which packaging type supports Lambda code signing configurations?"
     a: "ZIP deployment packages. Lambda code signing applies to ZIP archives."
@@ -260,6 +260,9 @@ revised:
   - date: 2026-11-23
     note: The card now covers immutable layer versions.
     cards: [lambda-069]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [lambda-095]
 ---
 Lambda versions preserve a release while aliases give callers a stable name for a published version. A weighted alias can send part of the traffic to a second version, allowing a canary release, where only some requests try the new code.
 

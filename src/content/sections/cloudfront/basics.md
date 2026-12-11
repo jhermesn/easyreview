@@ -46,28 +46,28 @@ cards:
       the configured origin.
     facts: [cache-delivery]
   - id: cloudfront-009
-    q: A team serves content from S3 through CloudFront and must prevent direct public bucket reads. What should
-      it configure?
-    a: Use OAC with the regular S3 bucket origin. Grant cloudfront.amazonaws.com s3:GetObject in the bucket
-      policy, scoped by AWS:SourceArn to the distribution. Remove direct public read permissions.
+    q: Can a team use Amazon CloudFront to serve Amazon S3 content without allowing direct public access to the S3 bucket?
+    a: Yes. Origin access control lets CloudFront authenticate to the S3 origin while direct public read permissions are removed.
     facts:
       - oac-auth
-      - oac-principal
-      - oac-source-arn
-      - oac-read
       - oac-private
   - id: cloudfront-065
     q: "How can CloudFront edge locations improve availability for content delivery?"
     a: "CloudFront keeps cached copies at edge locations, improving availability and reliability."
     facts: [edge-availability]
   - id: cloudfront-066
-    q: "Can a CloudFront distribution use an S3 origin with S3 Intelligent-Tiering?"
-    a: "Yes. CloudFront supports S3 origins across storage classes."
-    facts: [s3-origin-storage]
+    q: "Does Amazon CloudFront only deliver static files, or can it also speed up dynamic web content?"
+    a: "It delivers both static and dynamic web content from a worldwide network of edge locations."
+    trap: true
+    facts: [cdn]
   - id: cloudfront-070
-    q: What must happen before CloudFront can retrieve an S3 Glacier Deep Archive object from an S3 origin?
-    a: Restore the archived object before accessing it.
-    facts: [archived-restore, s3-origin-storage]
+    q: What happens when a user requests content from Amazon CloudFront that is not yet cached at the nearest edge location?
+    a: CloudFront retrieves the missing content from the configured origin and serves it through the edge location.
+    facts: [cache-delivery]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cloudfront-009, cloudfront-066, cloudfront-070]
 ---
 Amazon CloudFront is AWS's content delivery network (CDN): copies of content are served from edge locations close to users.
 

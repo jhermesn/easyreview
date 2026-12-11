@@ -92,15 +92,12 @@ facts:
   - id: s3-logging-remediation
     text: The managed rule s3-bucket-logging-enabled flags buckets without server access logging, and the AWS-ConfigureS3BucketLogging runbook can remediate them automatically.
     source: https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-logging-enabled.html
-  - id: list-key-metadata
-    text: "IAM ListAccessKeys returns access key metadata including status and creation date."
-    source: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAccessKeys.html
   - id: lambda-target
     text: An EventBridge rule can invoke an AWS Lambda function as a target.
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html
-  - id: disable-unrestricted-ssh
-    text: "The Systems Manager Automation runbook AWS-DisableIncomingSSHOnPort22 removes security group rules that permit unrestricted inbound SSH on TCP port 22."
-    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/disable-incoming-ssh.html
+  - id: list-key-metadata
+    text: "IAM ListAccessKeys returns access key metadata including status and creation date."
+    source: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAccessKeys.html
 diagrams:
   - id: config-compliance-flow
     title: Record, evaluate, remediate and aggregate
@@ -273,18 +270,14 @@ cards:
     q: "An AWS Config audit needs every configuration change for selected supported resources. Should the team choose daily or continuous recording?"
     a: "Continuous recording. Daily recording retains only the latest changed state over a 24-hour period."
     facts: [recording-flow]
-  - id: config-060
-    q: "How can a team identify old inactive IAM user access keys that the AWS Config access-keys-rotated rule does not evaluate?"
-    a: "List the user access keys and compare their status and creation dates independently."
-    facts: [list-key-metadata, key-rotation-rule]
   - id: config-063
     q: How can AWS Config compliance changes invoke an AWS Lambda function?
     a: Match Config compliance change events with an EventBridge rule that targets the Lambda function.
     facts: [compliance-events, lambda-target]
-  - id: config-067
-    q: "AWS Config flags unrestricted inbound SSH on a security group. Which Systems Manager Automation runbook can remove that exposure?"
-    a: "`AWS-DisableIncomingSSHOnPort22`. Configure it as the remediation action for the security group reported as noncompliant."
-    facts: [disable-unrestricted-ssh, remediation-runbook, ssh-rule]
+  - id: config-060
+    q: "How can a team identify old inactive IAM user access keys that the AWS Config access-keys-rotated rule does not evaluate?"
+    a: "List the user access keys and compare their status and creation dates independently."
+    facts: [list-key-metadata, key-rotation-rule]
 ---
 AWS Config **remediation** corrects a resource that a rule reports as noncompliant. The rule detects the problem; a Systems Manager Automation **runbook**, a document listing corrective actions, performs the fix.
 
@@ -293,22 +286,21 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 1. Associate a managed or custom Automation runbook with a supported Config rule. For rules created by a conformance pack, put the remediation in the pack template and update the pack. Direct `PutRemediationConfigurations` does not support service-linked rules, including organization rules.
 2. Supply the runbook's parameters. A **static parameter** stays fixed; a **dynamic parameter** receives the noncompliant resource ID at runtime.
 3. Choose manual or automatic remediation. Manual waits for an operator to select resources and start the action. Automatic starts for reported noncompliance and requires `AutomationAssumeRole`, the IAM role whose permissions Automation uses.
-4. For unrestricted inbound SSH, pair `restricted-ssh` with `AWS-DisableIncomingSSHOnPort22`, a runbook that removes unrestricted TCP port 22 security group rules. Configure retries for failed automatic actions within a time window.
+4. Configure retries for failed automatic actions within a time window.
 5. For notifications, match `aws.config` events of type `Config Rules Compliance Change` in EventBridge and target an SNS topic, a channel for publishing messages to subscribers. `ComplianceChangeNotification` identifies a changed compliance result. This notification path is separate from automatic remediation.
 
 ### Exam cues
 
 - If the question says invoke Lambda after an AWS Config compliance change, think an EventBridge rule, because it can match the event and target the function.
-- If the question says find old inactive IAM keys, think ListAccessKeys and compare creation dates, because access-keys-rotated evaluates active keys.
 - If the question says automatically correct noncompliant resources, think Config remediation plus an Automation runbook, because the evaluation and corrective action have separate responsibilities.
 - If the question says alert on unrestricted incoming SSH but let a person decide the fix, think `restricted-ssh`, EventBridge, SNS, and manual remediation, because automatic correction is not required for notification.
 - If the question says detect old active IAM user access keys, think periodic `access-keys-rotated` with `maxAccessKeyAge`, because it compares key age with the configured threshold.
+- If the question says find old inactive IAM user access keys too, think IAM `ListAccessKeys`, because it returns each key's status and creation date while `access-keys-rotated` checks only active keys.
 - If the question says deploy checks and fixes across member accounts, think an organization conformance pack, because it packages both in the deployment template.
 - If the question says enable S3 server access logging for buckets without it, think `s3-bucket-logging-enabled` and `AWS-ConfigureS3BucketLogging`, because the rule detects missing logging and the runbook can remediate it automatically.
 
 ### Remember
 
-- `AWS-DisableIncomingSSHOnPort22` removes unrestricted inbound SSH rules from security groups.
 - Recording covers selected supported resource types. Continuous recording captures changes as they happen; daily recording retains only the latest changed state over 24 hours.
 - `access-keys-rotated` defaults to 90 days and excludes root user keys.
 - `restricted-ssh` checks unrestricted SSH from `0.0.0.0/0` or `::/0`, meaning any IPv4 or IPv6 address. It has both change and periodic triggers.

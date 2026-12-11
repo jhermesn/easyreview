@@ -98,12 +98,6 @@ facts:
   - id: replication-filter
     text: "An S3 replication rule can cover all objects or filter them by a key prefix, tags, or both; combined prefix and tag filters must all match."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html#replication-config-optional-filter
-  - id: replication-mrk-resolution
-    text: "S3 Replication multi-Region key resolution automatically selects the matching destination replica KMS key for objects encrypted with an AWS KMS multi-Region key, without specifying a single destination key."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html
-  - id: replication-unencrypted-bucket-key
-    text: "When an unencrypted source object is replicated to a bucket using SSE-KMS with an S3 Bucket Key, S3 encrypts the replica with that destination configuration and its ETag differs from the source."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html#bucket-key-replication
 diagrams:
   - id: s3-cross-region-replication
     title: Cross-account replication for recovery
@@ -281,14 +275,6 @@ cards:
     q: "An Amazon S3 replication rule must copy only keys under reports/ tagged approved=yes. How should it select the objects?"
     a: "Combine the reports/ key-prefix filter and approved=yes tag filter. The object must match both."
     facts: [replication-filter]
-  - id: s3-244
-    q: "How can Amazon S3 Replication encrypt replicas when source objects use multiple different AWS KMS multi-Region keys?"
-    a: "Enable multi-Region key resolution (`UseSourceMultiRegionKey`) in the replication rule.\nS3 automatically selects the matching destination replica key for each multi-Region key."
-    facts: [replication-mrk-resolution]
-  - id: s3-265
-    q: "A legacy unencrypted Amazon S3 object is replicated to a destination using SSE-KMS with a Bucket Key. What encryption and ETag behavior should the design expect?"
-    a: "The replica uses the destination's SSE-KMS Bucket Key configuration and has a different ETag. Do not require matching source and replica ETags for this case."
-    facts: [replication-unencrypted-bucket-key]
 ---
 S3 Replication creates copies in other buckets without making the application upload each copy. It is asynchronous: the original write can finish before its replica is available.
 
@@ -297,8 +283,8 @@ S3 Replication creates copies in other buckets without making the application up
 1. Enable versioning on both buckets. Choose Cross-Region Replication (CRR) for another Region, including copies nearer distant readers, or Same-Region Replication (SRR) for the same Region, such as consolidating logs.
 2. Create a source rule selecting objects and a destination. Select all source objects or filter by prefix, tags, or both. Choose a replica storage class if it should differ from the source. Configure rules in both directions when both buckets accept writes. Give S3 an IAM role, a permission identity it can assume to read source versions and write replicas.
 3. For a different destination account, grant replication access in its bucket policy. Use destination Bucket owner enforced Object Ownership when that account must own replicas.
-4. For server-side encryption using KMS keys (SSE-KMS), or its dual-layer form (DSSE-KMS), explicitly enable encrypted-object replication and specify a destination-Region KMS key, or enable multi-Region key resolution so S3 automatically maps each source multi-Region key to its destination replica key. Grant source decrypt and destination encrypt access.
-5. S3 copies new matching versions. Configure destination lifecycle and other bucket settings separately. For a legacy unencrypted source replicated to a destination using SSE-KMS with a Bucket Key, the replica uses that encryption configuration and has a different ETag.
+4. For server-side encryption using KMS keys (SSE-KMS), or its dual-layer form (DSSE-KMS), explicitly enable encrypted-object replication and specify a destination-Region KMS key. Grant source decrypt and destination encrypt access.
+5. S3 copies new matching versions. Configure destination lifecycle and other bucket settings separately.
 6. To backfill existing objects or retry failures, run S3 Batch Replication with a manifest and an existing replication configuration.
 7. The caller setting replication needs `s3:PutReplicationConfiguration` and `iam:PassRole`.
 
@@ -309,12 +295,10 @@ S3 Replication creates copies in other buckets without making the application up
 - If the question says a replication chain misses copies from its first bucket, think direct source-to-destination rules, because live replication skips replicas from another rule.
 - If the question says a replication time target and CloudWatch visibility are required, think S3 Replication Time Control, because it enables replication metrics and replicates within 15 minutes for 99.9 percent of uploaded objects.
 - If the question says an SSE-KMS replica must be readable in another account, think a destination-owned customer managed KMS key and key policy access for the replication role.
-- If the question says replicate objects encrypted with several KMS multi-Region keys without naming one destination key, think multi-Region key resolution, because S3 selects the matching destination replica key automatically.
 - If the question says copy every new object to buckets in several Regions, think S3 Replication to multiple destinations, because one source bucket can replicate to many.
 
 ### Remember
 
-- An unencrypted source replicated to an SSE-KMS Bucket Key destination gains that encryption and a different ETag.
 - Replication is directional; buckets that both accept writes need two-way rules.
 - A destination storage-class setting overrides the source class for replicas.
 - Both buckets need versioning. Existing objects need Batch Replication.

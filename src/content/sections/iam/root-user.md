@@ -74,9 +74,10 @@ cards:
     a: An Amazon EventBridge rule on root user activity recorded by CloudTrail, sending the alert through Amazon SNS.
     facts: [monitor-root]
   - id: iam-098
-    q: "Which alternate contacts can an AWS account have?"
-    a: "Up to three: billing, operations and security. They can be distribution lists, and the root email still receives all messages."
-    facts: [alternate-contacts]
+    q: "Is multi-factor authentication (MFA) optional for the AWS account root user?"
+    a: "No. MFA is enforced for the root user across all account types, added at account creation or when prompted at sign-in."
+    trap: true
+    facts: [mfa-enforced]
   - id: iam-103
     q: "How can AWS Organizations centrally remove root user credentials from member accounts?"
     a: "Use centralized root access. New member accounts then have no root user credentials by default."
@@ -88,6 +89,9 @@ revised:
     cards: [iam-103]
   - date: 2026-11-23
     note: The root notification card now tests account alternate contacts.
+    cards: [iam-098]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [iam-098]
 ---
 Every AWS account starts with a root user: the email address and password used to create it, with complete access to everything in the account. That power makes it the most valuable credential to protect, and AWS recommends keeping it locked away for the few tasks only it can do.

@@ -6,6 +6,9 @@ revised:
   - date: 2026-12-03
     note: An upload without an explicit storage class uses the configurable bucket default, which starts as S3 Standard.
     cards: []
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [s3-212]
 facts:
   - id: standard
     text: S3 Standard is the bucket default unless configured otherwise, for frequently accessed data (more than once a month) with millisecond access, no minimum storage duration and 99.99% designed availability.
@@ -49,9 +52,6 @@ facts:
   - id: upload-class
     text: "An S3 object upload can specify the storage class; if omitted, a general purpose bucket uses its default storage class, which is S3 Standard unless configured otherwise."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sc-howtoset.html
-  - id: ia-minimum-size
-    text: "S3 Standard-IA charges for at least 128 KB per object and at least 30 days of storage."
-    source: https://aws.amazon.com/s3/pricing/
   - id: one-zone-retrieval
     text: "S3 One Zone-IA charges a per-GB fee for data retrieval."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
@@ -116,10 +116,6 @@ cards:
     q: "Can an Amazon S3 upload choose the storage class for the new object?"
     a: "Yes. Specify the storage class during upload."
     facts: [upload-class]
-  - id: s3-208
-    q: "What minimum storage billing applies to an Amazon S3 Standard-IA object?"
-    a: "At least 128 KB per object and 30 days of storage."
-    facts: [ia-minimum-size]
   - id: s3-209
     q: "Does Amazon S3 One Zone-IA charge for retrieving data?"
     a: "Yes. A per-GB retrieval fee applies."
@@ -133,9 +129,9 @@ cards:
     a: "The selected retrieval tier, such as Standard or Bulk."
     facts: [deep-retrieval-cost]
   - id: s3-212
-    q: "How long do Amazon S3 Glacier Deep Archive Standard and Bulk retrievals typically take?"
-    a: "Standard typically finishes within 12 hours; Bulk typically finishes within 48 hours."
-    facts: [deep-retrieval-time]
+    q: "Besides object size and storage time, which object setting affects Amazon S3 storage charges?"
+    a: "The storage class."
+    facts: [storage-billing]
 ---
 Amazon S3 storage classes trade access speed and frequency for price. All are designed for the same 11 nines of durability; they differ in availability, retrieval time, retrieval fees and minimum storage duration.
 
@@ -164,7 +160,6 @@ Amazon S3 storage classes trade access speed and frequency for price. All are de
 - If the question says estimate S3 storage charges, think size, storage time and class, because each affects storage billing.
 - If the question says frequent reads without data retrieval fees, think S3 Standard, because it has no per-GB retrieval charge.
 - If the question says read objects from S3 One Zone-IA, think retrieval charges, because reads incur a per-GB retrieval fee.
-- If the question says compare costs for small short-lived objects in S3 Standard-IA, think minimum size and duration, because both affect the bill.
 - If the question says choose a storage class for a new S3 object, think specify it during upload, because the class can be selected at creation.
 - If the question says unknown or changing access, think Intelligent-Tiering.
 - If the question says rarely accessed but needs immediate access, think Standard-IA or Glacier Instant Retrieval.

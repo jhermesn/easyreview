@@ -137,20 +137,21 @@ cards:
       - disable
       - remove
   - id: api-gateway-010
-    q: Will enabling useStageCache alone activate caching for an API Gateway canary release?
-    a: No. The stage cache must also be enabled. Different deployments cache separately; the same
-      deployment shares a cache key for equivalent requests.
-    trap: true
+    q: A team wants to deploy a new non-canary REST API version to an API Gateway stage that still has an active canary configuration. Why is the deployment blocked?
+    a: A stage cannot be associated with another non-canary deployment while canary is enabled.
+      Remove the stage canary settings first.
     facts:
-      - cache
-      - cache-versions
-      - cache-same
+      - restriction
   - id: api-gateway-011
-    q: Where can a team distinguish API Gateway canary execution logs from base-stage execution logs?
-    a: In the canary-specific execution log group, whose name ends in /Canary, when logging is enabled.
+    q: When testing a new API Gateway REST API deployment with a canary release, how can a team monitor the canary separately from the base deployment?
+    a: Enable logging on the stage to get separate logs and metrics for canary requests, so you can
+      evaluate the canary before promoting it.
     facts:
       - logs
-      - log-suffix
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [api-gateway-010, api-gateway-011]
 ---
 A canary release tests a new REST API deployment with a share of real requests on an existing stage. API Gateway selects requests randomly, while the base deployment handles the remaining traffic.
 

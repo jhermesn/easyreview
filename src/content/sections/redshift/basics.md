@@ -32,13 +32,17 @@ cards:
     a: Use Redshift Spectrum to query the files directly.
     facts: [spectrum]
   - id: redshift-016
-    q: Which Amazon Redshift data type can store loaded JSON data?
-    a: SUPER.
+    q: "An Amazon Redshift team loads semi-structured JSON data into a table. Which data type holds it?"
+    a: "The SUPER data type. Amazon Redshift can load JSON data into SUPER columns."
     facts: [super-json]
   - id: redshift-001
     q: Which AWS service provides a managed SQL data warehouse for analytics?
     a: Amazon Redshift provides a managed cloud warehouse for SQL and business intelligence tools.
     facts: [warehouse-purpose]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [redshift-016]
 ---
 Amazon Redshift is AWS's data warehouse for analytics on large datasets.
 

@@ -1,0 +1,56 @@
+---
+title: Agent log troubleshooting and retention
+level: professional
+order: 200
+facts:
+  - id: agent-linux-file-access
+    text: A non-root CloudWatch agent user on Linux needs read permission on collected log files and execute permission on every directory in their paths.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-common-scenarios.html#CloudWatch-Agent-run-as-user
+  - id: agent-log-flush
+    text: The CloudWatch agent holds logs in memory before sending them; its default log flush interval is 5 seconds.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Configuration-File-Logssection
+  - id: agent-diagnostic-logs
+    text: "The CloudWatch agent records configuration validation in configuration-validation.log and its operation in amazon-cloudwatch-agent.log."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/troubleshooting-CloudWatch-Agent.html#CloudWatch-Agent-files-and-locations
+  - id: retention-2192
+    text: CloudWatch Logs supports a log group retention setting of 2,192 days.
+    source: https://docs.aws.amazon.com/cli/latest/reference/logs/put-retention-policy.html
+cards:
+  - id: cloudwatch-136
+    q: A CloudWatch agent on Linux runs as a non-root user but cannot collect a log file. Which filesystem permissions should be checked?
+    a: Grant the agent user read permission on the file and execute permission on every directory in its path.
+    facts: [agent-linux-file-access]
+  - id: cloudwatch-138
+    q: What is the default CloudWatch agent log flush interval?
+    a: Five seconds. The agent holds logs in memory before sending them.
+    facts: [agent-log-flush]
+  - id: cloudwatch-145
+    q: "A CloudWatch agent fails to start after a configuration change. Which diagnostic logs help distinguish configuration errors from runtime problems?"
+    a: "Check configuration-validation.log for configuration errors and amazon-cloudwatch-agent.log for operational errors."
+    facts: [agent-diagnostic-logs]
+  - id: cloudwatch-139
+    q: Can a CloudWatch Logs log group use a retention setting of 2,192 days?
+    a: Yes. It is one of the supported retention settings.
+    facts: [retention-2192]
+---
+CloudWatch agent log collection depends on file access and buffering. Its diagnostic logs help identify configuration and operational errors, while CloudWatch Logs offers specific retention settings for log groups.
+
+### How it works
+
+1. For a non-root agent on Linux, grant its user read permission on each collected file and execute permission on every directory in the path.
+2. The agent holds logs in memory before sending them. Its default log flush interval is 5 seconds.
+3. Check `configuration-validation.log` for configuration validation and `amazon-cloudwatch-agent.log` for agent operation.
+4. Choose a supported log group retention setting, such as 2,192 days.
+
+### Exam cues
+
+- If the question says a non-root Linux agent cannot collect a file, think file and directory permissions, because the agent user needs to read the file and traverse every directory in its path.
+- If the question says the agent fails after a configuration change, think `configuration-validation.log` and `amazon-cloudwatch-agent.log`, because they record configuration validation and agent operation respectively.
+- If the question says a log group needs to retain logs for 2,192 days, think yes, because it is a supported retention setting.
+
+### Remember
+
+- The default agent log flush interval is 5 seconds.
+- CloudWatch Logs supports 2,192 days as a log group retention setting.
+
+> **Trap:** Read permission on the log file alone is not enough for a non-root Linux agent. Its user also needs execute permission on every directory in the path.

@@ -58,9 +58,9 @@ cards:
     trap: true
     facts: [developer, business]
   - id: amazon-q-005
-    q: "Employees need one AI assistant that answers from company documents, writes cited research reports, builds dashboards and automates routine tasks. Which AWS service fits a new customer in late 2026?"
-    a: "AWS Quick, with Quick Index, Quick Research, Quick Sight, Quick Flows and Quick Automate. Amazon Q Business closed to new customers on July 31, 2026."
-    facts: [quick-features]
+    q: "What pricing options are available for Amazon Q Developer?"
+    a: "Amazon Q Developer has a Free tier and a paid Amazon Q Developer Pro subscription."
+    facts: [qdev-tiers]
   - id: amazon-q-006
     q: "Which Amazon Q Developer capabilities help a developer inside the IDE?"
     a: "Code chat, inline code completion, new code generation, security vulnerability scans, and code upgrades, debugging and optimization."
@@ -69,6 +69,10 @@ cards:
     q: "What can Amazon Q Developer help developers do in an IDE?"
     a: "It can answer code questions, generate and complete code, and scan for security vulnerabilities."
     facts: [qdev-ide]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [amazon-q-005]
 ---
 Amazon Q is AWS's family of generative AI assistants. Amazon Q Developer helps people build and run applications on AWS. Amazon Q Business answers employees' questions from company data. Both have changed recently, so exam questions may use older names.
 

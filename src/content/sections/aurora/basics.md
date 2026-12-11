@@ -31,17 +31,22 @@ cards:
     a: "Amazon Aurora.\nIt is compatible with MySQL and PostgreSQL, and RDS manages OS and engine patching. Customers choose when to apply optional OS updates."
     facts: [engine-compat, managed-patching]
   - id: aurora-052
-    q: "How does Amazon Aurora respond to damaged storage blocks?"
-    a: "Aurora scans its storage continuously and automatically replaces damaged components."
+    q: "Does a customer have to manually replace failed disks in Amazon Aurora storage?"
+    a: "No. Aurora storage continuously scans for errors and automatically replaces damaged components."
+    trap: true
     facts: [self-healing]
   - id: aurora-053
-    q: "Which data types can an Aurora PostgreSQL database use to store JSON documents?"
-    a: "JSON and JSONB."
+    q: "An application on Amazon Aurora PostgreSQL must store JSON documents in table columns. Which data types support them?"
+    a: "JSON and JSONB. Aurora PostgreSQL supports both data types for JSON documents."
+    trap: true
     facts: [postgres-json]
 revised:
   - date: 2026-12-03
     note: Aurora maintenance can be applied immediately or use cluster or instance windows, and optional OS updates require customer action.
     cards: [aurora-031]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [aurora-052, aurora-053]
 ---
 Amazon Aurora is AWS's MySQL- and PostgreSQL-compatible relational database, managed through Amazon RDS.
 

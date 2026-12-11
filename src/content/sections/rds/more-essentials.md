@@ -72,9 +72,9 @@ cards:
     a: Buy RDS reserved DB instances for a three-year term with Partial Upfront or All Upfront payment, subject to instance-class offerings. No Upfront is limited to one-year reservations.
     facts: [reserved-db]
   - id: rds-057
-    q: "What billing increment and minimum apply to Amazon RDS instance usage?"
-    a: "Per second, with a minimum charge of 10 minutes."
-    facts: [per-second-billing]
+    q: "A company runs Amazon RDS for Oracle under License Included and now wants to use Oracle licenses it already owns. What should it do?"
+    a: "Modify the DB instance to switch it to the Bring Your Own License (BYOL) model. RDS for Oracle supports both licensing models and lets you switch between them."
+    facts: [oracle-byol]
   - id: rds-058
     q: "Which RDS engine lets a company bring its own existing database licenses?"
     a: "RDS for Oracle, which offers Bring Your Own License as well as License Included."
@@ -84,9 +84,9 @@ cards:
     a: "Amazon RDS supports PostgreSQL and manages tasks such as backups and software patching."
     facts: [engines, rds-manages]
   - id: rds-106
-    q: "How can a company use eligible existing SQL Server licenses with Amazon RDS?"
-    a: "Use Bring Your Own Media with the required active Software Assurance and License Mobility."
-    facts: [sql-server-byom]
+    q: "Why does AWS recommend Amazon RDS over self-managing a relational database on Amazon EC2 for most workloads?"
+    a: "Running a database on EC2 requires more time managing software and increases the risk of user error, such as during manual patching."
+    facts: [default-choice]
   - id: rds-107
     q: "What charges remain when a supported Amazon RDS DB instance is stopped?"
     a: "Provisioned storage and backup storage remain chargeable; DB instance-hour charges stop."
@@ -114,6 +114,9 @@ revised:
   - date: 2026-11-23
     note: The instance cost card now tests billing increments and the minimum charge.
     cards: [rds-057]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [rds-057, rds-106]
 ---
 Amazon RDS manages common database tasks, so teams can run relational databases with less administration. Choosing between RDS and a database on Amazon EC2 depends on how much control the application needs.
 

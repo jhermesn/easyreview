@@ -8,6 +8,13 @@
       "date": "2026-12-10",
       "note": "Backup recovery notes now explain retention of the original encryption key and recovery after a table is archived for key inaccessibility.",
       "cards": []
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth.",
+      "cards": [
+        "dynamodb-083"
+      ]
     }
   ],
   "facts": [
@@ -170,11 +177,10 @@
     },
     {
       "id": "dynamodb-083",
-      "q": "Amazon DynamoDB has been unable to use a table's customer managed key for more than seven days. What recovery path remains after archival?",
-      "a": "Restore the on-demand backup into a new table after restoring access to its encryption key. DynamoDB archives the inaccessible table and creates that backup.",
+      "q": "How can a team prevent accidental or unauthorized deletion of a production Amazon DynamoDB table?",
+      "a": "Enable DynamoDB deletion protection, which is off by default.\nAn authorized administrator must turn the property off before the table can be deleted.",
       "facts": [
-        "inaccessible-key-recovery",
-        "backup-key-retention"
+        "deletion-protection"
       ]
     }
   ],

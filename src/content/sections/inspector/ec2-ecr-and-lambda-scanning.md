@@ -41,8 +41,8 @@ cards:
     facts:
       - lambda-types
   - id: inspector-013
-    q: "How does Amazon Inspector detect exposed TCP or UDP paths to EC2 instances, and how often does that scan run?"
-    a: "Network reachability findings report TCP and UDP ports reachable from VPC edges for EC2 instances.\nInspector runs network reachability scans every 12 hours."
+    q: "A security team wants to detect EC2 instances with TCP or UDP ports unintentionally exposed from VPC edges. Which Amazon Inspector capability identifies this?"
+    a: "Amazon Inspector network reachability findings.\nThey identify EC2 instances with TCP or UDP ports exposed from VPC edges."
     facts:
       - purpose
       - network-reachability
@@ -50,6 +50,10 @@ cards:
     q: "A team needs Amazon Inspector to assess EC2 operating system hardening against CIS benchmarks. What should it configure?"
     a: "A CIS scan configuration targeting tagged Systems Manager managed instances. Choose a one-time or recurring scan to assess operating system configuration against the benchmarks."
     facts: [cis-scans]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [inspector-013]
 ---
 
 Amazon Inspector finds vulnerable software and unintended network exposure. A finding is a report of a detected issue. A CVE, or Common Vulnerabilities and Exposures entry, identifies a publicly known vulnerability.

@@ -63,9 +63,6 @@ facts:
   - id: saml-console-entry
     text: "For SAML console federation, the browser posts the identity provider assertion to the AWS sign-in endpoint, which obtains temporary role credentials and redirects the browser through a console sign-in URL."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html#enable-console-saml-overview
-  - id: saml-cert-rotation
-    text: When SAML response signature validation fails after an identity provider rotates its signing certificate, update the IAM SAML provider with the new metadata document.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_saml.html
 cards:
   - id: iam-134
     q: "How can Microsoft Active Directory Federation Services provide federated AWS access?"
@@ -113,10 +110,6 @@ cards:
     q: "Employees authenticate through a SAML identity provider and need the AWS Management Console. Which endpoint receives the assertion and opens their role session?"
     a: "The AWS sign-in endpoint. It requests temporary role credentials for the user and redirects the browser to the console using a sign-in URL."
     facts: [saml-console-entry]
-  - id: iam-153
-    q: SAML federation users receive a signature validation error right after their identity provider rotated its signing certificate. What fixes it in IAM?
-    a: Update the IAM SAML identity provider with the new metadata document containing the updated signing certificate.
-    facts: [saml-cert-rotation]
 diagrams:
   - id: iam-federation-exchange
     title: Provider evidence becomes AWS role credentials
@@ -205,7 +198,6 @@ Federation lets an identity provider, the system that authenticates a person or 
 - If the question says external CI needs access without stored AWS keys, think OIDC role federation, because its token can be exchanged for temporary credentials.
 - If the question says workforce authentication already produces SAML assertions, think SAML role federation, because AWS can use that identity evidence without a separate IAM user for each person.
 - If the question says mobile or web users include guests who need limited AWS access, think Cognito identity pool, because it supplies role-controlled temporary AWS credentials.
-- If the question says SAML signature validation fails after an IdP certificate rotation, think updating the IAM SAML provider metadata document, because IAM validates assertions against the stored certificate.
 
 ### Remember
 

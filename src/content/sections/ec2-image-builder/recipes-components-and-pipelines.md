@@ -92,14 +92,21 @@ cards:
       - container-destinations
       - container-scanning
   - id: ec2-image-builder-013
-    q: A team has an Amazon Linux 2 seed.iso but cannot boot an operating system on its local
-      hypervisor. What is missing?
-    a: Download the separate Amazon Linux 2 VM image for the hypervisor and attach the seed ISO for
-      initial configuration. The ISO does not contain the operating system.
+    q: A security team wants an EC2 Image Builder pipeline to harden an AMI, verify the controls,
+      and deliver copies to multiple AWS accounts. Can a single test component apply the hardening
+      steps and validate them?
+    a: No. A test component contains only the test phase. Use a build component (which can also
+      include a test phase) or pair a build component with a test component in the image recipe,
+      then configure AMI distribution to deliver image copies to target accounts.
     trap: true
     facts:
-      - vm-image
-      - seed-image
+      - component-types
+      - recipe-inputs
+      - account-delivery
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ec2-image-builder-013]
 ---
 EC2 Image Builder automates creating and updating machine and container images. An Amazon Machine Image (AMI) contains the operating system and software used to launch an EC2 instance. A pipeline connects the instructions, build environment and delivery settings.
 

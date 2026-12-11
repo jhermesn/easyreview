@@ -143,9 +143,9 @@ cards:
     a: "Change and apply rates and network delays; lag can grow without bound."
     facts: [logical-lag]
   - id: aurora-056
-    q: "Can Aurora MySQL 5.7 use Parallel Query with Aurora Global Database?"
-    a: "Yes. AWS supports using the features together."
-    facts: [parallel-global]
+    q: "After an Aurora Global Database completes a managed failover to a secondary Region, what happens to the other secondaries and the recovered old primary?"
+    a: "Managed failover rebuilds the other secondary clusters and adds the recovered old primary back as a secondary.\nYou can later use switchover to return the primary role to the original Region."
+    facts: [rebuild]
 diagrams:
   - id: aurora-global-switchover
     title: Planned switchover synchronizes before changing the writer
@@ -202,6 +202,10 @@ diagrams:
       - Aurora synchronizes the selected secondary before a planned switchover.
       - The old primary becomes read-only and the target assumes the primary role.
       - The global writer endpoint points to the new primary; observe its DNS change before resuming writes.
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [aurora-056]
 ---
 Aurora Global Database keeps copies of a database in multiple Regions using asynchronous replication, meaning a write can commit before a secondary receives it. Switchover moves the primary role during a planned operation; failover recovers from an outage that prevents normal synchronization.
 

@@ -23,9 +23,14 @@ cards:
     trap: true
     facts: [outbound]
   - id: ecs-083
-    q: "Does Amazon ECS Anywhere support Windows Server 2022 external instances after August 7, 2026?"
-    a: "No. Support for the listed Windows Server versions ended on that date."
+    q: "A company wants to register its on-premises Windows Server machines as Amazon ECS Anywhere external instances. Is this supported?"
+    a: "No. ECS Anywhere support for Windows Server 2022, 2019, 2016 and 20H2 on external instances ended on August 7, 2026."
+    trap: true
     facts: [windows-ended]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ecs-083]
 ---
 ECS Anywhere extends an ECS cluster to servers you own: the same task definitions and console, with the containers running on premises.
 

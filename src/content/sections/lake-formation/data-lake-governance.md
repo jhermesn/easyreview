@@ -34,9 +34,13 @@ cards:
     a: "AWS Lake Formation provides centralized governance and fine-grained access control for data lake data."
     facts: [what]
   - id: lake-formation-005
-    q: An Athena user has Lake Formation grants for a registered table. Which IAM action is also required to query the data?
-    a: lakeformation:GetDataAccess. The user also needs the appropriate Lake Formation grants.
-    facts: [athena-data-access]
+    q: "How can AWS Lake Formation share AWS Glue Data Catalog tables and underlying Amazon S3 data with another AWS account while keeping fine-grained access control?"
+    a: "Use AWS Lake Formation with AWS RAM to share Data Catalog resources across accounts or organizations with fine-grained permissions."
+    facts: [cross-account]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [lake-formation-005]
 ---
 AWS Lake Formation is the governance layer of a data lake: it decides who may see which databases, tables and columns in S3 and the Glue Data Catalog, and shares data safely for analytics and ML.
 

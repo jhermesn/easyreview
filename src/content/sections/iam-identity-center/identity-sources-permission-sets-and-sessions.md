@@ -151,14 +151,14 @@ cards:
     a: Create the customer managed policy in that account with the name and path specified in the permission set. Identity Center does not create it.
     facts: [customer-policy-match]
   - id: iam-identity-center-012
-    q: Must customer managed policies referenced by an IAM Identity Center permission set grant identical permissions in every account?
-    a: No. Different permissions are allowed, though AWS recommends matching permissions across accounts.
-    facts: [customer-policy-content]
-    trap: true
+    q: An administrator wants to cap the maximum permissions that any policy inside an IAM Identity Center permission set can grant to a role. What feature should they attach to the permission set?
+    a: "A permissions boundary (AWS managed or customer managed).\nA permission set can contain managed or inline policies plus a permissions boundary that sets the maximum permissions."
+    facts: [policy-types, boundary]
   - id: iam-identity-center-013
-    q: How can an administrator revoke an active IAM Identity Center user's role and portal access?
-    a: Follow the AWS revocation procedure, including an SCP deny for active role sessions and removal of assignments. Delete active portal sessions before disabling user access.
-    facts: [revoke-role-sessions, revoke-portal-sessions]
+    q: A user signs out of the IAM Identity Center access portal. Do their active IAM role sessions in AWS accounts end immediately?
+    a: No. Existing IAM role sessions continue for their configured duration after the original sign-in session ends.
+    trap: true
+    facts: [independent-session]
   - id: iam-identity-center-014
     q: "A standalone AWS account needs IAM Identity Center application assignments without joining AWS Organizations. Which instance type fits?"
     a: "An account instance. Organization instances provide organization-wide AWS account access."
@@ -175,6 +175,10 @@ cards:
     q: "IAM Identity Center users without an MFA device must enroll before entering the AWS access portal. Which MFA device enforcement choice meets this requirement?"
     a: "Require users to register an MFA device at sign-in. Allowing sign-in without registration is a separate, less restrictive policy choice."
     facts: [mfa-device-enforcement]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [iam-identity-center-012, iam-identity-center-013]
 ---
 
 IAM Identity Center gives workforce users single sign-on access to assigned AWS accounts and applications. A single sign-on lets users sign in once and reach their assigned resources.

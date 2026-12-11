@@ -6,6 +6,9 @@ revised:
   - date: 2026-12-03
     note: EBS Adaptive Volumes charge for used storage, while other volume types charge for provisioned storage.
     cards: [ebs-055]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ebs-057]
 facts:
   - id: block-storage
     text: "Amazon EBS provides scalable, high-performance block storage volumes for use with Amazon EC2 instances."
@@ -57,9 +60,10 @@ cards:
     a: An Amazon EBS volume.
     facts: [root-volume]
   - id: ebs-057
-    q: Can an attached Amazon EBS volume remain in use while an EBS snapshot is being created?
-    a: Yes. AWS recommends pausing writes for a consistent and complete snapshot.
-    facts: [snapshot-attached, snapshot-consistency]
+    q: Do Amazon EBS volumes lose their data when the attached Amazon EC2 instance is stopped?
+    a: No. Amazon EBS volumes persist independently of the EC2 instance, unlike temporary instance store volumes.
+    trap: true
+    facts: [same-az, instance-store]
   - id: ebs-052
     q: "An EC2 instance needs a persistent disk for its operating system and database. Which AWS storage service fits?"
     a: "Amazon EBS, block storage volumes attached to EC2 instances."

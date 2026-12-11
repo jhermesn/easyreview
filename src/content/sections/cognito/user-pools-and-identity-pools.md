@@ -49,9 +49,9 @@ cards:
     a: "An Amazon Cognito identity pool issues AWS credentials for authenticated or guest users."
     facts: [identity-pools]
   - id: cognito-005
-    q: "How do you configure a web or mobile application to authenticate users against an Amazon Cognito user pool?"
-    a: "Create an app client in the Amazon Cognito user pool.\n- App clients define how each application interacts with the user pool for authentication."
-    facts: [app-client]
+    q: "Can an Amazon Cognito user pool sign in users through enterprise SAML 2.0 or OIDC identity providers?"
+    a: "Yes. Amazon Cognito supports built-in user directories as well as single sign-on through SAML 2.0, OIDC and social identity providers."
+    facts: [purpose, user-pools]
   - id: cognito-006
     q: "What does an Amazon Cognito user pool give a signed-in application's back end to verify the user's authentication?"
     a: "JSON web tokens (JWTs). The app or API verifies the tokens issued by the user pool."
@@ -72,6 +72,10 @@ cards:
     q: "A team wants Amazon Cognito to supply its application's sign-in pages with the team's branding. Which user pool feature fits?"
     a: "Managed login. Customize the pages' logos, backgrounds and styles."
     facts: [managed-login]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cognito-005]
 ---
 Amazon Cognito handles identity for the users of your web and mobile apps: sign-up, sign-in, social and enterprise logins, and access to AWS resources from the app.
 

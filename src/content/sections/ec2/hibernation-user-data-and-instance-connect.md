@@ -51,36 +51,9 @@ facts:
   - id: metadata-identity-key
     text: EC2 instance metadata includes the instance ID and, when supplied at launch, its public key.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html
-  - id: lost-linux-key
-    text: An EBS-backed Linux instance with a lost private key can regain SSH access by adding a new public key to authorized_keys on its root volume while the volume is attached to a temporary instance.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#replacing-lost-key-pair
-  - id: imds-linux-owner
-    text: Linux iptables owner rules can restrict IMDS access by process user and allow selected users to reach it.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-limiting-access.html#instance-metadata-limiting-access-linux
   - id: imds-role-credentials
     text: The AWS SDKs and AWS CLI on an EC2 instance fetch the instance role's temporary credentials from the instance metadata service without any setup.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html#instance-metadata-security-credentials
-  - id: ssh-host-fingerprint
-    text: Comparing the SSH host fingerprint shown at connection with the fingerprint obtained from the instance helps verify its identity.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connection-prereqs-general.html#connection-prereqs-fingerprint
-  - id: windows-reset-agent
-    text: Before resetting a Windows administrator password with EC2Launch v2, verify that its agent is installed and running.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step1
-  - id: windows-reset-volume
-    text: To reset the password with EC2Launch v2, stop the instance and detach its root volume.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step2
-  - id: windows-reset-helper
-    text: Attach the original root volume as a secondary volume to a temporary instance in the same Availability Zone.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step3
-  - id: windows-reset-once
-    text: Deleting the EC2Launch v2 .run-once file on the attached volume makes once tasks run again.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step4
-  - id: windows-reset-restart
-    text: After deleting the .run-once file, reattach the root volume, start the original instance and retrieve its new administrator password using the instance key pair.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step5
-  - id: windows-reset-version
-    text: The temporary Windows instance must use a different Windows version to avoid disk signature collisions.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html#resetting-password-ec2launchv2-step3
   - id: key-deletion-access
     text: "Deleting an Amazon EC2 key pair removes the public key registered with EC2, but leaves the public key on instances already launched with it; existing SSH access is not revoked."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/delete-key-pair.html
@@ -90,9 +63,6 @@ facts:
   - id: eice-client-ip
     text: "EC2 Instance Connect Endpoint uses its network interface address as the connection source by default. With client IP preservation enabled, instance security groups must allow the client's IP address; preservation requires an IPv4 endpoint and instances in the same VPC."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html#ec2-instance-connect-endpoint-prerequisites
-  - id: eice-vpc-limit
-    text: "A VPC can have only one EC2 Instance Connect Endpoint, and this quota cannot be increased."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/eice-quotas.html
   - id: import-public-key
     text: "Amazon EC2 can register the public key from a key pair generated with an external tool; the private key stays with its owner."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html#how-to-generate-your-own-key-and-import-it-to-aws
@@ -114,9 +84,6 @@ facts:
   - id: ami-inherited-ssh-key
     text: "A Linux AMI can retain an instance's SSH public keys, giving their private-key holders access to instances launched from that image. Remove unwanted authorized_keys entries before creating the image."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/building-shared-amis.html#public-amis-install-credentials
-  - id: serial-linux-os-login
-    text: "At the Linux login prompt reached through EC2 Serial Console, use an operating-system account with a password configured on the instance."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console-prerequisites.html#configure-sysrq
 cards:
   - id: ec2-067
     q: A Java application on EC2 takes 20 minutes to load caches after boot. The instances are stopped at night and must resume ready to serve in the morning. Which EC2 feature fits?
@@ -166,22 +133,6 @@ cards:
     q: Where can software on an EC2 instance find its local IPv4 address and assigned public IPv4 address?
     a: In instance metadata, under local-ipv4 and public-ipv4.
     facts: [address-metadata]
-  - id: ec2-147
-    q: How can an administrator recover SSH access to an EBS-backed Linux EC2 instance after losing its private key?
-    a: Stop the instance and attach its root volume to a temporary instance. Add a new public key to authorized_keys, then return the volume and start the original instance.
-    facts: [lost-linux-key]
-  - id: ec2-148
-    q: How can an administrator restrict EC2 instance metadata access to trusted Linux users while blocking another process user?
-    a: Use local iptables owner rules to restrict access by the process user, with rules allowing the trusted users.
-    facts: [imds-linux-owner]
-  - id: ec2-149
-    q: How can an administrator check the identity of an EC2 instance when connecting over SSH?
-    a: Compare the displayed SSH host fingerprint with the fingerprint obtained from the instance console output.
-    facts: [ssh-host-fingerprint]
-  - id: ec2-150
-    q: How can an administrator reset a Windows EC2 password using EC2Launch v2 and a temporary instance?
-    a: Verify the agent runs, stop the instance, and attach its root volume to a temporary instance in the same Availability Zone using a different Windows version. Delete .run-once, reattach the root volume, start the original instance, and retrieve the password with its key pair.
-    facts: [windows-reset-agent, windows-reset-volume, windows-reset-helper, windows-reset-once, windows-reset-restart, windows-reset-version]
   - id: ec2-151
     q: After the instance metadata service is turned off on an EC2 instance, AWS CLI calls that relied on the instance's IAM role fail. Why?
     a: The CLI and SDKs read the role's temporary credentials from instance metadata. With the metadata service off, they find no role credentials.
@@ -199,11 +150,6 @@ cards:
     q: "A team enables client IP preservation on an IPv4 EC2 Instance Connect Endpoint. What inbound source must the target instance's security group allow?"
     a: "The client's IP address. Without preservation, the connection source is the endpoint's network interface address."
     facts: [eice-client-ip]
-  - id: ec2-155
-    q: "A team plans an EC2 Instance Connect Endpoint in each Availability Zone of one VPC. Can it deploy that design?"
-    a: "No. Only one EC2 Instance Connect Endpoint is allowed per VPC, and the quota is not adjustable."
-    trap: true
-    facts: [eice-vpc-limit]
   - id: ec2-156
     q: "A team generates an SSH key pair with its own tooling for Amazon EC2. Which part should it import into EC2?"
     a: "The public key. Keep the private key with its owner for authentication."
@@ -232,18 +178,14 @@ cards:
     q: "A team creates a Linux EC2 AMI from an instance used by an administrator. How can it prevent that administrator's SSH key from granting access to new instances?"
     a: "Remove the unwanted public key from authorized_keys before creating the AMI. The image can carry that key into new instances."
     facts: [ami-inherited-ssh-key]
-  - id: ec2-168
-    q: "An administrator reaches a Linux login prompt through EC2 Serial Console. Which credentials are needed at that prompt?"
-    a: "A Linux account username and its configured password. Reaching the serial console does not log the user into the operating system."
-    facts: [serial-linux-os-login]
 ---
-Three EC2 features that change how an instance starts and how you reach it: hibernation keeps memory across a stop, user data configures the first boot, and Instance Connect replaces long-lived SSH keys.
+Three EC2 features help manage instance state and access: hibernation keeps memory across a stop, user data can be changed on a stopped EBS-backed instance, and Instance Connect uses temporary SSH keys.
 
 ### How it works
 
 1. Hibernation: enable it at launch; on hibernate, the OS writes RAM to the encrypted EBS root volume and the instance stops.
 2. On start, the root volume is restored, RAM reloads and processes continue where they were.
-3. User data: on Linux, shell scripts and cloud-init directives automate setup; scripts run as root on first boot by default. Configure repeated execution for later restarts. Windows uses launch agents to handle scripts.
+3. User data: keep it within 16 KB before base64 encoding. Stop an EBS-backed instance to change its user data.
 4. Instance Connect: an IAM-authorized API call pushes a temporary public key; you SSH in within 60 seconds. When using a key pair created in the EC2 console, save its private key at creation.
 5. Set metadata options to require IMDSv2 tokens or disable the metadata service entirely.
 6. Before requiring IMDSv2, use CloudWatch's `MetadataNoToken` metric to find remaining IMDSv1 calls. Launch settings override account defaults, which override AMI settings. Use IAM policies or service control policies to enforce IMDSv2 for launches and prevent re-enabling IMDSv1.
@@ -263,24 +205,18 @@ Three EC2 features that change how an instance starts and how you reach it: hibe
 - If the question says an exposed SSH key was deleted from EC2, think existing access remains, because deleting the key pair leaves the instance's public key in place.
 - If the question says Instance Connect Endpoint access fails, think outbound endpoint rules and inbound instance rules, because both security groups must allow management traffic.
 - If the question says require IMDSv2 without disrupting older applications, think `MetadataNoToken`, because it shows remaining IMDSv1 calls.
-- If the question says an Instance Connect Endpoint in every Availability Zone of one VPC, think one endpoint for the VPC, because the per-VPC quota cannot be increased.
-- If the question says a Linux EC2 private key is lost, think a temporary instance and the EBS root volume, because a new public key can be added to authorized_keys.
 - If the question says code on an EC2 instance lost its role credentials after IMDS was turned off, think instance metadata, because the SDKs and CLI read role credentials from it.
-- If the question says only trusted Linux users should reach EC2 instance metadata, think iptables owner rules, because they match the user running a process.
-- If the question says verify an EC2 SSH host, think compare its displayed fingerprint with the instance fingerprint, because a mismatch can indicate an impostor.
-- If the question says reset a Windows EC2 password with EC2Launch v2, think verify the agent and use a temporary instance to delete .run-once, because once tasks run again after the root volume is restored.
 - If the question says an EC2 application needs its own addresses, think instance metadata, because it exposes local and assigned public IPv4 addresses.
 - If the question says long warm-up time and instances stopped on a schedule, think hibernation.
-- If the question says install software at launch, think user data; for fixed, slow installs, bake them into a golden AMI.
+- If the question says change user data on an EBS-backed EC2 instance, think stop the instance, because its user data can be edited while it is stopped.
 - If the question says SSH with IAM control and no shared keys, think EC2 Instance Connect (or Session Manager with no open port).
 
 ### Remember
 
 - EC2 Serial Console access is disabled by default and requires account enablement plus IAM permissions.
 - Hibernation: enable at launch, encrypted EBS root, Linux RAM under 150 GiB.
-- User data: 16 KB; Linux scripts run as root, first boot only by default, with repeated execution configurable.
+- User data is limited to 16 KB before base64 encoding; stop an EBS-backed instance to change it.
 - Instance Connect key lives 60 seconds in instance metadata.
-- One EC2 Instance Connect Endpoint per VPC; the quota is not adjustable.
 - Metadata defaults can require IMDSv2; launch settings take precedence over account and AMI defaults.
 
 > **Trap:** Hibernation can't be added to a running instance that was launched without it. It must be enabled at launch.

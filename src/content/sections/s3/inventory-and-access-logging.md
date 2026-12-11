@@ -67,18 +67,12 @@ facts:
   - id: access-log-fields
     text: "S3 server access log records include fields for requester identity, request time, operation, and HTTP response status."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/LogFormat.html#log-record-fields
-  - id: vended-log-delivery
-    text: "S3 server access logs can be delivered to a CloudWatch Logs log group using CloudWatch Logs vended log delivery."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html
   - id: public-access-paths
     text: "Amazon S3 objects can become publicly accessible through bucket policies (including tag-based policies) or ACLs, so monitoring only upload ACL events misses policy-driven exposure."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-overview.html
   - id: inventory-encryption-copy
     text: "S3 Batch Operations Copy can rewrite existing unencrypted objects as encrypted objects in the same bucket, processing the objects listed in a manifest."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-object.html
-  - id: access-log-key-layout
-    text: "S3 server access logs can use a destination key prefix and date-based partitions whose dates come from either the S3 event time or log delivery time."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html#server-access-logging
 cards:
   - id: s3-077
     q: An S3 team needs a weekly list of every version with encryption and replication metadata for SQL
@@ -126,10 +120,6 @@ cards:
     q: "An Amazon S3 investigation needs requester identity, time, operation, and response status for bucket requests. Which records contain those fields?"
     a: "S3 server access logs contain those request fields."
     facts: [access-log-fields]
-  - id: s3-233
-    q: "How can Amazon S3 server access logs be delivered to a CloudWatch Logs log group?"
-    a: "Use CloudWatch Logs vended log delivery."
-    facts: [vended-log-delivery]
   - id: s3-242
     q: "A security team monitors only PutObject ACL headers to detect public Amazon S3 objects. Why is this incomplete?"
     a: "Public access can also be granted by bucket policies or subsequent ACL changes.\nMonitoring a single upload event pattern misses policy-based exposure."
@@ -139,10 +129,6 @@ cards:
     q: "An Amazon S3 bucket contains older unencrypted objects. How can a team select them for a batch encryption job without handling every object manually?"
     a: "Query S3 Inventory encryption metadata with Athena, use the selected objects in a manifest, and run S3 Batch Operations Copy to write encrypted copies."
     facts: [inventory-encryption-copy, inventory-metadata, inventory-query]
-  - id: s3-267
-    q: "An Amazon S3 audit stores server access logs by the day requests occurred rather than the day delayed log files arrived. Which destination key configuration fits?"
-    a: "Date-based partitioning using S3 event time. Delivery-time partitioning organizes the logs by when files arrive."
-    facts: [access-log-key-layout]
 ---
 S3 Inventory answers what objects exist and which metadata they have. Access logging and CloudTrail data events answer what requests were made; they serve different audit needs.
 
@@ -150,7 +136,7 @@ S3 Inventory answers what objects exist and which metadata they have. Access log
 
 1. Configure Inventory for a daily or weekly report for the entire bucket or a selected key prefix. Choose current versions or all versions and metadata such as encryption and replication status.
 2. Choose an output format and destination bucket for the report. Query reports with Athena when needed. To encrypt older unencrypted objects, select them from Inventory encryption metadata and supply a manifest to a Batch Operations Copy job that writes encrypted copies.
-3. Enable server access logging for request records with requester, time, operation, and response-status fields. A separate destination without access logging avoids a recursive stream of logs. Set a destination key prefix and choose date-based partitions using event time or delivery time to match the audit query.
+3. Enable server access logging for request records with requester, time, operation, and response-status fields. A separate destination without access logging avoids a recursive stream of logs.
 4. Enable CloudTrail S3 data events on a trail for object-level API auditing. Select the required buckets; these events are not included in Event history.
 
 | Requirement | Feature |
@@ -161,7 +147,6 @@ S3 Inventory answers what objects exist and which metadata they have. Access log
 
 ### Exam cues
 
-- If the question says send S3 server access logs to a CloudWatch Logs group, think vended log delivery, because it supports that destination.
 - If the question says an S3 audit needs a scheduled object catalog, think Inventory, because it lists objects and selected metadata.
 - If the question says an S3 audit needs object read and write calls, think CloudTrail data events, because Inventory is not a request log.
 - If the question says watching only upload ACLs misses public S3 objects, think bucket policies and separate ACL updates, because public access has multiple paths.
@@ -169,7 +154,6 @@ S3 Inventory answers what objects exist and which metadata they have. Access log
 
 ### Remember
 
-- Access-log date partitions can use event time or delivery time.
 - Inventory can select a key prefix.
 - Server access logging is off by default and can also deliver structured records to CloudWatch Logs.
 - A direct S3 access-log destination cannot use Object Lock or Requester Pays.

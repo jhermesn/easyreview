@@ -70,10 +70,9 @@ cards:
     a: GraphQL subscriptions tied to mutations. AppSync maintains the client WebSocket connection.
     facts: [mutation, subscription-trigger, websocket]
   - id: appsync-008
-    q: Will every direct database change automatically trigger an AWS AppSync GraphQL subscription?
-    a: No. AppSync GraphQL subscriptions are triggered by mutations. A direct data source change alone is not a GraphQL mutation.
-    trap: true
-    facts: [subscription-trigger, external-change]
+    q: A mobile client needs to request only specific fields from DynamoDB, Lambda, and OpenSearch through a single API endpoint. How does AWS AppSync support this?
+    a: "AppSync provides a GraphQL API where clients specify the exact data they need.\nResolvers connect fields to supported data sources such as DynamoDB, Lambda, OpenSearch, HTTP endpoints, and relational databases."
+    facts: [selection, multiple-sources, resolver, dynamodb, lambda, opensearch, http, relational]
   - id: appsync-009
     q: Which authorization modes can protect an AWS AppSync GraphQL API?
     a: API keys, AWS Lambda, AWS IAM, OpenID Connect and Amazon Cognito user pools.
@@ -90,6 +89,10 @@ cards:
     q: "What certificate and DNS setup does an AWS AppSync custom domain need?"
     a: "Use an ACM certificate covering the name in us-east-1 and point DNS to the AppSync CloudFront distribution."
     facts: [appsync-domain]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [appsync-008]
 ---
 An AWS AppSync GraphQL API gives clients a way to request selected data from several sources. A schema describes the available data, while resolvers handle the fields in a request.
 
