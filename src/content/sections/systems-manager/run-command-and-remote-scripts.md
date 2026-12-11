@@ -129,11 +129,10 @@ cards:
       - command-doc
       - command-version
   - id: systems-manager-041
-    q: Can a team use an Amazon SNS FIFO topic for AWS Systems Manager Run Command status notifications?
-    a: No. Run Command status notifications do not support SNS FIFO topics.
+    q: "A team created a tag-based resource group in us-east-1 to target AWS Systems Manager Run Command. Can commands in eu-west-1 use the same group?"
+    a: "No. Resource groups are maintained separately in each AWS Region, so the team needs a group in eu-west-1."
     trap: true
-    facts:
-      - command-notify-fifo
+    facts: [command-regional]
   - id: systems-manager-042
     q: A Systems Manager command produces more output than its default response shows. How can a team
       retain all output and receive failure alerts?

@@ -45,9 +45,9 @@ cards:
     a: Glue Spark jobs have a minimum billed duration that depends on the Glue version.
     facts: [job-minimum]
   - id: glue-013
-    q: "Which AWS analytics services can query data described in the AWS Glue Data Catalog?"
-    a: "Amazon Athena, Amazon EMR and Amazon Redshift Spectrum can query cataloged data."
-    facts: [catalog]
+    q: "An AWS Glue crawler scans files in Amazon S3 and infers their schema. Where does it store the resulting table definitions?"
+    a: "In the AWS Glue Data Catalog, as metadata tables."
+    facts: [crawler]
   - id: glue-001
     q: A company needs serverless ETL jobs to clean data from several sources and load it into an S3 data lake. Which AWS service fits?
     a: AWS Glue, a serverless data integration and ETL service.

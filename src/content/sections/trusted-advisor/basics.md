@@ -33,9 +33,6 @@ facts:
   - id: idle-load-balancers
     text: Trusted Advisor identifies idle Classic Load Balancers as a potential cost optimization opportunity.
     source: https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html#idle-load-balancers
-  - id: potential-monthly-savings
-    text: The Trusted Advisor Recommendations page shows potential monthly savings and cost optimization checks for an account.
-    source: https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html#sign-in-the-trusted-advisor-console
 cards:
   - id: trusted-advisor-016
     q: "Which AWS service recommends cost savings, security fixes and service limit warnings based on AWS best practices?"
@@ -55,9 +52,9 @@ cards:
     a: "The Idle Load Balancers check identifies idle Classic Load Balancers for cost optimization."
     facts: [idle-load-balancers]
   - id: trusted-advisor-015
-    q: "Where can an account owner see potential monthly savings from AWS Trusted Advisor cost optimization checks?"
-    a: "On the Trusted Advisor Recommendations page, under Potential monthly savings."
-    facts: [potential-monthly-savings]
+    q: "A company on AWS Basic Support wants AWS Trusted Advisor to flag open S3 bucket permissions and a root account without MFA. Are these checks included?"
+    a: "Yes. Basic Support includes security checks such as S3 bucket permissions, MFA on the root account and security groups with specific unrestricted ports."
+    facts: [basic-security-examples]
   - id: trusted-advisor-014
     q: Which AWS Trusted Advisor check finds EBS volumes that are unattached or barely used?
     a: Underutilized Amazon EBS volumes, a cost optimization check.

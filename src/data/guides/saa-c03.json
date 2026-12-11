@@ -977,7 +977,6 @@
                 "scalable-architectures/scaling-state-and-coupling",
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "rds/multi-az-and-failover-tests",
-                "well-architected/framework-pillars",
                 "well-architected/more-essentials-2",
                 "ec2/ip-addresses-and-network-interfaces",
                 "ec2-auto-scaling/health-checks-and-grace-periods",

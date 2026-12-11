@@ -127,9 +127,9 @@ cards:
     a: "Encrypt datasets and vector databases **at rest** with fine-grained access controls, and protect prompts, outputs and retrieved context **in transit** with TLS."
     facts: [encryption]
   - id: reference-architectures-199
-    q: "In an Amazon Bedrock RAG application, what does an embedding enable the application to compare?"
-    a: "Similarity between inputs. An embedding represents an input as a vector of numbers."
-    facts: [embedding]
+    q: "A team must keep the full prompts and model responses of its Amazon Bedrock RAG application for audits. What should it turn on?"
+    a: "Amazon Bedrock model invocation logging. It sends request data, response data and metadata to Amazon CloudWatch Logs or Amazon S3."
+    facts: [invocation-logging]
   - id: reference-architectures-200
     q: "How does RAG with Amazon Bedrock Knowledge Bases help an assistant answer from company data while reducing hallucinations?"
     a: "It retrieves relevant company sources and adds them to the prompt without retraining the model, grounding answers in verified data."

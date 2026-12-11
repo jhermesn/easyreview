@@ -117,9 +117,9 @@ cards:
     a: "Configure EMRFS client-side encryption with a custom Java key provider."
     facts: [emrfs-custom-key]
   - id: emr-016
-    q: "How does the Amazon EMR release affect use of the bundled Amazon SageMaker Spark SDK for Spark machine learning pipelines?"
-    a: "SageMaker Spark can build Spark machine learning pipelines with SageMaker stages. The bundled SDK component is unavailable in Amazon EMR 7.x and later."
-    facts: [sagemaker-spark, sagemaker-sdk-release]
+    q: "A data science team runs Apache Spark on Amazon EMR and wants its machine learning pipeline to train and host models with Amazon SageMaker. What can it use?"
+    a: "Amazon SageMaker Spark, which builds Spark machine learning pipelines with SageMaker stages."
+    facts: [sagemaker-spark]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

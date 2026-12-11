@@ -60,9 +60,10 @@ cards:
     trap: true
     facts: [dx-macsec-support]
   - id: direct-connect-008
-    q: "A company wants active and passive AWS Direct Connect private virtual interfaces. What can influence which path AWS prefers?"
-    a: "Use local preference BGP communities to influence route selection."
-    facts: [bgp-path-order]
+    q: "A company enables MACsec on a new AWS Direct Connect connection and keeps the default mode. What happens if MACsec negotiation fails?"
+    a: "Traffic keeps flowing unencrypted. New MACsec connections default to should_encrypt, which falls back to unencrypted traffic; must_encrypt would stop it."
+    trap: true
+    facts: [dx-mode-default, dx-modes]
   - id: direct-connect-015
     q: "Does AWS Direct Connect encrypt traffic in transit by default?"
     a: "No. Add encryption in transit, such as an IPsec VPN over the connection or MACsec on a supported connection."
