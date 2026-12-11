@@ -57,7 +57,7 @@ cards:
     a: Underutilized Amazon EBS volumes, a cost optimization check.
     facts: [ebs-underutilized]
 ---
-AWS Trusted Advisor checks an account against AWS best practices and recommends improvements for cost, performance, security, fault tolerance, service limits and operational excellence.
+AWS Trusted Advisor checks an account against AWS best practices and recommends improvements in six areas: security, fault tolerance, cost, performance, operational excellence and service limits.
 
 ### How it works
 

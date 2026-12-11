@@ -58,7 +58,7 @@ cards:
     facts: [scan-on-push-filters]
   - id: ecr-028
     q: "A team creates an Amazon ECR repository without choosing AWS KMS encryption. How are its stored images protected?"
-    a: "Server-side encryption with Amazon S3-managed keys protects the images by default."
+    a: "SSE-S3 (keys that Amazon S3 manages) protects the images by default."
     facts: [repository-encryption-default]
   - id: ecr-029
     q: "An Amazon ECR repository must use AWS KMS for image encryption. How does ECR obtain permission to encrypt and decrypt with the selected key?"
