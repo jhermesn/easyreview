@@ -52,9 +52,9 @@ cards:
     a: "The Idle Load Balancers check identifies idle Classic Load Balancers for cost optimization."
     facts: [idle-load-balancers]
   - id: trusted-advisor-015
-    q: "A company on AWS Basic Support wants AWS Trusted Advisor to flag open S3 bucket permissions and a root account without MFA. Are these checks included?"
-    a: "Yes. Basic Support includes security checks such as S3 bucket permissions, MFA on the root account and security groups with specific unrestricted ports."
-    facts: [basic-security-examples]
+    q: "AWS Trusted Advisor flags unattached Amazon EBS volumes and idle Classic Load Balancers. Which check category do these findings belong to?"
+    a: "Cost optimization. Those checks point to resources that may cost money without doing useful work."
+    facts: [categories, ebs-underutilized, idle-load-balancers]
   - id: trusted-advisor-014
     q: Which AWS Trusted Advisor check finds EBS volumes that are unattached or barely used?
     a: Underutilized Amazon EBS volumes, a cost optimization check.

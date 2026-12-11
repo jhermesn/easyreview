@@ -38,12 +38,9 @@ facts:
   - id: "emrfs-custom-key"
     text: "EMRFS client-side encryption can use a custom Java key provider to decrypt S3 objects after download."
     source: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-data-encryption-options.html"
-  - id: "sagemaker-spark"
-    text: "Amazon SageMaker Spark can build Spark machine learning pipelines using SageMaker stages."
-    source: "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-sagemaker.html"
-  - id: "sagemaker-sdk-release"
-    text: "The bundled SageMaker Spark SDK component is unavailable in Amazon EMR 7.x and later."
-    source: "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-sagemaker.html"
+  - id: managed-scaling
+    text: "Amazon EMR managed scaling adds or removes cluster instances automatically as the workload changes, using cluster metrics to balance cost and speed."
+    source: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-managed-scaling.html#emr-managed-scaling-overview
 diagrams:
   - id: emr-node-roles
     title: EMR on EC2 node roles
@@ -117,9 +114,9 @@ cards:
     a: "Configure EMRFS client-side encryption with a custom Java key provider."
     facts: [emrfs-custom-key]
   - id: emr-016
-    q: "A data science team runs Apache Spark on Amazon EMR and wants its machine learning pipeline to train and host models with Amazon SageMaker. What can it use?"
-    a: "Amazon SageMaker Spark, which builds Spark machine learning pipelines with SageMaker stages."
-    facts: [sagemaker-spark]
+    q: "An Amazon EMR cluster runs Spark jobs whose load changes through the day. How can the cluster add and remove instances automatically to match the workload?"
+    a: "Turn on Amazon EMR managed scaling. It resizes the cluster from cluster metrics to balance cost and speed."
+    facts: [managed-scaling]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
