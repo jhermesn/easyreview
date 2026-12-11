@@ -24,15 +24,15 @@ Web ACL logs record what AWS WAF decided for each inspected request. An operator
 ### How it works
 
 1. Turn on logging for the web ACL and choose one destination: CloudWatch Logs, an S3 bucket or a Data Firehose delivery stream.
-2. Find the request in the logs by time, client IP or URI.
+2. Find the log record for the request in question.
 3. Read `action` for the final decision, such as ALLOW or BLOCK.
-4. Read `terminatingRuleId` for the rule that stopped evaluation. `Default_Action` there means no rule matched and the web ACL's default action decided.
-5. Change that rule, or add a scope-down or exception, then check the logs again.
+4. Read `terminatingRuleId` for the rule that stopped evaluation. That ID tells you which rule to review.
+5. `Default_Action` in that field means no rule ended evaluation, so the web ACL's default action decided.
 
 ### Exam cues
 
 - If the question says find which AWS WAF rule blocked a legitimate request, think `terminatingRuleId` and `action` in the web ACL logs, because they record the deciding rule and the decision.
-- If the question says the logs show `Default_Action` for a blocked request, think the web ACL default action, because no rule stopped evaluation.
+- If the question says the logs show `Default_Action` for a blocked request, think the web ACL default action, because no rule ended evaluation.
 
 ### Remember
 
