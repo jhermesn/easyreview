@@ -37,10 +37,10 @@ CloudWatch agent log collection depends on file access and buffering. Its diagno
 
 ### How it works
 
-1. For a non-root agent on Linux, grant its user read permission on each collected file and execute permission on every directory in the path. See agent user permissions.
-2. The agent holds logs in memory before sending them. Its default log flush interval is 5 seconds. See log configuration.
-3. Check `configuration-validation.log` for configuration validation and `amazon-cloudwatch-agent.log` for agent operation. See agent diagnostic files.
-4. Choose a supported log group retention setting, such as 2,192 days. See retention settings.
+1. For a non-root agent on Linux, grant its user read permission on each collected file and execute permission on every directory in the path.
+2. The agent holds logs in memory before sending them. Its default log flush interval is 5 seconds.
+3. Check `configuration-validation.log` for configuration validation and `amazon-cloudwatch-agent.log` for agent operation.
+4. Choose a supported log group retention setting, such as 2,192 days.
 
 ### Exam cues
 

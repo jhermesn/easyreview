@@ -61,7 +61,7 @@ AI governance includes tracing data, managing AI practices, understanding unreli
 
 1. Track data origins and transformations with data lineage to trace sources, reproduce workflows and support audits.
 2. Use ISO/IEC 42001 as the international standard for establishing and improving an Artificial Intelligence Management System.
-3. Recognize that a large language model (LLM) can produce a confident but incorrect answer, called a hallucination. Probabilistic generation and missing grounding data can contribute; the result can cause financial loss, compliance violations or reputational harm. See AWS guidance on hallucinations.
+3. Recognize that a large language model (LLM) can produce a confident but incorrect answer, called a hallucination. Probabilistic generation and missing grounding data can contribute; the result can cause financial loss, compliance violations or reputational harm.
 4. Use the Generative AI Security Scoping Matrix to group a workload by model and data ownership and identify applicable security controls.
 
 The matrix describes five scopes:

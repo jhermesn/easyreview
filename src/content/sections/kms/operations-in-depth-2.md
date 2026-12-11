@@ -76,13 +76,13 @@ A few KMS details decide whether a design works: which key type each API accepts
 
 ### How it works
 
-1. Pick the key type at creation. `KeySpec` selects the key material and `KeyUsage` selects the allowed purpose. Both are fixed afterward, so an RSA key serves either encryption/decryption or signing/verification, never both. A NIST elliptic-curve key pair set to `KEY_AGREEMENT` derives a shared secret with a peer public key, so ECC is not only for signatures. See CreateKey and DeriveSharedSecret.
-2. Match the API to the key. `GenerateDataKeyPair` needs a symmetric encryption KMS key. It cannot use an asymmetric key or a key in a custom key store. See GenerateDataKeyPair.
-3. Share an asymmetric public key by calling `GetPublicKey`, which needs `kms:GetPublicKey`. The downloaded key can be used outside KMS for compatible operations. See GetPublicKey.
-4. For symmetric ciphertext that KMS produced, `Decrypt` can recover the key identifier from the ciphertext metadata. Naming the intended key is still recommended, and the caller needs `kms:Decrypt` either way. See Decrypt.
-5. The AWS Encryption SDK normally creates a new data key for every encryption operation. Optional data key caching reuses keys to cut KMS requests, latency, and cost, and is worth using only when that gain justifies the security cost of reuse. See data key caching.
-6. When caching is on, the caching cryptographic materials manager requires a maximum cache-entry age. It also enforces message-count and byte-count limits, which use defaults unless configured. See cache security thresholds.
-7. A grant allows chosen operations on one KMS key without a policy edit, for exactly one grantee: an IAM principal or an AWS service principal. Several grantees need several grants. Retiring or revoking a grant removes its permissions. A principal named in the grant retires it, and a key administrator typically revokes it. See grants.
+1. Pick the key type at creation. `KeySpec` selects the key material and `KeyUsage` selects the allowed purpose. Both are fixed afterward, so an RSA key serves either encryption/decryption or signing/verification, never both. A NIST elliptic-curve key pair set to `KEY_AGREEMENT` derives a shared secret with a peer public key, so ECC is not only for signatures.
+2. Match the API to the key. `GenerateDataKeyPair` needs a symmetric encryption KMS key. It cannot use an asymmetric key or a key in a custom key store.
+3. Share an asymmetric public key by calling `GetPublicKey`, which needs `kms:GetPublicKey`. The downloaded key can be used outside KMS for compatible operations.
+4. For symmetric ciphertext that KMS produced, `Decrypt` can recover the key identifier from the ciphertext metadata. Naming the intended key is still recommended, and the caller needs `kms:Decrypt` either way.
+5. The AWS Encryption SDK normally creates a new data key for every encryption operation. Optional data key caching reuses keys to cut KMS requests, latency, and cost, and is worth using only when that gain justifies the security cost of reuse.
+6. When caching is on, the caching cryptographic materials manager requires a maximum cache-entry age. It also enforces message-count and byte-count limits, which use defaults unless configured.
+7. A grant allows chosen operations on one KMS key without a policy edit, for exactly one grantee: an IAM principal or an AWS service principal. Several grantees need several grants. Retiring or revoking a grant removes its permissions. A principal named in the grant retires it, and a key administrator typically revokes it.
 
 ### Exam cues
 
