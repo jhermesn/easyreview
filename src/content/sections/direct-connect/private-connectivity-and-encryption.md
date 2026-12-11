@@ -61,7 +61,7 @@ cards:
     facts: [dx-macsec-support]
   - id: direct-connect-008
     q: "A company enables MACsec on a new AWS Direct Connect connection and keeps the default mode. What happens if MACsec negotiation fails?"
-    a: "Traffic keeps flowing unencrypted. New MACsec connections default to should_encrypt, which falls back to unencrypted traffic; must_encrypt would stop it."
+    a: "Traffic keeps flowing without encryption, because a new MACsec connection starts in should_encrypt mode."
     trap: true
     facts: [dx-mode-default, dx-modes]
   - id: direct-connect-015
