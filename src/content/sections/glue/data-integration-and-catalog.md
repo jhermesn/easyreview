@@ -45,9 +45,9 @@ cards:
     a: Glue Spark jobs have a minimum billed duration that depends on the Glue version.
     facts: [job-minimum]
   - id: glue-013
-    q: "How does AWS Glue avoid reprocessing old data when a scheduled ETL job runs again?"
-    a: "Glue job bookmarks record what previous runs already processed, so reruns process only new data."
-    facts: [job-bookmarks]
+    q: "An AWS Glue crawler scans files in Amazon S3 and infers their schema. Where does it store the resulting table definitions?"
+    a: "In the AWS Glue Data Catalog, as metadata tables."
+    facts: [crawler]
   - id: glue-001
     q: A company needs serverless ETL jobs to clean data from several sources and load it into an S3 data lake. Which AWS service fits?
     a: AWS Glue, a serverless data integration and ETL service.
@@ -89,6 +89,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [glue-013, glue-011]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [glue-013]
 ---
 AWS Glue prepares data for analytics. It discovers data in many sources, keeps a central catalog of it, and runs ETL jobs that clean and move data into a data lake, without servers to manage.
 

@@ -21,9 +21,6 @@ facts:
   - id: keys
     text: "A simple primary key is a partition key; a composite primary key adds a sort key and its combined values uniquely identify an item."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html
-  - id: size
-    text: "The item maximum is 400 KB including attribute names and values."
-    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html
   - id: global-tables
     text: DynamoDB global tables replicate a table across AWS Regions with managed replication, and every replica can serve reads and writes.
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html
@@ -57,10 +54,6 @@ cards:
     q: "Users in several AWS Regions must read and write the same Amazon DynamoDB data with low latency in their own Region. Which DynamoDB feature fits?"
     a: "DynamoDB global tables. AWS replicates the table across Regions, and every replica serves reads and writes."
     facts: [global-tables]
-  - id: dynamodb-072
-    q: What is the maximum size of an Amazon DynamoDB item, including its attribute names and values?
-    a: 400 KB.
-    facts: [size]
   - id: dynamodb-073
     q: Can Amazon DynamoDB store JSON documents?
     a: Yes. DynamoDB supports document types such as maps for JSON documents.
@@ -76,7 +69,7 @@ cards:
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [dynamodb-008, dynamodb-015, dynamodb-072]
+    cards: [dynamodb-008, dynamodb-015]
 ---
 Amazon DynamoDB is a serverless NoSQL database for fast key-value and document access.
 

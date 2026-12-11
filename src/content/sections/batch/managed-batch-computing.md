@@ -33,6 +33,9 @@ facts:
   - id: reserved-instances
     text: "AWS Batch jobs on ECS Managed Instances can use EC2 Reserved Instances."
     source: https://docs.aws.amazon.com/batch/latest/userguide/when-to-use-ecs-managed-instances.html
+  - id: batch-pricing
+    text: "AWS Batch has no additional service charge; customers pay for the AWS resources used to run their jobs."
+    source: https://aws.amazon.com/batch/pricing/
 cards:
   - id: batch-001
     q: Scientists submit thousands of compute jobs that must run on as many servers as needed and then stop. Which AWS service manages this?
@@ -56,15 +59,18 @@ cards:
     a: "AWS Batch runs batch jobs and manages the underlying infrastructure."
     facts: [purpose]
   - id: batch-006
-    q: "Which underlying capacity options can AWS Batch scale for containerized jobs on Amazon ECS or Amazon EKS?"
-    a: "Amazon EC2 instances (including Spot), AWS Fargate or ECS Managed Instances."
-    facts: [capacity-types]
+    q: "Does AWS Batch add a service charge on top of the AWS resources used by batch jobs?"
+    a: "No. AWS Batch has no additional service charge; customers pay for the AWS resources they use."
+    facts: [batch-pricing]
 revised:
   - date: 2026-11-19
     note: The maximum Lambda function timeout is now 1,800 seconds (30 minutes), up from 900 seconds (15 minutes).
     cards: [batch-004]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [batch-006]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [batch-006]
 ---
 AWS Batch runs batch jobs: units of work, such as simulations or data processing, that run to completion without user interaction. You submit jobs; Batch finds and provisions the compute and spreads the work.

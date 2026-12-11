@@ -127,9 +127,8 @@ cards:
     a: "Encrypt datasets and vector databases **at rest** with fine-grained access controls, and protect prompts, outputs and retrieved context **in transit** with TLS."
     facts: [encryption]
   - id: reference-architectures-199
-    q: "Is Amazon Bedrock model invocation logging enabled by default, and where does it send request and response logs when turned on?"
-    a: "No, it is **disabled by default**. When enabled, it sends full request data, response data and metadata to Amazon CloudWatch Logs or Amazon S3."
-    trap: true
+    q: "A team must keep the full prompts and model responses of its Amazon Bedrock RAG application for audits. What should it turn on?"
+    a: "Amazon Bedrock model invocation logging. It sends request data, response data and metadata to Amazon CloudWatch Logs or Amazon S3."
     facts: [invocation-logging]
   - id: reference-architectures-200
     q: "How does RAG with Amazon Bedrock Knowledge Bases help an assistant answer from company data while reducing hallucinations?"
@@ -160,6 +159,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [reference-architectures-196, reference-architectures-197, reference-architectures-198, reference-architectures-199, reference-architectures-200]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [reference-architectures-199]
 ---
 AI Practitioner questions describe an assistant that must answer from company data, stay accurate and protect sensitive information, and ask which concept or AWS feature does each job. This design shows retrieval augmented generation end to end on Amazon Bedrock.
 

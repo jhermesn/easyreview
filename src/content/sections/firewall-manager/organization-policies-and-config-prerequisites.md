@@ -51,6 +51,9 @@ facts:
   - id: security-hub-findings
     text: Firewall Manager sends AWS WAF and Shield Advanced policy compliance and attack findings to AWS Security Hub CSPM.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-internal-providers.html
+  - id: waf-auto-remediate
+    text: A Firewall Manager WAF policy set to identify noncompliant resources without auto remediation creates its web ACLs but leaves them unassociated.
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/create-policy.html#creating-firewall-manager-policy-for-waf
 cards:
   - id: firewall-manager-001
     q: Which service centrally manages AWS WAF, Shield Advanced, security group, network ACL and Network Firewall policies across an organization?
@@ -93,6 +96,14 @@ cards:
     q: Which AWS Firewall Manager policy types send findings to AWS Security Hub CSPM?
     a: "AWS WAF and Shield Advanced policies.\nFirewall Manager forwards noncompliant WAF policy findings and Shield Advanced protection or DDoS findings to Security Hub CSPM."
     facts: [security-hub-findings]
+  - id: firewall-manager-013
+    q: "What happens to web ACL associations when an AWS Firewall Manager WAF policy identifies noncompliant resources with auto remediation turned off?"
+    a: "Firewall Manager creates the web ACLs but does not associate them with the resources."
+    facts: [waf-auto-remediate]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [firewall-manager-013]
 ---
 AWS Firewall Manager centrally manages security policies across an AWS Organizations organization, so teams do not have to configure every account separately. A policy sets the accounts and resources in scope.
 

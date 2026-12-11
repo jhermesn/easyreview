@@ -33,9 +33,6 @@ facts:
   - id: ta-when
     text: Transfer Acceleration suits customers uploading to a central bucket from around the world, regular cross-continent transfers of gigabytes to terabytes, and uploads that can't use the available internet bandwidth.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration-why-use
-  - id: ta-endpoint
-    text: "Transfer Acceleration requires an enabled bucket with a DNS-compliant name without periods. Use bucket-name.s3-accelerate.amazonaws.com, or bucket-name.s3-accelerate.dualstack.amazonaws.com for IPv6."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration-requirements
   - id: ta-cost
     text: Transfer Acceleration can add data transfer charges on top of standard S3 pricing.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration
@@ -106,11 +103,6 @@ cards:
     q: "Is Amazon S3 data transfer to an EC2 instance in the same Region charged by S3?"
     a: "No S3 data transfer charge applies."
     facts: [same-region-free]
-  - id: s3-225
-    q: "A team wants to enable S3 Transfer Acceleration on a bucket named `logs.example.com`. Why will Transfer Acceleration not work with this bucket?"
-    a: "S3 Transfer Acceleration requires a DNS-compliant bucket name with no periods."
-    trap: true
-    facts: [ta-endpoint]
   - id: s3-230
     q: "How can Amazon S3 Batch Operations run custom code for objects in a manifest?"
     a: "Use its Lambda invocation operation."
@@ -121,7 +113,7 @@ revised:
     cards: [s3-132]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [s3-225]
+    cards: []
 ---
 Amazon S3 scales per prefix, so performance problems are usually design problems: one hot prefix, single-stream uploads, or long-distance transfers.
 
@@ -153,6 +145,6 @@ Amazon S3 scales per prefix, so performance problems are usually design problems
 
 - At least 3,500 writes and 11,000 reads per second per prefix (5,500 reads until November 2026).
 - Single PUT up to 5 GB; multipart up to 50 TB, parts 1 to 10,000.
-- Transfer Acceleration: enable on bucket, `s3-accelerate` endpoint, no periods in the name, extra charges may apply. IPv6 clients use `bucket-name.s3-accelerate.dualstack.amazonaws.com`.
+- Transfer Acceleration can add data transfer charges.
 
 > **Trap:** Abandoned multipart uploads keep their parts until completed or stopped. Add a lifecycle rule that aborts incomplete multipart uploads.

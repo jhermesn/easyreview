@@ -45,6 +45,9 @@ facts:
   - id: item-policy
     text: "An IAM policy can allow DynamoDB item actions on a specified table ARN."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-specific-table-indexes.html
+  - id: size
+    text: "The item maximum is 400 KB including attribute names and values."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html
 cards:
   - id: dynamodb-045
     q: "A DynamoDB table holding orders must never be dropped by mistake during routine administration. Which table setting fits?"
@@ -99,6 +102,14 @@ cards:
     q: "How can an IAM policy restrict Amazon DynamoDB item operations to one table?"
     a: "Allow only the required item actions, such as GetItem or PutItem, on that table ARN."
     facts: [item-policy]
+  - id: dynamodb-072
+    q: What is the maximum size of an Amazon DynamoDB item, including its attribute names and values?
+    a: 400 KB.
+    facts: [size]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [dynamodb-072]
 ---
 DynamoDB tables allow items with different attributes and provide settings for deletion protection and storage costs. DynamoDB also replicates table data across Availability Zones automatically.
 

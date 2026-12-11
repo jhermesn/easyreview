@@ -94,6 +94,9 @@ facts:
   - id: string-condition-matching
     text: "IAM StringEquals requires an exact, case-sensitive match; StringLike also respects case but accepts * for multiple characters and ? for one character."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String
+  - id: s3-putobject
+    text: "The s3:PutObject permission is required to add an object to an S3 bucket."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
 cards:
   - id: iam-137
     q: "What Resource value is used for an IAM action that cannot be scoped to a specific resource?"
@@ -204,6 +207,10 @@ cards:
     q: "An IAM policy must match project names beginning with team-. Should its string condition use StringEquals or StringLike?"
     a: "Use StringLike with team-*. StringEquals tests exact values, and both operators distinguish uppercase from lowercase."
     facts: [string-condition-matching]
+  - id: iam-138
+    q: "Which IAM permission is required to add an object to an Amazon S3 bucket?"
+    a: "s3:PutObject."
+    facts: [s3-putobject]
 ---
 
 IAM policy evaluation decides whether a request has permission to perform an action on a resource. A principal is the identity making the request. Start with the request's action, resource and context, then find every policy that applies.

@@ -60,9 +60,10 @@ cards:
     trap: true
     facts: [dx-macsec-support]
   - id: direct-connect-008
-    q: How should an architecture design AWS Direct Connect for high resiliency against both link and location failures?
-    a: Provision separate Direct Connect connections at multiple Direct Connect locations.
-    facts: [dx-redundancy]
+    q: "A company enables MACsec on a new AWS Direct Connect connection and keeps the default mode. What happens if MACsec negotiation fails?"
+    a: "Traffic keeps flowing without encryption, because a new MACsec connection starts in should_encrypt mode."
+    trap: true
+    facts: [dx-mode-default, dx-modes]
   - id: direct-connect-015
     q: "Does AWS Direct Connect encrypt traffic in transit by default?"
     a: "No. Add encryption in transit, such as an IPsec VPN over the connection or MACsec on a supported connection."
@@ -98,6 +99,9 @@ revised:
     cards: [direct-connect-008]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [direct-connect-008]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [direct-connect-008]
 ---
 Direct Connect encryption builds on its private network connection. A private path is not automatically an encrypted path.

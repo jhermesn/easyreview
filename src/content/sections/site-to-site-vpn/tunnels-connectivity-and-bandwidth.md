@@ -97,9 +97,9 @@ cards:
     a: "Set the tunnel options so AWS initiates and restarts IKE negotiation. This works with IKEv2 only, so the on-premises device must support IKEv2."
     facts: [aws-tunnel-initiation, aws-initiation-ikev2]
   - id: site-to-site-vpn-023
-    q: "A security review asks how an AWS Site-to-Site VPN establishes the keys of its IPsec tunnel between the customer gateway device and the virtual private gateway. What is the answer?"
-    a: "The two ends use Diffie-Hellman during IKE negotiation to create temporary keys."
-    facts: [ike-key-agreement]
+    q: "How does AWS Site-to-Site VPN place the endpoints of its two tunnels to support availability?"
+    a: "Each tunnel terminates in a different Availability Zone."
+    facts: [tunnel-zones]
   - id: site-to-site-vpn-024
     q: "Are the two tunnels in an AWS Site-to-Site VPN assigned one direction each?"
     a: "No. Both tunnels carry traffic in either direction. AWS normally prefers one for outbound traffic and can fail over to the other."
@@ -133,6 +133,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [site-to-site-vpn-022, site-to-site-vpn-023]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [site-to-site-vpn-023]
 ---
 Site-to-Site VPN connections use two encrypted tunnels for availability. A virtual private cloud (VPC) is an isolated virtual network in AWS.
 

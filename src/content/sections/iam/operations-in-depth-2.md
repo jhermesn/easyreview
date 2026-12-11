@@ -18,6 +18,9 @@ facts:
   - id: server-certs
     text: "ACM is the preferred place for SSL/TLS server certificates; IAM can also store server certificates, and must be used in Regions that ACM does not support."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html#id_credentials_server-certs
+  - id: eight-devices
+    text: The root user and every IAM user can each hold as many as eight MFA devices, in any mix of types, and one device is enough to sign in.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
 cards:
   - id: iam-132
     q: "Does IAM limit the number of user groups in an AWS account?"
@@ -39,10 +42,17 @@ cards:
     q: "Where should a team store a server certificate in an AWS Region that ACM does not support?"
     a: "Use IAM to store the server certificate in that Region. ACM is preferred where supported."
     facts: [server-certs]
+  - id: iam-099
+    q: "How many MFA devices can an AWS root user or IAM user register, and how many are needed to sign in?"
+    a: "Up to eight devices can be registered; one is needed to sign in."
+    facts: [eight-devices]
 revised:
   - date: 2026-11-23
     note: Two cards now cover the account alias and server certificate storage.
     cards: [iam-107]
+  - date: 2026-11-23
+    note: The MFA card now tests device registration and sign-in limits.
+    cards: [iam-099]
 ---
 Some IAM problems come from account settings and stored configuration, not from policy logic. A group quota, a billing console setting, a date boundary, an expired signing certificate or a missing ACM Region can each block work even when the policies look right.
 

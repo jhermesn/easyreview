@@ -12,12 +12,6 @@ facts:
   - id: "data-transform"
     text: "Amazon EMR can transform and move large datasets between AWS data stores."
     source: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html#emr-what-is-emr"
-  - id: "sagemaker-spark"
-    text: "Amazon SageMaker Spark can build Spark machine learning pipelines using SageMaker stages."
-    source: "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-sagemaker.html"
-  - id: "sagemaker-sdk-release"
-    text: "The bundled SageMaker Spark SDK component is unavailable in Amazon EMR 7.x and later."
-    source: "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-sagemaker.html"
 cards:
   - id: emr-013
     q: "A team needs managed Apache Spark and Hadoop clusters to process big data. Which service fits?"
@@ -31,14 +25,10 @@ cards:
     q: "Which AWS service can run Apache Spark to process and transform large datasets?"
     a: "Amazon EMR."
     facts: [big-data, data-transform]
-  - id: emr-016
-    q: "How does the Amazon EMR release affect use of the bundled Amazon SageMaker Spark SDK for Spark machine learning pipelines?"
-    a: "SageMaker Spark can build Spark machine learning pipelines with SageMaker stages. The bundled SDK component is unavailable in Amazon EMR 7.x and later."
-    facts: [sagemaker-spark, sagemaker-sdk-release]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [emr-016]
+    cards: []
 ---
 Amazon EMR runs big data frameworks such as Hadoop and Spark on managed clusters.
 
@@ -51,7 +41,6 @@ Amazon EMR runs big data frameworks such as Hadoop and Spark on managed clusters
 ### Exam cues
 
 - If the question says Spark data processing and transformation, think Amazon EMR, because it runs Spark and can transform data.
-- If the question says SageMaker Spark integration on EMR, check the release, because the bundled SDK component is unavailable from EMR 7.x.
 - If the question says Hadoop or Spark, think EMR.
 - If the question says run analytics without managing clusters, think EMR Serverless, because it provides a serverless runtime.
 

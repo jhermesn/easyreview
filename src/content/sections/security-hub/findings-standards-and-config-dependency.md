@@ -104,9 +104,9 @@ cards:
     a: "Export findings to Amazon S3. CSPM deletes active findings after 90 days without updates and archived findings after 30 days without updates."
     facts: [finding-retention]
   - id: security-hub-038
-    q: "A team uses daily AWS Config recording with Security Hub CSPM and notices that resource configuration changes do not immediately generate control findings. Why?"
-    a: "Daily AWS Config recording can delay change-triggered control findings until the 24-hour recording period ends."
-    facts: [daily-recording]
+    q: "Which AWS Systems Manager capability can send patch compliance findings to AWS Security Hub CSPM?"
+    a: "Patch Manager can send patch compliance findings to Security Hub CSPM."
+    facts: [patch-findings]
 diagrams:
   - id: security-hub-config-integration
     title: Config rule results imported as CSPM findings
@@ -166,6 +166,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [security-hub-010, security-hub-038]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [security-hub-038]
 ---
 Security Hub CSPM findings and standards build on its basic security overview. A finding is a record of a security check or detection. A control is one security check requirement; a standard groups related controls. CSPM uses AWS Security Finding Format (ASFF), a shared structure for findings from different sources.
 

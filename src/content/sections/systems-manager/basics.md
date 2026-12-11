@@ -36,9 +36,6 @@ facts:
   - id: central-view
     text: Systems Manager gives a centralized view to see and manage EC2 instances, on-premises servers and other managed nodes across an organization's accounts.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html
-  - id: run-command-history
-    text: The Run Command console shows only the start of a command's output; to keep all of it, send the output to an Amazon S3 bucket or to CloudWatch Logs.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-rc-setting-up-cwlogs.html#sysman-rc-setting-up-cwlogs
 cards:
   - id: systems-manager-114
     q: "Operations must patch hundreds of EC2 instances and on-premises servers from one place. Which AWS service fits?"
@@ -72,10 +69,6 @@ cards:
     q: "Which four AWS Systems Manager tools help teams run commands, open shells, automate tasks and store configuration values without SSH or bastion hosts?"
     a: "Run Command, Session Manager, Automation and Parameter Store."
     facts: [no-ssh]
-  - id: systems-manager-124
-    q: "What does a server need to become a managed node in AWS Systems Manager?"
-    a: "SSM Agent must be installed on the server and able to reach Systems Manager."
-    facts: [agent-required]
   - id: systems-manager-125
     q: "How can a CloudWatch alarm create an operational work item in AWS Systems Manager?"
     a: "Configure the alarm to create an OpsCenter OpsItem when it enters ALARM."
@@ -84,17 +77,13 @@ cards:
     q: "Which AWS Systems Manager tool tracks operational work items for investigation?"
     a: "OpsCenter manages OpsItems."
     facts: [opscenter-purpose]
-  - id: systems-manager-129
-    q: "The AWS Systems Manager Run Command console shows only the start of a long command output. How can a team keep the full output?"
-    a: "Send the command output to an Amazon S3 bucket or to Amazon CloudWatch Logs. The console keeps only the beginning of the output."
-    facts: [run-command-history]
 revised:
   - date: 2026-11-23
     note: The managed node card now tests the agent and service connectivity requirements.
     cards: [systems-manager-108]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [systems-manager-108, systems-manager-123, systems-manager-124, systems-manager-129]
+    cards: [systems-manager-108, systems-manager-123]
 ---
 AWS Systems Manager is the operations hub for servers: it patches, runs commands, opens sessions and stores parameters for EC2 instances and on-premises machines.
 
@@ -109,7 +98,6 @@ AWS Systems Manager is the operations hub for servers: it patches, runs commands
 - If the question says install operating system patches on managed Windows servers, think Patch Manager, because it scans and installs patches.
 - If the question says report patch and configuration association compliance, think Systems Manager Compliance, because it displays both kinds of data.
 - If the question says run commands on managed on-premises servers, think Run Command, because it supports hybrid managed nodes.
-- If the question says keep the full output of Run Command executions, think an S3 bucket or CloudWatch Logs as the output destination, because the console shows only part of it.
 - If the question says guided sizing and deployment of a third-party application, think AWS Launch Wizard, because it guides the selection of AWS resources.
 - If the question says deploy application configuration changes without redeploying code, think AWS AppConfig, because it manages configuration deployments.
 - If the question says create an operational work item from a CloudWatch alarm, think OpsCenter, because the alarm can create an OpsItem.

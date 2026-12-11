@@ -15,16 +15,18 @@ facts:
   - id: s3-transfer-acceleration
     text: "Amazon S3 Transfer Acceleration pricing is additional to data transfer pricing, but AWS waives the acceleration charge for an upload it expects will be no faster than a regular S3 transfer."
     source: https://aws.amazon.com/s3/pricing/
+  - id: budget-forecast-alert
+    text: "AWS Budgets can alert on forecasted spending against a chosen threshold."
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-configure.html
 cards:
   - id: billing-and-cost-management-034
     q: Which AWS feature gives one prioritized list of cost-saving actions (rightsizing, idle resources, Savings Plans, RIs) across all accounts and Regions?
     a: "Cost Optimization Hub."
     facts: [hub-what]
   - id: billing-and-cost-management-057
-    q: "Why might AWS Budgets be unable to forecast costs for a new account?"
-    a: "Budget forecasts require about five weeks of usage data."
-    facts: [forecast-history]
-
+    q: "A team wants AWS Budgets to warn them when forecast spending exceeds their budget. Which alert should it choose?"
+    a: "A forecasted cost alert."
+    facts: [budget-forecast-alert]
   - id: billing-and-cost-management-049
     q: "A finance team needs to compare AWS costs year over year for the past three years in Cost Explorer. What should it enable?"
     a: "Multi-year data, which keeps up to 38 months at monthly granularity."
@@ -37,6 +39,9 @@ revised:
   - date: 2026-12-03
     note: S3 waives the Transfer Acceleration charge for uploads it expects will be no faster than a regular transfer.
     cards: [billing-and-cost-management-053]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [billing-and-cost-management-057]
 ---
 Cost planning involves choosing recommendations and cost data for the task, while accounting for forecast history and transfer pricing.
 

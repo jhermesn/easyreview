@@ -63,6 +63,9 @@ facts:
   - id: iam-password
     text: "RDS can retain standard database authentication when IAM database authentication is enabled; for a PostgreSQL user granted rds_iam, IAM authentication takes precedence over password authentication."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html#UsingWithRDS.IAMDBAuth
+  - id: resource-events
+    text: "RDS event notifications report events in categories associated with RDS resources."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Events.overview.html
 cards:
   - id: rds-055
     q: "Does an Amazon RDS Multi-AZ deployment guarantee no performance impact during automated backups?"
@@ -144,6 +147,14 @@ cards:
     q: "Can an Amazon RDS database still use standard authentication after IAM database authentication is enabled?"
     a: "Yes. Users can keep signing in with passwords.\nOn PostgreSQL, a user granted `rds_iam` must use IAM: it takes precedence over that user's password."
     facts: [iam-password]
+  - id: rds-118
+    q: "A team wants notifications about events associated with Amazon RDS resources. What should it use?"
+    a: "Amazon RDS event notifications, which report events in categories associated with RDS resources."
+    facts: [resource-events]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [rds-118]
 ---
 RDS design choices affect database access, availability and operations. These details help you choose how clients connect and what to expect from backups, failover and stopped instances.
 

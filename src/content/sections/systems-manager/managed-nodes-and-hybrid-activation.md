@@ -110,6 +110,12 @@ facts:
   - id: fleet-manager
     text: "Systems Manager Fleet Manager is a console view for remotely managing nodes on AWS or on premises, showing fleet health and running common troubleshooting tasks."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager.html#fleet-manager
+  - id: agent-required
+    text: "A node is managed by Systems Manager when SSM Agent is installed on it and can reach the service."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html#what-is-systems-manager
+  - id: run-command-history
+    text: The Run Command console shows only the start of a command's output; to keep all of it, send the output to an Amazon S3 bucket or to CloudWatch Logs.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-rc-setting-up-cwlogs.html#sysman-rc-setting-up-cwlogs
 diagrams:
   - id: ssm-node-connectivity
     title: Agent connections originate on the managed node
@@ -230,10 +236,24 @@ cards:
     q: "Private EC2 nodes can reach AWS Systems Manager endpoints but patching fails behind a restrictive S3 endpoint policy. What access must the design include?"
     a: "Allow required AWS managed S3 buckets through the endpoint policy and make patch-operation buckets reachable. Systems Manager service endpoints alone do not provide the required S3 access."
     facts: [node-endpoint-services-s3]
+  - id: systems-manager-124
+    q: "What does a server need to become a managed node in AWS Systems Manager?"
+    a: "SSM Agent must be installed on the server and able to reach Systems Manager."
+    facts: [agent-required]
+  - id: systems-manager-129
+    q: "The AWS Systems Manager Run Command console shows only the start of a long command output. How can a team keep the full output?"
+    a: "Send the command output to an Amazon S3 bucket or to Amazon CloudWatch Logs. The console keeps only the beginning of the output."
+    facts: [run-command-history]
 revised:
   - date: 2026-12-03
     note: The Config rule checks running instances for a stopped or terminated SSM Agent and can flag service-managed appliances that customers cannot remediate.
     cards: [systems-manager-110]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [systems-manager-124]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [systems-manager-129]
 ---
 A Systems Manager managed node is a machine configured to receive management actions through SSM Agent. The agent is the software on the machine that connects it to Systems Manager.
 

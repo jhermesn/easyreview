@@ -55,12 +55,15 @@ cards:
     a: Yes. The agent supports EC2 instances and supported on-premises servers.
     facts: [discovery-agent-ec2]
   - id: cloud-adoption-041
-    q: Which AWS capability exports Amazon EC2 instances as VM images for on-premises virtualization platforms?
-    a: VM Import/Export, which stores the exported VM image in Amazon S3.
-    facts: [vm-export]
+    q: "A company must move whole on-premises servers to AWS, not just their files. Should it use AWS Transform MGN or AWS DataSync?"
+    a: "AWS Transform MGN. It replicates whole servers and launches them on AWS, while DataSync moves file and object data."
+    facts: [mgn, datasync]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cloud-adoption-041]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [cloud-adoption-041]
 ---
 AWS migration services help discover on-premises servers and move them to AWS. Some were renamed or closed to new customers, so exam questions may use older names.

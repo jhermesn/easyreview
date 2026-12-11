@@ -6,9 +6,6 @@ facts:
   - id: serverless-containers
     text: "AWS Fargate runs containers without provisioning, configuring or scaling clusters of EC2 instances; you set CPU and memory per task."
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html#AWS_Fargate
-  - id: linux-ephemeral-storage
-    text: "Fargate Linux tasks on platform version 1.4.0 or later receive at least 20 GiB of ephemeral storage by default."
-    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-storage.html
 cards:
   - id: fargate-017
     q: "A team wants to run containers on ECS without managing any EC2 instances. What should it use?"
@@ -18,17 +15,13 @@ cards:
     q: "What resources does a team choose for an AWS Fargate task?"
     a: "Set CPU and memory per task."
     facts: [serverless-containers]
-  - id: fargate-018
-    q: "How much ephemeral storage does an AWS Fargate Linux task receive by default on platform version 1.4.0 or later?"
-    a: "At least 20 GiB."
-    facts: [linux-ephemeral-storage]
 revised:
   - date: 2026-11-23
     note: The card now asks which resources are set per task.
     cards: [fargate-003]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [fargate-018]
+    cards: []
 ---
 AWS Fargate is serverless compute for containers: you run tasks without managing servers.
 
@@ -44,7 +37,6 @@ AWS Fargate is serverless compute for containers: you run tasks without managing
 
 ### Remember
 
-- Fargate Linux platform version 1.4.0 or later: at least 20 GiB of ephemeral storage by default.
 - You choose CPU and memory per task.
 
 > **Trap:** Fargate is not a separate orchestrator; it is the serverless way to run ECS (or EKS) workloads.

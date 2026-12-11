@@ -48,15 +48,18 @@ cards:
     a: "It provides best practices and questions for evaluating how well an architecture aligns with AWS guidance."
     facts: [framework]
   - id: well-architected-021
-    q: A team is setting up organization-wide capabilities before production workloads. Which part of the AWS Well-Architected Framework guides this setup?
-    a: Cloud Foundations covers organization-wide capabilities needed before production workloads.
-    facts: [cloud-foundations]
+    q: What is a workload in the AWS Well-Architected Framework?
+    a: A set of components that together deliver business value.
+    facts: [workload]
 revised:
   - date: 2026-11-23
     note: The Well-Architected card now tests the definition of a workload.
     cards: [well-architected-021]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [well-architected-021]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [well-architected-021]
 ---
 The AWS Well-Architected Framework is AWS's set of best practices for cloud architectures. It is organized in six pillars and comes with questions that show how well a workload follows them.

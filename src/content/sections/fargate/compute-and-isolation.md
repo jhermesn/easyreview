@@ -72,6 +72,9 @@ facts:
   - id: fargate-linux-largest
     text: "The largest listed Fargate Linux task size is 32 vCPUs with up to 244 GB of memory."
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html
+  - id: linux-ephemeral-storage
+    text: "Fargate Linux tasks on platform version 1.4.0 or later receive at least 20 GiB of ephemeral storage by default."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-storage.html
 cards:
   - id: fargate-001
     q: Who manages container hosts for ECS Fargate, and what is the isolation boundary?
@@ -128,6 +131,10 @@ cards:
     q: "What is the largest listed CPU and memory combination for an Amazon ECS Fargate Linux task?"
     a: "32 vCPUs and 244 GB of memory."
     facts: [fargate-linux-largest]
+  - id: fargate-018
+    q: "How much ephemeral storage does an AWS Fargate Linux task receive by default on platform version 1.4.0 or later?"
+    a: "At least 20 GiB."
+    facts: [linux-ephemeral-storage]
 diagrams:
   - id: fargate-task-launch
     title: ECS places a task on managed compute
@@ -172,6 +179,9 @@ revised:
   - date: 2026-11-23
     note: The card now tests isolation between ECS Fargate tasks.
     cards: [fargate-005]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [fargate-018]
 ---
 Fargate supplies container compute without requiring you to manage worker hosts. ECS runs tasks, groups of containers deployed together, while EKS runs Kubernetes pods. The isolation boundary surrounds each task or pod, not every container inside it.
 
