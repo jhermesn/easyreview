@@ -27,7 +27,8 @@
                 "xray/service-instrumentation",
                 "xray/traces-segments-and-propagation",
                 "firehose/destinations-and-buffering",
-                "firehose/delivery-failures-and-backup"
+                "firehose/delivery-failures-and-backup",
+                "reference-architectures/serverless-event-driven-application"
               ]
             },
             {
@@ -69,7 +70,8 @@
                 "cloudwatch/metric-filters-and-patterns",
                 "cloudtrail/api-event-alerts",
                 "health/event-notifications-basics",
-                "managed-prometheus/alerting-rules-and-sns"
+                "managed-prometheus/alerting-rules-and-sns",
+                "reference-architectures/serverless-event-driven-application"
               ]
             }
           ]
@@ -104,7 +106,8 @@
               "sections": [
                 "eventbridge/event-buses-and-patterns",
                 "eventbridge/pipes-filtering-and-enrichment",
-                "eventbridge/target-retries-and-dead-letter-queues"
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "reference-architectures/serverless-event-driven-application"
               ]
             },
             {
@@ -223,7 +226,9 @@
                 "ecs/service-auto-scaling",
                 "ecs/capacity-providers",
                 "eks/pod-and-node-scaling",
-                "lambda/concurrency-controls"
+                "lambda/concurrency-controls",
+                "reference-architectures/three-tier-web-application",
+                "reference-architectures/container-microservices"
               ]
             },
             {
@@ -235,7 +240,8 @@
                 "cloudfront/ttl-stale-content-and-invalidation",
                 "elasticache/engines-replicas-and-multi-az",
                 "elasticache/use-cases-and-engine-choice",
-                "dynamodb/dax-read-caching"
+                "dynamodb/dax-read-caching",
+                "reference-architectures/three-tier-web-application"
               ]
             },
             {
@@ -268,7 +274,9 @@
                 "route53/endpoint-and-calculated-health-checks",
                 "route53/alarm-based-health-checks",
                 "route53/alias-records-and-target-health",
-                "route53/dns-failover-and-testing"
+                "route53/dns-failover-and-testing",
+                "reference-architectures/three-tier-web-application",
+                "reference-architectures/multi-region-warm-standby"
               ]
             },
             {
@@ -284,7 +292,8 @@
                 "efs/regional-and-one-zone-file-systems",
                 "elasticache/engines-replicas-and-multi-az",
                 "reference-architectures/three-tier-web-application",
-                "application-recovery-controller/zonal-shift-and-autoshift"
+                "application-recovery-controller/zonal-shift-and-autoshift",
+                "reference-architectures/container-microservices"
               ]
             }
           ]
@@ -302,7 +311,8 @@
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
                 "dynamodb/backups-and-point-in-time-recovery",
-                "storage-gateway/volume-and-tape-gateways"
+                "storage-gateway/volume-and-tape-gateways",
+                "reference-architectures/multi-region-warm-standby"
               ]
             },
             {
@@ -317,7 +327,8 @@
                 "backup/restore-testing-and-audit-evidence",
                 "disaster-recovery/rto-and-rpo",
                 "disaster-recovery/recovery-strategy-selection",
-                "ebs/fast-snapshot-restore"
+                "ebs/fast-snapshot-restore",
+                "reference-architectures/multi-region-warm-standby"
               ]
             },
             {
@@ -397,7 +408,8 @@
                 "cloudformation/change-sets-and-update-behavior",
                 "vpc/ip-addressing-and-nat-instances",
                 "iam/policy-evaluation",
-                "cdk/bootstrap-resources-and-roles"
+                "cdk/bootstrap-resources-and-roles",
+                "reference-architectures/container-microservices"
               ]
             },
             {
@@ -420,7 +432,8 @@
                 "deployment-strategies/traffic-shifting-and-health-gates",
                 "codedeploy/deployment-configurations",
                 "codedeploy/ec2-blue-green",
-                "codedeploy/rollbacks"
+                "codedeploy/rollbacks",
+                "reference-architectures/container-microservices"
               ]
             },
             {
@@ -471,7 +484,8 @@
                 "sqs/dead-letter-queues-and-redrive",
                 "sqs/visibility-retention-and-polling",
                 "devops-agent/basics",
-                "devops-agent/incident-investigations"
+                "devops-agent/incident-investigations",
+                "reference-architectures/serverless-event-driven-application"
               ]
             }
           ]
@@ -497,7 +511,8 @@
                 "iam/cross-account-roles-and-resource-policies",
                 "iam/external-id-and-mfa-conditions",
                 "iam/saml-and-oidc-federation",
-                "iam/policy-evaluation"
+                "iam/policy-evaluation",
+                "reference-architectures/secure-multi-account-access"
               ]
             },
             {
@@ -521,7 +536,8 @@
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "iam/cross-account-roles-and-resource-policies",
                 "control-tower/landing-zone-and-shared-accounts",
-                "control-tower/account-factory-basics"
+                "control-tower/account-factory-basics",
+                "reference-architectures/secure-multi-account-access"
               ]
             },
             {
@@ -543,7 +559,8 @@
                 "config/automation-remediation-and-retries",
                 "organizations/service-control-policies",
                 "control-tower/basics",
-                "config/conformance-packs"
+                "config/conformance-packs",
+                "reference-architectures/secure-multi-account-access"
               ]
             }
           ]
@@ -596,7 +613,8 @@
                 "secrets-manager/managed-and-lambda-rotation",
                 "systems-manager/securestring-encryption",
                 "systems-manager/parameter-store-tiers-and-policies",
-                "cloudformation/dynamic-references"
+                "cloudformation/dynamic-references",
+                "reference-architectures/container-microservices"
               ]
             },
             {
@@ -635,7 +653,8 @@
                 "vpc/subnets-and-gateways",
                 "vpc/ip-addressing-and-nat-instances",
                 "vpc/route-tables-and-peering",
-                "vpc/security-groups-and-network-acls"
+                "vpc/security-groups-and-network-acls",
+                "reference-architectures/three-tier-web-application"
               ]
             },
             {
@@ -645,7 +664,8 @@
               "sections": [
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "privatelink/interface-endpoints-and-private-access",
-                "vpc/route-tables-and-peering"
+                "vpc/route-tables-and-peering",
+                "reference-architectures/hybrid-network-hub"
               ]
             },
             {
@@ -686,7 +706,8 @@
               "sections": [
                 "route53/public-zone-delegation",
                 "route53/private-hosted-zones",
-                "route53/resolver-endpoints-and-rules"
+                "route53/resolver-endpoints-and-rules",
+                "reference-architectures/hybrid-network-hub"
               ]
             },
             {
@@ -698,7 +719,9 @@
                 "route53/alias-records-and-target-health",
                 "route53/dns-failover-and-testing",
                 "route53/public-dns-query-logging",
-                "route53/resolver-query-logging"
+                "route53/resolver-query-logging",
+                "reference-architectures/three-tier-web-application",
+                "reference-architectures/multi-region-warm-standby"
               ]
             },
             {
@@ -729,7 +752,8 @@
                 "vpc/security-groups-and-network-acls",
                 "vpc/network-access-and-reachability-analyzers",
                 "vpc/flow-logs",
-                "transit-gateway/attachments-route-tables-and-sharing"
+                "transit-gateway/attachments-route-tables-and-sharing",
+                "reference-architectures/hybrid-network-hub"
               ]
             },
             {
@@ -769,7 +793,8 @@
                 "route53/resolver-endpoints-and-rules",
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "client-vpn/remote-user-connectivity",
-                "direct-connect/connections-lags-and-gateways"
+                "direct-connect/connections-lags-and-gateways",
+                "reference-architectures/hybrid-network-hub"
               ]
             },
             {

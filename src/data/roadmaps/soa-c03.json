@@ -1,0 +1,203 @@
+{
+ "cert": "soa-c03",
+ "stages": [
+  {
+   "id": "accounts",
+   "title": {
+    "en": "Accounts and access",
+    "pt-br": "Contas e acesso"
+   },
+   "goal": {
+    "en": "IAM roles and policies, Identity Center, Organizations with SCPs, Control Tower, and sharing resources across accounts.",
+    "pt-br": "Roles e políticas do IAM, Identity Center, Organizations com SCPs, Control Tower e compartilhamento de recursos entre contas."
+   },
+   "units": [
+    "iam",
+    "iam-identity-center",
+    "organizations",
+    "control-tower",
+    "resource-access-manager",
+    "service-catalog"
+   ]
+  },
+  {
+   "id": "networking",
+   "title": {
+    "en": "VPC networking and DNS",
+    "pt-br": "Redes VPC e DNS"
+   },
+   "goal": {
+    "en": "Subnets, routes, security groups and NACLs, private connectivity, hybrid links, Route 53 and content delivery, and how to troubleshoot them.",
+    "pt-br": "Sub-redes, rotas, security groups e NACLs, conectividade privada, links híbridos, Route 53 e entrega de conteúdo, e como diagnosticar cada um."
+   },
+   "units": [
+    "vpc",
+    "privatelink",
+    "transit-gateway",
+    "site-to-site-vpn",
+    "direct-connect",
+    "client-vpn",
+    "route53",
+    "cloudfront",
+    "global-accelerator",
+    "elastic-load-balancing"
+   ]
+  },
+  {
+   "id": "compute",
+   "title": {
+    "en": "Compute and containers",
+    "pt-br": "Computação e contêineres"
+   },
+   "goal": {
+    "en": "EC2 instances and images, Auto Scaling, Lambda, and running containers on ECS and EKS.",
+    "pt-br": "Instâncias e imagens EC2, Auto Scaling, Lambda e contêineres no ECS e no EKS."
+   },
+   "units": [
+    "ec2",
+    "ec2-auto-scaling",
+    "application-auto-scaling",
+    "ec2-image-builder",
+    "lambda",
+    "ecs",
+    "eks",
+    "ecr"
+   ]
+  },
+  {
+   "id": "data",
+   "title": {
+    "en": "Storage and databases",
+    "pt-br": "Armazenamento e bancos de dados"
+   },
+   "goal": {
+    "en": "S3, EBS and shared file systems, data transfer, and operating RDS, Aurora, DynamoDB and ElastiCache.",
+    "pt-br": "S3, EBS e sistemas de arquivos compartilhados, transferência de dados e operação de RDS, Aurora, DynamoDB e ElastiCache."
+   },
+   "units": [
+    "s3",
+    "ebs",
+    "efs",
+    "fsx-for-windows",
+    "fsx-for-lustre",
+    "fsx-for-netapp-ontap",
+    "fsx-for-openzfs",
+    "storage-gateway",
+    "datasync",
+    "rds",
+    "aurora",
+    "dynamodb",
+    "elasticache"
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": {
+    "en": "Monitoring and logging",
+    "pt-br": "Monitoramento e logs"
+   },
+   "goal": {
+    "en": "CloudWatch metrics, alarms, logs and dashboards, CloudTrail, tracing, Prometheus and Grafana, and notifications.",
+    "pt-br": "Métricas, alarmes, logs e dashboards do CloudWatch, CloudTrail, tracing, Prometheus e Grafana, e notificações."
+   },
+   "units": [
+    "cloudwatch",
+    "cloudtrail",
+    "xray",
+    "adot",
+    "managed-prometheus",
+    "managed-grafana",
+    "health",
+    "athena",
+    "firehose",
+    "sns",
+    "ses"
+   ]
+  },
+  {
+   "id": "automation",
+   "title": {
+    "en": "Deployment and automation",
+    "pt-br": "Implantação e automação"
+   },
+   "goal": {
+    "en": "CloudFormation, the CDK and Terraform, Systems Manager, event-driven automation, deployment strategies, and AI help for operations.",
+    "pt-br": "CloudFormation, CDK e Terraform, Systems Manager, automação por eventos, estratégias de implantação e IA aplicada a operações."
+   },
+   "units": [
+    "cloudformation",
+    "cdk",
+    "configuration-management",
+    "systems-manager",
+    "eventbridge",
+    "sqs",
+    "step-functions",
+    "deployment-strategies",
+    "codedeploy",
+    "codepipeline",
+    "codecommit",
+    "devops-agent",
+    "kiro",
+    "bedrock"
+   ]
+  },
+  {
+   "id": "reliability",
+   "title": {
+    "en": "Backup and recovery",
+    "pt-br": "Backup e recuperação"
+   },
+   "goal": {
+    "en": "AWS Backup, restores against RTO and RPO, disaster recovery strategies, and the end-to-end designs that tie them together.",
+    "pt-br": "AWS Backup, restaurações dentro do RTO e do RPO, estratégias de recuperação de desastres e os designs completos que juntam tudo."
+   },
+   "units": [
+    "backup",
+    "disaster-recovery",
+    "application-recovery-controller",
+    "reference-architectures"
+   ]
+  },
+  {
+   "id": "security",
+   "title": {
+    "en": "Security and compliance",
+    "pt-br": "Segurança e conformidade"
+   },
+   "goal": {
+    "en": "Encryption with KMS and ACM, secrets, Config rules and conformance packs, findings from Security Hub, GuardDuty, Inspector and Macie, and edge protection.",
+    "pt-br": "Criptografia com KMS e ACM, segredos, regras e conformance packs do Config, findings do Security Hub, GuardDuty, Inspector e Macie, e proteção de borda."
+   },
+   "units": [
+    "kms",
+    "acm",
+    "secrets-manager",
+    "config",
+    "security-hub",
+    "guardduty",
+    "inspector",
+    "macie",
+    "security-agent",
+    "trusted-advisor",
+    "waf",
+    "shield",
+    "network-firewall"
+   ]
+  },
+  {
+   "id": "cost",
+   "title": {
+    "en": "Cost and performance",
+    "pt-br": "Custo e desempenho"
+   },
+   "goal": {
+    "en": "Rightsizing with Compute Optimizer and reading costs by service, tag and purchase option.",
+    "pt-br": "Rightsizing com o Compute Optimizer e leitura de custos por serviço, tag e opção de compra."
+   },
+   "units": [
+    "compute-optimizer",
+    "billing-and-cost-management"
+   ]
+  }
+ ]
+}
