@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-09",
+  "retrieved": "2026-12-11",
   "exams": {
     "clf-c02": {
       "source": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
@@ -58,7 +58,12 @@
       "format": "65 questions; either multiple choice or multiple response",
       "cost": "150 USD. Visit Exam pricing for additional cost information, including foreign exchange rates",
       "testing": "Pearson VUE testing center or online proctored exam",
-      "languages": "English, Japanese, Korean, and Simplified Chinese. The AWS Certified CloudOps Engineer - Associate exam in Simplified Chinese and Korean will be retired after November 19, 2026."
+      "languages": "English, Japanese, Korean, and Simplified Chinese. The AWS Certified CloudOps Engineer - Associate exam in Simplified Chinese and Korean will be retired after November 19, 2026.",
+      "guide": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html",
+      "passingScore": "720",
+      "scaledScore": "100–1,000",
+      "scoredQuestions": "50",
+      "unscoredQuestions": "15"
     },
     "dea-c01": {
       "source": "https://aws.amazon.com/certification/certified-data-engineer-associate/",
