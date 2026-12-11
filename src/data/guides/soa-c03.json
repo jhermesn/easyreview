@@ -443,7 +443,6 @@
               "text": "Use and manage third-party tools to automate resource deployment (for example, Terraform, Git).",
               "sections": [
                 "codecommit/repositories-and-git-access",
-                "codepipeline/stages-actions-and-triggers",
                 "service-catalog/products-portfolios-and-versions",
                 "configuration-management/terraform-operations"
               ]
