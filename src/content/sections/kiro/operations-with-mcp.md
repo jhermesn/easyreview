@@ -41,7 +41,7 @@ Kiro can use Model Context Protocol (MCP) servers to bring AWS resource data int
 
 1. Connect an MCP server in Kiro IDE or CLI. AWS API access requires suitable IAM credentials.
 2. Query metric trends with CloudWatch MCP tools. Use Application Signals MCP to relate errors and deployment events to code; service events also live in CloudWatch Logs.
-3. Read the tool results in chat and decide the fix; Kiro acts only through the tools and credentials it was given.
+3. Use the metric trends and service events returned by the tools to investigate the issue and decide the fix.
 
 ### Exam cues
 

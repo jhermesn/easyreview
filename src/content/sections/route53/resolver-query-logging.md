@@ -11,16 +11,15 @@ facts:
   - id: rql-destinations
     text: Resolver query logging configurations send logs to Amazon S3, CloudWatch Logs or a Data Firehose
       delivery stream in the same Region as the configuration.
-    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logging-configurations-managing.html
   - id: rql-ram
     text: You can share a Resolver query logging configuration across accounts in an organization with AWS
       RAM so multiple accounts log to one central destination.
-    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logging-configurations-managing-sharing.html
   - id: rql-vs-public
-    text: Resolver query logging captures internal VPC and endpoint DNS queries to S3, CloudWatch Logs or
-      Firehose, whereas public hosted zone query logging captures queries reaching Route 53 public name
-      servers to CloudWatch Logs in us-east-1.
-    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html
+    text: Public hosted zone query logging records queries reaching Route 53 for that zone in a CloudWatch
+      Logs log group in us-east-1.
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html
 cards:
   - id: route53-094
     q: A team needs to log DNS queries made by EC2 instances inside a VPC and queries forwarded through

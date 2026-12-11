@@ -10,11 +10,17 @@ facts:
     text: AWS Config provides sample conformance pack YAML templates for common operational and security frameworks, and teams can also author custom YAML templates.
     source: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html#conformance-packs
   - id: pack-deployment-scope
-    text: A conformance pack can be deployed to a single AWS account and Region or across an AWS Organizations organization from the management account or a delegated administrator.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html#conformance-packs
+    text: Organization conformance packs can be deployed to member accounts from the management account or a delegated administrator, with a separate API call per Region.
+    source: https://docs.aws.amazon.com/config/latest/developerguide/conformance-pack-organization-apis.html
   - id: compliance-score
-    text: A conformance pack compliance score is the percentage of compliant rule-resource combinations out of all possible evaluations, or INSUFFICIENT_DATA when no evaluations exist yet.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html
+    text: A conformance pack compliance score expresses compliant rule-resource pairs as a percentage of all possible rule-resource pairs in the pack.
+    source: https://docs.aws.amazon.com/config/latest/APIReference/API_ConformancePackComplianceScore.html
+  - id: compliance-score-no-data
+    text: A conformance pack without evaluation results has a compliance score of INSUFFICIENT_DATA.
+    source: https://docs.aws.amazon.com/config/latest/APIReference/API_ConformancePackComplianceScore.html
+  - id: aggregator-read-only
+    text: An AWS Config aggregator only reads configuration and compliance data from source accounts and Regions; it cannot deploy rules into them.
+    source: https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html
 cards:
   - id: config-068
     q: A team wants to deploy and track a standardized set of AWS Config rules and remediation actions together as one package across all accounts in an organization. What should it use?
@@ -32,6 +38,7 @@ cards:
     a: It divides **compliant rule-resource combinations** by total possible rule-resource combinations in the pack as a percentage. It reports `INSUFFICIENT_DATA` when no rule evaluations exist yet.
     facts:
       - compliance-score
+      - compliance-score-no-data
 ---
 An AWS Config conformance pack bundles Config rules and remediation actions into a single YAML-defined package. Instead of deploying and tracking rules one by one, operators roll out and measure an entire compliance baseline at once.
 

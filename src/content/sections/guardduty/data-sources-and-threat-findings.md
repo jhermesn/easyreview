@@ -66,8 +66,11 @@ facts:
     text: To contain a potentially compromised EC2 instance, AWS recommends moving it to a dedicated isolation security group and removing its other security groups, then investigating it.
     source: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html
   - id: remediate-credentials
-    text: For potentially compromised IAM credentials, find the affected user or role in the finding and remove the attacker's access, for example by rotating or deleting the access keys.
-    source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_remediate.html
+    text: A GuardDuty credential finding identifies the affected IAM user or role in its resource details.
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-creds.html
+  - id: replace-compromised-keys
+    text: AWS recommends replacing a potentially compromised IAM access key and deleting the old key.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/securing_access-keys.html
 cards:
   - id: guardduty-044
     q: "A security team investigates an API request made with AWS account root user sign-in credentials. Which Amazon GuardDuty finding type can identify this activity?"
@@ -118,7 +121,7 @@ cards:
   - id: guardduty-047
     q: "An Amazon GuardDuty finding shows that an IAM user's access keys are being used by an attacker. What should the operator do?"
     a: "Rotate or delete the affected access keys to remove the attacker's access.\nFirst identify the user or role named in the finding."
-    facts: [remediate-credentials]
+    facts: [remediate-credentials, replace-compromised-keys]
 revised:
   - date: 2026-11-23
     note: The GuardDuty cards now cover severity scores and standalone Malware Protection for S3.

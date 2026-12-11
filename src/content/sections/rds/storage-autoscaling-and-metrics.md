@@ -62,8 +62,14 @@ facts:
     text: Performance Insights produces proactive RDS recommendations when monitored metrics cross learned thresholds; paid retention must be enabled.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/monitoring-recommendations.html
   - id: guru-insights
-    text: Enabling DevOps Guru for RDS provides anomaly-based reactive insights and threshold-based proactive recommendations.
+    text: DevOps Guru for RDS provides anomaly-based reactive insights and threshold-based proactive recommendations.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/monitoring-recommendations.html
+  - id: guru-new-customers-blocked
+    text: DevOps Guru stopped accepting new customers on October 29, 2026.
+    source: https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html
+  - id: guru-support-end
+    text: Customers signed up before October 29, 2026 can use DevOps Guru until support ends on September 30, 2027.
+    source: https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html
   - id: apply-configuration-recommendations
     text: Active RDS configuration recommendations can be applied immediately, deferred to the maintenance window, or dismissed.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/monitoring-recommendations.html
@@ -123,8 +129,8 @@ cards:
     facts: [provisioned-iops-choice]
   - id: rds-127
     q: Amazon RDS needs proactive performance advice and anomaly-based insights. Which features provide these?
-    a: Performance Insights with paid retention provides proactive advice. Enable DevOps Guru for RDS for reactive anomaly insights and proactive advice.
-    facts: [proactive-insights, guru-insights]
+    a: Performance Insights with paid retention provides proactive recommendations. DevOps Guru for RDS adds anomaly-based insights, but it is closed to new customers since October 29, 2026 and its support ends September 30, 2027.
+    facts: [proactive-insights, guru-insights, guru-new-customers-blocked, guru-support-end]
   - id: rds-128
     q: An Amazon RDS recommendation identifies a performance issue. Should it be treated like an immediately applicable configuration change?
     a: Review its cause and perform the remediation. Configuration recommendations separately allow immediate application or a maintenance window.

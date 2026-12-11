@@ -31,8 +31,11 @@ facts:
     text: For a connected private repository, AWS Security Agent can propose a penetration test fix in a pull request; S3 source fixes are downloadable diffs.
     source: https://docs.aws.amazon.com/securityagent/latest/userguide/remediate-finding.html
   - id: retest
-    text: A new penetration test run retests findings from its latest completed full run, excluding accepted findings, false positives and unconfirmed findings.
-    source: https://docs.aws.amazon.com/securityagent/latest/userguide/review-penetration-findings.html#retest-previous-findings
+    text: A penetration test rerun checks eligible findings from its latest completed full run before looking for new findings.
+    source: https://docs.aws.amazon.com/securityagent/latest/userguide/review-penetration-findings.html
+  - id: retest-exclusions
+    text: Automatic retesting excludes accepted findings, false positives and findings the agent could not confirm.
+    source: https://docs.aws.amazon.com/securityagent/latest/userguide/review-penetration-findings.html
   - id: review-fixes
     text: Generated remediation code needs human review and testing before deployment.
     source: https://docs.aws.amazon.com/securityagent/latest/userguide/security-best-practices.html#_review_and_test_generated_remediation_code
@@ -91,7 +94,7 @@ cards:
     q: Will the next AWS Security Agent penetration test automatically retest a previous finding marked as accepted?
     a: No. Accepted findings are excluded from automatic retesting of previous findings.
     trap: true
-    facts: [retest]
+    facts: [retest-exclusions]
 ---
 AWS Security Agent tests a running application for exploitable weaknesses. Operators configure access, examine findings and review proposed fixes.
 

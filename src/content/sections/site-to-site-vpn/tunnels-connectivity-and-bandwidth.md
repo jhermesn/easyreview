@@ -71,13 +71,16 @@ facts:
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-cloudwatch-vpn.html
   - id: vpn-tunnel-logs
     text: "Site-to-Site VPN tunnel logs in CloudWatch Logs record IKE Phase 1 and IPsec Phase 2 negotiation failures, dead peer detection timeouts and BGP session events."
-    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/Troubleshooting.html
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html
   - id: vpn-ike-ipsec-mismatch
     text: "Mismatched IKE or IPsec parameters, such as encryption, integrity, Diffie-Hellman group, pre-shared key or traffic selectors, prevent a Site-to-Site VPN tunnel from coming up or passing traffic."
-    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/Troubleshooting.html
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html
   - id: vpn-bgp-limits
-    text: "If a customer gateway advertises more BGP routes than the VPN quota (100 for a virtual private gateway, 1,000 for a transit gateway), AWS drops the BGP session to Idle."
-    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/Troubleshooting.html
+    text: "A customer gateway can advertise at most 100 dynamic routes to a VPN on a virtual private gateway, or 1,000 to a VPN on a transit gateway."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html
+  - id: vpn-bgp-prefix-violation
+    text: "AWS terminates a Site-to-Site VPN BGP session when the peer exceeds its prefix limit."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html
 cards:
   - id: site-to-site-vpn-001
     q: What are the tunnel and bandwidth options for AWS Site-to-Site VPN?
@@ -132,7 +135,7 @@ cards:
   - id: site-to-site-vpn-030
     q: "A dynamically routed Site-to-Site VPN tunnel's BGP session drops from Established to Idle after the on-premises router advertises additional prefixes. What limit was likely exceeded?"
     a: "The BGP route advertisement quota: **100 routes** on a virtual private gateway or **1,000 routes** on a transit gateway. Summarize routes to stay within the limit."
-    facts: [vpn-bgp-limits]
+    facts: [vpn-bgp-limits, vpn-bgp-prefix-violation]
 diagrams:
   - id: vpn-two-tunnels
     title: Two VPN tunnels

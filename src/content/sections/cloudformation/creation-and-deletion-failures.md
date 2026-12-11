@@ -54,8 +54,20 @@ facts:
     text: When a rollback blocker cannot be fixed, ResourcesToSkip skips only resources that failed during rollback, marking them UPDATE_COMPLETE while requiring manual reconciliation before the next update.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html#using-cfn-updating-stacks-continueupdaterollback
   - id: common-create-update-failures
-    text: Insufficient IAM permissions or capabilities, reached service quotas, and subnets without free IP addresses are common causes of CloudFormation create and update failures.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html#troubleshooting
+    text: CloudFormation operations require IAM permissions for the underlying services used by the stack.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html
+  - id: resource-quota-failures
+    text: CloudFormation resource creation or replacement can fail when it exceeds a service resource quota.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html
+  - id: subnet-free-addresses
+    text: The EC2 error InsufficientFreeAddressesInSubnet means the subnet lacks enough unused private IP addresses for the request.
+    source: https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html
+  - id: check-subnet-addresses
+    text: EC2 DescribeSubnets reports the number of unused IP addresses in a subnet.
+    source: https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html
+  - id: stopped-instance-addresses
+    text: Private IP addresses assigned to stopped EC2 instances remain unavailable for new requests.
+    source: https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html
 cards:
   - id: cloudformation-041
     q: A CloudFormation stack reaches ROLLBACK_COMPLETE after its first creation failed. How can the
@@ -124,8 +136,12 @@ cards:
     facts: [update-rollback-failed, resources-to-skip]
   - id: cloudformation-169
     q: A CloudFormation stack fails while creating a subnet-attached resource with an insufficient free addresses error. What caused the failure?
-    a: The target subnet has exhausted its available IP addresses. Free unused ENIs or instances, or deploy into a subnet with a larger CIDR block.
-    facts: [common-create-update-failures]
+    a: The subnet lacks enough unused private IP addresses for the request. Check available addresses with EC2 DescribeSubnets; stopping instances does not release their addresses.
+    facts: [subnet-free-addresses, check-subnet-addresses, stopped-instance-addresses]
+revised:
+  - date: 2026-12-11
+    note: "An insufficient subnet address error means the request needs more unused addresses than are available; stopped instances keep their addresses."
+    cards: [cloudformation-169]
 ---
 CloudFormation events explain which resource operation failed and why. Recovery depends on whether creation failed, rollback finished, or deletion left resources behind.
 
@@ -149,7 +165,8 @@ CloudFormation events explain which resource operation failed and why. Recovery 
 - If the question says a failed initial deployment must be inspected and resumed, think preserve successfully provisioned resources, because automatic rollback would remove the successful creations.
 - If the question says `ROLLBACK_COMPLETE` after the first create, think delete and recreate, because that state allows only deletion.
 - If the question says a stack is stuck in `UPDATE_ROLLBACK_FAILED`, think fix the cause and run `Continue update rollback` (with `ResourcesToSkip` only for unfixable rollback blockers), because further updates are blocked until `UPDATE_ROLLBACK_COMPLETE`.
-- If the question says a create or update fails on permissions, quotas, or subnet capacity, think IAM permissions or capabilities, service quota increases, or freeing or expanding subnet IP addresses, because those are common operator blockers.
+- If the question says a stack operation fails on permissions or quotas, think underlying service permissions and resource quotas, because CloudFormation needs both to provision resources.
+- If the question says `InsufficientFreeAddressesInSubnet`, think available private IP addresses in `DescribeSubnets`, because the request needs more unused addresses than the subnet has.
 
 ### Remember
 
