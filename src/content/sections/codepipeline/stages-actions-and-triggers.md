@@ -57,9 +57,9 @@ facts:
     source: https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-executions
 cards:
   - id: codepipeline-058
-    q: "How can a team stop CodePipeline executions from entering the next stage?"
-    a: "Disable the transition into that stage."
-    facts: [disable-transition]
+    q: "A team wants CodePipeline to run build and test actions only after earlier actions in the stage succeed. How can it order the actions?"
+    a: "Assign higher run order values to the later actions. Actions with the same run order run in parallel."
+    facts: [ordered-actions]
   - id: codepipeline-015
     q: A CodePipeline pipeline uses CodeCommit and starts twice for each push after an EventBridge rule
       is added. What should the team change?
@@ -90,14 +90,10 @@ cards:
       - filter-logic
       - filter-excludes
   - id: codepipeline-034
-    q: A PARALLEL CodePipeline execution with a CodeCommit source builds a later commit than the one
-      that triggered it. Why?
-    a: The CodeCommit source clones HEAD when the source action starts. Connections sources capture the
-      pushed commit.
-    trap: true
+    q: A team stores its application in an external Git repository and wants CodePipeline to start when repository changes occur. What should it use?
+    a: Use an AWS CodeConnections source action. Provider webhook events start the pipeline when repository changes occur.
     facts:
-      - parallel-codecommit
-      - connection-revision
+      - connection-source
 diagrams:
   - id: pipeline-release-order
     title: A source revision moves through release actions
@@ -140,6 +136,10 @@ diagrams:
     steps:
       - The source action provides the revision as an artifact.
       - After build and test succeed, the deployment action consumes the build artifact.
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [codepipeline-034, codepipeline-058]
 ---
 CodePipeline coordinates a software release through stages, which group related work, and actions, which perform that work. An execution is one trip through this workflow.
 

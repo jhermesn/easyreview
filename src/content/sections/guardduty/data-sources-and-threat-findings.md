@@ -73,8 +73,8 @@ facts:
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/securing_access-keys.html
 cards:
   - id: guardduty-044
-    q: "A security team investigates an API request made with AWS account root user sign-in credentials. Which Amazon GuardDuty finding type can identify this activity?"
-    a: "`Policy:IAMUser/RootCredentialUsage`."
+    q: "A security team wants to detect API requests made with AWS account root user credentials. Which service can generate a finding for this activity?"
+    a: "Amazon GuardDuty can generate a finding when an API request uses root user sign-in credentials."
     facts: [root-credential-usage]
   - id: guardduty-007
     q: A team has not configured a CloudTrail trail or VPC Flow Logs delivery. Can GuardDuty analyze foundational events?
@@ -126,6 +126,9 @@ revised:
   - date: 2026-11-23
     note: The GuardDuty cards now cover severity scores and standalone Malware Protection for S3.
     cards: [guardduty-031]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [guardduty-044]
 ---
 GuardDuty findings report potential security issues in accounts, workloads, or data.
 

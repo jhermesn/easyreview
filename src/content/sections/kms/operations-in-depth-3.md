@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER kms/operations-in-depth-3"
+title: KMS access conditions and rotation checks
 level: professional
 order: 125
 facts:
@@ -54,18 +54,26 @@ cards:
       - auto-range
       - config-rule
 ---
-PLACEHOLDER first paragraph.
+KMS key policies can limit who uses a key and how AWS services act on a principal's behalf. Automatic rotation settings and AWS Config checks address a separate question: whether a key rotates at the required interval.
 
 ### How it works
 
-PLACEHOLDER
+1. Use `aws:PrincipalOrgID` in a key policy to scope listed actions to an organization, or `aws:PrincipalOrgPaths` to scope them to an organizational unit. `aws:PrincipalIsAWSService` identifies an AWS service principal, which can be used to exempt service principals from a Deny rule.
+2. AWS services commonly create grants to use KMS keys for a task and retire them when the task finishes. Set `kms:GrantIsForAWSResource` to `true` for `kms:CreateGrant`, `kms:ListGrants`, and `kms:RevokeGrant` to restrict those requests to an integrated service acting on the principal's behalf.
+3. Use `kms:ViaService` to restrict listed key permissions to requests through a named integrated service and Region. For Amazon EBS, the value uses the EC2 service identifier, such as `ec2.us-east-1.amazonaws.com`.
+4. Set a custom automatic rotation period within the supported range. The AWS Config managed rule `cmk-backing-key-rotation-enabled` checks whether automatic rotation is enabled; it has no parameters. Use a separate age check when a specific period must be enforced.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says allow an organization and exempt AWS service principals from a Deny, think `aws:PrincipalOrgID` and `aws:PrincipalIsAWSService`, because they identify the organization and service callers.
+- If the question says allow a service to manage grants on a role's behalf, think `kms:GrantIsForAWSResource`, because it restricts the listed grant operations to integrated service requests.
+- If the question says use a key only through EBS in `us-east-1`, think `kms:ViaService` with `ec2.us-east-1.amazonaws.com`, because EBS uses the EC2 service identifier.
+- If the question says enforce a 180-day rotation period, think a separate age check, because the managed Config rule checks enablement without a period parameter.
 
 ### Remember
 
-PLACEHOLDER
+- A custom automatic rotation period can be 90 to 2560 days.
+- `kms:GrantIsForAWSResource` applies to `CreateGrant`, `ListGrants`, and `RevokeGrant`.
+- `kms:ViaService` names the integrated service and Region.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** The managed Config rotation rule does not enforce a specific rotation period. It checks enablement and has no parameters.

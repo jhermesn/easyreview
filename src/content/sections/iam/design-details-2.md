@@ -78,9 +78,9 @@ cards:
       - federation-broker
       - sessiontoken-user
   - id: iam-122
-    q: "Employees authenticate through a SAML identity provider and need the AWS Management Console. Which endpoint receives the assertion and opens their role session?"
-    a: "The AWS sign-in endpoint. It requests temporary role credentials for the user and redirects the browser to the console using a sign-in URL."
-    facts: [saml-console-entry]
+    q: "Employees sign in through a corporate SAML identity provider and need access to AWS using roles. How does federation provide access?"
+    a: "The identity provider authenticates the user and issues a SAML assertion that is exchanged for temporary IAM role credentials."
+    facts: [saml-flow]
 ---
 IAM paths organize identities and policies in a hierarchy within their Amazon Resource Names (ARNs). Region restrictions and federation settings address different access needs: limiting endpoint Regions and obtaining temporary credentials.
 

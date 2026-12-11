@@ -17,8 +17,8 @@ facts:
     source: https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html#create-server-in-vpc
 cards:
   - id: vpc-125
-    q: "How should a VPC Traffic Mirroring filter capture only traffic entering from or leaving to outside the local VPC?"
-    a: "Reject egress to the local VPC CIDR and ingress from the local VPC CIDR in lower-numbered rules, then accept all other traffic."
+    q: "A security team wants to inspect traffic entering or leaving an Amazon VPC while excluding traffic within the VPC. What can it use?"
+    a: "Use a VPC Traffic Mirroring filter that excludes traffic within the local VPC and accepts the remaining traffic."
     facts: [mirror-non-vpc-filter]
   - id: vpc-139
     q: "How can an Amazon VPC inspect traffic arriving through its internet gateway before the traffic reaches an application subnet?"

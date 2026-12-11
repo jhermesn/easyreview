@@ -35,8 +35,8 @@ cards:
       - efs-actions
       - policy-explicit-deny
   - id: lambda-086
-    q: How can an organization prevent creation or updates of Lambda function URLs that do not use AWS_IAM authentication?
-    a: Use an SCP that denies the URL configuration actions when lambda:FunctionUrlAuthType is not AWS_IAM.
+    q: An organization wants to control which authentication types can be configured for AWS Lambda function URLs across its accounts. What control can it use?
+    a: Use a service control policy to deny creation or updates of function URLs with a specified authentication type.
     facts: [lambda-url-scp-auth]
   - id: lambda-089
     q: "A role in another AWS account has both Lambda function URL invocation actions in its identity policy. What target-side permission is still required for AWS_IAM access?"
