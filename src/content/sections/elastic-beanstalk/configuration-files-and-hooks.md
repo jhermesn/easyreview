@@ -60,6 +60,9 @@ facts:
   - id: reverse-proxy
     text: A reverse proxy receives traffic on an instance and forwards requests to the application.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-linux-extend.proxy.html#platforms-linux-extend.proxy
+  - id: custom-ami-speed
+    text: "When configuration files do a lot of server setup and slow environment creation and updates, a custom AMI built from an Elastic Beanstalk platform AMI with that setup already applied shortens the time."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.customenv.html
 diagrams:
   - id: beanstalk-hook-order
     title: Linux application customization order
@@ -173,6 +176,10 @@ cards:
     trap: true
     facts:
       - leader-only
+  - id: elastic-beanstalk-065
+    q: "Elastic Beanstalk instances take too long to become ready because configuration files install a lot of software at launch. How can a DevOps engineer shorten provisioning?"
+    a: "Build a custom AMI from the platform AMI with the software already installed, and have the environment use it."
+    facts: [custom-ami-speed]
 ---
 Elastic Beanstalk configuration files describe environment settings and instance customization alongside the application. On Amazon Linux 2 and later platforms, platform hooks are scripts run at specific points in deployment. This gives repeatable setup rather than relying on manual instance edits.
 
@@ -195,6 +202,7 @@ Elastic Beanstalk configuration files describe environment settings and instance
 
 ### Exam cues
 
+- If the question says Elastic Beanstalk instances take long to provision because configuration files install software, think a custom AMI built from the platform AMI, because the setup is already in the image.
 - If the question says a file option is ignored, think higher-precedence environment settings, because console and EB CLI values override files.
 - If the question says edit application files before final deployment, think `container_commands`, because they run in the extracted staging directory.
 - If the question says hook an environment property change without replacing instances, think `.platform/confighooks`, because it handles configuration deployments.

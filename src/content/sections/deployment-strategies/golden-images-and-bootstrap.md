@@ -104,6 +104,9 @@ facts:
     text: EC2 user data can run configuration scripts at launch; Linux user data scripts and cloud-init
       directives run on first launch by default.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html#user-data-shell-scripts
+  - id: tags-in-imds
+    text: "An EC2 instance can read its own tags from instance metadata once access to tags in metadata is allowed, which is off by default and can be turned on at launch, later, or in a launch template."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/work-with-tags-in-IMDS.html
 diagrams:
   - id: image-builder-bake-and-roll
     title: Bake, distribute and roll out a golden AMI
@@ -297,6 +300,10 @@ cards:
     a: User data, which runs scripts at launch. Instance metadata only describes the running instance.
     trap: true
     facts: [instance-metadata, user-data]
+  - id: deployment-strategies-046
+    q: "A bootstrap script on Amazon EC2 instances must read each instance's tags without calling DescribeTags. What must be enabled?"
+    a: "Access to instance tags in instance metadata. It is off by default and can be set at launch, later, or in the launch template."
+    facts: [tags-in-imds]
 ---
 
 A golden AMI is a reusable EC2 launch image prepared with the software and settings an application needs. Prebaking puts application components into that image. Bootstrapping runs installation or configuration when an instance starts. AWS deployment guidance recommends combining the two when instances need both quick startup and environment-specific customization.
@@ -312,6 +319,7 @@ A golden AMI is a reusable EC2 launch image prepared with the software and setti
 
 ### Exam cues
 
+- If the question says a bootstrap script must read the instance tags without an API call, think allowing tags in instance metadata, because it is off by default.
 - If the question says large downloads delay EC2 scaling, think prebaking, because the software is installed before instances launch.
 - If the question says a new Image Builder AMI must reach an existing fleet, think launch template plus instance refresh, because image publication and fleet replacement are separate operations.
 - If the question says publish the tested AMI for later infrastructure deployment, think an output Parameter Store value or launch template version, because distribution can expose the image identifier to consumers.
