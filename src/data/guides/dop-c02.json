@@ -622,7 +622,8 @@
                 "systems-manager/maintenance-windows",
                 "config/recorders-and-configuration-history",
                 "systems-manager/quick-setup-patch-policies",
-                "reference-architectures/golden-image-pipeline"
+                "reference-architectures/golden-image-pipeline",
+                "reference-architectures/fleet-patching-and-golden-images"
               ]
             },
             {
@@ -1069,7 +1070,8 @@
                 "ebs/fast-snapshot-restore",
                 "ebs/operations-in-depth",
                 "s3/batch-replication",
-                "s3/replication-time-control-and-monitoring"
+                "s3/replication-time-control-and-monitoring",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -2746,6 +2748,20 @@
         "3.1.k4"
       ],
       "section": "reference-architectures/three-tier-web-application"
+    },
+    {
+      "title": "Centralized backups with cross-Region restore",
+      "items": [
+        "3.3.s2"
+      ],
+      "section": "reference-architectures/backup-and-cross-region-restore"
+    },
+    {
+      "title": "Fleet patching and golden images",
+      "items": [
+        "2.3.s1"
+      ],
+      "section": "reference-architectures/fleet-patching-and-golden-images"
     }
   ]
 }
