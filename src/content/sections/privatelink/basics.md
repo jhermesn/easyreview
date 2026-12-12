@@ -7,7 +7,10 @@ facts:
     text: "AWS PrivateLink privately connects a VPC to services as if they were in the VPC, without an internet gateway, NAT device or public IP address."
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html#what-is-privatelink
   - id: endpoint-service-choice
-    text: "Gateway endpoints are available for S3 and DynamoDB only; private access to SQS uses an interface endpoint powered by PrivateLink."
+    text: "Gateway endpoints give a VPC private access to Amazon S3 and DynamoDB, without an internet gateway or NAT device, and do not use PrivateLink."
+    source: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+  - id: sqs-interface-endpoint
+    text: "Amazon SQS is among the AWS services reachable through an interface VPC endpoint powered by PrivateLink."
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/aws-services-privatelink-support.html
 cards:
   - id: privatelink-011
@@ -17,7 +20,7 @@ cards:
   - id: privatelink-016
     q: "Should private Amazon SQS access from a VPC use a gateway endpoint or a PrivateLink interface endpoint?"
     a: "An interface endpoint. Gateway endpoints support only S3 and DynamoDB."
-    facts: [endpoint-service-choice]
+    facts: [endpoint-service-choice, sqs-interface-endpoint]
 ---
 AWS PrivateLink lets a VPC reach services privately, without the public internet.
 

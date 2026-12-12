@@ -5119,6 +5119,7 @@
   "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#create-interface-endpoint-aws": "0e84d4f579458f99",
   "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#interface-endpoint-icmp": "94a7e256605c09f2",
   "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#prerequisites-interface-endpoints": "e1616ed0c64e327a",
+  "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html": "86299daaa06569da",
   "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html#gateway-endpoint-overview": "aa3d347e1c9f9e78",
   "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html#gateway-endpoint-routing": "9c884dcc420fc2bb",
   "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html#gateway-endpoint-security": "c7ddc12c021ef9f0",
