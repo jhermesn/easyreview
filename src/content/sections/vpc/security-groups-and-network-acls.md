@@ -78,6 +78,12 @@ facts:
   - id: customer-prefix-lists
     text: "Customer-managed prefix lists group CIDRs for security group rules and routes and can be shared across accounts. Referencing resources use the latest list version after entries change."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html#managed-prefix-lists-concepts
+  - id: vpc-bpa-modes
+    text: "VPC Block Public Access blocks internet gateway traffic for a whole Region of an account: bidirectional mode blocks traffic in and out, and ingress-only mode blocks inbound internet traffic while NAT gateways and egress-only internet gateways keep outbound connections working."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html
+  - id: vpc-bpa-exclusions
+    text: "A VPC Block Public Access exclusion exempts a chosen VPC or subnet from the account setting and allows it bidirectional or egress-only internet access."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html
 cards:
   - id: vpc-002
     q: A VPC subnet ACL allows inbound HTTPS, but a client gets no response. What return-path rule may
@@ -197,6 +203,14 @@ cards:
     q: "A public Amazon VPC application serves clients with different operating systems. How should its network ACL allow response traffic to client ephemeral ports?"
     a: "Choose return-port rules for the client operating systems. The range 1024 through 65535 covers mixed clients; place any narrower deny rules before the broad allow."
     facts: [ephemeral-reply]
+  - id: vpc-164
+    q: "A VPC has an internet gateway and NAT gateways. A CloudOps engineer must block all inbound internet traffic while instances keep outbound access, with the least effort. What should the engineer turn on?"
+    a: "VPC Block Public Access in ingress-only mode. It blocks inbound internet traffic, while NAT gateways and egress-only internet gateways still allow outbound connections."
+    facts: [vpc-bpa-modes]
+  - id: vpc-165
+    q: "VPC Block Public Access is on for an account, but one public subnet must stay reachable from the internet. What allows it?"
+    a: "An exclusion for that subnet (or its VPC), which exempts it from the account setting."
+    facts: [vpc-bpa-exclusions]
 revised:
   - date: 2026-11-23
     note: The network ACL card now covers the rule for traffic that matches no numbered rule.
@@ -225,6 +239,7 @@ A VPC owner can also share its eligible security groups through AWS RAM with acc
 
 ### Exam cues
 
+- If the question says block inbound internet traffic to a VPC that has an internet gateway, with the least effort, think VPC Block Public Access in ingress-only mode, because NAT gateways and egress-only internet gateways keep outbound access working.
 - If the question says allow RDP administration, think trusted administrator IP ranges, because broad inbound access exposes the service.
 - If the question says block an IP range for an entire subnet, think an early ACL deny rule, because security groups cannot express deny rules.
 - If the question says inbound access works but replies fail, think the ACL return path, because responses need their own allow rule and the correct client ports.

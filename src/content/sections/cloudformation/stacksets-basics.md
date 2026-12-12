@@ -21,6 +21,9 @@ facts:
   - id: instance-status-troubleshooting
     text: After a StackSet failure, operators inspect stack instance statuses (CURRENT, OUTDATED, INOPERABLE) and use list-stack-set-operation-results or list-stack-instances to find per-account failure reasons.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-troubleshooting.html#stacksets-troubleshooting
+  - id: stackset-drift
+    text: "Drift detection on a StackSet checks whether the resources of its stack instances were changed outside CloudFormation."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-drift.html
 cards:
   - id: cloudformation-170
     q: An organization wants CloudFormation StackSets to deploy baseline resources to existing and future member accounts in specific OUs without manually managing cross-account IAM roles. Which permission model should it choose?
@@ -43,6 +46,10 @@ cards:
     a: Inspect stack instance statuses (`OUTDATED` or `INOPERABLE` vs `CURRENT`) and run `list-stack-set-operation-results` or `list-stack-instances` to read per-account failure reasons.
     facts:
       - instance-status-troubleshooting
+  - id: cloudformation-174
+    q: "A company provisions resources in many accounts with CloudFormation StackSets and wants to find manual changes to those resources with the least effort. What should a CloudOps engineer run?"
+    a: "Drift detection on the StackSet. It reports stack instances whose resources differ from the template."
+    facts: [stackset-drift]
 ---
 CloudFormation StackSets extend single-account templates to multi-account, multi-Region deployments. One administrator manages a single template, while CloudFormation provisions and tracks stack instances in each target account and Region.
 
@@ -61,6 +68,7 @@ CloudFormation StackSets extend single-account templates to multi-account, multi
 
 ### Exam cues
 
+- If the question says find manual changes to resources a StackSet deployed, think StackSet drift detection, because it compares each stack instance with its template.
 - If the question says deploy the same CloudFormation template automatically whenever a new account joins an OU, think service-managed StackSets with automatic deployment, because AWS Organizations handles role creation and new account enrollment.
 - If the question says limit how many accounts or Regions update at once or stop rollout after N failures, think maximum concurrent accounts, Region order, and failure tolerance, because those StackSet options control rollout blast radius.
 - If the question says find why specific accounts failed during a StackSet operation, think stack instance status and `list-stack-set-operation-results`, because they report per-account, per-Region status reasons.
