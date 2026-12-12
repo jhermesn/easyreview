@@ -119,7 +119,7 @@ cards:
     facts:
       - kms-disassociate
       - kms-access
-  - id: cloudwatch-158
+  - id: cloudwatch-160
     q: "A medical company must be alerted when any CloudWatch Logs log events contain protected health information. What should a CloudOps engineer set up?"
     a: "A CloudWatch Logs data protection policy, and a CloudWatch alarm on the LogEventsWithFindings metric that the policy emits."
     facts: [findings-metric]

@@ -18,9 +18,6 @@ facts:
   - id: dedicated-ips
     text: "SES sends from IP addresses shared with other customers by default; dedicated IP addresses can be leased at extra cost so your sending reputation is yours alone."
     source: https://docs.aws.amazon.com/ses/latest/dg/dedicated-ip.html#dedicated-ip
-  - id: spf-txt-record
-    text: "With a custom MAIL FROM domain, you publish the SPF record that authorizes SES as a DNS record of type TXT, alongside an MX record."
-    source: https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-spf.html
 cards:
   - id: ses-001
     q: An online store must send order confirmation emails to customers from its own domain. Which AWS service fits?
@@ -39,10 +36,6 @@ cards:
     q: "Which AWS service can send order confirmations and marketing emails using a company domain?"
     a: "Amazon Simple Email Service (Amazon SES) sends transactional and marketing emails using your own email addresses and domains."
     facts: [purpose, send-types]
-  - id: ses-007
-    q: "Receiving mail servers reject some email that a company sends with Amazon SES from its own domain hosted in Route 53. Which DNS record helps them verify that SES may send for the domain?"
-    a: "An SPF record, published as a TXT record, that authorizes Amazon SES to send mail for the domain."
-    facts: [spf-txt-record]
 ---
 Amazon SES sends email at scale, such as marketing campaigns, receipts and newsletters, from your own domains, and can also receive email.
 
@@ -60,7 +53,6 @@ Amazon SES sends email at scale, such as marketing campaigns, receipts and newsl
 
 ### Exam cues
 
-- If the question says receiving servers reject SES mail from a company domain, think an SPF record published as a DNS TXT record, because it tells receivers that SES may send for the domain.
 - If the question says send transactional or marketing email, think Amazon SES.
 
 ### Remember
