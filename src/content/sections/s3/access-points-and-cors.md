@@ -56,20 +56,6 @@ facts:
     text: "Presigned URLs are bearer tokens: anyone possessing a valid URL can use its permitted
       operation."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html#PresignedUrlUploadObject-LimitCapabilities
-  - id: lambda-transform
-    text: S3 Object Lambda uses Lambda to transform GET, LIST, or HEAD responses.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
-  - id: lambda-transform-access
-    text: An Object Lambda Access Point uses a supporting access point to access original data.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
-  - id: lambda-original
-    text: Object Lambda can filter or redact returned data without requiring changes to the stored
-      original.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
-  - id: lambda-availability
-    text: Since November 7, 2025, S3 Object Lambda is limited to existing customers and selected partner
-      solutions.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html#amazons3-ol-change
   - id: vpc-definition
     text: A VPC is a logically isolated virtual network in AWS.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html#what-is-amazon-vpc
@@ -183,17 +169,6 @@ cards:
       - presign-purpose
       - presign-expiry
       - presign-bearer
-  - id: s3-069
-    q: An existing S3 Object Lambda customer needs a redacted GET response without editing the source
-      object. Which mechanism fits?
-    a: An Object Lambda Access Point invokes Lambda to transform the response through a supporting
-      access point. Since November 2025, availability is limited to existing customers and selected
-      partner solutions.
-    facts:
-      - lambda-transform
-      - lambda-transform-access
-      - lambda-original
-      - lambda-availability
   - id: s3-159
     q: "Thousands of corporate directory users each need access to their own S3 prefixes, beyond what bucket policies scale to. Which S3 feature fits?"
     a: "S3 Access Grants, which maps prefix-level permissions to IAM principals and to directory users and groups."

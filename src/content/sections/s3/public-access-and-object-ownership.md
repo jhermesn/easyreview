@@ -42,10 +42,6 @@ facts:
     text: Bucket owner enforced accepts uploads without an ACL or with bucket-owner-full-control; other
       ACL uploads fail with AccessControlListNotSupported.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html#about-object-ownership
-  - id: acl-authenticated
-    text: The authenticated-read canned ACL grants object READ access to the AuthenticatedUsers group,
-      which includes any authenticated AWS account.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#canned-acl
   - id: transport-deny
     text: A bucket policy deny with aws:SecureTransport false rejects insecure client requests.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.html#example-object-tls-version
@@ -84,9 +80,6 @@ facts:
   - id: bucket-policy-statements
     text: "An S3 bucket policy can contain multiple statements, including a broad read Allow and a separate Deny for a sensitive prefix."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-MFA
-  - id: mrap-access-controls
-    text: "An S3 Multi-Region Access Point has an access policy that works with the destination bucket policy and its own Block Public Access settings; applicable account and bucket public-access blocks still apply."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.html#MultiRegionAccessPointPublicAccess
 cards:
   - id: s3-017
     q: How can an S3 administrator block public access even when bucket-level permissions grant it?
@@ -103,14 +96,6 @@ cards:
     facts:
       - ownership-default
       - ownership-policy
-  - id: s3-061
-    q: A legacy S3 object uses authenticated-read. Does this restrict readers to the bucket owner
-      organization?
-    a: No. Its AuthenticatedUsers grant includes any authenticated AWS account, subject to other
-      applicable controls.
-    trap: true
-    facts:
-      - acl-authenticated
   - id: s3-062
     q: An S3 client can upload without an ACL but fails with AccessControlListNotSupported when sending
       a custom ACL. What setting explains this?
@@ -166,11 +151,6 @@ cards:
     q: "An Amazon S3 bucket needs a read grant for one audience and a stricter condition for a sensitive prefix. Must each rule use a separate bucket policy?"
     a: "No. Combine the rules as statements in the bucket policy. A matching explicit Deny overrides an Allow."
     facts: [bucket-policy-statements]
-  - id: s3-269
-    q: "An Amazon S3 Multi-Region Access Point has its own access policy and Block Public Access settings. Can these bypass a public-access block on the destination bucket?"
-    a: "No. The access point policy works with the destination bucket policy, and applicable account and bucket Block Public Access settings still restrict the request."
-    trap: true
-    facts: [mrap-access-controls]
 ---
 S3 separates public-access safeguards from object ownership. Block Public Access limits public grants; Object Ownership decides who owns uploaded objects and whether access control lists (ACLs), lists of grants attached to resources, are used.
 

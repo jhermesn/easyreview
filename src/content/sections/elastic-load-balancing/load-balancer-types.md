@@ -108,13 +108,6 @@ facts:
     text: ALB rule transforms rewrite the host header or URL before forwarding without changing the
       routing decision; the default rule cannot have a transform.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-transforms.html#rule-transforms
-  - id: jwt-date
-    text: ALB added JSON Web Token validation for service-to-service requests in November 2025.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/doc-history.html#doc-history
-  - id: jwt-verify
-    text: ALB JWT validation requires an HTTPS listener, RS256 signatures, issuer and expiration claims,
-      and a publicly accessible JSON Web Key Set endpoint.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-verify-jwt.html#listener-verify-jwt
   - id: nlb-alb-target
     text: An NLB can forward to one ALB per target group for static IP or PrivateLink with HTTP routing; both load balancers must share an account and VPC, and the TCP target group port must match an ALB listener.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/application-load-balancer-target.html
@@ -130,15 +123,6 @@ facts:
   - id: gwlb-endpoint
     text: A Gateway Load Balancer endpoint connects consumer and appliance VPCs; consumer route tables direct traffic to the endpoint, which must be in a different subnet from application servers.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html#gateway-load-balancer-overview
-  - id: nlb-ip-routing-date
-    text: In July 2026 NLB added listener rules that route IPv4 and IPv6 clients to separate target groups.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/doc-history.html
-  - id: nlb-ip-routing
-    text: NLB listener rules require dualstack and match the source IP address type, IPv4 or IPv6, rather than the CIDR ranges supported by ALB source-ip conditions.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html#listener-rules
-  - id: nlb-weighted-date
-    text: In November 2025 NLB added weighted target groups for default actions.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/doc-history.html
   - id: lambda-one-function
     text: "An ALB target group of type lambda holds one Lambda function; to replace the function, AWS recommends a new target group and an updated listener rule."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html#register-lambda-function
@@ -187,9 +171,6 @@ facts:
   - id: nlb-target-tls
     text: "A Network Load Balancer TLS listener can forward to a TLS target group, creating a separate TLS connection using certificates installed on the targets."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html#target-group-routing-configuration
-  - id: nlb-client-ip-control
-    text: "Network Load Balancer TCP and TLS target groups allow client IP preservation to be enabled or disabled; UDP, TCP_UDP, QUIC and TCP_QUIC target groups always preserve it."
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html#client-ip-preservation
   - id: nlb-client-ip-defaults
     text: "Network Load Balancer preserves client IP addresses by default for instance target groups, but disables preservation by default for TCP and TLS IP target groups; with preservation disabled, targets see the NLB private address."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html#client-ip-preservation
@@ -294,12 +275,6 @@ cards:
     facts:
       - transforms
       - transforms-date
-  - id: elastic-load-balancing-045
-    q: An Application Load Balancer must validate service-to-service JWTs before routing. What must be configured?
-    a: An HTTPS listener rule with JWT validation, RS256 tokens and a publicly accessible key set endpoint. ALB added this capability in November 2025.
-    facts:
-      - jwt-verify
-      - jwt-date
   - id: elastic-load-balancing-046
     q: A service needs AWS PrivateLink and static IP addresses plus HTTP path routing. How can NLB and ALB be combined?
     a: Register the ALB in an NLB target group of type `alb`. Both must share an account and VPC; use TCP and match the ALB listener port.
@@ -327,10 +302,6 @@ cards:
     q: How can a Gateway Load Balancer inspect traffic from an application VPC using appliances in another VPC?
     a: Create a Gateway Load Balancer endpoint in a separate subnet from the application servers and route the application traffic to that endpoint.
     facts: [gwlb-endpoint]
-  - id: elastic-load-balancing-053
-    q: Can an NLB send IPv4 and IPv6 clients to different target groups and distribute traffic by weights?
-    a: Yes. A dualstack NLB can use IP address type rules, added in July 2026, and weighted default actions, added in November 2025.
-    facts: [nlb-ip-routing-date, nlb-ip-routing, nlb-weighted-date]
   - id: elastic-load-balancing-054
     q: An NLB target becomes unhealthy after its NLB security group outbound rules change. What should the team check?
     a: Allow the health check traffic in the NLB security group's outbound rules.
@@ -391,10 +362,6 @@ cards:
     q: "A Network Load Balancer must terminate client TLS and encrypt traffic to its targets. Which listener and target group protocols should be configured?"
     a: "Use a TLS listener and a TLS target group. Install certificates on the targets for the separate backend TLS connection."
     facts: [nlb-target-tls]
-  - id: elastic-load-balancing-096
-    q: "A Network Load Balancer uses TCP instance targets. Can the team disable client IP preservation, and does the same choice exist for UDP targets?"
-    a: "Yes for TCP and TLS target groups. UDP, TCP_UDP, QUIC and TCP_QUIC target groups always preserve client IP addresses."
-    facts: [nlb-client-ip-control]
   - id: elastic-load-balancing-097
     q: "A Network Load Balancer forwards TCP traffic to targets registered by IP address. Why do those targets see the load balancer address rather than the client address by default?"
     a: "Client IP preservation defaults to disabled for TCP and TLS IP targets. Enable preservation when supported and required; instance target groups default to enabled."

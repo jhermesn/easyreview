@@ -399,6 +399,7 @@
                 "waf/operations-in-depth-2",
                 "waf/managed-and-rate-based-rules",
                 "s3/access-points-and-cors",
+                "s3/design-details-4",
                 "s3/operations-in-depth-2",
                 "iot-core/device-connectivity",
                 "shield/response-team-and-proactive-engagement",
@@ -465,6 +466,7 @@
                 "lambda/operations-in-depth-2",
                 "ecs/task-and-execution-roles",
                 "eks/pod-identity",
+                "eks/operations-in-depth-2",
                 "codebuild/service-role-and-troubleshooting"
               ]
             },
@@ -692,6 +694,7 @@
                 "iam/resource-policy-principal-edge-cases",
                 "reference-architectures/secure-multi-account-access",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-4",
                 "s3/operations-in-depth-2",
                 "efs/operations-in-depth",
                 "api-gateway/authentication-and-api-keys",
@@ -772,6 +775,7 @@
                 "kms/encryption-at-rest-and-in-transit",
                 "ses/transport-security",
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details",
                 "elastic-load-balancing/operations-in-depth-2"
               ]
             },
@@ -1116,7 +1120,8 @@
                 "well-architected/well-architected-tool",
                 "well-architected/framework-pillars",
                 "trusted-advisor/checks-and-event-notifications",
-                "trusted-advisor/operations-in-depth-2"
+                "trusted-advisor/operations-in-depth-2",
+                "trusted-advisor/security-check-remediation"
               ]
             }
           ]

@@ -28,7 +28,10 @@
                 "xray/traces-segments-and-propagation",
                 "firehose/destinations-and-buffering",
                 "firehose/delivery-failures-and-backup",
-                "reference-architectures/serverless-event-driven-application"
+                "reference-architectures/serverless-event-driven-application",
+                "cloudwatch/real-user-monitoring",
+                "cloudtrail/insights",
+                "cloudwatch/metric-streams"
               ]
             },
             {
@@ -50,7 +53,8 @@
                 "cloudwatch/alarm-actions-and-composite-alarms",
                 "eventbridge/event-buses-and-patterns",
                 "eventbridge/target-retries-and-dead-letter-queues",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "reference-architectures/monitoring-and-automated-remediation",
+                "cloudwatch/anomaly-detection"
               ]
             },
             {
@@ -100,7 +104,8 @@
                 "devops-agent/basics",
                 "devops-agent/incident-investigations",
                 "kiro/operations-with-mcp",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "reference-architectures/monitoring-and-automated-remediation",
+                "ecs/task-troubleshooting"
               ]
             },
             {
@@ -165,7 +170,9 @@
                 "s3/performance-and-large-uploads",
                 "s3/lifecycle-and-retention",
                 "s3/storage-lens",
-                "datasync/online-data-transfer"
+                "datasync/online-data-transfer",
+                "s3/glacier-retrieval",
+                "s3/storage-classes"
               ]
             },
             {
@@ -206,7 +213,9 @@
                 "ebs/volume-types",
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/metrics-dimensions-and-resolution",
-                "compute-optimizer/resource-rightsizing"
+                "compute-optimizer/resource-rightsizing",
+                "ec2/instance-store-lifecycle",
+                "ec2/hibernation-user-data-and-instance-connect"
               ]
             }
           ]
@@ -236,7 +245,9 @@
                 "lambda/concurrency-controls",
                 "reference-architectures/three-tier-web-application",
                 "reference-architectures/container-microservices",
-                "ec2-auto-scaling/lifecycle-hooks"
+                "ec2-auto-scaling/lifecycle-hooks",
+                "ec2-auto-scaling/design-details",
+                "ec2-auto-scaling/warm-pools"
               ]
             },
             {
@@ -284,7 +295,9 @@
                 "route53/alias-records-and-target-health",
                 "route53/dns-failover-and-testing",
                 "reference-architectures/three-tier-web-application",
-                "reference-architectures/multi-region-warm-standby"
+                "reference-architectures/multi-region-warm-standby",
+                "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/draining-slow-start-and-stickiness"
               ]
             },
             {
@@ -301,7 +314,8 @@
                 "elasticache/engines-replicas-and-multi-az",
                 "reference-architectures/three-tier-web-application",
                 "application-recovery-controller/zonal-shift-and-autoshift",
-                "reference-architectures/container-microservices"
+                "reference-architectures/container-microservices",
+                "ec2/automatic-instance-recovery"
               ]
             }
           ]
@@ -365,7 +379,8 @@
                 "route53/dns-failover-and-testing",
                 "backup/restore-testing-and-audit-evidence",
                 "application-recovery-controller/zonal-shift-and-autoshift",
-                "reference-architectures/backup-and-cross-region-restore"
+                "reference-architectures/backup-and-cross-region-restore",
+                "aurora/global-database-switchover-and-failover"
               ]
             }
           ]
@@ -393,7 +408,8 @@
                 "ecr/repositories-and-image-tags",
                 "ecr/lifecycle-policies",
                 "ecr/image-scanning",
-                "reference-architectures/fleet-patching-and-golden-images"
+                "reference-architectures/fleet-patching-and-golden-images",
+                "ec2/design-details-2"
               ]
             },
             {
@@ -408,7 +424,10 @@
                 "cloudformation/service-roles-and-capabilities",
                 "cdk/apps-stacks-and-constructs",
                 "cdk/bootstrap-resources-and-roles",
-                "cdk/synthesis-and-deployment"
+                "cdk/synthesis-and-deployment",
+                "cloudformation/stack-tags",
+                "cloudformation/cross-stack-exports",
+                "cloudformation/nested-stacks"
               ]
             },
             {
@@ -423,7 +442,8 @@
                 "vpc/ip-addressing-and-nat-instances",
                 "iam/policy-evaluation",
                 "cdk/bootstrap-resources-and-roles",
-                "reference-architectures/container-microservices"
+                "reference-architectures/container-microservices",
+                "ec2-auto-scaling/launch-failure-troubleshooting"
               ]
             },
             {
@@ -449,7 +469,8 @@
                 "codedeploy/ec2-blue-green",
                 "codedeploy/rollbacks",
                 "reference-architectures/container-microservices",
-                "reference-architectures/fleet-patching-and-golden-images"
+                "reference-architectures/fleet-patching-and-golden-images",
+                "codedeploy/applications-and-deployment-groups"
               ]
             },
             {
@@ -459,7 +480,8 @@
               "sections": [
                 "codecommit/repositories-and-git-access",
                 "service-catalog/products-portfolios-and-versions",
-                "configuration-management/terraform-operations"
+                "configuration-management/terraform-operations",
+                "service-catalog/provisioned-product-updates"
               ]
             }
           ]
@@ -502,7 +524,9 @@
                 "sqs/visibility-retention-and-polling",
                 "devops-agent/basics",
                 "devops-agent/incident-investigations",
-                "reference-architectures/serverless-event-driven-application"
+                "reference-architectures/serverless-event-driven-application",
+                "lambda/queue-and-stream-event-sources",
+                "lambda/async-destinations-and-dead-letter-queues"
               ]
             }
           ]
@@ -529,7 +553,10 @@
                 "iam/external-id-and-mfa-conditions",
                 "iam/saml-and-oidc-federation",
                 "iam/policy-evaluation",
-                "reference-architectures/secure-multi-account-access"
+                "reference-architectures/secure-multi-account-access",
+                "s3/access-points-and-cors",
+                "s3/public-access-and-object-ownership",
+                "eks/pod-identity"
               ]
             },
             {
@@ -677,7 +704,9 @@
                 "vpc/ip-addressing-and-nat-instances",
                 "vpc/route-tables-and-peering",
                 "vpc/security-groups-and-network-acls",
-                "reference-architectures/three-tier-web-application"
+                "reference-architectures/three-tier-web-application",
+                "vpc/more-essentials",
+                "lambda/vpc-connectivity"
               ]
             },
             {
@@ -759,7 +788,9 @@
                 "cloudfront/origin-access-control",
                 "cloudfront/tls-and-field-level-encryption",
                 "cloudfront/origin-failover",
-                "global-accelerator/regional-endpoint-routing"
+                "global-accelerator/regional-endpoint-routing",
+                "cloudfront/design-details",
+                "cloudfront/origin-shield"
               ]
             }
           ]

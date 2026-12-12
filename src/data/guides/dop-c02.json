@@ -686,6 +686,7 @@
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "ec2-auto-scaling/basics",
                 "ec2-auto-scaling/design-details",
+                "ec2-auto-scaling/design-details-2",
                 "ec2-auto-scaling/operations-in-depth",
                 "global-infrastructure/regions-availability-zones-and-edge-locations",
                 "global-infrastructure/multi-region-use-cases",
@@ -805,6 +806,7 @@
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "ec2-auto-scaling/basics",
                 "ec2-auto-scaling/design-details",
+                "ec2-auto-scaling/design-details-2",
                 "ec2-auto-scaling/operations-in-depth",
                 "rds/multi-az-and-failover-tests",
                 "rds/operations-in-depth",
@@ -916,6 +918,7 @@
                 "ec2-auto-scaling/scaling-policy-selection",
                 "ec2-auto-scaling/operations-in-depth",
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details",
                 "elastic-load-balancing/operations-in-depth-2",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/operations-in-depth",
@@ -1083,7 +1086,8 @@
                 "elastic-load-balancing/operations-in-depth",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
                 "ec2-auto-scaling/basics",
-                "ec2-auto-scaling/design-details"
+                "ec2-auto-scaling/design-details",
+                "ec2-auto-scaling/design-details-2"
               ]
             }
           ]
@@ -1627,6 +1631,7 @@
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "ec2-auto-scaling/basics",
                 "ec2-auto-scaling/design-details",
+                "ec2-auto-scaling/design-details-2",
                 "ec2-auto-scaling/operations-in-depth"
               ]
             },
@@ -1861,6 +1866,7 @@
                 "iam/operations-in-depth",
                 "ecs/task-and-execution-roles",
                 "eks/pod-identity",
+                "eks/operations-in-depth-2",
                 "lambda/execution-roles-and-resource-policies",
                 "lambda/design-details",
                 "lambda/operations-in-depth-2",
@@ -1941,10 +1947,12 @@
                 "cloudfront/signed-urls-and-cookies",
                 "kms/key-disablement-and-deletion",
                 "s3/access-points-and-cors",
+                "s3/design-details-4",
                 "s3/operations-in-depth-2",
                 "s3/operations-in-depth",
                 "kms/encryption-at-rest-and-in-transit",
-                "kms/more-essentials"
+                "kms/more-essentials",
+                "dynamodb/encryption-and-private-access"
               ]
             },
             {
@@ -2051,6 +2059,7 @@
                 "s3/encryption-and-bucket-keys",
                 "s3/design-details-3",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-4",
                 "s3/operations-in-depth-2",
                 "trusted-advisor/checks-and-event-notifications",
                 "trusted-advisor/operations-in-depth-2",

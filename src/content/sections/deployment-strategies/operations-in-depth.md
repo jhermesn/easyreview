@@ -27,6 +27,9 @@ facts:
       Image Builder wait and fail the image for findings above the allowed severity; without one, it can distribute
       before the scan finishes.
     source: https://docs.aws.amazon.com/imagebuilder/latest/userguide/integ-inspector.html#integ-inspector-ami-scan
+  - id: tags-in-imds
+    text: "An EC2 instance can read its own tags from instance metadata once access to tags in metadata is allowed, which is off by default and can be turned on at launch, later, or in a launch template."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/work-with-tags-in-IMDS.html
 cards:
   - id: deployment-strategies-029
     q: An Auto Scaling instance refresh needs rollback, but the group uses $Latest or an AMI alias from
@@ -64,6 +67,10 @@ cards:
     facts:
       - ami-scan-release
       - ami-scan-gate
+  - id: deployment-strategies-046
+    q: "A bootstrap script on Amazon EC2 instances must read each instance's tags without calling DescribeTags. What must be enabled?"
+    a: "Access to instance tags in instance metadata. It is off by default and can be set at launch, later, or in the launch template."
+    facts: [tags-in-imds]
 ---
 EC2 Image Builder pipelines depend on instance connectivity and permissions to build, test, log, and publish AMIs. A scan result condition can gate distribution, while instance refresh rollback needs a supported launch configuration.
 
@@ -80,6 +87,7 @@ EC2 Image Builder pipelines depend on instance connectivity and permissions to b
 - If an AMI copy reaches an opt-in Region but its output parameter fails, think source account Region enablement and execution role permissions, because the parameter write has its own prerequisites.
 - If findings above a severity must block AMI distribution, think on-demand scanning with a scan result condition, because the condition makes Image Builder wait and evaluate the results.
 - If a release needs instance refresh rollback, think a desired configuration and a numbered previous launch template version, because aliases and symbolic versions are unsupported.
+- If the question says a bootstrap script must read the instance tags without an API call, think allowing tags in instance metadata, because it is off by default.
 
 ### Remember
 
