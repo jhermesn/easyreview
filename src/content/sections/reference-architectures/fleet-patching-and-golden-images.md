@@ -162,7 +162,7 @@ diagrams:
       - { id: images-a, label: AMI copy, sub: account A, x: 500, y: 370, w: 200, h: 86, tone: compute, icon: res-ec2-ami, info: "Cross-account distribution delivers a copy that the destination account can launch or modify." }
       - { id: images-b, label: AMI copy, sub: Region B, x: 1050, y: 300, w: 190, h: 86, tone: compute, icon: res-ec2-ami, info: "AMIs are Regional; copy the image to another Region before sharing or launching it there." }
       - { id: previous, label: Prior version, sub: numbered template, x: 750, y: 240, w: 180, h: 86, tone: compute, icon: ec2 }
-      - { id: template, label: Launch template, sub: new AMI version, x: 500, y: 560, w: 200, h: 86, tone: compute, icon: ec2 }
+      - { id: template, label: Launch template, sub: updated configuration, x: 500, y: 560, w: 200, h: 86, tone: compute, icon: ec2 }
       - { id: asg, label: Auto Scaling, sub: instance refresh, x: 750, y: 560, w: 180, h: 86, tone: compute, icon: ec2-auto-scaling }
       - { id: fleet, label: Fleet instances, sub: SSM Agent + profile, x: 750, y: 700, w: 180, h: 86, tone: compute, icon: res-ec2-instance, info: "Systems Manager management requires SSM Agent and service connectivity. EC2 node permissions can come from an instance profile." }
       - { id: unmanaged, label: Unmanaged EC2, sub: agent or path missing, x: 500, y: 700, w: 180, h: 86, tone: compute, icon: res-ec2-instance }
@@ -193,17 +193,17 @@ diagrams:
       - { from: state, to: commands, step: 12, dashed: true }
     steps:
       - "Configure a trusted Image Builder distribution role in each destination account."
-      - "For encrypted AMIs, grant destination access in the source KMS key policy and the required KMS permissions to the destination role."
+      - "For encrypted cross-account distribution, grant destination access in the source KMS key policy and give the destination role an inline KMS policy."
       - "Image Builder uses recipes and components with its infrastructure and distribution configurations; AMI tests launch a new instance, while container tests use the build instance."
-      - "After configured tests succeed, distribute AMI copies to the destination accounts and Regions and send the container output to an ECR repository."
-      - "Use the distributed AMI in a launch template version, then start an instance refresh to replace existing Auto Scaling group instances."
+      - "After configured tests succeed, distribute AMI copies to destination accounts and Regions, and send container images to ECR repositories in target Regions."
+      - "Use an updated launch template for an instance refresh that replaces existing Auto Scaling group instances."
       - "Install SSM Agent and provide EC2 node permissions through an instance profile so the fleet can be managed by Systems Manager."
       - "Assign patch groups to baselines and schedule AWS-RunPatchBaseline tasks in maintenance windows; Scan reports status while Install applies approved patches."
       - "Use State Manager associations to maintain scheduled configuration; Inventory collects metadata and Compliance reports patch and association status."
       - "Use Automation runbooks to orchestrate operational steps and Run Command to run documents on selected managed nodes."
       - "If an instance is not managed, check SSM Agent, service connectivity and EC2 node permissions; the Config managed-node rule can report stopped or terminated agents."
       - "If an instance refresh fails, enabled auto rollback can return to the desired configuration using a supported previous launch template version."
-      - "If patch reporting shows noncompliance, review failed command output, remediate with Patch Manager Install or a targeted Run Command, then check compliance again."
+      - "Install applies approved patches; Run Command runs command documents on selected managed nodes."
     facts: [image-pipeline, ami-recipe, container-recipe, component-steps, pipeline-config, build-environment, container-ecr, workflow-stages, test-gate, ami-test-instance, container-test-host, ami-distribution, destination-role, encrypted-keys, default-key, launch-sharing, copied-ami, ami-regional, cross-region-share, template-update, instance-refresh, refresh-optional-rollback, refresh-failure-rollback, rollback-disabled, rollback-version, managed-node, node-permissions, node-profile, unmanaged-check, patch-baseline, patch-group-tags, baseline-mapping, baseline-registration, patch-scan-install, patch-failed, maintenance-window, window-patch, window-scope, state-association, state-new-nodes, state-compliance, inventory-metadata, compliance-current, command-target, automation-runbook]
 cards:
   - id: reference-architectures-322
@@ -215,18 +215,18 @@ cards:
     a: Configure AMI distribution for the destination accounts and Regions, with the destination distribution role in each account. Set container distribution targets to the required regional ECR repositories.
     facts: [ami-distribution, destination-role, ami-regional, container-ecr]
   - id: reference-architectures-324
-    q: An EC2 Image Builder encrypted AMI cannot be distributed to another account. The snapshots use the default AWS managed KMS key. What needs to change?
-    a: Replace the default key with one whose key policy can grant destination access, then grant the destination distribution role KMS permissions for the source and destination keys.
+    q: An encrypted AMI is being distributed across accounts. Which KMS policies must allow the copy, and what limitation applies to snapshots encrypted with the default AWS managed key?
+    a: The default AWS managed key cannot be shared across accounts. For encrypted cross-account distribution, the source key policy must grant destination access and the destination distribution role needs an inline KMS policy.
     trap: true
     facts: [default-key, encrypted-keys]
   - id: reference-architectures-325
-    q: A recipient account must modify an AMI from EC2 Image Builder and launch it in a second Region. Is launch sharing alone enough?
-    a: No. Distribute a copy to the account, copy the AMI into the second Region, and share that regional copy if needed. Launch sharing alone retains the owner's control and is Region-limited.
+    q: A recipient account must modify a shared AMI and use it in a second Region. What does launch sharing permit, and what is needed?
+    a: Launch sharing retains ownership and permits launching, not modifying. Use a distributed copy when the destination must modify the AMI; to use an AMI in another Region, copy it there and share the copy.
     trap: true
     facts: [copied-ami, launch-sharing, ami-regional, cross-region-share]
   - id: reference-architectures-326
-    q: An Auto Scaling fleet still runs its old AMI after EC2 Image Builder created a new launch template version. How should the operator roll out the image?
-    a: Start an Auto Scaling instance refresh with the updated launch template. A new template version by itself affects new instances, not existing ones.
+    q: A new launch template applies to new Auto Scaling instances, but existing instances keep their original configuration. What replaces the existing instances?
+    a: An instance refresh replaces group instances using an updated launch template or instance configuration.
     trap: true
     facts: [template-update, instance-refresh]
   - id: reference-architectures-327
@@ -260,38 +260,38 @@ cards:
     a: Use an Automation runbook to orchestrate the workflow and Run Command with a command document targeted by instance IDs, tags, or a resource group.
     facts: [automation-runbook, command-target]
 ---
-EC2 Image Builder provides a repeatable path from image recipes to tested AMIs and container images. Distribute the outputs to the accounts and Regions that need them, then use a launch template and instance refresh for an EC2 fleet. Systems Manager covers the ongoing configuration, patching and operating tasks for managed instances.
+EC2 Image Builder provides a repeatable path from image recipes to tested AMIs and container images. Distribute AMI copies to destination accounts and Regions, and container images to ECR repositories in target Regions. Systems Manager covers the ongoing configuration, patching and operating tasks for managed instances.
 
 ### How it works
 
 1. Define AMI and container recipes with components, and combine them with Image Builder infrastructure and distribution configurations.
 2. Run Build and Test before Distribution. The pipeline distributes only after configured tests succeed.
-3. Configure a destination distribution role for each account. For encrypted AMIs, grant access in the source KMS key policy and the destination role's KMS policy.
+3. Configure a destination distribution role for each account. For encrypted cross-account distribution, the source KMS key policy must grant destination access and the destination role needs an inline KMS policy.
 4. Copy AMIs to the required accounts and Regions, and configure container distribution for the destination ECR repositories.
-5. Put the new AMI in a launch template version and start an instance refresh to replace existing Auto Scaling group instances. Enable optional rollback when automatic recovery is required.
+5. A new launch template applies to new instances; an instance refresh replaces group instances using an updated launch template. Enable optional rollback when automatic recovery is required.
 6. Make each EC2 instance a Systems Manager managed node with SSM Agent, service connectivity and node permissions. Use Inventory and Compliance to review software metadata and current patch or association status.
 7. Map Patch Groups to baselines and schedule Patch Manager operations in maintenance windows. Use State Manager associations for recurring desired configuration, Automation runbooks to orchestrate operations, and Run Command for targeted commands.
 
 | Decision | Choose | When |
 |---|---|---|
 | Build a repeatable AMI and container release | Image Builder recipes, components and pipeline configurations | Images must be built and tested before delivery |
-| Provide AMIs to other accounts and Regions | Distribution copies with destination roles and KMS key policies | A recipient needs its own copy or a Region-specific image |
-| Replace running EC2 instances with a new image | Launch template version and Auto Scaling instance refresh | Existing fleet instances must adopt the new AMI |
+| Provide AMIs to other accounts and Regions | Distribution copies with destination roles; for encrypted cross-account distribution, source key policy access and an inline KMS policy on the destination role | A recipient needs its own copy or a Region-specific image |
+| Replace existing EC2 Auto Scaling instances | Updated launch template and Auto Scaling instance refresh | Existing group instances must be replaced using an updated launch template |
 | Patch only within approved windows | Patch Manager baseline and patch group, scheduled in a maintenance window | The patch set and execution time both need control |
 | Maintain and operate managed nodes | State Manager, Inventory, Compliance, Automation and Run Command | Recurring configuration, reporting or targeted actions are needed |
 
 ### Exam cues
 
-- If the question says create tested AMIs and container images, think EC2 Image Builder recipes, components and pipeline configurations.
-- If another account must modify an AMI, think distribution copy; launch sharing grants launch permission without transferring ownership.
-- If running instances keep the old AMI, think Auto Scaling instance refresh, not just a new launch template version.
-- If patching must be limited to a maintenance period, think Patch Manager with a maintenance window and an applicable baseline.
-- If an instance is absent from Systems Manager, check SSM Agent, connectivity and EC2 node permissions.
+- If the question says create tested AMIs and container images, think EC2 Image Builder recipes, components and pipeline configurations, because the pipeline combines recipes with infrastructure and distribution configurations and runs its included stages in order.
+- If the question says another account must modify an AMI, think distribution copy, because cross-account distribution delivers a copy the destination can launch or modify while launch sharing permits launching, not modifying.
+- If the question says a new launch template applies to new instances but existing instances keep their original configuration, think instance refresh, because it replaces group instances using an updated launch template or instance configuration.
+- If the question says patching must be limited to a maintenance period, think Patch Manager with a maintenance window and applicable baseline, because the window defines a schedule, duration, targets and registered tasks.
+- If the question says an instance is absent from Systems Manager, think check SSM Agent, connectivity and EC2 node permissions, because a managed node needs the agent and service connectivity and EC2 permissions can come from an instance profile or Default Host Management Configuration.
 
 ### Remember
 
 - Image Builder runs included stages in Build, Test, Distribution order; configured tests must pass before distribution.
-- Encrypted cross-account AMIs need KMS key-policy access; the default AWS managed key cannot be shared across accounts.
+- Encrypted cross-account AMI distribution requires destination access in the source key policy and an inline KMS policy on the destination role; the default AWS managed key cannot be shared across accounts.
 - Auto rollback for an instance refresh is optional and disabled by default.
 - Scan reports patch compliance; Install attempts to apply approved patches.
 - One maintenance window targets one account-Region pair.

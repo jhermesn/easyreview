@@ -123,12 +123,12 @@ diagrams:
     nodes:
       - { id: org, label: Organizations, x: 50, y: 80, w: 150, h: 86, tone: mgmt, icon: organizations, sub: backup policies }
       - { id: plan, label: AWS Backup, x: 300, y: 130, w: 140, h: 86, tone: storage, icon: res-backup-backup-plan, sub: tag-based plan }
-      - { id: tagged-a, label: Tagged assets, x: 500, y: 260, w: 150, h: 86, tone: neutral, sub: "EC2, EBS, DynamoDB" }
-      - { id: tagged-b, label: Tagged assets, x: 300, y: 260, w: 150, h: 86, tone: neutral, sub: "RDS, EFS, FSx, S3" }
+      - { id: tagged-a, label: Tagged assets, x: 500, y: 260, w: 150, h: 86, tone: neutral, sub: assigned resources }
+      - { id: tagged-b, label: Tagged assets, x: 300, y: 260, w: 150, h: 86, tone: neutral, sub: assigned resources }
       - { id: rds, label: Amazon RDS, x: 300, y: 400, w: 140, h: 86, tone: database, icon: rds, sub: "automated, PITR" }
       - { id: s3-source, label: S3 source, x: 750, y: 600, w: 140, h: 86, tone: storage, icon: res-simple-storage-service-bucket, sub: Versioned }
       - { id: dlm, label: DLM, x: 300, y: 550, w: 150, h: 86, tone: storage, icon: res-elastic-block-store-amazon-data-lifecycle-manager, sub: "EBS snapshots, AMIs" }
-      - { id: source-vault, label: Source vault, x: 550, y: 550, w: 150, h: 86, tone: storage, icon: res-backup-backup-vault, sub: KMS encrypted }
+      - { id: source-vault, label: Source vault, x: 550, y: 550, w: 150, h: 86, tone: storage, icon: res-backup-backup-vault, sub: "encryption by type" }
       - { id: source-key, label: KMS key, x: 550, y: 700, w: 150, h: 86, tone: security, icon: key-management-service, sub: source key }
       - { id: vault-lock, label: Vault Lock, x: 300, y: 700, w: 150, h: 86, tone: security, icon: res-backup-vault-lock, sub: retention bounds }
       - { id: copy-role, label: Copy role, x: 700, y: 260, w: 140, h: 86, tone: security, icon: identity-and-access-management, sub: source account }
@@ -137,8 +137,8 @@ diagrams:
       - { id: restore-target, label: Restore target, x: 1200, y: 500, w: 150, h: 86, tone: compute, icon: res-ec2-instance, sub: DR workload }
       - { id: s3-replica, label: S3 replica, x: 980, y: 600, w: 150, h: 86, tone: storage, icon: res-simple-storage-service-bucket, sub: versioned copy }
       - { id: backup-vault, label: Backup vault, x: 1450, y: 300, w: 150, h: 86, tone: storage, icon: res-backup-backup-vault, sub: other account }
-      - { id: target-key, label: KMS key, x: 1590, y: 700, w: 150, h: 86, tone: security, icon: key-management-service, sub: customer managed }
-      - { id: isolated-target, label: Restore target, x: 1450, y: 500, w: 150, h: 86, tone: compute, icon: res-ec2-instance, sub: isolated restore }
+      - { id: target-key, label: KMS key, x: 1590, y: 700, w: 150, h: 86, tone: security, icon: key-management-service, sub: per resource type }
+      - { id: isolated-target, label: Restore target, x: 1450, y: 500, w: 150, h: 86, tone: compute, icon: res-ec2-instance, sub: separate account }
     edges:
       - { from: org, to: plan, step: 1 }
       - { from: plan, to: tagged-a, step: 2 }
@@ -161,23 +161,23 @@ diagrams:
       - { from: backup-vault, to: isolated-target, step: 12, dashed: true }
     steps:
       - "The Organizations management account applies a backup policy that creates the workload account's AWS Backup plan."
-      - "The plan uses tag-based resource assignments for EC2, EBS, RDS, DynamoDB, EFS, FSx, and S3."
+      - "The plan uses tag-based resource assignments; AWS Backup service opt-in settings still apply."
       - "Scheduled backups place recovery points for the assigned workloads in the source vault."
-      - "Encrypt the source vault with its KMS key and apply Vault Lock retention."
+      - "The vault key encrypts backups using independent AWS Backup encryption; other backups inherit source-service encryption. Apply Vault Lock retention."
       - "Use Data Lifecycle Manager separately for scheduled EBS snapshots and EBS-backed AMIs."
       - "The source copy role's identity policy grants the required cross-account copy actions."
       - "The destination vault policy allows the source caller to copy recovery points into the backup account."
-      - "The source and destination KMS key policies allow the required cross-account key use."
+      - "The source customer-managed key must allow destination-account use; select a destination key as permitted for the resource type."
       - "An AWS Backup copy action stores supported recovery points in the workload account's vault in the other Region."
       - "S3 Versioning protects object versions while S3 Replication copies objects asynchronously to the versioned Region replica."
-      - "AWS Backup restore testing schedules a restore from the regional vault into a test resource."
-      - "If the source Region is unavailable, restore from the regional copy; if source-account backups are deleted or encrypted, restore from the separate-account copy."
+      - "AWS Backup restore testing schedules restore jobs from selected source vaults and recovery points using an assigned restore role."
+      - "AWS Backup can copy supported recovery points to another Region; a separate-account copy can protect recovery data if the production account is compromised."
     facts: [organization-plans, organization-enable, organization-copy-enable, organization-copy-scope, organization-vault-prerequisites, plan-assignment, plan-schedule, backup-rule, vault-container, vault-key, source-copy-role, destination-vault-policy, source-key-sharing, destination-key, regional-copy, copy-support, copy-restore-order, account-copy-protection, vault-lock, dlm-lifecycle, rds-pitr, rds-retention, s3-versions, s3-replication, s3-replication-versioning, s3-backup-versioning, restore-testing, restore-test-selection, restore-test-role, copied-continuous-pitr]
 cards:
   - id: reference-architectures-300
-    q: A team wants one scheduled AWS Backup design assigned by tags across EC2, EBS, RDS, DynamoDB, EFS, FSx, and S3. Which feature coordinates the plan?
-    a: "Use an **AWS Backup plan** with tag-based resource assignments. Check service opt-in and resource/Region support for each assignment."
-    facts: [centralized-backup, plan-assignment, plan-schedule, copy-support, tag-opt-in, s3-backup-versioning]
+    q: A team wants one scheduled AWS Backup design assigned by tags. Which feature coordinates the plan?
+    a: "Use an **AWS Backup plan** with tag-based resource assignments. Check service opt-in for tag-only assignments and resource/Region support when planning copies."
+    facts: [centralized-backup, plan-assignment, plan-schedule, copy-support, tag-opt-in]
   - id: reference-architectures-301
     q: A team needs scheduled EBS snapshots and EBS-backed AMIs with lifecycle retention. Which service should manage that EBS-specific schedule?
     a: "**Amazon Data Lifecycle Manager (DLM)** creates and retains EBS snapshots and EBS-backed AMIs on a policy schedule."
@@ -196,11 +196,11 @@ cards:
     facts: [backup-rule, regional-copy, copy-support]
   - id: reference-architectures-305
     q: An organization wants AWS Backup plans created consistently in workload accounts. What should its management account configure?
-    a: "Enable AWS Backup cross-account management and apply an **Organizations backup policy** to the target accounts or organizational units."
+    a: "Enable AWS Backup cross-account management and use an **Organizations backup policy** to create plans in affected accounts."
     facts: [organization-plans, organization-enable, organization-copy-enable]
   - id: reference-architectures-306
-    q: A company copies AWS Backup recovery points into a separate account. Which source-role and destination-vault permissions must be in place?
-    a: "The source role needs `backup:CopyFromBackupVault` and `backup:CopyIntoBackupVault`; the destination vault policy must allow `backup:CopyIntoBackupVault` for the source caller."
+    q: A company copies AWS Backup recovery points into a separate account. Which source and destination policies must allow the copy?
+    a: "The source copy role's identity policy must allow copying from the source vault and into the destination vault; the destination vault's resource policy must allow the source caller to copy into that vault."
     facts: [organization-copy-scope, source-copy-role, destination-vault-policy]
   - id: reference-architectures-307
     q: A cross-account AWS Backup copy fails because the destination account cannot use the customer-managed KMS key protecting the source. What must the team change?
@@ -220,12 +220,12 @@ cards:
     a: "**AWS Backup restore testing** schedules restore jobs and records their completion duration; configure the source vaults, recovery-point selection, and restore role."
     facts: [restore-testing, restore-test-selection, restore-test-role]
   - id: reference-architectures-311
-    q: An AWS Backup restore test fails because the restore role cannot be assumed and the destination resource lacks subnet settings. What should the operator check?
-    a: "Check the restore role's trust and permissions, the resource's subnet settings, and required resource and KMS-key permissions."
+    q: An AWS Backup restore test fails. What should the operator check about the assigned role and destination resource?
+    a: "Check whether the restore role can be assumed and has required permissions; check subnet settings plus resource and KMS-key permissions."
     facts: [restore-test-troubleshooting]
   - id: reference-architectures-312
-    q: A standard AWS Backup copy is in a separate account, and the team wants to restore it there. What must happen before the restore?
-    a: "Copy the recovery point into the target account's vault first, then restore it there."
+    q: With standard vaults, an AWS Backup recovery point is in a separate account, and the team wants to restore it there. What must happen first?
+    a: "With standard vaults, copy the recovery point into the target account's vault before restoring it there."
     facts: [copy-restore-order]
   - id: reference-architectures-313
     q: A team copies an AWS Backup continuous recovery point to another Region and expects to use destination point-in-time recovery. Is that supported?
@@ -238,41 +238,41 @@ cards:
     trap: true
     facts: [tag-opt-in]
 ---
-AWS Backup centralizes scheduled protection for tagged resources, with recovery points in a KMS-encrypted vault, a copy in another Region, and a separate-account copy. The mental model is to preserve independent restore paths, then test them before an outage.
+AWS Backup centralizes data protection. Encryption depends on backup type: the vault KMS key encrypts backups using independent AWS Backup encryption, while other backups inherit encryption from the source service. AWS Backup can copy supported backups to other Regions; standard cross-account copies require both accounts to be in the same AWS Organizations organization and the required vault, role, and key permissions. A separate-account copy can protect recovery data if the production account is compromised. AWS Backup restore testing schedules restore jobs and records their completion duration.
 
 ### How it works
 
 1. Enable AWS Backup cross-account management in the Organizations management account and use an Organizations backup policy to create plans in workload accounts.
 2. Assign resources by tags and configure each backup rule's schedule, retention, vault, and copy actions. Service opt-in still applies to tag-only assignments.
-3. Store the recovery points in a backup vault encrypted with its KMS key. Apply Vault Lock to reject early recovery-point deletion and lifecycle changes.
+3. Store recovery points in a backup vault. The vault KMS key encrypts backups with independent AWS Backup encryption; other backups inherit encryption from the source service. Apply Vault Lock to reject early recovery-point deletion and lifecycle changes.
 4. Use Data Lifecycle Manager separately when the requirement is a schedule and lifecycle for EBS snapshots or EBS-backed AMIs.
 5. RDS point-in-time recovery restores a DB instance to an available time within its backup retention period and creates a new instance. RDS DB instance backup retention can be 0 to 35 days; zero disables automated backups.
 6. Enable S3 Versioning to preserve prior object versions. S3 Replication copies objects asynchronously, and both buckets need Versioning. AWS Backup also requires Versioning on an S3 source bucket.
 7. For a standard cross-account copy, keep both accounts in the same AWS Organizations organization. Give the source copy role the required identity actions, allow the source caller in the destination vault policy, and permit destination-account use of the source customer-managed KMS key. Select an eligible destination key.
-8. Use a plan copy action for supported cross-Region backups. Copy support depends on resource type and Region. A standard cross-account recovery point must be copied into the target account before it is restored there.
+8. Use a plan copy action for supported cross-Region backups. Copy support depends on resource type and Region. With standard vaults, copy a cross-account recovery point into the target account before restoring it there.
 9. Schedule AWS Backup restore testing against selected source vaults and recovery points, and assign an IAM restore role. If a test fails, check subnet settings, role assumption, resource permissions, and KMS-key permissions.
 
 | Need | Choice | When |
 |---|---|---|
-| Scheduled protection assigned by tags across AWS resources | AWS Backup plan and vault | Centralize schedules, retention, and supported copy actions |
+| Scheduled protection for supported resource types assigned by tags | AWS Backup plan and vault | Centralize schedules, retention, and supported copy actions |
 | Scheduled EBS snapshots and EBS-backed AMIs | Data Lifecycle Manager | Manage an EBS-specific snapshot or AMI lifecycle |
 | Recover an RDS DB instance to an earlier available time | RDS point-in-time recovery | Restore within the configured backup retention period |
 | Preserve earlier S3 object versions and copy objects to another Region | S3 Versioning and Replication | Recover prior versions and maintain a separate bucket copy |
 
 ### Exam cues
 
-- If the question says a central, tag-assigned schedule across services, think AWS Backup plans and confirm service opt-in and resource support.
-- If it says scheduled EBS snapshots and EBS-backed AMIs, think Data Lifecycle Manager.
-- If it says restore an RDS DB instance to a time within its retention window, think point-in-time recovery to a new instance.
-- If it says keep previous S3 object versions while copying data to another Region, think Versioning on both buckets plus S3 Replication.
-- If it says a copy must survive production-account compromise, think a separate-account AWS Backup copy with the required vault and KMS policies.
-- If it says test recovery before an outage, think AWS Backup restore testing and an assigned restore role.
+- If the question says a tag-only backup assignment, think AWS Backup plans and service opt-in, because opt-in still applies to tag-only assignments. If it says cross-Region or cross-account copies, think check support by resource type and Region, because copy support varies.
+- If the question says scheduled EBS snapshots and EBS-backed AMIs, think Data Lifecycle Manager, because it automates their lifecycle.
+- If the question says restore an RDS DB instance to a time within its retention window, think point-in-time recovery to a new instance, because that method restores to an available time and leaves the source unchanged.
+- If the question says keep previous S3 object versions while copying data to another Region, think Versioning on both buckets plus S3 Replication, because Versioning preserves prior versions and replication copies objects asynchronously.
+- If the question says separate-account recovery data is needed if production is compromised, think a separate-account AWS Backup copy, because it can help protect recovery data when the copy prerequisites are met.
+- If the question says schedule restore jobs and record their completion duration, think AWS Backup restore testing, because it schedules restore jobs and records their completion duration.
 
 ### Remember
 
 - A backup rule can specify a schedule, windows, vault, lifecycle, and optional copy actions.
 - Cross-Region and cross-account copy support depends on resource type and Region.
-- Vault Lock protects recovery-point retention; a destination copy provides a separate recovery location.
+- Vault Lock protects recovery-point retention; a separate-account copy can protect recovery data if the production account is compromised.
 - RDS point-in-time recovery creates a new DB instance, not an in-place rollback.
 - S3 replication is asynchronous; use Versioning for earlier object versions.
 

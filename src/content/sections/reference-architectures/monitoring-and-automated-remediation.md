@@ -43,7 +43,7 @@ facts:
     text: CloudWatch dashboards combine selected metric and alarm views across Regions.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html#CloudWatch_Dashboards
   - id: dashboard-cross-account
-    text: The cross-account cross-Region console can combine metrics from multiple accounts and Regions.
+    text: The cross-account cross-Region console supports dashboards combining metrics from multiple accounts and Regions.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Cross-Account-Cross-Region.html#Cross-Account-Cross-Region
   - id: dashboard-sharing-role
     text: Configure CloudWatch-CrossAccountSharingRole in sharing accounts for cross-account cross-Region console access.
@@ -104,7 +104,7 @@ diagrams:
       - { id: telemetry, label: CloudWatch data, sub: metrics + logs, x: 420, y: 300, w: 170, h: 86, tone: mgmt, icon: cloudwatch }
       - { id: share, label: Share role, sub: cross-account access, x: 650, y: 150, w: 180, h: 86, tone: security, icon: res-identity-access-management-role }
       - { id: dashboard, label: Dashboard, sub: shared metrics, x: 1040, y: 150, w: 180, h: 86, tone: mgmt, icon: cloudwatch, info: "The cross-account cross-Region console can combine metrics from multiple accounts and Regions." }
-      - { id: alarm, label: Metric alarm, sub: telemetry threshold, x: 650, y: 300, w: 180, h: 86, tone: mgmt, icon: cloudwatch }
+      - { id: alarm, label: Metric alarm, sub: alarm states, x: 650, y: 300, w: 180, h: 86, tone: mgmt, icon: cloudwatch }
       - { id: composite, label: Composite alarm, sub: combine states, x: 650, y: 520, w: 180, h: 86, tone: mgmt, icon: cloudwatch }
       - { id: sns, label: SNS topic, sub: operator notice, x: 420, y: 450, w: 170, h: 86, tone: integration, icon: res-simple-notification-service-topic }
       - { id: events, label: EventBridge, sub: state + finding rules, x: 350, y: 780, w: 170, h: 86, tone: integration, icon: eventbridge }
@@ -131,10 +131,10 @@ diagrams:
       - { from: failrule, to: sns, step: 11, dashed: true }
     steps:
       - "The EC2 fleet uses the CloudWatch agent for guest operating system metrics and logs. ECS on EC2 can run the agent as a daemon for host metrics."
-      - "The agent and Container Insights provide the fleet telemetry collected for CloudWatch metrics, logs, and alarms."
-      - "Metric alarms evaluate fleet metrics. If an evaluation range is entirely missing, the default state is INSUFFICIENT_DATA; check the agent's Region and log-group destination when its logs are missing."
-      - "Metric alarms and composite alarms can notify an SNS topic. A composite alarm combines the states of other alarms."
-      - "CloudWatch sends alarm state changes, including INSUFFICIENT_DATA, to EventBridge; rules can route selected states to targets."
+      - "The agent collects guest metrics and logs; Container Insights collects and summarizes container metrics and logs."
+      - "Metric alarms have OK, ALARM, and INSUFFICIENT_DATA states. The default missing-data option is missing; an entirely missing evaluation range yields INSUFFICIENT_DATA. When agent data is missing, compare the configured Region and log group with the destination being viewed."
+      - "Metric alarms can trigger SNS notifications. Composite alarms evaluate other alarm states and support SNS actions."
+      - "CloudWatch sends alarm state-change events to EventBridge, where rules can route them to targets."
       - "A matching EventBridge rule starts a Systems Manager Automation runbook."
       - "The workload account configures CloudWatch-CrossAccountSharingRole, and the monitoring account dashboard combines metrics across accounts and Regions."
       - "An AWS Config conformance pack bundles Config rules with remediation actions."
@@ -144,16 +144,16 @@ diagrams:
     facts: [agent-ec2, agent-memory, container-telemetry, ecs-host-agent, alarm-states, missing-range, agent-log-check, metric-actions, composite-rule, composite-operators, composite-actions, alarm-eventbridge, dashboard-purpose, dashboard-cross-account, dashboard-sharing-role, automation-runbook, aws-runbook, custom-runbook, approval-step, config-pack, config-automatic, config-runbook, config-role, config-resource, security-findings, security-event-targets, event-start-automation, automation-failure-events]
 cards:
   - id: reference-architectures-278
-    q: An EC2 fleet needs guest memory, disk-space metrics, and operating system logs in CloudWatch. What should the operators install?
-    a: "Install and configure the **CloudWatch agent** on the EC2 instances. It collects guest operating system metrics and logs."
+    q: An EC2 fleet needs guest memory, disk-space metrics, and operating system logs in CloudWatch. Which agent collects them?
+    a: "Use the **CloudWatch agent** to collect guest operating system metrics and logs, including memory and disk-space metrics."
     facts: [agent-ec2, agent-memory]
   - id: reference-architectures-279
     q: An ECS cluster runs on EC2 and needs host metrics plus container workload telemetry in CloudWatch. Which collection setup fits?
     a: "Run the CloudWatch agent as a daemon service for ECS host metrics, and use **Container Insights** for container workload metrics and logs."
     facts: [ecs-host-agent, container-telemetry]
   - id: reference-architectures-280
-    q: Several CloudWatch metric alarms represent one service incident and should produce a single combined notification. Which alarm type fits?
-    a: "Use a **composite alarm** to evaluate the other alarm states with AND or OR logic, then configure its supported SNS action."
+    q: Which CloudWatch alarm evaluates the states of other alarms and can use an SNS action?
+    a: "A **composite alarm** evaluates states of other alarms, and SNS is one of its supported actions."
     facts: [composite-rule, composite-operators, composite-actions]
   - id: reference-architectures-281
     q: A CloudWatch alarm state change should start a Systems Manager Automation runbook only when an EventBridge rule matches it. What should the team connect?
@@ -164,8 +164,8 @@ cards:
     a: "Use the cross-account cross-Region console and configure **CloudWatch-CrossAccountSharingRole** in each sharing account."
     facts: [dashboard-purpose, dashboard-cross-account, dashboard-sharing-role]
   - id: reference-architectures-283
-    q: An EC2 fleet's CloudWatch metric alarm shows INSUFFICIENT_DATA after the CloudWatch agent stops publishing. What does the state mean, and what log destination should be checked?
-    a: "An entirely missing evaluation range defaults to **INSUFFICIENT_DATA**. Compare the agent's configured Region and log group with the destination being viewed."
+    q: What state results when an alarm's entire evaluation range is missing, and what is the default missing-data option?
+    a: "An entirely missing evaluation range yields **INSUFFICIENT_DATA**; the default missing-data option is `missing`. Compare the agent's configured Region and log group with the destination being viewed when its data is missing."
     trap: true
     facts: [missing-range, agent-log-check, alarm-states]
   - id: reference-architectures-284
@@ -173,8 +173,8 @@ cards:
     a: "Bundle Config rules and remediation actions in a **conformance pack**, then configure automatic remediation to run a managed or custom Automation document with an AutomationAssumeRole."
     facts: [config-pack, config-automatic, config-runbook, config-role]
   - id: reference-architectures-285
-    q: An AWS Config automatic remediation is configured with a runbook, but its AutomationAssumeRole value is missing. What must be added?
-    a: "Set **AutomationAssumeRole**. AWS Config automatic remediation requires that value to run the corrective action."
+    q: An AWS Config automatic remediation needs the role value required to run its corrective action. What must be provided?
+    a: "Provide an Automation role value; the required parameter is **AutomationAssumeRole**."
     trap: true
     facts: [config-role]
   - id: reference-architectures-286
@@ -182,35 +182,35 @@ cards:
     a: "Route the Security Hub imported finding event to an **EventBridge rule** and target a Systems Manager Automation runbook."
     facts: [security-findings, security-event-targets, event-start-automation]
   - id: reference-architectures-287
-    q: A team wants an operator to approve a Systems Manager Automation runbook before its later actions continue. Which step should the runbook use?
-    a: "Add **aws:approve**. It pauses until designated principals approve or reject the step."
+    q: What should a Systems Manager Automation runbook do when designated principals must approve or reject before it continues?
+    a: "Use an approval step that pauses until designated principals approve or reject it; its action name is **aws:approve**."
     facts: [approval-step, automation-runbook]
   - id: reference-architectures-288
     q: A Systems Manager Automation runbook fails, and the on-call operator must receive a notification. Which event path fits?
     a: "Match the Automation **Failed** or **TimedOut** status event in EventBridge and notify an SNS topic."
     facts: [automation-failure-events]
   - id: reference-architectures-289
-    q: An operations team needs a Systems Manager Automation document for a repeatable EC2 action and may need a custom variation. Which document choices are available?
-    a: "Use an AWS-owned document such as **AWS-ResizeInstance**, or author a custom Automation runbook in JSON or YAML."
+    q: What does AWS-ResizeInstance do, and which formats can custom Systems Manager Automation runbooks use?
+    a: "**AWS-ResizeInstance** changes an EC2 instance's type. Custom Automation runbooks can be authored in JSON or YAML."
     facts: [aws-runbook, custom-runbook]
 ---
-A fleet monitoring design collects host and container signals, turns important conditions into alarms, and gives operators a shared view with a controlled path to remediation. Treat it as a loop: collect, evaluate, notify, fix, and watch the fix's execution status.
+A fleet monitoring design brings together host and container collection, alarm states, shared dashboards, and automated remediation. Treat it as a loop: collect, observe alarm states, share a view, remediate, and watch the runbook's execution status.
 
 ### How it works
 
-1. Install and configure the CloudWatch agent on EC2 instances for guest metrics and logs. For ECS hosted on EC2, run the agent as a daemon service for host metrics; Container Insights collects and summarizes container metrics and logs.
-2. Use CloudWatch metric alarms for measured thresholds and composite alarms to combine the states of related alarms. A metric alarm can notify SNS; alarm state changes also reach EventBridge.
-3. If all data in an evaluation range is missing, the default alarm state is `INSUFFICIENT_DATA`. When agent logs are missing, compare the configured Region and log group with the destination being viewed.
+1. The CloudWatch agent gathers guest metrics and logs on EC2. For ECS hosted on EC2, run the agent as a daemon service for host metrics; Container Insights collects and summarizes container metrics and logs.
+2. Metric alarms have `OK`, `ALARM`, and `INSUFFICIENT_DATA` states. Composite alarms evaluate the states of other alarms and support SNS actions; CloudWatch sends alarm state-change events to EventBridge, where rules can route them to targets.
+3. The default missing-data option is `missing`; an entirely missing evaluation range yields `INSUFFICIENT_DATA`. When CloudWatch agent data is missing, compare the configured Region and log group with the destination being viewed.
 4. Configure cross-account dashboard sharing with `CloudWatch-CrossAccountSharingRole` in the sharing account. The monitoring account can combine metrics from multiple accounts and Regions.
 5. Use AWS Config rules in a conformance pack to bundle compliance checks and fixes. Automatic remediation runs a managed or custom Systems Manager Automation document and needs `AutomationAssumeRole`.
-6. Route matching Security Hub finding events through EventBridge to a remediation runbook. Use an `aws:approve` step when designated principals must approve or reject an action.
+6. Route matching Security Hub finding events through EventBridge to a remediation runbook. Use an approval step (`aws:approve`) that pauses until designated principals approve or reject it.
 7. Route Automation `Failed` or `TimedOut` status events through EventBridge to SNS so the operator is notified when a runbook does not complete.
 
 | Need | Choose | When |
 |---|---|---|
 | Guest metrics and logs from EC2 | CloudWatch agent | The fleet needs operating system data such as memory and disk space |
 | Host and container telemetry for ECS on EC2 | CloudWatch agent daemon and Container Insights | Operators need host metrics and container workload metrics and logs |
-| One notification for related alarm conditions | Composite alarm with SNS | The notification should depend on multiple alarm states |
+| Evaluating related alarm states | Composite alarm, with SNS as a supported action | Alarm logic depends on the states of multiple alarms |
 | Metrics across accounts and Regions | CloudWatch cross-account cross-Region console | A monitoring account needs a shared dashboard view |
 | Automatic compliance correction | Config conformance pack and Systems Manager Automation | Rules and remediation actions are managed as a package |
 | Finding-driven remediation | Security Hub, EventBridge, and an Automation runbook | A matching imported finding should start a response |
@@ -220,11 +220,11 @@ A fleet monitoring design collects host and container signals, turns important c
 
 - If the question says EC2 guest memory or disk metrics and logs, think CloudWatch agent, because EC2 basic monitoring does not provide those guest measurements.
 - If the question says an ECS cluster runs on EC2, think a CloudWatch agent daemon for host metrics and Container Insights for container workload telemetry.
-- If the question says one alarm should combine several alarm conditions, think composite alarm, because it evaluates other alarm states.
+- If the question says an alarm should evaluate the states of other alarms, think composite alarm, because it evaluates other alarm states.
 - If the question says one CloudWatch dashboard must combine metrics across accounts and Regions, think the cross-account cross-Region console and sharing roles.
-- If the question says automatically correct AWS Config noncompliance, think a conformance pack with Systems Manager Automation remediation and `AutomationAssumeRole`.
+- If the question says automatically correct AWS Config noncompliance, think a conformance pack with Systems Manager Automation remediation and the required Automation role value (`AutomationAssumeRole`).
 - If the question says remediate selected Security Hub finding types, think an EventBridge pattern that targets a Systems Manager Automation runbook.
-- If the question says a runbook must wait for human authorization, think `aws:approve`.
+- If the question says designated principals must approve or reject before a runbook continues, think an approval step (`aws:approve`) that pauses for their decision.
 - If the question says operators must know that remediation failed, think an EventBridge rule on Automation `Failed` or `TimedOut` events and an SNS notification.
 
 ### Remember
@@ -232,9 +232,9 @@ A fleet monitoring design collects host and container signals, turns important c
 - Metric alarms have `OK`, `ALARM`, and `INSUFFICIENT_DATA` states.
 - The default missing-data setting is `missing`; a completely absent evaluation range yields `INSUFFICIENT_DATA`.
 - Composite alarms evaluate other alarms' states, not metric values.
-- Automatic Config remediation requires `AutomationAssumeRole`.
-- Systems Manager Automation supports AWS-owned documents and custom runbooks authored in JSON or YAML.
+- Automatic Config remediation requires an Automation role value; the parameter is `AutomationAssumeRole`.
+- AWS-ResizeInstance changes an EC2 instance type; custom Automation runbooks can be authored in JSON or YAML.
 
-> **Trap:** `INSUFFICIENT_DATA` does not mean the fleet is healthy. Check whether the CloudWatch agent is publishing and verify the configured Region and log-group destination.
+> **Trap:** An entirely missing evaluation range yields `INSUFFICIENT_DATA`. When CloudWatch agent data is missing, compare the configured Region and log group with the destination being viewed.
 
 > **Trap:** Config can report noncompliance without running an automatic fix if the remediation is not configured with `AutomationAssumeRole`.
