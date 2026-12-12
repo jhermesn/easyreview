@@ -714,7 +714,8 @@
                 "route53/private-hosted-zones",
                 "route53/resolver-endpoints-and-rules",
                 "reference-architectures/hybrid-network-hub",
-                "ses/email-sending"
+                "ses/email-sending",
+                "ses/email-authentication"
               ]
             },
             {

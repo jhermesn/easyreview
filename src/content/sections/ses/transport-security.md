@@ -12,9 +12,6 @@ facts:
   - id: smtp-tls
     text: Client connections to the Amazon SES SMTP interface require encryption using either STARTTLS or TLS wrapper.
     source: https://docs.aws.amazon.com/ses/latest/dg/security-protocols.html
-  - id: spf-txt-record
-    text: "With a custom MAIL FROM domain, you publish the SPF record that authorizes SES as a DNS record of type TXT, alongside an MX record."
-    source: https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-spf.html
 cards:
   - id: ses-005
     q: An application sends email through Amazon SES and compliance forbids unencrypted fallback when delivering to a receiving mail server. How should you enforce TLS?
@@ -25,10 +22,6 @@ cards:
     q: Which two encryption mechanisms does the Amazon SES SMTP interface support for client connections?
     a: "STARTTLS and TLS wrapper.\n- STARTTLS upgrades a plaintext connection to TLS, while TLS wrapper starts with TLS immediately."
     facts: [smtp-tls]
-  - id: ses-007
-    q: "Receiving mail servers reject some email that a company sends with Amazon SES from its own domain hosted in Route 53. Which DNS record helps them verify that SES may send for the domain?"
-    a: "An SPF record, published as a TXT record, that authorizes Amazon SES to send mail for the domain."
-    facts: [spf-txt-record]
 ---
 Amazon SES encrypts API requests with HTTPS and supports TLS for both incoming SMTP client connections and outgoing mail delivery.
 
@@ -40,7 +33,6 @@ Amazon SES encrypts API requests with HTTPS and supports TLS for both incoming S
 
 ### Exam cues
 
-- If the question says receiving servers reject SES mail from a company domain, think an SPF record published as a DNS TXT record, because it tells receivers that SES may send for the domain.
 - If the question says prevent plaintext fallback when Amazon SES delivers email, think a configuration set with a required TLS policy, because default opportunistic TLS falls back to plaintext.
 - If the question says connect a mail client to the Amazon SES SMTP interface, think STARTTLS or TLS wrapper, because SMTP connections to SES require encryption.
 
