@@ -15,6 +15,9 @@ facts:
   - id: default-sg-inbound
     text: "The default security group initially allows inbound traffic from resources associated with that same security group."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html#default-security-group-default-rules
+  - id: acl-cidr-ranges
+    text: "A VPC network ACL rule identifies inbound sources and outbound destinations using CIDR address ranges."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html
 cards:
   - id: vpc-045
     q: "Which of these cannot be the source of a security group inbound rule: a CIDR block, a single IP, another security group, or an internet gateway ID?"
@@ -32,7 +35,10 @@ cards:
     q: "What inbound traffic does a new Amazon VPC default security group allow?"
     a: "Traffic from resources associated with the same security group."
     facts: [default-sg-inbound]
-
+  - id: vpc-162
+    q: "Can both security groups and network ACLs in Amazon VPC filter traffic using CIDR address ranges?"
+    a: "Yes. Both accept CIDR ranges for inbound sources and outbound destinations."
+    facts: [acl-cidr-ranges, sg-sources]
 ---
 Every VPC comes with a default security group, and every subnet uses one network ACL. Knowing what valid security group rule sources look like, what the default security group allows, and how custom network ACLs take effect helps you avoid accidental access or rules that never apply.
 
@@ -45,6 +51,7 @@ Every VPC comes with a default security group, and every subnet uses one network
 
 ### Exam cues
 
+- If the question says filter traffic by CIDR address range, think both security groups and network ACLs, because both support address ranges in their rules.
 - If the question says an EC2 instance was launched without specifying a security group, think the VPC default security group, because EC2 associates it automatically.
 - If the question says resources in the default security group can talk to each other, think the default inbound rule referencing the same security group, because it initially allows traffic from associated members.
 - If the question asks which value is invalid as a security group rule source, think an internet gateway ID, because sources must be CIDR ranges, single `/32` or `/128` addresses, prefix list IDs, or security groups.

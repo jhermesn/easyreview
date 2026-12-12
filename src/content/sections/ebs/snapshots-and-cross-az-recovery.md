@@ -110,7 +110,7 @@ diagrams:
     steps:
       - Create a snapshot of the source volume. Pause writes first when application consistency
         matters.
-      - Create a volume from the snapshot in the target AZ and attach it to an instance there.
+      - Restore the snapshot as a new volume in the destination AZ and attach it to an instance there.
 cards:
   - id: ebs-001
     q: Can an EBS volume attach to an EC2 instance in a different Availability Zone?
@@ -146,7 +146,7 @@ cards:
       - cached-data
   - id: ebs-028
     q: "An EC2 instance needs data restored from an EBS snapshot in another Availability Zone in the same Region. What should the team do?"
-    a: "Create a volume from the snapshot in the target Availability Zone, then attach and mount it on the instance."
+    a: "Restore the snapshot as a new volume in the destination Availability Zone, then attach and mount it on the instance."
     facts: [regional, az-attach, restore]
   - id: ebs-043
     q: "A disaster recovery plan needs an EBS snapshot available in another AWS Region. What must happen before recovery there?"

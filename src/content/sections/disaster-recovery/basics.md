@@ -9,6 +9,9 @@ facts:
   - id: rto-rpo-basic
     text: "Recovery Time Objective (RTO) is how long recovery may take; Recovery Point Objective (RPO) is how much data, measured in time, may be lost."
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html#rel13-bp01
+  - id: warm-running-copy
+    text: "Warm standby keeps a working copy of the workload running with less capacity in a recovery Region, ready to accept traffic before being scaled up."
+    source: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html#warm-standby
 cards:
   - id: disaster-recovery-036
     q: "Which disaster recovery strategy is the cheapest and slowest to recover?"
@@ -23,6 +26,10 @@ cards:
     a: "Recovery Point Objective (RPO)."
     trap: true
     facts: [rto-rpo-basic]
+  - id: disaster-recovery-039
+    q: "Which AWS disaster recovery strategy keeps a smaller working environment running that can immediately handle a reduced traffic load?"
+    a: "Warm standby. The recovery environment is already running; scale it up when more capacity is needed."
+    facts: [warm-running-copy]
 ---
 Disaster recovery (DR) is how a workload comes back after a major failure. The four AWS strategies trade cost against recovery speed.
 
@@ -35,6 +42,7 @@ Disaster recovery (DR) is how a workload comes back after a major failure. The f
 
 ### Exam cues
 
+- If the question says a smaller running recovery environment can already serve traffic, think warm standby, because the complete workload is active at reduced capacity.
 - If the question says lowest cost DR, think backup and restore.
 - If the question says near-zero downtime across Regions, think multi-site active/active.
 

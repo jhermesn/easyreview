@@ -27,6 +27,9 @@ facts:
   - id: "resolver-hybrid"
     text: "Route 53 Resolver inbound and outbound endpoints forward DNS queries in both directions between a VPC and on-premises DNS over a VPN or Direct Connect link."
     source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html#resolver"
+  - id: simple-routing
+    text: "Route 53 simple routing suits a domain name whose traffic needs one resource performing a particular role, such as one web server."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-simple.html
 cards:
   - id: route53-074
     q: "A company needs to register a domain and route its traffic to resources on AWS. Which service fits?"
@@ -61,6 +64,10 @@ cards:
     q: "A VPC and an on-premises data center are connected by VPN. How can Route 53 Resolver exchange DNS queries between them?"
     a: "Use inbound and outbound Resolver endpoints for the required query directions."
     facts: [resolver-hybrid]
+  - id: route53-097
+    q: "Which Amazon Route 53 routing policy fits a domain served by one web server without geographic or failover selection?"
+    a: "Simple routing. It fits one resource performing the domain's required function."
+    facts: [simple-routing]
 ---
 Amazon Route 53 is AWS's DNS service: it registers domains, answers DNS queries and checks endpoint health.
 
@@ -72,6 +79,7 @@ Amazon Route 53 is AWS's DNS service: it registers domains, answers DNS queries 
 
 ### Exam cues
 
+- If the question says one web resource serves a domain without special traffic selection, think Route 53 simple routing, because it fits a single resource for that function.
 - If the question says resolve names between a VPC and on-premises DNS over VPN, think Route 53 Resolver endpoints, because they forward queries between networks.
 - If the question says DNS or domain registration, think Route 53.
 

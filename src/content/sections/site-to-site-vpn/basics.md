@@ -12,6 +12,9 @@ facts:
   - id: connection-hour
     text: A provisioned and available Site-to-Site VPN connection incurs a connection-hour charge, in addition to standard data transfer charges.
     source: https://aws.amazon.com/vpn/pricing/
+  - id: internet-transport
+    text: "A public AWS Site-to-Site VPN connection carries encrypted traffic between an on-premises network and a VPC over the internet."
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-site-to-site-vpn.html
 cards:
   - id: site-to-site-vpn-017
     q: "A company wants a quick, encrypted connection between its office network and a VPC over the internet. Which service fits?"
@@ -25,6 +28,10 @@ cards:
     q: Does an available AWS Site-to-Site VPN connection incur a charge when incoming data transfer is free?
     a: Yes. The provisioned and available VPN connection has a connection-hour charge; standard data transfer charges are separate.
     facts: [connection-hour]
+  - id: site-to-site-vpn-031
+    q: "Which AWS connection uses encrypted internet tunnels to link an office network to a VPC?"
+    a: "AWS Site-to-Site VPN. A public VPN connection uses the internet as its transport."
+    facts: [internet-transport]
 ---
 AWS Site-to-Site VPN links a whole remote network to a VPC with an encrypted connection.
 
@@ -36,6 +43,7 @@ AWS Site-to-Site VPN links a whole remote network to a VPC with an encrypted con
 
 ### Exam cues
 
+- If the question says encrypted tunnels over the internet between a data center and AWS, think Site-to-Site VPN, because a public VPN connection uses internet transport.
 - If the question says incoming data transfer is free, think connection-hour charges still apply, because an available Site-to-Site VPN connection is billed separately.
 - If the question says connect an on-premises network to a VPC quickly, think Site-to-Site VPN.
 
