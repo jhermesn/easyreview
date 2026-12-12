@@ -37,7 +37,8 @@
               "text": "Configure and manage the CloudWatch agent to collect metrics and logs from EC2 instances, Amazon ECS clusters, or Amazon EKS clusters.",
               "sections": [
                 "cloudwatch/agent-and-custom-metrics",
-                "cloudwatch/container-insights"
+                "cloudwatch/container-insights",
+                "reference-architectures/monitoring-and-automated-remediation"
               ]
             },
             {
@@ -48,7 +49,8 @@
                 "cloudwatch/alarm-evaluation-and-missing-data",
                 "cloudwatch/alarm-actions-and-composite-alarms",
                 "eventbridge/event-buses-and-patterns",
-                "eventbridge/target-retries-and-dead-letter-queues"
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "reference-architectures/monitoring-and-automated-remediation"
               ]
             },
             {
@@ -57,7 +59,8 @@
               "text": "Create, implement, and manage customizable and shareable CloudWatch dashboards that display metrics and alarms for AWS resources across multiple accounts and AWS Regions.",
               "sections": [
                 "cloudwatch/dashboards",
-                "managed-grafana/workspaces-authentication-and-data-sources"
+                "managed-grafana/workspaces-authentication-and-data-sources",
+                "reference-architectures/monitoring-and-automated-remediation"
               ]
             },
             {
@@ -96,7 +99,8 @@
                 "kiro/agentic-development",
                 "devops-agent/basics",
                 "devops-agent/incident-investigations",
-                "kiro/operations-with-mcp"
+                "kiro/operations-with-mcp",
+                "reference-architectures/monitoring-and-automated-remediation"
               ]
             },
             {
@@ -116,7 +120,9 @@
               "text": "Create or run custom and predefined Systems Manager Automation runbooks (for example, by using AWS SDKs or custom scripts) to automate tasks and streamline processes on AWS.",
               "sections": [
                 "systems-manager/automation-runbooks-and-approvals",
-                "systems-manager/run-command-and-remote-scripts"
+                "systems-manager/run-command-and-remote-scripts",
+                "reference-architectures/monitoring-and-automated-remediation",
+                "reference-architectures/fleet-patching-and-golden-images"
               ]
             }
           ]
@@ -314,7 +320,8 @@
                 "rds/backups-and-point-in-time-recovery",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "storage-gateway/volume-and-tape-gateways",
-                "reference-architectures/multi-region-warm-standby"
+                "reference-architectures/multi-region-warm-standby",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -330,7 +337,8 @@
                 "disaster-recovery/rto-and-rpo",
                 "disaster-recovery/recovery-strategy-selection",
                 "ebs/fast-snapshot-restore",
-                "reference-architectures/multi-region-warm-standby"
+                "reference-architectures/multi-region-warm-standby",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -341,7 +349,8 @@
                 "s3/versioning-and-delete-markers",
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-openzfs/nfs-snapshots-and-clones",
-                "s3/replication"
+                "s3/replication",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -355,7 +364,8 @@
                 "reference-architectures/multi-region-warm-standby",
                 "route53/dns-failover-and-testing",
                 "backup/restore-testing-and-audit-evidence",
-                "application-recovery-controller/zonal-shift-and-autoshift"
+                "application-recovery-controller/zonal-shift-and-autoshift",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             }
           ]
@@ -382,7 +392,8 @@
                 "ec2-image-builder/launch-template-and-parameter-outputs",
                 "ecr/repositories-and-image-tags",
                 "ecr/lifecycle-policies",
-                "ecr/image-scanning"
+                "ecr/image-scanning",
+                "reference-architectures/fleet-patching-and-golden-images"
               ]
             },
             {
@@ -422,7 +433,8 @@
               "sections": [
                 "resource-access-manager/resource-sharing-and-invitations",
                 "ec2/ami-scope-and-sharing",
-                "cloudformation/stacksets-basics"
+                "cloudformation/stacksets-basics",
+                "reference-architectures/fleet-patching-and-golden-images"
               ]
             },
             {
@@ -436,7 +448,8 @@
                 "codedeploy/deployment-configurations",
                 "codedeploy/ec2-blue-green",
                 "codedeploy/rollbacks",
-                "reference-architectures/container-microservices"
+                "reference-architectures/container-microservices",
+                "reference-architectures/fleet-patching-and-golden-images"
               ]
             },
             {
@@ -469,7 +482,9 @@
                 "systems-manager/patch-compliance-and-remediation",
                 "systems-manager/rate-controls-and-error-thresholds",
                 "step-functions/service-integration-patterns",
-                "step-functions/retry-and-catch"
+                "step-functions/retry-and-catch",
+                "reference-architectures/monitoring-and-automated-remediation",
+                "reference-architectures/fleet-patching-and-golden-images"
               ]
             },
             {
@@ -563,7 +578,8 @@
                 "organizations/service-control-policies",
                 "control-tower/basics",
                 "config/conformance-packs",
-                "reference-architectures/secure-multi-account-access"
+                "reference-architectures/secure-multi-account-access",
+                "reference-architectures/monitoring-and-automated-remediation"
               ]
             }
           ]
@@ -593,7 +609,8 @@
                 "kms/key-rotation",
                 "s3/encryption-and-bucket-keys",
                 "ebs/encryption-and-regional-copies",
-                "rds/encryption-authentication-and-maintenance"
+                "rds/encryption-authentication-and-maintenance",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -635,7 +652,8 @@
                 "eventbridge/event-buses-and-patterns",
                 "security-agent/basics",
                 "security-agent/reviews-and-penetration-tests",
-                "inspector/findings-reports-and-remediation"
+                "inspector/findings-reports-and-remediation",
+                "reference-architectures/monitoring-and-automated-remediation"
               ]
             }
           ]
@@ -1369,6 +1387,42 @@
         "5.3.s4"
       ],
       "section": "reference-architectures/hybrid-network-hub"
+    },
+    {
+      "title": "Fleet monitoring with alarms, dashboards and automated remediation",
+      "items": [
+        "1.1.s2",
+        "1.1.s3",
+        "1.1.s4",
+        "1.2.s1",
+        "1.2.s3",
+        "3.2.s1",
+        "4.1.s5",
+        "4.2.s5"
+      ],
+      "section": "reference-architectures/monitoring-and-automated-remediation"
+    },
+    {
+      "title": "Centralized backups with cross-Region and cross-account restore",
+      "items": [
+        "2.3.s1",
+        "2.3.s2",
+        "2.3.s3",
+        "2.3.s4",
+        "4.2.s2"
+      ],
+      "section": "reference-architectures/backup-and-cross-region-restore"
+    },
+    {
+      "title": "Golden images and fleet patching across accounts and Regions",
+      "items": [
+        "3.1.s1",
+        "3.1.s4",
+        "3.1.s5",
+        "3.2.s1",
+        "1.2.s3"
+      ],
+      "section": "reference-architectures/fleet-patching-and-golden-images"
     }
   ]
 }

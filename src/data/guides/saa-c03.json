@@ -437,7 +437,8 @@
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
                 "efs/replication-and-failover",
-                "reference-architectures/multi-region-warm-standby"
+                "reference-architectures/multi-region-warm-standby",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -1017,7 +1018,8 @@
                 "s3/versioning-and-delete-markers",
                 "backup/plans-vaults-and-recovery-points",
                 "ebs/snapshots-and-cross-az-recovery",
-                "ebs/basics"
+                "ebs/basics",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -1989,7 +1991,8 @@
                 "s3/design-details",
                 "storage-gateway/volume-and-tape-gateways",
                 "s3/storage-classes",
-                "s3/design-details-2"
+                "s3/design-details-2",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -2358,7 +2361,8 @@
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details",
-                "backup/cross-region-copies-and-pitr-limits"
+                "backup/cross-region-copies-and-pitr-limits",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -3292,6 +3296,16 @@
         "4.2.s3"
       ],
       "section": "reference-architectures/cost-optimized-batch-processing"
+    },
+    {
+      "title": "Centralized backups with cross-Region and cross-account restore",
+      "items": [
+        "1.3.s5",
+        "2.2.s5",
+        "4.1.s6",
+        "4.3.s1"
+      ],
+      "section": "reference-architectures/backup-and-cross-region-restore"
     }
   ]
 }

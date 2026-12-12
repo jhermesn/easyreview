@@ -209,7 +209,8 @@
                 "vpc/design-details",
                 "vpc/operations-in-depth-2",
                 "config/recorders-and-configuration-history",
-                "cloudwatch/log-encryption-and-data-protection"
+                "cloudwatch/log-encryption-and-data-protection",
+                "reference-architectures/monitoring-and-automated-remediation"
               ]
             }
           ]
@@ -491,7 +492,8 @@
                 "systems-manager/quick-setup-patch-policies",
                 "inspector/ami-scanning-and-finding-prioritization",
                 "reference-architectures/golden-image-pipeline",
-                "ec2-auto-scaling/instance-refresh"
+                "ec2-auto-scaling/instance-refresh",
+                "reference-architectures/fleet-patching-and-golden-images"
               ]
             },
             {
@@ -872,7 +874,8 @@
                 "dynamodb/backups-and-point-in-time-recovery",
                 "dynamodb/global-tables",
                 "rds/backups-and-point-in-time-recovery",
-                "backup/operations-in-depth"
+                "backup/operations-in-depth",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             }
           ]
@@ -1090,7 +1093,8 @@
                 "config/operations-in-depth-2",
                 "config/aggregators-and-advanced-queries",
                 "security-hub/basics",
-                "reference-architectures/automated-security-remediation"
+                "reference-architectures/automated-security-remediation",
+                "reference-architectures/monitoring-and-automated-remediation"
               ]
             },
             {
@@ -1606,6 +1610,28 @@
         "6.2.s3"
       ],
       "section": "reference-architectures/edge-protection"
+    },
+    {
+      "title": "Backups with cross-account copies and Vault Lock",
+      "items": [
+        "5.2.s4"
+      ],
+      "section": "reference-architectures/backup-and-cross-region-restore"
+    },
+    {
+      "title": "Fleet patching and golden images",
+      "items": [
+        "3.2.s4"
+      ],
+      "section": "reference-architectures/fleet-patching-and-golden-images"
+    },
+    {
+      "title": "Monitoring and automated remediation",
+      "items": [
+        "1.3.s2",
+        "6.3.s1"
+      ],
+      "section": "reference-architectures/monitoring-and-automated-remediation"
     }
   ]
 }

@@ -622,7 +622,8 @@
                 "systems-manager/maintenance-windows",
                 "config/recorders-and-configuration-history",
                 "systems-manager/quick-setup-patch-policies",
-                "reference-architectures/golden-image-pipeline"
+                "reference-architectures/golden-image-pipeline",
+                "reference-architectures/fleet-patching-and-golden-images"
               ]
             },
             {
@@ -1069,7 +1070,8 @@
                 "ebs/fast-snapshot-restore",
                 "ebs/operations-in-depth",
                 "s3/batch-replication",
-                "s3/replication-time-control-and-monitoring"
+                "s3/replication-time-control-and-monitoring",
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -1506,7 +1508,8 @@
                 "config/automation-remediation-and-retries",
                 "config/operations-in-depth-2",
                 "config/operations-in-depth",
-                "reference-architectures/automated-security-remediation"
+                "reference-architectures/automated-security-remediation",
+                "reference-architectures/monitoring-and-automated-remediation"
               ]
             },
             {
@@ -1670,7 +1673,8 @@
                 "config/operations-in-depth-2",
                 "config/operations-in-depth",
                 "systems-manager/state-manager-associations",
-                "reference-architectures/automated-security-remediation"
+                "reference-architectures/automated-security-remediation",
+                "reference-architectures/monitoring-and-automated-remediation"
               ]
             }
           ]
@@ -2746,6 +2750,28 @@
         "3.1.k4"
       ],
       "section": "reference-architectures/three-tier-web-application"
+    },
+    {
+      "title": "Centralized backups with cross-Region restore",
+      "items": [
+        "3.3.s2"
+      ],
+      "section": "reference-architectures/backup-and-cross-region-restore"
+    },
+    {
+      "title": "Fleet patching and golden images",
+      "items": [
+        "2.3.s1"
+      ],
+      "section": "reference-architectures/fleet-patching-and-golden-images"
+    },
+    {
+      "title": "Fleet monitoring and automated remediation",
+      "items": [
+        "4.3.s6",
+        "5.2.s3"
+      ],
+      "section": "reference-architectures/monitoring-and-automated-remediation"
     }
   ]
 }
