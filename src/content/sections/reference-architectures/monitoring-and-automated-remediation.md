@@ -182,16 +182,16 @@ cards:
     a: "Route the Security Hub imported finding event to an **EventBridge rule** and target a Systems Manager Automation runbook."
     facts: [security-findings, security-event-targets, event-start-automation]
   - id: reference-architectures-287
-    q: What should a Systems Manager Automation runbook do when designated principals must approve or reject before it continues?
-    a: "Use an approval step that pauses until designated principals approve or reject it; its action name is **aws:approve**."
+    q: A Systems Manager Automation runbook that remediates production EC2 instances must wait until a designated approver accepts or rejects the change. What does the runbook need?
+    a: "An **approval step**, which pauses the runbook until designated principals approve or reject it."
     facts: [approval-step, automation-runbook]
   - id: reference-architectures-288
     q: A Systems Manager Automation runbook fails, and the on-call operator must receive a notification. Which event path fits?
     a: "Match the Automation **Failed** or **TimedOut** status event in EventBridge and notify an SNS topic."
     facts: [automation-failure-events]
   - id: reference-architectures-289
-    q: What does AWS-ResizeInstance do, and which formats can custom Systems Manager Automation runbooks use?
-    a: "**AWS-ResizeInstance** changes an EC2 instance's type. Custom Automation runbooks can be authored in JSON or YAML."
+    q: An operator must change an EC2 instance's type through Systems Manager Automation. Does the team have to write its own runbook?
+    a: "No. An **AWS-owned runbook** already changes an EC2 instance's type. Write a custom runbook only when no AWS-owned one fits."
     facts: [aws-runbook, custom-runbook]
 ---
 A fleet monitoring design brings together host and container collection, alarm states, shared dashboards, and automated remediation. Treat it as a loop: collect, observe alarm states, share a view, remediate, and watch the runbook's execution status.

@@ -1508,8 +1508,7 @@
                 "config/automation-remediation-and-retries",
                 "config/operations-in-depth-2",
                 "config/operations-in-depth",
-                "reference-architectures/automated-security-remediation",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "reference-architectures/automated-security-remediation"
               ]
             },
             {
@@ -1673,8 +1672,7 @@
                 "config/operations-in-depth-2",
                 "config/operations-in-depth",
                 "systems-manager/state-manager-associations",
-                "reference-architectures/automated-security-remediation",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "reference-architectures/automated-security-remediation"
               ]
             }
           ]
@@ -2764,14 +2762,6 @@
         "2.3.s1"
       ],
       "section": "reference-architectures/fleet-patching-and-golden-images"
-    },
-    {
-      "title": "Fleet monitoring and automated remediation",
-      "items": [
-        "4.3.s6",
-        "5.2.s3"
-      ],
-      "section": "reference-architectures/monitoring-and-automated-remediation"
     }
   ]
 }
