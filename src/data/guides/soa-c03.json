@@ -155,8 +155,6 @@
                 "billing-and-cost-management/cost-allocation-tags",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "ec2/purchasing-options",
-                "billing-and-cost-management/budgets",
-                "billing-and-cost-management/pricing-calculator",
                 "ec2/fleets-and-spot-requests",
                 "ec2/reserved-instance-flexibility-and-sharing"
               ]
@@ -181,8 +179,6 @@
                 "datasync/online-data-transfer",
                 "s3/glacier-retrieval",
                 "s3/storage-classes",
-                "billing-and-cost-management/budgets",
-                "billing-and-cost-management/pricing-calculator",
                 "s3/artifact-and-log-bucket-management",
                 "s3/inventory-and-access-logging"
               ]
@@ -293,8 +289,7 @@
                 "aurora/serverless-v2-capacity-and-promotion",
                 "dynamodb/capacity-scaling-and-throttling",
                 "application-auto-scaling/scalable-targets-and-policies",
-                "rds/managed-vs-self-managed-databases",
-                "redshift/data-warehouse-workloads"
+                "rds/managed-vs-self-managed-databases"
               ]
             }
           ]
@@ -359,9 +354,7 @@
                 "reference-architectures/multi-region-warm-standby",
                 "reference-architectures/backup-and-cross-region-restore",
                 "ebs/snapshots-and-cross-az-recovery",
-                "rds/design-details",
-                "snow-family/basics",
-                "snow-family/offline-transfer-and-edge-devices"
+                "rds/design-details"
               ]
             },
             {
@@ -378,8 +371,7 @@
                 "disaster-recovery/recovery-strategy-selection",
                 "ebs/fast-snapshot-restore",
                 "reference-architectures/multi-region-warm-standby",
-                "reference-architectures/backup-and-cross-region-restore",
-                "dms/full-load-and-change-data-capture"
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -391,10 +383,7 @@
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-openzfs/nfs-snapshots-and-clones",
                 "s3/replication",
-                "reference-architectures/backup-and-cross-region-restore",
-                "s3/design-details",
-                "s3/design-details-2",
-                "s3/object-lock"
+                "reference-architectures/backup-and-cross-region-restore"
               ]
             },
             {
@@ -473,8 +462,7 @@
                 "iam/policy-evaluation",
                 "cdk/bootstrap-resources-and-roles",
                 "reference-architectures/container-microservices",
-                "ec2-auto-scaling/launch-failure-troubleshooting",
-                "elastic-beanstalk/applications-environments-and-roles"
+                "ec2-auto-scaling/launch-failure-troubleshooting"
               ]
             },
             {
@@ -512,8 +500,7 @@
                 "codecommit/repositories-and-git-access",
                 "service-catalog/products-portfolios-and-versions",
                 "configuration-management/terraform-operations",
-                "service-catalog/provisioned-product-updates",
-                "service-catalog/template-constraints-and-tagoptions"
+                "service-catalog/provisioned-product-updates"
               ]
             }
           ]
@@ -538,8 +525,7 @@
                 "step-functions/service-integration-patterns",
                 "step-functions/retry-and-catch",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "reference-architectures/fleet-patching-and-golden-images",
-                "ec2/design-details"
+                "reference-architectures/fleet-patching-and-golden-images"
               ]
             },
             {
@@ -560,7 +546,6 @@
                 "reference-architectures/serverless-event-driven-application",
                 "lambda/queue-and-stream-event-sources",
                 "lambda/async-destinations-and-dead-letter-queues",
-                "kinesis-data-streams/shards-partition-keys-and-capacity",
                 "lambda/basics",
                 "sqs/standard-and-fifo-queues"
               ]
@@ -593,11 +578,8 @@
                 "s3/access-points-and-cors",
                 "s3/public-access-and-object-ownership",
                 "eks/pod-identity",
-                "cognito/user-pools-and-identity-pools",
-                "directory-service/managed-ad-ad-connector-and-simple-ad",
                 "iam/passrole-and-service-linked-roles",
                 "iam/users-groups-and-policies",
-                "opensearch/log-ingestion-search-and-dashboards",
                 "s3/buckets-objects-and-durability"
               ]
             },
@@ -680,7 +662,6 @@
                 "ebs/encryption-and-regional-copies",
                 "rds/encryption-authentication-and-maintenance",
                 "reference-architectures/backup-and-cross-region-restore",
-                "cloudhsm/dedicated-hsm-workloads",
                 "kms/imported-key-material",
                 "kms/more-essentials"
               ]
@@ -779,7 +760,6 @@
                 "shield/standard-and-advanced-protection",
                 "network-firewall/firewall-endpoints-and-routing",
                 "network-firewall/stateful-domain-and-suricata-rules",
-                "firewall-manager/basics",
                 "shield/response-team-and-proactive-engagement"
               ]
             },
@@ -825,8 +805,7 @@
                 "route53/public-dns-query-logging",
                 "route53/resolver-query-logging",
                 "reference-architectures/three-tier-web-application",
-                "reference-architectures/multi-region-warm-standby",
-                "s3/design-details"
+                "reference-architectures/multi-region-warm-standby"
               ]
             },
             {
@@ -841,8 +820,7 @@
                 "global-accelerator/regional-endpoint-routing",
                 "cloudfront/design-details",
                 "cloudfront/origin-shield",
-                "cloudfront/basics",
-                "cloudfront/signed-urls-and-cookies"
+                "cloudfront/basics"
               ]
             }
           ]
@@ -878,8 +856,7 @@
                 "cloudfront/ttl-stale-content-and-invalidation",
                 "waf/web-acl-scope-and-rule-actions",
                 "waf/web-acl-logs",
-                "cloudfront/logs-for-troubleshooting",
-                "redshift/design-details"
+                "cloudfront/logs-for-troubleshooting"
               ]
             },
             {
@@ -910,8 +887,7 @@
                 "reference-architectures/hybrid-network-hub",
                 "direct-connect/connection-troubleshooting",
                 "site-to-site-vpn/tunnel-troubleshooting",
-                "direct-connect/basics",
-                "direct-connect/private-connectivity-and-encryption"
+                "direct-connect/basics"
               ]
             },
             {

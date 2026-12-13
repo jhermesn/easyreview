@@ -17,9 +17,7 @@
     "organizations",
     "control-tower",
     "resource-access-manager",
-    "service-catalog",
-    "cognito",
-    "directory-service"
+    "service-catalog"
    ]
   },
   {
@@ -63,8 +61,7 @@
     "lambda",
     "ecs",
     "eks",
-    "ecr",
-    "elastic-beanstalk"
+    "ecr"
    ]
   },
   {
@@ -90,11 +87,7 @@
     "rds",
     "aurora",
     "dynamodb",
-    "elasticache",
-    "dms",
-    "redshift",
-    "snow-family",
-    "kinesis-data-streams"
+    "elasticache"
    ]
   },
   {
@@ -118,8 +111,7 @@
     "athena",
     "firehose",
     "sns",
-    "ses",
-    "opensearch"
+    "ses"
    ]
   },
   {
@@ -189,9 +181,7 @@
     "waf",
     "shield",
     "network-firewall",
-    "cloudhsm",
-    "detective",
-    "firewall-manager"
+    "detective"
    ]
   },
   {
