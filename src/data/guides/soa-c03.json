@@ -150,11 +150,13 @@
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/dashboards",
                 "ec2/instance-types",
+                "ec2/design-details-4",
                 "lambda/memory-timeout-and-snapstart",
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/cost-allocation-tags",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "ec2/purchasing-options",
+                "ec2/design-details-3",
                 "ec2/fleets-and-spot-requests",
                 "ec2/reserved-instance-flexibility-and-sharing"
               ]
@@ -165,6 +167,7 @@
               "text": "Analyze Amazon EBS performance metrics, troubleshoot issues, and optimize volume types to improve performance and reduce cost.",
               "sections": [
                 "ebs/volume-types",
+                "ebs/design-details",
                 "compute-optimizer/resource-rightsizing"
               ]
             },
@@ -195,6 +198,7 @@
                 "fsx-for-netapp-ontap/multiprotocol-storage-and-availability",
                 "fsx-for-openzfs/nfs-snapshots-and-clones",
                 "storage-gateway/file-gateways",
+                "storage-gateway/design-details",
                 "s3/s3-files",
                 "ebs/multi-attach",
                 "efs/basics",
@@ -208,6 +212,7 @@
               "text": "Monitor Amazon RDS metrics (for example, Amazon RDS Performance Insights, CloudWatch alarms) and modify configurations to increase performance efficiency (for example, Performance Insights proactive recommendations, RDS Proxy).",
               "sections": [
                 "rds/storage-autoscaling-and-metrics",
+                "rds/design-details-2",
                 "rds/proxy-connection-pooling",
                 "rds/read-replicas-and-regional-recovery",
                 "cloudwatch/alarm-evaluation-and-missing-data",
@@ -220,9 +225,12 @@
               "text": "Implement, monitor, and optimize EC2 instances and their associated storage and networking capabilities (for example, EC2 placement groups).",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-4",
+                "ec2/design-details-3",
                 "ec2/placement-groups-and-efa",
                 "ec2/ip-addresses-and-network-interfaces",
                 "ebs/volume-types",
+                "ebs/design-details",
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "compute-optimizer/resource-rightsizing",
@@ -284,6 +292,7 @@
               "text": "Configure and manage scaling in AWS managed databases (for example, Amazon RDS, DynamoDB).",
               "sections": [
                 "rds/storage-autoscaling-and-metrics",
+                "rds/design-details-2",
                 "rds/read-replicas-and-regional-recovery",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/serverless-v2-capacity-and-promotion",
@@ -305,6 +314,7 @@
               "sections": [
                 "elastic-load-balancing/target-health-and-fail-open",
                 "elastic-load-balancing/error-metrics-and-access-logs",
+                "elastic-load-balancing/design-details-2",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
                 "route53/endpoint-and-calculated-health-checks",
                 "route53/alarm-based-health-checks",
@@ -326,13 +336,15 @@
                 "ec2-auto-scaling/health-checks-and-grace-periods",
                 "elastic-load-balancing/cross-zone-balancing",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-2",
                 "aurora/storage-replicas-and-auto-scaling",
                 "efs/regional-and-one-zone-file-systems",
                 "elasticache/engines-replicas-and-multi-az",
                 "reference-architectures/three-tier-web-application",
                 "application-recovery-controller/zonal-shift-and-autoshift",
                 "reference-architectures/container-microservices",
-                "ec2/automatic-instance-recovery"
+                "ec2/automatic-instance-recovery",
+                "ec2/design-details-4"
               ]
             }
           ]
@@ -351,6 +363,7 @@
                 "rds/backups-and-point-in-time-recovery",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "storage-gateway/volume-and-tape-gateways",
+                "storage-gateway/design-details",
                 "reference-architectures/multi-region-warm-standby",
                 "reference-architectures/backup-and-cross-region-restore",
                 "ebs/snapshots-and-cross-az-recovery",
@@ -499,6 +512,7 @@
               "sections": [
                 "codecommit/repositories-and-git-access",
                 "service-catalog/products-portfolios-and-versions",
+                "service-catalog/design-details",
                 "configuration-management/terraform-operations",
                 "service-catalog/provisioned-product-updates"
               ]
@@ -626,6 +640,7 @@
                 "config/recorders-and-configuration-history",
                 "config/managed-custom-and-proactive-rules",
                 "config/automation-remediation-and-retries",
+                "config/design-details",
                 "organizations/service-control-policies",
                 "control-tower/basics",
                 "config/conformance-packs",
@@ -661,6 +676,7 @@
                 "s3/encryption-and-bucket-keys",
                 "ebs/encryption-and-regional-copies",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-2",
                 "reference-architectures/backup-and-cross-region-restore",
                 "kms/imported-key-material",
                 "kms/more-essentials"
@@ -702,6 +718,7 @@
                 "inspector/ec2-ecr-and-lambda-scanning",
                 "inspector/ami-scanning-and-finding-prioritization",
                 "config/automation-remediation-and-retries",
+                "config/design-details",
                 "eventbridge/event-buses-and-patterns",
                 "security-agent/basics",
                 "security-agent/reviews-and-penetration-tests",
@@ -850,6 +867,7 @@
               "sections": [
                 "vpc/flow-logs",
                 "elastic-load-balancing/error-metrics-and-access-logs",
+                "elastic-load-balancing/design-details-2",
                 "cloudwatch/container-insights",
                 "cloudwatch/logs-insights",
                 "athena/s3-log-queries-and-permissions",

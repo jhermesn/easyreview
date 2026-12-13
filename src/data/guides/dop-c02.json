@@ -44,6 +44,7 @@
                 "ecr/repositories-and-image-tags",
                 "ecr/operations-in-depth",
                 "s3/artifact-and-log-bucket-management",
+                "s3/operations-in-depth-4",
                 "codeartifact/upstream-repositories",
                 "codecommit/repository-migration",
                 "reference-architectures/container-delivery-pipeline"
@@ -186,6 +187,7 @@
                 "codeartifact/package-origin-controls",
                 "codeartifact/authentication-tokens",
                 "s3/artifact-and-log-bucket-management",
+                "s3/operations-in-depth-4",
                 "codepipeline/artifacts-and-variables"
               ]
             },
@@ -218,6 +220,7 @@
                 "ecr/repositories-and-image-tags",
                 "ecr/operations-in-depth",
                 "s3/artifact-and-log-bucket-management",
+                "s3/operations-in-depth-4",
                 "reference-architectures/container-delivery-pipeline"
               ]
             },
@@ -273,11 +276,14 @@
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-windows/basics",
                 "ebs/volume-types",
+                "ebs/design-details",
                 "ebs/basics",
                 "ebs/operations-in-depth",
                 "ebs/multi-attach",
                 "ec2/instance-store-lifecycle",
                 "ec2/instance-types",
+                "ec2/design-details-4",
+                "ec2/design-details-3",
                 "ec2/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/mount-targets-and-access-points",
@@ -292,8 +298,10 @@
                 "storage-gateway/file-gateways",
                 "storage-gateway/basics",
                 "storage-gateway/volume-and-tape-gateways",
+                "storage-gateway/design-details",
                 "storage-gateway/operations-in-depth",
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
                 "s3/operations-in-depth",
                 "s3/storage-classes",
                 "s3/design-details-2",
@@ -417,6 +425,7 @@
               "text": "Change management processes for IaC-based platforms",
               "sections": [
                 "cloudformation/change-sets-and-update-behavior",
+                "cloudformation/operations-in-depth-3",
                 "cloudformation/deletion-and-replacement-policies",
                 "cloudformation/operations-in-depth-2",
                 "codepipeline/cloudformation-actions",
@@ -443,6 +452,7 @@
               "sections": [
                 "cloudformation/template-structure-and-dependencies",
                 "cloudformation/parameters-mappings-and-conditions",
+                "cloudformation/operations-in-depth-3",
                 "cloudformation/operations-in-depth-2",
                 "sam/templates-and-globals",
                 "sam/build-package-and-deploy",
@@ -482,6 +492,7 @@
               "sections": [
                 "configuration-management/provisioning-tool-selection",
                 "service-catalog/products-portfolios-and-versions",
+                "service-catalog/design-details",
                 "service-catalog/launch-constraints",
                 "service-catalog/template-constraints-and-tagoptions",
                 "cloudformation/nested-stacks",
@@ -490,6 +501,7 @@
                 "cloudformation/hooks",
                 "cloudformation/stack-tags",
                 "cloudformation/cross-stack-exports",
+                "cloudformation/operations-in-depth-3",
                 "cloudformation/cross-account-and-region-outputs",
                 "cloudformation/macros-and-transforms",
                 "serverless-application-repository/application-sharing-and-deployment",
@@ -607,6 +619,7 @@
                 "sdks/credential-providers-pagination-and-retries",
                 "sdks/operations-in-depth",
                 "cloudformation/template-structure-and-dependencies",
+                "cloudformation/operations-in-depth-3",
                 "cli/pagination-and-error-handling",
                 "cli/operations-in-depth",
                 "cloudshell/browser-shell-and-permissions"
@@ -651,6 +664,7 @@
                 "systems-manager/state-manager-associations",
                 "opsworks/retirement-and-migration",
                 "cloudformation/bootstrap-helpers-and-signals",
+                "cloudformation/operations-in-depth-3",
                 "cloudformation/operations-in-depth",
                 "opsworks/legacy-stacks-and-lifecycle-events"
               ]
@@ -712,6 +726,7 @@
               "sections": [
                 "disaster-recovery/availability-replication-and-backup",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-2",
                 "rds/operations-in-depth",
                 "aurora/global-database-switchover-and-failover",
                 "dynamodb/global-tables",
@@ -811,6 +826,7 @@
                 "ec2-auto-scaling/design-details-2",
                 "ec2-auto-scaling/operations-in-depth",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-2",
                 "rds/operations-in-depth",
                 "aurora/global-database-switchover-and-failover",
                 "aurora/operations-in-depth",
@@ -936,7 +952,9 @@
                 "scalable-architectures/scaling-state-and-coupling",
                 "elasticache/use-cases-and-engine-choice",
                 "reference-architectures/three-tier-web-application",
-                "ec2/purchasing-options"
+                "ec2/purchasing-options",
+                "ec2/design-details-3",
+                "ec2/operations-in-depth-3"
               ]
             },
             {
@@ -1024,6 +1042,7 @@
                 "backup/vault-lock-and-air-gapped-vaults",
                 "backup/operations-in-depth",
                 "ebs/snapshot-lifecycle-management",
+                "ebs/operations-in-depth-3",
                 "ebs/operations-in-depth",
                 "s3/glacier-retrieval"
               ]
@@ -1041,7 +1060,8 @@
                 "ebs/basics",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/operations-in-depth",
-                "s3/versioning-and-delete-markers"
+                "s3/versioning-and-delete-markers",
+                "s3/operations-in-depth-4"
               ]
             },
             {
@@ -1085,6 +1105,7 @@
               "text": "Configuring a load balancer to recover from backend failure",
               "sections": [
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-2",
                 "elastic-load-balancing/operations-in-depth",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
                 "ec2-auto-scaling/basics",
@@ -1166,6 +1187,7 @@
                 "cloudwatch/operations-in-depth",
                 "cloudwatch/subscription-filters-and-central-log-delivery",
                 "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/design-details",
                 "cloudtrail/operations-in-depth-2"
               ]
             },
@@ -1179,6 +1201,7 @@
                 "cloudwatch/operations-in-depth",
                 "cloudwatch/log-encryption-and-data-protection",
                 "cloudtrail/log-integrity-and-protection",
+                "cloudtrail/design-details",
                 "cloudtrail/operations-in-depth-2",
                 "cloudtrail/operations-in-depth",
                 "s3/object-lock",
@@ -1279,8 +1302,10 @@
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/basics",
                 "rds/storage-autoscaling-and-metrics",
+                "rds/design-details-2",
                 "rds/operations-in-depth",
-                "elastic-load-balancing/error-metrics-and-access-logs"
+                "elastic-load-balancing/error-metrics-and-access-logs",
+                "elastic-load-balancing/design-details-2"
               ]
             },
             {
@@ -1408,6 +1433,7 @@
                 "dynamodb/capacity-scaling-and-throttling",
                 "dynamodb/operations-in-depth",
                 "rds/storage-autoscaling-and-metrics",
+                "rds/design-details-2",
                 "rds/operations-in-depth",
                 "ecs/capacity-providers",
                 "ecs/operations-in-depth",
@@ -1424,6 +1450,7 @@
                 "cloudwatch/basics",
                 "cloudwatch/operations-in-depth",
                 "ec2/automatic-instance-recovery",
+                "ec2/design-details-4",
                 "ec2/operations-in-depth",
                 "managed-prometheus/alerting-rules-and-sns",
                 "systems-manager/incident-manager"
@@ -1435,6 +1462,7 @@
               "text": "Health check capabilities in AWS services (for example, ALB target groups, Amazon Route 53)",
               "sections": [
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-2",
                 "elastic-load-balancing/operations-in-depth",
                 "route53/endpoint-and-calculated-health-checks",
                 "route53/alarm-based-health-checks",
@@ -1452,6 +1480,7 @@
                 "dynamodb/capacity-scaling-and-throttling",
                 "dynamodb/operations-in-depth",
                 "rds/storage-autoscaling-and-metrics",
+                "rds/design-details-2",
                 "rds/operations-in-depth",
                 "ecs/service-auto-scaling",
                 "ecs/capacity-providers",
@@ -1479,7 +1508,8 @@
               "sections": [
                 "s3/event-notifications",
                 "s3/operations-in-depth",
-                "s3/artifact-and-log-bucket-management"
+                "s3/artifact-and-log-bucket-management",
+                "s3/operations-in-depth-4"
               ]
             },
             {
@@ -1512,6 +1542,7 @@
               "sections": [
                 "config/managed-custom-and-proactive-rules",
                 "config/automation-remediation-and-retries",
+                "config/design-details",
                 "config/operations-in-depth-2",
                 "config/operations-in-depth",
                 "reference-architectures/automated-security-remediation"
@@ -1527,6 +1558,7 @@
                 "route53/alias-records-and-target-health",
                 "route53/operations-in-depth",
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-2",
                 "elastic-load-balancing/operations-in-depth"
               ]
             }
@@ -1676,6 +1708,7 @@
               "text": "Remediating a non-desired system state",
               "sections": [
                 "config/automation-remediation-and-retries",
+                "config/design-details",
                 "config/operations-in-depth-2",
                 "config/operations-in-depth",
                 "systems-manager/state-manager-associations",
@@ -1746,7 +1779,8 @@
                 "ecs/task-troubleshooting",
                 "ec2-auto-scaling/launch-failure-troubleshooting",
                 "eks/pod-troubleshooting",
-                "ec2/ip-addresses-and-network-interfaces"
+                "ec2/ip-addresses-and-network-interfaces",
+                "ec2/operations-in-depth-3"
               ]
             }
           ]
@@ -1890,6 +1924,7 @@
               "text": "Network security components (for example, security groups, network ACLs, routing, AWS Network Firewall, AWS WAF, AWS Shield)",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/operations-in-depth-4",
                 "vpc/operations-in-depth-2",
                 "vpc/security-basics",
                 "vpc/more-essentials",
@@ -1944,6 +1979,7 @@
                 "s3/encryption-and-bucket-keys",
                 "s3/design-details-3",
                 "s3/public-access-and-object-ownership",
+                "s3/operations-in-depth-4",
                 "cloudfront/origin-access-control",
                 "cloudfront/basics",
                 "cloudfront/signed-urls-and-cookies",
@@ -2012,6 +2048,7 @@
                 "kms/encryption-at-rest-and-in-transit",
                 "kms/more-essentials",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-2",
                 "elastic-load-balancing/alb-authentication-and-certificates",
                 "elastic-load-balancing/operations-in-depth-2"
               ]
@@ -2029,6 +2066,7 @@
               "sections": [
                 "observability-strategy/signal-and-tool-selection",
                 "s3/inventory-and-access-logging",
+                "s3/operations-in-depth-4",
                 "s3/operations-in-depth-2",
                 "s3/operations-in-depth"
               ]
@@ -2061,6 +2099,7 @@
                 "s3/encryption-and-bucket-keys",
                 "s3/design-details-3",
                 "s3/public-access-and-object-ownership",
+                "s3/operations-in-depth-4",
                 "s3/design-details-4",
                 "s3/operations-in-depth-2",
                 "trusted-advisor/checks-and-event-notifications",
@@ -2070,6 +2109,7 @@
                 "iam/credentials-and-mfa",
                 "iam/design-details",
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
                 "s3/design-details-2",
                 "s3/operations-in-depth"
               ]
@@ -2081,6 +2121,7 @@
               "sections": [
                 "cloudtrail/organization-trails",
                 "cloudtrail/log-integrity-and-protection",
+                "cloudtrail/design-details",
                 "cloudtrail/operations-in-depth-2",
                 "cloudtrail/operations-in-depth",
                 "config/recorders-and-configuration-history",
@@ -2089,6 +2130,7 @@
                 "config/operations-in-depth",
                 "cloudformation/drift-detection-and-remediation",
                 "vpc/flow-logs",
+                "vpc/operations-in-depth-4",
                 "vpc/design-details",
                 "vpc/operations-in-depth-2",
                 "vpc/security-basics",
@@ -2118,6 +2160,7 @@
                 "cloudtrail/trails-and-event-selectors",
                 "cloudtrail/operations-in-depth",
                 "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/design-details",
                 "cloudtrail/operations-in-depth-2",
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/log-groups-and-retention",

@@ -12,12 +12,6 @@ facts:
   - id: public-access
     text: "Every DB instance has a private IP address in its VPC. To make it publicly accessible, every subnet in its DB subnet group must be public and the VPC needs DNS hostnames and DNS resolution turned on."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html
-  - id: custom-multiaz
-    text: "RDS Custom for Oracle and RDS Custom for SQL Server support Multi-AZ deployments with a synchronous standby in another AZ; unlike regular RDS Multi-AZ, they need prerequisites set up first because RDS Custom runs inside your account."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-sqlserver-multiaz.html#custom-sqlserver-multiaz
-  - id: custom-oracle-eos
-    text: "AWS will end support for RDS Custom for Oracle on March 31, 2027, after which its console and resources can no longer be accessed (noted November 2026)."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-oracle-multiaz.html#custom-oracle-multiaz
   - id: stop-seven-days
     text: "An RDS DB instance can be stopped for at most 7 consecutive days; after that RDS starts it automatically so it does not miss required maintenance."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html#USER_StopInstance
@@ -30,9 +24,6 @@ facts:
   - id: replica-count
     text: "RDS for MySQL supports up to 15 read replicas per source DB instance in the same Region."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MySQL.Replication.ReadReplicas.html
-  - id: transactional-row-layout
-    text: "Row-based data layouts suit transactional access that reads or changes complete records; columnar layouts suit analytical queries that scan selected columns."
-    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/perf03-bp04.html#implementation-guidance
   - id: vpc-change
     text: "An eligible RDS DB instance can move to another VPC by selecting a DB subnet group in the destination VPC; Multi-AZ instances and instances with read-replica relationships must first have those restrictions resolved."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.VPC2VPC.html
@@ -54,14 +45,8 @@ facts:
   - id: iam-ec2-credentials
     text: "An application on EC2 can use its instance profile credentials with RDS IAM database authentication."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html#UsingWithRDS.IAMDBAuth
-  - id: iam-mysql-plugin
-    text: "RDS for MySQL uses AWSAuthenticationPlugin for database users configured for IAM authentication."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.DBAccounts.html#UsingWithRDS.IAMDBAuth.DBAccounts.MySQL
   - id: iam-tls
     text: "RDS IAM database authentication encrypts database network traffic using SSL or TLS."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html#UsingWithRDS.IAMDBAuth
-  - id: iam-password
-    text: "RDS can retain standard database authentication when IAM database authentication is enabled; for a PostgreSQL user granted rds_iam, IAM authentication takes precedence over password authentication."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html#UsingWithRDS.IAMDBAuth
   - id: resource-events
     text: "RDS event notifications report events in categories associated with RDS resources."
@@ -86,10 +71,6 @@ cards:
     a: "No. **Every** subnet in the DB subnet group must be public for a publicly accessible DB instance, and the VPC needs DNS hostnames and DNS resolution turned on."
     trap: true
     facts: [public-access]
-  - id: rds-056
-    q: "A legacy Oracle application needs OS-level customization of the database host and higher availability. Which managed option fits?"
-    a: "RDS Custom for Oracle with a Multi-AZ deployment. Regular RDS for Oracle gives no OS access, and EC2 leaves all failover work to the team. Note that AWS ends support for RDS Custom for Oracle on March 31, 2027."
-    facts: [custom-multiaz, custom-oracle-eos]
   - id: rds-066
     q: "A test database on RDS is used two days a week. Can the team simply keep it stopped between tests?"
     a: "Only for up to 7 consecutive days; RDS then starts it automatically. For longer idle periods, take a snapshot and delete the instance, then restore when needed."
@@ -108,10 +89,6 @@ cards:
     q: "How many same-Region read replicas can one RDS for MySQL source DB instance have?"
     a: "Up to **15**. Size each replica like the source, and scale replicas when you scale the source."
     facts: [replica-count]
-  - id: rds-089
-    q: "A team is choosing a data layout for a transactional database on Amazon RDS that frequently accesses complete records. Which layout fits?"
-    a: "A row-based layout. Transactional access to whole records suits rows; large analytical scans of selected fields suit a columnar layout."
-    facts: [transactional-row-layout]
   - id: rds-095
     q: "Can an Amazon RDS DB instance be moved to a different VPC by changing its DB subnet group?"
     a: "Yes, when eligible. Use a subnet group in the destination VPC; first resolve restrictions such as Multi-AZ deployment or read-replica relationships."
@@ -141,18 +118,10 @@ cards:
     q: "How can an EC2 application authenticate to an RDS database with IAM?"
     a: "Use its EC2 instance profile credentials to obtain an IAM database authentication token."
     facts: [iam-ec2-credentials]
-  - id: rds-114
-    q: "Which plugin authenticates an IAM-enabled RDS for MySQL database user?"
-    a: "AWSAuthenticationPlugin."
-    facts: [iam-mysql-plugin]
   - id: rds-116
     q: "How does an Amazon RDS IAM database authentication connection protect traffic?"
     a: "It uses SSL or TLS to encrypt network traffic."
     facts: [iam-tls]
-  - id: rds-122
-    q: "Can an Amazon RDS database still use standard authentication after IAM database authentication is enabled?"
-    a: "Yes. Users can keep signing in with passwords.\nOn PostgreSQL, a user granted `rds_iam` must use IAM: it takes precedence over that user's password."
-    facts: [iam-password]
   - id: rds-118
     q: "A team wants notifications about events associated with Amazon RDS resources. What should it use?"
     a: "Amazon RDS event notifications, which report events in categories associated with RDS resources."

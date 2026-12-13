@@ -71,9 +71,6 @@ facts:
   - id: drift-comparison
     text: "CloudFormation drift detection compares actual resource settings with the expected stack configuration."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
-  - id: lambda-custom-resource
-    text: "CloudFormation invokes a Lambda-backed custom resource's provider when that custom resource is created, updated or deleted."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources-lambda.html
 cards:
   - id: cloudformation-164
     q: "How can a team track revisions to CloudFormation infrastructure templates?"
@@ -133,10 +130,6 @@ cards:
     q: "How can CloudFormation identify changes made outside a stack?"
     a: "Run drift detection to compare actual settings with the expected configuration."
     facts: [drift-comparison]
-  - id: cloudformation-178
-    q: "Which CloudFormation custom resource directly invokes a Lambda provider when the resource is created, updated or deleted?"
-    a: "A Lambda-backed custom resource."
-    facts: [lambda-custom-resource]
   - id: cloudformation-179
     q: "A CloudFormation template creates a VPC, internet gateway and public EC2 instance. What ordering does the instance need?"
     a: "Add DependsOn for the VPC gateway attachment."

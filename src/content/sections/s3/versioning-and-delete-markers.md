@@ -60,18 +60,6 @@ facts:
     text: The current version is returned by default; a previous version becomes noncurrent when a newer
       version becomes current.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html#versioning-workflows
-  - id: expected-owner
-    text: "An S3 request can specify the expected bucket owner account ID; a mismatch causes access to be denied."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-owner-condition.html#bucket-owner-condition-use
-  - id: empty-versions
-    text: "Before deleting a versioned S3 bucket, remove all object versions and delete markers."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html
-  - id: force-versioned
-    text: "The AWS CLI s3 rb --force option does not delete versioned objects."
-    source: https://docs.aws.amazon.com/cli/latest/reference/s3/rb.html
-  - id: many-versions
-    text: "An S3 object with millions of versions can cause bucket request throttling and 503 errors on PUT or DELETE requests."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshooting-versioning.html#performance-degradation
   - id: strong-consistency
     text: "S3 provides strong read-after-write consistency for object writes and deletes."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel
@@ -159,18 +147,6 @@ cards:
       - mfa-root-interface
       - mfa-actions
       - mfa-lifecycle
-  - id: s3-278
-    q: "An S3 bucket still contains object versions and delete markers. Is aws s3 rb --force enough to delete it?"
-    a: "No. Delete every object version and delete marker first; the force option does not delete versioned objects."
-    facts: [empty-versions, force-versioned]
-  - id: s3-279
-    q: "A versioned S3 bucket receives 503 responses for PUT and DELETE requests. What versioning issue can cause this?"
-    a: "An object with millions of versions can cause S3 to throttle bucket requests."
-    facts: [many-versions]
-  - id: s3-280
-    q: "An S3 request specifies an expected bucket owner. What does S3 do if the account ID differs?"
-    a: "It denies the request; the parameter verifies bucket ownership."
-    facts: [expected-owner]
   - id: s3-291
     q: "What consistency does S3 provide after a successful object write or delete?"
     a: "Strong read-after-write consistency."

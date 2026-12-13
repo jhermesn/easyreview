@@ -62,21 +62,9 @@ facts:
   - id: restore-backup
     text: "An EBS snapshot can be used to create a replacement volume."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-restoring-volume.html
-  - id: dlm-error-age
-    text: "Snapshots that expire while an age-based DLM policy is in error are retained until manually deleted."
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-ami-policy.html
-  - id: snapshot-completion-event
-    text: "EBS emits a createSnapshot event when a snapshot creation operation completes, with a succeeded or failed result."
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-cloud-watch-events.html
-  - id: snapshot-event-copy
-    text: "An EventBridge rule can route a completed EBS snapshot event to a Lambda function that copies it to another Region."
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/using_lambda.html
   - id: scheduled-lambda
     text: "An EventBridge schedule can invoke a Lambda function to run custom logic."
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html
-  - id: snapshot-s3
-    text: "EBS snapshots are stored in S3 buckets that customers cannot access through the S3 console or API."
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html
 cards:
   - id: ebs-004
     q: Does AWS automatically create backups for an EBS volume with no configured backup policy?
@@ -135,18 +123,6 @@ cards:
     q: "An EBS volume enters the error state after a hardware failure. How can the data be recovered?"
     a: "The volume data is unrecoverable. Create a replacement volume from a suitable snapshot."
     facts: [volume-error, restore-backup]
-  - id: ebs-089
-    q: "An age-based DLM policy entered error while EBS snapshots expired. What happens to those snapshots?"
-    a: "They remain until manually deleted, even after the policy resumes."
-    facts: [dlm-error-age]
-  - id: ebs-090
-    q: "How can an EBS snapshot be copied to another Region after its creation completes?"
-    a: "Match the successful createSnapshot event in EventBridge and invoke a Lambda function that copies the snapshot."
-    facts: [snapshot-completion-event, snapshot-event-copy]
-  - id: ebs-091
-    q: "Can an EBS snapshot be accessed through the Amazon S3 API?"
-    a: "No. EBS stores snapshots in S3 buckets that customers cannot access through the S3 API."
-    facts: [snapshot-s3]
   - id: ebs-095
     q: "What must a scheduled Lambda function implement to delete selected EBS snapshots?"
     a: "The function must select and delete the snapshots. EventBridge invokes it on the schedule."

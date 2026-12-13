@@ -49,9 +49,6 @@ facts:
   - id: cfn-hup-interval
     text: "cfn-hup checks resource metadata for changes every 15 minutes by default; the interval setting in cfn-hup.conf changes it."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-hup.html
-  - id: get-metadata
-    text: "The cfn-get-metadata helper fetches and prints resource metadata."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-get-metadata.html
   - id: missing-signal
     text: "When a required success signal does not arrive, CloudFormation waits until the creation policy timeout and fails creation."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-creationpolicy.html#aws-attribute-creationpolicy
@@ -107,10 +104,6 @@ cards:
     q: "A CloudFormation bootstrap script exits before cfn-signal runs. What happens to a required creation signal?"
     a: "The signal is missing, so CloudFormation waits until the timeout and fails creation."
     facts: [missing-signal]
-  - id: cloudformation-186
-    q: "Which CloudFormation helper reads resource metadata without applying it?"
-    a: "cfn-get-metadata fetches and prints it. cfn-init applies configuration."
-    facts: [get-metadata, init]
 diagrams:
   - id: cfn-bootstrap-signals
     title: Configure software before reporting readiness

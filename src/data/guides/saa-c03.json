@@ -329,7 +329,8 @@
                 "cloudfront/design-details",
                 "s3/inventory-and-access-logging",
                 "cloudtrail/event-history-and-event-types",
-                "cloudtrail/log-delivery-and-encryption"
+                "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/design-details"
               ]
             },
             {
@@ -340,6 +341,7 @@
                 "backup/plans-vaults-and-recovery-points",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "dynamodb/design-details",
                 "s3/versioning-and-delete-markers",
@@ -385,6 +387,7 @@
                 "backup/vault-lock-and-air-gapped-vaults",
                 "control-tower/basics",
                 "cloudtrail/log-integrity-and-protection",
+                "cloudtrail/design-details",
                 "config/managed-custom-and-proactive-rules",
                 "config/conformance-packs"
               ]
@@ -403,6 +406,7 @@
                 "ebs/encryption-and-regional-copies",
                 "rds/encryption-authentication-and-maintenance",
                 "rds/design-details",
+                "rds/design-details-3",
                 "reference-architectures/three-tier-web-application",
                 "dynamodb/encryption-and-private-access"
               ]
@@ -417,6 +421,7 @@
                 "elastic-load-balancing/alb-authentication-and-certificates",
                 "rds/encryption-authentication-and-maintenance",
                 "rds/design-details",
+                "rds/design-details-3",
                 "reference-architectures/three-tier-web-application"
               ]
             },
@@ -439,6 +444,7 @@
                 "backup/cross-account-copies",
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "efs/replication-and-failover",
                 "reference-architectures/multi-region-warm-standby"
               ]
@@ -639,6 +645,7 @@
               "text": "Storage types with associated characteristics (for example, object, file, block)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
                 "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
@@ -669,6 +676,7 @@
               "sections": [
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
                 "aurora/design-details"
@@ -764,6 +772,7 @@
               "text": "Recommending appropriate compute, storage, networking, and database technologies based on requirements",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "s3/storage-classes",
@@ -772,6 +781,7 @@
                 "elastic-load-balancing/basics",
                 "rds/managed-vs-self-managed-databases",
                 "rds/design-details",
+                "rds/design-details-3",
                 "rds/more-essentials",
                 "dynamodb/capacity-scaling-and-throttling",
                 "dynamodb/design-details"
@@ -904,7 +914,8 @@
               "text": "Proxy concepts (for example, Amazon RDS Proxy)",
               "sections": [
                 "rds/proxy-connection-pooling",
-                "rds/design-details"
+                "rds/design-details",
+                "rds/design-details-3"
               ]
             },
             {
@@ -923,6 +934,7 @@
               "text": "Storage options and characteristics (for example, durability, replication)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
                 "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
@@ -1019,6 +1031,7 @@
               "text": "Implementing strategies to ensure the durability and availability of data (for example, backups)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
                 "s3/design-details-2",
                 "s3/versioning-and-delete-markers",
                 "backup/plans-vaults-and-recovery-points",
@@ -1100,6 +1113,7 @@
               "text": "Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
                 "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
@@ -1115,6 +1129,7 @@
               "text": "Storage types with associated characteristics (for example, object, file, block)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
                 "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
@@ -1147,6 +1162,7 @@
               "text": "Determining storage services that can scale to accommodate future needs",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
                 "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
@@ -1169,6 +1185,7 @@
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "ec2/instance-types",
+                "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "lambda/concurrency-controls",
@@ -1281,6 +1298,7 @@
               "text": "Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "ec2/placement-groups-and-efa",
@@ -1298,6 +1316,7 @@
                 "lambda/concurrency-controls",
                 "compute-optimizer/resource-rightsizing",
                 "ec2/instance-types",
+                "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "lambda/memory-timeout-and-snapstart"
@@ -1339,6 +1358,7 @@
               "sections": [
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "dynamodb/capacity-scaling-and-throttling",
                 "dynamodb/design-details",
                 "dynamodb/dax-read-caching",
@@ -1366,7 +1386,8 @@
               "text": "Database connections and proxies",
               "sections": [
                 "rds/proxy-connection-pooling",
-                "rds/design-details"
+                "rds/design-details",
+                "rds/design-details-3"
               ]
             },
             {
@@ -1387,6 +1408,7 @@
               "sections": [
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "rds/multi-az-and-failover-tests",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
@@ -1418,6 +1440,7 @@
               "sections": [
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
                 "aurora/design-details"
@@ -1433,6 +1456,7 @@
                 "aurora/global-database-switchover-and-failover",
                 "rds/proxy-connection-pooling",
                 "rds/design-details",
+                "rds/design-details-3",
                 "dynamodb/indexes-and-read-consistency",
                 "dynamodb/global-tables",
                 "dynamodb/streams-and-consumer-limits"
@@ -1447,7 +1471,8 @@
                 "rds/more-essentials",
                 "aurora/storage-configurations-and-babelfish",
                 "rds/encryption-authentication-and-maintenance",
-                "rds/design-details"
+                "rds/design-details",
+                "rds/design-details-3"
               ]
             },
             {
@@ -1848,6 +1873,7 @@
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "dynamodb/design-details",
                 "s3/versioning-and-delete-markers"
@@ -1919,6 +1945,7 @@
               "text": "Storage types with associated characteristics (for example, object, file, block)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
                 "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
@@ -2103,7 +2130,9 @@
               "text": "AWS purchasing options (for example, Spot Instances, Reserved Instances, Savings Plans)",
               "sections": [
                 "ec2/purchasing-options",
+                "ec2/design-details-3",
                 "ec2/reserved-instance-flexibility-and-sharing",
+                "ec2/more-essentials",
                 "ec2/design-details",
                 "ec2/fleets-and-spot-requests",
                 "license-manager/license-inventory-and-rules",
@@ -2140,6 +2169,7 @@
               "text": "Instance types, families, and sizes (for example, memory optimized, compute optimized, virtualization)",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "ec2/accelerated-computing-for-ai"
@@ -2198,6 +2228,7 @@
                 "fargate/basics",
                 "ec2/purchasing-options",
                 "ec2/instance-types",
+                "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "reference-architectures/cost-optimized-batch-processing"
@@ -2211,6 +2242,7 @@
                 "availability-targets/service-slas-and-workload-targets",
                 "availability-targets/downtime-budgets-and-nines",
                 "ec2/purchasing-options",
+                "ec2/design-details-3",
                 "ec2/design-details"
               ]
             },
@@ -2220,6 +2252,7 @@
               "text": "Selecting the appropriate instance family for a workload",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "ec2/accelerated-computing-for-ai"
@@ -2231,6 +2264,7 @@
               "text": "Selecting the appropriate instance size for a workload",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "compute-optimizer/resource-rightsizing",
@@ -2290,6 +2324,7 @@
                 "backup/plans-vaults-and-recovery-points",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "dynamodb/time-to-live"
               ]
             },
@@ -2310,7 +2345,8 @@
               "text": "Database connections and proxies",
               "sections": [
                 "rds/proxy-connection-pooling",
-                "rds/design-details"
+                "rds/design-details",
+                "rds/design-details-3"
               ]
             },
             {
@@ -2331,6 +2367,7 @@
               "sections": [
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "rds/multi-az-and-failover-tests",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
@@ -2345,6 +2382,7 @@
               "sections": [
                 "rds/managed-vs-self-managed-databases",
                 "rds/design-details",
+                "rds/design-details-3",
                 "rds/more-essentials",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
@@ -2366,6 +2404,7 @@
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "backup/cross-region-copies-and-pitr-limits"
               ]
             },
@@ -2378,7 +2417,8 @@
                 "rds/more-essentials",
                 "aurora/storage-configurations-and-babelfish",
                 "rds/encryption-authentication-and-maintenance",
-                "rds/design-details"
+                "rds/design-details",
+                "rds/design-details-3"
               ]
             },
             {
@@ -2392,6 +2432,7 @@
                 "aurora/storage-configurations-and-babelfish",
                 "rds/managed-vs-self-managed-databases",
                 "rds/design-details",
+                "rds/design-details-3",
                 "rds/more-essentials"
               ]
             },

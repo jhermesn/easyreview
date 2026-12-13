@@ -43,9 +43,6 @@ facts:
   - id: glacier-restore
     text: "An S3 File Gateway client can read an object in S3 Glacier Flexible Retrieval after the object is restored."
     source: https://docs.aws.amazon.com/filegateway/latest/files3/troubleshooting-file-gateway-issues.html
-  - id: empty-cache-replacement
-    text: "An S3 File Gateway replacement can use an empty cache after pending writes are uploaded."
-    source: https://docs.aws.amazon.com/filegateway/latest/files3/migrate-data.html
 cards:
   - id: storage-gateway-004
     q: An on-premises application must keep using SMB while AWS applications read its files as S3
@@ -85,11 +82,6 @@ cards:
     q: "How can an S3 File Gateway client read an object moved to S3 Glacier Flexible Retrieval?"
     a: "Restore the object first, then read it through the file share."
     facts: [glacier-restore]
-  - id: storage-gateway-035
-    q: "How can an S3 File Gateway be replaced with a fresh cache?"
-    a: "Stop writes, wait for pending uploads, and set up a replacement with an empty cache."
-    facts: [empty-cache-replacement]
-
 diagrams:
   - id: storage-file-upload
     title: Files become asynchronously uploaded S3 objects

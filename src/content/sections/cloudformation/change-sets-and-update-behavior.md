@@ -59,18 +59,6 @@ facts:
   - id: lambda-s3-code
     text: A Lambda function whose code is in S3 is updated by CloudFormation only when S3Bucket, S3Key or S3ObjectVersion changes; uploading new code to the same key leaves the stack with nothing to update.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-code.html
-  - id: policy-protection
-    text: "A stack policy restricts update actions on selected resources; IAM controls access to AWS actions and resources."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html
-  - id: policy-default-deny
-    text: "After a stack policy is set, updates not explicitly allowed are denied."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html#stack-policy-reference
-  - id: policy-deny-wins
-    text: "An explicit stack policy Deny overrides an overlapping Allow."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html#stack-policy-reference
-  - id: policy-notresource
-    text: "NotResource can exclude a resource from an Allow statement, but AWS recommends an explicit Deny to protect it."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html#stack-policy-reference
   - id: policy-principal
     text: "A stack policy requires Principal to be the wildcard, so the statement applies to all principals."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html#stack-policy-reference
@@ -231,22 +219,10 @@ cards:
     a: CloudFormation sees no change in S3Bucket, S3Key or S3ObjectVersion. Use a new key or pass the new S3ObjectVersion.
     trap: true
     facts: [lambda-s3-code]
-  - id: cloudformation-180
-    q: "How can a CloudFormation stack policy protect a database while allowing updates to other resources?"
-    a: "Allow updates to the resources and explicitly deny the database updates. Deny overrides Allow."
-    facts: [policy-protection, policy-deny-wins]
-  - id: cloudformation-181
-    q: "What happens to CloudFormation stack updates without an explicit Allow after a stack policy is set?"
-    a: "They are denied. An explicit Deny also overrides an overlapping Allow."
-    facts: [policy-default-deny, policy-deny-wins]
   - id: cloudformation-182
     q: "What Principal can a CloudFormation stack policy specify?"
     a: "Only the wildcard, which applies the statement to all principals."
     facts: [policy-principal]
-  - id: cloudformation-183
-    q: "Why should a CloudFormation stack policy use an explicit Deny to protect a resource?"
-    a: "NotResource in an Allow can exclude the resource, but AWS recommends explicit Deny for reliable protection."
-    facts: [policy-notresource]
   - id: cloudformation-195
     q: "How can CloudFormation roll out an Auto Scaling group change in batches while waiting for readiness?"
     a: "Use AutoScalingRollingUpdate with capacity limits and resource signals."

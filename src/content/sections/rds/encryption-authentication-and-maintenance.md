@@ -78,9 +78,6 @@ facts:
   - id: mandatory-optional-os
     text: "RDS applies mandatory operating system updates after their apply date during a maintenance window; optional operating system updates require customer action."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html
-  - id: maintenance-status
-    text: "The RDS console shows pending maintenance and its status for each DB instance."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
@@ -165,10 +162,6 @@ cards:
     q: "How do mandatory and optional RDS operating system updates differ?"
     a: "RDS applies a mandatory update after its apply date during a maintenance window. Customers must apply optional updates."
     facts: [mandatory-optional-os]
-  - id: rds-143
-    q: "Where can a team inspect pending maintenance for an Amazon RDS DB instance?"
-    a: "In the RDS console, review the instance maintenance status."
-    facts: [maintenance-status]
 ---
 RDS security includes encryption at rest and SSL/TLS encryption for connections. Maintenance behavior on Multi-AZ is another common exam topic.
 

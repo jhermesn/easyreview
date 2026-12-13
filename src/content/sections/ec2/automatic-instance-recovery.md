@@ -96,15 +96,6 @@ facts:
   - id: secondary-interface
     text: Move a secondary network interface to another EC2 instance in the same Availability Zone, and it keeps its attributes, including private IP addresses.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#using-eni
-  - id: stop-start-host
-    text: "Starting a stopped EBS-backed instance typically migrates it to a new underlying host; public IPv4 assignment depends on its configuration."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html
-  - id: managed-checks
-    text: "EC2 manages system, instance, attached EBS and performance status checks and does not allow them to be disabled or deleted."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
-  - id: application-checks
-    text: "Application status checks are optional and are created, associated and managed by the customer."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
 cards:
   - id: ec2-002
     q: Which CloudWatch alarm action attempts to move an impaired EC2 instance to another host while preserving its ID and IP addresses?
@@ -151,14 +142,6 @@ cards:
     q: An EC2 secondary network interface moves between instances in the same Availability Zone. What happens to its private IP addresses?
     a: They stay with the network interface when it is moved.
     facts: [secondary-interface]
-  - id: ec2-125
-    q: "An EBS-backed EC2 instance has a scheduled retirement event for its degraded host. What simple action moves it to healthy hardware, and what changes?"
-    a: "Stop and start it. It typically starts on a new host and releases its automatic public IPv4 address; a replacement is assigned only when configured and eligible."
-    facts: [stop-start-host, restart-address]
-  - id: ec2-176
-    q: "Can an operator disable EC2 system status checks and manage application status checks separately?"
-    a: "EC2 managed system checks cannot be disabled. Application checks are optional and customer managed."
-    facts: [managed-checks, application-checks]
 diagrams:
   - id: ec2-cloudwatch-recovery-flow
     title: CloudWatch recovery attempts to restore the same instance
@@ -177,7 +160,7 @@ diagrams:
 revised:
   - date: 2026-12-13
     note: A stop releases an automatic public IPv4 address, and restart replaces it only when the instance is eligible.
-    cards: [ec2-021, ec2-125]
+    cards: [ec2-021]
   - date: 2026-12-13
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [ec2-020]

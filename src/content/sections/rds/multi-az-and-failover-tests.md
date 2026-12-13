@@ -67,9 +67,6 @@ facts:
   - id: multi-az-cost
     text: "An RDS Multi-AZ DB instance deployment costs more than Single-AZ because the standby adds instance and storage resources."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_OnDemandDBInstances.html#USER_OnDemandDBInstances.MultiAZ
-  - id: mysql-default-port
-    text: "RDS for MySQL uses port 3306 by default, unless a different port is configured."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.Troubleshooting.html
   - id: public-ip
     text: "A publicly accessible RDS DB instance has a public IP address as well as its private VPC address."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html
@@ -185,10 +182,6 @@ cards:
     q: "Why does an Amazon RDS Multi-AZ DB instance deployment cost more than Single-AZ?"
     a: "The standby adds instance and storage resources."
     facts: [multi-az-cost]
-  - id: rds-147
-    q: "What is the default port for an RDS for MySQL DB instance?"
-    a: "3306, unless a different port is configured."
-    facts: [mysql-default-port]
   - id: rds-150
     q: "What address lets a publicly accessible Amazon RDS DB instance be reached from outside its VPC?"
     a: "A public IP address, subject to network access controls."

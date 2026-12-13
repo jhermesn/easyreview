@@ -63,12 +63,6 @@ facts:
     text: Fn::Cidr splits an address block into a requested list of smaller CIDR blocks, with count from
       1 to 256.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-cidr.html#intrinsic-function-reference-cidr-parameters
-  - id: conditional-output
-    text: "A CloudFormation condition can control whether an output is created."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html#associate-conditions-with-outputs
-  - id: parameter-no-condition
-    text: "A CloudFormation parameter definition does not support a Condition property."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html#parameters-section-structure-syntax
   - id: windows-ami-path
     text: "AWS publishes Windows AMI IDs as public parameters under /aws/service/ami-windows-latest."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-ami.html
@@ -141,10 +135,6 @@ cards:
     a: Use an ssm dynamic reference to the existing parameter.
     facts:
       - ssm-plaintext-reference
-  - id: cloudformation-187
-    q: "Can a CloudFormation condition be attached to a parameter or an output?"
-    a: "Attach a condition to an output. A parameter definition has no Condition property."
-    facts: [conditional-output, parameter-no-condition]
   - id: cloudformation-188
     q: "How can a CloudFormation stack resolve a newer public Windows AMI ID?"
     a: "Use a Windows public AMI parameter and update the stack so CloudFormation resolves its latest value."

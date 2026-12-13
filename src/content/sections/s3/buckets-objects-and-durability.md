@@ -39,12 +39,6 @@ facts:
   - id: multi-destination
     text: "One source bucket can replicate to a single destination bucket or to multiple destination buckets, in the same Region or in different Regions."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html#replication
-  - id: request-pricing
-    text: "S3 request charges depend on the request type and storage class, including GET and COPY requests."
-    source: https://aws.amazon.com/s3/pricing/
-  - id: mfa-delete
-    text: "S3 MFA Delete requires additional authentication to permanently delete an object version or change bucket versioning state."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html
   - id: simple-delete-marker
     text: "Deleting without a version ID in a versioning-enabled S3 bucket creates a delete marker instead of permanently deleting the object."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjects.html
@@ -57,15 +51,6 @@ facts:
   - id: event-notifications
     text: "S3 Event Notifications send messages when configured bucket events occur."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html
-  - id: internet-transfer
-    text: "Internet data transfer into S3 is free; outbound internet transfer is subject to pricing and applicable allowances."
-    source: https://aws.amazon.com/s3/pricing/
-  - id: acceleration-download
-    text: "S3 Transfer Acceleration supports object GET and PUT requests through its acceleration endpoint."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-getting-started.html
-  - id: event-notification-cost
-    text: "S3 Event Notifications have no additional S3 notification charge; destination services can incur charges."
-    source: https://aws.amazon.com/s3/faqs/
 cards:
   - id: s3-112
     q: What kind of storage is Amazon S3, and what are its two main building blocks?
@@ -114,14 +99,6 @@ cards:
     a: "S3 Replication from the source bucket to each destination bucket. One source can replicate to multiple destination buckets across Regions."
     facts:
       - multi-destination
-  - id: s3-213
-    q: "What affects the cost of Amazon S3 GET and COPY requests?"
-    a: "The request type, storage class and number of requests."
-    facts: [request-pricing]
-  - id: s3-215
-    q: "Which Amazon S3 operations require MFA when MFA Delete is enabled?"
-    a: "Permanent version deletion and changes to the bucket versioning state."
-    facts: [mfa-delete]
   - id: s3-216
     q: "What does an Amazon S3 delete request without a version ID do in a versioning-enabled bucket?"
     a: "It creates a delete marker; the prior object version remains."
@@ -138,18 +115,6 @@ cards:
     q: "How can an Amazon S3 bucket notify another service when a configured event occurs?"
     a: "Use S3 Event Notifications."
     facts: [event-notifications]
-  - id: s3-221
-    q: "How does Amazon S3 price internet data transfer in each direction?"
-    a: "Internet transfer in is free; transfer out is subject to pricing and applicable allowances."
-    facts: [internet-transfer]
-  - id: s3-234
-    q: "Can Amazon S3 Transfer Acceleration support downloads as well as uploads?"
-    a: "Yes. Its acceleration endpoint supports GET and PUT requests."
-    facts: [acceleration-download]
-  - id: s3-235
-    q: "Does Amazon S3 charge an additional fee for Event Notifications?"
-    a: "No additional S3 notification fee applies; destination services can charge."
-    facts: [event-notification-cost]
 ---
 Amazon S3 stores data as objects in buckets. It is built for any amount of data with very high durability, so it is the default place on AWS for files, backups, data lakes and static website content.
 

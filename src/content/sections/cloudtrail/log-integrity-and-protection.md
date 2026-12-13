@@ -6,18 +6,6 @@ facts:
   - id: integrity-purpose
     text: CloudTrail log file integrity validation detects modification or deletion after delivery.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
-  - id: hash-algorithm
-    text: CloudTrail integrity validation uses SHA-256 hashes for log files.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
-  - id: digest-delivery
-    text: CloudTrail delivers a digest file each hour containing references and hashes for delivered log
-      files.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
-  - id: digest-signature
-    text: CloudTrail signs digests using SHA-256 with RSA and a different private key for each Region;
-      the matching public key verifies the signature. Each digest includes the previous digest
-      signature when one exists.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro-how-it-works
   - id: digest-location
     text: Digest files arrive in the same S3 bucket as logs but in a separate folder.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
@@ -38,16 +26,6 @@ facts:
       files.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
 cards:
-  - id: cloudtrail-015
-    q: How can auditors detect whether CloudTrail files changed after delivery?
-    a: Enable log file integrity validation, retain hourly signed digests, then run validate-logs. Log
-      hashes use SHA-256 and digest signatures use SHA-256 with RSA.
-    facts:
-      - integrity-purpose
-      - hash-algorithm
-      - digest-delivery
-      - digest-signature
-      - cli-validation
   - id: cloudtrail-016
     q: Does enabling CloudTrail integrity validation stop audit log deletion?
     a: No. It provides evidence for detecting changes or deletion. Protect stored versions separately

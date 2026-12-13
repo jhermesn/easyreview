@@ -38,39 +38,17 @@ facts:
   - id: nlb-peered-targets
     text: "Network Load Balancer targets in a peered VPC must be registered by IP address; security groups and network ACLs must allow the traffic and health checks."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-troubleshooting.html#requests-not-routed
-  - id: check-timeout
-    text: ALB HealthCheckTimeoutSeconds sets how long a target can go without responding before the health check fails.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html#health-check-settings
   - id: target-health-counts
     text: ALB HealthyHostCount and UnHealthyHostCount count healthy and unhealthy targets for a load balancer and target group.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html#target-metric-table
-  - id: deregistration-counts
-    text: Deregistering an ALB target lowers HealthyHostCount without raising UnHealthyHostCount.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html#target-metric-table
   - id: instance-status-checks
     text: EC2 status checks report problems affecting individual instances and their underlying systems.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
-  - id: least-outstanding
-    text: The ALB least outstanding requests algorithm selects a target with the fewest requests in progress.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#modify-routing-algorithm
 cards:
   - id: elastic-load-balancing-111
     q: Which metrics should a team use to check an ALB target group's health instead of the status of an individual EC2 instance?
     a: Use HealthyHostCount and UnHealthyHostCount for the ALB and target group. EC2 status checks assess individual instances and their systems.
     facts: [target-health-counts, instance-status-checks]
-  - id: elastic-load-balancing-110
-    q: Which ALB routing algorithm chooses the target with the fewest requests in progress?
-    a: Least outstanding requests.
-    facts: [least-outstanding]
-  - id: elastic-load-balancing-108
-    q: What does an Application Load Balancer health check timeout control?
-    a: How long a target can go without a response before that check fails.
-    facts: [check-timeout]
-  - id: elastic-load-balancing-109
-    q: Does a drop in ALB HealthyHostCount prove that registered targets became unhealthy?
-    a: No. Deregistration can lower HealthyHostCount without raising UnHealthyHostCount. Check both metrics and the registered targets.
-    facts: [target-health-counts, deregistration-counts]
-    trap: true
   - id: elastic-load-balancing-005
     q: Every registered target in an ALB target group fails health checks across all enabled zones.
       Where does traffic go?

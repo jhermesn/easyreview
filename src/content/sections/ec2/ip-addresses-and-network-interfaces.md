@@ -63,18 +63,12 @@ facts:
   - id: public-auto-manage
     text: "After creation, the auto-assign public IPv4 setting can be enabled or disabled; it affects the primary network interface."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/managing-network-interface-ip-addresses.html
-  - id: public-restart
-    text: "EC2 releases an automatically assigned public IPv4 address when an instance stops or hibernates; a secondary network interface prevents automatic replacement at restart."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html
   - id: public-subnet-default
     text: "The public IPv4 assignment attribute starts enabled on default subnets and disabled on nondefault subnets; a launch setting can override it."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/working-with-ip-addresses.html
   - id: public-ip-charge
     text: "AWS charges for in-use and idle Amazon-provided public IPv4 addresses, including Elastic IP addresses."
     source: https://aws.amazon.com/vpc/pricing/
-  - id: multiple-network-cards
-    text: "On some EC2 instance types, placing interfaces on separate network cards can increase available network bandwidth."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network-interface-attachments.html
   - id: stop-persistent-addresses
     text: Private IPv4 addresses and associated Elastic IP addresses persist when an EC2 instance is stopped.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html
@@ -136,18 +130,10 @@ cards:
     q: Which enhanced networking interface does an EC2 T3a instance use?
     a: Elastic Network Adapter (ENA). T3a is Nitro-based, and Nitro-based instances use ENA.
     facts: [t3a-nitro, nitro-ena]
-  - id: ec2-173
-    q: "What happens to an EC2 automatic public IPv4 address after a stop and start when a secondary network interface is attached?"
-    a: "The original address is released, and EC2 does not automatically assign a replacement."
-    facts: [public-restart]
   - id: ec2-174
     q: "Can an EC2 instance in an IPv6-only subnet have no IPv4 address?"
     a: "Yes. An instance in an IPv6-only subnet receives IPv6 but no IPv4 address."
     facts: [private-ip]
-  - id: ec2-175
-    q: "How can supported EC2 instances use multiple network cards to increase available bandwidth?"
-    a: "Attach network interfaces to different network cards."
-    facts: [multiple-network-cards]
 revised:
   - date: 2026-12-03
     note: EBS optimization provides dedicated bandwidth and minimizes contention with other instance traffic, without guaranteeing that contention is eliminated.

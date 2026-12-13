@@ -40,9 +40,6 @@ facts:
     text: The log-processing Lambda role needs source S3 read permissions and destination OpenSearch
       write permissions.
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/integrations-s3-lambda.html#integrations-s3-lambda
-  - id: log-cloudwatch
-    text: PutLogEvents uploads log-event batches to a specified CloudWatch Logs log stream.
-    source: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html#API_PutLogEvents
   - id: log-lock
     text: Object Lock compliance retention protects saved log versions from deletion during their
       retention period.
@@ -66,19 +63,9 @@ facts:
     text: Transfer Acceleration must be enabled on the bucket and uses
       bucket-name.s3-accelerate.amazonaws.com.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration
-  - id: upload-checksum
-    text: A checksum is a calculated value for detecting data changes; S3 compares uploaded checksums
-      and rejects mismatches with BadDigest.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.html#checking-object-integrity-upload
-  - id: upload-download-check
-    text: Stored S3 checksums can be requested during downloads to verify integrity.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.html#checking-object-integrity-upload
   - id: upload-etag
     text: For qualifying single-part PUT, POST, or Copy objects encrypted with SSE-S3 or unencrypted,
       the ETag is an MD5 digest of object data.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_Object.html#AmazonS3-Type-Object-ETag
-  - id: upload-etag-multipart
-    text: Multipart upload ETags are not MD5 digests of the entire object, regardless of encryption.
     source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_Object.html#AmazonS3-Type-Object-ETag
   - id: upload-etag-kms
     text: SSE-KMS and SSE-C objects do not have object-data MD5 ETags.
@@ -92,10 +79,6 @@ facts:
   - id: upload-id
     text: Multipart initiation returns an upload ID used to upload, list, complete, or abort parts.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpu-process
-  - id: log-notifications
-    text: "S3 arrival notifications carry JSON information identifying the bucket and object, including a URL-encoded object key that a log-processing consumer can decode to locate the file."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html
-
 diagrams:
   - id: s3-multipart-upload-sequence
     title: Multipart artifact upload
@@ -177,16 +160,6 @@ cards:
     facts:
       - upload-acceleration
       - upload-endpoint
-  - id: s3-074
-    q: An S3 team compares a multipart upload ETag with a local full-file MD5 and sees a mismatch. Is
-      that proof of corruption?
-    a: No. A multipart ETag is not the full-object MD5. Use S3 checksum validation and request stored
-      checksums during download.
-    trap: true
-    facts:
-      - upload-etag-multipart
-      - upload-checksum
-      - upload-download-check
   - id: s3-075
     q: A security policy requires SSE-KMS for every S3 log destination, but ALB log delivery must
       continue. What compatibility issue matters?
@@ -195,13 +168,6 @@ cards:
     trap: true
     facts:
       - alb-log-encryption
-  - id: s3-076
-    q: How can custom processing forward parsed S3 log records into CloudWatch Logs?
-    a: Read and parse the arriving S3 object in Lambda, then use PutLogEvents to upload batches into a
-      destination log stream with the required access. This is custom forwarding code.
-    facts:
-      - log-lambda
-      - log-cloudwatch
   - id: s3-082
     q: What are the stages of an S3 multipart upload?
     a: Initiate the upload, upload the parts, then complete the upload to assemble the object. An upload
@@ -210,10 +176,6 @@ cards:
       - upload-parts
       - upload-id
       - upload-billing
-  - id: s3-261
-    q: "A Lambda function processes log objects delivered to Amazon S3. How can it locate the file from an S3 arrival notification?"
-    a: "Use the notification's bucket information and object key. Decode the URL-encoded key before retrieving the log object."
-    facts: [log-notifications]
 ---
 S3 buckets can hold source packages, build artifacts, and delivered log files. An artifact is a file produced or consumed by a build or deployment; bucket settings must match the producing service as well as retention requirements.
 

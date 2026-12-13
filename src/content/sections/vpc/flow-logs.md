@@ -52,12 +52,6 @@ facts:
   - id: flow-needs-traffic
     text: "A new VPC flow log does not show flow data until the monitored interface, subnet or VPC has active traffic."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
-  - id: mirror-mtu-truncation
-    text: "Traffic Mirroring truncates a mirrored packet larger than the target MTU when the target is a standalone instance."
-    source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-network-limitations.html
-  - id: mirror-packet-length
-    text: "A Traffic Mirroring session can limit how many bytes of each packet it mirrors."
-    source: https://docs.aws.amazon.com/vpc/latest/mirroring/create-traffic-mirroring-session.html
   - id: nlb-interface-flow
     text: "Network Load Balancer flow logs show frontend and backend connections; without client IP preservation, the target sees the load balancer private IP as the source."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-monitoring.html
@@ -114,14 +108,6 @@ cards:
     q: "Why might a new Amazon VPC flow log have no flow data for an idle subnet?"
     a: "There must be active traffic on the monitored resource before flow data appears."
     facts: [flow-needs-traffic]
-  - id: vpc-176
-    q: "A VPC Traffic Mirroring session has no packet-length limit configured, but encapsulated packets exceed its standalone instance target MTU. What happens?"
-    a: "Traffic Mirroring truncates the mirrored packets to the target MTU."
-    facts: [mirror-mtu-truncation]
-  - id: vpc-177
-    q: "How can an Amazon VPC Traffic Mirroring session copy only part of each packet?"
-    a: "Set the optional packet length to the number of bytes to mirror."
-    facts: [mirror-packet-length]
   - id: vpc-180
     q: "Why can the source in an Amazon VPC flow log at a Network Load Balancer target differ from the client address?"
     a: "Without client IP preservation the target sees the load balancer private IP. The load balancer interface logs the frontend connection."

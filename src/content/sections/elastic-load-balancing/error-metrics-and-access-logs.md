@@ -56,18 +56,6 @@ facts:
   - id: gateway-timeout
     text: "Application Load Balancer can generate HTTP 504 when it cannot connect to a target within the connection timeout or when a connected target does not respond before the idle timeout."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html#http-504-issues
-  - id: classic-spillover
-    text: Classic Load Balancer SpilloverCount counts requests rejected when its surge queue is full.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-cloudwatch-metrics.html#loadbalancing-metrics-clb
-  - id: classic-queue
-    text: Classic Load Balancer SurgeQueueLength counts HTTP requests or TCP connections waiting for a healthy instance.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-cloudwatch-metrics.html#loadbalancing-metrics-clb
-  - id: classic-backend-errors
-    text: Classic Load Balancer BackendConnectionErrors counts failed connections to registered instances, including health check connection errors.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-cloudwatch-metrics.html#loadbalancing-metrics-clb
-  - id: active-connections
-    text: ALB ActiveConnectionCount counts concurrent TCP connections on both the client and target sides.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html#load-balancer-metric-table
   - id: trace-header
     text: ALB adds or updates the X-Amzn-Trace-Id request header before forwarding to a target.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-request-tracing.html
@@ -75,15 +63,6 @@ facts:
     text: An ALB access log S3 bucket must be in the same Region as the load balancer.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html#access-log-create-bucket
 cards:
-  - id: elastic-load-balancing-101
-    q: Which Classic Load Balancer metrics distinguish a full surge queue from failed connections to instances?
-    a: SpilloverCount counts rejected requests when the queue is full. SurgeQueueLength counts waiting requests or connections. BackendConnectionErrors counts failed instance connections, including health check errors.
-    facts: [classic-spillover, classic-queue, classic-backend-errors]
-  - id: elastic-load-balancing-102
-    q: Does ALB ActiveConnectionCount measure the number of distinct users?
-    a: No. It counts concurrent TCP connections on both sides of the load balancer.
-    facts: [active-connections]
-    trap: true
   - id: elastic-load-balancing-103
     q: Which header does an Application Load Balancer add or update for request tracing?
     a: X-Amzn-Trace-Id.

@@ -84,9 +84,6 @@ facts:
   - id: vpc-bpa-exclusions
     text: "A VPC Block Public Access exclusion exempts a chosen VPC or subnet from the account setting and allows it bidirectional or egress-only internet access."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html
-  - id: acl-cli-entry
-    text: "The AWS CLI can add and replace network ACL entries with create-network-acl-entry and replace-network-acl-entry."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/create-network-acl.html
   - id: sg-new-outbound
     text: "The combined outbound rules of the associated security groups must allow a new connection initiated by a resource."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
@@ -217,10 +214,6 @@ cards:
     q: "VPC Block Public Access is on for an account, but one public subnet must stay reachable from the internet. What allows it?"
     a: "An exclusion for that subnet (or its VPC), which exempts it from the account setting."
     facts: [vpc-bpa-exclusions]
-  - id: vpc-168
-    q: "Which AWS CLI commands add and replace Amazon VPC network ACL rules?"
-    a: "Use create-network-acl-entry to add a rule and replace-network-acl-entry to replace one."
-    facts: [acl-cli-entry]
   - id: vpc-181
     q: "Which Amazon VPC security group rules must allow an application to initiate a database connection?"
     a: "The combined outbound rules of the application security groups must allow the connection to the database."

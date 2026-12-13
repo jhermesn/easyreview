@@ -27,9 +27,6 @@ facts:
   - id: list-imports
     text: The list-imports operation identifies stacks importing a specified export.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html#using-cfn-stack-exports
-  - id: transform-macro
-    text: "Fn::Transform invokes a macro to process part of a CloudFormation template."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros-overview.html
 cards:
   - id: cloudformation-003
     q: Two independent CloudFormation stacks in one account and Region need a shared identifier with
@@ -67,10 +64,6 @@ cards:
     trap: true
     facts:
       - export-expression
-  - id: cloudformation-194
-    q: "Which CloudFormation function invokes a macro rather than importing an exported stack output?"
-    a: "Fn::Transform invokes a macro. Fn::ImportValue reads an exported output."
-    facts: [transform-macro, export]
 ---
 Cross-stack exports share values between independently managed CloudFormation stacks in the same account and Region. An import also protects its source from deletion while consumers depend on the exported value.
 

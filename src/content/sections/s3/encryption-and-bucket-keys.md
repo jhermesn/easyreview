@@ -119,9 +119,6 @@ facts:
   - id: ssec-regional-exceptions
     text: "The April 2026 default SSE-C block for newly created general purpose buckets excludes Middle East (Bahrain) and Middle East (UAE)."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-s3-c-encryption-setting-faq.html
-  - id: sse-kms-header
-    text: "An S3 object upload can explicitly request SSE-KMS by setting x-amz-server-side-encryption to aws:kms."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html
   - id: specific-key-policy
     text: "An S3 bucket policy can require a specific KMS key for object writes while allowing the bucket default encryption to supply it."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-encryption-2
@@ -216,10 +213,6 @@ cards:
     q: "An Amazon S3 Batch Operations encryption job can read its manifest but fails on KMS-encrypted objects. Which permissions should be reviewed?"
     a: "The Batch Operations job role's object permissions and KMS key access. Manifest access alone does not authorize the job's object operations."
     facts: [batch-encryption-role]
-  - id: s3-281
-    q: "Which S3 upload header explicitly requests SSE-KMS?"
-    a: "Set x-amz-server-side-encryption to aws:kms."
-    facts: [sse-kms-header]
   - id: s3-282
     q: "Can an S3 policy require a particular KMS key while uploads inherit bucket default encryption?"
     a: "Yes. Use a policy that requires the key and configure the matching bucket default; it need not demand a header on every request."

@@ -18,15 +18,9 @@ facts:
   - id: classes
     text: Standard Reserved Instances give the biggest discount and can only be modified; Convertible Reserved Instances give a lower discount and can be exchanged.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html#ri-pricing-variable-offering-class
-  - id: sharing
-    text: The management account of an organization controls Reserved Instance and Savings Plans discount sharing across its accounts, organization-wide, by account group or per account.
-    source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html#ri-turn-off
   - id: payment-options
     text: Reserved Instances can be paid All Upfront, Partial Upfront or No Upfront; with Partial or No Upfront the rest is billed monthly over the term.
     source: https://aws.amazon.com/ec2/pricing/reserved-instances/
-  - id: convertible-exchange-value
-    text: "A Convertible Reserved Instance can be exchanged any number of times for a different instance family, operating system or tenancy, as long as the new reservation is of equal or higher value."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-convertible-exchange.html#ri-convertible-exchange
   - id: upfront-discount
     text: The All Upfront Reserved Instance payment option provides the largest discount compared with On-Demand pricing.
     source: https://aws.amazon.com/ec2/pricing/reserved-instances/pricing/
@@ -49,24 +43,11 @@ cards:
     q: Which EC2 Reserved Instance class can be exchanged for a different configuration?
     a: Convertible. Standard RIs give a bigger discount but can only be modified, not exchanged.
     facts: [classes]
-  - id: ec2-047
-    q: A company has Reserved Instances in one account of an AWS Organization. Can other accounts in the organization benefit from the discount?
-    a: Yes. The management account controls RI and Savings Plans discount sharing across the organization's accounts.
-    facts: [sharing]
   - id: ec2-049
     q: Does a regional Reserved Instance guarantee EC2 capacity?
     a: No. Only a zonal Reserved Instance (or a Capacity Reservation) reserves capacity, in one AZ.
     trap: true
     facts: [regional, zonal]
-  - id: ec2-055
-    q: What payment options can a company choose when it buys EC2 Reserved Instances?
-    a: "All Upfront, Partial Upfront or No Upfront.\nWith Partial or No Upfront, the remaining balance is billed monthly over the term."
-    facts: [payment-options]
-  - id: ec2-085
-    q: "What limits an exchange of a Convertible Reserved Instance?"
-    a: "The new reservation must be of equal or higher value. Family, operating system and tenancy can change, with no limit on the number of exchanges."
-    trap: true
-    facts: [convertible-exchange-value]
   - id: ec2-126
     q: Which EC2 Reserved Instance payment option gives the largest discount compared with On-Demand pricing?
     a: All Upfront, which pays the entire reservation term in advance.

@@ -80,21 +80,9 @@ facts:
   - id: bucket-policy-statements
     text: "An S3 bucket policy can contain multiple statements, including a broad read Allow and a separate Deny for a sensitive prefix."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-MFA
-  - id: acl-canned-policy
-    text: "An S3 bucket policy can grant named accounts object upload or ACL actions only when the request uses a specified canned ACL."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-acl-1
-  - id: acl-canned-grants
-    text: "The S3 public-read canned ACL grants public read access, while bucket-owner-full-control grants the bucket owner full control."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#canned-acl
   - id: acl-bucket-write
     text: "S3 bucket ACL WRITE permits object creation; overwriting or deleting existing objects also depends on bucket or object ownership."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#permissions
-  - id: acl-bucket-control
-    text: "S3 bucket ACL WRITE_ACP permits changing the bucket ACL; FULL_CONTROL includes READ, WRITE, READ_ACP and WRITE_ACP."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#permissions
-  - id: acl-owner-grant
-    text: "With S3 ACLs enabled, an object owner with permission to write its ACL can grant the bucket owner access using PutObjectAcl."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAcl.html
 cards:
   - id: s3-017
     q: How can an S3 administrator block public access even when bucket-level permissions grant it?
@@ -166,22 +154,6 @@ cards:
     q: "An Amazon S3 bucket needs a read grant for one audience and a stricter condition for a sensitive prefix. Must each rule use a separate bucket policy?"
     a: "No. Combine the rules as statements in the bucket policy. A matching explicit Deny overrides an Allow."
     facts: [bucket-policy-statements]
-  - id: s3-286
-    q: "What do S3 bucket ACL WRITE_ACP and FULL_CONTROL permit?"
-    a: "WRITE_ACP permits changing the bucket ACL. FULL_CONTROL also includes READ, WRITE and READ_ACP."
-    facts: [acl-bucket-control]
-  - id: s3-287
-    q: "With S3 ACLs enabled and Object writer ownership, how can an authorized object owner grant the bucket owner access?"
-    a: "Use PutObjectAcl to grant the bucket owner the needed object permission."
-    facts: [acl-owner-grant, ownership-writer]
-  - id: s3-288
-    q: "How do S3 public-read and bucket-owner-full-control canned ACLs differ?"
-    a: "public-read grants public read access; bucket-owner-full-control grants the bucket owner full control."
-    facts: [acl-canned-grants]
-  - id: s3-292
-    q: "How can an S3 bucket policy restrict named accounts to uploads that use a particular canned ACL?"
-    a: "Grant the object actions with a condition on the request canned ACL."
-    facts: [acl-canned-policy]
 ---
 S3 separates public-access safeguards from object ownership. Block Public Access limits public grants; Object Ownership decides who owns uploaded objects and whether access control lists (ACLs), lists of grants attached to resources, are used.
 
