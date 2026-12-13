@@ -4,11 +4,11 @@ level: associate
 order: 20
 facts:
   - id: agent-ami-restart
-    text: AWS guidance calls for restarting the CloudWatch agent after updating its configuration.
-    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/implementing-logging-monitoring-cloudwatch/including-the-cloud-watch-agent-in-your-am-is.html
+    text: CloudWatch agent configuration changes take effect only after the agent restarts.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/create-cloudwatch-agent-configuration-file.html#CloudWatch-Agent-config-restart-behavior
   - id: agent-ami-config-startup
-    text: When an AMI includes the CloudWatch agent, AWS guidance calls for retrieving its configuration when the instance starts.
-    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/implementing-logging-monitoring-cloudwatch/including-the-cloud-watch-agent-in-your-am-is.html
+    text: EC2 user data can fetch an environment-specific CloudWatch agent configuration from Systems Manager Parameter Store when the instance starts.
+    source: https://aws.amazon.com/blogs/mt/monitoring-ec2-server-fleet-advanced-cloudwatch-agent-capabilities/
   - id: agent-purpose
     text: On EC2 and on-premises servers, the CloudWatch agent gathers guest operating system metrics and logs.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html#Install-CloudWatch-Agent
@@ -89,8 +89,8 @@ facts:
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#publishingDataPoints
 cards:
   - id: cloudwatch-163
-    q: "A team includes the CloudWatch agent in an EC2 AMI. When should a new instance retrieve the agent configuration?"
-    a: "At instance startup. AWS guidance also recommends restarting the agent after a configuration update."
+    q: "A team bakes the CloudWatch agent into an EC2 AMI and keeps environment-specific agent configurations in Parameter Store. When does a new instance get its configuration, and what makes a later configuration change take effect?"
+    a: "User data fetches the configuration from Parameter Store at instance startup. A later change takes effect only after the agent restarts."
     facts: [agent-ami-config-startup, agent-ami-restart]
   - id: cloudwatch-137
     q: A CloudWatch agent has publishing permissions but cannot reach its service endpoints. What else does it need?

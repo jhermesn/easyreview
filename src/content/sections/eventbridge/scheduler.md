@@ -41,6 +41,9 @@ facts:
     text: Scheduler supports a standard SQS DLQ and its execution role needs sqs:SendMessage permission to deliver
       failed invocations there.
     source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/configuring-schedule-dlq.html
+  - id: scheduled-lambda
+    text: An EventBridge scheduled event can invoke a Lambda function on a cron schedule.
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/example_cross_LambdaScheduledEvents_section.html
   - id: legacy-rules
     text: Scheduled rules are a legacy feature limited to the default bus, use UTC, and have one-minute minimum
       precision; AWS recommends Scheduler for scheduled target invocation.
@@ -113,7 +116,7 @@ cards:
   - id: eventbridge-057
     q: How can an EventBridge scheduled rule run a Lambda metric query, and what evaluates a metric threshold directly?
     a: Set the Lambda function as the scheduled target and query CloudWatch with GetMetricData. A CloudWatch metric alarm evaluates a threshold.
-    facts: [legacy-rules, metric-query, metric-alarm-threshold]
+    facts: [legacy-rules, scheduled-lambda, metric-query, metric-alarm-threshold]
 ---
 EventBridge Scheduler invokes a target at a chosen time or on a recurring schedule. It supports local time zones and flexible delivery windows, so a job can follow a calendar or run within an acceptable interval.
 

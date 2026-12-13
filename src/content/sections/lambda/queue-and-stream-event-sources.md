@@ -195,8 +195,8 @@ cards:
     a: "Yes. An event source mapping can poll Amazon MQ, as it does SQS, Kinesis, DynamoDB Streams, MSK and DocumentDB change streams."
     facts: [esm-sources]
   - id: lambda-101
-    q: What usage should a team compare when estimating the cost of AWS Lambda and Amazon Data Firehose for a streaming workload?
-    a: Compare Lambda request count, duration and memory with Firehose data volume and any optional feature charges.
+    q: What usage should a team compare when estimating the cost of on-demand AWS Lambda Event Functions and Amazon Data Firehose for a streaming workload?
+    a: Compare Lambda requests, duration and configured memory with Firehose data volume and any optional feature usage.
     facts: [event-function-pricing, firehose-volume-pricing]
 ---
 An event source mapping is a Lambda resource that reads a queue or stream and invokes a function with batches of records. Its retries belong to that source path. At-least-once processing means the same record can be processed again.

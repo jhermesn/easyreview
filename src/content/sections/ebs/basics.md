@@ -108,8 +108,8 @@ cards:
     a: "Storage per GB-month by volume type: used capacity for gp3a and io2a Adaptive Volumes, provisioned capacity for other types. Add provisioned performance beyond any included baseline and snapshot storage."
     facts: [pricing-dimensions]
   - id: ebs-078
-    q: An EC2 database frequently updates data and needs low-latency block storage. Which AWS service fits?
-    a: Amazon EBS provides block volumes suited to this workload.
+    q: An EC2 database needs durable block storage for frequently updated data that persists independently of the instance's life. Which AWS service fits?
+    a: Amazon EBS. Its volumes serve as primary storage for frequently updated data, including databases.
     facts: [frequent-updates, low-latency-block]
 ---
 Amazon Elastic Block Store (Amazon EBS) gives EC2 instances network-attached disks (block storage) that keep data when the instance stops.

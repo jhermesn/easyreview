@@ -49,8 +49,8 @@ facts:
     text: Amazon RDS can encrypt database instance storage at rest using an AWS KMS key.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Overview
   - id: client-side-encryption
-    text: Client-side encryption protects data before the target AWS service receives it.
-    source: https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel_backing_up_data_secured_backups_data.html
+    text: The AWS Database Encryption SDK adds client-side encryption to a database design, so records are encrypted by the application before they are stored.
+    source: https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/encryption-tools.html
 cards:
   - id: rds-041
     q: What does Amazon RDS manage that a database on Amazon EC2 leaves to the customer?
@@ -114,8 +114,8 @@ cards:
     a: "Allocated storage, when the autoscaling conditions are met."
     facts: [storage-autoscaling]
   - id: rds-131
-    q: A team uses Amazon RDS encryption at rest but needs data encrypted before it reaches RDS. What additional approach should it use?
-    a: Client-side encryption. The client encrypts the data before sending it to RDS.
+    q: A team uses Amazon RDS encryption at rest and also needs sensitive field values to reach RDS as ciphertext that only its application can decrypt. What additional approach should it use?
+    a: Client-side (application-side) encryption of those fields before they are sent to RDS. The application manages decryption.
     facts: [rds-encryption-at-rest, client-side-encryption]
 revised:
   - date: 2026-12-03

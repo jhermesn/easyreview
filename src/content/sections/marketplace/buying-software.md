@@ -28,11 +28,11 @@ facts:
     text: AWS Marketplace includes third-party security products alongside other categories.
     source: https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html#what-is-marketplace
   - id: iq-retired
-    text: AWS IQ was discontinued on May 28, 2026.
-    source: https://docs.aws.amazon.com/pdfs/aws-iq/latest/experts-user-guide/aws-iq-experts-user-guide.pdf#page=8
+    text: AWS lists May 20, 2026 as the end-of-support date for AWS IQ.
+    source: https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html
   - id: iq-alternative
     text: AWS recommends AWS Marketplace Professional Services for continuing engagements with AWS IQ experts.
-    source: https://docs.aws.amazon.com/pdfs/aws-iq/latest/experts-user-guide/aws-iq-experts-user-guide.pdf#page=8
+    source: https://aws.amazon.com/de/iq/experts/faq/
 cards:
   - id: marketplace-001
     q: A company wants to buy a third-party firewall appliance and pay for it on its AWS bill. Where does it find one?

@@ -35,7 +35,7 @@ cards:
     facts: [memory-cpu, memory-range]
   - id: lambda-061
     q: A batch job takes about 45 minutes per run. Can it run as one on-demand AWS Lambda Event Function invocation?
-    a: "No. The on-demand timeout maximum is 1,800 seconds (30 minutes); use AWS Batch, ECS or Fargate, or split the work with Step Functions. Questions written before November 2026 use the old 15-minute limit."
+    a: "No. One on-demand Lambda Event Function invocation is limited to 1,800 seconds (30 minutes), so it cannot run a 45-minute job."
     trap: true
     facts: [timeout, timeout-change]
   - id: lambda-062

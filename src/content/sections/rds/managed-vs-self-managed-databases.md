@@ -47,8 +47,8 @@ cards:
     a: "Amazon RDS Custom provides access to customize the database environment and operating system while automating administration tasks."
     facts: [rds-custom]
   - id: rds-133
-    q: What storage limit should a team check when sizing an Amazon RDS DB instance?
-    a: Most instance classes can scale primary storage to 64 TiB, but engine and class limits vary. Supported additional volumes can raise total capacity.
+    q: For most Amazon RDS DB instance classes, what is the documented primary storage maximum, and can additional volumes raise total capacity?
+    a: 64 TiB of primary storage, subject to engine and class limits. Supported engines can add storage volumes to raise total capacity.
     facts: [instance-storage-maximum, additional-volumes]
 ---
 AWS offers managed services for relational databases, NoSQL databases and blockchain networks. Amazon RDS handles common administration tasks for relational databases, while RDS Custom allows access to the database environment and operating system.
