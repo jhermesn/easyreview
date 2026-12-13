@@ -125,6 +125,9 @@ facts:
   - id: message-fallback
     text: "In Regions launched before 2024, SSM Agent can fall back to ec2messages when ssmmessages permissions are removed."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-setting-up-messageAPIs.html#message-services
+  - id: inventory-central
+    text: "Systems Manager Inventory collects metadata from managed nodes and can store it in a central S3 bucket for queries."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html#systems-manager-inventory
 diagrams:
   - id: ssm-node-connectivity
     title: Agent connections originate on the managed node
@@ -258,6 +261,10 @@ cards:
     q: "A private Systems Manager managed node creates VSS-enabled EBS snapshots. Which additional service endpoint does it need?"
     a: "An EC2 endpoint to enumerate attached EBS volumes."
     facts: [vss-ec2-endpoint]
+  - id: systems-manager-148
+    q: "Which AWS Systems Manager feature collects managed-node software metadata for centralized queries?"
+    a: "Inventory collects the metadata and can store it centrally in S3 for querying."
+    facts: [inventory-central]
 revised:
   - date: 2026-12-03
     note: The Config rule checks running instances for a stopped or terminated SSM Agent and can flag service-managed appliances that customers cannot remediate.
@@ -285,6 +292,7 @@ A restrictive S3 endpoint policy must allow the AWS managed buckets used by SSM 
 
 ### Exam cues
 
+- If the question says query installed software across managed nodes, think Systems Manager Inventory, because it collects node metadata for centralized queries.
 - If the question says enable DHMC across organization accounts and Regions, think Quick Setup, because it can configure the organization centrally.
 - If the question says a private VSS snapshot operation cannot enumerate EBS volumes, think the EC2 endpoint, because that operation calls EC2.
 - If the question says an older Region needs a messaging fallback, think `ec2messages`, because SSM Agent can switch to it when `ssmmessages` permissions are removed.

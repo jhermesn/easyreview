@@ -130,6 +130,9 @@ facts:
   - id: non-api-changes
     text: "AWS Config periodically examines resource configurations and tracks changes that were not initiated by an API call."
     source: https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html
+  - id: volume-transient
+    text: "The AWS Config ec2-volume-inuse-check rule can briefly report NON_COMPLIANT after an EC2 lifecycle event and corrects itself after state propagation and reevaluation."
+    source: https://docs.aws.amazon.com/config/latest/developerguide/ec2-volume-inuse-check.html
 diagrams:
   - id: config-history-flow
     title: Record resource state and deliver history
@@ -279,6 +282,10 @@ cards:
     a: "Yes. Config periodically examines resource configurations for changes."
     facts: [non-api-changes]
 
+  - id: config-080
+    q: "An AWS Config ec2-volume-inuse-check result briefly becomes NON_COMPLIANT after an EC2 instance terminates. What can explain it?"
+    a: "The result can be transient while EC2 state propagates. AWS Config reevaluates the volume and corrects the result."
+    facts: [volume-transient]
 ---
 AWS Config records the settings and relationships of supported AWS **resources**, entities such as instances and storage volumes, so you can investigate how they changed. A **configuration item (CI)** is a record of one resource at a particular time. Its configuration history starts when recording starts.
 
@@ -294,6 +301,7 @@ AWS Config records the settings and relationships of supported AWS **resources**
 
 ### Exam cues
 
+- If the question says a volume rule briefly becomes noncompliant after an EC2 lifecycle event, think state propagation and reevaluation, because the result can correct itself.
 - If the question says a configuration changed without an API call, think Config resource tracking, because it also examines configurations periodically.
 
 - If the question says a resource change is missing from Config, think recording delay, because recording is best effort.

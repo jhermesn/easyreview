@@ -44,6 +44,15 @@ facts:
   - id: management-exclusions
     text: "A CloudTrail trail can omit AWS KMS or Amazon RDS Data API management events; those exclusions do not affect Event history."
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html#logging-management-events-with-the-cloudtrail-console-trail
+  - id: org-admin
+    text: "The management account or a delegated CloudTrail administrator manages an organization trail."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html#creating-trail-organization
+  - id: org-members
+    text: "Users with CloudTrail permissions in member accounts can view an organization trail but cannot change or stop it."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html#creating-trail-organization
+  - id: org-delivery
+    text: "An organization trail delivers selected activity from organization accounts to a shared S3 bucket."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html#creating-trail-organization
 cards:
   - id: cloudtrail-004
     q: A CloudTrail trail existed before an S3 download, but S3 data events were disabled. Can its
@@ -91,6 +100,14 @@ cards:
     q: "An AWS CloudTrail trail excludes AWS KMS management events. Are those events also excluded from CloudTrail Event history?"
     a: "No. The trail exclusion does not affect Event history. Trails can exclude AWS KMS or Amazon RDS Data API management events."
     facts: [management-exclusions]
+  - id: cloudtrail-074
+    q: "Who can manage an AWS CloudTrail organization trail, and what can member accounts do?"
+    a: "The management account or a delegated administrator manages it. Authorized member users can view the trail but cannot change or stop it."
+    facts: [org-admin, org-members]
+  - id: cloudtrail-075
+    q: "How can AWS CloudTrail collect selected activity from organization member accounts in one S3 bucket?"
+    a: "Create an organization trail that delivers the selected events to the shared bucket."
+    facts: [org-delivery]
 ---
 A trail is the CloudTrail configuration that sends selected events to S3 for an ongoing audit record. An event selector is a filter that decides which activity the trail records.
 
@@ -112,6 +129,8 @@ AWS data event selection · Advanced selector fields
 
 ### Exam cues
 
+- If the question says centrally collect member account activity, think an organization trail, because it delivers selected events to a shared S3 bucket.
+- If the question says a member wants to stop an organization trail, think management account or delegated administrator, because members can view the trail but cannot change it.
 - If the question says audit one S3 prefix, think advanced data event selectors, because a resource ARN filter limits collection to that prefix.
 - If the question says audit a Lambda invocation, think data event selectors, because function invocations require explicit selection.
 - If the question says a trail was created in the console, think all enabled Regions, because console-created trails are multi-Region.

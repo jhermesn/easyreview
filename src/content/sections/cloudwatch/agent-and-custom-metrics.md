@@ -87,6 +87,9 @@ facts:
   - id: agent-config-name-collision
     text: "Appending an agent configuration file with an active file name replaces that file, even when the paths differ."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/create-cloudwatch-agent-configuration-file.html#CloudWatch-Agent-multiple-config-files
+  - id: agent-ami
+    text: "An AMI can include the CloudWatch agent so instances launched from it already have the agent installed."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-application-telemetry.html#omni-send-application-telemetry-amazon-ec2-install-the-agent-and-enable-otlp
 cards:
   - id: cloudwatch-137
     q: A CloudWatch agent has publishing permissions but cannot reach its service endpoints. What else does it need?
@@ -175,6 +178,10 @@ cards:
     q: "A CloudWatch agent must collect settings from two configuration files. What naming rule prevents replacement?"
     a: "Give each file a different name. Appending a file with the same name replaces the active file even if its path differs."
     facts: [agent-multiple-configs, agent-config-name-collision]
+  - id: cloudwatch-173
+    q: "How can a team make the CloudWatch agent available on EC2 instances as soon as they launch?"
+    a: "Include the agent in the AMI used to launch the instances."
+    facts: [agent-ami]
 ---
 The CloudWatch agent collects measurements and log files from inside a server. It fills the gap between EC2 host monitoring and what the operating system or application knows, such as memory use and free disk space.
 
@@ -189,6 +196,7 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 
 ### Exam cues
 
+- If the question says launch instances with the CloudWatch agent already installed, think a custom AMI containing the agent, because each new instance starts with that software.
 - If the question says combine CloudWatch agent configuration files, think distinct file names, because appending a matching name replaces the active file.
 - If the question says monitor one application process, think procstat, because it collects process measurements using a PID file, process name, or command line to select the workload.
 - If the question says the agent runs but logs are missing, think destination settings as well as permissions and connectivity, because the configured Region or log group may differ from the console view.

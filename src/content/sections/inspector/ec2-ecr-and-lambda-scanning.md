@@ -21,6 +21,9 @@ facts:
   - id: cis-scans
     text: "Amazon Inspector CIS scans assess EC2 operating system configuration against Center for Internet Security benchmarks; target instances must be managed by Systems Manager, and a scan configuration selects tagged instances and a one-time or recurring schedule."
     source: https://docs.aws.amazon.com/inspector/latest/user/scanning-cis.html#running-cis-scans
+  - id: classic-retired
+    text: "Amazon Inspector Classic reached end of support on May 20, 2026."
+    source: https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html
 cards:
   - id: inspector-001
     q: Which AWS service finds vulnerable packages in EC2 instances, private ECR images, and Lambda functions?
@@ -50,6 +53,10 @@ cards:
     q: "A team needs Amazon Inspector to assess EC2 operating system hardening against CIS benchmarks. What should it configure?"
     a: "A CIS scan configuration targeting tagged Systems Manager managed instances. Choose a one-time or recurring scan to assess operating system configuration against the benchmarks."
     facts: [cis-scans]
+  - id: inspector-017
+    q: "Is Amazon Inspector Classic still supported?"
+    a: "No. Amazon Inspector Classic reached end of support on May 20, 2026."
+    facts: [classic-retired]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -73,6 +80,7 @@ Amazon Inspector finds vulnerable software and unintended network exposure. A fi
 
 ### Exam cues
 
+- If the question says use Inspector Classic for a new assessment, think current Amazon Inspector, because Inspector Classic has reached end of support.
 - If the question says identify EC2 instances with exposed TCP or UDP ports from VPC edges, think Inspector network reachability findings, because they scan network paths every 12 hours.
 
 - If the question says container images need rescanning for new CVEs, think ECR enhanced continuous scanning, because it reassesses eligible images.
