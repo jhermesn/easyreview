@@ -60,6 +60,18 @@ facts:
   - id: sql-query
     text: "Amazon OpenSearch Service supports SQL queries over indexed data; SQL Workbench in OpenSearch Dashboards lets users run queries interactively and inspect their results."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/sql-support.html#workbench
+  - id: dashboards-cognito
+    text: "OpenSearch Dashboards supports Amazon Cognito authentication using a user pool, an identity pool and an IAM role."
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cognito-auth.html
+  - id: dashboards-saml
+    text: "OpenSearch Dashboards supports direct SAML authentication with providers including Active Directory Federation Services."
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/saml.html
+  - id: master-quorum
+    text: "Three dedicated master nodes in OpenSearch Service retain the quorum needed to elect a master after one fails; two do not."
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-dedicatedmasternodes.html
+  - id: multi-az-four
+    text: "OpenSearch Service supports distributing four data nodes across two Availability Zones in a Multi-AZ domain without standby."
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-multiaz.html
 diagrams:
   - id: opensearch-log-flow
     title: Search CloudWatch logs
@@ -122,6 +134,22 @@ cards:
     q: "Security analysts already store logs in Amazon OpenSearch Service and want to investigate them interactively using SQL. Which interface fits?"
     a: "SQL Workbench in OpenSearch Dashboards. It runs on-demand SQL queries against the indexed data and displays the results."
     facts: [sql-query]
+  - id: opensearch-017
+    q: "What resources does Amazon OpenSearch Service need for Cognito authentication to OpenSearch Dashboards?"
+    a: "A Cognito user pool, an identity pool and an IAM role."
+    facts: [dashboards-cognito]
+  - id: opensearch-018
+    q: "How can users sign in to OpenSearch Dashboards with Active Directory Federation Services?"
+    a: "Configure direct SAML authentication with the identity provider."
+    facts: [dashboards-saml]
+  - id: opensearch-019
+    q: "Why does Amazon OpenSearch Service recommend three dedicated master nodes rather than two?"
+    a: "Three retain a quorum after one node fails, allowing a new master election."
+    facts: [master-quorum]
+  - id: opensearch-020
+    q: "Can an Amazon OpenSearch Service domain distribute four data nodes across two Availability Zones?"
+    a: "Yes, in a Multi-AZ domain without standby."
+    facts: [multi-az-four]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -138,6 +166,11 @@ Amazon OpenSearch Service manages search and analytics clusters for workloads su
 4. Use Index State Management (ISM) policies to automate index lifecycle actions, such as deleting indexes after a set age.
 
 ### Exam cues
+
+- If the question says use Cognito to authenticate OpenSearch Dashboards users, think a user pool, identity pool and IAM role, because the integration needs all three.
+- If the question says federate OpenSearch Dashboards with AD FS, think direct SAML authentication, because AD FS is a supported identity provider.
+- If the question says preserve an OpenSearch master quorum after one failure, think three dedicated master nodes, because two cannot retain quorum after a failure.
+- If the question says distribute four OpenSearch data nodes across two Availability Zones, think Multi-AZ without standby, because that configuration supports it.
 
 - If the question says visualize OpenSearch logs in Managed Grafana, think an OpenSearch data source, because Grafana queries the configured data source.
 - If the question says automatically delete old OpenSearch indexes after a retention period, think an Index State Management (ISM) policy, because ISM automates age-based index deletion.

@@ -82,6 +82,9 @@ facts:
   - id: logs-edge-result-type
     text: "CloudFront x-edge-result-type response classifications include Hit, Miss, RefreshHit, Error, Redirect, LimitExceeded, CapacityExceeded and LambdaExecutionError."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
+  - id: invalidation-status
+    text: "A CloudFront invalidation can remain in progress after submission; its status becomes Completed when the batch finishes."
+    source: https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_Invalidation.html
 cards:
   - id: cloudfront-004
     q: How long does CloudFront cache an object with neither Cache-Control nor Expires in the origin response?
@@ -151,6 +154,10 @@ cards:
     q: "An operations team needs CloudFront request logs within seconds to troubleshoot a live caching issue rather than waiting for standard log delivery. Which CloudFront logging option fits?"
     a: "Enable CloudFront real-time logs, which deliver request records to Kinesis Data Streams within seconds, and inspect `x-edge-result-type` for values such as Hit, Miss, RefreshHit or Error."
     facts: [logs-standard-realtime, logs-edge-result-type]
+  - id: cloudfront-082
+    q: "How can a team tell when a CloudFront invalidation has finished?"
+    a: "Check the invalidation status until it is Completed."
+    facts: [invalidation-status]
 revised:
   - date: 2026-12-11
     note: "CloudFront result classifications include redirects, quota and capacity failures, and Lambda execution failures alongside cache and error results."
@@ -175,6 +182,8 @@ CloudFront expiration settings control when a stored response needs another orig
 | `stale-if-error` | Serve expired content when the origin is unreachable or returns an error between 500 and 600 |
 
 ### Exam cues
+
+- If the question says an invalidation was just submitted, think check its status, because it can take time to complete.
 
 - If the question says cache an S3 object larger than 50 GB, think range requests, because CloudFront can cache smaller parts.
 - If the question says improve CloudFront cache hits for content that changes infrequently, think a longer practical cache duration, because cached objects can serve more requests.

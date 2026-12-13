@@ -99,6 +99,9 @@ facts:
   - id: nat-instance-egress
     text: "For internet egress through a NAT instance, place it in a public subnet with a public IPv4 or Elastic IP address and an internet gateway route, then route the private subnet internet traffic to that instance."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html#nat-routing-table
+  - id: deleted-nat-blackhole
+    text: "After a NAT gateway is deleted, its routes remain in blackhole state until updated or deleted."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html
 cards:
   - id: vpc-011
     q: A VPC subnet has no explicit route-table association. Which table directs its traffic?
@@ -205,6 +208,10 @@ cards:
     q: "An Amazon VPC must use a NAT instance for private-subnet internet access. Where should the NAT instance run, and how should traffic reach it?"
     a: "Place it in a public subnet with a public IPv4 or Elastic IP address and an internet gateway route. Send private-subnet internet traffic to the NAT instance."
     facts: [nat-instance-egress]
+  - id: vpc-179
+    q: "Why does an Amazon VPC route show blackhole after its NAT gateway was deleted?"
+    a: "The route remains until it is updated or deleted."
+    facts: [deleted-nat-blackhole]
 diagrams:
   - id: vpc-direct-peering
     title: Peering needs routes on both sides
@@ -286,6 +293,7 @@ For a NAT instance, use a public subnet with a public IPv4 or Elastic IP address
 
 ### Exam cues
 
+- If the question says a route points to a deleted NAT gateway, think blackhole, because the route remains until updated or deleted.
 - If the question says connect an on-premises network as a VPC peer, think another hybrid connection, because VPC peering connects two VPCs.
 - If the question says an IPv6-only workload must reach an IPv4 destination, think NAT64, because it translates traffic to IPv4.
 - If the question says peering is active but communication fails, think routes and security controls on both sides, because acceptance alone does not configure them.

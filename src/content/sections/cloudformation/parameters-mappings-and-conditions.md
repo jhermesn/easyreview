@@ -63,6 +63,15 @@ facts:
     text: Fn::Cidr splits an address block into a requested list of smaller CIDR blocks, with count from
       1 to 256.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-cidr.html#intrinsic-function-reference-cidr-parameters
+  - id: conditional-output
+    text: "A CloudFormation condition can control whether an output is created."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html#associate-conditions-with-outputs
+  - id: parameter-no-condition
+    text: "A CloudFormation parameter definition does not support a Condition property."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html#parameters-section-structure-syntax
+  - id: windows-ami-path
+    text: "AWS publishes Windows AMI IDs as public parameters under /aws/service/ami-windows-latest."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-ami.html
 cards:
   - id: cloudformation-029
     q: How do CloudFormation parameters, pseudo parameters, and mappings differ?
@@ -132,6 +141,14 @@ cards:
     a: Use an ssm dynamic reference to the existing parameter.
     facts:
       - ssm-plaintext-reference
+  - id: cloudformation-187
+    q: "Can a CloudFormation condition be attached to a parameter or an output?"
+    a: "Attach a condition to an output. A parameter definition has no Condition property."
+    facts: [conditional-output, parameter-no-condition]
+  - id: cloudformation-188
+    q: "How can a CloudFormation stack resolve a newer public Windows AMI ID?"
+    a: "Use a Windows public AMI parameter and update the stack so CloudFormation resolves its latest value."
+    facts: [windows-ami-path, ssm-type, ssm-existing]
 ---
 Parameters, mappings, and conditions let one CloudFormation template serve different environments. Parameters are inputs, mappings are lookup tables, and conditions decide which resources or property values apply.
 
@@ -151,8 +168,11 @@ To create a Parameter Store parameter, declare an `AWS::SSM::Parameter` resource
 | One element from a list | `Fn::Select` | Uses a zero-based index; invalid indexes or selected null values fail |
 | Smaller subnet address ranges | `Fn::Cidr` | Returns smaller CIDR blocks, which describe network address ranges |
 
+The public path `/aws/service/ami-windows-latest` contains Windows AMI IDs. A stack update resolves the current value of an SSM parameter type.
+
 ### Exam cues
 
+- If the question says conditionally publish an output, think an output Condition, because parameters do not have that property.
 - If the question says one template must serve test and production, think parameters and conditions, because inputs and conditional resources avoid manual template edits.
 - If the question says a string input must match an approved pattern, think `AllowedPattern`, because the parameter constraint rejects other values.
 - If the question says current AMI IDs must work across Regions, think an SSM parameter type with an AWS public parameter key, because the stack operation resolves the value.

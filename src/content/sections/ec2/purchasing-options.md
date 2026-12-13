@@ -78,6 +78,33 @@ facts:
   - id: capacity-request-failure
     text: An EC2 Capacity Reservation request can fail if sufficient capacity is unavailable.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-create.html
+  - id: cr-immediate
+    text: "An immediate Capacity Reservation has no term commitment and can be canceled at any time."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+  - id: cr-placement
+    text: "Capacity Reservations support cluster and Precision Time placement groups."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cr-cpg.html#cr-pg-supported-strategies
+  - id: cr-host
+    text: "Capacity Reservations cannot be used with Dedicated Hosts."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+  - id: cr-sharing
+    text: "A Capacity Reservation cannot be transferred to another account, but eligible reservations can be shared."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+  - id: spot-interruption-action
+    text: "A Spot Instance interruption can terminate, stop or hibernate the instance, depending on its configured interruption behavior."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html
+  - id: host-billing
+    text: "On-Demand Dedicated Host pricing varies by instance family and Region, and the allocated host is billed regardless of the number or size of instances on it."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-billing.html
+  - id: host-payment
+    text: "Dedicated Host pricing varies with the payment option."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-billing.html
+  - id: dedicated-instance-billing
+    text: "Dedicated Instances are billed for instance usage on single-tenant hardware."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+  - id: spot-lowest-price
+    text: The Spot Fleet lowestPrice strategy chooses by price rather than capacity availability and has a high interruption risk.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-allocation-strategy.html
 cards:
   - id: ec2-036
     q: A company runs a steady workload on EC2 for the next three years but may change instance families. Which purchasing option saves the most while staying flexible?
@@ -156,6 +183,26 @@ cards:
     a: No. The request can fail if EC2 lacks sufficient capacity.
     trap: true
     facts: [capacity-request-failure]
+  - id: ec2-169
+    q: "When can an immediate EC2 Capacity Reservation be canceled?"
+    a: "At any time. It has no term commitment."
+    facts: [cr-immediate]
+  - id: ec2-170
+    q: "Can an EC2 Capacity Reservation be transferred to another account or used on a Dedicated Host?"
+    a: "It cannot be transferred or used on a Dedicated Host. Eligible reservations can be shared."
+    facts: [cr-sharing, cr-host]
+  - id: ec2-171
+    q: "Which placement groups support EC2 Capacity Reservations?"
+    a: "Cluster and Precision Time placement groups."
+    facts: [cr-placement]
+  - id: ec2-172
+    q: "What interruption behaviors can be configured for an EC2 Spot Instance?"
+    a: "Stop, hibernate or terminate."
+    facts: [spot-interruption-action]
+  - id: ec2-184
+    q: "Why can the EC2 Spot Fleet lowestPrice strategy lead to more interruptions?"
+    a: "It chooses pools by price rather than capacity availability, so interruption risk is high."
+    facts: [spot-lowest-price]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -182,6 +229,11 @@ Amazon EC2 charges the same instance in different ways depending on how much you
 
 ### Exam cues
 
+- If the question says lowestPrice for Spot Fleet, think higher interruption risk, because the strategy does not consider capacity availability.
+- If the question compares Dedicated Host and Dedicated Instance costs, think per host versus per instance, because the active host is billed regardless of its instance count.
+- If the question says a Spot Instance is interrupted, think the configured stop, hibernate or terminate behavior, because Spot can use any of these actions.
+- If the question says share reserved EC2 capacity across accounts, think sharing rather than transfer, because ownership stays with the original account.
+- If the question says reserve capacity in a placement group, think cluster or Precision Time, because Dedicated Hosts cannot use Capacity Reservations.
 - If the question says an immediate Capacity Reservation is guaranteed to succeed, think no, because the requested capacity might be unavailable.
 - If the question says buy a new Scheduled Instance, think unavailable, because EC2 no longer sells Scheduled Instances.
 - If the question says steady usage for one or three years, think Savings Plans or Reserved Instances.

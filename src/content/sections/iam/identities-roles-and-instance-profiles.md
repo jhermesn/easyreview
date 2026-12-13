@@ -74,6 +74,18 @@ facts:
   - id: profile-remove-delay
     text: Removing a role from an instance profile can take up to an hour to apply, so AWS recommends replacing the instance's profile to change its permissions.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html#instance-profiles-manage-console
+  - id: sqs-queue-actions
+    text: "IAM policies can grant SQS SendMessage, ReceiveMessage and DeleteMessage on specified queue resources."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-api-permissions-reference.html
+  - id: get-role-policy
+    text: "IAM GetRole retrieves role information; GetRolePolicy retrieves an inline policy embedded in a role."
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html
+  - id: role-arn-pattern
+    text: "An IAM role ARN identifies its account and a wildcard in its resource portion can match multiple roles."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html
+  - id: autoscaling-role-delete
+    text: "Delete all dependent Auto Scaling groups before deleting their service-linked role."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-service-linked-role.html
 cards:
   - id: iam-011
     q: Does an IAM role trust policy grant the resulting session permission to read application data?
@@ -215,6 +227,8 @@ IAM identities determine who makes a request. A role supplies permissions throug
 
 ### Exam cues
 
+- If the question says grant an application SQS access, think SendMessage, ReceiveMessage and DeleteMessage on the required queue ARNs. Role ARNs include the account ID and can use a resource wildcard.
+- If the question says inspect an IAM role, think GetRole for role details and GetRolePolicy for its inline policy. Delete dependent Auto Scaling groups before deleting their service-linked role.
 - If the question says EC2 needs AWS access without embedded keys, think role plus instance profile, because the application can retrieve refreshed temporary credentials.
 - If the question says role assumption succeeds but a read fails, think role permissions policy, because trust only authorizes assumption.
 - If the question says AWS CLI on EC2 ignores the attached instance role, think shared credentials or environment variables, because CLI credential precedence checks them before instance metadata.

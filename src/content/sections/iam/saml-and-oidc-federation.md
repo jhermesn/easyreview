@@ -46,6 +46,9 @@ facts:
   - id: saml-duration
     text: "AssumeRoleWithSAML defaults to a one-hour session; a requested duration starts at 15 minutes and is bounded by the role maximum and the assertion session limit."
     source: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html#API_AssumeRoleWithSAML_RequestParameters
+  - id: federated-prefix
+    text: "An S3 policy can use aws:userid to scope federated access to a session-specific home prefix."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_federated-home-directory-console.html
 cards:
   - id: iam-134
     q: "How can Microsoft Active Directory Federation Services provide federated AWS access?"
@@ -152,6 +155,7 @@ Federation lets an identity provider, the system that authenticates a person or 
 
 ### Exam cues
 
+- If the question says a federated session needs its own S3 home prefix, think the aws:userid policy variable, because it scopes the resource path to that session identity.
 - If the question says federate an Active Directory Federation Services sign-in to AWS, think SAML federation, because AD FS can act as the identity provider.
 - If the question says external CI needs access without stored AWS keys, think OIDC role federation, because its token can be exchanged for temporary credentials.
 - If the question says workforce authentication already produces SAML assertions, think SAML role federation, because AWS can use that identity evidence without a separate IAM user for each person.

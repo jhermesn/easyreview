@@ -56,6 +56,27 @@ facts:
   - id: snapshot-archive
     text: "EBS Snapshots Archive costs up to 75 percent less for snapshots kept 90 days or longer and rarely accessed; an archived snapshot must be restored to the standard tier before it can be used."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html#snapshot-archive
+  - id: volume-error
+    text: "An EBS volume in the error state has suffered underlying hardware failure and its data is unrecoverable."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-describing-volumes.html
+  - id: restore-backup
+    text: "An EBS snapshot can be used to create a replacement volume."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-restoring-volume.html
+  - id: dlm-error-age
+    text: "Snapshots that expire while an age-based DLM policy is in error are retained until manually deleted."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-ami-policy.html
+  - id: snapshot-completion-event
+    text: "EBS emits a createSnapshot event when a snapshot creation operation completes, with a succeeded or failed result."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-cloud-watch-events.html
+  - id: snapshot-event-copy
+    text: "An EventBridge rule can route a completed EBS snapshot event to a Lambda function that copies it to another Region."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/using_lambda.html
+  - id: scheduled-lambda
+    text: "An EventBridge schedule can invoke a Lambda function to run custom logic."
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html
+  - id: snapshot-s3
+    text: "EBS snapshots are stored in S3 buckets that customers cannot access through the S3 console or API."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html
 cards:
   - id: ebs-004
     q: Does AWS automatically create backups for an EBS volume with no configured backup policy?
@@ -110,6 +131,26 @@ cards:
     q: "Compliance snapshots must be kept for years and are almost never restored. How can their storage cost drop?"
     a: "Move them to the EBS Snapshots Archive tier, up to 75 percent cheaper for snapshots kept 90 days or more; restore one to the standard tier before using it."
     facts: [snapshot-archive]
+  - id: ebs-088
+    q: "An EBS volume enters the error state after a hardware failure. How can the data be recovered?"
+    a: "The volume data is unrecoverable. Create a replacement volume from a suitable snapshot."
+    facts: [volume-error, restore-backup]
+  - id: ebs-089
+    q: "An age-based DLM policy entered error while EBS snapshots expired. What happens to those snapshots?"
+    a: "They remain until manually deleted, even after the policy resumes."
+    facts: [dlm-error-age]
+  - id: ebs-090
+    q: "How can an EBS snapshot be copied to another Region after its creation completes?"
+    a: "Match the successful createSnapshot event in EventBridge and invoke a Lambda function that copies the snapshot."
+    facts: [snapshot-completion-event, snapshot-event-copy]
+  - id: ebs-091
+    q: "Can an EBS snapshot be accessed through the Amazon S3 API?"
+    a: "No. EBS stores snapshots in S3 buckets that customers cannot access through the S3 API."
+    facts: [snapshot-s3]
+  - id: ebs-095
+    q: "What must a scheduled Lambda function implement to delete selected EBS snapshots?"
+    a: "The function must select and delete the snapshots. EventBridge invokes it on the schedule."
+    facts: [scheduled-lambda]
 ---
 Data Lifecycle Manager (DLM) automates EBS snapshot and EBS-backed Amazon Machine Image (AMI) management. An AMI is the machine image used to launch an EC2 instance. DLM applies a schedule and retention rules, which decide how long backups remain.
 
@@ -127,6 +168,11 @@ Data Lifecycle Manager (DLM) automates EBS snapshot and EBS-backed Amazon Machin
 
 ### Exam cues
 
+- If the question says access an EBS snapshot through the S3 API, think EBS snapshot APIs, because the underlying S3 bucket is not directly accessible.
+- If the question says an EBS volume is in error, think restore from a backup, because the volume data is unrecoverable.
+- If the question says an age-based DLM policy was in error when snapshots expired, think manual deletion, because those snapshots remain retained.
+- If the question says copy an EBS snapshot after creation, think EventBridge and Lambda, because the completion event can trigger copy logic.
+- If the question says delete selected snapshots on a schedule with Lambda, think custom selection and deletion logic, because EventBridge only invokes the function.
 - If the question says tagged EBS volumes need scheduled snapshots, cleanup and regional copies, think DLM, because its policy covers that lifecycle.
 - If the question says one backup plan spans storage and databases, think AWS Backup, because it supports multiple services.
 

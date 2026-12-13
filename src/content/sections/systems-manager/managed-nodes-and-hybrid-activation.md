@@ -116,6 +116,15 @@ facts:
   - id: run-command-history
     text: The Run Command console shows only the start of a command's output; to keep all of it, send the output to an Amazon S3 bucket or to CloudWatch Logs.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-rc-setting-up-cwlogs.html#sysman-rc-setting-up-cwlogs
+  - id: dhmc-org-quick-setup
+    text: "Quick Setup can activate Default Host Management Configuration across accounts and Regions in an AWS organization."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/quick-setup-default-host-management-configuration.html
+  - id: vss-ec2-endpoint
+    text: "Private Systems Manager VSS-enabled snapshot operations need an EC2 endpoint to enumerate attached EBS volumes."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html#create-vpc-endpoints
+  - id: message-fallback
+    text: "In Regions launched before 2024, SSM Agent can fall back to ec2messages when ssmmessages permissions are removed."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-setting-up-messageAPIs.html#message-services
 diagrams:
   - id: ssm-node-connectivity
     title: Agent connections originate on the managed node
@@ -241,6 +250,14 @@ cards:
     q: "The AWS Systems Manager Run Command console shows only the start of a long command output. How can a team keep the full output?"
     a: "Send the command output to an Amazon S3 bucket or to Amazon CloudWatch Logs. The console keeps only the beginning of the output."
     facts: [run-command-history]
+  - id: systems-manager-142
+    q: "How can an organization enable Systems Manager Default Host Management Configuration across accounts and Regions?"
+    a: "Use Quick Setup to configure the organization."
+    facts: [dhmc-org-quick-setup]
+  - id: systems-manager-143
+    q: "A private Systems Manager managed node creates VSS-enabled EBS snapshots. Which additional service endpoint does it need?"
+    a: "An EC2 endpoint to enumerate attached EBS volumes."
+    facts: [vss-ec2-endpoint]
 revised:
   - date: 2026-12-03
     note: The Config rule checks running instances for a stopped or terminated SSM Agent and can flag service-managed appliances that customers cannot remediate.
@@ -268,6 +285,9 @@ A restrictive S3 endpoint policy must allow the AWS managed buckets used by SSM 
 
 ### Exam cues
 
+- If the question says enable DHMC across organization accounts and Regions, think Quick Setup, because it can configure the organization centrally.
+- If the question says a private VSS snapshot operation cannot enumerate EBS volumes, think the EC2 endpoint, because that operation calls EC2.
+- If the question says an older Region needs a messaging fallback, think `ec2messages`, because SSM Agent can switch to it when `ssmmessages` permissions are removed.
 - If the question says an EC2 fleet needs node permissions without per-instance profiles, think DHMC, because it supplies permissions within the enabled account and Region.
 - If the question says a private node is missing, think agent, IAM and endpoint checks, because the agent needs all three to connect.
 - If the question says Greengrass core devices need management, think the Greengrass SSM Agent component, because its registration flow includes the token exchange role.

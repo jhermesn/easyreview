@@ -28,6 +28,9 @@ facts:
   - id: reserved-tags
     text: "The aws: tag prefix is reserved, and those tags do not count toward the resource tag limit."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-resource-tags.html#aws-properties-resource-tags
+  - id: resource-tags
+    text: "A supported CloudFormation resource type can use its Tags property to assign tags to the resource."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-resource-tags.html
 cards:
   - id: cloudformation-059
     q: A team changes a CloudFormation stack cost-center tag. Does it need a manual retagging script,
@@ -60,6 +63,10 @@ cards:
     facts:
       - tag-purpose
       - tag-update
+  - id: cloudformation-193
+    q: "How does a CloudFormation template assign tags to a supported resource?"
+    a: "Set the resource type Tags property."
+    facts: [resource-tags]
 ---
 CloudFormation stack tags apply shared key-value labels to a stack and resources that support propagation. They help organize resources and track costs without maintaining a separate retagging script.
 
@@ -71,6 +78,7 @@ CloudFormation stack tags apply shared key-value labels to a stack and resources
 
 ### Exam cues
 
+- If the question says tag one supported resource, think its Tags property, because resource-level tags apply to that resource.
 - If the question says a cost-center label changes across a stack, think a stack-level tag update, because CloudFormation retags resources that support propagation.
 - If the question says EBS volumes created through block device mappings lack the stack tags, think a propagation exception, because those volumes do not receive stack-level tags.
 

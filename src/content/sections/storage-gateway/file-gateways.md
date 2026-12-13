@@ -40,6 +40,12 @@ facts:
   - id: cache-eviction
     text: "S3 File Gateway evicts cached data using a least recently used algorithm."
     source: https://docs.aws.amazon.com/filegateway/latest/files3/decide-local-disks-and-sizes.html
+  - id: glacier-restore
+    text: "An S3 File Gateway client can read an object in S3 Glacier Flexible Retrieval after the object is restored."
+    source: https://docs.aws.amazon.com/filegateway/latest/files3/troubleshooting-file-gateway-issues.html
+  - id: empty-cache-replacement
+    text: "An S3 File Gateway replacement can use an empty cache after pending writes are uploaded."
+    source: https://docs.aws.amazon.com/filegateway/latest/files3/migrate-data.html
 cards:
   - id: storage-gateway-004
     q: An on-premises application must keep using SMB while AWS applications read its files as S3
@@ -75,6 +81,15 @@ cards:
     q: "Does the size of an S3 File Gateway cache guarantee that files stay cached for a fixed time?"
     a: "No. The gateway evicts cached data using a least recently used algorithm."
     facts: [cache-eviction]
+  - id: storage-gateway-031
+    q: "How can an S3 File Gateway client read an object moved to S3 Glacier Flexible Retrieval?"
+    a: "Restore the object first, then read it through the file share."
+    facts: [glacier-restore]
+  - id: storage-gateway-035
+    q: "How can an S3 File Gateway be replaced with a fresh cache?"
+    a: "Stop writes, wait for pending uploads, and set up a replacement with an empty cache."
+    facts: [empty-cache-replacement]
+
 diagrams:
   - id: storage-file-upload
     title: Files become asynchronously uploaded S3 objects
@@ -137,6 +152,10 @@ S3 File Gateway lets existing applications use shared files while storing their 
 4. For an SMB share, join the gateway to the domain to authenticate users with Microsoft Active Directory, or use guest access.
 
 ### Exam cues
+
+- If the question says replace an S3 File Gateway with an empty cache, think upload pending writes first, because the replacement downloads cached data from AWS.
+
+- If the question says a file share cannot read an archived object, think restore the object, because Glacier Flexible Retrieval objects require restoration.
 
 - If the question says install software inside a Storage Gateway appliance, think the managed update mechanism, because other changes can cause malfunction.
 - If the question says cache size guarantees a fixed retention period, think least recently used eviction, because cached data can be removed as the workload changes.

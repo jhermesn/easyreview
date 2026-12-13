@@ -42,6 +42,9 @@ facts:
   - id: principal-org-id
     text: A role trust policy can use the aws:PrincipalOrgID condition key to restrict assumption to principals from a specified AWS Organization.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalorgid
+  - id: s3-principal-org
+    text: "An S3 bucket policy can use Principal * with aws:PrincipalOrgID to restrict the grant to principals in a specified organization."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalorgid
 cards:
   - id: iam-008
     q: An IAM role in account A reads an S3 object in account B using its original credentials. Which policies
@@ -179,6 +182,7 @@ Cross-account access lets an identity in one AWS account use resources in anothe
 
 ### Exam cues
 
+- If the question says grant S3 bucket access to an organization, think Principal * with aws:PrincipalOrgID, because the condition restricts the grant to that organization.
 - If the question says cross-account role assumption fails, think caller permission and target trust, because both must authorize the assumption request.
 - If the question says copy across S3 accounts while retaining original access, think bucket policy for the original principal, because a resource grant does not switch identities.
 - If the question says the service has no resource policy, think cross-account role, because its permissions can authorize the work in the target account.

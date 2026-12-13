@@ -51,6 +51,18 @@ facts:
   - id: mfa-scope
     text: "Enabling MFA for the AWS account root user does not enable MFA for IAM users, whose credentials have separate MFA settings."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
+  - id: individual-identities
+    text: "Give people individual identities and avoid sharing credentials."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02-bp02.html
+  - id: root-no-access-keys
+    text: "AWS recommends not creating access keys for the account root user."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html
+  - id: account-alias-unique
+    text: "An AWS account alias is unique within its partition and belongs to one account."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/console-account-alias.html
+  - id: general-signin
+    text: "IAM users can enter their account ID or alias at the general AWS console sign-in endpoint."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_sign-in.html
 cards:
   - id: iam-127
     q: "Does enabling MFA for the AWS account root user also enable it for IAM users?"
@@ -103,6 +115,10 @@ cards:
     a: Deactivate the access key. An inactive key can't be used in API calls, and unlike a deleted key it can be activated again if the investigation needs it.
     facts: [deactivate-exposed-key]
 
+  - id: iam-174
+    q: "How should a team give people access to AWS without sharing credentials?"
+    a: "Give each person an individual identity and separate credentials."
+    facts: [individual-identities]
 revised:
   - date: 2026-11-23
     note: The MFA card now tests device registration and sign-in limits.
@@ -133,6 +149,8 @@ Credentials prove who is calling AWS. People sign in to the console with passwor
 
 ### Exam cues
 
+- If the question says people share AWS credentials, think individual identities, because each person needs separate access. Avoid root access keys.
+- If the question says IAM user sign-in, think account ID or alias at the general console endpoint. An alias is unique within its partition.
 - If the question says require a second factor at sign-in, think MFA.
 - If the question says password length and rotation rules, think account password policy.
 - If the question says store and rotate database credentials, think AWS Secrets Manager.

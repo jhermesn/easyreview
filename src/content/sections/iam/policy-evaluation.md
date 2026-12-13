@@ -94,6 +94,27 @@ facts:
   - id: s3-putobject
     text: "The s3:PutObject permission is required to add an object to an S3 bucket."
     source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
+  - id: bucket-owner-root-policy
+    text: "An S3 bucket policy cannot prevent the bucket owner account root principal from getting, changing or deleting that bucket policy."
+    source: https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-policy.html
+  - id: bucket-owner-policy-limits
+    text: "VPC endpoint policies and AWS Organizations policies can restrict the bucket owner root principal from managing an S3 bucket policy."
+    source: https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-policy.html
+  - id: condition-and
+    text: "Multiple condition operators in one IAM policy condition must all match."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-logic-multiple-context-keys-or-values.html
+  - id: source-vpc
+    text: "The aws:SourceVpc key identifies the VPC attached to the endpoint used for a request and is present only for requests through a VPC endpoint."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpc
+  - id: date-exclusive
+    text: "IAM DateGreaterThan and DateLessThan exclude their exact boundary timestamps."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Date
+  - id: inline-expiration
+    text: "An IAM inline policy has no automatic expiration; use a date condition to limit when it grants access."
+    source: https://docs.aws.amazon.com/nova/latest/userguide/getting-started-api.html
+  - id: s3-get-list
+    text: "IAM action patterns s3:Get* and s3:List* do not match s3:DeleteObject or s3:PutBucketPolicy."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html
 cards:
   - id: iam-137
     q: "What Resource value is used for an IAM action that cannot be scoped to a specific resource?"
@@ -201,6 +222,14 @@ cards:
     q: "Which IAM permission is required to add an object to an Amazon S3 bucket?"
     a: "s3:PutObject."
     facts: [s3-putobject]
+  - id: iam-175
+    q: "An S3 bucket policy explicitly denies its owner root principal permission to change the policy. Can the owner recover it?"
+    a: "The bucket owner root principal can change or delete the policy, unless an applicable VPC endpoint or Organizations policy blocks the operation."
+    facts: [bucket-owner-root-policy, bucket-owner-policy-limits]
+  - id: iam-176
+    q: "Do IAM DateGreaterThan and DateLessThan conditions match their exact boundary times?"
+    a: "No. Both exclude the boundary; the Equals variants include it."
+    facts: [date-exclusive]
 ---
 
 IAM policy evaluation decides whether a request has permission to perform an action on a resource. A principal is the identity making the request. Start with the request's action, resource and context, then find every policy that applies.
@@ -231,6 +260,9 @@ For resource matching, use the service's ARN format:
 
 ### Exam cues
 
+- If the question says an S3 bucket policy locks out the owner root principal, think root policy recovery, because the root principal can manage the bucket policy unless an Organizations or VPC endpoint policy blocks it.
+- If the question says multiple IAM condition operators, think logical AND. DateGreaterThan and DateLessThan exclude their exact boundaries; aws:SourceVpc applies to requests through a VPC endpoint.
+- If the question says temporary inline policy access, think a date condition or removing the policy, because inline policies do not expire on their own. Get and List action patterns do not grant S3 delete or policy changes.
 - If the question says an IAM action cannot be scoped to a resource ARN, think Resource wildcard, because the action applies to all resources in the service.
 - If the question says identify an IAM policy statement, think Sid, because it labels the statement rather than the resource.
 - If the question says several identities need the same policy, think customer managed policy, because it is reusable and an edit applies to every attached identity. Inline policies belong to one identity and are deleted with it.

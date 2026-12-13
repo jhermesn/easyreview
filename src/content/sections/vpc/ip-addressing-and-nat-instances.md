@@ -87,6 +87,18 @@ facts:
   - id: dhcp-amazon-dns
     text: "Set the DHCP option set's domain name servers to AmazonProvidedDNS when VPC instances should use the Amazon-provided DNS resolver."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html#CreatingaDHCPOptionSet
+  - id: subnet-cidr-advertisement
+    text: "AWS does not advertise subnet IPv4 address ranges to the internet, including ranges outside private IPv4 space."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html
+  - id: vpc-ipv4-required
+    text: "Every VPC requires an IPv4 address range, even when a subnet is IPv6-only."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html
+  - id: ipv6-after-launch
+    text: "After IPv6 CIDRs are associated with a VPC and subnet, an IPv6 address from the subnet can be assigned to an existing compatible EC2 instance."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/working-with-ipv6-addresses.html
+  - id: ipv6-subnet-prefix
+    text: "An IPv6 subnet prefix can range from /44 to /64 in four-bit increments and must fit within an associated VPC IPv6 CIDR."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html
 cards:
   - id: vpc-036
     q: "How many usable IPv4 addresses does a standard Amazon VPC /24 subnet have?"
@@ -202,6 +214,22 @@ cards:
     q: "An Amazon VPC NAT gateway reaches its connection capacity for one destination IP address, port, and protocol. Which address change increases capacity for that destination?"
     a: "Add gateway IP addresses. Each address contributes about 55,000 concurrent connections to that destination combination."
     facts: [regional-nat-ips]
+  - id: vpc-169
+    q: "Does AWS advertise a subnet IPv4 CIDR to the internet if it uses publicly routable addresses?"
+    a: "No. AWS does not advertise subnet IPv4 address ranges to the internet."
+    facts: [subnet-cidr-advertisement]
+  - id: vpc-170
+    q: "Does an Amazon VPC with IPv6-only subnets still require an IPv4 CIDR?"
+    a: "Yes. A VPC must have an IPv4 address range."
+    facts: [vpc-ipv4-required]
+  - id: vpc-172
+    q: "Can an existing Amazon EC2 instance receive an IPv6 address after its VPC and subnet get IPv6 CIDRs?"
+    a: "Yes, assign an address from the subnet IPv6 range to the compatible instance."
+    facts: [ipv6-after-launch]
+  - id: vpc-178
+    q: "What IPv6 subnet prefix lengths can Amazon VPC use?"
+    a: "From /44 through /64 in four-bit increments, within an associated VPC IPv6 CIDR."
+    facts: [ipv6-subnet-prefix]
 revised:
   - date: 2026-11-23
     note: The regional NAT card now tests private connectivity support.
@@ -242,6 +270,10 @@ Default VPCs can be extended with additional CIDRs and subnets.
 
 ### Exam cues
 
+- If the question says choose an IPv6 subnet size, think /44 through /64 in four-bit increments, because the subnet range must fit an associated VPC IPv6 CIDR.
+- If the question says add IPv6 to an existing instance, think assign an address after associating VPC and subnet IPv6 CIDRs, because the address comes from the subnet range.
+- If the question says a VPC contains IPv6-only subnets, think the VPC still needs IPv4, because a VPC requires an IPv4 range.
+- If the question says a subnet uses publicly routable IPv4 space, think no subnet CIDR advertisement, because AWS does not advertise subnet ranges to the internet.
 - If the question says count usable IPv4 addresses in a standard subnet, subtract five, because AWS reserves them; IPv4 BYOIP is an exception.
 - If the question says least operational overhead for outbound internet from private subnets across AZs, think a regional NAT gateway (older answers: a NAT gateway per AZ).
 - If the question says NAT with security groups, port forwarding or a bastion on the same box, think NAT instance.

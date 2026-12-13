@@ -27,6 +27,15 @@ facts:
   - id: stackset-drift
     text: "Drift detection on a StackSet checks whether the resources of its stack instances were changed outside CloudFormation."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-drift.html
+  - id: retain-instance
+    text: "Retaining stacks when removing StackSet instances leaves the stacks and their resources in the target accounts, outside StackSet management."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-delete.html
+  - id: trusted-access
+    text: "Service-managed StackSets require trusted access with AWS Organizations."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-prereqs-service-managed.html
+  - id: management-excluded
+    text: "Service-managed StackSets do not deploy stack instances to the Organizations management account."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.html
 cards:
   - id: cloudformation-170
     q: An organization wants CloudFormation StackSets to deploy baseline resources to existing and future member accounts in specific OUs without manually managing cross-account IAM roles. Which permission model should it choose?
@@ -54,6 +63,14 @@ cards:
     q: "A company provisions resources in many accounts with CloudFormation StackSets and wants to find manual changes to those resources with the least effort. What should a CloudOps engineer run?"
     a: "Drift detection on the StackSet. It reports stack instances whose resources differ from the template."
     facts: [stackset-drift]
+  - id: cloudformation-189
+    q: "What remains after CloudFormation removes a StackSet instance with Retain stacks enabled?"
+    a: "The stack and its resources remain in the target account, outside StackSet management."
+    facts: [retain-instance]
+  - id: cloudformation-190
+    q: "What does a service-managed CloudFormation StackSet require, and does it deploy to the management account?"
+    a: "Organizations trusted access is required. The management account is excluded."
+    facts: [trusted-access, management-excluded]
 revised:
   - date: 2026-12-13
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -74,8 +91,11 @@ CloudFormation StackSets extend single-account templates to multi-account, multi
 | Targets | Specific AWS account IDs | Organization or OUs |
 | Automatic OU deployment | Not available | Supported for new and removed accounts |
 
+Service-managed StackSets require Organizations trusted access and exclude the management account.
+
 ### Exam cues
 
+- If the question says detach a StackSet instance and keep its stack, think Retain stacks, because the stack remains manageable in its target account.
 - If the question says find manual changes to resources a StackSet deployed, think StackSet drift detection, because it compares each stack instance with its template.
 - If the question says deploy the same CloudFormation template automatically whenever a new account joins an OU, think service-managed StackSets with automatic deployment, because AWS Organizations handles role creation and new account enrollment.
 - If the question says limit how many accounts or Regions update at once or stop rollout after N failures, think maximum concurrent accounts, Region order, and failure tolerance, because those StackSet options control rollout blast radius.

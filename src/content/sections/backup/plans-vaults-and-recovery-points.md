@@ -68,6 +68,12 @@ facts:
   - id: s3-restore-overwrite
     text: AWS Backup skips existing S3 objects during restore rather than replacing them.
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-s3.html#s3-restore-considerations
+  - id: ec2-no-reboot
+    text: "AWS Backup does not restart EC2 instances during backups."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/working-with-supported-services.html
+  - id: organization-policies
+    text: "AWS Organizations backup policies centrally create backup plans in accounts throughout an organization."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/manage-cross-account.html#cross-account-management-overview
 cards:
   - id: backup-002
     q: What does an AWS Backup plan define, and how are resources selected?
@@ -116,6 +122,14 @@ cards:
     q: AWS Backup must recover selected S3 objects without replacing current objects. What restore options fit?
     a: Use item-level restore into a versioned source, existing, or new bucket. Existing objects are skipped.
     facts: [s3-restore-selection, s3-restore-versioning, s3-restore-overwrite]
+  - id: backup-039
+    q: "How does AWS Backup protect a running EC2 instance without interrupting it for a reboot?"
+    a: "AWS Backup takes the backup without rebooting the instance."
+    facts: [ec2-no-reboot]
+  - id: backup-040
+    q: "How can an organization centrally define AWS Backup plans for multiple accounts?"
+    a: "Use AWS Organizations backup policies to create plans in member accounts."
+    facts: [organization-policies]
 ---
 
 AWS Backup schedules and retains backups for assigned AWS resources. A plan is the timetable, a vault is the storage container, and a recovery point is the saved backup you can restore.
@@ -135,6 +149,9 @@ AWS Backup schedules and retains backups for assigned AWS resources. A plan is t
 | Copy action | Additional backup in a destination vault |
 
 ### Exam cues
+
+- If the question says back up a running EC2 instance without a reboot, think AWS Backup, because it does not restart the instance.
+- If the question says centrally manage backup plans across accounts, think AWS Organizations backup policies, because they create plans in affected accounts.
 
 - If the question says S3 recovery to a chosen time, think Versioning plus continuous AWS Backup, because S3 protection requires Versioning. Use periodic snapshots for longer retention.
 - If the question says recover selected S3 data, think item-level restore, because AWS Backup supports a subset of a bucket. Choose a versioned destination; existing objects are skipped.

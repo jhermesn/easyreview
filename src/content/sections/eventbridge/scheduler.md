@@ -60,7 +60,14 @@ facts:
   - id: metric-query
     text: The CloudWatch GetMetricData API retrieves metric data programmatically.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-classic-getdata.html
+  - id: legacy-rate
+    text: EventBridge scheduled rules support rate expressions for recurring invocations with a minimum interval of one minute.
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-rule-schedule.html
 cards:
+  - id: eventbridge-058
+    q: What is the shortest recurring rate supported by an Amazon EventBridge scheduled rule?
+    a: One minute. Scheduled rules are a legacy feature.
+    facts: [legacy-rate, legacy-rules]
   - id: eventbridge-037
     q: Does disabling the EventBridge Scheduler flexible time window guarantee invocation at an exact second?
     a: No. Scheduler still invokes with 60-second precision.
@@ -139,6 +146,7 @@ Legacy scheduled rules use the default event bus, UTC, and at least one-minute p
 
 ### Exam cues
 
+- If the question says run an existing EventBridge scheduled rule every minute, think a rate expression, because one minute is its minimum interval.
 - If the question says evaluate a metric threshold, think a CloudWatch alarm, because a scheduled rule invokes its target on a schedule and does not evaluate the threshold itself.
 
 - If the question says run once in a named time zone, think Scheduler with `at`, because one-time scheduling and time zones are supported.

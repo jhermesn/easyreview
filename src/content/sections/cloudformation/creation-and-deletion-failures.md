@@ -68,6 +68,12 @@ facts:
   - id: stopped-instance-addresses
     text: Private IP addresses assigned to stopped EC2 instances remain unavailable for new requests.
     source: https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html
+  - id: create-onfailure
+    text: "CreateStack OnFailure accepts DO_NOTHING, ROLLBACK and DELETE; the default is ROLLBACK, except failed StackSet stack instance creation uses DELETE."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateStack.html#API_CreateStack_RequestParameters
+  - id: do-nothing
+    text: "DO_NOTHING disables rollback after stack creation fails, leaving provisioned resources in place."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html
 cards:
   - id: cloudformation-041
     q: A CloudFormation stack reaches ROLLBACK_COMPLETE after its first creation failed. How can the
@@ -138,6 +144,10 @@ cards:
     q: A CloudFormation stack fails while creating a subnet-attached resource with an insufficient free addresses error. What caused the failure?
     a: The subnet lacks enough unused private IP addresses for the request. Check available addresses with EC2 DescribeSubnets; stopping instances does not release their addresses.
     facts: [subnet-free-addresses, check-subnet-addresses, stopped-instance-addresses]
+  - id: cloudformation-184
+    q: "Which CloudFormation CreateStack OnFailure value leaves successfully created resources in place after failure?"
+    a: "DO_NOTHING. The usual default is ROLLBACK; DELETE removes the stack."
+    facts: [create-onfailure, do-nothing]
 revised:
   - date: 2026-12-11
     note: "An insufficient subnet address error means the request needs more unused addresses than are available; stopped instances keep their addresses."
@@ -161,6 +171,7 @@ CloudFormation events explain which resource operation failed and why. Recovery 
 
 ### Exam cues
 
+- If the question says keep resources after a failed CreateStack operation, think OnFailure DO_NOTHING, because rollback is disabled. StackSet stack instance creation uses DELETE on failure.
 - If the question says a non-empty S3 bucket blocks stack deletion, think empty and retry or retain the bucket, because the bucket contents prevent deletion.
 - If the question says a failed initial deployment must be inspected and resumed, think preserve successfully provisioned resources, because automatic rollback would remove the successful creations.
 - If the question says `ROLLBACK_COMPLETE` after the first create, think delete and recreate, because that state allows only deletion.

@@ -21,6 +21,15 @@ facts:
   - id: cad-what
     text: AWS Cost Anomaly Detection uses machine learning to detect and alert on unusual spend patterns, accounting for seasonality and natural growth to reduce false positives.
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html#manage-ad
+  - id: budget-filter-tags
+    text: "AWS Budgets can filter a budget using cost allocation tags."
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create-filters.html
+  - id: budget-filter-dimensions
+    text: "AWS Budgets supports filters such as service and Region for a budget."
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create-filters.html
+  - id: budget-percent
+    text: "AWS Budgets notifications can use a percentage of the budgeted amount as the alert threshold."
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
 cards:
   - id: billing-and-cost-management-001
     q: A company wants an email before its monthly AWS spend goes over 1,000 USD. Which AWS service does this?
@@ -39,6 +48,10 @@ cards:
     q: Fixed spending limits with alerts versus unexpected spending patterns. Which AWS feature fits each?
     a: "- Fixed limits: **AWS Budgets**.\n- Unexpected patterns: **AWS Cost Anomaly Detection**."
     facts: [cad-what]
+  - id: billing-and-cost-management-063
+    q: "How can AWS Budgets alert a team about forecast costs for a tagged project?"
+    a: "Filter a cost budget by the cost allocation tag and configure a forecast notification at the desired threshold."
+    facts: [budget-filter-tags, actual-forecast, budget-percent]
 ---
 AWS Budgets tracks costs against a spending target and can alert on actual or forecasted spending.
 
@@ -49,6 +62,8 @@ AWS Budgets tracks costs against a spending target and can alert on actual or fo
 3. Send the alert by email or to an Amazon SNS topic.
 
 ### Exam cues
+
+- If the question says alert on forecast costs for a tagged project, think a filtered AWS Budgets cost budget, because a cost allocation tag can scope the budget.
 
 - If the question says alert before spending passes a limit, think AWS Budgets with a forecast alert, because it can alert before the cost accrues.
 - If the question says alert on spending already incurred, think an actual spend alert, because it tracks costs after they accrue.

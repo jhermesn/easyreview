@@ -93,6 +93,12 @@ facts:
   - id: mfa-device-enforcement
     text: "IAM Identity Center can require users without an MFA device to enroll during sign-in, require an email verification code, block sign-in, or allow sign-in without a registered device."
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-configure-mfa-device-enforcement.html
+  - id: sp-metadata
+    text: "IAM Identity Center supplies service provider SAML metadata to the external identity provider."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-connect-idp.html
+  - id: idp-metadata-certificate
+    text: "External identity provider metadata uploaded to IAM Identity Center contains a public X.509 certificate used to trust provider messages."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-connect-idp.html
 diagrams:
   - id: identity-center-account-access
     title: Sign in and access an account
@@ -175,6 +181,10 @@ cards:
     q: "IAM Identity Center users without an MFA device must enroll before entering the AWS access portal. Which MFA device enforcement choice meets this requirement?"
     a: "Require users to register an MFA device at sign-in. Allowing sign-in without registration is a separate, less restrictive policy choice."
     facts: [mfa-device-enforcement]
+  - id: iam-identity-center-018
+    q: "What SAML metadata does IAM Identity Center exchange with an external identity provider?"
+    a: "Provide the Identity Center service provider metadata to the provider and upload the provider metadata, including its public certificate, to Identity Center."
+    facts: [sp-metadata, idp-metadata-certificate]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -197,6 +207,8 @@ IAM Identity Center gives workforce users single sign-on access to assigned AWS 
 | External identity provider | In the external provider |
 
 ### Exam cues
+
+- If the question says connect an external SAML identity provider, think exchange metadata, because each side needs the other side’s configuration and Identity Center trusts the provider certificate.
 
 - If the question says an IAM Identity Center customer managed policy is missing in a target account, think create it with the specified name and path, because Identity Center does not create it.
 - If the question says revoke an active IAM Identity Center user, think deny active role sessions, remove assignments and delete portal sessions, because disabling the user alone does not end all active access.

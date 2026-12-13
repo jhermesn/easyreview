@@ -63,6 +63,15 @@ facts:
   - id: s3-public-access-controls
     text: "Security Hub CSPM controls S3.1, S3.2, S3.3, and S3.8 check account-level S3 Block Public Access settings, public read access, public write access, and bucket-level Block Public Access settings, respectively, for S3 general purpose buckets."
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-1
+  - id: org-delegated-admin
+    text: "The AWS Organizations management account can designate a delegated administrator for Security Hub CSPM."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/designate-orgs-admin-account.html
+  - id: org-auto-enable
+    text: "Organization automatic enablement turns on Security Hub CSPM for new member accounts in the current Region with the default standards."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/accounts-orgs-auto-enable.html
+  - id: org-standards
+    text: "For organization-wide nondefault standards or selected accounts, AWS recommends declarative policies."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/accounts-orgs-auto-enable.html
 cards:
   - id: security-hub-041
     q: "A security team wants to assess S3 public access and Block Public Access settings against security controls. Which AWS service can run these checks?"
@@ -114,6 +123,10 @@ cards:
     q: "Which AWS Systems Manager capability can send patch compliance findings to AWS Security Hub CSPM?"
     a: "Patch Manager can send patch compliance findings to Security Hub CSPM."
     facts: [patch-findings]
+  - id: security-hub-043
+    q: "How can an organization enable Security Hub CSPM and required standards for new accounts?"
+    a: "Designate a delegated administrator and enable CSPM automatically. Use declarative policies for nondefault standards or selected accounts."
+    facts: [org-delegated-admin, org-auto-enable, org-standards]
 diagrams:
   - id: security-hub-config-integration
     title: Config rule results imported as CSPM findings
@@ -198,8 +211,11 @@ AWS added service-linked recorder guidance in May 2026. For older scenarios or C
 
 Control findings drive the security scores across enabled controls and within each standard. CSPM uses JSON-based AWS Security Finding Format (ASFF) for findings. It does not backfill findings from before enablement. Export findings to S3 for retention beyond the active and archived finding expiration periods.
 
+The Organizations management account can designate a CSPM delegated administrator. For new accounts, automatic enablement turns on the default standards in the current Region. Use declarative policies for other standards or selected accounts.
+
 ### Exam cues
 
+- If the question says enable CSPM for new organization accounts, think organization automatic enablement, because it enables CSPM and default standards in the current Region.
 - If the question says check public access to S3 general purpose buckets, think CSPM controls S3.1, S3.2, S3.3, and S3.8, because they assess Block Public Access settings and public read or write access.
 - If the question says CSPM without Security Hub has missing control evaluations, think required Config recording, because most AWS controls need recorded resource settings.
 - If the question says collect integration findings without default standards, think `EnableDefaultStandards: false`, because CSPM can be enabled without automatically enabling those standards.

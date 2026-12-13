@@ -73,6 +73,9 @@ facts:
   - id: inventory-encryption-copy
     text: "S3 Batch Operations Copy can rewrite existing unencrypted objects as encrypted objects in the same bucket, processing the objects listed in a manifest."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-object.html
+  - id: logging-cost
+    text: "Enabling S3 server access logging and delivering logs to an S3 bucket add no delivery charge; normal storage and access transfer charges apply."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html
 cards:
   - id: s3-077
     q: An S3 team needs a weekly list of every version with encryption and replication metadata for SQL
@@ -129,6 +132,10 @@ cards:
     q: "An Amazon S3 bucket contains older unencrypted objects. How can a team select them for a batch encryption job without handling every object manually?"
     a: "Query S3 Inventory encryption metadata with Athena, use the selected objects in a manifest, and run S3 Batch Operations Copy to write encrypted copies."
     facts: [inventory-encryption-copy, inventory-metadata, inventory-query]
+  - id: s3-277
+    q: "What charges apply when S3 server access logs are delivered to an S3 bucket?"
+    a: "There is no enablement or delivery charge. Normal storage and access transfer charges apply."
+    facts: [logging-cost]
 ---
 S3 Inventory answers what objects exist and which metadata they have. Access logging and CloudTrail data events answer what requests were made; they serve different audit needs.
 
@@ -146,6 +153,8 @@ S3 Inventory answers what objects exist and which metadata they have. Access log
 | Object API activity for auditing | CloudTrail data events |
 
 ### Exam cues
+
+- If the question says estimate the cost of S3 access logs delivered to a bucket, think storage and access charges, because enablement and delivery add no charge.
 
 - If the question says an S3 audit needs a scheduled object catalog, think Inventory, because it lists objects and selected metadata.
 - If the question says an S3 audit needs object read and write calls, think CloudTrail data events, because Inventory is not a request log.

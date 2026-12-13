@@ -52,6 +52,12 @@ facts:
   - id: ssm-plaintext
     text: "CloudFormation uses the ssm dynamic reference to retrieve Parameter Store String or StringList values."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm.html#dynamic-references-ssm-pattern
+  - id: generate-secret
+    text: "AWS::SecretsManager::Secret can generate a value through GenerateSecretString."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-secretsmanager-secret.html#cfn-secretsmanager-secret-generatesecretstring
+  - id: rotation-schedule
+    text: "AWS::SecretsManager::RotationSchedule configures rotation for a secret, including a rotation Lambda function."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-secretsmanager-rotationschedule.html
 cards:
   - id: cloudformation-033
     q: Does NoEcho prevent a CloudFormation parameter from appearing in Outputs or Metadata?
@@ -111,6 +117,10 @@ cards:
     q: "A CloudFormation template needs a plaintext configuration value stored as a Systems Manager Parameter Store String. Which dynamic reference type should it use?"
     a: "Use `ssm`. The `ssm-secure` reference is for encrypted SecureString values."
     facts: [ssm-plaintext, ssm-secure]
+  - id: cloudformation-192
+    q: "Which CloudFormation resources generate and schedule rotation of a Secrets Manager secret?"
+    a: "Use GenerateSecretString on AWS::SecretsManager::Secret and AWS::SecretsManager::RotationSchedule for rotation."
+    facts: [generate-secret, rotation-schedule]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -134,6 +144,7 @@ A dynamic reference tells CloudFormation where to retrieve a value from external
 
 ### Exam cues
 
+- If the question says generate and rotate a secret in a template, think Secret with GenerateSecretString and RotationSchedule, because they configure the value and its rotation.
 - If the question says an encrypted Parameter Store password must reach a template resource, think `ssm-secure`, because the reference resolves a SecureString for supported properties.
 - If the question says an RDS cluster should manage its own password in Secrets Manager, think `ManageMasterUserPassword`, because RDS manages that credential.
 - If the question says database secret rotation lacks connection details, think `SecretTargetAttachment`, because it adds that information to the secret.

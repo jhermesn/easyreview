@@ -38,6 +38,21 @@ facts:
   - id: log-anomaly-detection
     text: "CloudWatch Logs can learn normal log patterns and flag deviations with a continuous log anomaly detector or an on-demand Logs Insights anomaly detection query."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/LogsAnomalyDetection.html
+  - id: insights-percentile
+    text: "Logs Insights QL can calculate percentiles with pct."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html#CWL_QuerySyntax-stats-functions
+  - id: insights-time-bins
+    text: "Logs Insights QL can group results into time intervals with bin for visualization."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html#CWL_Insights-Visualizing-TimeSeries
+  - id: insights-count-by-field
+    text: "Logs Insights QL stats count can group event counts by a selected field."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html#CWL_Insights-Visualizing-ByFields
+  - id: insights-log-alarm
+    text: "A CloudWatch log alarm evaluates scheduled Logs Insights query results and invokes configured actions when its threshold is breached."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-log.html
+  - id: insights-opensearch-sql
+    text: "CloudWatch Logs Insights supports OpenSearch SQL queries against CloudWatch Logs."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
 cards:
   - id: cloudwatch-014
     q: A team wants the error count in CloudWatch logs from last week. Will a newly created metric
@@ -71,6 +86,14 @@ cards:
     q: "A team needs Amazon CloudWatch to rank client IP addresses producing errors. Must it write every Contributor Insights rule from scratch?"
     a: "No. Use an AWS sample rule where suitable, or define a custom rule using the relevant log fields and filters."
     facts: [contributor-insights]
+  - id: cloudwatch-171
+    q: "How can CloudWatch Logs Insights show request latency percentiles over time?"
+    a: "Use stats with pct and bin to calculate percentiles in time intervals, then visualize the results."
+    facts: [insights-percentile, insights-time-bins]
+  - id: cloudwatch-172
+    q: "How can a CloudWatch alarm act on a Logs Insights query without a metric filter?"
+    a: "Create a log alarm. It evaluates a scheduled query and runs configured actions when its threshold is breached."
+    facts: [insights-log-alarm]
 ---
 CloudWatch Logs Insights searches stored log events to answer questions about past behavior. Use it when the evidence is already in the logs and a newly created metric filter would start too late.
 
@@ -87,6 +110,9 @@ CloudWatch Logs Insights searches stored log events to answer questions about pa
 
 ### Exam cues
 
+- If the question says count log events by a field or plot a percentile over time, think stats with count or pct and bin, because Logs Insights groups the results.
+- If the question says alert on scheduled log query results, think a CloudWatch log alarm, because it evaluates those results and runs configured actions.
+- If the question says query CloudWatch Logs using SQL, think OpenSearch SQL in Logs Insights, because it is a supported query language.
 - If the question says identify the IP addresses generating the most errors, think Contributor Insights, because its rules rank contributors from structured logs.
 - If the question says count errors already logged last week, think Logs Insights, because it queries stored events.
 - If the question says investigate request details and aggregate failures, think query filtering and statistics, because they operate on the selected log records.

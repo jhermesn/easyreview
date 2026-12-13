@@ -104,6 +104,54 @@ facts:
   - id: transaction-queue
     text: Transaction-intensive EBS workloads can keep latency down while maintaining high IOPS with a low queue length and enough available IOPS.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html
+  - id: st1-workload
+    text: "Throughput Optimized HDD (st1) suits frequently accessed, large sequential workloads."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html
+  - id: resize-filesystem
+    text: "After enlarging an EBS volume, extend its partition if present and its file system to use the extra capacity."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html
+  - id: elastic-attached
+    text: "Elastic Volumes can modify supported attached volumes without detaching them."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html
+  - id: windows-resize
+    text: "On Windows, rescan disks and extend the volume with Disk Management or use PowerShell after enlarging an EBS volume."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html
+  - id: windows-space
+    text: "Windows Disk Management requires unallocated space immediately to the right of the volume to extend it."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html
+  - id: windows-mbr
+    text: "A Windows volume using MBR partitioning cannot exceed 2 TB."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html
+  - id: windows-nvme
+    text: "After enlarging an NVMe EBS volume on Windows without the AWS NVMe driver, reboot for Windows to see the new size."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html
+  - id: raid1-write
+    text: "AWS advises against RAID 1 with EBS because mirrored writes consume more EC2 to EBS bandwidth without improving write performance."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html#raid-config
+  - id: raid0-redundancy
+    text: "RAID 0 stripes EBS volumes without mirroring their data."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html#raid-config
+  - id: auto-enable-io
+    text: "Auto-enabled I/O restores access to an impaired EBS volume even when its data may be inconsistent."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/volumeIO.html
+  - id: detached-cost
+    text: "A detached EBS volume can continue to incur charges while it exists."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
+  - id: ebs-metric-period
+    text: "EBS sends attached volume metrics to CloudWatch every minute except VolumeConsumedBytes, which is sent hourly."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/using_cloudwatch_ebs.html
+  - id: separate-data
+    text: "AWS recommends separate EBS volumes for the operating system and data, with the data volume set to persist after termination."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-best-practices.html
+  - id: boot-piops
+    text: "Provisioned IOPS SSD volumes support boot use when the volume configuration supports it."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+  - id: device-name-availability
+    text: "Check that an EC2 device name is available before attaching an EBS volume."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/device_naming.html
+  - id: force-detach-risk
+    text: "Force detachment is a last resort for a stuck EBS volume and requires a file system check and repair."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
 cards:
   - id: ebs-061
     q: What EBS volume type can suit a small, infrequently accessed dataset when performance is not a priority?
@@ -177,6 +225,50 @@ cards:
     q: "What is the maximum throughput of an Amazon EBS Throughput Optimized HDD (st1) volume, and what limits a small one?"
     a: "500 MiB/s. A small st1 volume has a low baseline (40 MiB/s per TiB) and bursts on throughput credits."
     facts: [hdd-throughput]
+  - id: ebs-079
+    q: "An EBS volume was enlarged but the instance still sees the old file system size. What should the operator do?"
+    a: "Extend the partition if present, then extend the file system inside the operating system."
+    facts: [resize-filesystem]
+  - id: ebs-080
+    q: "Can Elastic Volumes modify an attached EBS volume without detaching it?"
+    a: "Yes, when the instance supports Elastic Volumes."
+    facts: [elastic-attached]
+  - id: ebs-081
+    q: "Windows cannot extend an enlarged EBS volume in Disk Management. What should the operator check?"
+    a: "Rescan disks, check for adjacent unallocated space on the right, and check the partition style. MBR volumes are limited to 2 TB."
+    facts: [windows-resize, windows-space, windows-mbr]
+  - id: ebs-082
+    q: "Windows does not see the new size of an NVMe EBS volume and has no AWS NVMe driver. What is needed?"
+    a: "Reboot the instance."
+    facts: [windows-nvme]
+  - id: ebs-083
+    q: "How do RAID 0 and RAID 1 differ for EBS volumes?"
+    a: "RAID 0 stripes data without mirroring. RAID 1 mirrors writes and uses extra bandwidth without improving write performance."
+    facts: [raid0-redundancy, raid1-write]
+  - id: ebs-084
+    q: "What is the tradeoff of enabling Auto-Enabled I/O for an impaired EBS volume?"
+    a: "I/O resumes automatically, although the volume data may be inconsistent."
+    facts: [auto-enable-io]
+  - id: ebs-085
+    q: "Does detaching an EBS volume stop its storage charges?"
+    a: "Detachment alone does not stop charges. A retained volume can still incur charges."
+    facts: [detached-cost]
+  - id: ebs-086
+    q: "How often does EBS publish CloudWatch metrics for attached volumes?"
+    a: "Every minute for volume metrics, except VolumeConsumedBytes, which is hourly."
+    facts: [ebs-metric-period]
+  - id: ebs-087
+    q: "Can a Provisioned IOPS SSD EBS volume be used as an EC2 boot volume?"
+    a: "Yes, if its configuration supports boot use."
+    facts: [boot-piops]
+  - id: ebs-093
+    q: "An EBS volume cannot attach because a device name is already in use. What should the operator check?"
+    a: "Check the instance disk devices and choose an available device name."
+    facts: [device-name-availability]
+  - id: ebs-094
+    q: "Which EBS HDD volume type fits frequently read sequential data, and which fits infrequently read sequential data?"
+    a: "Choose st1 for frequent access and sc1 for infrequent access."
+    facts: [st1-workload, sc1]
 ---
 Amazon EBS provides block storage, disks attached to EC2 instances. Choose solid-state drive (SSD) storage for transactional I/O, meaning application reads and writes, and hard disk drive (HDD) storage for large sequential transfers.
 
@@ -204,6 +296,12 @@ EKS Auto Mode manages block storage without installing that CSI controller. Its 
 
 ### Exam cues
 
+- If the question says an EBS device name is already in use, think an available device name, because the instance may already use it.
+- If the question says a stuck volume needs force detachment, think last resort and file system repair, because force detachment can damage data.
+- If the question says a resized volume has no extra usable space, think extend the partition and file system, because changing EBS capacity does not extend them inside the operating system.
+- If the question says an impaired volume resumed I/O automatically, think Auto-Enabled I/O and check consistency, because the data may be inconsistent.
+- If the question says separate operating system and durable data, think separate EBS volumes, because the data volume can persist after termination.
+- If the question says a detached volume still costs money, think retained storage charges, because detaching does not delete it.
 - If the question says a transaction workload is sensitive to EBS latency, think a low queue length and sufficient IOPS, because excessive queued I/O increases latency.
 - If the question says a small gp2 disk slows after sustained I/O, think BurstBalance, because its above-baseline performance consumes credits.
 - If the question says storage size is sufficient but performance must increase, think gp3, because IOPS and throughput can be provisioned independently of size.

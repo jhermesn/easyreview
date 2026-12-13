@@ -76,8 +76,8 @@ facts:
     text: If recovery fails and an instance remains unreachable or keeps failing system checks, AWS recommends manually stopping and starting it.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-instance-recover
   - id: restart-address
-    text: Unlike automatic recovery, a manual stop and start assigns a new public IPv4 address unless the instance has an Elastic IP address.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-instance-recover
+    text: A manual stop releases an automatically assigned public IPv4 address; restart assigns a new one only when configured and eligible.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html
   - id: metric-alarm
     text: A CloudWatch metric records measurements over time.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html#Metric
@@ -97,8 +97,14 @@ facts:
     text: Move a secondary network interface to another EC2 instance in the same Availability Zone, and it keeps its attributes, including private IP addresses.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#using-eni
   - id: stop-start-host
-    text: "Starting a stopped EBS-backed instance typically migrates it to a new underlying host and assigns a new public IPv4 address."
+    text: "Starting a stopped EBS-backed instance typically migrates it to a new underlying host; public IPv4 assignment depends on its configuration."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html
+  - id: managed-checks
+    text: "EC2 manages system, instance, attached EBS and performance status checks and does not allow them to be disabled or deleted."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+  - id: application-checks
+    text: "Application status checks are optional and are created, associated and managed by the customer."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
 cards:
   - id: ec2-002
     q: Which CloudWatch alarm action attempts to move an impaired EC2 instance to another host while preserving its ID and IP addresses?
@@ -121,7 +127,7 @@ cards:
     trap: true
   - id: ec2-021
     q: An operator compares automatic EC2 recovery with manually stopping and starting an impaired instance. Which preserves an automatically assigned public IPv4 address?
-    a: Automatic recovery. Manual stop and start changes the public IPv4 address unless the instance has an Elastic IP address.
+    a: Automatic recovery. A manual stop releases the automatically assigned public IPv4 address; restart may assign a new one.
     facts: [keep-addresses, restart-address]
   - id: ec2-022
     q: An unhealthy EC2 instance belongs to an Auto Scaling group. Which mechanism should replace it?
@@ -147,8 +153,12 @@ cards:
     facts: [secondary-interface]
   - id: ec2-125
     q: "An EBS-backed EC2 instance has a scheduled retirement event for its degraded host. What simple action moves it to healthy hardware, and what changes?"
-    a: "Stop and start it. It typically starts on a new host and receives a new public IPv4 address."
+    a: "Stop and start it. It typically starts on a new host; an automatically assigned public IPv4 address is released and may be replaced."
     facts: [stop-start-host]
+  - id: ec2-176
+    q: "Can an operator disable EC2 system status checks and manage application status checks separately?"
+    a: "EC2 managed system checks cannot be disabled. Application checks are optional and customer managed."
+    facts: [managed-checks, application-checks]
 diagrams:
   - id: ec2-cloudwatch-recovery-flow
     title: CloudWatch recovery attempts to restore the same instance
@@ -165,6 +175,9 @@ diagrams:
       - A configured alarm evaluates StatusCheckFailed_System and triggers its recovery action.
       - AWS attempts recovery on another host; success preserves identity and EBS volumes but loses RAM and instance store data.
 revised:
+  - date: 2026-12-13
+    note: A stop releases an automatic public IPv4 address, and restart replaces it only when the instance is eligible.
+    cards: [ec2-021, ec2-125]
   - date: 2026-12-13
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [ec2-020]
@@ -191,6 +204,7 @@ For a separate failover approach, a network interface is a virtual network card.
 
 ### Exam cues
 
+- If the question says disable EC2 system checks, think unavailable, because EC2 manages those checks; application checks are optional and customer managed.
 - If the question says host failure while preserving instance ID and addresses, think recover, because it attempts to restore the same instance on other hardware.
 - If the question says only the instance status check fails, think reboot or instance repair, because the recover action cannot use `StatusCheckFailed_Instance`.
 - If the question says an instance belongs to an Auto Scaling group, think group health-based replacement, because individual-instance recovery excludes group members.
@@ -202,7 +216,7 @@ For a separate failover approach, a network interface is a virtual network card.
 - `StatusCheckFailed_System`: 0 means passed; 1 means failed.
 - Simplified recovery is enabled by default only on supported instances. CloudWatch recovery needs an alarm action.
 - With instance store volumes attached at launch, CloudWatch recovery supports M3, C3, R3, X1, X1e, X2idn and X2iedn. It loses their local data.
-- Stop and start an EBS-backed instance to move it to a new host; its public IPv4 address changes.
+- A stop and start typically moves an EBS-backed instance to a new host and releases an automatically assigned public IPv4 address.
 
 > **Trap:** Recovery preserves instance identity, addresses and EBS volumes, but not RAM or instance store contents. It is not a guarantee of recovery when capacity is unavailable.
 

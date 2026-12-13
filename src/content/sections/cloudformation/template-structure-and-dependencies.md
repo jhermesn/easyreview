@@ -56,6 +56,24 @@ facts:
   - id: stack-updates
     text: "A CloudFormation stack update compares the submitted template and parameters with the stack's current template and parameters to determine resource changes."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-updatereplacepolicy.html#aws-attribute-updatereplacepolicy
+  - id: s3-website-config
+    text: "The WebsiteConfiguration of an AWS::S3::Bucket can set website index and error documents."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-s3-bucket-websiteconfiguration.html#aws-properties-s3-bucket-websiteconfiguration-properties
+  - id: describe-outputs
+    text: "The CloudFormation describe-stacks command returns stack outputs."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html
+  - id: gateway-dependency
+    text: "An EC2 instance with a public IP in a template that creates its VPC and internet gateway depends on the VPC gateway attachment."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-dependson.html#gatewayattachment
+  - id: resource-import
+    text: "CloudFormation resource import brings supported existing resources into a stack without recreating them."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources.html
+  - id: drift-comparison
+    text: "CloudFormation drift detection compares actual resource settings with the expected stack configuration."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+  - id: lambda-custom-resource
+    text: "A Lambda-backed custom resource invokes its provider function during stack create, update and delete operations."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources-lambda.html
 cards:
   - id: cloudformation-164
     q: "How can a team track revisions to CloudFormation infrastructure templates?"
@@ -107,6 +125,22 @@ cards:
     q: "An AWS CloudFormation stack already manages an application environment. How should a team apply a revised template to that environment?"
     a: "Update the existing stack with the revised template. CloudFormation uses differences from the stack's current template and parameters to determine resource changes."
     facts: [stack-updates]
+  - id: cloudformation-176
+    q: "How can CloudFormation adopt a supported existing resource without recreating it?"
+    a: "Import the resource into a stack."
+    facts: [resource-import]
+  - id: cloudformation-177
+    q: "How can CloudFormation identify changes made outside a stack?"
+    a: "Run drift detection to compare actual settings with the expected configuration."
+    facts: [drift-comparison]
+  - id: cloudformation-178
+    q: "How can a CloudFormation template run provider logic during stack lifecycle operations?"
+    a: "Use a Lambda-backed custom resource."
+    facts: [lambda-custom-resource]
+  - id: cloudformation-179
+    q: "A CloudFormation template creates a VPC, internet gateway and public EC2 instance. What ordering does the instance need?"
+    a: "Add DependsOn for the VPC gateway attachment."
+    facts: [gateway-dependency, explicit-order]
 diagrams:
   - id: cfn-dependency-order
     title: Create dependencies before their consumers
@@ -174,8 +208,11 @@ CloudFormation turns a JSON or YAML template into a stack, a group of resources 
 | Rules | Validate parameters together |
 | Transform | Apply template macros, which process template content |
 
+A public EC2 instance in a template that also creates its VPC and internet gateway needs `DependsOn` on the gateway attachment. Resource import adopts supported resources, while drift detection compares actual settings with the expected configuration. A Lambda-backed custom resource runs its provider during stack lifecycle operations.
+
 ### Exam cues
 
+- If the question says adopt an existing supported resource, think resource import, because it brings the resource under stack management without recreating it. An S3 bucket WebsiteConfiguration can set index and error documents, and describe-stacks returns outputs.
 - If the question says CloudFormation created resources, think their usual service charges, because provisioning does not remove those charges.
 - If the question says track infrastructure template changes, think version control for CloudFormation templates, because it records revisions.
 - If the question says a template must return a generated resource attribute, think `Fn::GetAtt`, because `Ref` returns the identifying value for that resource type.

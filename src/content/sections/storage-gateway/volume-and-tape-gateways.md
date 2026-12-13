@@ -43,6 +43,45 @@ facts:
     text: Archived tape retrieval typically takes 3 to 5 hours from S3 Glacier Flexible Retrieval or 12
       hours from S3 Glacier Deep Archive.
     source: https://docs.aws.amazon.com/storagegateway/latest/tgw/StorageGatewayConcepts.html
+  - id: cache-disk-change
+    text: "Removing or resizing an allocated gateway cache disk can take the gateway offline."
+    source: https://docs.aws.amazon.com/storagegateway/latest/tgw/troubleshooting-gateway-offline.html
+  - id: gateway-vm-recovery
+    text: "Storage Gateway does not support restoring a gateway VM from a hypervisor snapshot or an EC2 AMI."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/best-practices.html
+  - id: filesystem-fsck
+    text: "For a corrupted gateway file system, fsck can check for errors and attempt a repair."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/best-practices.html
+  - id: stored-volume-recover
+    text: "An irrecoverable stored volume can be recreated using its original local disk and the Preserve existing data option."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/troubleshoot-volume-issues.html
+  - id: gateway-tls
+    text: "Storage Gateway encrypts data transferred between its appliance and AWS storage with TLS."
+    source: https://docs.aws.amazon.com/storagegateway/latest/tgw/encryption.html
+  - id: gateway-sse
+    text: "Storage Gateway defaults to SSE-S3 for data stored in S3 and supports SSE-KMS."
+    source: https://docs.aws.amazon.com/storagegateway/latest/tgw/encryption.html
+  - id: upload-ebs-remove
+    text: "Shut down an EC2-hosted gateway before detaching an EBS volume allocated to its upload buffer."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/GatewayInstanceStorage-common.html
+  - id: expand-snapshot
+    text: "A Storage Gateway volume can be expanded by creating a snapshot and using it to create a larger volume."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/volume-size-increase.html
+  - id: expand-cached-clone
+    text: "A cached Volume Gateway volume can be cloned into a larger new volume."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/volume-size-increase.html
+  - id: backup-plan
+    text: "AWS Backup plans can schedule backups of Storage Gateway volumes."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/backing-up-volumes.html
+  - id: cache-hit
+    text: "CacheHitPercent measures the percentage of read requests served from the gateway cache."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/PerfCache-common.html
+  - id: cache-used
+    text: "CachePercentUsed measures the percentage of allocated gateway cache storage in use."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/PerfCache-common.html
+  - id: cache-add-disk
+    text: "To add gateway cache capacity, create a new disk on the host and allocate it as cache."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/ConfiguringLocalDiskStorage.html
 cards:
   - id: storage-gateway-002
     q: How do AWS Volume Gateway cached and stored volumes differ?
@@ -80,6 +119,54 @@ cards:
     facts:
       - iscsi
       - not-objects
+  - id: storage-gateway-022
+    q: "Should an allocated Storage Gateway cache disk be resized to reduce cache capacity?"
+    a: "No. Resizing or removing it can take the gateway offline."
+    facts: [cache-disk-change]
+  - id: storage-gateway-023
+    q: "How should a failed Storage Gateway VM be replaced?"
+    a: "Activate a new gateway and recover its data, rather than restoring a VM snapshot or AMI."
+    facts: [gateway-vm-recovery]
+  - id: storage-gateway-024
+    q: "How can a corrupted Storage Gateway file system be checked and repaired?"
+    a: "Use fsck to check the file system and attempt a repair."
+    facts: [filesystem-fsck]
+  - id: storage-gateway-025
+    q: "How can data on an irrecoverable Storage Gateway stored volume be recovered from its local disk?"
+    a: "Create a new volume from the original disk and select Preserve existing data."
+    facts: [stored-volume-recover]
+  - id: storage-gateway-026
+    q: "How is traffic between a Storage Gateway appliance and AWS storage protected?"
+    a: "Storage Gateway encrypts it with TLS."
+    facts: [gateway-tls]
+  - id: storage-gateway-027
+    q: "How does Storage Gateway encrypt cloud data by default?"
+    a: "It uses SSE-S3 by default and supports SSE-KMS."
+    facts: [gateway-sse]
+  - id: storage-gateway-028
+    q: "What must happen before detaching an EBS upload buffer volume from an EC2-hosted Storage Gateway?"
+    a: "Shut down the gateway first. This procedure does not apply to cache volumes."
+    facts: [upload-ebs-remove]
+  - id: storage-gateway-029
+    q: "How can a Storage Gateway stored volume be expanded?"
+    a: "Create a snapshot and use it to create a larger volume."
+    facts: [expand-snapshot]
+  - id: storage-gateway-030
+    q: "How can a cached Storage Gateway volume be expanded without using a snapshot?"
+    a: "Clone it into a larger new volume."
+    facts: [expand-cached-clone]
+  - id: storage-gateway-032
+    q: "How can Storage Gateway volume backups be scheduled centrally?"
+    a: "Use an AWS Backup plan."
+    facts: [backup-plan]
+  - id: storage-gateway-033
+    q: "What do Storage Gateway CacheHitPercent and CachePercentUsed measure?"
+    a: "Read requests served from cache and the share of cache storage in use, respectively."
+    facts: [cache-hit, cache-used]
+  - id: storage-gateway-034
+    q: "How should Storage Gateway cache capacity be expanded?"
+    a: "Add a new host disk and allocate it as cache."
+    facts: [cache-add-disk]
 diagrams:
   - id: storage-tape-archive
     title: Tape writes and archival
@@ -146,6 +233,30 @@ Volume Gateway gives existing servers block storage, which they access as disks.
 | Replace physical tape infrastructure | Tape Gateway | iSCSI virtual tape library |
 
 ### Exam cues
+
+- If the question says expand gateway cache, think add and allocate a new host disk, because existing allocated disks should not be resized.
+
+- If the question says compare cache read hits with cache occupancy, think CacheHitPercent and CachePercentUsed, because they measure different aspects of cache use.
+
+- If the question says schedule volume backups centrally, think an AWS Backup plan, because it supports Storage Gateway volumes.
+
+- If the question says expand a cached volume by cloning, think a larger new volume, because cached volumes support this method.
+
+- If the question says expand a stored volume, think snapshot and create a larger volume, because the new volume can be based on the snapshot.
+
+- If the question says detach an EBS upload buffer volume, think shut down the gateway first, because that is the removal procedure.
+
+- If the question says select encryption for gateway data in S3, think SSE-S3 by default or SSE-KMS, because both are supported.
+
+- If the question says protect gateway traffic to AWS storage, think TLS, because Storage Gateway encrypts the transfer.
+
+- If the question says recover an irrecoverable stored volume from its disk, think a new volume with Preserve existing data, because the original local disk can be reused.
+
+- If the question says a gateway file system is corrupted, think fsck, because it can check for errors and attempt repair.
+
+- If the question says recover a failed gateway VM, think activate a new gateway, because hypervisor snapshots and AMIs do not restore a gateway VM.
+
+- If the question says resize an allocated gateway cache disk, think avoid it, because the gateway can go offline.
 
 - If the question says all block data must remain local for low latency, think stored volumes, because only backups move to AWS asynchronously.
 - If the question says reduce local block storage while retaining fast hot-data reads, think cached volumes, because S3 holds the primary dataset.

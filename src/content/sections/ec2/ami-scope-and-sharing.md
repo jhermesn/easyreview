@@ -75,6 +75,27 @@ facts:
   - id: paid-ami
     text: "An instance launched from a paid AMI is charged at the rate the AMI owner sets plus the standard EC2 usage fees; AWS Marketplace is where such software is sold."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/paid-amis.html
+  - id: snapshot-image
+    text: "A suitable EBS root volume snapshot can be used to register a new AMI."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html#creating-launching-ami-from-snapshot
+  - id: instance-image
+    text: "An existing EC2 instance can be used to create an EBS-backed AMI."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html
+  - id: image-reboot
+    text: "For EC2 CreateImage, NoReboot defaults to false, so EC2 reboots a running instance before taking snapshots."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html
+  - id: image-no-reboot
+    text: "When EC2 CreateImage uses NoReboot=true, the instance is not rebooted and file system integrity is not guaranteed."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html#how-to-create-ebs-ami
+  - id: image-deregister-launch
+    text: "A deregistered AMI cannot launch new EC2 instances."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/deregister-ami.html
+  - id: image-deregister-running
+    text: "Deregistering an AMI does not affect instances already launched from it."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/deregister-ami.html
+  - id: copy-independent
+    text: A copied AMI has its own ID and remains unaffected if the source AMI is changed or deregistered.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ami-copy-works.html
 cards:
   - id: ec2-004
     q: Does sharing an EC2 AMI create a copy owned by the recipient account?
@@ -116,6 +137,18 @@ cards:
     q: "A team launches EC2 instances from an AWS Marketplace AMI that includes commercial software. What does it pay?"
     a: "The software rate set by the AMI owner plus the standard EC2 usage fees."
     facts: [paid-ami]
+  - id: ec2-177
+    q: "How does NoReboot affect EC2 AMI creation from a running instance?"
+    a: "False is the default and reboots the instance. True skips the reboot, so file system integrity is not guaranteed."
+    facts: [image-reboot, image-no-reboot]
+  - id: ec2-178
+    q: "Can an EC2 instance launched from a deregistered AMI continue running?"
+    a: "Yes. Existing instances are unaffected, but the deregistered AMI cannot launch new instances."
+    facts: [image-deregister-running, image-deregister-launch]
+  - id: ec2-179
+    q: "How can a new EC2 AMI be made after its predecessor is deregistered?"
+    a: "Register a suitable retained root snapshot, or create an image from a surviving instance."
+    facts: [snapshot-image, instance-image]
 diagrams:
   - id: ec2-ami-zone-replacement
     title: Relocate within a Region by launching from an AMI
@@ -162,6 +195,10 @@ An Amazon Machine Image (AMI) is a software template for setting up and booting 
 
 ### Exam cues
 
+- If the question says CreateImage NoReboot=false, think reboot before snapshots, because false is the default.
+- If the question says deregister the source AMI, think the copied AMI remains usable, because it is a distinct image.
+- If the question says create an image without a reboot, think file system integrity is not guaranteed, because EC2 does not stop the instance before snapshots.
+- If the question says recover a launch template after deregistration, think register a suitable retained root snapshot or image a surviving instance, because the deregistered AMI cannot launch instances.
 - If the question says an encrypted shared AMI cannot launch, think KMS key access, because image permission alone does not authorize use of the encryption keys.
 - If the question says relocate an instance to another Availability Zone, think an AMI and a replacement launch, because the target subnet determines the zone.
 

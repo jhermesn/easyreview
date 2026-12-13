@@ -59,6 +59,12 @@ facts:
   - id: dash-observability-region
     text: CloudWatch cross-account observability links source accounts to a monitoring account for metrics, logs, and traces within a Region.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html
+  - id: cross-region-math
+    text: "A CloudWatch dashboard graph can apply metric math to selected metrics from different Regions."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html#create_xaxr_dashboard_API
+  - id: no-auto-region-aggregate
+    text: "CloudWatch does not automatically aggregate metric data across Regions."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/GetSingleMetricAllDimensions.html
 cards:
   - id: cloudwatch-031
     q: A team needs a CloudWatch dashboard showing CPU, an alarm state, and recent log error counts. How
@@ -103,6 +109,10 @@ cards:
     q: Operators need CloudWatch metrics, logs, and traces across accounts within one Region. Which sharing model fits?
     a: CloudWatch cross-account observability. Link source accounts to a monitoring account within that Region.
     facts: [dash-observability-region]
+  - id: cloudwatch-167
+    q: "How can a CloudWatch dashboard combine selected metrics from different AWS Regions?"
+    a: "Use a metric math expression in a dashboard graph. CloudWatch does not automatically aggregate data across Regions."
+    facts: [cross-region-math, no-auto-region-aggregate]
 ---
 A CloudWatch dashboard puts metric graphs, alarm states, and log query results in one view. A widget is an individual panel that displays one of those views.
 
@@ -132,6 +142,7 @@ A CloudWatch dashboard puts metric graphs, alarm states, and log query results i
 
 ### Exam cues
 
+- If the question says combine selected measurements across Regions, think dashboard metric math, because CloudWatch does not automatically aggregate Regions.
 - If the question says show CPU, alarm state, and log error counts together, think metric, alarm, and Logs Insights widgets, because each supplies a different view.
 - If the question says follow a changing fleet by tags, think metrics explorer, because matching resources are added or removed automatically.
 - If the question says dashboard query usage rose after faster refreshes, think repeated log queries, because every refresh runs them again.

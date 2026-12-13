@@ -98,6 +98,15 @@ facts:
   - id: list-key-metadata
     text: "IAM ListAccessKeys returns access key metadata including status and creation date."
     source: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAccessKeys.html
+  - id: compliance-change-only
+    text: "AWS Config sends a compliance change notification when a resource compliance status changes."
+    source: https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html
+  - id: tag-runbook
+    text: "A Systems Manager Automation runbook can add tags to EC2 and managed instances using aws:createTags."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-action-createtag.html
+  - id: disable-ssh-runbook
+    text: "The Systems Manager Automation runbook AWS-DisableIncomingSSHOnPort22 removes unrestricted inbound TCP port 22 security group rules."
+    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/disable-incoming-ssh.html
 diagrams:
   - id: config-compliance-flow
     title: Record, evaluate, remediate and aggregate
@@ -278,6 +287,19 @@ cards:
     q: "How can a team identify old inactive IAM user access keys that the AWS Config access-keys-rotated rule does not evaluate?"
     a: "List the user access keys and compare their status and creation dates independently."
     facts: [list-key-metadata, key-rotation-rule]
+  - id: config-074
+    q: "Does an unchanged AWS Config compliance result generate a new compliance change notification?"
+    a: "No. A compliance change notification follows a change in status."
+    facts: [compliance-change-only]
+  - id: config-077
+    q: "How can an AWS Config remediation add resource tags?"
+    a: "Use a Systems Manager Automation runbook with an appropriate tagging action."
+    facts: [tag-runbook]
+  - id: config-078
+    q: "Which Systems Manager runbook can remediate an AWS Config finding for unrestricted SSH on port 22?"
+    a: "AWS-DisableIncomingSSHOnPort22 removes unrestricted inbound TCP port 22 rules."
+    facts: [disable-ssh-runbook]
+
 ---
 AWS Config **remediation** corrects a resource that a rule reports as noncompliant. The rule detects the problem; a Systems Manager Automation **runbook**, a document listing corrective actions, performs the fix.
 
@@ -290,6 +312,12 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 5. For notifications, match `aws.config` events of type `Config Rules Compliance Change` in EventBridge and target an SNS topic, a channel for publishing messages to subscribers. `ComplianceChangeNotification` identifies a changed compliance result. This notification path is separate from automatic remediation.
 
 ### Exam cues
+
+- If the question says remove unrestricted SSH on port 22, think AWS-DisableIncomingSSHOnPort22, because it removes the matching security group rules.
+
+- If the question says add tags after a compliance finding, think a Systems Manager Automation runbook, because it can call a tagging API.
+
+- If the question says a periodic evaluation kept the same status, think no new compliance change notification, because the status did not change.
 
 - If the question says invoke Lambda after an AWS Config compliance change, think an EventBridge rule, because it can match the event and target the function.
 - If the question says automatically correct noncompliant resources, think Config remediation plus an Automation runbook, because the evaluation and corrective action have separate responsibilities.

@@ -124,6 +124,12 @@ facts:
   - id: waf-web-acl
     text: "AWS Config supports recording AWS WAF web ACL resources."
     source: https://docs.aws.amazon.com/config/latest/developerguide/resource-config-reference.html
+  - id: recording-delay
+    text: "AWS Config records configuration changes on a best-effort basis, so recording can take longer than usual."
+    source: https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html
+  - id: non-api-changes
+    text: "AWS Config periodically examines resource configurations and tracks changes that were not initiated by an API call."
+    source: https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html
 diagrams:
   - id: config-history-flow
     title: Record resource state and deliver history
@@ -264,6 +270,15 @@ cards:
     q: "An investigator reviewing an AWS Config resource timeline needs to correlate a configuration change with an API operation. Which timeline filter helps?"
     a: "The CloudTrail Events filter. Correlate the related API event with the configuration change in the timeline."
     facts: [configuration-history]
+  - id: config-075
+    q: "Can AWS Config recording of a resource change be delayed?"
+    a: "Yes. Recording is best effort and can take longer than usual."
+    facts: [recording-delay]
+  - id: config-076
+    q: "Can AWS Config track configuration changes that were not initiated by an API call?"
+    a: "Yes. Config periodically examines resource configurations for changes."
+    facts: [non-api-changes]
+
 ---
 AWS Config records the settings and relationships of supported AWS **resources**, entities such as instances and storage volumes, so you can investigate how they changed. A **configuration item (CI)** is a record of one resource at a particular time. Its configuration history starts when recording starts.
 
@@ -278,6 +293,10 @@ AWS Config records the settings and relationships of supported AWS **resources**
 6. Protect the recording baseline with a **service control policy (SCP)**, a limit on member-account IAM permissions. Deny recorder stop, delete, and update actions plus delivery-channel delete and update actions, while retaining other permitted administration. AWS documents this pattern in its Control Tower Config protection SCP.
 
 ### Exam cues
+
+- If the question says a configuration changed without an API call, think Config resource tracking, because it also examines configurations periodically.
+
+- If the question says a resource change is missing from Config, think recording delay, because recording is best effort.
 
 - If the question says report licenses for Dedicated Hosts, think AWS Config recording of hosts and instances, because their histories are linked.
 - If the question says investigate a resource's settings before an incident, think configuration history, because its CIs show configurations and relationships over time from the start of recording.

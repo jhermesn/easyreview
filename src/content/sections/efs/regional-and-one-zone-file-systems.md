@@ -73,6 +73,30 @@ facts:
   - id: on-premises
     text: On-premises servers can mount an Amazon EFS file system when connected to the VPC with AWS Direct Connect or Site-to-Site VPN.
     source: https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html#how-it-works-direct-connect
+  - id: efs-encryption-policy
+    text: "An IAM identity policy can require the elasticfilesystem:Encrypted condition for EFS creation; all new file systems satisfy it automatically starting in December 2026."
+    source: https://docs.aws.amazon.com/efs/latest/ug/security_iam_id-based-policy-examples.html#using-iam-to-enforce-encryption-at-rest
+  - id: efs-encryption-scp
+    text: "AWS Organizations service control policies can enforce EFS encryption across organization accounts."
+    source: https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html#enforce-encryption-at-rest
+  - id: efs-encryption-all
+    text: "Starting in December 2026, EFS encrypts every new file system created through the console, CLI, API or SDKs."
+    source: https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html
+  - id: efs-encryption-migrate
+    text: "An existing unencrypted EFS file system cannot be converted in place; replicate its data to a new encrypted file system."
+    source: https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html
+  - id: efs-windows-unsupported
+    text: "Amazon EFS does not support Microsoft Windows-based EC2 instances."
+    source: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+  - id: efs-percent-io-limit
+    text: "The EFS PercentIOLimit metric shows how close a file system is to the General Purpose performance mode I/O limit."
+    source: https://docs.aws.amazon.com/efs/latest/ug/efs-metrics.html
+  - id: efs-high-throughput
+    text: "For high throughput and IOPS workloads, AWS recommends Regional EFS with General Purpose performance mode and Elastic throughput."
+    source: https://docs.aws.amazon.com/efs/latest/ug/performance-tips.html#recs-intensive-workloads
+  - id: efs-performance-immutable
+    text: "An EFS file system performance mode cannot be changed after the file system becomes available."
+    source: https://docs.aws.amazon.com/efs/latest/ug/creating-using-create-fs.html#creating-using-create-fs-part1
 cards:
   - id: efs-002
     q: How do EFS Regional and One Zone differ in data placement and AZ failure exposure?
@@ -145,6 +169,22 @@ cards:
     a: "No. Automatic backups are on by default for console-created file systems, and through the API only for One Zone file systems."
     trap: true
     facts: [efs-default-backups]
+  - id: efs-030
+    q: "Does Amazon EFS require explicit encryption when creating a file system through the CLI?"
+    a: "No. Starting in December 2026, new EFS file systems are encrypted regardless of the creation interface."
+    facts: [efs-encryption-all]
+  - id: efs-031
+    q: "An existing unencrypted Amazon EFS file system must be encrypted. What can an operator do?"
+    a: "Replicate its data to a new encrypted file system. The existing encryption setting cannot be changed."
+    facts: [efs-encryption-migrate]
+  - id: efs-032
+    q: "Which CloudWatch metric shows an Amazon EFS file system approaching the General Purpose I/O limit?"
+    a: "PercentIOLimit."
+    facts: [efs-percent-io-limit]
+  - id: efs-033
+    q: "Can a team change the performance mode of an available Amazon EFS file system?"
+    a: "No. Create another file system with the desired mode and migrate its data."
+    facts: [efs-performance-immutable]
 diagrams:
   - id: efs-regional-clients
     title: Clients in different AZs share one Regional file system
@@ -218,6 +258,13 @@ Regional and One Zone EFS build on shared file storage with choices for data pla
 
 ### Exam cues
 
+- If the question says encrypt an existing unencrypted EFS file system, think replication to a new encrypted file system, because its encryption setting cannot be changed.
+- If the question says measure proximity to the General Purpose I/O limit, think PercentIOLimit, because it tracks that limit.
+- If the question says use EFS from Windows EC2, think another storage choice, because EFS does not support Windows-based EC2 instances.
+- If the question says change an available file system performance mode, think a new file system and data migration, because the existing mode cannot change.
+- If the question says high EFS throughput and IOPS, think Regional storage with General Purpose and Elastic throughput, because AWS recommends that combination.
+- If the question says enforce an EFS encryption requirement in an identity policy, think `elasticfilesystem:Encrypted`, because new file systems automatically satisfy that condition. An Organizations service control policy can enforce the requirement across accounts.
+- If the question says create an EFS file system with the console, CLI, API or SDK, think encryption at rest, because new file systems are encrypted regardless of the interface.
 - If the question says a shared writable Linux directory must survive an AZ outage, think Regional EFS with local mount targets, because data spans AZs.
 - If the question says unpredictable throughput without credit management, think Elastic, because capacity follows workload demand.
 - If the question says EKS Fargate needs shared persistent files, think statically provisioned EFS, because those pods cannot mount EBS volumes.

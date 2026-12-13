@@ -67,6 +67,12 @@ facts:
   - id: multi-az-cost
     text: "An RDS Multi-AZ DB instance deployment costs more than Single-AZ because the standby adds instance and storage resources."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_OnDemandDBInstances.html#USER_OnDemandDBInstances.MultiAZ
+  - id: mysql-default-port
+    text: "RDS for MySQL uses port 3306 by default, unless a different port is configured."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.Troubleshooting.html
+  - id: public-ip
+    text: "A publicly accessible RDS DB instance has a public IP address as well as its private VPC address."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html
 diagrams:
   - id: rds-instance-multi-az
     title: Multi-AZ DB instance connection and replication paths
@@ -179,6 +185,14 @@ cards:
     q: "Why does an Amazon RDS Multi-AZ DB instance deployment cost more than Single-AZ?"
     a: "The standby adds instance and storage resources."
     facts: [multi-az-cost]
+  - id: rds-147
+    q: "What is the default port for an RDS for MySQL DB instance?"
+    a: "3306, unless a different port is configured."
+    facts: [mysql-default-port]
+  - id: rds-150
+    q: "What address lets a publicly accessible Amazon RDS DB instance be reached from outside its VPC?"
+    a: "A public IP address, subject to network access controls."
+    facts: [public-ip]
 ---
 
 Multi-AZ keeps database copies in separate Availability Zones (AZs), which are isolated locations within an AWS Region. It lets RDS move database service to another AZ after an infrastructure failure. The RDS deployment models differ in whether their standby copies can serve reads.
@@ -193,6 +207,10 @@ Multi-AZ keeps database copies in separate Availability Zones (AZs), which are i
 6. For a Multi-AZ DB cluster, connect writes to the cluster writer endpoint and read-only work to the reader endpoint. These endpoints handle failover better than an endpoint tied to one DB instance.
 
 ### Exam cues
+
+- If the question says a public RDS endpoint must be reached from outside its VPC, think the public IP address, because a publicly accessible DB instance has one in addition to its private address.
+
+- If the question says what is the default port for an RDS for MySQL DB instance, think 3306, unless a different port is configured, because rDS for MySQL uses port 3306 by default, unless a different port is configured.
 
 - If the question says compare RDS Single-AZ and Multi-AZ costs, think added standby resources, because Multi-AZ includes another instance and its storage.
 - If the question says storage under an RDS Multi-AZ primary fails, think automatic failover, because storage failure is a failover condition.

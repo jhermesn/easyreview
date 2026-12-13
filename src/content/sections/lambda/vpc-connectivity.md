@@ -57,6 +57,9 @@ facts:
   - id: subnet-address-limit
     text: SubnetIPAddressLimitReachedException means a subnet has insufficient IP addresses for Lambda network interfaces.
     source: https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html
+  - id: peered-vpc-access
+    text: "A VPC-connected Lambda function can access a resource in a peered VPC when routing and resource permissions allow it."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-cross-account.html
 diagrams:
   - id: lambda-vpc-ipv4-egress
     title: IPv4 internet access uses a private-to-public route
@@ -192,6 +195,10 @@ cards:
     a: "Attached to a VPC, the function reaches **only what the VPC can reach**. Give the private subnets a route to a **NAT gateway** for internet access."
     trap: true
     facts: [default-internet]
+  - id: lambda-103
+    q: "How can a VPC-connected AWS Lambda function access a resource in a peered VPC?"
+    a: "Configure VPC peering, routes and permissions for the resource."
+    facts: [peered-vpc-access]
 revised:
   - date: 2026-12-13
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -209,6 +216,8 @@ A Lambda VPC attachment lets function code reach resources in your private netwo
 6. Give the function EFS permissions, including `ClientMount` and `ClientWrite` when writing under a user-configured EFS IAM policy. Cross-account EFS also needs VPC routing or peering, a private connection between VPCs, so the function can reach the mount targets.
 
 ### Exam cues
+
+- If the question says how can a VPC-connected AWS Lambda function access a resource in a peered VPC, think configure VPC peering, routes and permissions for the resource, because a VPC-connected Lambda function can access a resource in a peered VPC when routing and resource permissions allow it.
 
 - If the question says EC2ThrottledException during Lambda initialization, think EC2 throttling, because subnet address and network interface limits use separate exceptions.
 - If the question says Lambda lost IPv4 internet access after VPC attachment, think private-subnet NAT routing, because attachment does not assign a public IP.

@@ -84,6 +84,12 @@ facts:
   - id: function-url-concurrency
     text: "Reserved concurrency caps concurrent Lambda function URL invocations; exceeding the limit returns HTTP 429."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html#urls-throttling
+  - id: java-go-runtimes
+    text: "Lambda supports Java managed runtimes and supports Go with an OS-only runtime."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html
+  - id: go-container
+    text: "Lambda supports Go functions packaged as container images."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/go-image.html
 diagrams:
   - id: lambda-async-invocation-flow
     title: Asynchronous invocation separates acceptance from execution
@@ -224,6 +230,14 @@ cards:
     q: "A team must cap simultaneous AWS Lambda executions reached through a function URL. Which control should it configure, and what happens above the limit?"
     a: "Set reserved concurrency on the function. Function URL requests above that concurrency limit receive HTTP 429."
     facts: [function-url-concurrency]
+  - id: lambda-102
+    q: "How can AWS Lambda run Java and Go functions?"
+    a: "Use a Java managed runtime or an OS-only runtime for Go."
+    facts: [java-go-runtimes]
+  - id: lambda-104
+    q: "Can an AWS Lambda Go function be deployed as a container image?"
+    a: "Yes. Build a compatible container image for the Go function."
+    facts: [go-container]
 revised:
   - date: 2026-11-19
     note: The maximum Lambda function timeout is now 1,800 seconds (30 minutes), up from 900 seconds (15 minutes).
@@ -250,6 +264,10 @@ Lambda runs function code in response to invocations, meaning requests to execut
 An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON request, rather than opening a network connection to the function. Return a JSON response with `statusCode`, `isBase64Encoded`, `headers`, and `body`.
 
 ### Exam cues
+
+- If the question says package an AWS Lambda Go function as a container image, think a compatible Go container image, because Lambda supports that deployment format.
+
+- If the question says how can AWS Lambda run Java and Go functions, think use a Java managed runtime or an OS-only runtime for Go, because lambda supports Java managed runtimes and supports Go with an OS-only runtime.
 
 - If the question says a Lambda endpoint must be private, think a different invocation path, because function URLs require public internet access.
 - If the question says a synchronous Lambda call failed, think caller retry logic, because Lambda does not automatically retry that function error.

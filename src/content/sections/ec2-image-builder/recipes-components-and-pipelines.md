@@ -53,6 +53,9 @@ facts:
     text: The Amazon Linux 2 seed.iso contains initial configuration, not operating system files, and is
       used together with a separate VM image.
     source: https://docs.aws.amazon.com/linux/al2/ug/amazon-linux-2-virtual-machine.html
+  - id: awstoe
+    text: "AWSTOE runs declarative component steps to install software, configure systems and test images."
+    source: https://docs.aws.amazon.com/imagebuilder/latest/userguide/toe-component-manager.html
 cards:
   - id: ec2-image-builder-001
     q: What does EC2 Image Builder automate, and which resources can still cost money?
@@ -103,6 +106,10 @@ cards:
       - component-types
       - recipe-inputs
       - account-delivery
+  - id: ec2-image-builder-025
+    q: "What runs declarative component steps for EC2 Image Builder image configuration and tests?"
+    a: "AWSTOE, the component execution application."
+    facts: [awstoe]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -126,6 +133,7 @@ EC2 Image Builder automates creating and updating machine and container images. 
 
 ### Exam cues
 
+- If the question says execute declarative image build or test steps, think AWSTOE, because it runs component instructions.
 - If the question says patched AMIs must be built, tested and delivered weekly, think scheduled Image Builder pipeline, because it connects those operations.
 - If the question says build containers and scan them before delivery to ECR, think container recipe and Inspector integration, because Image Builder supports container outputs and vulnerability scanning.
 - If the question says test Amazon Linux 2 on premises, think the VM image for the target hypervisor plus a seed ISO, because the ISO contains initial configuration rather than the operating system.

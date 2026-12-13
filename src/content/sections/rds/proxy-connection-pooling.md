@@ -46,6 +46,12 @@ facts:
   - id: proxy-client-tls
     text: "Clients can require TLS/SSL when connecting to an RDS Proxy endpoint; the proxy can accept a newer TLS version than its underlying database."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html#rds-proxy-security.tls
+  - id: mysql-connect-errors
+    text: "In Aurora MySQL, max_connect_errors controls when a client host is blocked after successive interrupted connection attempts; it has no effect when skip_name_resolve is 1."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/hyperscale-aurora-mysql/manage-connections.html
+  - id: aurora-proxy-failover
+    text: "For Aurora Multi-AZ databases, RDS Proxy bypasses DNS caches and can reduce failover times by up to 66 percent."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy-planning.html
 diagrams:
   - id: rds-proxy-client-backend
     title: Client connections and shared database connections
@@ -135,6 +141,14 @@ cards:
     q: "An application connects to Amazon RDS through RDS Proxy and must encrypt the client-to-proxy connection. What should its connection settings require?"
     a: "TLS/SSL to the RDS Proxy endpoint. Set the TLS requirement in the client connection configuration."
     facts: [proxy-client-tls]
+  - id: rds-137
+    q: "Does Aurora MySQL max_connect_errors set the concurrent connection limit?"
+    a: "No. It concerns successive interrupted requests from a client host and has no effect when skip_name_resolve is 1."
+    facts: [mysql-connect-errors]
+  - id: rds-149
+    q: "Does RDS Proxy guarantee an Aurora Multi-AZ failover time reduction of at least 66 percent?"
+    a: "No. AWS describes a reduction of up to 66 percent, not a minimum."
+    facts: [aurora-proxy-failover]
 ---
 
 RDS Proxy reduces connection pressure by keeping a shared pool of database connections. A connection pool is a set of open connections that clients can reuse. The RDS Proxy guide describes reuse, authentication, and recovery through a standby after database failure.
@@ -149,6 +163,10 @@ RDS Proxy reduces connection pressure by keeping a shared pool of database conne
 6. Require TLS/SSL in the client connection settings to encrypt the connection to the proxy. The client-to-proxy TLS version can differ from the version used with the database.
 
 ### Exam cues
+
+- If the question says does RDS Proxy guarantee an Aurora Multi-AZ failover time reduction of at least 66 percent, think no. AWS describes a reduction of up to 66 percent, not a minimum, because for Aurora Multi-AZ databases, RDS Proxy bypasses DNS caches and can reduce failover times by up to 66 percent.
+
+- If the question says does Aurora MySQL max_connect_errors set the concurrent connection limit, think no. It concerns successive interrupted requests from a client host and has no effect when skip_name_resolve is 1, because in Aurora MySQL, max_connect_errors controls when a client host is blocked after successive interrupted connection attempts; it has no effect when skip_name_resolve is 1.
 
 - If the question says bursts of short Lambda invocations exhaust RDS connections, think RDS Proxy, because it reuses connections across client requests.
 - If the question says repeated read queries consume database CPU, think query caching when stale results are acceptable, because a cache hit avoids another database query.

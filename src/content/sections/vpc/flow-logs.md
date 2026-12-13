@@ -49,6 +49,18 @@ facts:
   - id: mirror-cross-vpc-gwlb
     text: "A Traffic Mirroring design can place the mirror source and a Gateway Load Balancer endpoint in a consumer VPC while the Gateway Load Balancer and monitoring appliances run in a provider VPC."
     source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-targets.html#traffic-mirroring-targets-gwlb
+  - id: flow-needs-traffic
+    text: "A new VPC flow log does not show flow data until the monitored interface, subnet or VPC has active traffic."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
+  - id: mirror-mtu-truncation
+    text: "Traffic Mirroring truncates a mirrored packet larger than the target MTU when the target is a standalone instance."
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-network-limitations.html
+  - id: mirror-packet-length
+    text: "A Traffic Mirroring session can limit how many bytes of each packet it mirrors."
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/create-traffic-mirroring-session.html
+  - id: nlb-interface-flow
+    text: "Network Load Balancer flow logs show frontend and backend connections; without client IP preservation, the target sees the load balancer private IP as the source."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-monitoring.html
 cards:
   - id: vpc-021
     q: A team wants to inspect HTTP request bodies from historical VPC Flow Logs. Can it do that?
@@ -98,6 +110,22 @@ cards:
     q: "An Amazon VPC Traffic Mirroring design must send packet copies to monitoring appliances hosted behind a Gateway Load Balancer in another VPC. Which mirror target fits?"
     a: "A Gateway Load Balancer endpoint in the source's consumer VPC. The Gateway Load Balancer and monitoring appliances can reside in the provider VPC."
     facts: [mirror-cross-vpc-gwlb]
+  - id: vpc-175
+    q: "Why might a new Amazon VPC flow log have no flow data for an idle subnet?"
+    a: "There must be active traffic on the monitored resource before flow data appears."
+    facts: [flow-needs-traffic]
+  - id: vpc-176
+    q: "Why might Amazon VPC Traffic Mirroring truncate packets sent to a standalone instance target?"
+    a: "The mirrored packet exceeds the target MTU. Encapsulation adds to the mirrored packet size."
+    facts: [mirror-mtu-truncation]
+  - id: vpc-177
+    q: "How can an Amazon VPC Traffic Mirroring session copy only part of each packet?"
+    a: "Set the optional packet length to the number of bytes to mirror."
+    facts: [mirror-packet-length]
+  - id: vpc-180
+    q: "Why can the source in an Amazon VPC flow log at a Network Load Balancer target differ from the client address?"
+    a: "Without client IP preservation the target sees the load balancer private IP. The load balancer interface logs the frontend connection."
+    facts: [nlb-interface-flow]
 revised:
   - date: 2026-12-10
     note: "Added delivery-role requirements and clarified custom DNS, router-address, and mirrored-traffic logging."
@@ -127,6 +155,10 @@ Flow Logs exclude traffic to the reserved default VPC router address and to the 
 
 ### Exam cues
 
+- If the question says a target flow log shows the Network Load Balancer as source, think client IP preservation is disabled, because the backend connection uses the load balancer private IP.
+- If the question says copy only part of each mirrored packet, think the session packet length, because it limits the bytes copied.
+- If the question says mirrored packets are truncated at a standalone instance, think target MTU, because oversized mirrored packets are truncated.
+- If the question says a new flow log is empty for an idle subnet, think generate traffic, because flow data needs active traffic on the monitored resource.
 - If the question says diagnose accepted versus rejected network connections, think Flow Logs, because they record flow metadata and actions.
 - If the question says read an HTTP body, think packet contents are unavailable in Flow Logs, because records contain metadata only.
 - If the question says GuardDuty already runs but audit logs need retention, think configure your own flow logs, because GuardDuty's separate stream is not exposed for retention.

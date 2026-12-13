@@ -31,7 +31,17 @@ facts:
   - id: cross-zone-charges
     text: "ALB has cross-zone balancing always on and charges no regional data transfer for it; an NLB with cross-zone balancing enabled pays regional data transfer between Availability Zones."
     source: https://aws.amazon.com/elasticloadbalancing/faqs/
+  - id: nlb-disable-zone
+    text: An NLB zone can be disabled by removing its subnet, except when active VPC endpoint associations prevent subnet removal.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/availability-zones.html
+  - id: nlb-remove-connections
+    text: Removing an NLB subnet ends active connections in that zone and clients can time out until DNS resolves again.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/availability-zones.html
 cards:
+  - id: elastic-load-balancing-107
+    q: What happens to active connections when a Network Load Balancer subnet is removed?
+    a: Connections in that zone terminate, and clients can time out until DNS resolves again. Active VPC endpoint associations prevent subnet removal.
+    facts: [nlb-disable-zone, nlb-remove-connections]
   - id: elastic-load-balancing-003
     q: What are the default cross-zone balancing settings for ALB, NLB, and GWLB?
     a: ALB always enables it at the load balancer and target groups inherit it unless overridden. NLB
@@ -135,6 +145,7 @@ Cross-zone load balancing controls which Availability Zones a load balancer node
 
 ### Exam cues
 
+- If the question says disable an NLB zone, think subnet removal and connection disruption, because active connections terminate and clients can time out.
 - If the question says targets in one NLB zone are overloaded despite spare capacity elsewhere, think cross-zone balancing, because disabled nodes cannot use the other zones' targets.
 - If the question says disable ALB cross-zone balancing, think target group override, because the load balancer level is always enabled.
 - If the question says an empty ALB zone returns 503, think missing zonal targets with cross-zone disabled, because that node cannot use another zone.

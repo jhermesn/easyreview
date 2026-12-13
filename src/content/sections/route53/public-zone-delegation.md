@@ -39,6 +39,12 @@ facts:
   - id: ttl-tradeoff
     text: "A shorter DNS TTL makes resolvers notice changes sooner but raises query volume and cost; a longer TTL serves more answers from cache but delays changes. AWS recommends 60 to 172,800 seconds."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html
+  - id: ptr
+    text: "A Route 53 PTR record maps an IP address to a domain name for reverse DNS."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/ResourceRecordTypes.html#PTRFormat
+  - id: subdomain-delegation
+    text: "To delegate a subdomain to its own Route 53 hosted zone, add the child zone name servers to an NS record in the parent zone."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/CreatingNewSubdomain.html
 cards:
   - id: route53-048
     q: A company keeps its domain at an external registrar but wants Route 53 DNS hosting. Must it transfer registration?
@@ -70,6 +76,14 @@ cards:
     q: "How do you move DNS for a live domain to Route 53 with little disruption?"
     a: "Recreate the records in a hosted zone, lower TTLs, wait for the old TTL to expire, then change the NS records at the registrar to the Route 53 name servers."
     facts: [migrate-in-use, ttl-tradeoff]
+  - id: route53-098
+    q: "Which Amazon Route 53 record maps an IP address back to a domain name?"
+    a: "A PTR record provides the reverse DNS mapping."
+    facts: [ptr]
+  - id: route53-099
+    q: "How do you delegate a subdomain to a separate Amazon Route 53 public hosted zone?"
+    a: "Add an NS record in the parent zone containing the child hosted zone name servers."
+    facts: [subdomain-delegation]
 diagrams:
   - id: route53-public-delegation
     title: Delegate an externally registered domain to Route 53
@@ -134,6 +148,8 @@ A public hosted zone holds DNS records for a domain. You can host DNS with one p
 
 ### Exam cues
 
+- If the question says a separate hosted zone must answer for a subdomain, think an NS record in the parent zone, because it delegates queries to the child name servers.
+- If the question says reverse DNS, think a PTR record, because it maps an IP address to a domain name.
 - If the question says keep the current registrar and use Route 53 DNS, think update name-server delegation, because registration transfer is unnecessary.
 - If the question says the new zone has correct records but public DNS uses old answers from another provider, think delegation, because the registrar must point to the intended zone's servers.
 

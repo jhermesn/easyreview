@@ -80,6 +80,9 @@ facts:
   - id: account-email
     text: "Creating a member account in AWS Organizations requires an email address unused by any other AWS account; it becomes that account root user sign-in name."
     source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html#orgs_manage_accounts_create-new-console
+  - id: account-invitation
+    text: "The management account invites an existing AWS account, and an authorized administrator of the invited account must accept for it to join."
+    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_invites.html
 diagrams:
   - id: organizations-policy-tree
     title: Policy inheritance follows the account path
@@ -188,6 +191,10 @@ cards:
     q: "A management-account user needs administrator access to a newly created AWS Organizations member account. Which default role can the user assume with the required permission?"
     a: "OrganizationAccountAccessRole in the new member account provides administrative access."
     facts: [organizations-accounts-create-role]
+  - id: organizations-049
+    q: "How does an existing AWS account join an AWS Organizations organization by invitation?"
+    a: "The management account sends an invitation and an authorized administrator of the invited account accepts it."
+    facts: [account-invitation]
 ---
 
 AWS Organizations groups accounts for central management and billing. An organizational unit (OU) is a folder for accounts or other OUs; policies inherited through that folder hierarchy apply to its accounts.
@@ -206,6 +213,7 @@ For activity alerts, configure a CloudTrail trail and an EventBridge rule in `us
 
 ### Exam cues
 
+- If the question says an existing account must join an organization, think invitation and acceptance, because the invited account must accept.
 - If the question says find completely untagged resources in a tag policy compliance report, think a separate search, because the report does not flag them as noncompliant.
 - If the question says an enforced tag policy still lets a noncompliant tag value through, think unsupported resource type or operation, because tag policy enforcement applies only to supported types and operations.
 - If the question says an invited account lacks the administrative access role, think create the role explicitly, because invitation does not create it.

@@ -41,6 +41,12 @@ facts:
   - id: private-endpoint
     text: "A Secrets Manager interface VPC endpoint provides a private connection through AWS PrivateLink; enabling private DNS lets clients keep using the service's standard Regional DNS name."
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html
+  - id: lambda-db-secret
+    text: "AWS recommends Secrets Manager over Lambda environment variables for database credentials."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html
+  - id: lambda-runtime-secret
+    text: "A Lambda function can retrieve database credentials from Secrets Manager at runtime."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html
 cards:
   - id: secrets-manager-011
     q: What does Secrets Manager return when GetSecretValue has no VersionId or VersionStage?
@@ -66,6 +72,14 @@ cards:
     q: "A VPC-connected AWS Lambda function must retrieve an AWS Secrets Manager value over a private connection while keeping the standard Regional service name. What should the team configure?"
     a: "A Secrets Manager interface VPC endpoint with private DNS enabled. The standard Regional name then reaches the service through the private endpoint."
     facts: [private-endpoint]
+  - id: secrets-manager-039
+    q: "Where does AWS recommend storing database credentials used by an AWS Lambda function?"
+    a: "Use AWS Secrets Manager rather than storing the credentials in Lambda environment variables."
+    facts: [lambda-db-secret]
+  - id: secrets-manager-040
+    q: "How can an AWS Lambda function obtain database credentials without embedding their values in its configuration?"
+    a: "Retrieve a Secrets Manager secret at runtime, for example with the parameters and secrets Lambda extension."
+    facts: [lambda-runtime-secret]
 ---
 Secrets Manager stores encrypted credentials separately from application code. A secret has metadata and versions of its value; applications retrieve the required version at runtime, meaning while the application is running.
 
@@ -86,6 +100,8 @@ Secrets Manager stores encrypted credentials separately from application code. A
 
 ### Exam cues
 
+- If the question says avoid embedding database passwords in Lambda configuration, think runtime retrieval from Secrets Manager, because the function can retrieve the stored secret.
+- If the question says a Lambda function needs database credentials, think Secrets Manager, because AWS recommends it over environment variables for sensitive values.
 - If the question says read the current password without pinning a version, think GetSecretValue without version selectors, because AWSCURRENT is the default.
 - If the question says ECS kept the old password after rotation, think new tasks, because startup injection does not refresh a running container.
 

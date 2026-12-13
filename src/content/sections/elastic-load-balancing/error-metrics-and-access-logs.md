@@ -56,7 +56,42 @@ facts:
   - id: gateway-timeout
     text: "Application Load Balancer can generate HTTP 504 when it cannot connect to a target within the connection timeout or when a connected target does not respond before the idle timeout."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html#http-504-issues
+  - id: classic-spillover
+    text: Classic Load Balancer SpilloverCount counts requests rejected when its surge queue is full.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-cloudwatch-metrics.html#loadbalancing-metrics-clb
+  - id: classic-queue
+    text: Classic Load Balancer SurgeQueueLength counts HTTP requests or TCP connections waiting for a healthy instance.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-cloudwatch-metrics.html#loadbalancing-metrics-clb
+  - id: classic-backend-errors
+    text: Classic Load Balancer BackendConnectionErrors counts failed connections to registered instances, including health check connection errors.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-cloudwatch-metrics.html#loadbalancing-metrics-clb
+  - id: active-connections
+    text: ALB ActiveConnectionCount counts concurrent TCP connections on both the client and target sides.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html#load-balancer-metric-table
+  - id: trace-header
+    text: ALB adds or updates the X-Amzn-Trace-Id request header before forwarding to a target.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-request-tracing.html
+  - id: log-region
+    text: An ALB access log S3 bucket must be in the same Region as the load balancer.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html#access-log-create-bucket
 cards:
+  - id: elastic-load-balancing-101
+    q: Which Classic Load Balancer metrics distinguish a full surge queue from failed connections to instances?
+    a: SpilloverCount counts rejected requests when the queue is full. SurgeQueueLength counts waiting requests or connections. BackendConnectionErrors counts failed instance connections, including health check errors.
+    facts: [classic-spillover, classic-queue, classic-backend-errors]
+  - id: elastic-load-balancing-102
+    q: Does ALB ActiveConnectionCount measure the number of distinct users?
+    a: No. It counts concurrent TCP connections on both sides of the load balancer.
+    facts: [active-connections]
+    trap: true
+  - id: elastic-load-balancing-103
+    q: Which header does an Application Load Balancer add or update for request tracing?
+    a: X-Amzn-Trace-Id.
+    facts: [trace-header]
+  - id: elastic-load-balancing-104
+    q: Where must the S3 bucket for an Application Load Balancer's access logs be located?
+    a: In the same AWS Region as the load balancer.
+    facts: [log-region]
   - id: elastic-load-balancing-001
     q: An ALB returns 5XX responses after a deployment. How can the team identify their origin?
     a: Compare Sum for HTTPCode_ELB_5XX_Count and HTTPCode_Target_5XX_Count. The first counts
@@ -110,6 +145,10 @@ ALB metrics show trends in errors, connections, and response time. Access logs r
 
 ### Exam cues
 
+- If the question says Classic Load Balancer requests are rejected after the queue fills, think `SpilloverCount`, because it counts those rejected requests.
+- If the question says count ALB users from active connections, think TCP connections on both sides, because `ActiveConnectionCount` is not a distinct user count.
+- If the question says trace an ALB request, think `X-Amzn-Trace-Id`, because ALB adds or updates that header.
+- If the question says choose an S3 bucket for ALB access logs, think the load balancer's Region, because the bucket must be in that Region.
 - If the question says an ALB returns HTTP 504 despite healthy targets, think connection and response timeouts, because health checks do not guarantee timely handling of every request.
 - If the question says count every request using Application Load Balancer access logs, think best effort, because logs may omit requests.
 - If the question says 5XX responses rose after deployment, think compare ALB and target counters, because they distinguish response origin.

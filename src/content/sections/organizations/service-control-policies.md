@@ -77,6 +77,12 @@ facts:
   - id: organizations-scp-request-tag
     text: "An SCP can deny a create action such as ec2:RunInstances when a required tag is missing from the request, using a Null condition on aws:RequestTag/<key>."
     source: https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/implementing-and-enforcing-tagging.html
+  - id: root-credentials-scp
+    text: "An SCP can restrict a member account root user even when that account has root credentials enabled."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html
+  - id: tag-iac-hook
+    text: "To enforce required tag keys through CloudFormation, configure the tag policy and activate the tagging compliance hook in each relevant account and Region."
+    source: https://docs.aws.amazon.com/organizations/latest/userguide/enforce-required-tag-keys-iac.html
 diagrams:
   - id: organizations-scp-path
     title: Every level must permit the action
@@ -195,6 +201,14 @@ cards:
     q: How can an AWS Organizations SCP block creation of supported resources that lack a required tag key?
     a: Deny the creation action when `aws:RequestTag` for that required key is absent using a `Null` condition.
     facts: [organizations-scp-request-tag]
+  - id: organizations-050
+    q: "How can AWS Organizations enforce required tag keys in CloudFormation deployments?"
+    a: "Define required keys in the tag policy and activate the tagging compliance hook in each relevant account and Region. Configure fail mode to block noncompliant deployments."
+    facts: [tag-iac-hook]
+  - id: organizations-051
+    q: "Can an AWS Organizations SCP restrict a member account root user whose credentials are still enabled?"
+    a: "Yes. An SCP can restrict root user actions without removing those credentials."
+    facts: [root-credentials-scp, organizations-scp-member-root]
 ---
 
 A service control policy (SCP) is an organization-wide permissions limit for member-account identities. A principal is the identity making a request, such as a user or role. Passing SCP evaluation only leaves an action eligible; access still needs the appropriate IAM or resource policy.
@@ -213,11 +227,13 @@ Common SCP guardrails also deny `organizations:LeaveOrganization` so member acco
 
 ### Exam cues
 
+- If the question says CloudFormation must enforce required tag keys, think the configured tagging compliance hook, because a tag policy alone does not activate it.
+- If the question says restrict member account root actions without removing credentials, think an SCP, because its restrictions apply while those credentials remain enabled.
 - If the question says an IAM administrator is denied by an SCP, think the entire policy path, because IAM cannot override the ceiling.
 - If the question says a deny-only SCP replaces `FullAWSAccess`, think missing Allow, because a Deny statement does not supply the required Allow.
 - If the question says protect baseline Config without blocking all administration, think selected action denies, because SCPs can restrict specific operations.
 - If the question says a Region-deny SCP must also limit which services run in allowed Regions, think a separate service restriction, because the Region condition alone leaves services unrestricted there.
-- If the question says block resource creation when a required tag key is missing, think an SCP with `aws:RequestTag` and a `Null` condition, because tag policies do not block untagged resources.
+- If the question says block resource creation when a required tag key is missing, think an SCP with `aws:RequestTag` and a `Null` condition, because the SCP evaluates the creation request.
 
 ### Remember
 

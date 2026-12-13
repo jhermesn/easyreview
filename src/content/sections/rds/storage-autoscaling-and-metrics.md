@@ -70,6 +70,12 @@ facts:
   - id: guru-support-end
     text: Customers signed up before October 29, 2026 can use DevOps Guru until support ends on September 30, 2027.
     source: https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html
+  - id: memory-metric
+    text: "FreeableMemory measures available random access memory for an RDS DB instance."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-metrics.html#rds-cw-metrics-instance
+  - id: binlog-metric
+    text: "BinLogDiskUsage measures the disk space used by binary logs on RDS for MySQL and MariaDB."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-metrics.html#rds-cw-metrics-instance
 cards:
   - id: rds-001
     q: An RDS DB instance is slow while disk requests accumulate. Which CloudWatch metrics distinguish
@@ -125,6 +131,14 @@ cards:
     q: Amazon RDS needs proactive performance advice and anomaly-based insights. Which features provide these?
     a: Performance Insights with paid retention provides proactive recommendations. DevOps Guru for RDS adds anomaly-based insights, but it is closed to new customers since October 29, 2026 and its support ends September 30, 2027.
     facts: [proactive-insights, guru-insights, guru-new-customers-blocked, guru-support-end]
+  - id: rds-144
+    q: "Which Amazon RDS metric measures available memory?"
+    a: "FreeableMemory."
+    facts: [memory-metric]
+  - id: rds-145
+    q: "Which Amazon RDS metric measures disk space used by MySQL binary logs?"
+    a: "BinLogDiskUsage."
+    facts: [binlog-metric]
 ---
 
 RDS storage autoscaling automatically grows a DB instance's allocated disk space up to a configured ceiling. CloudWatch metrics separately show disk queues, operation times, CPU use, and connections.
@@ -137,6 +151,10 @@ RDS storage autoscaling automatically grows a DB instance's allocated disk space
 4. For a database that requires predictable I/O performance and consistently low latency, choose Provisioned IOPS SSD storage. Storage autoscaling addresses capacity growth separately.
 
 ### Exam cues
+
+- If the question says which Amazon RDS metric measures disk space used by MySQL binary logs, think binLogDiskUsage, because binLogDiskUsage measures the disk space used by binary logs on RDS for MySQL and MariaDB.
+
+- If the question says which Amazon RDS metric measures available memory, think freeableMemory, because freeableMemory measures available random access memory for an RDS DB instance.
 
 - If the question says unpredictable disk growth, think storage autoscaling with a suitable maximum, because RDS can automatically increase allocated storage up to that limit.
 - If the question says rising disk queues and slow queries, think queue, latency, IOPS, and throughput metrics together, because they describe different parts of disk activity. IOPS means operations per second; throughput means bytes transferred per second.

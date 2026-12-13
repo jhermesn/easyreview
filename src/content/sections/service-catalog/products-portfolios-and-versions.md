@@ -39,6 +39,12 @@ facts:
   - id: legacy-terraform
     text: Terraform Open Source is no longer valid for new products or provisioned products; existing resources support only update or termination before migration.
     source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/update_terraform_open_source_to_external.html#update_terraform_open_source_to_external
+  - id: remove-import
+    text: "A recipient can remove an imported Service Catalog portfolio but cannot delete it."
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/portfoliomgmt-create.html
+  - id: autotag-identifiers
+    text: "Service Catalog AutoTags include the ARNs of the provisioning principal, portfolio, product and provisioned product on supported resources."
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/autotags.html
 cards:
   - id: service-catalog-019
     q: Auditors need to know who can launch an AWS Service Catalog product and which role and parameter restrictions apply. Where should they look?
@@ -72,6 +78,14 @@ cards:
       - portfolio
       - access
 
+  - id: service-catalog-039
+    q: "Can a recipient delete an imported AWS Service Catalog portfolio?"
+    a: "No. The recipient can remove the imported portfolio locally."
+    facts: [remove-import]
+  - id: service-catalog-041
+    q: "Which identifiers can AWS Service Catalog AutoTags attach to supported provisioned resources?"
+    a: "The provisioning principal, portfolio, product and provisioned product ARNs."
+    facts: [autotag-identifiers]
 ---
 AWS Service Catalog gives users approved infrastructure templates they can deploy themselves. A product is the offering, a portfolio is its access-controlled collection, and a provisioned product is a deployed instance.
 
@@ -83,6 +97,10 @@ AWS Service Catalog gives users approved infrastructure templates they can deplo
 4. The administrator can publish additional versions. Users with portfolio access can select them.
 
 ### Exam cues
+
+- If the question says which identifiers can AWS Service Catalog AutoTags attach to supported provisioned resources, think the provisioning principal, portfolio, product and provisioned product ARNs, because service Catalog AutoTags include the ARNs of the provisioning principal, portfolio, product and provisioned product on supported resources.
+
+- If the question says can a recipient delete an imported AWS Service Catalog portfolio, think no. The recipient can remove the imported portfolio locally, because a recipient can remove an imported Service Catalog portfolio but cannot delete it.
 
 - If the question says different teams need different rules for the same template, think separate portfolios, because constraints belong to a product within a portfolio.
 - If the question says identify the deployed resources behind a CloudFormation catalog launch, think provisioned product, because that instance is a stack.

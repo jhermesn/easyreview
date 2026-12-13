@@ -68,6 +68,15 @@ facts:
   - id: vpc-pricing
     text: Using a VPC has no additional charge, but some VPC components such as NAT gateways incur charges.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  - id: carrier-gateway
+    text: "A carrier gateway is available only for a VPC containing a subnet in an AWS Wavelength Zone."
+    source: https://docs.aws.amazon.com/wavelength/latest/developerguide/carrier-gateways.html
+  - id: vpc-delete-prerequisites
+    text: "Before deleting a VPC, terminate its EC2 instances and remove resources that created requester-managed network interfaces."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/delete-vpc.html
+  - id: vpc-delete-console
+    text: "The VPC console deletes subnets and several other VPC components when deleting the VPC."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/delete-vpc.html
 cards:
   - id: vpc-026
     q: What is an Amazon VPC subnet, and how many Availability Zones can one subnet span?
@@ -141,6 +150,18 @@ cards:
     a: No. The VPC itself has no additional charge, but components such as NAT gateways can incur charges.
     trap: true
     facts: [vpc-pricing]
+  - id: vpc-171
+    q: "When can an Amazon VPC use a carrier gateway?"
+    a: "When the VPC contains a subnet in an AWS Wavelength Zone."
+    facts: [carrier-gateway]
+  - id: vpc-173
+    q: "What must happen to EC2 instances before deleting their Amazon VPC?"
+    a: "Terminate the instances and remove resources that created requester-managed network interfaces."
+    facts: [vpc-delete-prerequisites]
+  - id: vpc-174
+    q: "What happens to subnets when an Amazon VPC is deleted using the VPC console?"
+    a: "The console deletes the subnets and several other VPC components with the VPC."
+    facts: [vpc-delete-console]
 revised:
   - date: 2026-11-23
     note: The NAT card now tests maintenance responsibility.
@@ -179,8 +200,10 @@ The internet gateway scales horizontally across the VPC and is redundant and hig
 
 ### Exam cues
 
+- If the question says delete a VPC in the console, think its subnets are deleted too, because the console removes them with the VPC.
+- If the question says VPC deletion is blocked by instances, think terminate the instances first, because they must be removed before the VPC.
+- If the question says connect a Wavelength Zone subnet to the carrier network, think carrier gateway, because it is available for VPCs with a Wavelength Zone subnet.
 - If the question says a VPC is free so its NAT gateway must also be free, think separate component charges, because NAT gateways incur charges.
-
 - If the question says connect two VPCs over private IP addresses without a VPN, think VPC peering, because it connects the VPCs directly.
 - If the question says outbound IPv6 internet access without inbound initiated connections, think an egress-only internet gateway, because it blocks connections initiated from the internet.
 - If the question says web servers reachable from the internet, think public subnet with an internet gateway, public addresses and permitted security rules, because a gateway alone does not allow traffic.

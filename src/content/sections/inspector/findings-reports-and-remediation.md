@@ -24,11 +24,18 @@ facts:
   - id: findings-remediation-details
     text: Inspector findings describe affected resources, severity, and remediation guidance for the detected vulnerability.
     source: https://docs.aws.amazon.com/inspector/latest/user/findings-understanding.html
+  - id: report-api
+    text: "The Inspector CreateFindingsReport API creates a findings report."
+    source: https://docs.aws.amazon.com/inspector/v2/APIReference/API_CreateFindingsReport.html
 cards:
   - id: inspector-015
     q: "A security team needs a CSV or JSON file of its Amazon Inspector findings for review outside the console. What must it provide when it exports the report?"
     a: "An S3 bucket for the report and an AWS KMS key to encrypt it.\nThe export file format is CSV or JSON."
     facts: [findings-report-export]
+  - id: inspector-016
+    q: "Which Amazon Inspector API can automation call to create a findings report?"
+    a: "CreateFindingsReport."
+    facts: [report-api]
 ---
 Amazon Inspector findings describe affected resources, severity, and how to remediate a detected vulnerability. Export a findings report when a team needs a CSV or JSON file for review outside the console. The export goes to Amazon S3 and uses the AWS KMS key you select for encryption.
 
@@ -41,6 +48,8 @@ Amazon Inspector findings describe affected resources, severity, and how to reme
 5. Export in CSV or JSON format. If export fails, investigate Region alignment and those resource policies.
 
 ### Exam cues
+
+- If the question says which Amazon Inspector API can automation call to create a findings report, think createFindingsReport, because the Inspector CreateFindingsReport API creates a findings report.
 
 - If the question says review Inspector findings outside the console, think an encrypted report in S3, because Inspector exports CSV or JSON using a selected KMS key.
 - If the question says the report omits non-active findings, think the default scope, because an unfiltered export includes active findings in the current Region.

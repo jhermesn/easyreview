@@ -101,6 +101,18 @@ facts:
   - id: forward-authorization
     text: "CloudFront can forward the Authorization header using an origin request policy, but when the origin uses it for access control, either include Authorization in the cache key or disable caching so unauthorized viewers cannot receive cached responses."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html
+  - id: origin-policy-cookies
+    text: "A CloudFront origin request policy can forward selected viewer cookies to the origin."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-request-understand-origin-request-policy.html
+  - id: device-header-cache
+    text: "CloudFront can cache by User-Agent, but AWS recommends device-type headers to avoid the many User-Agent variants."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/header-caching.html
+  - id: origin-header-overwrite
+    text: "CloudFront replaces a matching viewer header value with its configured custom origin header value."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html
+  - id: query-cache-variants
+    text: "Caching on only query parameters that change the origin response can reduce duplicate variants and improve the CloudFront cache hit ratio."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.html
 cards:
   - id: cloudfront-001
     q: What decides which CloudFront origin and settings handle a request?
@@ -179,6 +191,22 @@ cards:
     q: "A CloudFront distribution denies access from selected countries. How does it determine the country, and what response does a blocked viewer receive?"
     a: "It maps the viewer IP address to a country and returns HTTP 403 for a blocked request. Use a geolocation service for rules finer than country level."
     facts: [cache-geo, cache-geo-custom]
+  - id: cloudfront-085
+    q: "A CloudFront origin needs selected viewer cookies without adding them to the cache key. What should the team configure?"
+    a: "Use an origin request policy that selects those cookies."
+    facts: [origin-policy-cookies, cache-origin-policy]
+  - id: cloudfront-086
+    q: "A CloudFront origin serves different pages for mobile and desktop clients. How can it avoid many User-Agent cache variants?"
+    a: "Use CloudFront device-type headers in the cache key."
+    facts: [device-header-cache]
+  - id: cloudfront-087
+    q: "What happens when a viewer sends a header that matches a configured CloudFront custom origin header?"
+    a: "CloudFront overwrites the viewer value with the configured value before forwarding."
+    facts: [origin-header-overwrite]
+  - id: cloudfront-088
+    q: "How can CloudFront improve cache hits when only one query parameter changes the origin response?"
+    a: "Include only the response-changing parameter in the cache key."
+    facts: [query-cache-variants]
 ---
 CloudFront delivers web content through edge locations, which are servers that keep copies near viewers, the clients requesting content. An origin holds the original content. A distribution is the configuration that connects those origins to viewers; its cache behaviors are ordered rules for different URL paths.
 
@@ -200,6 +228,11 @@ For selected files or city-level rules, an application can check a geolocation s
 CloudFront maps viewer IP addresses to countries for its distribution-wide geographic restriction. A request blocked by that restriction receives HTTP `403`.
 
 ### Exam cues
+
+- If the question says forward selected cookies without varying the cache key, think an origin request policy, because it can forward cookies separately.
+- If the question says cache by device type with fewer variants, think CloudFront device headers, because User-Agent has many values.
+- If the question says an origin header conflicts with a viewer header, think the configured origin value, because CloudFront overwrites the viewer value.
+- If the question says query parameters create identical cached copies, think cache only by parameters that change the response, because fewer variants can improve cache hits.
 
 - If the question says choose an origin from a request header, think Lambda@Edge, because cache behaviors match paths.
 - If the question says a tracing header must reach the origin without creating extra cached copies, think origin request policy, because forwarding and cache identity are separate.

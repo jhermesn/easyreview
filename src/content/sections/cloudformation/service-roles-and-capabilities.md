@@ -36,6 +36,9 @@ facts:
     text: AWS recommends reviewing a macro-processed change set because macros can add resources,
       including IAM resources.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros-overview.html#template-macros-change-sets
+  - id: iam-regional-names
+    text: "Reusing a template with custom IAM names across Regions can make stacks share IAM resources, with unintended effects."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html
 cards:
   - id: cloudformation-045
     q: A CloudFormation template with custom-named IAM resources fails with InsufficientCapabilities.
@@ -77,6 +80,10 @@ cards:
     facts:
       - pass-role
       - trust
+  - id: cloudformation-175
+    q: "Why should CloudFormation templates avoid reusing custom IAM names across Regions?"
+    a: "Stacks can share IAM resources and affect each other. Use Region-specific names."
+    facts: [iam-regional-names]
 ---
 A CloudFormation service role defines which AWS resource actions CloudFormation can perform for a stack. Capabilities are separate acknowledgments that a template can create IAM resources or expand macros.
 
@@ -94,6 +101,7 @@ A CloudFormation service role defines which AWS resource actions CloudFormation 
 
 ### Exam cues
 
+- If the question says a named IAM resource is deployed in several Regions, think Region-specific names, because stacks can share the same IAM resource.
 - If the question says custom IAM names cause `InsufficientCapabilities`, think `CAPABILITY_NAMED_IAM`, because the template needs that acknowledgment.
 - If the question says directly create a stack containing macros, think `CAPABILITY_AUTO_EXPAND`, because template processing can add resources before provisioning.
 - If the question says operators gain unexpected resource access through a stack, think the service role's permissions, because stack operations can use that attached role.

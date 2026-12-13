@@ -50,6 +50,9 @@ facts:
     text: RDS for MySQL replication can stop if the replica's max_allowed_packet is smaller than the
       source's; use matching values in their parameter groups to resolve this error.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Troubleshooting.html#USER_ReadRepl.Troubleshooting
+  - id: instance-class-capacity
+    text: "The RDS DB instance class determines the compute and memory capacity of the instance."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html
 diagrams:
   - id: rds-regional-replica-promotion
     title: Cross-Region replica before and after promotion
@@ -152,6 +155,10 @@ cards:
       - regional-copy
       - recovery-steps
       - replica-lag
+  - id: rds-151
+    q: "How can a team give an Amazon RDS DB instance more compute and memory?"
+    a: "Choose an instance class with greater compute and memory capacity."
+    facts: [instance-class-capacity]
 ---
 
 A read replica is a database copy used to move read queries away from an RDS source. Supported replicas can also provide a recovery copy in another Region. The RDS read-replica guide explains that replication is asynchronous: the source can commit a write before the replica receives it.
@@ -165,6 +172,9 @@ A read replica is a database copy used to move read queries away from an RDS sou
 5. For a MySQL replica stopped by a packet size error, match `max_allowed_packet` in the source and replica parameter groups.
 
 ### Exam cues
+
+- If the question says an RDS workload needs more compute and memory, think a larger suitable DB instance class, because the class determines those capacities.
+
 
 - If the question says reporting queries overload the source, think read replicas, because they move read work to separate database instances.
 - If the question says recover in another Region with a running database copy, think cross-Region read replica promotion, because the replica can become standalone. Account for recent writes that have not replicated.

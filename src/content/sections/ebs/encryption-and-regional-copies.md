@@ -69,6 +69,9 @@ facts:
   - id: default-key
     text: "Each Region has an EBS default KMS key, initially the AWS managed key aws/ebs; the account can select a customer managed key as that Regional default."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html#ebs-default-encryption-key
+  - id: root-encryption
+    text: "An EBS root volume can be encrypted."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/replace-root.html
 cards:
   - id: ebs-060
     q: Can an asymmetric AWS KMS key encrypt an Amazon EBS volume?
@@ -144,6 +147,10 @@ cards:
     q: "A team wants new Amazon EBS volumes in one Region to use its customer managed KMS key by default. What should it configure?"
     a: "Set that customer managed key as the Region's EBS default KMS key. The initial default is the AWS managed key aws/ebs."
     facts: [default-key]
+  - id: ebs-092
+    q: "Can an EC2 instance use an encrypted EBS root volume?"
+    a: "Yes. EBS root volumes can be encrypted."
+    facts: [root-encryption]
 diagrams:
   - id: ebs-encrypted-regional-recovery
     title: Copy an encrypted snapshot before regional recovery
@@ -228,6 +235,7 @@ To encrypt an existing unencrypted disk, take a snapshot, make an encrypted copy
 
 ### Exam cues
 
+- If the question says encrypt the EC2 boot disk, think an encrypted EBS root volume, because root volumes support encryption.
 - If the question says choose a KMS key for EBS encryption, think a symmetric encryption key, because EBS does not support asymmetric keys for volume encryption.
 - If the question says creating or attaching an encrypted EBS volume fails despite EC2 permissions, think KMS permissions and the KMS key policy, because both IAM and the key policy must allow cryptographic actions on the key.
 - If the question says recover encrypted EBS data in another Region, think snapshot copy and destination key access, because the source snapshot is regional.

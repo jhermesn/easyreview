@@ -48,6 +48,12 @@ facts:
   - id: termination-events
     text: "EC2 Auto Scaling emits a termination lifecycle action event when an instance enters the wait state and a successful termination event after termination."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-event-reference.html
+  - id: worker-protection
+    text: "An EC2 Auto Scaling worker can enable instance scale-in protection during a job and turn it off after processing."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html
+  - id: protection-limits
+    text: "Instance scale-in protection does not prevent unhealthy instance replacement or manual termination."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html
 cards:
   - id: ec2-auto-scaling-014
     q: An EC2 Auto Scaling instance must finish installing software before load balancer registration. What should the group use?
@@ -95,6 +101,10 @@ cards:
     q: Can an EC2 Auto Scaling lifecycle hook send a notification directly to a Lambda function?
     a: Yes. A hook can target Lambda directly, or an EventBridge rule can invoke Lambda from a lifecycle event.
     facts: [direct-notification-targets, event-lambda]
+  - id: ec2-auto-scaling-102
+    q: "How can an EC2 Auto Scaling queue worker avoid scale-in during a long job?"
+    a: "Enable instance scale-in protection while processing and disable it when the job finishes. It does not prevent unhealthy replacement or manual termination."
+    facts: [worker-protection, protection-limits]
 diagrams:
   - id: asg-launch-hook-flow
     title: Launch hook before load balancer registration
@@ -161,6 +171,8 @@ A lifecycle hook pauses an EC2 Auto Scaling instance while custom work finishes.
 3. Complete the action with CONTINUE to allow registration and service entry. Send heartbeats if work needs more time, within the global timeout.
 4. A termination hook holds an instance in Terminating:Wait while automation collects logs. Completing the action permits termination.
 ### Exam cues
+
+- If the question says a worker must finish a job before scale-in, think instance scale-in protection, because the worker can enable it while processing.
 
 - If the question says collect logs before an Auto Scaling instance terminates, think a termination lifecycle action event, because the successful termination event arrives after termination.
 - If the question says invoke Lambda for an EC2 Auto Scaling lifecycle hook, think a direct notification target or an EventBridge rule, because both can invoke the function.

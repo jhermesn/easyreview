@@ -99,6 +99,15 @@ facts:
   - id: auth-password
     text: Valkey and Redis OSS AUTH can require clients to supply a password before running commands.
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth.html
+  - id: redis-aof-unsupported
+    text: "ElastiCache does not support the appendonly and appendfsync parameters for Redis OSS 2.8.22 and later."
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/VersionManagementConsiderations.html
+  - id: rds-multi-az
+    text: "An Amazon RDS Multi-AZ deployment provides automatic failover for the database."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+  - id: redis-online-down
+    text: "Supported ElastiCache Redis OSS clusters can scale down online while serving requests."
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/redis-cluster-vertical-scaling.html
 diagrams:
   - id: elasticache-multi-az
     title: A replica in another Availability Zone can become primary
@@ -236,6 +245,18 @@ cards:
     q: What must a client provide before running commands on an Amazon ElastiCache Redis OSS server protected by AUTH?
     a: The configured authentication token or password.
     facts: [auth-password]
+  - id: elasticache-036
+    q: "Can ElastiCache Redis OSS 2.8.22 or later use appendonly and appendfsync?"
+    a: "No. ElastiCache does not support those parameters for these versions."
+    facts: [redis-aof-unsupported]
+  - id: elasticache-039
+    q: "Does ElastiCache Multi-AZ provide automatic failover for the underlying Amazon RDS database?"
+    a: "No. Configure RDS Multi-AZ separately for database failover."
+    facts: [rds-multi-az]
+  - id: elasticache-040
+    q: "Can a supported ElastiCache Redis OSS cluster serve requests while scaling down its node type?"
+    a: "Yes. Online vertical scaling supports scaling down with minimal downtime."
+    facts: [redis-online-down]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -264,6 +285,12 @@ ElastiCache keeps data in memory to serve application reads without repeatedly q
 | Node-based Memcached growth | Partition data across more nodes; these nodes do not replicate each other |
 
 ### Exam cues
+
+- If the question says reduce Redis OSS node size while serving requests, think online vertical scaling, because supported clusters continue to serve requests.
+
+- If the question says protect both cache and database from a Zone failure, think separate ElastiCache and RDS Multi-AZ configurations, because each protects its own service.
+
+- If the question says enable append-only persistence on Redis OSS 2.8.22 or later in ElastiCache, think unsupported parameters, because appendonly and appendfsync are unavailable.
 
 - If the question says protect commands on a Redis OSS server with AUTH, think a client password, because AUTH can require one before commands run.
 - If the question says renew an IAM-authenticated ElastiCache connection during a transaction, think reauthenticate outside the MULTI/EXEC block, because reauthentication is not supported inside it.

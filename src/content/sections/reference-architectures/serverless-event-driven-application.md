@@ -42,6 +42,12 @@ facts:
   - id: active-tracing
     text: Lambda Active tracing automatically sends segments for sampled requests.
     source: https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html
+  - id: mediaconvert-transcoding
+    text: "AWS Elemental MediaConvert converts file-based video inputs into outputs for distribution."
+    source: https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
+  - id: video-input-output
+    text: "An AWS video workflow can use separate S3 input and output prefixes for source videos and transcoded files."
+    source: https://aws.amazon.com/blogs/networking-and-content-delivery/serverless-video-on-demand-vod-workflow/
 diagrams:
   - id: serverless-event-driven-application
     title: Serverless web front end, API and asynchronous event processing
@@ -136,6 +142,14 @@ cards:
     a: "Report **partial batch failures** from the function, returning only the failed message IDs, so successful messages are not processed again."
     trap: true
     facts: [sqs-lambda]
+  - id: reference-architectures-334
+    q: "Which AWS service converts file-based video into formats for distribution?"
+    a: "AWS Elemental MediaConvert runs file-based video transcoding jobs."
+    facts: [mediaconvert-transcoding]
+  - id: reference-architectures-335
+    q: "How can a MediaConvert workflow keep source videos available for later jobs?"
+    a: "Keep source videos in an S3 input prefix and write transcoded outputs to a separate prefix."
+    facts: [video-input-output]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -166,6 +180,8 @@ A serverless design answers questions that ask for no servers to manage, cost th
 
 ### Exam cues
 
+- If the question says retain a source video for another MediaConvert job, think separate input and output prefixes, because the source object remains available.
+- If the question says convert video files for distribution, think AWS Elemental MediaConvert, because it runs file-based transcoding jobs.
 - If the question says the API must not wait for slow downstream work, think publish an event or message and return, because the asynchronous path scales on its own.
 - If the question says many services must react to one event and more will come, think EventBridge rules, because consumers are added without touching the producer.
 - If the question says a downstream system cannot take bursts, think SQS between them with maximum concurrency on the event source mapping, because messages wait instead.

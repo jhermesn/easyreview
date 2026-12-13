@@ -59,6 +59,27 @@ facts:
   - id: lambda-s3-code
     text: A Lambda function whose code is in S3 is updated by CloudFormation only when S3Bucket, S3Key or S3ObjectVersion changes; uploading new code to the same key leaves the stack with nothing to update.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-code.html
+  - id: policy-protection
+    text: "A stack policy restricts update actions on selected resources; IAM controls access to AWS actions and resources."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html
+  - id: policy-default-deny
+    text: "After a stack policy is set, updates not explicitly allowed are denied."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html#stack-policy-reference
+  - id: policy-deny-wins
+    text: "An explicit stack policy Deny overrides an overlapping Allow."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html#stack-policy-reference
+  - id: policy-notresource
+    text: "NotResource can exclude a resource from an Allow statement, but AWS recommends an explicit Deny to protect it."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html#stack-policy-reference
+  - id: policy-principal
+    text: "A stack policy requires Principal to be the wildcard, so the statement applies to all principals."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html#stack-policy-reference
+  - id: direct-preview
+    text: "The CloudFormation console direct-update workflow creates a change set to preview changes before submission."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-direct.html
+  - id: rolling-update
+    text: "AutoScalingRollingUpdate replaces instances in batches and can wait for resource signals while maintaining a minimum in-service capacity."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-updatepolicy.html#cfn-attributes-updatepolicy-rollingupdate
 diagrams:
   - id: cfn-change-flow
     title: Preview and execute a stack update
@@ -210,6 +231,26 @@ cards:
     a: CloudFormation sees no change in S3Bucket, S3Key or S3ObjectVersion. Use a new key or pass the new S3ObjectVersion.
     trap: true
     facts: [lambda-s3-code]
+  - id: cloudformation-180
+    q: "How can a CloudFormation stack policy protect a database while allowing updates to other resources?"
+    a: "Allow updates to the resources and explicitly deny the database updates. Deny overrides Allow."
+    facts: [policy-protection, policy-deny-wins]
+  - id: cloudformation-181
+    q: "What happens to CloudFormation stack updates without an explicit Allow after a stack policy is set?"
+    a: "They are denied. An explicit Deny also overrides an overlapping Allow."
+    facts: [policy-default-deny, policy-deny-wins]
+  - id: cloudformation-182
+    q: "What Principal can a CloudFormation stack policy specify?"
+    a: "Only the wildcard, which applies the statement to all principals."
+    facts: [policy-principal]
+  - id: cloudformation-183
+    q: "Why should a CloudFormation stack policy use an explicit Deny to protect a resource?"
+    a: "NotResource in an Allow can exclude the resource, but AWS recommends explicit Deny for reliable protection."
+    facts: [policy-notresource]
+  - id: cloudformation-195
+    q: "How can CloudFormation roll out an Auto Scaling group change in batches while waiting for readiness?"
+    a: "Use AutoScalingRollingUpdate with capacity limits and resource signals."
+    facts: [rolling-update]
 ---
 A CloudFormation change set is a preview of a proposed stack operation. It separates reviewing changes from executing them, so replacements and removals can be examined before resources change.
 
@@ -226,8 +267,12 @@ A CloudFormation change set is a preview of a proposed stack operation. It separ
 | Some interruption | Update can disrupt resource operation |
 | Replacement | Create a resource with a new physical ID |
 
+The direct-update console workflow shows a change set preview. A stack policy requires explicit allows after it is set. Its `Principal` is `*`. `NotResource` can exclude a resource from an allow, but an explicit deny is recommended to protect it.
+
 ### Exam cues
 
+- If the question says roll out an Auto Scaling group in batches, think AutoScalingRollingUpdate, because it can maintain capacity and wait for readiness signals.
+- If the question says protect a resource during stack updates, think a stack policy with an explicit Deny, because Deny overrides an overlapping Allow. IAM controls access to actions and resources.
 - If the question says a database might be replaced, think `Replacement` and `RequiresRecreation`, because the preview exposes resource and property replacement requirements.
 - If the question says all child-stack changes need review, think `IncludeNestedStacks`, because it previews the hierarchy before root execution.
 - If the question says an RDS DB instance needs a major upgrade, think `EngineVersion` plus `AllowMajorVersionUpgrade: true`, because one selects the version and the other permits that major change.

@@ -174,7 +174,24 @@ facts:
   - id: nlb-client-ip-defaults
     text: "Network Load Balancer preserves client IP addresses by default for instance target groups, but disables preservation by default for TCP and TLS IP target groups; with preservation disabled, targets see the NLB private address."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html#client-ip-preservation
+  - id: target-multiple-groups
+    text: An ALB target can be registered with more than one target group.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html
+  - id: default-rule-conditions
+    text: An ALB listener default rule has an action and cannot have conditions.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html
+  - id: mutual-tls-passthrough
+    text: ALB mutual TLS passthrough sends the client certificate chain in an HTTP header for the target to validate.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/mutual-authentication.html#mtls-http-headers-passthrough
 cards:
+  - id: elastic-load-balancing-105
+    q: How does an Application Load Balancer default listener rule handle conditions?
+    a: The default rule has an action but cannot have conditions. It runs when other rules do not match.
+    facts: [default-rule-conditions, priority]
+  - id: elastic-load-balancing-106
+    q: How can an Application Load Balancer pass a client certificate chain to a target for validation?
+    a: Enable mutual TLS passthrough. ALB forwards the chain in an HTTP header; an HTTPS target group encrypts the backend connection.
+    facts: [mutual-tls-passthrough, alb-https-targets]
   - id: elastic-load-balancing-009
     q: An ALB must route requests by HTTP method and query string. Which feature handles this?
     a: Listener rule conditions. ALB can match http-request-method and query-string alongside host,
@@ -461,6 +478,8 @@ An internet-facing load balancer can front the web tier while an internal load b
 
 ### Exam cues
 
+- If the question says an ALB target must validate the client certificate, think mutual TLS passthrough, because ALB forwards the chain in a header.
+- If the question says reuse an ALB target in multiple groups, think target registration, because a target can belong to more than one group.
 - If the question says encrypt both connections through an NLB while terminating client TLS, think a TLS listener and TLS target group, because each connection needs its own TLS configuration.
 - If the question says TCP IP targets see the NLB address, think client IP preservation, because it defaults to disabled for that target type and protocol.
 - If the question says millions of requests per second at the transport layer, think Network Load Balancer, because it supports that scale with low latency.

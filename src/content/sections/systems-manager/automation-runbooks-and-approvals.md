@@ -131,6 +131,15 @@ facts:
   - id: custom-assume-role
     text: A custom runbook's assumeRole field selects its execution role and can reference an input parameter.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-schemas-features.html#automation-doc-syntax-examples
+  - id: automation-shared-document
+    text: "Systems Manager documents can be shared with other AWS accounts in the same Region."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-ssm-sharing.html
+  - id: automation-quotas
+    text: "Systems Manager Automation has quotas for concurrent executions and execution duration."
+    source: https://docs.aws.amazon.com/general/latest/gr/ssm.html#automation
+  - id: ec2rescue-log-collection
+    text: "EC2Rescue for Windows Server can collect operating system logs for troubleshooting."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Windows-Server-EC2Rescue.html
 diagrams:
   - id: ssm-approval-flow
     title: An approval step gates later runbook actions
@@ -318,6 +327,14 @@ cards:
     q: A Systems Manager Automation must run after an AWS event or from application code. How can each caller start it?
     a: Target the runbook with an EventBridge rule; application code calls StartAutomationExecution. Operators can also use the console or CLI.
     facts: [custom-event-start, custom-sdk-start, custom-console-start, custom-cli-start]
+  - id: systems-manager-146
+    q: "Can an AWS Systems Manager document be shared with another AWS account?"
+    a: "Yes. Share it with accounts in the same Region, for example using AWS Resource Access Manager."
+    facts: [automation-shared-document]
+  - id: systems-manager-147
+    q: "What should operators check when many AWS Systems Manager Automation executions run together or for a long time?"
+    a: "Check the Automation concurrency and execution duration quotas."
+    facts: [automation-quotas]
 ---
 Systems Manager Automation runs a runbook, an ordered set of maintenance or deployment actions. It can coordinate AWS resource operations and pause for a person to approve a step.
 
@@ -333,6 +350,9 @@ For lost Windows administrator access or Linux SSH keys, `AWSSupport-ResetAccess
 
 ### Exam cues
 
+- If the question says reuse a Systems Manager document across accounts, think document sharing, because accounts in the same Region can receive it.
+- If the question says diagnose a Windows EC2 instance using collected logs, think EC2Rescue for Windows Server, because it collects logs for troubleshooting.
+- If the question says many or long-running Automation executions, think service quotas, because both concurrency and duration are limited.
 - If the question says author a custom Systems Manager workflow, think JSON or YAML with schema `0.3`, `parameters`, and `mainSteps`, because Automation has its own document schema. Bind `AutomationAssumeRole` through `assumeRole` for role-based execution.
 - If the question says combine API calls, embedded code, node commands, and conditions, think `aws:executeAwsApi`, `aws:executeScript`, `aws:runCommand`, and `aws:branch`, because each action handles a different step. Named outputs carry results forward.
 - If the question says start a runbook after an event, think an EventBridge target, because a matching rule can initiate Automation. Manual callers use the console or CLI; SDK callers use `StartAutomationExecution`.

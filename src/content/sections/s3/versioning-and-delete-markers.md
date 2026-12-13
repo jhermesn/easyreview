@@ -60,6 +60,21 @@ facts:
     text: The current version is returned by default; a previous version becomes noncurrent when a newer
       version becomes current.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html#versioning-workflows
+  - id: expected-owner
+    text: "An S3 request can specify the expected bucket owner account ID; a mismatch causes access to be denied."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-owner-condition.html#bucket-owner-condition-use
+  - id: empty-versions
+    text: "Before deleting a versioned S3 bucket, remove all object versions and delete markers."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html
+  - id: force-versioned
+    text: "The AWS CLI s3 rb --force option does not delete versioned objects."
+    source: https://docs.aws.amazon.com/cli/latest/reference/s3/rb.html
+  - id: many-versions
+    text: "An S3 object with millions of versions can cause bucket request throttling and 503 errors on PUT or DELETE requests."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshooting-versioning.html#performance-degradation
+  - id: strong-consistency
+    text: "S3 provides strong read-after-write consistency for object writes and deletes."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel
 diagrams:
   - id: s3-delete-marker-recovery
     title: Recovering from an ordinary versioned delete
@@ -144,6 +159,22 @@ cards:
       - mfa-root-interface
       - mfa-actions
       - mfa-lifecycle
+  - id: s3-278
+    q: "An S3 bucket must be deleted after versioning was enabled. Is aws s3 rb --force sufficient?"
+    a: "No. Delete every object version and delete marker first; the force option does not delete versioned objects."
+    facts: [empty-versions, force-versioned]
+  - id: s3-279
+    q: "A versioned S3 bucket receives 503 responses for PUT and DELETE requests. What versioning issue can cause this?"
+    a: "An object with millions of versions can cause S3 to throttle bucket requests."
+    facts: [many-versions]
+  - id: s3-280
+    q: "An S3 request specifies an expected bucket owner. What does S3 do if the account ID differs?"
+    a: "It denies the request; the parameter verifies bucket ownership."
+    facts: [expected-owner]
+  - id: s3-291
+    q: "What consistency does S3 provide after a successful object write or delete?"
+    a: "Strong read-after-write consistency."
+    facts: [strong-consistency]
 ---
 S3 Versioning keeps earlier copies when an object is overwritten or deleted. An object key is its name within a bucket; a version ID selects one saved copy of that name.
 
@@ -155,6 +186,12 @@ S3 Versioning keeps earlier copies when an object is overwritten or deleted. An 
 4. Use a version ID to target permanent deletion of one version. MFA delete can add a requirement for an authentication code.
 
 ### Exam cues
+
+- If the question says read an S3 object after a successful write or delete, think strong consistency, because later reads reflect that operation.
+
+- If the question says delete a versioned S3 bucket, think remove every version and delete marker, because CLI force does not remove versioned objects.
+- If the question says PUT or DELETE requests return 503 in a versioned bucket, think millions of versions of one object, because S3 can throttle the bucket.
+- If the question says verify the bucket account before a request, think expected bucket owner, because S3 rejects a mismatch.
 
 - If the question says an overwritten S3 file must be recovered, think versioning and retrieval of the earlier version, because each write retains a separate copy.
 - If the question says an S3 object vanished after an ordinary delete, think delete-marker removal, because the earlier versions remain.

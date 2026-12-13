@@ -80,6 +80,21 @@ facts:
   - id: aurora-export-no-restore
     text: Aurora cannot restore exported snapshot data from S3 into a new DB cluster.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-export-snapshot.Considerations.html
+  - id: aurora-pitr-writer
+    text: "For an Aurora point-in-time restore, the console creates the writer; CLI and API restores require a separate primary DB instance."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-pitr.html
+  - id: dms-ongoing
+    text: "AWS DMS ongoing replication applies changes from a source database to a target database."
+    source: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html
+  - id: aws-backup-scheduled
+    text: "AWS Backup can schedule periodic RDS snapshot backups under a backup plan."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/rds-backup.html
+  - id: aws-backup-retention
+    text: "AWS Backup snapshot retention can exceed the 35-day maximum for continuous backups."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html
+  - id: mysql-standby-snapshot
+    text: "For a Multi-AZ RDS for MySQL DB instance, snapshots use the standby without suspending I/O on the primary."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html
 cards:
   - id: rds-007
     q: An accidental table deletion is committed on an RDS Multi-AZ DB instance. Is failover sufficient
@@ -166,6 +181,26 @@ cards:
     a: No. Aurora exports snapshot data for analysis, but the exported data cannot restore a DB cluster.
     trap: true
     facts: [aurora-snapshot-export, aurora-export-no-restore]
+  - id: rds-134
+    q: "An Aurora point-in-time restore uses the CLI. How is its writer created?"
+    a: "Create the primary DB instance separately. The console creates it automatically."
+    facts: [aurora-pitr-writer]
+  - id: rds-135
+    q: "Does AWS DMS ongoing replication replace a historical RDS backup for point-in-time recovery?"
+    a: "No. Ongoing replication applies source changes to the target; use a backup for historical recovery."
+    facts: [dms-ongoing, pitr-window]
+  - id: rds-141
+    q: "How can a team schedule Amazon RDS snapshots with AWS Backup?"
+    a: "Configure periodic snapshots in an AWS Backup plan."
+    facts: [aws-backup-scheduled]
+  - id: rds-142
+    q: "Can AWS Backup retain Amazon RDS snapshots longer than the continuous backup window?"
+    a: "Yes. Snapshot retention can exceed the 35-day continuous backup maximum."
+    facts: [aws-backup-retention]
+  - id: rds-146
+    q: "Does an RDS for MySQL Multi-AZ DB instance snapshot suspend primary I/O?"
+    a: "No. The backup is taken from the standby."
+    facts: [mysql-standby-snapshot]
 ---
 
 RDS backups provide earlier copies of a database for recovery after a data error. Point-in-time recovery (PITR) combines backups and transaction logs, which record database changes, to recover to an available time within the retention window. The backup guide describes backups of the whole DB instance.
@@ -180,6 +215,16 @@ RDS backups provide earlier copies of a database for recovery after a data error
 6. A snapshot restore can be available before all data has loaded from Amazon S3. Include this background loading and its effect on queries when assessing recovery readiness.
 
 ### Exam cues
+
+- If the question says does an RDS for MySQL Multi-AZ DB instance snapshot suspend primary I/O, think no. The backup is taken from the standby, because for a Multi-AZ RDS for MySQL DB instance, snapshots use the standby without suspending I/O on the primary.
+
+- If the question says can AWS Backup retain Amazon RDS snapshots longer than the continuous backup window, think yes. Snapshot retention can exceed the 35-day continuous backup maximum, because aWS Backup snapshot retention can exceed the 35-day maximum for continuous backups.
+
+- If the question says how can a team schedule Amazon RDS snapshots with AWS Backup, think configure periodic snapshots in an AWS Backup plan, because aWS Backup can schedule periodic RDS snapshot backups under a backup plan.
+
+- If the question says does AWS DMS ongoing replication replace a historical RDS backup for point-in-time recovery, think no. Ongoing replication applies source changes to the target; use a backup for historical recovery, because aWS DMS ongoing replication applies changes from a source database to a target database.
+
+- If the question says an Aurora point-in-time restore uses the CLI. How is its writer created, think create the primary DB instance separately. The console creates it automatically, because for an Aurora point-in-time restore, the console creates the writer; CLI and API restores require a separate primary DB instance.
 
 - If the question says restore an Aurora cluster, think a DB cluster snapshot, because exported snapshot data in S3 cannot restore a cluster.
 

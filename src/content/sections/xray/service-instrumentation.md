@@ -57,6 +57,12 @@ facts:
   - id: daemon-upload
     text: The X-Ray daemon requires AWS permissions to upload segment documents to X-Ray.
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon.html#xray-daemon-permissions
+  - id: alb-trace-header
+    text: "Application Load Balancers add an X-Ray trace header but do not send trace data to X-Ray or appear as trace map nodes."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-services-elb.html
+  - id: s3-sdk-tracing
+    text: "An application instrumented with the X-Ray SDK can trace calls made to Amazon S3 through an AWS SDK."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-services-s3.html
 diagrams:
   - id: xray-ecs-upload
     title: Existing SDK trace upload from an ECS task
@@ -161,6 +167,14 @@ cards:
     facts:
       - active
       - pass
+  - id: xray-038
+    q: "Does an Application Load Balancer appear as an AWS X-Ray trace map node when it adds a trace header?"
+    a: "No. It adds the header but does not send trace data to X-Ray."
+    facts: [alb-trace-header]
+  - id: xray-039
+    q: "How can an application trace its AWS SDK calls to Amazon S3 with AWS X-Ray?"
+    a: "Instrument the application with the X-Ray SDK."
+    facts: [s3-sdk-tracing]
 ---
 Instrumentation records application work so X-Ray can connect and analyze it. It includes tracing libraries and configuration for incoming requests and outgoing calls. A collector or agent receives those records and forwards them to the tracing service.
 
@@ -184,6 +198,9 @@ A sidecar is a supporting container alongside the application.
 Since February 25, 2026, the X-Ray SDKs and daemon are in maintenance with security fixes only. AWS recommends OpenTelemetry. This support notice concerns the instrumentation components.
 
 ### Exam cues
+
+- If the question says an Application Load Balancer adds an X-Ray header, think header propagation, because the load balancer does not send trace data or appear as a trace map node.
+- If the question says trace an application AWS SDK call to S3, think X-Ray SDK instrumentation, because the instrumented call carries trace context.
 
 - If the question says API Gateway has traces but Lambda does not, think Lambda Active tracing and role permissions, because default PassThrough forwards context without automatic segments.
 - If the question says an ECS daemon cannot upload, think task-role permissions, because that role authorizes its API calls.

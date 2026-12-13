@@ -63,6 +63,12 @@ facts:
     text: Auto Scaling can administratively suspend processes after repeated launch failures; suspended
       processes can be resumed after repair.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-suspend-resume-processes.html#as-suspend-resume-processes
+  - id: launch-mapping-errors
+    text: "A missing security group, invalid block device mapping, or unsupported placement group instance type can each produce a distinct launch error."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ts-as-instancelaunchfailure.html
+  - id: stopped-replacement
+    text: "EC2 Auto Scaling can replace an instance after it is manually stopped."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ts-as-healthchecks.html
 cards:
   - id: ec2-auto-scaling-059
     q: Where should an operator find the reason an EC2 Auto Scaling group cannot launch instances?
@@ -130,6 +136,14 @@ cards:
       failures; resume the affected process after fixing the cause.
     facts:
       - launch-suspension
+  - id: ec2-auto-scaling-103
+    q: "An EC2 Auto Scaling launch fails with a placement group error. What configuration should the operator inspect?"
+    a: "Check whether the selected instance type supports the placement group."
+    facts: [launch-mapping-errors]
+  - id: ec2-auto-scaling-104
+    q: "Why might EC2 Auto Scaling replace an instance that an operator stopped for troubleshooting?"
+    a: "A stopped instance can be replaced. Use Standby or suspend the relevant health and replacement processes during diagnosis."
+    facts: [stopped-replacement]
 ---
 EC2 Auto Scaling launch troubleshooting starts with the failed scaling activity, which records why the group could not add an instance. Separate an invalid launch configuration from exhausted capacity or missing permissions before changing scaling policies.
 
@@ -155,6 +169,10 @@ Launch errors · EC2 error meanings · AMI errors
 An instance profile supplies a role to software running on EC2. A service-linked role supplies permissions to Auto Scaling itself. For customer managed EBS encryption keys, the latter needs key use and `kms:CreateGrant`. Cross-account keys additionally need a grant to that role, meaning an explicit KMS permission delegation.
 
 ### Exam cues
+
+- If the question says a stopped Auto Scaling instance was replaced, think health-based replacement, because stopping an instance can trigger replacement.
+
+- If the question says a launch error names a block device or placement group, think the named launch setting, because these configuration errors have distinct messages.
 
 - If the question says sufficient quota but no instance capacity, think more suitable types or AZs, because quota and available hardware are different constraints.
 - If the question says encrypted launches fail despite instance-role permissions, think the Auto Scaling service-linked role, because that service launches the encrypted resources.

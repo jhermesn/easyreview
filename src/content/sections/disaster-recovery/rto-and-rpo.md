@@ -33,6 +33,12 @@ facts:
     text: Disaster recovery prepares a workload to respond to a serious disruption using business
       objectives for downtime and data loss.
     source: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/introduction.html#introduction
+  - id: synchronous-zero-rpo
+    text: "Synchronous replication commits changes at the recovery site before completing the source write and can achieve zero RPO."
+    source: https://docs.aws.amazon.com/pdfs/whitepapers/latest/disaster-recovery-of-on-premises-applications-to-aws/disaster-recovery-of-on-premises-applications-to-aws.pdf#page=34
+  - id: synchronous-latency
+    text: "Synchronous replication adds network latency between sites to each disk write."
+    source: https://docs.aws.amazon.com/pdfs/whitepapers/latest/disaster-recovery-of-on-premises-applications-to-aws/disaster-recovery-of-on-premises-applications-to-aws.pdf#page=34
 cards:
   - id: disaster-recovery-002
     q: What do RPO and RTO measure in AWS disaster recovery?
@@ -78,6 +84,10 @@ cards:
     facts:
       - rto
       - rpo
+  - id: disaster-recovery-040
+    q: "How can synchronous replication achieve zero RPO, and what is its latency tradeoff?"
+    a: "It commits changes at the recovery site before completing the source write. Each write includes network latency between sites."
+    facts: [synchronous-zero-rpo, synchronous-latency]
 ---
 Disaster recovery restores a workload after a serious disruption. Recovery time objective (RTO) is the downtime the business can accept. Recovery point objective (RPO) is the data loss it can accept, expressed as time.
 
@@ -89,6 +99,8 @@ Disaster recovery restores a workload after a serious disruption. Recovery time 
 4. Test the procedure. Compare the time until service returns with RTO and the age of recoverable data with RPO.
 
 ### Exam cues
+
+- If the question says zero RPO with synchronous replication, think a recovery-site commit before the source write completes, because each write waits for replication and adds network latency.
 
 - If the question says data loss must stay within a stated interval, think RPO, because it limits the age of the recovery point.
 - If the question says service must return within a stated interval, think RTO, because it limits downtime.
