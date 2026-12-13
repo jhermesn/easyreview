@@ -173,9 +173,8 @@ cards:
     a: "Bundle Config rules and remediation actions in a **conformance pack**, then configure automatic remediation to run a managed or custom Automation document with an AutomationAssumeRole."
     facts: [config-pack, config-automatic, config-runbook, config-role]
   - id: reference-architectures-285
-    q: An AWS Config automatic remediation needs the role value required to run its corrective action. What must be provided?
-    a: "Provide an Automation role value; the required parameter is **AutomationAssumeRole**."
-    trap: true
+    q: An AWS Config rule is set to remediate noncompliant resources automatically with a Systems Manager Automation runbook. What must the remediation configuration supply so the corrective action can run?
+    a: "An **IAM role for the Automation runbook to assume**. Automatic remediation requires it."
     facts: [config-role]
   - id: reference-architectures-286
     q: A Security Hub finding should trigger an automated Systems Manager remediation only when its EventBridge pattern matches. Which path fits?
@@ -193,6 +192,10 @@ cards:
     q: An operator must change an EC2 instance's type through Systems Manager Automation. Does the team have to write its own runbook?
     a: "No. An **AWS-owned runbook** already changes an EC2 instance's type. Write a custom runbook only when no AWS-owned one fits."
     facts: [aws-runbook, custom-runbook]
+revised:
+  - date: 2026-12-13
+    note: "The remediation role card now asks what the role is for instead of its parameter name."
+    cards: [reference-architectures-285]
 ---
 A fleet monitoring design brings together host and container collection, alarm states, shared dashboards, and automated remediation. Treat it as a loop: collect, observe alarm states, share a view, remediate, and watch the runbook's execution status.
 

@@ -209,8 +209,7 @@
                 "vpc/design-details",
                 "vpc/operations-in-depth-2",
                 "config/recorders-and-configuration-history",
-                "cloudwatch/log-encryption-and-data-protection",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "cloudwatch/log-encryption-and-data-protection"
               ]
             }
           ]
@@ -1097,8 +1096,7 @@
                 "config/operations-in-depth-2",
                 "config/aggregators-and-advanced-queries",
                 "security-hub/basics",
-                "reference-architectures/automated-security-remediation",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "reference-architectures/automated-security-remediation"
               ]
             },
             {
@@ -1629,14 +1627,6 @@
         "3.2.s4"
       ],
       "section": "reference-architectures/fleet-patching-and-golden-images"
-    },
-    {
-      "title": "Monitoring and automated remediation",
-      "items": [
-        "1.3.s2",
-        "6.3.s1"
-      ],
-      "section": "reference-architectures/monitoring-and-automated-remediation"
     }
   ]
 }

@@ -141,7 +141,6 @@
                 "kms/key-policies-and-grants",
                 "kms/design-details",
                 "s3/public-access-and-object-ownership",
-                "s3/design-details-4",
                 "s3/design-details",
                 "lambda/execution-roles-and-resource-policies",
                 "lambda/design-details",
@@ -320,7 +319,6 @@
               "sections": [
                 "lake-formation/data-lake-governance",
                 "s3/public-access-and-object-ownership",
-                "s3/design-details-4",
                 "s3/design-details",
                 "iam/policy-evaluation",
                 "iam/design-details-2",
@@ -453,7 +451,6 @@
                 "s3/lifecycle-and-retention",
                 "s3/object-lock",
                 "s3/public-access-and-object-ownership",
-                "s3/design-details-4",
                 "s3/design-details",
                 "s3/requester-pays-and-presigned-urls"
               ]
@@ -589,7 +586,6 @@
               "text": "Load balancing concepts (for example, Application Load Balancer [ALB])",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
-                "elastic-load-balancing/design-details",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/cross-zone-balancing",
                 "elastic-load-balancing/alb-authentication-and-certificates"
@@ -603,7 +599,6 @@
                 "scalable-architectures/scaling-state-and-coupling",
                 "vpc/subnets-and-gateways",
                 "elastic-load-balancing/load-balancer-types",
-                "elastic-load-balancing/design-details",
                 "elastic-load-balancing/basics",
                 "reference-architectures/three-tier-web-application"
               ]
@@ -774,7 +769,6 @@
                 "s3/storage-classes",
                 "s3/design-details-2",
                 "elastic-load-balancing/load-balancer-types",
-                "elastic-load-balancing/design-details",
                 "elastic-load-balancing/basics",
                 "rds/managed-vs-self-managed-databases",
                 "rds/design-details",
@@ -899,7 +893,6 @@
               "text": "Load balancing concepts (for example, ALB)",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
-                "elastic-load-balancing/design-details",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/target-health-and-fail-open",
                 "elastic-load-balancing/draining-slow-start-and-stickiness"
@@ -1527,7 +1520,6 @@
               "text": "Load balancing concepts (for example, Application Load Balancer [ALB])",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
-                "elastic-load-balancing/design-details",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/cross-zone-balancing",
                 "elastic-load-balancing/alb-authentication-and-certificates"
@@ -1590,7 +1582,6 @@
               "text": "Selecting the appropriate load balancing strategy",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
-                "elastic-load-balancing/design-details",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/cross-zone-balancing",
                 "route53/routing-policies",
@@ -1664,7 +1655,6 @@
               "text": "Secure access to ingestion access points",
               "sections": [
                 "s3/access-points-and-cors",
-                "s3/design-details-4",
                 "transfer-family/managed-file-transfer-endpoints",
                 "kinesis-data-streams/shards-partition-keys-and-capacity",
                 "privatelink/interface-endpoints-and-private-access",
@@ -1801,7 +1791,6 @@
                 "s3/requester-pays-and-presigned-urls",
                 "s3/access-points-and-cors",
                 "s3/public-access-and-object-ownership",
-                "s3/design-details-4",
                 "s3/design-details"
               ]
             },
@@ -2184,7 +2173,6 @@
               "text": "Determining an appropriate load balancing strategy (for example, Application Load Balancer [Layer 7] compared with Network Load Balancer [Layer 4] compared with Gateway Load Balancer)",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
-                "elastic-load-balancing/design-details",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/cross-zone-balancing"
               ]
@@ -2467,7 +2455,6 @@
               "text": "Load balancing concepts (for example, ALB)",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
-                "elastic-load-balancing/design-details",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/target-health-and-fail-open",
                 "elastic-load-balancing/draining-slow-start-and-stickiness"
