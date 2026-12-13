@@ -120,7 +120,8 @@
         "api-gateway",
         "step-functions",
         "eks-anywhere",
-        "appsync"
+        "appsync",
+        "cloud-adoption"
       ]
     },
     {

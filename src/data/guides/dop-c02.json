@@ -242,7 +242,8 @@
                 "ec2/ami-scope-and-sharing",
                 "ec2/operations-in-depth",
                 "ec2-image-builder/launch-template-and-parameter-outputs",
-                "reference-architectures/golden-image-pipeline"
+                "reference-architectures/golden-image-pipeline",
+                "ec2/vm-import-export"
               ]
             }
           ]
@@ -623,7 +624,8 @@
                 "config/recorders-and-configuration-history",
                 "systems-manager/quick-setup-patch-policies",
                 "reference-architectures/golden-image-pipeline",
-                "reference-architectures/fleet-patching-and-golden-images"
+                "reference-architectures/fleet-patching-and-golden-images",
+                "cloud-adoption/migration-services"
               ]
             },
             {
