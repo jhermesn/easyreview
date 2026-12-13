@@ -7,7 +7,7 @@ facts:
     text: A CloudFormation StackSet creates, updates, or deletes stacks across multiple AWS accounts and Regions from one template.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html
   - id: stack-instance
-    text: A stack instance is a reference to a stack in one target account and Region.
+    text: Each stack instance points to the stack that a StackSet manages in one target account and Region.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stacksets-concepts-stackinstances
   - id: self-managed-permissions
     text: Self-managed permissions require manually creating IAM administration and execution roles with cross-account trust relationships in administrator and target accounts.
