@@ -479,7 +479,8 @@
               "kind": "objective",
               "text": "Define potential risks and limitations of prompt engineering (for example, exposure, poisoning, hijacking, jailbreaking).",
               "sections": [
-                "prompt-engineering/prompt-attacks"
+                "prompt-engineering/prompt-attacks",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement"
               ]
             },
             {
@@ -715,7 +716,8 @@
                 "secrets-manager/basics",
                 "bedrock-agentcore/agentcore-services",
                 "bedrock/guardrails",
-                "reference-architectures/rag-generative-ai-application"
+                "reference-architectures/rag-generative-ai-application",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement"
               ]
             },
             {
