@@ -54,6 +54,9 @@ facts:
   - id: cis-regions
     text: "Full CIS AWS Foundations Benchmark security checks require Security Hub CSPM to be enabled in every supported AWS Region."
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html#securityhub-get-started
+  - id: get-findings-hub-resource
+    text: The securityhub:GetFindings IAM action supports Security Hub hub and hubv2 resource types.
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html#list_securityhub-actions-as-permissions
 cards:
   - id: security-hub-003
     q: How can an AWS Security Hub CSPM administrator see member findings across accounts and Regions in one place?
@@ -110,6 +113,10 @@ cards:
     q: "A company uses AWS Security Hub CSPM cross-Region aggregation and needs full CIS AWS Foundations Benchmark checks. Is enabling CSPM only in the home Region enough?"
     a: "No. Enable CSPM in all supported AWS Regions. Aggregation alone does not enable CSPM in linked Regions."
     facts: [cis-regions, link-not-enable]
+  - id: security-hub-042
+    q: "Can an IAM policy scope the securityhub:GetFindings action to a Security Hub hub resource?"
+    a: "Yes. GetFindings supports hub and hubv2 resource types."
+    facts: [get-findings-hub-resource]
 diagrams:
   - id: security-hub-account-region-aggregation
     title: Member findings collected in the administrator home Region
@@ -173,6 +180,7 @@ Insights group findings by a chosen attribute, with optional filters. Use a cust
 - If the question says one findings view across accounts and Regions, think member account administration plus cross-Region aggregation, because the two mechanisms cover different scopes.
 - If the question says a linked Region has no data because CSPM is off, think enable CSPM there, because aggregation cannot produce or collect findings from a disabled service.
 - If the question says apply identical controls across Regions, think central configuration, because aggregation only collects results.
+- If the question says scope Security Hub GetFindings permission to a hub, think a hub resource ARN, because the action supports hub resources.
 
 ### Remember
 

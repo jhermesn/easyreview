@@ -27,6 +27,9 @@ facts:
   - id: assessment
     text: DMS Schema Conversion can run an assessment showing what converts automatically and what needs manual work, then apply the converted code to the target or export it as SQL scripts.
     source: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html#CHAP_SchemaConversion
+  - id: sct-babelfish-assessment
+    text: AWS SCT supports Babelfish for Aurora PostgreSQL as an assessment-only target for Microsoft SQL Server.
+    source: https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html
 cards:
   - id: dms-022
     q: "What format does AWS DMS use by default for full load and change data capture files in an S3 target?"
@@ -52,6 +55,11 @@ cards:
     q: Before converting a database schema with DMS Schema Conversion, how can a team see how much manual work the conversion needs?
     a: Run an assessment. It shows what converts automatically and what needs manual work.
     facts: [assessment]
+  - id: dms-023
+    q: Can AWS SCT convert a Microsoft SQL Server schema to a Babelfish target?
+    a: No. Babelfish is an assessment-only target for SQL Server in AWS SCT.
+    trap: true
+    facts: [sct-babelfish-assessment]
 ---
 AWS Database Migration Service (AWS DMS) offers schema conversion and endpoint options for different migration needs. A schema describes the structure of a database; converting it helps when the target uses a different engine.
 
@@ -69,6 +77,7 @@ AWS Database Migration Service (AWS DMS) offers schema conversion and endpoint o
 - If the question says load S3 files and ongoing changes into a stream, think S3 source and Kinesis Data Streams target, because DMS supports both endpoints.
 - If the question says move MongoDB data to Amazon DynamoDB, think DMS, because DynamoDB can be a target for a MongoDB or relational source.
 - If the question says encrypt a database endpoint connection, think SSL and a certificate assigned to the endpoint.
+- If the question says assess SQL Server compatibility with Babelfish, think an AWS SCT assessment, because Babelfish is an assessment-only target.
 
 ### Remember
 

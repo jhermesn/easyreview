@@ -15,6 +15,18 @@ facts:
   - id: retention-2192
     text: CloudWatch Logs supports a log group retention setting of 2,192 days.
     source: https://docs.aws.amazon.com/cli/latest/reference/logs/put-retention-policy.html
+  - id: agent-ami-config-startup
+    text: EC2 user data can fetch an environment-specific CloudWatch agent configuration from Systems Manager Parameter Store when the instance starts.
+    source: https://aws.amazon.com/blogs/mt/monitoring-ec2-server-fleet-advanced-cloudwatch-agent-capabilities/
+  - id: agent-ami-restart
+    text: CloudWatch agent configuration changes take effect only after the agent restarts.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/create-cloudwatch-agent-configuration-file.html#CloudWatch-Agent-config-restart-behavior
+  - id: filter-count
+    text: A metric value of 1 counts occurrences of matching events.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html#search-filter-concepts
+  - id: insights-sort-events
+    text: CloudWatch Logs Insights can sort log events by a chosen field in ascending or descending order.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Sort.html
 cards:
   - id: cloudwatch-161
     q: "An EC2 instance running the CloudWatch agent terminates before buffered logs are sent. Why might the latest events be missing from CloudWatch Logs?"
@@ -36,6 +48,15 @@ cards:
     q: Can a CloudWatch Logs log group use a retention setting of 2,192 days?
     a: Yes. It is one of the supported retention settings.
     facts: [retention-2192]
+  - id: cloudwatch-163
+    q: "A team bakes the CloudWatch agent into an EC2 AMI and keeps environment-specific agent configurations in Parameter Store. When does a new instance get its configuration, and what makes a later configuration change take effect?"
+    a: "User data fetches the configuration from Parameter Store at instance startup. A later change takes effect only after the agent restarts."
+    facts: [agent-ami-config-startup, agent-ami-restart]
+  - id: cloudwatch-162
+    q: "A team needs to inspect the time order of error events in CloudWatch Logs. Is a metric filter count enough?"
+    a: "No. A count summarizes matches; use a Logs Insights query sorted by timestamp to inspect event order."
+    facts: [filter-count, insights-sort-events]
+    trap: true
 ---
 CloudWatch agent log collection depends on file access and buffering. Its diagnostic logs help identify configuration and operational errors, while CloudWatch Logs offers specific retention settings for log groups.
 
@@ -52,6 +73,8 @@ CloudWatch agent log collection depends on file access and buffering. Its diagno
 - If the question says a non-root Linux agent cannot collect a file, think file and directory permissions, because the agent user needs to read the file and traverse every directory in its path.
 - If the question says the agent fails after a configuration change, think `configuration-validation.log` and `amazon-cloudwatch-agent.log`, because they record configuration validation and agent operation respectively.
 - If the question says a log group needs to retain logs for 2,192 days, think yes, because it is a supported retention setting.
+- If the question says the CloudWatch agent is included in an AMI, think retrieve its configuration at instance startup, because each new instance needs the configuration.
+- If the question says inspect the order of error events, think Logs Insights sorted by timestamp, because a metric filter count summarizes matches.
 
 ### Remember
 

@@ -66,6 +66,12 @@ facts:
   - id: resource-events
     text: "RDS event notifications report events in categories associated with RDS resources."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Events.overview.html
+  - id: instance-storage-maximum
+    text: Most RDS DB instance classes can scale primary storage to 64 TiB, with limits that vary by engine and instance class.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html
+  - id: additional-volumes
+    text: Supported RDS DB instances can use additional storage volumes for a total capacity of up to 256 TiB.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html
 cards:
   - id: rds-055
     q: "Does an Amazon RDS Multi-AZ deployment guarantee no performance impact during automated backups?"
@@ -151,6 +157,10 @@ cards:
     q: "A team wants notifications about events associated with Amazon RDS resources. What should it use?"
     a: "Amazon RDS event notifications, which report events in categories associated with RDS resources."
     facts: [resource-events]
+  - id: rds-133
+    q: For most Amazon RDS DB instance classes, what is the documented primary storage maximum, and can additional volumes raise total capacity?
+    a: 64 TiB of primary storage, subject to engine and class limits. Supported engines can add storage volumes to raise total capacity.
+    facts: [instance-storage-maximum, additional-volumes]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -180,6 +190,7 @@ RDS design choices affect database access, availability and operations. These de
 - If the question says RDS Custom needs a standby, think Multi-AZ and its prerequisites, because RDS Custom runs inside your account.
 - If the question says a proxy client was executing a transaction during failover, think canceled connection, because in-flight work is interrupted.
 - If the question says a test instance should remain stopped indefinitely, think automatic restart, because RDS limits the stop period.
+- If the question says size RDS storage, think engine and instance class limits, because the primary volume maximum is not the same for every configuration.
 
 ### Remember
 
