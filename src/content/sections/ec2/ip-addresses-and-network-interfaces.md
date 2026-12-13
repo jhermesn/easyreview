@@ -4,7 +4,7 @@ level: associate
 order: 80
 facts:
   - id: private-ip
-    text: An EC2 instance in an IPv6-only subnet receives an IPv6 address but no IPv4 address.
+    text: Instances launched into an IPv6-only subnet get IPv6 addresses only, with no IPv4 address at all.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-vpc.html#ec2-ipv6-only-subnets
   - id: private-ipv4
     text: EC2 instances launched into IPv4-only or dual-stack subnets receive a private IPv4 address from the subnet.

@@ -34,7 +34,7 @@ facts:
     text: "The management account activates aws:createdBy for member accounts; AWS applies it to supported resources created after activation."
     source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html
   - id: creator-limits
-    text: "AWS-generated cost allocation tags are applied on a best-effort basis, and aws:createdBy is populated only in supported Regions."
+    text: "AWS adds AWS-generated cost allocation tags on a best-effort basis, and it fills aws:createdBy only in Regions that support it."
     source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html
   - id: tag-editor-search
     text: "Tag Editor can find taggable resources, including untagged resources, in selected Regions and add tags."

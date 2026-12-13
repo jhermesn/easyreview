@@ -35,7 +35,7 @@ facts:
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheMetrics.WhichShouldIMonitor.html
   - id: create-node-type
     text: "CreateCacheCluster accepts CacheNodeType when creating an ElastiCache Memcached cluster."
-    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_CreateCacheCluster.html#ElastiCache-CreateCacheCluster-request-CacheNodeType
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_CreateCacheCluster.html
   - id: memcached-vertical
     text: "Node-based ElastiCache Memcached clusters on engine version 1.5 or later can change node type with Auto Discovery enabled."
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Scaling-self-designed.mem-heading.html
