@@ -65,6 +65,9 @@ facts:
   - id: peer-private-path
     text: "VPC peering connects two VPCs over private IP addresses without a gateway or VPN connection."
     source: https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html
+  - id: vpc-pricing
+    text: Using a VPC has no additional charge, but some VPC components such as NAT gateways incur charges.
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
 cards:
   - id: vpc-026
     q: What is an Amazon VPC subnet, and how many Availability Zones can one subnet span?
@@ -133,6 +136,11 @@ cards:
     q: "Does an Amazon VPC internet gateway require separate deployments per Availability Zone to achieve high availability?"
     a: "No. The internet gateway is horizontally scaled, redundant, and highly available across the VPC."
     facts: [igw]
+  - id: vpc-167
+    q: Does creating an Amazon VPC mean every component used in it is free?
+    a: No. The VPC itself has no additional charge, but components such as NAT gateways can incur charges.
+    trap: true
+    facts: [vpc-pricing]
 revised:
   - date: 2026-11-23
     note: The NAT card now tests maintenance responsibility.
@@ -170,6 +178,8 @@ Amazon VPC is your own isolated network in AWS. Inside it, subnets split the add
 The internet gateway scales horizontally across the VPC and is redundant and highly available.
 
 ### Exam cues
+
+- If the question says a VPC is free so its NAT gateway must also be free, think separate component charges, because NAT gateways incur charges.
 
 - If the question says connect two VPCs over private IP addresses without a VPN, think VPC peering, because it connects the VPCs directly.
 - If the question says outbound IPv6 internet access without inbound initiated connections, think an egress-only internet gateway, because it blocks connections initiated from the internet.

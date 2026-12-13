@@ -15,6 +15,9 @@ facts:
   - id: schema-not-data
     text: DMS Schema Conversion converts the database schema, not the data; data migration uses the data migration features of AWS DMS.
     source: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html#CHAP_SchemaConversion
+  - id: sct-babelfish-assessment
+    text: AWS SCT supports Babelfish for Aurora PostgreSQL as an assessment-only target for Microsoft SQL Server.
+    source: https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html
 cards:
   - id: dms-013
     q: A company is migrating an Oracle database to Amazon Aurora PostgreSQL. Which AWS tools convert the schema?
@@ -25,6 +28,11 @@ cards:
     a: No. Schema conversion converts the schema; AWS DMS migrates the data.
     trap: true
     facts: [schema-not-data]
+  - id: dms-023
+    q: Can AWS SCT convert a Microsoft SQL Server schema to a Babelfish target?
+    a: No. Babelfish is an assessment-only target for SQL Server in AWS SCT.
+    trap: true
+    facts: [sct-babelfish-assessment]
 ---
 When a database moves to a different engine, such as Oracle to Amazon Aurora PostgreSQL, its schema has to be converted before the data can follow. That conversion covers tables, views and code. AWS SCT and DMS Schema Conversion do it; AWS DMS moves the data.
 
@@ -40,6 +48,8 @@ When a database moves to a different engine, such as Oracle to Amazon Aurora Pos
 | Different engine (heterogeneous), such as Oracle to Aurora PostgreSQL | AWS SCT or DMS Schema Conversion | AWS DMS |
 
 ### Exam cues
+
+- If the question says assess SQL Server compatibility with Babelfish, think an AWS SCT assessment, because Babelfish is an assessment-only target.
 
 - If the question says change database engines, think schema conversion first, then AWS DMS for the data.
 

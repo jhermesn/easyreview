@@ -3,6 +3,9 @@ title: Metric filters and patterns
 level: associate
 order: 70
 facts:
+  - id: insights-sort-events
+    text: CloudWatch Logs Insights can sort log events by a chosen field in ascending or descending order.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Sort.html
   - id: filter-purpose
     text: A CloudWatch Logs metric filter turns matching ingested log events into numerical CloudWatch
       metric data.
@@ -93,6 +96,11 @@ diagrams:
       - Matching events publish metric values.
       - The metric alarm evaluates the generated metric.
 cards:
+  - id: cloudwatch-162
+    q: "A team needs to inspect the time order of error events in CloudWatch Logs. Is a metric filter count enough?"
+    a: "No. A count summarizes matches; use a Logs Insights query sorted by timestamp to inspect event order."
+    facts: [filter-count, insights-sort-events]
+    trap: true
   - id: cloudwatch-013
     q: An application sends ERROR log events to CloudWatch Logs. How can the team alarm on the error
       count?
@@ -141,6 +149,7 @@ A CloudWatch Logs metric filter converts matching incoming log events into numbe
 
 ### Exam cues
 
+- If the question says inspect the order of error events, think Logs Insights sorted by timestamp, because a metric filter count summarizes matches.
 - If the question says alert on new application error messages, think metric filter followed by metric alarm, because the filter converts log matches into measurements.
 - If the question says JSON logs have numeric status 500, think `{ $.status = 500 }`, because it matches that field value.
 - If the question says count errors already stored before filter creation, think Logs Insights, because metric filters do not backfill.

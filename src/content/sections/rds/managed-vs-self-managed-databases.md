@@ -27,6 +27,12 @@ facts:
   - id: custom-pause
     text: "Before customizing an RDS Custom host, pause RDS Custom automation for a set period so monitoring and instance recovery do not interfere; it resumes when the pause ends."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-managing-sqlserver.pausing.html#custom-managing-sqlserver.pausing
+  - id: instance-storage-maximum
+    text: Most RDS DB instance classes can scale primary storage to 64 TiB, with limits that vary by engine and instance class.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html
+  - id: additional-volumes
+    text: Supported RDS DB instances can use additional storage volumes for a total capacity of up to 256 TiB.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html
 cards:
   - id: rds-046
     q: "Which of these AWS databases are NoSQL: Amazon DynamoDB, Amazon Neptune, Amazon DocumentDB, Amazon Aurora?"
@@ -40,6 +46,10 @@ cards:
     q: "A company needs a managed relational database but also needs to customize its operating system for a legacy application. Which Amazon RDS option fits?"
     a: "Amazon RDS Custom provides access to customize the database environment and operating system while automating administration tasks."
     facts: [rds-custom]
+  - id: rds-133
+    q: What storage limit should a team check when sizing an Amazon RDS DB instance?
+    a: Most instance classes can scale primary storage to 64 TiB, but engine and class limits vary. Supported additional volumes can raise total capacity.
+    facts: [instance-storage-maximum, additional-volumes]
 ---
 AWS offers managed services for relational databases, NoSQL databases and blockchain networks. Amazon RDS handles common administration tasks for relational databases, while RDS Custom allows access to the database environment and operating system.
 
@@ -59,6 +69,8 @@ Examples of database types:
 | Graph | Amazon Neptune |
 
 ### Exam cues
+
+- If the question says size RDS storage, think engine and instance class limits, because the primary volume maximum is not the same for every configuration.
 
 - If the question says key-value, document or graph database, think NoSQL: DynamoDB, DocumentDB or Neptune, respectively.
 - If the question says install an agent on a managed SQL Server host, think RDS Custom for SQL Server and pause automation before the change.

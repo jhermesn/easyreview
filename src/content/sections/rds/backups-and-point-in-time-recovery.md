@@ -74,6 +74,12 @@ facts:
   - id: cluster-pitr
     text: "RDS DB cluster point-in-time recovery (RestoreDBClusterToPointInTime) creates a new DB cluster restored to an available time within its backup retention period."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBClusterToPointInTime.html
+  - id: aurora-snapshot-export
+    text: Aurora can export data from automated or manual DB cluster snapshots to Amazon S3.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-export-snapshot.html
+  - id: aurora-export-no-restore
+    text: Aurora cannot restore exported snapshot data from S3 into a new DB cluster.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-export-snapshot.Considerations.html
 cards:
   - id: rds-007
     q: An accidental table deletion is committed on an RDS Multi-AZ DB instance. Is failover sufficient
@@ -155,6 +161,11 @@ cards:
     q: "How does Amazon RDS DB cluster point-in-time recovery (RestoreDBClusterToPointInTime) restore data?"
     a: "It creates a new DB cluster restored to an available time within the source cluster's backup retention period, leaving the source cluster unchanged."
     facts: [cluster-pitr]
+  - id: rds-132
+    q: Can an Aurora snapshot export to Amazon S3 be restored directly as a DB cluster?
+    a: No. Aurora exports snapshot data for analysis, but the exported data cannot restore a DB cluster.
+    trap: true
+    facts: [aurora-snapshot-export, aurora-export-no-restore]
 ---
 
 RDS backups provide earlier copies of a database for recovery after a data error. Point-in-time recovery (PITR) combines backups and transaction logs, which record database changes, to recover to an available time within the retention window. The backup guide describes backups of the whole DB instance.
@@ -169,6 +180,8 @@ RDS backups provide earlier copies of a database for recovery after a data error
 6. A snapshot restore can be available before all data has loaded from Amazon S3. Include this background loading and its effect on queries when assessing recovery readiness.
 
 ### Exam cues
+
+- If the question says restore an Aurora cluster, think a DB cluster snapshot, because exported snapshot data in S3 cannot restore a cluster.
 
 - If the question says an hourly RDS snapshot schedule guarantees an hourly cross-Region recovery point, think copy completion time, because a copy can take hours.
 - If the question says an accidental deletion has reached the Multi-AZ standby, think PITR before the deletion, because synchronous replication also copies unwanted changes.

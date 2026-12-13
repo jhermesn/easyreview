@@ -33,6 +33,9 @@ facts:
   - id: event-lambda
     text: EventBridge rules can filter lifecycle notifications and route them to Lambda, SNS or SQS.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html#lifecycle-hooks
+  - id: direct-notification-targets
+    text: EC2 Auto Scaling lifecycle hooks can send notifications directly to an SNS topic, an SQS queue, or a Lambda function.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/adding-lifecycle-hooks.html
   - id: ssm
     text: An EventBridge rule can target Systems Manager Run Command to install software on a newly created Auto Scaling managed node or collect logs before termination.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/monitoring-systems-manager-targets.html#monitoring-systems-manager-targets
@@ -88,6 +91,10 @@ cards:
     q: "Which EC2 Auto Scaling event can start log collection before an instance terminates?"
     a: "The termination lifecycle action event, emitted as the instance enters the wait state."
     facts: [termination-events]
+  - id: ec2-auto-scaling-098
+    q: Can an EC2 Auto Scaling lifecycle hook send a notification directly to a Lambda function?
+    a: Yes. A hook can target Lambda directly, or an EventBridge rule can invoke Lambda from a lifecycle event.
+    facts: [direct-notification-targets, event-lambda]
 diagrams:
   - id: asg-launch-hook-flow
     title: Launch hook before load balancer registration
@@ -156,6 +163,7 @@ A lifecycle hook pauses an EC2 Auto Scaling instance while custom work finishes.
 ### Exam cues
 
 - If the question says collect logs before an Auto Scaling instance terminates, think a termination lifecycle action event, because the successful termination event arrives after termination.
+- If the question says invoke Lambda for an EC2 Auto Scaling lifecycle hook, think a direct notification target or an EventBridge rule, because both can invoke the function.
 - If the question says log collection exceeds a termination hook timeout, think termination proceeds, because the wait has expired.
 - If the question says finish setup before receiving traffic, think launch hook, because registration waits for the action to complete.
 - If the question says collect logs before removal, think termination hook with EventBridge automation, because the instance pauses in Terminating:Wait.

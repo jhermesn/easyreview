@@ -3,6 +3,12 @@ title: Agent and custom metrics
 level: associate
 order: 20
 facts:
+  - id: agent-ami-restart
+    text: AWS guidance calls for restarting the CloudWatch agent after updating its configuration.
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/implementing-logging-monitoring-cloudwatch/including-the-cloud-watch-agent-in-your-am-is.html
+  - id: agent-ami-config-startup
+    text: When an AMI includes the CloudWatch agent, AWS guidance calls for retrieving its configuration when the instance starts.
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/implementing-logging-monitoring-cloudwatch/including-the-cloud-watch-agent-in-your-am-is.html
   - id: agent-purpose
     text: On EC2 and on-premises servers, the CloudWatch agent gathers guest operating system metrics and logs.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html#Install-CloudWatch-Agent
@@ -82,6 +88,10 @@ facts:
     text: "Applications can send custom measurements to CloudWatch through PutMetricData without using the CloudWatch agent."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#publishingDataPoints
 cards:
+  - id: cloudwatch-163
+    q: "A team includes the CloudWatch agent in an EC2 AMI. When should a new instance retrieve the agent configuration?"
+    a: "At instance startup. AWS guidance also recommends restarting the agent after a configuration update."
+    facts: [agent-ami-config-startup, agent-ami-restart]
   - id: cloudwatch-137
     q: A CloudWatch agent has publishing permissions but cannot reach its service endpoints. What else does it need?
     a: HTTPS connectivity to the endpoints used for its data, through a suitable gateway, VPC endpoint, or proxy.
@@ -179,6 +189,7 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 
 ### Exam cues
 
+- If the question says the CloudWatch agent is included in an AMI, think retrieve its configuration at instance startup, because each new instance needs the configuration.
 - If the question says monitor one application process, think procstat, because it collects process measurements using a PID file, process name, or command line to select the workload.
 - If the question says the agent runs but logs are missing, think destination settings as well as permissions and connectivity, because the configured Region or log group may differ from the console view.
 - If the question says the CloudWatch agent cannot send data, think endpoint connectivity as well as IAM permissions, because publishing needs HTTPS access through a route such as an internet gateway, NAT gateway, interface VPC endpoint, or proxy.

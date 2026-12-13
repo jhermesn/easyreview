@@ -3,6 +3,9 @@ title: Findings, standards, and Config dependency
 level: associate
 order: 10
 facts:
+  - id: get-findings-hub-resource
+    text: The securityhub:GetFindings IAM action supports Security Hub hub and hubv2 resource types.
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html#list_securityhub-actions-as-permissions
   - id: cspm-purpose
     text: Security Hub CSPM collects security findings across services and accounts and evaluates resources against security standards.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html#what-is-securityhub
@@ -64,6 +67,10 @@ facts:
     text: "Security Hub CSPM controls S3.1, S3.2, S3.3, and S3.8 check account-level S3 Block Public Access settings, public read access, public write access, and bucket-level Block Public Access settings, respectively, for S3 general purpose buckets."
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html#s3-1
 cards:
+  - id: security-hub-042
+    q: "Can an IAM policy scope the securityhub:GetFindings action to a Security Hub hub resource?"
+    a: "Yes. GetFindings supports hub and hubv2 resource types."
+    facts: [get-findings-hub-resource]
   - id: security-hub-041
     q: "A security team wants to assess S3 public access and Block Public Access settings against security controls. Which AWS service can run these checks?"
     a: "Use AWS Security Hub CSPM security controls to check public read and write access and account and bucket Block Public Access settings."
@@ -200,6 +207,7 @@ Control findings drive the security scores across enabled controls and within ea
 
 ### Exam cues
 
+- If the question says scope Security Hub GetFindings permission to a hub, think a hub resource ARN, because the action supports hub resources.
 - If the question says check public access to S3 general purpose buckets, think CSPM controls S3.1, S3.2, S3.3, and S3.8, because they assess Block Public Access settings and public read or write access.
 - If the question says CSPM without Security Hub has missing control evaluations, think required Config recording, because most AWS controls need recorded resource settings.
 - If the question says collect integration findings without default standards, think `EnableDefaultStandards: false`, because CSPM can be enabled without automatically enabling those standards.

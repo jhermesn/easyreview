@@ -54,6 +54,12 @@ facts:
   - id: snapshot-consistency
     text: AWS recommends pausing writes before creating an EBS snapshot to help ensure it is consistent and complete.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-snapshot.html
+  - id: frequent-updates
+    text: EBS volumes can serve as primary storage for frequently updated data, including database data.
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  - id: low-latency-block
+    text: EBS provides block storage for workloads needing low-latency access.
+    source: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html
 cards:
   - id: ebs-056
     q: What type of root volume does an EBS-backed EC2 instance use?
@@ -101,6 +107,10 @@ cards:
     q: "Which factors determine the charge for an Amazon EBS volume?"
     a: "Storage per GB-month by volume type: used capacity for gp3a and io2a Adaptive Volumes, provisioned capacity for other types. Add provisioned performance beyond any included baseline and snapshot storage."
     facts: [pricing-dimensions]
+  - id: ebs-078
+    q: An EC2 database frequently updates data and needs low-latency block storage. Which AWS service fits?
+    a: Amazon EBS provides block volumes suited to this workload.
+    facts: [frequent-updates, low-latency-block]
 ---
 Amazon Elastic Block Store (Amazon EBS) gives EC2 instances network-attached disks (block storage) that keep data when the instance stops.
 
@@ -111,6 +121,8 @@ Amazon Elastic Block Store (Amazon EBS) gives EC2 instances network-attached dis
 3. Snapshots back the volume up.
 
 ### Exam cues
+
+- If the question says an EC2 database frequently updates data and needs low-latency block storage, think Amazon EBS, because its volumes suit that access pattern.
 
 - If the question says back up a volume that is in use, think an EBS snapshot, because the volume can remain in use while the snapshot is created.
 - If the question says a disk for one EC2 instance, think EBS.

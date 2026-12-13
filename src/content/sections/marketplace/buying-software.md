@@ -27,6 +27,12 @@ facts:
   - id: security-products
     text: AWS Marketplace includes third-party security products alongside other categories.
     source: https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html#what-is-marketplace
+  - id: iq-retired
+    text: AWS IQ was discontinued on May 28, 2026.
+    source: https://docs.aws.amazon.com/pdfs/aws-iq/latest/experts-user-guide/aws-iq-experts-user-guide.pdf#page=8
+  - id: iq-alternative
+    text: AWS recommends AWS Marketplace Professional Services for continuing engagements with AWS IQ experts.
+    source: https://docs.aws.amazon.com/pdfs/aws-iq/latest/experts-user-guide/aws-iq-experts-user-guide.pdf#page=8
 cards:
   - id: marketplace-001
     q: A company wants to buy a third-party firewall appliance and pay for it on its AWS bill. Where does it find one?
@@ -53,6 +59,10 @@ cards:
     a: No. Most products come from third-party sellers such as ISVs; AWS curates the listings and handles billing.
     trap: true
     facts: [sellers, pricing]
+  - id: marketplace-007
+    q: A customer wants to continue an engagement with an AWS IQ expert after AWS IQ ended. What AWS option is available?
+    a: AWS Marketplace Professional Services can support the engagement.
+    facts: [iq-retired, iq-alternative]
 ---
 AWS Marketplace is a catalog of third-party software, data and services. Customers buy and deploy them without a separate contract, and the charges appear on their AWS bill.
 
@@ -71,6 +81,8 @@ AWS Marketplace is a catalog of third-party software, data and services. Custome
 | Track software costs | Cost allocation tags in Cost Explorer, CUR, Budgets |
 
 ### Exam cues
+
+- If the question says continue an engagement with an AWS IQ expert after the service ended, think AWS Marketplace Professional Services, because AWS recommends it for continued engagements.
 
 - If the question says third-party software or security tools billed through AWS, think AWS Marketplace.
 - If the question says restrict which Marketplace products employees can buy, think Private Marketplace.

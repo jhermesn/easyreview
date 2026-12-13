@@ -30,6 +30,9 @@ facts:
   - id: reservation-effective-cost
     text: "The reservation effective cost column in AWS Cost and Usage Reports includes the amortized upfront and recurring reservation fees for discounted usage."
     source: https://docs.aws.amazon.com/cur/latest/userguide/reservation-columns.html
+  - id: report-integration-setting
+    text: A Billing Conductor Cost and Usage Report can be configured for integration with Athena, Redshift or Amazon Quick.
+    source: https://docs.aws.amazon.com/cur/latest/userguide/cur-data-view.html
 cards:
   - id: billing-and-cost-management-010
     q: A finance team needs the most detailed AWS billing data, line by line and hour by hour, delivered to Amazon S3. Which AWS feature provides it?
@@ -63,6 +66,8 @@ AWS Cost and Usage Reports (CUR) are the most detailed billing data AWS provides
 4. Analyze the files with spreadsheets, Amazon Athena or other tools. Today AWS recommends CUR 2.0 through AWS Data Exports.
 
 ### Exam cues
+
+- If the question says configure a Billing Conductor Cost and Usage Report for analysis, think report data integration, because it offers Athena, Redshift and Amazon Quick options.
 
 - If the question says find the effective reservation cost of discounted usage, think the reservation effective cost column, because it combines the applicable reservation fees.
 - If the question says create a Cost and Usage Report with custom billing group prices, think a pro forma report, because Billing Conductor can create one for each group.

@@ -16,6 +16,10 @@ facts:
     text: CloudWatch Logs supports a log group retention setting of 2,192 days.
     source: https://docs.aws.amazon.com/cli/latest/reference/logs/put-retention-policy.html
 cards:
+  - id: cloudwatch-161
+    q: "An EC2 instance running the CloudWatch agent terminates before buffered logs are sent. Why might the latest events be missing from CloudWatch Logs?"
+    a: "The agent holds logs in memory before sending them, so termination can interrupt delivery of buffered events."
+    facts: [agent-log-flush]
   - id: cloudwatch-136
     q: A CloudWatch agent on Linux runs as a non-root user but cannot collect a log file. Which filesystem permissions should be checked?
     a: Grant the agent user read permission on the file and execute permission on every directory in its path.
@@ -44,6 +48,7 @@ CloudWatch agent log collection depends on file access and buffering. Its diagno
 
 ### Exam cues
 
+- If the question says an instance terminates before its latest logs arrive, think buffered agent logs, because events held in memory have not yet been sent.
 - If the question says a non-root Linux agent cannot collect a file, think file and directory permissions, because the agent user needs to read the file and traverse every directory in its path.
 - If the question says the agent fails after a configuration change, think `configuration-validation.log` and `amazon-cloudwatch-agent.log`, because they record configuration validation and agent operation respectively.
 - If the question says a log group needs to retain logs for 2,192 days, think yes, because it is a supported retention setting.

@@ -57,6 +57,9 @@ facts:
   - id: interface-service-availability
     text: "Check the AWS PrivateLink services available in the target Region before choosing an interface endpoint; the service listing for that Region identifies supported services."
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/aws-services-privatelink-support.html#vpce-view-available-services
+  - id: gateway-proxy
+    text: An HTTP proxy in a VPC can forward on-premises S3 requests through an S3 gateway endpoint.
+    source: https://aws.amazon.com/blogs/architecture/connect-amazon-s3-file-gateway-using-aws-privatelink-for-amazon-s3/
 cards:
   - id: vpc-006
     q: An S3 gateway endpoint policy allows a bucket, but the request is denied. Why can that happen?
@@ -129,6 +132,10 @@ cards:
     q: "An Amazon S3 endpoint policy allows GetObject on a bucket ARN but object reads fail. Which resource ARN should the policy allow?"
     a: "An object ARN, such as `arn:aws:s3:::example-bucket/*`. `s3:ListBucket` uses the bucket ARN; `s3:GetObject` uses object ARNs."
     facts: [s3-policy-resources]
+  - id: vpc-166
+    q: How can an on-premises application use an Amazon S3 gateway endpoint indirectly?
+    a: Send requests through a reachable HTTP proxy in the VPC. The proxy forwards the S3 requests through the gateway endpoint.
+    facts: [gateway-boundary, gateway-proxy]
 diagrams:
   - id: vpc-s3-gateway-path
     title: S3 traffic follows the gateway endpoint route
@@ -188,6 +195,8 @@ For a gateway endpoint role restriction, use `Principal: *` with an `aws:Princip
 An S3 interface endpoint supports private DNS. Limiting private DNS to the inbound Resolver endpoint lets on-premises requests use the interface endpoint while VPC requests use the gateway endpoint. Check the target Region for interface endpoint service support before choosing this design.
 
 ### Exam cues
+
+- If the question says an on-premises client must use an S3 gateway endpoint indirectly, think a reachable proxy in the VPC, because the proxy can forward its S3 requests through the endpoint.
 
 - If the question says restrict S3 gateway endpoint access to specific buckets and objects, think bucket and object ARNs in the endpoint policy, because its resource list limits requests through the endpoint.
 - If the question says instances need S3 access without NAT in the same Region, think gateway endpoint plus route-table association, because its prefix-list route reaches S3 without an internet gateway.
