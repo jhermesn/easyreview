@@ -98,7 +98,7 @@ facts:
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
   - id: credits-unlimited
     text: "Unlimited burstable EC2 instances can spend surplus credits after accrued credits run out and may incur extra charges."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode.html
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
   - id: credits-standard
     text: "In Standard mode, burstable EC2 instances use accrued credits to run above baseline."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-standard-mode.html

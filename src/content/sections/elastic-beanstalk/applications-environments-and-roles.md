@@ -146,7 +146,7 @@ cards:
     facts: [logs-s3, logs-cloudwatch]
   - id: elastic-beanstalk-066
     q: "An Elastic Beanstalk environment needs an EC2 instance profile but none exists. What should the operator do?"
-    a: "Create or select an instance profile with a role and the required permissions. Elastic Beanstalk no longer creates the default profile."
+    a: "Create an EC2 instance profile containing an IAM role with the required permissions, then select it for the environment. Elastic Beanstalk no longer creates the default profile automatically."
     facts: [instance-profile-create]
 diagrams:
   - id: beanstalk-https-request

@@ -80,8 +80,8 @@ facts:
     text: "AWS Organizations service control policies can enforce EFS encryption across organization accounts."
     source: https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html#enforce-encryption-at-rest
   - id: efs-encryption-all
-    text: "Starting in December 2026, EFS encrypts every new file system created through the console, CLI, API or SDKs."
-    source: https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html
+    text: "Every Amazon EFS file system created from December 2026 on is encrypted at rest."
+    source: https://docs.aws.amazon.com/efs/latest/ug/security_iam_id-based-policy-examples.html#using-iam-to-enforce-encryption-at-rest
   - id: efs-encryption-migrate
     text: "An existing unencrypted EFS file system cannot be converted in place; replicate its data to a new encrypted file system."
     source: https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html

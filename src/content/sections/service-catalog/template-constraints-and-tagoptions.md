@@ -91,7 +91,7 @@ cards:
     facts: [required-tags-remediation]
   - id: service-catalog-042
     q: "Can Resource Groups Tagging API GetResources find resources that have never had tags?"
-    a: "No. Use another method, such as Resource Explorer tag:none, to find them."
+    a: "No. GetResources excludes resources that have never been tagged."
     facts: [getresources-untagged]
 ---
 Template constraints restrict the input parameters a user can choose for a CloudFormation product. TagOptions provide approved key-value choices that become tags at launch. Parameters configure resources; tags label them.

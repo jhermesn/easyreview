@@ -101,10 +101,10 @@ facts:
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth.html
   - id: redis-aof-unsupported
     text: "ElastiCache does not support the appendonly and appendfsync parameters for Redis OSS 2.8.22 and later."
-    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/VersionManagementConsiderations.html
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html
   - id: rds-multi-az
-    text: "An Amazon RDS Multi-AZ deployment provides automatic failover for the database."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+    text: "For an RDS Multi-AZ DB instance deployment, RDS automatically switches to a standby in another Availability Zone after a qualifying outage."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html
   - id: redis-online-down
     text: "Supported ElastiCache Redis OSS clusters can scale down online while serving requests."
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/redis-cluster-vertical-scaling.html
@@ -250,9 +250,9 @@ cards:
     a: "No. ElastiCache does not support those parameters for these versions."
     facts: [redis-aof-unsupported]
   - id: elasticache-039
-    q: "Does ElastiCache Multi-AZ provide automatic failover for the underlying Amazon RDS database?"
-    a: "No. Configure RDS Multi-AZ separately for database failover."
-    facts: [rds-multi-az]
+    q: "An application uses an ElastiCache cache and an RDS database. Does enabling Multi-AZ on the cache enable automatic database failover?"
+    a: "No. Enable RDS Multi-AZ separately."
+    facts: [multi-az, rds-multi-az]
   - id: elasticache-040
     q: "Can a supported ElastiCache Redis OSS cluster serve requests while scaling down its node type?"
     a: "Yes. Online vertical scaling supports scaling down with minimal downtime."

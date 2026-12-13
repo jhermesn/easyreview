@@ -79,7 +79,7 @@ facts:
     text: "A suitable EBS root volume snapshot can be used to register a new AMI."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html#creating-launching-ami-from-snapshot
   - id: instance-image
-    text: "An existing EC2 instance can be used to create an EBS-backed AMI."
+    text: "An existing EBS-backed EC2 instance can be used to create an EBS-backed AMI."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html
   - id: image-reboot
     text: "For EC2 CreateImage, NoReboot defaults to false, so EC2 reboots a running instance before taking snapshots."
@@ -146,8 +146,8 @@ cards:
     a: "Yes. Existing instances are unaffected, but the deregistered AMI cannot launch new instances."
     facts: [image-deregister-running, image-deregister-launch]
   - id: ec2-179
-    q: "How can a new EC2 AMI be made after its predecessor is deregistered?"
-    a: "Register a suitable retained root snapshot, or create an image from a surviving instance."
+    q: "An EBS-backed EC2 AMI was deregistered, but a suitable root-volume snapshot or an EBS-backed instance launched from it remains. How can a replacement AMI be created?"
+    a: "Register a new AMI from the retained root snapshot, or create an AMI from the surviving EBS-backed instance."
     facts: [snapshot-image, instance-image]
 diagrams:
   - id: ec2-ami-zone-replacement

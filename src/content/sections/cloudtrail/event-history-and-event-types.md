@@ -108,7 +108,7 @@ cards:
       - history-scope
   - id: cloudtrail-072
     q: "How can CloudTrail help audit AWS KMS Decrypt operations?"
-    a: "Inspect selected CloudTrail management events for the KMS Decrypt operation."
+    a: "Inspect CloudTrail events for the AWS KMS Decrypt operation, ensuring KMS events have not been excluded from the trail."
     facts: [iam-kms-api]
   - id: cloudtrail-073
     q: "How can AWS CloudTrail help audit IAM API calls?"

@@ -110,8 +110,8 @@ facts:
     text: "IAM DateGreaterThan and DateLessThan exclude their exact boundary timestamps."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Date
   - id: inline-expiration
-    text: "An IAM inline policy has no automatic expiration; use a date condition to limit when it grants access."
-    source: https://docs.aws.amazon.com/nova/latest/userguide/getting-started-api.html
+    text: "An IAM inline policy can use DateGreaterThan with aws:CurrentTime to deny actions after a specified date and time."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys_inline-policy.html
   - id: s3-get-list
     text: "IAM action patterns s3:Get* and s3:List* do not match s3:DeleteObject or s3:PutBucketPolicy."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html

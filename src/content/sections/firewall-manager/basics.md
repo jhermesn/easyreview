@@ -37,7 +37,7 @@ cards:
     a: "Other administrators revoke themselves first, then the default administrator revokes itself. The Organizations management account designates the replacement."
     facts: [administrator-replacement]
   - id: firewall-manager-016
-    q: "What happens to an AWS Firewall Manager administrator account policy when the administrator is revoked?"
+    q: "What happens to Firewall Manager policies created by an administrator account when that account revokes its Firewall Manager administrator privileges?"
     a: "Firewall Manager deletes the policies created by that administrator account."
     facts: [administrator-policy-deletion]
 revised:

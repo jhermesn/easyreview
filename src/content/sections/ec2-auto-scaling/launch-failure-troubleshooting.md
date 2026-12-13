@@ -137,12 +137,12 @@ cards:
     facts:
       - launch-suspension
   - id: ec2-auto-scaling-103
-    q: "An EC2 Auto Scaling launch fails with a placement group error. What configuration should the operator inspect?"
-    a: "Check whether the selected instance type supports the placement group."
+    q: "An EC2 Auto Scaling launch reports that placement groups may not be used with the selected instance type. What should the operator inspect?"
+    a: "Check that the instance type supports the cluster placement group and update the launch template or placement configuration accordingly."
     facts: [launch-mapping-errors]
   - id: ec2-auto-scaling-104
     q: "Why might EC2 Auto Scaling replace an instance that an operator stopped for troubleshooting?"
-    a: "A stopped instance can be replaced. Use Standby or suspend the relevant health and replacement processes during diagnosis."
+    a: "EC2 Auto Scaling can treat the manually stopped instance as unhealthy and replace it."
     facts: [stopped-replacement]
 ---
 EC2 Auto Scaling launch troubleshooting starts with the failed scaling activity, which records why the group could not add an instance. Separate an invalid launch configuration from exhausted capacity or missing permissions before changing scaling policies.

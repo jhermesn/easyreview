@@ -160,7 +160,7 @@ cards:
       - mfa-actions
       - mfa-lifecycle
   - id: s3-278
-    q: "An S3 bucket must be deleted after versioning was enabled. Is aws s3 rb --force sufficient?"
+    q: "An S3 bucket still contains object versions and delete markers. Is aws s3 rb --force enough to delete it?"
     a: "No. Delete every object version and delete marker first; the force option does not delete versioned objects."
     facts: [empty-versions, force-versioned]
   - id: s3-279

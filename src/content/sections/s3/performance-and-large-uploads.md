@@ -61,8 +61,11 @@ facts:
     text: "S3 Batch Operations can invoke a Lambda function to perform custom actions on objects in a job manifest."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-invoke-lambda.html
   - id: request-5xx
-    text: "The S3 request metric 5xxErrors reports server error responses; request metrics must be enabled to monitor it."
+    text: "The S3 request metric 5xxErrors measures HTTP 5xx responses."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metrics-dimensions.html#s3-request-cloudwatch-metrics
+  - id: request-metrics-opt-in
+    text: "S3 request metrics must be enabled to receive the 5xxErrors metric."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html
   - id: retry-backoff
     text: "AWS SDKs retry S3 503 errors with exponential backoff; applications without an SDK should implement retries with backoff."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-design-patterns.html
@@ -126,7 +129,7 @@ cards:
   - id: s3-285
     q: "How can an S3 team monitor server error responses for a bucket?"
     a: "Enable request metrics and monitor 5xxErrors in CloudWatch."
-    facts: [request-5xx]
+    facts: [request-5xx, request-metrics-opt-in]
   - id: s3-283
     q: "An S3 client gets a 403 for a missing object in a general purpose bucket. Why might it not get 404?"
     a: "A missing object returns 403 when the caller lacks s3:ListBucket; with that permission it returns 404."

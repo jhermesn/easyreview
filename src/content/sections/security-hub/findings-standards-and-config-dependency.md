@@ -67,7 +67,7 @@ facts:
     text: "The AWS Organizations management account can designate a delegated administrator for Security Hub CSPM."
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/designate-orgs-admin-account.html
   - id: org-auto-enable
-    text: "Organization automatic enablement turns on Security Hub CSPM for new member accounts in the current Region with the default standards."
+    text: "With local configuration and automatic enablement of default standards turned on, Security Hub CSPM enables new organization member accounts and the default standards in the current Region."
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/accounts-orgs-auto-enable.html
   - id: org-standards
     text: "For organization-wide nondefault standards or selected accounts, AWS recommends declarative policies."
@@ -124,9 +124,9 @@ cards:
     a: "Patch Manager can send patch compliance findings to Security Hub CSPM."
     facts: [patch-findings]
   - id: security-hub-043
-    q: "How can an organization enable Security Hub CSPM and required standards for new accounts?"
-    a: "Designate a delegated administrator and enable CSPM automatically. Use declarative policies for nondefault standards or selected accounts."
-    facts: [org-delegated-admin, org-auto-enable, org-standards]
+    q: "With local configuration, how can an organization enable Security Hub CSPM and default standards automatically for new member accounts?"
+    a: "Turn on automatic enablement of default standards. Security Hub CSPM enables new organization member accounts and the default standards in the current Region."
+    facts: [org-auto-enable]
 diagrams:
   - id: security-hub-config-integration
     title: Config rule results imported as CSPM findings

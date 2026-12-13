@@ -115,8 +115,8 @@ cards:
     a: "There must be active traffic on the monitored resource before flow data appears."
     facts: [flow-needs-traffic]
   - id: vpc-176
-    q: "Why might Amazon VPC Traffic Mirroring truncate packets sent to a standalone instance target?"
-    a: "The mirrored packet exceeds the target MTU. Encapsulation adds to the mirrored packet size."
+    q: "A VPC Traffic Mirroring session has no packet-length limit configured, but encapsulated packets exceed its standalone instance target MTU. What happens?"
+    a: "Traffic Mirroring truncates the mirrored packets to the target MTU."
     facts: [mirror-mtu-truncation]
   - id: vpc-177
     q: "How can an Amazon VPC Traffic Mirroring session copy only part of each packet?"

@@ -104,9 +104,9 @@ cards:
     a: "Automatically through AWS KMS keys. FSx encrypts file system data and metadata at rest without application changes."
     facts: [kms-at-rest]
   - id: fsx-for-windows-014
-    q: "Which permissions control access to files in an Amazon FSx for Windows File Server SMB share?"
-    a: "Windows NTFS access control lists control file and folder access."
-    facts: [ntfs-permissions, shares]
+    q: "Which mechanism provides file- and folder-level access control in Amazon FSx for Windows File Server?"
+    a: "Windows NTFS access control lists."
+    facts: [ntfs-permissions]
 diagrams:
   - id: fsx-windows-multi-az
     title: Multi-AZ failover

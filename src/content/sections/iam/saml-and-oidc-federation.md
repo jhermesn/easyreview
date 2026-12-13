@@ -47,7 +47,7 @@ facts:
     text: "AssumeRoleWithSAML defaults to a one-hour session; a requested duration starts at 15 minutes and is bounded by the role maximum and the assertion session limit."
     source: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html#API_AssumeRoleWithSAML_RequestParameters
   - id: federated-prefix
-    text: "An S3 policy can use aws:userid to scope federated access to a session-specific home prefix."
+    text: "An S3 identity-based policy can use ${aws:userid}, which resolves to role-id:RoleSessionName for the federated role principal, to scope access to that principal's home prefix."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_federated-home-directory-console.html
 cards:
   - id: iam-134

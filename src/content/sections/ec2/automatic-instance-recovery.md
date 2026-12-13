@@ -153,8 +153,8 @@ cards:
     facts: [secondary-interface]
   - id: ec2-125
     q: "An EBS-backed EC2 instance has a scheduled retirement event for its degraded host. What simple action moves it to healthy hardware, and what changes?"
-    a: "Stop and start it. It typically starts on a new host; an automatically assigned public IPv4 address is released and may be replaced."
-    facts: [stop-start-host]
+    a: "Stop and start it. It typically starts on a new host and releases its automatic public IPv4 address; a replacement is assigned only when configured and eligible."
+    facts: [stop-start-host, restart-address]
   - id: ec2-176
     q: "Can an operator disable EC2 system status checks and manage application status checks separately?"
     a: "EC2 managed system checks cannot be disabled. Application checks are optional and customer managed."

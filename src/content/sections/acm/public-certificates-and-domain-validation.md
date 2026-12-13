@@ -98,7 +98,10 @@ facts:
     source: https://docs.aws.amazon.com/config/latest/developerguide/acm-certificate-expiration-check.html#acm-certificate-expiration-check
   - id: ses-smime
     text: "Amazon SES can sign email with an S/MIME certificate imported into ACM."
-    source: https://docs.aws.amazon.com/us_en/ses/latest/dg/send-email-authentication-smime.html
+    source: https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-smime.html
+  - id: ses-smime-setup
+    text: "For SES S/MIME signing, associate a suitable imported ACM certificate with the verified email identity for the matching From address, enable signing on a configuration set, send using that configuration set, and ensure the certificate association is ACTIVE."
+    source: https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-smime.html
   - id: amazon-owned-domains
     text: "ACM does not issue requested certificates for Amazon-owned domain names."
     source: https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-cert-requests.html
@@ -220,8 +223,8 @@ cards:
     facts: [imported-no-renewal, config-expiration-check, days-to-expiry]
   - id: acm-027
     q: "How can Amazon SES use an imported ACM certificate for email signing?"
-    a: "Attach a suitable S/MIME certificate to a verified email identity and enable S/MIME signing."
-    facts: [ses-smime]
+    a: "Attach the suitable imported ACM S/MIME certificate to the verified SES email identity for the matching From address, enable S/MIME signing on a configuration set, and send using that configuration set. The certificate association must be ACTIVE."
+    facts: [ses-smime, ses-smime-setup]
   - id: acm-028
     q: "Can ACM issue a requested certificate for an Amazon-owned domain?"
     a: "No. Request certificates for domains you control."
