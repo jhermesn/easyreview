@@ -4,8 +4,11 @@ level: associate
 order: 145
 facts:
   - id: stackset-definition
-    text: A CloudFormation StackSet creates, updates, or deletes stacks across multiple AWS accounts and Regions from one template, with each account-Region pair tracked as a stack instance.
+    text: A CloudFormation StackSet creates, updates, or deletes stacks across multiple AWS accounts and Regions from one template.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html
+  - id: stack-instance
+    text: A stack instance is a reference to a stack in one target account and Region.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stacksets-concepts-stackinstances
   - id: self-managed-permissions
     text: Self-managed permissions require manually creating IAM administration and execution roles with cross-account trust relationships in administrator and target accounts.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stacksets-concepts
@@ -43,9 +46,10 @@ cards:
       - rollout-options
   - id: cloudformation-173
     q: A company needs to deploy the same CloudFormation template across several accounts and Regions. What should it use?
-    a: Use a CloudFormation StackSet. It manages stacks across accounts and Regions from one template and tracks each account and Region as a stack instance.
+    a: Use a CloudFormation StackSet. It manages stacks across accounts and Regions from one template, and each stack instance references the stack in one target account and Region.
     facts:
       - stackset-definition
+      - stack-instance
   - id: cloudformation-174
     q: "A company provisions resources in many accounts with CloudFormation StackSets and wants to find manual changes to those resources with the least effort. What should a CloudOps engineer run?"
     a: "Drift detection on the StackSet. It reports stack instances whose resources differ from the template."

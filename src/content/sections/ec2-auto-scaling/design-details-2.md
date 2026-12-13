@@ -19,8 +19,8 @@ facts:
     text: For scale-in under balanced distribution, Auto Scaling prioritizes Availability Zone balance before applying termination policies to eligible instances.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#ec2-auto-scaling-termination-policies
   - id: mixed-scale-in
-    text: In a group with mixed instance purchase options, scale-in first picks whether to terminate Spot or On-Demand capacity to match the allocation, then applies AZ balance and the termination policy.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html
+    text: In a group with mixed instance purchase options, scale-in first picks whether to terminate Spot or On-Demand capacity so the group trends toward the configured ratio over time, then applies Availability Zone balance and the termination policy within that purchase option.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#default-termination-policy-mixed-instances-groups
 cards:
   - id: ec2-auto-scaling-031
     q: Which configuration order does the EC2 Auto Scaling default termination policy prefer in a launch-template group?
@@ -40,8 +40,8 @@ cards:
       - termination-oldest-config
       - termination-zone
   - id: ec2-auto-scaling-080
-    q: After a scale-in, an Auto Scaling group with Spot and On-Demand instances is briefly uneven across AZs. Why?
-    a: Scale-in first keeps the Spot and On-Demand allocation, then balances AZs and applies the termination policy.
+    q: In an Amazon EC2 Auto Scaling group with mixed Spot and On-Demand instances, what does scale-in choose before the Availability Zone and the instance to terminate?
+    a: The purchase option, Spot or On-Demand, so the group trends toward its configured ratio over time. It then balances Availability Zones and applies the termination policy within that option.
     facts: [mixed-scale-in]
 ---
 EC2 Auto Scaling termination policies help choose which instances to remove during scale-in. The choice can follow configuration age or application state while accounting for the group’s capacity distribution.
