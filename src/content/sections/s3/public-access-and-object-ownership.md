@@ -180,11 +180,9 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 
 ### Remember
 
-- A Multi-Region Access Point, a shared entry point for buckets in multiple Regions, has its own policy and Block Public Access settings. The destination bucket policy and applicable account and bucket public-access blocks still govern requests.
 - ACL permissions are `READ`, `WRITE`, `READ_ACP`, `WRITE_ACP`, and `FULL_CONTROL`. Bucket `READ` lists objects; object `READ` retrieves data and metadata. Bucket `WRITE` permits object creation.
 - `BlockPublicAcls` rejects new public ACLs; `IgnorePublicAcls` ignores their grants.
 - `BlockPublicPolicy` rejects new public policies; `RestrictPublicBuckets` restricts access when a policy is public.
 - Bucket owner enforced accepts no ACL or `bucket-owner-full-control`; other upload ACLs fail with `AccessControlListNotSupported`.
-- The legacy `authenticated-read` ACL is not restricted to an organization.
 
-> **Trap:** An authenticated AWS account is not necessarily a trusted account. The AuthenticatedUsers ACL group includes accounts outside your organization.
+> **Trap:** Turning off Block Public Access does not grant anonymous reads. A bucket policy must also allow them.

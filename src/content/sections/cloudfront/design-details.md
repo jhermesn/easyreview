@@ -43,22 +43,24 @@ cards:
     a: "Both. With all HTTP methods allowed, CloudFront forwards PUT and POST requests to the origin over the edge network. Only GET, HEAD and optionally OPTIONS responses are cached."
     facts: [all-methods]
   - id: cloudfront-050
-    q: A CloudFront distribution uses mutual TLS and needs custom checks on client certificate properties during
-      connection establishment. Which edge function type should it use?
-    a: A CloudFront Connection Function. It evaluates certificate and connection information during the TLS
-      handshake and allows or denies the connection; it cannot modify HTTP requests or responses.
+    q: A CloudFront distribution must restrict access by country and combine that restriction with other conditions. Which feature should the team use?
+    a: Use AWS WAF geo match. CloudFront geographic restrictions apply to the entire distribution, and blocked requests do not reach AWS WAF.
     facts:
-      - edge-connection-events
-      - edge-connection-decision
-      - edge-connection-http
+      - cache-geo
+      - cache-geo-waf
   - id: cloudfront-057
     q: "Serving S3 content through CloudFront instead of straight from S3: is the S3 to CloudFront transfer billed?"
     a: "No. Transfer from AWS origins to CloudFront is free; you pay CloudFront delivery to viewers."
     facts: [origin-transfer-free]
   - id: cloudfront-064
-    q: "How can a network allowlist a fixed set of addresses for a CloudFront distribution?"
-    a: "Request and associate an Anycast static IP list."
-    facts: [anycast-static-ips]
+    q: "A CloudFront distribution forwards uploads to its origin. Does CloudFront cache the responses to those upload requests?"
+    a: "No. CloudFront forwards PUT and POST requests when all HTTP methods are allowed, but caches only GET, HEAD and optionally OPTIONS responses."
+    trap: true
+    facts: [all-methods]
+revised:
+  - date: 2026-12-13
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [cloudfront-050, cloudfront-064]
 ---
 CloudFront offers distribution settings for access, origin connectivity and request handling. These choices help control who can connect, where requests go and which responses can be cached.
 

@@ -34,11 +34,16 @@ cards:
     facts:
       - sample-templates
   - id: config-070
-    q: How does AWS Config calculate a conformance pack's compliance score, and when does it show INSUFFICIENT_DATA?
-    a: It divides **compliant rule-resource combinations** by total possible rule-resource combinations in the pack as a percentage. It reports `INSUFFICIENT_DATA` when no rule evaluations exist yet.
+    q: Can an AWS Config aggregator deploy a conformance pack to member accounts?
+    a: No. An aggregator reads configuration and compliance data. Deploy the conformance pack from the management account or a delegated administrator in each required Region.
+    trap: true
     facts:
-      - compliance-score
-      - compliance-score-no-data
+      - aggregator-read-only
+      - pack-deployment-scope
+revised:
+  - date: 2026-12-13
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [config-070]
 ---
 An AWS Config conformance pack bundles Config rules and remediation actions into a single YAML-defined package. Instead of deploying and tracking rules one by one, operators roll out and measure an entire compliance baseline at once.
 

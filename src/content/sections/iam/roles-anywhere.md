@@ -36,9 +36,13 @@ cards:
     trap: true
     facts: [role-trust]
   - id: iam-144
-    q: How do you limit what an IAM Roles Anywhere workload can do beyond the role's own permissions?
-    a: Apply session policies or managed policies in the profile. Effective permissions are the intersection.
-    facts: [profile, effective]
+    q: What must an IAM role trust policy allow for an on-premises workload to use IAM Roles Anywhere with its certificate?
+    a: It must trust the IAM Roles Anywhere service to assume the role. The workload can then receive temporary credentials.
+    facts: [role-trust, purpose]
+revised:
+  - date: 2026-12-13
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [iam-144]
 ---
 IAM Roles Anywhere gives workloads outside AWS the same temporary-credential model as roles inside AWS, using certificates instead of stored keys.
 

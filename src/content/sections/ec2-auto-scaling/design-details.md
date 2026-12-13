@@ -116,18 +116,13 @@ EC2 Auto Scaling combines health signal selection, Availability Zone distributio
 
 3. Pick an Availability Zone distribution strategy. Balanced best effort is the default: after a launch failure or when a zone becomes unavailable, the group can launch instances in other enabled zones and rebalance when the zone recovers. Balanced only keeps retrying the affected zone to preserve balance.
 4. During Availability Zone rebalancing, Auto Scaling launches replacement instances before terminating existing instances. If an EC2 instance type or Availability Zone capacity shortage blocks launches, adding more instance types or zones gives the group more places to find capacity.
-5. During scale-in, a group with mixed instance purchase options first picks whether to terminate Spot or On-Demand capacity to match its configured allocation. Under balanced distribution, Auto Scaling next prioritizes Availability Zone balance, then applies the group's termination policy to eligible instances in the selected zone.
-6. With the default termination policy in a launch-template group, Auto Scaling terminates instances from launch configurations first, then other launch templates, then the oldest version of the current template, followed by instances closest to the next billing hour, and breaks remaining ties randomly.
+5. During scale-in under balanced distribution, Auto Scaling prioritizes Availability Zone balance before applying the termination policy to eligible instances.
 
 | Termination policy | Selection rule |
 |---|---|
-| Default | Launch configurations, other launch templates, oldest current-template version, next billing hour, then random |
 | OldestInstance | Oldest eligible instance |
 | NewestInstance | Newest eligible instance |
 | AllocationStrategy | Aligns remaining capacity with the configured allocation strategy |
-| OldestLaunchConfiguration | Noncurrent launch configurations first |
-| OldestLaunchTemplate | Noncurrent launch templates first, then oldest version of the current template |
-| Lambda custom policy | Custom Lambda function returns instance IDs ready for termination from suggested candidates |
 
 ### Exam cues
 
@@ -135,16 +130,11 @@ EC2 Auto Scaling combines health signal selection, Availability Zone distributio
 - If the question says an Availability Zone becomes unavailable under balanced best effort, think launches in other enabled zones followed by rebalancing, because the group can use available zones and restore balance after recovery.
 - If the question says the group must preserve Availability Zone balance even when launches fail in one zone, think balanced only, because it keeps retrying the affected zone instead of launching elsewhere.
 - If the question says `OldestInstance` removed a newer instance in a crowded zone, think Availability Zone balance, because zone balance takes priority over the termination policy.
-- If the question says scale-in on a mixed Spot and On-Demand group leaves Availability Zones briefly uneven, think purchase-option allocation first, because mixed groups match Spot and On-Demand allocation before balancing zones and applying the termination policy.
-- If the question says scale-in should remove idle workers based on application state, think a Lambda custom termination policy, because it evaluates suggested instances and returns IDs ready for termination.
-- If the question says scale-in must phase out instances from an older launch template or launch configuration first, think `OldestLaunchTemplate` or `OldestLaunchConfiguration`, because these policies prioritize instances using noncurrent templates or configurations.
 
 ### Remember
 
 - EC2 status checks and scheduled events are always evaluated; ELB health checks are ignored by default.
 - Balanced best effort is the default distribution strategy; balanced only keeps retrying the affected zone.
 - Availability Zone rebalancing launches replacement instances before terminating existing ones.
-- Mixed-options scale-in order: Spot/On-Demand allocation, then Availability Zone balance, then termination policy.
-- Default termination tie-breakers after configuration criteria: closest to the next billing hour, then random.
 
-> **Trap:** Setting `OldestInstance` or `OldestLaunchTemplate` does not override Spot/On-Demand allocation or Availability Zone balance during scale-in.
+> **Trap:** `OldestInstance` does not override Availability Zone balance during scale-in.

@@ -42,14 +42,18 @@ cards:
     facts:
       - rollout-options
   - id: cloudformation-173
-    q: A CloudFormation StackSet update finishes with some failed accounts. How should an operator check which stack instances failed and why?
-    a: Inspect stack instance statuses (`OUTDATED` or `INOPERABLE` vs `CURRENT`) and run `list-stack-set-operation-results` or `list-stack-instances` to read per-account failure reasons.
+    q: A company needs to deploy the same CloudFormation template across several accounts and Regions. What should it use?
+    a: Use a CloudFormation StackSet. It manages stacks across accounts and Regions from one template and tracks each account and Region as a stack instance.
     facts:
-      - instance-status-troubleshooting
+      - stackset-definition
   - id: cloudformation-174
     q: "A company provisions resources in many accounts with CloudFormation StackSets and wants to find manual changes to those resources with the least effort. What should a CloudOps engineer run?"
     a: "Drift detection on the StackSet. It reports stack instances whose resources differ from the template."
     facts: [stackset-drift]
+revised:
+  - date: 2026-12-13
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [cloudformation-173]
 ---
 CloudFormation StackSets extend single-account templates to multi-account, multi-Region deployments. One administrator manages a single template, while CloudFormation provisions and tracks stack instances in each target account and Region.
 

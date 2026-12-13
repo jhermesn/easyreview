@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER elastic-load-balancing/design-details"
+title: Token validation and network routing
 level: associate
 order: 90
 facts:
@@ -38,18 +38,25 @@ cards:
     a: "Yes for TCP and TLS target groups. UDP, TCP_UDP, QUIC and TCP_QUIC target groups always preserve client IP addresses."
     facts: [nlb-client-ip-control]
 ---
-PLACEHOLDER first paragraph.
+Application Load Balancers (ALBs) can validate JSON Web Tokens (JWTs) for service-to-service requests. Network Load Balancers (NLBs) offer choices for routing by client address type and preserving client IP addresses.
 
 ### How it works
 
-PLACEHOLDER
+1. Configure JWT validation on an ALB HTTPS listener rule. Tokens need an RS256 signature and issuer and expiration claims. The JSON Web Key Set endpoint must be publicly accessible.
+2. On a dualstack NLB, use listener rules to send IPv4 and IPv6 clients to separate target groups. The rules match the source IP address type, while ALB source IP conditions support CIDR ranges.
+3. Use weighted target groups in an NLB default action when traffic should be distributed among groups.
+4. Choose client IP preservation for NLB TCP or TLS target groups. UDP, TCP_UDP, QUIC and TCP_QUIC target groups always preserve it.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says validate service-to-service tokens before routing, think ALB JWT validation, because an HTTPS listener rule can validate the tokens.
+- If the question says send IPv4 and IPv6 clients to different target groups, think dualstack NLB listener rules, because they match the client address type.
+- If the question says disable client IP preservation for TCP targets, think the NLB target group setting, because TCP and TLS groups allow that choice.
 
 ### Remember
 
-PLACEHOLDER
+- ALB JWT validation requires RS256, issuer and expiration claims, and a publicly accessible key set endpoint.
+- ALB JWT validation and NLB weighted default actions were added in November 2025.
+- NLB address type listener rules were added in July 2026.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** NLB listener rules match IPv4 or IPv6 address type, not CIDR ranges. Client IP preservation can be disabled for TCP and TLS target groups, but not for UDP, TCP_UDP, QUIC or TCP_QUIC groups.

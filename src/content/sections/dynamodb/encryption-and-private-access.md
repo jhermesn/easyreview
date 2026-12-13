@@ -70,11 +70,11 @@
     },
     {
       "id": "dynamodb-086",
-      "q": "A DynamoDB table uses a customer managed key and transactions. Which key protects the temporary transaction request copy?",
-      "a": "An AWS owned key. DynamoDB stores the copy temporarily for transaction durability.",
+      "q": "Does DynamoDB encryption at rest cover only the base table data?",
+      "a": "No. It also covers secondary indexes, streams, global tables and backups on durable storage.",
       "trap": true,
       "facts": [
-        "transaction-copy"
+        "encrypted-resources"
       ]
     },
     {
@@ -96,10 +96,11 @@
     },
     {
       "id": "dynamodb-089",
-      "q": "A team configures a DynamoDB interface endpoint for an application. Which endpoint address should the client use?",
-      "a": "The endpoint-specific URL. Avoid overriding DynamoDB endpoint names with a private hosted zone.",
+      "q": "A workload in a VPC needs private access to DynamoDB without an endpoint charge. Which endpoint type fits?",
+      "a": "A gateway endpoint. It uses route tables, keeps traffic on the AWS network and has no endpoint charge.",
       "facts": [
-        "endpoint-url"
+        "endpoint-types",
+        "endpoint-cost"
       ]
     },
     {
@@ -125,6 +126,14 @@
       "date": "2026-12-10",
       "note": "DAX cluster encryption notes now distinguish its customer managed key restriction from DynamoDB table key choices.",
       "cards": []
+    },
+    {
+      "date": "2026-12-13",
+      "note": "Flashcards were rewritten to match the depth of every exam that maps this section.",
+      "cards": [
+        "dynamodb-086",
+        "dynamodb-089"
+      ]
     }
   ]
 }

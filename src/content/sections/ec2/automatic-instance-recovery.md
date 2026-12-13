@@ -115,9 +115,9 @@ cards:
     a: No. Simplified automatic recovery is enabled by default at launch. CloudWatch action based recovery requires an explicitly configured alarm action.
     facts: [simplified-default, cloudwatch-config]
   - id: ec2-020
-    q: How do simplified and CloudWatch action based EC2 recovery differ for instances with instance store volumes?
-    a: Simplified recovery excludes them. CloudWatch recovery supports selected instance types with instance store attached at launch, but loses that data during recovery.
-    facts: [simplified-store, cloudwatch-store-types, cloudwatch-store-loss]
+    q: Can EC2 automatic instance recovery move an impaired instance to another Availability Zone?
+    a: No. Recovery attempts to move the instance to another host while retaining its Availability Zone.
+    facts: [recovery-attempt, keep-zone]
     trap: true
   - id: ec2-021
     q: An operator compares automatic EC2 recovery with manually stopping and starting an impaired instance. Which preserves an automatically assigned public IPv4 address?
@@ -164,6 +164,10 @@ diagrams:
     steps:
       - A configured alarm evaluates StatusCheckFailed_System and triggers its recovery action.
       - AWS attempts recovery on another host; success preserves identity and EBS volumes but loses RAM and instance store data.
+revised:
+  - date: 2026-12-13
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [ec2-020]
 ---
 EC2 automatic instance recovery attempts to restore an instance after a problem in its underlying host, the computer running it. The successful operation looks like an unplanned reboot while retaining the instance's identity. It also retains the Availability Zone, an isolated location within an AWS Region, which is a separate geographic area.
 

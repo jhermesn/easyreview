@@ -145,9 +145,9 @@ diagrams:
       - Use routed VPC connectivity, allow NFS port 2049, and authorize the Lambda client to mount EFS through an access point.
 cards:
   - id: lambda-084
-    q: What does EC2ThrottledException indicate when AWS Lambda initializes a function?
-    a: Amazon EC2 throttled Lambda during initialization. Subnet address exhaustion and ENI limits have separate exceptions.
-    facts: [ec2-throttled, subnet-address-limit, eni-limit]
+    q: A Lambda function needs to access a private resource in a customer VPC. What should the team configure?
+    a: Attach the function to the customer VPC. Lambda runs in a Lambda-managed VPC, and the attachment provides access to customer VPC resources.
+    facts: [managed-vpc]
   - id: lambda-015
     q: Does placing a VPC-connected Lambda function in a public subnet give it IPv4 internet access?
     a: No. It does not receive a public IP. Use private-subnet routing through a NAT gateway in a public subnet for IPv4 internet access; an S3 gateway endpoint can provide a separate S3 path.
@@ -192,6 +192,10 @@ cards:
     a: "Attached to a VPC, the function reaches **only what the VPC can reach**. Give the private subnets a route to a **NAT gateway** for internet access."
     trap: true
     facts: [default-internet]
+revised:
+  - date: 2026-12-13
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [lambda-084]
 ---
 A Lambda VPC attachment lets function code reach resources in your private network. Lambda still runs in its own managed VPC and uses Hyperplane elastic network interfaces (ENIs), managed network connections into your selected subnets and security groups.
 

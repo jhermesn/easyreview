@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ec2-auto-scaling/design-details-2"
+title: "Scale-in termination policy details"
 level: associate
 order: 120
 facts:
@@ -44,18 +44,31 @@ cards:
     a: Scale-in first keeps the Spot and On-Demand allocation, then balances AZs and applies the termination policy.
     facts: [mixed-scale-in]
 ---
-PLACEHOLDER first paragraph.
+EC2 Auto Scaling termination policies help choose which instances to remove during scale-in. The choice can follow configuration age or application state while accounting for the group’s capacity distribution.
 
 ### How it works
 
-PLACEHOLDER
+1. For a group with Spot and On-Demand capacity, scale-in first selects the purchase option to terminate to match the configured allocation. It then considers Availability Zone balance and the termination policy.
+2. Under balanced distribution, zone balance takes priority before a termination policy is applied to eligible instances.
+3. For a launch-template group, the default policy prioritizes instances using launch configurations, then other launch templates, then the oldest version of the current template. After configuration criteria, it selects instances closest to the next billing hour and resolves remaining ties randomly.
+4. Choose a policy to target older configurations or use a Lambda function to select instances based on application state. The function receives the capacity to terminate and suggested instances, then returns IDs ready for termination.
+
+| Policy | Selection rule |
+|---|---|
+| OldestLaunchConfiguration | Instances using a noncurrent launch configuration first |
+| OldestLaunchTemplate | Instances using a noncurrent launch template first, then the oldest version of the current template |
+| Lambda custom policy | Returns instance IDs ready for termination |
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says idle workers should be selected using application state, think a Lambda custom termination policy, because the function can return IDs ready for termination.
+- If the question says to phase out an old launch template or launch configuration, think `OldestLaunchTemplate` or `OldestLaunchConfiguration`, because each prioritizes its corresponding noncurrent configuration.
+- If the question says a mixed Spot and On-Demand group becomes uneven across zones after scale-in, think purchase-option allocation first, because the group selects the capacity type before considering zone balance.
 
 ### Remember
 
-PLACEHOLDER
+- Default configuration order for a launch-template group: launch configurations, other launch templates, then the oldest version of the current template.
+- After configuration criteria, the default policy considers proximity to the next billing hour, then breaks remaining ties randomly.
+- In a mixed purchase-option group, scale-in considers allocation, zone balance, then the termination policy.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A policy that targets an old launch template or configuration does not take priority over Availability Zone balance under balanced distribution.

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER s3/design-details-4"
+title: Object Lambda and access controls
 level: associate
 order: 240
 facts:
@@ -50,18 +50,23 @@ cards:
     trap: true
     facts: [mrap-access-controls]
 ---
-PLACEHOLDER first paragraph.
+S3 Object Lambda can transform responses while leaving the stored original unchanged. S3 also applies access controls to objects and to requests through Multi-Region Access Points.
 
 ### How it works
 
-PLACEHOLDER
+1. An Object Lambda Access Point uses a supporting access point to reach the original data. Lambda transforms `GET`, `LIST`, or `HEAD` responses, including filtering or redacting returned data.
+2. The `authenticated-read` canned access control list (ACL) grants object `READ` to the AuthenticatedUsers group, which includes any authenticated AWS account.
+3. A Multi-Region Access Point policy works with the destination bucket policy. Its own Block Public Access settings and applicable account and bucket blocks also apply.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says an existing Object Lambda customer needs a redacted response without changing the original, think an Object Lambda Access Point, because Lambda can transform returned data.
+- If the question says an S3 object uses `authenticated-read`, think any authenticated AWS account, because the grant is not limited to the owner's organization.
+- If the question says a Multi-Region Access Point has its own access controls, think check the destination bucket and account blocks too, because those settings still apply.
 
 ### Remember
 
-PLACEHOLDER
+- Since November 7, 2025, S3 Object Lambda is limited to existing customers and selected partner solutions.
+- Object Lambda transforms `GET`, `LIST`, and `HEAD` responses through a supporting access point.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** An authenticated AWS account is not necessarily in the bucket owner's organization. The `authenticated-read` grant includes any authenticated AWS account.

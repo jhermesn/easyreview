@@ -445,7 +445,7 @@ An Elastic Load Balancing listener is the entry point that accepts connections o
    Choose encryption and addresses separately. TLS, the protocol that encrypts a connection, can terminate at an NLB TLS listener or pass through an NLB TCP listener on port 443. A dualstack ALB accepts both IPv4 and IPv6 clients while its target group controls the target address type. For internet clients that need only IPv6, dualstack without public IPv4 avoids public IPv4 addresses; this option requires an internet-facing ALB.
 8. For Lambda targets, the function and target group must share an account and Region.
 9. Choose the target protocol separately from the listener. An ALB HTTPS listener with an HTTP target group sends unencrypted traffic to targets. An HTTPS target group encrypts that connection, but ALB does not validate the target certificate. An NLB TLS listener can use a TLS target group to create a separate encrypted target connection using certificates installed on the targets.
-10. Since October 2025, a nondefault ALB rule can rewrite the host header or URL after matching, without changing its routing decision. Since November 2025, an HTTPS rule can validate a JSON Web Token (JWT), a signed set of claims, before routing. This requires RS256 signatures and a publicly accessible JSON Web Key Set endpoint that supplies verification keys.
+10. Since October 2025, a nondefault ALB rule can rewrite the host header or URL after matching, without changing its routing decision.
 
 For ECS services on Fargate, the ECS guide lists ALB, NLB, and GWLB as supported types. Choose by protocol or the need to inspect traffic with appliances.
 
@@ -455,9 +455,7 @@ For static addresses or AWS PrivateLink with HTTP routing, an NLB can forward to
 
 An NLB created without security groups cannot add them later. NLB health checks must be allowed by outbound security group rules.
 
-NLB client IP preservation determines the source address that targets see. TCP and TLS target groups can enable or disable it. Instance targets default to enabled; TCP and TLS IP targets default to disabled and see the NLB private address. UDP, TCP_UDP, QUIC and TCP_QUIC target groups always preserve the client address.
-
-Since November 2025, NLB default actions can use weighted target groups. Since July 2026, listener rules on dualstack NLBs can route IPv4 and IPv6 clients to different target groups.
+NLB client IP preservation determines the source address that targets see. Instance targets default to enabled; TCP and TLS IP targets default to disabled and see the NLB private address.
 
 An internet-facing load balancer can front the web tier while an internal load balancer serves the private application tier.
 
@@ -485,6 +483,6 @@ An internet-facing load balancer can front the web tier while an internal load b
 - ALB Lambda request body and response JSON limits are 1 MB each.
 - When all registered targets are unhealthy, NLB can fail open and send traffic to unhealthy targets.
 - ALB target protocol is independent of listener encryption: HTTP is unencrypted; HTTPS encrypts target traffic.
-- NLB TCP and TLS client IP preservation is configurable; instance targets default to enabled and IP targets to disabled.
+- NLB client IP preservation defaults to enabled for instance targets and disabled for TCP and TLS IP targets.
 
 > **Trap:** An unhealthy weighted ALB target group does not cause automatic failover to the other weighted group. Plan how the group weights will change.

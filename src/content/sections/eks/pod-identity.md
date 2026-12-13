@@ -203,9 +203,7 @@ EKS workload identity gives an application AWS permissions through a Kubernetes 
 5. For IRSA, configure the cluster's IAM OpenID Connect (OIDC) provider, which lets IAM trust cluster-issued identity tokens. The SDK exchanges the service account token with AWS STS using `AssumeRoleWithWebIdentity`.
 6. For cross-account access, associate a role in the cluster account and specify a target role in the resource account. Grant the first role permission to assume the target and configure the target's trust. EKS performs the role chaining, or successive role assumptions, and supplies target credentials.
 
-A session policy is an additional policy that limits a role session. An association session policy requires session tags to be disabled and cannot grant more than the role allows. If a target role is specified, the policy limits the target role only.
-
-The node role needs `eks-auth:AssumeRoleForPodIdentity`, and private nodes need an EKS Auth interface endpoint. If IPv6 localhost addresses are unavailable, disable the agent's IPv6 configuration so it can start.
+The node role needs `eks-auth:AssumeRoleForPodIdentity`, and private nodes need an EKS Auth interface endpoint.
 
 | Mechanism | Credential path | Distinguishing requirement |
 |---|---|---|
@@ -219,7 +217,6 @@ The node role needs `eks-auth:AssumeRoleForPodIdentity`, and private nodes need 
 - If the question says a Fargate application needs AWS API permissions, think IRSA, because Pod Identity does not support Fargate and the execution role is for infrastructure.
 - If the question says an association exists but old credentials are still used, think the SDK credential chain, because an earlier credential source takes precedence.
 - If an EKS Pod needs S3 access in another account without application-managed role chaining, think a Pod Identity target role, because EKS assumes both roles and supplies the resulting credentials.
-- If a proxy prevents agent credential requests, exclude the agent's link-local IPv4 and IPv6 addresses with `no_proxy` or `NO_PROXY`.
 - If private nodes cannot reach EKS Auth, think its interface endpoint and node-role permission, because the agent must call that API.
 
 ### Remember

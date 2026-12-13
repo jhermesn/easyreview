@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER eks/operations-in-depth-2"
+title: Pod Identity policy and agent settings
 level: professional
 order: 90
 facts:
@@ -38,18 +38,24 @@ cards:
     facts:
       - agent-ipv6
 ---
-PLACEHOLDER first paragraph.
+EKS Pod Identity association policies limit role permissions, while agent settings affect how Pods reach credentials. Check both when restricting access or troubleshooting credential retrieval.
 
 ### How it works
 
-PLACEHOLDER
+1. To restrict an association, set `disableSessionTags` to `true` and add a session policy. The resulting permissions are the intersection of the role permissions and the session policy. If the association has a target role, the policy restricts the target role only.
+2. For Pods using a proxy, exclude the agent's link-local addresses from the proxy with `no_proxy` or `NO_PROXY`.
+3. The Pod Identity Agent listens on IPv4 and IPv6 by default. If IPv6 localhost addresses are unavailable, disable the agent's IPv6 configuration so it can start.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a shared IAM role needs fewer permissions for an association, think session policy, because it restricts the role's permissions by intersection and requires session tags to be disabled.
+- If the question says a proxy prevents a Pod from obtaining credentials from the agent, think proxy exclusions, because requests to the agent's link-local addresses must bypass the proxy.
+- If the question says the agent cannot start without IPv6 localhost addresses, think disabling its IPv6 configuration, because it listens on IPv6 by default.
 
 ### Remember
 
-PLACEHOLDER
+- Set `disableSessionTags` to `true` when using an association session policy.
+- Exclude `169.254.170.23` and `fd00:ec2::23` with `no_proxy` or `NO_PROXY`.
+- With a target role, the association session policy restricts that role only.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A session policy cannot add permissions to the role. It only restricts the permissions available to the session.
