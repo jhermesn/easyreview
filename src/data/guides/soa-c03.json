@@ -599,7 +599,8 @@
                 "sqs/standard-and-fifo-queues",
                 "kinesis-data-streams/operations-troubleshooting",
                 "sqs/operations-troubleshooting",
-                "lambda/operations-troubleshooting"
+                "lambda/operations-troubleshooting",
+                "eventbridge/operations-troubleshooting"
               ]
             }
           ]
@@ -692,7 +693,8 @@
                 "config/conformance-packs",
                 "reference-architectures/secure-multi-account-access",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "service-catalog/operations-troubleshooting"
+                "service-catalog/operations-troubleshooting",
+                "artifact/operations-troubleshooting"
               ]
             }
           ]

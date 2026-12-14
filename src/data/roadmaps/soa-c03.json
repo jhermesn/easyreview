@@ -190,7 +190,8 @@
     "network-firewall",
     "detective",
     "cloudhsm",
-    "firewall-manager"
+    "firewall-manager",
+    "artifact"
    ]
   },
   {
