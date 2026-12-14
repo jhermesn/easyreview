@@ -12,6 +12,24 @@ facts:
   - id: mandatory-optional-os
     text: "RDS applies mandatory operating system updates after their apply date during a maintenance window; optional operating system updates are installed only when the customer chooses to apply them."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html
+  - id: reboot-failover
+    text: "A Multi-AZ RDS DB instance can be rebooted with failover to simulate a failure or move back to the original Availability Zone; the reboot still causes a brief outage."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RebootInstance.html
+  - id: deletion-protection
+    text: "An RDS DB instance with deletion protection turned on cannot be deleted until the protection is turned off by modifying the instance, which causes no outage. Console-created instances have it on by default."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html
+  - id: rds-eventbridge
+    text: "EventBridge rules can match Amazon RDS events, such as DB instance state changes, and send them to targets for automated responses."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-cloud-watch-events.html
+  - id: restore-new-instance
+    text: "Restoring an RDS DB snapshot creates a new DB instance with its own name, so applications must be pointed at the new instance endpoint."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html
+  - id: single-az-snapshot-io
+    text: "A DB snapshot of a Single-AZ RDS DB instance briefly suspends I/O, from a few seconds to a few minutes depending on the instance size and class."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html
+  - id: autoscaling-trigger
+    text: "RDS storage autoscaling grows storage when free space is at or below 10 percent of allocated storage, the previous storage optimization has finished, and fewer than four storage changes happened in the past 24 hours."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html
 cards:
   - id: rds-134
     q: "An Aurora point-in-time restore uses the CLI. How is its writer created?"
@@ -25,6 +43,30 @@ cards:
     q: "How do mandatory and optional RDS operating system updates differ?"
     a: "RDS applies a mandatory update after its apply date during a maintenance window. Optional updates are installed only if the customer chooses to apply them."
     facts: [mandatory-optional-os]
+  - id: rds-152
+    q: "An operator must test that an Amazon RDS Multi-AZ DB instance fails over correctly. Which action simulates the failure?"
+    a: "Reboot the DB instance with failover. Expect a brief outage while the standby takes over."
+    facts: [reboot-failover]
+  - id: rds-153
+    q: "An attempt to delete an Amazon RDS DB instance fails although the operator has permission. Which setting should be checked?"
+    a: "Deletion protection. Turn it off by modifying the instance, then delete it; console-created instances have it on by default."
+    facts: [deletion-protection]
+  - id: rds-154
+    q: "A team wants a Lambda function to run whenever an Amazon RDS DB instance changes state. How can the events reach the function?"
+    a: "Create an EventBridge rule that matches the RDS events and targets the function."
+    facts: [rds-eventbridge]
+  - id: rds-155
+    q: "An application still reaches the old database after an operator restores an Amazon RDS DB snapshot. What did the operator miss?"
+    a: "The restore created a new DB instance with its own endpoint. Point the application at that endpoint."
+    facts: [restore-new-instance]
+  - id: rds-156
+    q: "Users of a Single-AZ Amazon RDS DB instance see a short stall every time a manual snapshot starts. What explains it?"
+    a: "Snapshots of a Single-AZ DB instance briefly suspend I/O, from seconds to minutes depending on size and class."
+    facts: [single-az-snapshot-io]
+  - id: rds-157
+    q: "Amazon RDS storage autoscaling is enabled, but a second large data load in the same day leaves the instance short of space. What limits autoscaling?"
+    a: "Autoscaling needs free space at or below 10 percent, a finished storage optimization from the previous change, and fewer than four storage changes in 24 hours."
+    facts: [autoscaling-trigger]
 ---
 RDS operations include completing Aurora restores, configuring encrypted connections and scheduling operating system updates.
 
@@ -39,6 +81,12 @@ RDS operations include completing Aurora restores, configuring encrypted connect
 - If the question says an Aurora CLI restore needs a writer, think create the primary DB instance separately, because the CLI restore does not create it.
 - If the question says require TLS for RDS for PostgreSQL, think `rds.force_ssl=1`, because that DB parameter requires TLS connections.
 - If the question says an optional RDS operating system update is pending, think customer action, because RDS automatically applies mandatory updates after their apply date during a maintenance window.
+- If the question says test a Multi-AZ failover, think reboot with failover, because it simulates a failure of the primary.
+- If the question says an RDS DB instance cannot be deleted, think deletion protection, because it blocks deletion until turned off.
+- If the question says react to RDS instance state changes, think an EventBridge rule, because it matches RDS events and invokes targets.
+- If the question says an app still uses the old database after a snapshot restore, think the new instance endpoint, because a restore creates a new DB instance.
+- If the question says a Single-AZ database stalls when a snapshot starts, think the brief snapshot I/O suspension.
+- If the question says storage autoscaling did not grow storage again, think its limits, because it waits for storage optimization and allows fewer than four changes in 24 hours.
 
 ### Remember
 
