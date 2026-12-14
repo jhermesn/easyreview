@@ -27,6 +27,12 @@ facts:
   - id: completion-lambda-copy
     text: An EventBridge rule can invoke Lambda on successful EBS snapshot creation so the function calls CopySnapshot in another Region.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/using_lambda.html
+  - id: burst-balance
+    text: "The EBS BurstBalance metric, for gp2, st1 and sc1 volumes, reports the percentage of burst credits left and is reported only while the volume is active."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/using_cloudwatch_ebs.html
+  - id: gp3-price
+    text: "gp3 volumes cost 20 percent less per GiB than gp2 and include a 3,000 IOPS baseline whatever their size."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html
 cards:
   - id: ebs-095
     q: "A custom EBS snapshot cleanup runs as a Lambda function on an EventBridge schedule. Which EC2 API does the function call to delete each selected snapshot?"
@@ -53,6 +59,14 @@ cards:
     q: An EBS snapshot must be copied to another Region as soon as creation succeeds. How can EventBridge and Lambda automate the copy?
     a: Match createSnapshot with result succeeded in EventBridge and invoke Lambda to call CopySnapshot in the destination Region.
     facts: [snapshot-completion-event, completion-lambda-copy]
+  - id: ebs-099
+    q: "A small gp2 Amazon EBS volume performs well in the morning and then slows sharply. Which CloudWatch metric confirms the cause?"
+    a: "BurstBalance. When it reaches zero, the volume has spent its I/O credits and drops to its baseline."
+    facts: [burst-balance]
+  - id: ebs-100
+    q: "An operator wants to lower Amazon EBS storage cost for many gp2 volumes without losing their baseline IOPS. Which change fits?"
+    a: "Modify them to gp3. gp3 costs 20 percent less per GiB and includes a 3,000 IOPS baseline at any size."
+    facts: [gp3-price]
 ---
 Amazon EBS operations can use automatic I/O recovery for impaired volumes and scheduled Lambda functions for custom snapshot tasks.
 
@@ -72,6 +86,8 @@ Amazon EBS operations can use automatic I/O recovery for impaired volumes and sc
 - If the question says RAID 1 adds EC2-to-EBS traffic without improving writes, think mirrored writes, because each write consumes additional bandwidth.
 - If the question says snapshots expired while an age-based DLM policy was in error, think manual deletion, because those snapshots remain retained after the policy resumes.
 - If the question says copy an EBS snapshot after successful creation, think an EventBridge rule invoking Lambda, because the function can call CopySnapshot after receiving the completion event.
+- If the question says a small gp2 volume slows after a busy period, think BurstBalance, because it shows the remaining I/O credits.
+- If the question says cut gp2 cost without losing baseline IOPS, think a change to gp3, because it costs less per GiB and keeps a 3,000 IOPS baseline.
 
 ### Remember
 
