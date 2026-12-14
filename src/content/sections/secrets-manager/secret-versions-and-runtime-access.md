@@ -47,6 +47,9 @@ facts:
   - id: lambda-runtime-secret
     text: "A Lambda function can retrieve database credentials from Secrets Manager at runtime."
     source: https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html
+  - id: deletion-recovery-window
+    text: "Secrets Manager does not delete a secret at once: it makes the secret inaccessible and schedules deletion after a recovery window of at least seven days, during which restore-secret can bring it back."
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_delete-secret.html
 cards:
   - id: secrets-manager-011
     q: What does Secrets Manager return when GetSecretValue has no VersionId or VersionStage?
@@ -80,6 +83,10 @@ cards:
     q: "How can an AWS Lambda function obtain database credentials without embedding their values in its configuration?"
     a: "Retrieve a Secrets Manager secret at runtime, for example with the parameters and secrets Lambda extension."
     facts: [lambda-runtime-secret]
+  - id: secrets-manager-041
+    q: "An operator deleted an AWS Secrets Manager secret yesterday, and an application now fails without it. Can the secret be recovered?"
+    a: "Yes, while its recovery window lasts (at least seven days): restore the secret before the deletion date."
+    facts: [deletion-recovery-window]
 ---
 Secrets Manager stores encrypted credentials separately from application code. A secret has metadata and versions of its value; applications retrieve the required version at runtime, meaning while the application is running.
 
@@ -104,6 +111,7 @@ Secrets Manager stores encrypted credentials separately from application code. A
 - If the question says a Lambda function needs database credentials, think Secrets Manager, because AWS recommends it over environment variables for sensitive values.
 - If the question says read the current password without pinning a version, think GetSecretValue without version selectors, because AWSCURRENT is the default.
 - If the question says ECS kept the old password after rotation, think new tasks, because startup injection does not refresh a running container.
+- If the question says a secret was deleted by mistake, think restore during the recovery window, because deletion waits at least seven days.
 
 ### Remember
 
