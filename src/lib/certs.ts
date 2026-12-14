@@ -86,7 +86,6 @@ export const certs: Cert[] = [
     level: 'associate',
     page: awsCert('certified-cloudops-engineer-associate'),
     guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html',
-    draft: true,
     domains: [
       { id: 'd1', name: 'Monitoring, Logging, Analysis, Remediation, and Performance Optimization', weight: 22 },
       { id: 'd2', name: 'Reliability and Business Continuity', weight: 22 },
