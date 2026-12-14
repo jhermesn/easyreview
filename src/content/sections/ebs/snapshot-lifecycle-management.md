@@ -65,6 +65,9 @@ facts:
   - id: scheduled-lambda
     text: "An EventBridge schedule can invoke a Lambda function to run custom logic."
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html
+  - id: delete-snapshot-api
+    text: The EC2 DeleteSnapshot API deletes the EBS snapshot that its SnapshotId names.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteSnapshot.html
 cards:
   - id: ebs-004
     q: Does AWS automatically create backups for an EBS volume with no configured backup policy?
@@ -124,9 +127,9 @@ cards:
     a: "The volume data is unrecoverable. Create a replacement volume from a suitable snapshot."
     facts: [volume-error, restore-backup]
   - id: ebs-095
-    q: "What must a scheduled Lambda function implement to delete selected EBS snapshots?"
-    a: "The function must select and delete the snapshots. EventBridge invokes it on the schedule."
-    facts: [scheduled-lambda]
+    q: "A custom EBS snapshot cleanup runs as a Lambda function on an EventBridge schedule. Which EC2 API does the function call to delete each selected snapshot?"
+    a: "DeleteSnapshot, with the selected snapshot ID. EventBridge only invokes the function on the schedule."
+    facts: [scheduled-lambda, delete-snapshot-api]
 ---
 Data Lifecycle Manager (DLM) automates EBS snapshot and EBS-backed Amazon Machine Image (AMI) management. An AMI is the machine image used to launch an EC2 instance. DLM applies a schedule and retention rules, which decide how long backups remain.
 

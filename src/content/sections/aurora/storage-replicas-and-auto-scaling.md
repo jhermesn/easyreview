@@ -70,8 +70,11 @@ facts:
     text: "Aurora PostgreSQL does not offer Backtrack."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Managing.Backtrack.html
   - id: restore-endpoint
-    text: "Point-in-time recovery creates a new Aurora cluster with its own endpoint."
+    text: "Point-in-time recovery creates a new Aurora DB cluster."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-pitr.html
+  - id: cluster-endpoint
+    text: "Each Aurora DB cluster has its own cluster endpoint, which connects to the cluster's current primary DB instance."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Cluster.html
   - id: replica-lag-max
     text: "AuroraReplicaLagMaximum reports the largest lag between the primary instance and any instance in the Aurora cluster."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html
