@@ -21,15 +21,6 @@ facts:
   - id: ec2-terminate-final
     text: "A terminated EC2 instance cannot be recovered."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html#instance-termination
-  - id: insights-percentile
-    text: "Logs Insights QL can calculate percentiles with pct."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html#CWL_QuerySyntax-stats-functions
-  - id: insights-time-bins
-    text: "Logs Insights QL can group results into time intervals with bin for visualization."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html#CWL_Insights-Visualizing-TimeSeries
-  - id: insights-log-alarm
-    text: "A CloudWatch log alarm evaluates scheduled Logs Insights query results and invokes configured actions when its threshold is breached."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-log.html
   - id: filter-field-value
     text: "A CloudWatch Logs metric filter can use a numeric field from a matching event as the metric value."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html#search-filter-concepts
@@ -59,14 +50,6 @@ cards:
     q: "An EBS-backed EC2 instance fails a system status check. How does stopping and starting compare with rebooting?"
     a: "Stop and start usually moves it to another host. Reboot keeps it on the same host; termination cannot be reversed."
     facts: [ec2-stop-start-host, ec2-reboot-host, ec2-terminate-final]
-  - id: cloudwatch-171
-    q: "How can CloudWatch Logs Insights show request latency percentiles over time?"
-    a: "Use stats with pct and bin to calculate percentiles in time intervals, then visualize the results."
-    facts: [insights-percentile, insights-time-bins]
-  - id: cloudwatch-172
-    q: "How can a CloudWatch alarm act on a Logs Insights query without a metric filter?"
-    a: "Create a log alarm. It evaluates a scheduled query and runs configured actions when its threshold is breached."
-    facts: [insights-log-alarm]
   - id: cloudwatch-170
     q: "A CloudWatch Logs metric filter extracts latency values for percentile analysis. What value constraint applies?"
     a: "Use nonnegative values. A metric with negative values cannot provide percentile statistics."
@@ -83,8 +66,7 @@ CloudWatch operational troubleshooting connects collection settings and metric b
 1. Give combined CloudWatch agent configuration files different names. Appending a file with an active name replaces it even when the path differs.
 2. Inspect individual EC2 status metrics when StatusCheckFailed indicates a failure. For an EBS-backed instance with a system check failure, stop and start usually moves it to another host; reboot keeps the same host.
 3. Use metric math to combine selected individual EC2 metrics. Automatic EC2 aggregate statistics exclude instances using basic monitoring.
-4. Extract numeric log fields with metric filters when needed. Percentile statistics require nonnegative metric values. In Logs Insights QL, use pct for percentiles and bin for time intervals to visualize results.
-5. Use a CloudWatch log alarm to evaluate scheduled Logs Insights query results and invoke configured actions when its threshold is breached.
+4. Extract numeric log fields with metric filters when needed. Percentile statistics require nonnegative metric values.
 
 ### Exam cues
 
@@ -93,8 +75,6 @@ CloudWatch operational troubleshooting connects collection settings and metric b
 - If the question says an EBS-backed instance has a system check failure, think stop and start, because it usually moves the instance to another host.
 - If the question says combine EC2 metrics from basic monitoring, think metric math on selected individual metrics, because automatic aggregate statistics exclude those instances.
 - If the question says percentile statistics are unavailable for a metric extracted from logs, think negative values, because metrics with negative values cannot provide percentile statistics.
-- If the question says plot log latency percentiles over time, think pct with bin, because they calculate percentiles and group results into time intervals.
-- If the question says run actions on scheduled log-query thresholds, think a log alarm, because it evaluates the query results and invokes configured actions.
 
 ### Remember
 

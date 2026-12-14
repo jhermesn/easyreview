@@ -144,10 +144,6 @@ cards:
     a: No. The VPC itself has no additional charge, but components such as NAT gateways can incur charges.
     trap: true
     facts: [vpc-pricing]
-  - id: vpc-171
-    q: "An Amazon VPC instance in a public subnet cannot reach the internet. Which prerequisites should the operator check beyond the attached internet gateway?"
-    a: "Check the subnet route to the internet gateway, a public IP address on the instance, and security controls permitting the traffic. Attaching the gateway alone is insufficient."
-    facts: [igw]
 revised:
   - date: 2026-11-23
     note: The NAT card now tests maintenance responsibility.

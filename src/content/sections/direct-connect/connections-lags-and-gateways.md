@@ -24,9 +24,6 @@ facts:
   - id: partner-extension
     text: "A Direct Connect Partner can provide the network extension from an office or data center to a Direct Connect location."
     source: https://aws.amazon.com/directconnect/faqs/
-  - id: loa-cross-connect
-    text: "After a dedicated connection request, AWS issues the LOA-CFA (Letter of Authorization and Connecting Facility Assignment). Your network provider needs it to request the cross connect in that Direct Connect location."
-    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html
   - id: macsec-link
     text: MACsec encrypts the link between the customer router and AWS at a supported Direct Connect location.
     source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
@@ -34,10 +31,6 @@ facts:
     text: A private IP Site-to-Site VPN uses IPsec over Direct Connect without public IP addresses.
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html
 cards:
-  - id: direct-connect-025
-    q: "An AWS Direct Connect dedicated connection is waiting for its cross connect. Which AWS-issued document should the operator give the network provider?"
-    a: "Give the provider the LOA-CFA (Letter of Authorization and Connecting Facility Assignment). The provider needs it to request the cross connect at the Direct Connect location."
-    facts: [loa-cross-connect]
   - id: direct-connect-026
     q: How can a company use IPsec over AWS Direct Connect without public IP addresses?
     a: Use a private IP Site-to-Site VPN over Direct Connect.
@@ -86,9 +79,8 @@ Direct Connect choices come down to speed, who provisions the link, and how far 
 ### How it works
 
 1. Order a dedicated connection from AWS (1, 10, 100, or 400 Gbps) or a hosted connection from a Direct Connect Partner (50 Mbps to 25 Gbps). A Partner can extend the office or data center network to the connection location.
-2. For a dedicated connection, give the network provider the Letter of Authorization and Connecting Facility Assignment (LOA-CFA) that AWS issues. The provider needs it to request the cross connect at that location.
-3. Bundle several connections at one location into a link aggregation group (LAG). It uses Link Aggregation Control Protocol (LACP) to combine them into one logical connection with more bandwidth.
-4. Use a Direct Connect gateway to reach VPCs through virtual private gateways or transit gateways in different Regions, except China Regions.
+2. Bundle several connections at one location into a link aggregation group (LAG). It uses Link Aggregation Control Protocol (LACP) to combine them into one logical connection with more bandwidth.
+3. Use a Direct Connect gateway to reach VPCs through virtual private gateways or transit gateways in different Regions, except China Regions.
 
 | Need | Option |
 |---|---|
@@ -114,6 +106,5 @@ Budget for provisioned port time and data transfer out of AWS. Connection capaci
 - LAG: same location, LACP.
 - Port time remains billable while a provisioned connection is idle.
 - Direct Connect gateway: global, but no VPC-to-VPC routing.
-- Dedicated connection: AWS issues the LOA-CFA; the network provider uses it to order the cross connect.
 
 > **Trap:** A shared Direct Connect gateway does not provide VPC-to-VPC routing. Its gateway associations cannot send traffic to each other through it.

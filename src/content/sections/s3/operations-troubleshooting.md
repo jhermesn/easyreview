@@ -31,9 +31,6 @@ facts:
   - id: budget-cost-alert
     text: AWS Budgets can alert on actual or forecast costs against a configured budget.
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
-  - id: pricing-estimate
-    text: AWS Pricing Calculator estimates costs for planned AWS usage.
-    source: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html
 cards:
   - id: s3-289
     q: "Can an Amazon Glacier vault archive be accessed as an S3 object or uploaded through the Glacier console?"
@@ -59,10 +56,6 @@ cards:
     q: Which AWS tool alerts on actual or forecast Amazon S3 costs against a budget?
     a: AWS Budgets tracks costs against a configured budget and sends alerts.
     facts: [budget-cost-alert]
-  - id: s3-297
-    q: Which AWS tool estimates the cost of planned Amazon S3 usage?
-    a: AWS Pricing Calculator estimates planned AWS costs.
-    facts: [pricing-estimate]
 ---
 Enable S3 request metrics to monitor 5xxErrors in CloudWatch. Server access logs also support error monitoring. Operators also need to distinguish S3 objects from archives in the standalone Amazon Glacier service.
 
@@ -75,7 +68,7 @@ Enable S3 request metrics to monitor 5xxErrors in CloudWatch. Server access logs
 4. For a locked standalone Glacier Vault Lock policy, account for its immutable conditions.
 5. Use a byte-range GET with the Range header to read only part of an S3 object; concurrent range requests can raise aggregate throughput.
 6. Check that an S3 website bucket name matches the DNS record used to route traffic to it.
-7. Configure AWS Budgets for actual or forecast cost alerts. Use AWS Pricing Calculator to estimate planned usage.
+7. Configure AWS Budgets for actual or forecast cost alerts.
 
 ### Exam cues
 
@@ -87,7 +80,6 @@ Enable S3 request metrics to monitor 5xxErrors in CloudWatch. Server access logs
 - If the question says read only part of an S3 object, think a byte-range GET, because the Range header selects part of the object.
 - If the question says an S3 website alias has a bucket naming problem, think match the DNS record name, because the bucket name must match it.
 - If the question says alert on actual or forecast S3 costs, think AWS Budgets, because it alerts against a configured budget.
-- If the question says estimate planned S3 usage costs, think AWS Pricing Calculator, because it estimates planned AWS usage.
 
 ### Remember
 

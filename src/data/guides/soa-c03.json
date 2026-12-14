@@ -692,8 +692,7 @@
                 "config/conformance-packs",
                 "reference-architectures/secure-multi-account-access",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "service-catalog/operations-troubleshooting",
-                "organizations/operations-troubleshooting"
+                "service-catalog/operations-troubleshooting"
               ]
             }
           ]
@@ -741,8 +740,7 @@
                 "acm/renewal-imports-and-exports",
                 "cloudfront/tls-and-field-level-encryption",
                 "elastic-load-balancing/alb-authentication-and-certificates",
-                "ses/transport-security",
-                "acm/operations-troubleshooting"
+                "ses/transport-security"
               ]
             },
             {
@@ -776,8 +774,7 @@
                 "inspector/findings-reports-and-remediation",
                 "reference-architectures/monitoring-and-automated-remediation",
                 "detective/basics",
-                "config/operations-troubleshooting",
-                "inspector/operations-troubleshooting"
+                "config/operations-troubleshooting"
               ]
             }
           ]

@@ -142,12 +142,6 @@ cards:
     a: "Report **partial batch failures** from the function, returning only the failed message IDs, so successful messages are not processed again."
     trap: true
     facts: [sqs-lambda]
-  - id: reference-architectures-334
-    q: A serverless application uses Lambda to process an SQS queue. Which setting should an operator configure
-      to cap how far Lambda scales for that queue?
-    a: Set maximum concurrency on the SQS event source mapping. It limits how far Lambda scales for that queue.
-    facts:
-    - sqs-max-concurrency
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."

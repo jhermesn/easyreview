@@ -24,9 +24,6 @@ facts:
   - id: sp-recommendations
     text: AWS gives Savings Plans recommendations based on past usage, viewable from the management account or a member account and through the Cost Explorer API.
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-recommendations.html
-  - id: ce-api
-    text: "The Cost Explorer API lets you query cost and usage data programmatically, from monthly totals down to granular usage, for custom reports and automation."
-    source: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-api.html#ce-api
   - id: hourly-charge
     text: "Hourly granularity in Cost Explorer is optional and billed daily per hourly usage record kept for the past 14 days."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-hourly-granularity.html#ce-hourly-granularity
@@ -59,12 +56,6 @@ cards:
       and suggest downsizing or termination.
     facts:
     - rightsizing
-  - id: billing-and-cost-management-066
-    q: An operator needs a custom report that queries AWS costs and usage automatically. Which AWS Cost Explorer
-      capability should it use?
-    a: Use the Cost Explorer API to query cost and usage data programmatically for custom reports and automation.
-    facts:
-    - ce-api
   - id: billing-and-cost-management-005
     q: Which AWS tool helps a company view and analyze its costs and usage?
     a: AWS Cost Explorer provides graphs and reports for costs and usage.
