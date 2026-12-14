@@ -107,8 +107,8 @@ facts:
     source: https://docs.aws.amazon.com/vpc/latest/mirroring/create-traffic-mirroring-session.html
 cards:
   - id: vpc-182
-    q: Why might a mirrored packet arrive truncated at a standalone VPC Traffic Mirroring target?
-    a: The encapsulated mirrored packet can exceed the target MTU. Check the source and target MTU settings.
+    q: "A VPC Traffic Mirroring session leaves Packet Length unset, but the encapsulated packet exceeds a standalone instance target MTU. Why is the mirrored packet truncated?"
+    a: "Traffic Mirroring truncates the oversized mirrored packet to the target MTU; check source and target MTUs."
     facts: [mirror-target-mtu]
   - id: vpc-183
     q: How can a VPC Traffic Mirroring session capture only part of each packet?

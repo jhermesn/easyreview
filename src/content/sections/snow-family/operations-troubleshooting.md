@@ -4,7 +4,7 @@ level: associate
 order: 900
 facts:
   - id: edge-import
-    text: "An AWS Snowball Edge import job transfers device data into Amazon S3."
+    text: "For a Snowball Edge import job, copy data onto the device and return it to AWS; AWS then imports the data into Amazon S3."
     source: https://docs.aws.amazon.com/snowball/latest/developer-guide/how-it-works.html
   - id: lifecycle-archive
     text: "S3 Lifecycle can transition objects to archival storage classes."

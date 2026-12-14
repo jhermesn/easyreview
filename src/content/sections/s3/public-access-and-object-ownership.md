@@ -88,8 +88,8 @@ facts:
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-s3-bucket-website-hosting.html
 cards:
   - id: s3-299
-    q: Why might a Route 53 alias fail to route to an Amazon S3 website bucket?
-    a: The bucket name must match the DNS record name.
+    q: "What naming requirement must an S3 website bucket meet for a Route 53 alias record?"
+    a: The bucket name must exactly match the DNS record name.
     facts: [website-bucket-name]
   - id: s3-017
     q: How can an S3 administrator block public access even when bucket-level permissions grant it?

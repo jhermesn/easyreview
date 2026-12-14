@@ -9,15 +9,18 @@ facts:
   - id: sql-bi
     text: "Amazon Redshift supports SQL tools and business intelligence applications."
     source: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+  - id: load-query
+    text: "You can load data into Amazon Redshift and query it using the query editor or a business intelligence tool."
+    source: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
 cards:
   - id: redshift-017
     q: "Which AWS service provides a managed cloud data warehouse for SQL analysis?"
     a: "Amazon Redshift provides a managed data warehouse."
     facts: [warehouse, sql-bi]
   - id: redshift-018
-    q: "Can a team use business intelligence tools with Amazon Redshift?"
-    a: "Yes. Amazon Redshift supports SQL tools and business intelligence applications."
-    facts: [sql-bi]
+    q: "How can a team load and query data in Amazon Redshift?"
+    a: "You can load data into Amazon Redshift and query it using the query editor or a business intelligence tool."
+    facts: [warehouse, sql-bi, load-query]
 ---
 Amazon Redshift provides a managed data warehouse for analysis.
 

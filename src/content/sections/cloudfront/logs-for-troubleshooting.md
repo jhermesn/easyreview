@@ -25,7 +25,7 @@ facts:
     text: "CloudFront top referrers reports identify domains referring viewers to content."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/top-referrers-report.html
   - id: reports-status
-    text: "CloudFront cache statistics reports group viewer requests by HTTP status code, including 4xx and 5xx."
+    text: "The HTTP status codes chart in CloudFront cache statistics groups viewer requests into 2xx, 3xx, 4xx and 5xx responses."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-statistics.html
   - id: reports-viewers
     text: "CloudFront viewers reports show browser types used to access content."
@@ -40,8 +40,8 @@ cards:
     a: "Use the popular objects report. Compare request, hit and miss counts for the frequently requested objects."
     facts: ["reports-popular"]
   - id: cloudfront-090
-    q: "CloudFront viewer errors have increased. Which report should an operator use to compare 4xx and 5xx responses?"
-    a: "Use the cache statistics report. It groups viewer requests by HTTP status code, including 4xx and 5xx."
+    q: "Which CloudFront cache statistics chart groups viewer requests into 2xx, 3xx, 4xx and 5xx responses?"
+    a: "The HTTP status codes chart."
     facts: ["reports-status"]
   - id: cloudfront-091
     q: "An operator needs to compare HTTP and HTTPS traffic in a CloudFront edge location region. Which report should the operator use?"

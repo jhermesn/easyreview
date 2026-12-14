@@ -15,6 +15,9 @@ facts:
   - id: triggers-2
     text: Other AWS services, such as Amazon S3 and Amazon DynamoDB, can invoke Lambda functions with events.
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html
+  - id: dynamodb-stream-mapping
+    text: "Enable DynamoDB Streams and configure a Lambda event source mapping. Lambda polls stream records and invokes the function with batches."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html
   - id: edge
     text: Lambda@Edge runs Lambda functions at AWS locations closer to CloudFront viewers.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html
@@ -30,8 +33,8 @@ facts:
 cards:
   - id: lambda-080
     q: How can AWS Lambda run code in response to events from Amazon DynamoDB?
-    a: Amazon DynamoDB can invoke a Lambda function when an event occurs.
-    facts: [triggers-2]
+    a: "Enable DynamoDB Streams and configure a Lambda event source mapping. Lambda polls stream records and invokes the function with batches."
+    facts: [dynamodb-stream-mapping]
   - id: lambda-081
     q: "How does billing work for AWS Lambda compute resources?"
     a: "You pay only for the compute resources used when your code runs, with no servers to provision or manage."

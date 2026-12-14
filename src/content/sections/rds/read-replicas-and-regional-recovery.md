@@ -53,9 +53,6 @@ facts:
   - id: instance-class-capacity
     text: "The RDS DB instance class determines the compute and memory capacity of the instance."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html
-  - id: dms-migration
-    text: AWS DMS migrates data from a source database to a target database.
-    source: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
 diagrams:
   - id: rds-regional-replica-promotion
     title: Cross-Region replica before and after promotion
@@ -101,10 +98,6 @@ diagrams:
       - Promotion reboots the replica and ends source replication; redirect application traffic to
         the standalone database.
 cards:
-  - id: rds-152
-    q: Does migrating a database with AWS DMS establish which RDS read scaling design costs less?
-    a: No. DMS moves data between databases. Compare the costs of the proposed scaling designs separately.
-    facts: [dms-migration]
   - id: rds-008
     q: How do RDS DB instance read replicas scale reads, and what happens when one is promoted?
     a: They receive changes asynchronously and can return stale data. Add or remove replicas manually.

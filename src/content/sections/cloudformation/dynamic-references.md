@@ -118,8 +118,8 @@ cards:
     a: "Use `ssm`. The `ssm-secure` reference is for encrypted SecureString values."
     facts: [ssm-plaintext, ssm-secure]
   - id: cloudformation-192
-    q: "A CloudFormation stack attaches a Secrets Manager secret to a database, but the credentials never rotate. Which configuration is missing?"
-    a: "A rotation schedule. SecretTargetAttachment supplies connection details; it does not enable rotation. Configure AWS::SecretsManager::RotationSchedule."
+    q: "A CloudFormation template only attaches a Secrets Manager database secret with SecretTargetAttachment. Which resource must be added to configure automatic rotation?"
+    a: "AWS::SecretsManager::RotationSchedule; the attachment only adds connection information."
     facts: [attachment-not-rotation, rotation-schedule]
 revised:
   - date: 2026-12-11

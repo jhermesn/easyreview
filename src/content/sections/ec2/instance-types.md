@@ -180,8 +180,8 @@ cards:
     a: Create an AMI from the customized instance and launch a replacement from that AMI.
     facts: [ami-instance-recovery]
   - id: ec2-185
-    q: "An EC2 launch fails because the selected AMI is incompatible with the instance type. What should the operator change?"
-    a: "Select an AMI compatible with the instance type used for the launch."
+    q: "An EC2 launch fails because its AMI is incompatible with the required instance type. The instance type must remain unchanged. What should the operator select?"
+    a: "An AMI compatible with that instance type."
     facts: ["compatible-type"]
 ---
 An EC2 instance type sets the CPU, memory, storage and networking of a virtual server. Types are grouped into categories by what they're good at, so the first choice is the category that matches the workload.
