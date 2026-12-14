@@ -99,6 +99,9 @@ facts:
   - id: later-rule-labels
     text: "A matching AWS WAF rule can attach labels that later rules in the same web ACL evaluation inspect; those labels are available only if evaluation continues and do not persist after evaluation ends."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-label-overview.html
+  - id: web-acl-default-action
+    text: "Every AWS WAF web ACL has a default action, Allow or Block, that applies to requests no rule terminated."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-default-action.html
 cards:
   - id: waf-001
     q: Which resource types can AWS WAF protect with a web ACL?
@@ -203,6 +206,10 @@ cards:
     q: "A company wants to restrict an AWS WAF protected application to a list of trusted IP ranges. How can it configure the web ACL?"
     a: "Use an IP set with an Allow rule and set the web ACL default action to Block."
     facts: [ip-set]
+  - id: waf-043
+    q: "An AWS WAF web ACL must admit only requests from a short list of partner IP ranges. How should the default action and rules be set?"
+    a: "Set the default action to Block and add a rule that allows the partner IP set. The default action applies to requests no rule terminated."
+    facts: [web-acl-default-action]
 diagrams:
   - id: waf-rule-evaluation
     title: Evaluation when no rule terminates
@@ -290,6 +297,7 @@ For an ALB origin behind CloudFront, an origin is the backend serving CloudFront
 - If the question says rotate an origin validation secret, think both CloudFront and the ALB WAF rule, because the sent and accepted values must stay aligned.
 - If the question says reuse an earlier rule's classification, think labels and a later label match rule, because labels become available after the first rule evaluates.
 - If the question says block countries or SQL injection, think AWS WAF, because it has geo match and SQL injection rule statements.
+- If the question says allow only a few sources, think default action Block with an allow rule, because the default action covers requests no rule terminated.
 
 ### Remember
 

@@ -27,6 +27,9 @@ facts:
   - id: report-api
     text: "The Inspector CreateFindingsReport API creates a findings report."
     source: https://docs.aws.amazon.com/inspector/v2/APIReference/API_CreateFindingsReport.html
+  - id: closed-after-fix
+    text: "Amazon Inspector marks a finding Closed when it has been remediated, and closes findings for a resource that is deleted or no longer eligible for scanning."
+    source: https://docs.aws.amazon.com/inspector/latest/user/findings-understanding.html
 cards:
   - id: inspector-015
     q: "A security team needs a CSV or JSON file of its Amazon Inspector findings for review outside the console. What must it provide when it exports the report?"
@@ -42,6 +45,10 @@ cards:
     - findings-report-key-region
     - findings-report-bucket-policy
     - findings-report-key-policy
+  - id: inspector-017
+    q: "An operator patched the vulnerable package that an Amazon Inspector finding reported. What happens to the finding?"
+    a: "Amazon Inspector marks it Closed once the finding has been remediated."
+    facts: [closed-after-fix]
 ---
 Amazon Inspector findings describe affected resources, severity, and how to remediate a detected vulnerability. Export a findings report when a team needs a CSV or JSON file for review outside the console. The export goes to Amazon S3 and uses the AWS KMS key you select for encryption.
 
@@ -61,6 +68,7 @@ Amazon Inspector findings describe affected resources, severity, and how to reme
 - If the question says the report omits non-active findings, think the default scope, because an unfiltered export includes active findings in the current Region.
 - If the question says export fails despite selecting a bucket and key, think Regions and resource policies, because the destination and key need the required Region placement and Inspector access.
 - If the question says decide what to fix, think the finding's remediation guidance, because the finding describes the affected resource and vulnerability.
+- If the question says what happens to a finding after the fix, think Closed, because Inspector closes remediated findings.
 
 ### Remember
 
