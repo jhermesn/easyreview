@@ -45,12 +45,6 @@ facts:
   - id: transform-definition
     text: The CloudFormation Transform section specifies processing macros that modify template content.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-section-structure.html#transform-section-structure
-  - id: required-tags-remediation
-    text: "The AWS Config required-tags rule can use a custom Systems Manager Automation runbook to remediate tag errors."
-    source: https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html
-  - id: getresources-untagged
-    text: "The Resource Groups Tagging API GetResources operation excludes resources that have never been tagged."
-    source: https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/API_GetResources.html
 cards:
   - id: service-catalog-006
     q: How can an AWS Service Catalog administrator restrict EC2 instance-type parameters without editing a product template for each team?
@@ -85,14 +79,6 @@ cards:
     a: An optional RuleCondition. Assertions are required; without a condition they always apply.
     facts:
       - assertions
-  - id: service-catalog-040
-    q: "How can AWS Config remediate missing tags detected by its required-tags rule?"
-    a: "Configure a custom Systems Manager Automation runbook for remediation."
-    facts: [required-tags-remediation]
-  - id: service-catalog-042
-    q: "Can Resource Groups Tagging API GetResources find resources that have never had tags?"
-    a: "No. GetResources excludes resources that have never been tagged."
-    facts: [getresources-untagged]
 ---
 Template constraints restrict the input parameters a user can choose for a CloudFormation product. TagOptions provide approved key-value choices that become tags at launch. Parameters configure resources; tags label them.
 
@@ -107,9 +93,7 @@ Template constraints restrict the input parameters a user can choose for a Cloud
 
 ### Exam cues
 
-- If the question says can Resource Groups Tagging API GetResources find resources that have never had tags, think no. Use another method, such as Resource Explorer tag:none, to find them, because the Resource Groups Tagging API GetResources operation excludes resources that have never been tagged.
 
-- If the question says how can AWS Config remediate missing tags detected by its required-tags rule, think configure a custom Systems Manager Automation runbook for remediation, because the AWS Config required-tags rule can use a custom Systems Manager Automation runbook to remediate tag errors.
 
 - If the question says restrict instance sizes differently for each team, think template constraints in each portfolio, because they narrow launch parameters across product versions.
 - If the question says approved cost allocation labels, think TagOptions, because selected values become tags on the provisioned product.

@@ -214,9 +214,9 @@ cards:
     a: "The Batch Operations job role's object permissions and KMS key access. Manifest access alone does not authorize the job's object operations."
     facts: [batch-encryption-role]
   - id: s3-282
-    q: "Can an S3 policy require a particular KMS key while uploads inherit bucket default encryption?"
-    a: "Yes. Use a policy that requires the key and configure the matching bucket default; it need not demand a header on every request."
-    facts: [specific-key-policy, kms-default-override]
+    q: "S3 uploads must use one approved KMS key, including uploads that inherit bucket encryption settings. Which settings should the operator align?"
+    a: "Configure the approved key as the bucket default and require that key in the bucket policy. Request encryption settings can override the default, so the default alone does not enforce the key."
+    facts: ["specific-key-policy", "kms-default-override"]
 ---
 S3 server-side encryption protects object data at rest, meaning while stored on disk. S3 encrypts data during storage and decrypts it for authorized reads; the encryption option determines who controls the keys.
 

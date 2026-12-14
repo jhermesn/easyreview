@@ -90,9 +90,6 @@ facts:
   - id: logs-cloudwatch
     text: "Elastic Beanstalk can stream instance logs to Amazon CloudWatch Logs."
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.logging.html
-  - id: instance-profile-create
-    text: "Elastic Beanstalk no longer creates its default EC2 instance profile; users must create or select a profile with suitable permissions."
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/iam-instanceprofile.html
 cards:
   - id: elastic-beanstalk-031
     q: Which roles distinguish Elastic Beanstalk service permissions from application instance permissions?
@@ -144,10 +141,6 @@ cards:
     q: "Where can a team retrieve or stream Elastic Beanstalk instance logs?"
     a: "Retrieve requested tail or bundle logs from Amazon S3, or stream logs to Amazon CloudWatch Logs."
     facts: [logs-s3, logs-cloudwatch]
-  - id: elastic-beanstalk-066
-    q: "An Elastic Beanstalk environment needs an EC2 instance profile but none exists. What should the operator do?"
-    a: "Create an EC2 instance profile containing an IAM role with the required permissions, then select it for the environment. Elastic Beanstalk no longer creates the default profile automatically."
-    facts: [instance-profile-create]
 diagrams:
   - id: beanstalk-https-request
     title: HTTPS termination and backend access
@@ -220,7 +213,6 @@ For the Standard Docker platform without Compose, use a `Dockerfile` to build an
 
 ### Exam cues
 
-- If the question says an Elastic Beanstalk instance profile is missing, think create or select one with the required permissions, because Beanstalk no longer creates the default profile.
 - If the question says retrieve or continuously stream Elastic Beanstalk instance logs, think S3 for requested logs or CloudWatch Logs for streaming, because Beanstalk supports both paths.
 - If the question says an uploaded archive has an extra enclosing directory, think fix the bundle root, because Beanstalk expects the application files there.
 - If the question says a running single-instance environment lost its instance, think Auto Scaling replacement, because single-instance mode still has an Auto Scaling group.

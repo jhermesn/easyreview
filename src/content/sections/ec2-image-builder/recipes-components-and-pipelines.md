@@ -107,9 +107,9 @@ cards:
       - recipe-inputs
       - account-delivery
   - id: ec2-image-builder-025
-    q: "What runs declarative component steps for EC2 Image Builder image configuration and tests?"
-    a: "AWSTOE, the component execution application."
-    facts: [awstoe]
+    q: "An EC2 Image Builder pipeline needs to install software, configure the system and test the image. Where should the operator define these steps?"
+    a: "Define customization and test steps in components. AWSTOE executes the declarative steps during image configuration and testing."
+    facts: [component-document, awstoe]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

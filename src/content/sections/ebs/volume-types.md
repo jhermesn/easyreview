@@ -119,9 +119,6 @@ facts:
   - id: raid0-redundancy
     text: "RAID 0 stripes EBS volumes without mirroring their data."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html#raid-config
-  - id: auto-enable-io
-    text: "Auto-enabled I/O restores access to an impaired EBS volume even when its data may be inconsistent."
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/volumeIO.html
   - id: detached-cost
     text: "A detached EBS volume can continue to incur charges while it exists."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
@@ -215,24 +212,20 @@ cards:
     a: "Yes, when the instance supports Elastic Volumes."
     facts: [elastic-attached]
   - id: ebs-082
-    q: "Windows does not see the new size of an NVMe EBS volume and has no AWS NVMe driver. What is needed?"
-    a: "Reboot the instance."
-    facts: [windows-nvme]
+    q: "An attached Amazon EBS volume needs a capacity change. Which feature lets the operator modify a supported volume without detaching it?"
+    a: "Elastic Volumes supports modifying attached volumes without detaching them."
+    facts: [elastic-attached]
   - id: ebs-083
-    q: "How do RAID 0 and RAID 1 differ for EBS volumes?"
-    a: "RAID 0 stripes data without mirroring. RAID 1 mirrors writes and uses extra bandwidth without improving write performance."
-    facts: [raid0-redundancy, raid1-write]
-  - id: ebs-084
-    q: "What is the tradeoff of enabling Auto-Enabled I/O for an impaired EBS volume?"
-    a: "I/O resumes automatically, although the volume data may be inconsistent."
-    facts: [auto-enable-io]
+    q: "An Amazon EBS workload uses more instance-to-volume bandwidth after enabling RAID 1, with no write performance gain. What explains this?"
+    a: "RAID 1 mirrors each write. The mirrored writes consume extra EC2-to-EBS bandwidth without improving write performance."
+    facts: [raid1-write]
   - id: ebs-085
     q: "Does detaching an EBS volume stop its storage charges?"
     a: "Detachment alone does not stop charges. A retained volume can still incur charges."
     facts: [detached-cost]
   - id: ebs-086
-    q: "How often does EBS publish CloudWatch metrics for attached volumes?"
-    a: "Every minute for volume metrics, except VolumeConsumedBytes, which is hourly."
+    q: "An operator needs to monitor an attached Amazon EBS volume. Which monitoring service receives its volume metrics?"
+    a: "Amazon CloudWatch receives metrics for attached EBS volumes."
     facts: [ebs-metric-period]
   - id: ebs-087
     q: "Can a Provisioned IOPS SSD EBS volume be used as an EC2 boot volume?"
@@ -271,6 +264,7 @@ EKS Auto Mode manages block storage without installing that CSI controller. Its 
 
 - If the question says a stuck volume needs force detachment, think last resort and file system repair, because force detachment can damage data.
 - If the question says an impaired volume resumed I/O automatically, think Auto-Enabled I/O and check consistency, because the data may be inconsistent.
+- If the question says a resized volume has no extra usable space, think extend the partition and file system, because changing EBS capacity does not extend them inside the operating system.
 - If the question says separate operating system and durable data, think separate EBS volumes, because the data volume can persist after termination.
 - If the question says a detached volume still costs money, think retained storage charges, because detaching does not delete it.
 - If the question says a transaction workload is sensitive to EBS latency, think a low queue length and sufficient IOPS, because excessive queued I/O increases latency.

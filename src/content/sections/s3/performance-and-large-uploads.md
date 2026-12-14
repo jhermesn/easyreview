@@ -60,12 +60,6 @@ facts:
   - id: batch-lambda
     text: "S3 Batch Operations can invoke a Lambda function to perform custom actions on objects in a job manifest."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-invoke-lambda.html
-  - id: request-5xx
-    text: "The S3 request metric 5xxErrors measures HTTP 5xx responses."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metrics-dimensions.html#s3-request-cloudwatch-metrics
-  - id: request-metrics-opt-in
-    text: "S3 request metrics must be enabled to receive the 5xxErrors metric."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html
   - id: retry-backoff
     text: "AWS SDKs retry S3 503 errors with exponential backoff; applications without an SDK should implement retries with backoff."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-design-patterns.html
@@ -126,18 +120,14 @@ cards:
     q: "How should an S3 client respond to transient HTTP 503 errors?"
     a: "Retry with exponential backoff. AWS SDKs implement this retry behavior."
     facts: [retry-backoff]
-  - id: s3-285
-    q: "How can an S3 team monitor server error responses for a bucket?"
-    a: "Enable request metrics and monitor 5xxErrors in CloudWatch."
-    facts: [request-5xx, request-metrics-opt-in]
   - id: s3-283
     q: "An S3 client gets a 403 for a missing object in a general purpose bucket. Why might it not get 404?"
     a: "A missing object returns 403 when the caller lacks s3:ListBucket; with that permission it returns 404."
     facts: [missing-object-status]
   - id: s3-290
-    q: "What can an existing S3 Select customer query in a single request?"
-    a: "Selected data within one S3 object. S3 Select is unavailable to new customers."
-    facts: [select-query, select-closed]
+    q: "An application downloads entire large S3 objects but only needs part of each object. Which request should the operator use to reduce the data read?"
+    a: "Use a byte-range GET with the Range header to retrieve only the required part of the object."
+    facts: ["byte-range"]
 revised:
   - date: 2026-11-21
     note: Amazon S3 now supports at least 11,000 GET/HEAD requests per second per prefix, up from 5,500, and recommends a hash character at the start of key names to spread load.
@@ -167,7 +157,6 @@ Amazon S3 scales per prefix, so performance problems are usually design problems
 
 - If the question says an S3 GET for a missing key returns 403, think missing `s3:ListBucket`, because that permission affects the response.
 
-- If the question says monitor S3 server errors, think enabled request metrics and `5xxErrors`, because the metric counts server error responses.
 - If the question says S3 returns 503, think exponential backoff, because retries allow time for transient errors to clear.
 - If the question says query selected data inside one S3 object, think S3 Select for an existing customer, because it does not list the bucket.
 

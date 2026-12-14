@@ -36,17 +36,17 @@ cards:
     a: "Inspect `x-edge-result-type`: examples include **Hit** (cached), **Miss** (origin fetch), **RefreshHit** (expired object checked with origin), and **Error** (usually 4xx/5xx or client disconnect).\nOther values include Redirect, LimitExceeded, CapacityExceeded and LambdaExecutionError."
     facts: [logs-edge-result-type, logs-cache-result-meanings, logs-error-result]
   - id: cloudfront-089
-    q: "Which CloudFront report identifies frequently requested objects and their cache hits and misses?"
-    a: "The popular objects report."
-    facts: [reports-popular]
+    q: "CloudFront origin traffic is increasing. Which report should an operator use to identify frequently requested objects with cache misses?"
+    a: "Use the popular objects report. Compare request, hit and miss counts for the frequently requested objects."
+    facts: ["reports-popular"]
   - id: cloudfront-090
-    q: "Which CloudFront reports show referring domains, HTTP error groups and viewer browsers?"
-    a: "Use top referrers, cache statistics and viewers reports, respectively."
-    facts: [reports-referrers, reports-status, reports-viewers]
+    q: "CloudFront viewer errors have increased. Which report should an operator use to compare 4xx and 5xx responses?"
+    a: "Use the cache statistics report. It groups viewer requests by HTTP status code, including 4xx and 5xx."
+    facts: ["reports-status"]
   - id: cloudfront-091
-    q: "Which CloudFront report shows HTTP and HTTPS request counts for selected edge location regions?"
-    a: "The usage report."
-    facts: [reports-usage]
+    q: "An operator needs to compare HTTP and HTTPS traffic in a CloudFront edge location region. Which report should the operator use?"
+    a: "Use the usage report and select the edge location region. It shows HTTP and HTTPS request counts."
+    facts: ["reports-usage"]
 revised:
   - date: 2026-12-11
     note: "CloudFront result classifications include redirects, quota and capacity failures, and Lambda execution failures alongside cache and error results."

@@ -197,10 +197,10 @@
     },
     {
       "id": "dynamodb-093",
-      "q": "What does a DynamoDB export to an S3 bucket in another account require?",
-      "a": "Grant the exporting principal bucket write permissions and include the bucket owner account ID in the export request.",
+      "q": "A DynamoDB table must be recovered to its state before an unwanted change. With point-in-time recovery enabled, how should the operator restore it?",
+      "a": "Restore the required point in time into a new table. PITR does not roll back the source table in place.",
       "facts": [
-        "cross-account-export"
+        "restore"
       ]
     }
   ],

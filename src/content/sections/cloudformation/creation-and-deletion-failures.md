@@ -74,6 +74,9 @@ facts:
   - id: do-nothing
     text: "DO_NOTHING disables rollback after stack creation fails, leaving provisioned resources in place."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html
+  - id: missing-signal
+    text: "When a required success signal does not arrive, CloudFormation waits until the creation policy timeout and fails creation."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-creationpolicy.html#aws-attribute-creationpolicy
 cards:
   - id: cloudformation-041
     q: A CloudFormation stack reaches ROLLBACK_COMPLETE after its first creation failed. How can the
@@ -148,6 +151,10 @@ cards:
     q: "Which CloudFormation CreateStack OnFailure value leaves successfully created resources in place after failure?"
     a: "DO_NOTHING. The usual default is ROLLBACK; DELETE removes the stack."
     facts: [create-onfailure, do-nothing]
+  - id: cloudformation-185
+    q: "A CloudFormation bootstrap script exits before cfn-signal runs. What happens to a required creation signal?"
+    a: "The signal is missing, so CloudFormation waits until the timeout and fails creation."
+    facts: [missing-signal]
 revised:
   - date: 2026-12-11
     note: "An insufficient subnet address error means the request needs more unused addresses than are available; stopped instances keep their addresses."
@@ -171,6 +178,7 @@ CloudFormation events explain which resource operation failed and why. Recovery 
 
 ### Exam cues
 
+- If the question says a bootstrap script exits before sending a required creation signal, think missing signal and timeout, because CloudFormation waits until the creation policy timeout and fails creation.
 - If the question says keep resources after a failed CreateStack operation, think OnFailure DO_NOTHING, because rollback is disabled. StackSet stack instance creation uses DELETE on failure.
 - If the question says a non-empty S3 bucket blocks stack deletion, think empty and retry or retain the bucket, because the bucket contents prevent deletion.
 - If the question says a failed initial deployment must be inspected and resumed, think preserve successfully provisioned resources, because automatic rollback would remove the successful creations.

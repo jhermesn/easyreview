@@ -107,9 +107,6 @@ facts:
   - id: device-header-cache
     text: "CloudFront can cache by User-Agent, but AWS recommends device-type headers to avoid the many User-Agent variants."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/header-caching.html
-  - id: origin-header-overwrite
-    text: "CloudFront replaces a matching viewer header value with its configured custom origin header value."
-    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html
   - id: query-cache-variants
     text: "Caching on only query parameters that change the origin response can reduce duplicate variants and improve the CloudFront cache hit ratio."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.html
@@ -199,10 +196,6 @@ cards:
     q: "A CloudFront origin serves different pages for mobile and desktop clients. How can it avoid many User-Agent cache variants?"
     a: "Use CloudFront device-type headers in the cache key."
     facts: [device-header-cache]
-  - id: cloudfront-087
-    q: "What happens when a viewer sends a header that matches a configured CloudFront custom origin header?"
-    a: "CloudFront overwrites the viewer value with the configured value before forwarding."
-    facts: [origin-header-overwrite]
   - id: cloudfront-088
     q: "How can CloudFront improve cache hits when only one query parameter changes the origin response?"
     a: "Include only the response-changing parameter in the cache key."
@@ -231,7 +224,6 @@ CloudFront maps viewer IP addresses to countries for its distribution-wide geogr
 
 - If the question says forward selected cookies without varying the cache key, think an origin request policy, because it can forward cookies separately.
 - If the question says cache by device type with fewer variants, think CloudFront device headers, because User-Agent has many values.
-- If the question says an origin header conflicts with a viewer header, think the configured origin value, because CloudFront overwrites the viewer value.
 - If the question says query parameters create identical cached copies, think cache only by parameters that change the response, because fewer variants can improve cache hits.
 
 - If the question says choose an origin from a request header, think Lambda@Edge, because cache behaviors match paths.

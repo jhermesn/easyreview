@@ -143,13 +143,13 @@ cards:
     trap: true
     facts: [sqs-lambda]
   - id: reference-architectures-334
-    q: "Which AWS service converts file-based video into formats for distribution?"
-    a: "AWS Elemental MediaConvert runs file-based video transcoding jobs."
-    facts: [mediaconvert-transcoding]
+    q: "Traffic is overwhelming a serverless REST API in Amazon API Gateway. Which settings should the operator configure to limit requests?"
+    a: "Configure API Gateway throttling and quotas. They protect the API from excessive requests on a best-effort basis."
+    facts: [api-throttling]
   - id: reference-architectures-335
-    q: "How can a MediaConvert workflow keep source videos available for later jobs?"
-    a: "Keep source videos in an S3 input prefix and write transcoded outputs to a separate prefix."
-    facts: [video-input-output]
+    q: "An operator needs request segments from a Lambda function to diagnose a serverless application with AWS X-Ray. Which function setting should be enabled?"
+    a: "Enable Lambda Active tracing. It automatically sends segments for sampled requests."
+    facts: [active-tracing]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."

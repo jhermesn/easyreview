@@ -81,9 +81,9 @@ cards:
       - pass-role
       - trust
   - id: cloudformation-175
-    q: "Why should CloudFormation templates avoid reusing custom IAM names across Regions?"
-    a: "Stacks can share IAM resources and affect each other. Use Region-specific names."
-    facts: [iam-regional-names]
+    q: "A CloudFormation deployment with custom-named IAM resources fails with InsufficientCapabilities. Which setting fixes the failure?"
+    a: "Acknowledge CAPABILITY_NAMED_IAM when submitting the stack operation."
+    facts: [iam-capability, insufficient]
 ---
 A CloudFormation service role defines which AWS resource actions CloudFormation can perform for a stack. Capabilities are separate acknowledgments that a template can create IAM resources or expand macros.
 

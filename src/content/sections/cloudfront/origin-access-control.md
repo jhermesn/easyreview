@@ -71,12 +71,6 @@ facts:
   - id: vpc-origins
     text: "CloudFront VPC origins reach supported Application Load Balancers, Network Load Balancers and EC2 instances in private subnets without giving those origins public access."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html#origin-resources
-  - id: s3-moved-region
-    text: "A bucket recreated with the same name in another Region can cause an AuthorizationHeaderMalformed error until the CloudFront distribution is updated for the current Region."
-    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-400-bad-request.html
-  - id: origin-timeout-504
-    text: "CloudFront can return HTTP 504 when the origin does not respond before the request expires."
-    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-504-gateway-timeout.html
 diagrams:
   - id: cloudfront-oac-private-origin
     title: CloudFront signs requests to a private S3 origin
@@ -178,14 +172,6 @@ cards:
     q: "An internet-facing ALB must accept traffic only from CloudFront. What restricts it at the network layer?"
     a: "An ALB security group inbound rule that allows only the CloudFront managed prefix list (a custom origin header checked by the ALB adds a second control)."
     facts: [managed-prefix-list]
-  - id: cloudfront-080
-    q: "An S3 origin bucket was recreated in another Region and CloudFront returns AuthorizationHeaderMalformed. What should the team do?"
-    a: "Update the distribution so CloudFront finds the bucket in its current Region."
-    facts: [s3-moved-region]
-  - id: cloudfront-081
-    q: "A CloudFront origin does not respond before the request expires. Which HTTP error can result?"
-    a: "HTTP 504 Gateway Timeout."
-    facts: [origin-timeout-504]
 revised:
   - date: 2026-12-10
     note: "Added private VPC origins and clarified that the SSE-KMS permission is scoped to the distribution."
@@ -213,8 +199,6 @@ For supported ALBs, NLBs and EC2 instances in private subnets, choose a CloudFro
 
 ### Exam cues
 
-- If the question says an S3 bucket was recreated in another Region and CloudFront reports a malformed authorization header, think update the distribution, because it must find the current bucket Region.
-- If the question says the origin response expires, think HTTP 504, because CloudFront timed out waiting for the origin.
 
 - If the question says keep S3 private while serving through CloudFront, think OAC plus a distribution-scoped bucket policy, because S3 must authorize CloudFront's signed requests.
 - If the question says OAC can read ordinary objects but needs access to SSE-KMS objects, think KMS key policy, because the distribution also needs permission to use the key.

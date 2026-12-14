@@ -81,12 +81,6 @@ facts:
   - id: instance-image
     text: "An existing EBS-backed EC2 instance can be used to create an EBS-backed AMI."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html
-  - id: image-reboot
-    text: "For EC2 CreateImage, NoReboot defaults to false, so EC2 reboots a running instance before taking snapshots."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html
-  - id: image-no-reboot
-    text: "When EC2 CreateImage uses NoReboot=true, the instance is not rebooted and file system integrity is not guaranteed."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html#how-to-create-ebs-ami
   - id: image-deregister-launch
     text: "A deregistered AMI cannot launch new EC2 instances."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/deregister-ami.html
@@ -137,10 +131,6 @@ cards:
     q: "A team launches EC2 instances from an AWS Marketplace AMI that includes commercial software. What does it pay?"
     a: "The software rate set by the AMI owner plus the standard EC2 usage fees."
     facts: [paid-ami]
-  - id: ec2-177
-    q: "How does NoReboot affect EC2 AMI creation from a running instance?"
-    a: "False is the default and reboots the instance. True skips the reboot, so file system integrity is not guaranteed."
-    facts: [image-reboot, image-no-reboot]
   - id: ec2-178
     q: "Can an EC2 instance launched from a deregistered AMI continue running?"
     a: "Yes. Existing instances are unaffected, but the deregistered AMI cannot launch new instances."
@@ -195,9 +185,7 @@ An Amazon Machine Image (AMI) is a software template for setting up and booting 
 
 ### Exam cues
 
-- If the question says CreateImage NoReboot=false, think reboot before snapshots, because false is the default.
 - If the question says deregister the source AMI, think the copied AMI remains usable, because it is a distinct image.
-- If the question says create an image without a reboot, think file system integrity is not guaranteed, because EC2 does not stop the instance before snapshots.
 - If the question says recover a launch template after deregistration, think register a suitable retained root snapshot or image a surviving instance, because the deregistered AMI cannot launch instances.
 - If the question says an encrypted shared AMI cannot launch, think KMS key access, because image permission alone does not authorize use of the encryption keys.
 - If the question says relocate an instance to another Availability Zone, think an AMI and a replacement launch, because the target subnet determines the zone.

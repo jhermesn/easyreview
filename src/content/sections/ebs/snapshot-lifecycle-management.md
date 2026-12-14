@@ -62,12 +62,6 @@ facts:
   - id: restore-backup
     text: "An EBS snapshot can be used to create a replacement volume."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-restoring-volume.html
-  - id: scheduled-lambda
-    text: "An EventBridge schedule can invoke a Lambda function to run custom logic."
-    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html
-  - id: delete-snapshot-api
-    text: The EC2 DeleteSnapshot API deletes the EBS snapshot that its SnapshotId names.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteSnapshot.html
 cards:
   - id: ebs-004
     q: Does AWS automatically create backups for an EBS volume with no configured backup policy?
@@ -126,10 +120,6 @@ cards:
     q: "An EBS volume enters the error state after a hardware failure. How can the data be recovered?"
     a: "The volume data is unrecoverable. Create a replacement volume from a suitable snapshot."
     facts: [volume-error, restore-backup]
-  - id: ebs-095
-    q: "A custom EBS snapshot cleanup runs as a Lambda function on an EventBridge schedule. Which EC2 API does the function call to delete each selected snapshot?"
-    a: "DeleteSnapshot, with the selected snapshot ID. EventBridge only invokes the function on the schedule."
-    facts: [scheduled-lambda, delete-snapshot-api]
 ---
 Data Lifecycle Manager (DLM) automates EBS snapshot and EBS-backed Amazon Machine Image (AMI) management. An AMI is the machine image used to launch an EC2 instance. DLM applies a schedule and retention rules, which decide how long backups remain.
 
@@ -148,7 +138,8 @@ Data Lifecycle Manager (DLM) automates EBS snapshot and EBS-backed Amazon Machin
 ### Exam cues
 
 - If the question says an EBS volume is in error, think restore from a backup, because the volume data is unrecoverable.
-- If the question says delete selected snapshots on a schedule with Lambda, think custom selection and deletion logic, because EventBridge only invokes the function.
+- If the question says an age-based DLM policy was in error when snapshots expired, think manual deletion, because those snapshots remain retained.
+- If the question says copy an EBS snapshot after creation, think EventBridge and Lambda, because the completion event can trigger copy logic.
 - If the question says tagged EBS volumes need scheduled snapshots, cleanup and regional copies, think DLM, because its policy covers that lifecycle.
 - If the question says one backup plan spans storage and databases, think AWS Backup, because it supports multiple services.
 

@@ -103,9 +103,9 @@ cards:
     a: "Activate a new gateway and recover its data, rather than restoring a VM snapshot or AMI."
     facts: [gateway-vm-recovery]
   - id: storage-gateway-024
-    q: "How can a corrupted Storage Gateway file system be checked and repaired?"
-    a: "Use fsck to check the file system and attempt a repair."
-    facts: [filesystem-fsck]
+    q: "A Storage Gateway file system reports corruption. What recovery action should the operator attempt?"
+    a: "Check the file system for errors and attempt a repair."
+    facts: ["filesystem-fsck"]
   - id: storage-gateway-026
     q: "How is traffic between a Storage Gateway appliance and AWS storage protected?"
     a: "Storage Gateway encrypts it with TLS."

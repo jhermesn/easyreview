@@ -65,13 +65,13 @@ cards:
     a: "They organize resource costs in a cost allocation report so the company can categorize and track them."
     facts: [report]
   - id: billing-and-cost-management-061
-    q: "A company activates aws:createdBy and expects every existing resource to show its creator. What limits apply?"
-    a: "The tag applies on a best-effort basis to supported resources created after activation in supported Regions."
-    facts: [creator-activation, creator-limits]
+    q: "A team has just applied user-defined resource tags, but their keys are missing from the cost allocation activation list. What should it allow for?"
+    a: "Allow up to 24 hours for the keys to become available for activation. Activation can take up to another 24 hours."
+    facts: [activation-delay]
   - id: billing-and-cost-management-062
-    q: "How can a team find untagged AWS resources across selected Regions and add tags?"
-    a: "Search for taggable resources in Tag Editor and add the tags."
-    facts: [tag-editor-search]
+    q: "An organization needs to activate cost allocation tags for member accounts. Which account should perform the activation?"
+    a: "The AWS Organizations management account activates cost allocation tags for the organization."
+    facts: [management-activation]
 ---
 Cost allocation tags split the AWS bill by business dimension, such as team, project or environment. A tag is a key and value on a resource; activating it makes billing tools use it.
 

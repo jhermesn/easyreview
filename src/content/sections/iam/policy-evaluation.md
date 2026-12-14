@@ -223,13 +223,13 @@ cards:
     a: "s3:PutObject."
     facts: [s3-putobject]
   - id: iam-175
-    q: "An S3 bucket policy explicitly denies its owner root principal permission to change the policy. Can the owner recover it?"
-    a: "The bucket owner root principal can change or delete the policy, unless an applicable VPC endpoint or Organizations policy blocks the operation."
-    facts: [bucket-owner-root-policy, bucket-owner-policy-limits]
+    q: "An IAM role has an Allow for an operation, but another applicable policy explicitly denies it. What should the operator investigate to restore access?"
+    a: "Find and correct the applicable explicit Deny. Adding another Allow does not override it."
+    facts: [explicit-deny]
   - id: iam-176
-    q: "Do IAM DateGreaterThan and DateLessThan conditions match their exact boundary times?"
-    a: "No. Both exclude the boundary; the Equals variants include it."
-    facts: [date-exclusive]
+    q: "An IAM policy must allow access only during a scheduled maintenance window. Which condition should the operator configure?"
+    a: "Use date conditions with aws:CurrentTime to bound access to the window, such as DateGreaterThan and DateLessThan."
+    facts: [date-window]
 ---
 
 IAM policy evaluation decides whether a request has permission to perform an action on a resource. A principal is the identity making the request. Start with the request's action, resource and context, then find every policy that applies.

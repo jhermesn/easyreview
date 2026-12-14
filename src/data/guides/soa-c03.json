@@ -109,7 +109,8 @@
                 "devops-agent/incident-investigations",
                 "kiro/operations-with-mcp",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "ecs/task-troubleshooting"
+                "ecs/task-troubleshooting",
+                "s3/operations-troubleshooting"
               ]
             },
             {
@@ -168,7 +169,8 @@
               "sections": [
                 "ebs/volume-types",
                 "ebs/design-details",
-                "compute-optimizer/resource-rightsizing"
+                "compute-optimizer/resource-rightsizing",
+                "ebs/operations-troubleshooting"
               ]
             },
             {
@@ -283,7 +285,8 @@
                 "elasticache/engines-replicas-and-multi-az",
                 "elasticache/use-cases-and-engine-choice",
                 "dynamodb/dax-read-caching",
-                "reference-architectures/three-tier-web-application"
+                "reference-architectures/three-tier-web-application",
+                "elasticache/operations-troubleshooting"
               ]
             },
             {
@@ -324,7 +327,8 @@
                 "reference-architectures/multi-region-warm-standby",
                 "elastic-load-balancing/load-balancer-types",
                 "elastic-load-balancing/draining-slow-start-and-stickiness",
-                "elastic-load-balancing/basics"
+                "elastic-load-balancing/basics",
+                "route53/operations-troubleshooting"
               ]
             },
             {
@@ -344,7 +348,9 @@
                 "application-recovery-controller/zonal-shift-and-autoshift",
                 "reference-architectures/container-microservices",
                 "ec2/automatic-instance-recovery",
-                "ec2/design-details-4"
+                "ec2/design-details-4",
+                "elastic-load-balancing/operations-troubleshooting",
+                "opensearch/operations-troubleshooting"
               ]
             }
           ]
@@ -367,7 +373,8 @@
                 "reference-architectures/multi-region-warm-standby",
                 "reference-architectures/backup-and-cross-region-restore",
                 "ebs/snapshots-and-cross-az-recovery",
-                "rds/design-details"
+                "rds/design-details",
+                "ebs/operations-troubleshooting"
               ]
             },
             {
@@ -441,7 +448,8 @@
                 "ecr/lifecycle-policies",
                 "ecr/image-scanning",
                 "reference-architectures/fleet-patching-and-golden-images",
-                "ec2/design-details-2"
+                "ec2/design-details-2",
+                "ec2/operations-troubleshooting"
               ]
             },
             {
@@ -475,7 +483,8 @@
                 "iam/policy-evaluation",
                 "cdk/bootstrap-resources-and-roles",
                 "reference-architectures/container-microservices",
-                "ec2-auto-scaling/launch-failure-troubleshooting"
+                "ec2-auto-scaling/launch-failure-troubleshooting",
+                "elastic-beanstalk/operations-troubleshooting"
               ]
             },
             {
@@ -486,7 +495,8 @@
                 "resource-access-manager/resource-sharing-and-invitations",
                 "ec2/ami-scope-and-sharing",
                 "cloudformation/stacksets-basics",
-                "reference-architectures/fleet-patching-and-golden-images"
+                "reference-architectures/fleet-patching-and-golden-images",
+                "cloudformation/operations-troubleshooting"
               ]
             },
             {
@@ -539,7 +549,8 @@
                 "step-functions/service-integration-patterns",
                 "step-functions/retry-and-catch",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "reference-architectures/fleet-patching-and-golden-images"
+                "reference-architectures/fleet-patching-and-golden-images",
+                "systems-manager/operations-troubleshooting"
               ]
             },
             {
@@ -594,7 +605,8 @@
                 "eks/pod-identity",
                 "iam/passrole-and-service-linked-roles",
                 "iam/users-groups-and-policies",
-                "s3/buckets-objects-and-durability"
+                "s3/buckets-objects-and-durability",
+                "opensearch/operations-troubleshooting"
               ]
             },
             {
@@ -619,7 +631,8 @@
                 "iam/cross-account-roles-and-resource-policies",
                 "control-tower/landing-zone-and-shared-accounts",
                 "control-tower/account-factory-basics",
-                "reference-architectures/secure-multi-account-access"
+                "reference-architectures/secure-multi-account-access",
+                "firewall-manager/operations-troubleshooting"
               ]
             },
             {
@@ -645,7 +658,9 @@
                 "control-tower/basics",
                 "config/conformance-packs",
                 "reference-architectures/secure-multi-account-access",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "reference-architectures/monitoring-and-automated-remediation",
+                "service-catalog/operations-troubleshooting",
+                "organizations/operations-troubleshooting"
               ]
             }
           ]
@@ -679,7 +694,8 @@
                 "rds/design-details-2",
                 "reference-architectures/backup-and-cross-region-restore",
                 "kms/imported-key-material",
-                "kms/more-essentials"
+                "kms/more-essentials",
+                "cloudhsm/operations-troubleshooting"
               ]
             },
             {
@@ -724,7 +740,8 @@
                 "security-agent/reviews-and-penetration-tests",
                 "inspector/findings-reports-and-remediation",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "detective/basics"
+                "detective/basics",
+                "config/operations-troubleshooting"
               ]
             }
           ]
@@ -837,7 +854,8 @@
                 "global-accelerator/regional-endpoint-routing",
                 "cloudfront/design-details",
                 "cloudfront/origin-shield",
-                "cloudfront/basics"
+                "cloudfront/basics",
+                "cloudfront/operations-troubleshooting"
               ]
             }
           ]

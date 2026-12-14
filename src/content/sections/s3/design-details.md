@@ -33,15 +33,9 @@ facts:
   - id: vault-access-and-lock
     text: "An Amazon Glacier vault can use a changeable vault access policy alongside a locked Vault Lock policy, separating routine access grants from immutable compliance restrictions."
     source: https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html#vault-lock-overview
-  - id: glacier-separate
-    text: "The standalone Amazon Glacier service stores archives in vaults that cannot be accessed through Amazon S3."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html#glacier-storage-vs-service
   - id: glacier-archive-id
     text: "Amazon Glacier assigns an archive ID when an archive is uploaded; clients can maintain their own archive metadata."
     source: https://docs.aws.amazon.com/amazonglacier/latest/dev/working-with-archives.html
-  - id: glacier-console
-    text: "The standalone Amazon Glacier service has no console upload or download for archive data."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html#glacier-storage-vs-service
 cards:
   - id: s3-169
     q: "Millions of 20 KB objects are moved to S3 Standard-IA to save money, and the bill goes up. Why?"
@@ -86,10 +80,6 @@ cards:
     q: "An existing Amazon Glacier vault needs immutable retention controls while its reader permissions change regularly. How should the policies be divided?"
     a: "Put compliance restrictions in the Vault Lock policy and routine access grants in the changeable vault access policy. Both can apply to the same vault."
     facts: [vault-access-and-lock]
-  - id: s3-289
-    q: "Can an Amazon Glacier vault archive be accessed as an S3 object or uploaded through the Glacier console?"
-    a: "No. Standalone Glacier vaults are separate from S3, and its console does not upload or download archive data."
-    facts: [glacier-separate, glacier-console]
 ---
 S3 design choices depend on object size, archive controls and website naming. Check these details before choosing a storage class or setting up a custom domain.
 
@@ -103,7 +93,6 @@ S3 design choices depend on object size, archive controls and website naming. Ch
 
 ### Exam cues
 
-- If the question says access a standalone Glacier vault archive, think the Glacier API or SDK, because the service is separate from S3 and its console does not upload or download archives.
 
 - If the question says many small objects cost more in Standard-IA, think minimum billed size, because each object is billed as at least 128 KB.
 - If the question says a 50 KB object in Intelligent-Tiering is rarely read, think Frequent Access, because objects below 128 KB are not automatically tiered.

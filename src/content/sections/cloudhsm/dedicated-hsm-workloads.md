@@ -84,12 +84,6 @@ facts:
   - id: s3-symmetric-kms
     text: "Amazon S3 server-side encryption with AWS KMS (SSE-KMS) requires a symmetric encryption KMS key."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html#aws-managed-customer-managed-keys
-  - id: audit-cloudwatch
-    text: "CloudHSM sends each HSM audit log to CloudWatch Logs in the customer account."
-    source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/get-audit-logs-from-cloudwatch.html
-  - id: unwrap-import
-    text: "CloudHSM CLI can import wrapped symmetric or private keys using key unwrap."
-    source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/cloudhsm_cli-key-unwrap.html
 cards:
   - id: cloudhsm-015
     q: A team needs to recover CloudHSM keys in a new cluster. What should it use?
@@ -151,14 +145,6 @@ cards:
     q: "Amazon S3 objects must use SSE-KMS while the company controls the dedicated HSMs holding the KMS key material. Which AWS CloudHSM integration fits?"
     a: "A symmetric KMS key in a CloudHSM key store. S3 uses the key through KMS, and the customer-owned HSM cluster holds its key material."
     facts: [s3-symmetric-kms, custom-store]
-  - id: cloudhsm-021
-    q: "Where does AWS CloudHSM deliver HSM audit logs?"
-    a: "CloudWatch Logs in the customer account."
-    facts: [audit-cloudwatch]
-  - id: cloudhsm-022
-    q: "How can AWS CloudHSM import a wrapped private key?"
-    a: "Use the CloudHSM CLI key unwrap operation."
-    facts: [unwrap-import]
 diagrams:
   - id: cloudhsm-kms-store
     title: KMS CloudHSM key store
@@ -191,9 +177,7 @@ AWS CloudHSM provides dedicated hardware security modules (HSMs), devices that s
 
 ### Exam cues
 
-- If the question says how can AWS CloudHSM import a wrapped private key, think use the CloudHSM CLI key unwrap operation, because cloudHSM CLI can import wrapped symmetric or private keys using key unwrap.
 
-- If the question says where does AWS CloudHSM deliver HSM audit logs, think cloudWatch Logs in the customer account, because cloudHSM sends each HSM audit log to CloudWatch Logs in the customer account.
 
 - If the question says dedicated hardware under customer control, think CloudHSM, because it provides single-tenant HSMs and customer-managed users.
 - If the question says KMS integration and customer-controlled HSMs, think a CloudHSM key store, because its KMS key material and operations use the customer's cluster.

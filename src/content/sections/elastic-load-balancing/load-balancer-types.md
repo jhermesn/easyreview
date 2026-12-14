@@ -189,9 +189,9 @@ cards:
     a: The default rule has an action but cannot have conditions. It runs when other rules do not match.
     facts: [default-rule-conditions, priority]
   - id: elastic-load-balancing-106
-    q: How can an Application Load Balancer pass a client certificate chain to a target for validation?
-    a: Enable mutual TLS passthrough. ALB forwards the chain in an HTTP header; an HTTPS target group encrypts the backend connection.
-    facts: [mutual-tls-passthrough, alb-https-targets]
+    q: "An Application Load Balancer receives HTTPS requests, but connections from the load balancer to its targets are unencrypted. Which setting should the operator change?"
+    a: "Set the target group protocol to HTTPS. ALB then opens a separate TLS connection to each target; HTTP target groups leave that connection unencrypted."
+    facts: ["alb-https-targets"]
   - id: elastic-load-balancing-009
     q: An ALB must route requests by HTTP method and query string. Which feature handles this?
     a: Listener rule conditions. ALB can match http-request-method and query-string alongside host,

@@ -30,12 +30,6 @@ facts:
   - id: independent
     text: Endpoint probes run periodically rather than when a DNS query arrives.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html#health-checks-how-route-53-chooses-records
-  - id: http-connect
-    text: "An HTTP or HTTPS Route 53 endpoint health check must establish a TCP connection within four seconds."
-    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html#dns-failover-determining-health-of-endpoints-monitor-endpoint
-  - id: http-response
-    text: "An HTTP or HTTPS Route 53 endpoint health check requires a 2xx or 3xx response within two seconds of connecting."
-    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html#dns-failover-determining-health-of-endpoints-monitor-endpoint
 cards:
   - id: route53-006
     q: Which monitoring choices does the Route 53 health-check console provide?
@@ -66,10 +60,6 @@ cards:
     facts:
       - calculation
       - no-nesting
-  - id: route53-102
-    q: "What response timing does an Amazon Route 53 HTTP endpoint health check require?"
-    a: "Connect within four seconds, then return a 2xx or 3xx status within two more seconds."
-    facts: [http-connect, http-response]
 ---
 Route 53 health checks supply a health signal for DNS routing. An endpoint check probes an address and port. A calculated check combines component results so DNS can represent application health.
 
@@ -82,7 +72,6 @@ Route 53 health checks supply a health signal for DNS routing. An endpoint check
 
 ### Exam cues
 
-- If the question says an HTTP endpoint responds too slowly to a Route 53 health check, think the connection and response deadlines, because the check needs a timely connection and successful status.
 - If the question says users can connect but checkers cannot, think firewall and routing access for checker addresses, because probes must reach the configured port.
 - If the question says every application component must be healthy, think a calculated check with an all-children threshold, because it combines child results.
 

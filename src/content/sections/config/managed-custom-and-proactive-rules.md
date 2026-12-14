@@ -95,9 +95,6 @@ facts:
   - id: s3-default-encryption-kms
     text: The AWS Config s3-default-encryption-kms managed rule flags S3 general-purpose buckets that do not use an AWS KMS key for default encryption.
     source: https://docs.aws.amazon.com/config/latest/developerguide/s3-default-encryption-kms.html
-  - id: periodic-frequencies
-    text: "A periodic custom Config rule can run every 1, 3, 6, 12 or 24 hours."
-    source: https://docs.aws.amazon.com/config/latest/APIReference/API_SourceDetail.html#config-Type-SourceDetail-MaximumExecutionFrequency
   - id: required-tags-values
     text: "The required-tags Config rule checks specified tag keys and can check their allowed values on supported resource types."
     source: https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html
@@ -228,10 +225,6 @@ cards:
     q: Which AWS Config managed rule flags S3 buckets that use SSE-S3 or lack default KMS encryption?
     a: Use s3-default-encryption-kms. It marks general-purpose S3 buckets NON_COMPLIANT unless default encryption uses an AWS KMS key.
     facts: [s3-default-encryption-kms]
-  - id: config-073
-    q: "Which intervals can a periodic AWS Config custom rule use?"
-    a: "Every 1, 3, 6, 12 or 24 hours."
-    facts: [periodic-frequencies]
   - id: config-079
     q: "What can the AWS Config required-tags rule check?"
     a: "Specified tag keys and optional allowed values on supported resource types."
@@ -258,7 +251,6 @@ An AWS Config **rule** compares resource settings with desired conditions and re
 
 - If the question says check required tags and their allowed values, think required-tags, because its parameters specify keys and values.
 
-- If the question says schedule a periodic custom rule, think 1, 3, 6, 12 or 24 hours, because those are the supported intervals.
 
 - If the question says check a security group or bucket policy against custom requirements, think an AWS Config custom rule, because it can evaluate those resource settings.
 - If the question says required-tags misses a resource, think resource type and recorded tags, because the rule has a defined scope and Config does not record tags for every type.

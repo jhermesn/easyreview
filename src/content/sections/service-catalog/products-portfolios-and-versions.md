@@ -79,13 +79,13 @@ cards:
       - access
 
   - id: service-catalog-039
-    q: "Can a recipient delete an imported AWS Service Catalog portfolio?"
-    a: "No. The recipient can remove the imported portfolio locally."
-    facts: [remove-import]
+    q: "A recipient account no longer needs an imported AWS Service Catalog portfolio. What action can its operator take locally?"
+    a: "Remove the imported portfolio from the recipient account. The recipient cannot delete the portfolio."
+    facts: ["remove-import"]
   - id: service-catalog-041
-    q: "Which identifiers can AWS Service Catalog AutoTags attach to supported provisioned resources?"
-    a: "The provisioning principal, portfolio, product and provisioned product ARNs."
-    facts: [autotag-identifiers]
+    q: "An operator needs tags that identify the AWS Service Catalog provisioning source of supported resources. Which feature should the operator use?"
+    a: "Use Service Catalog AutoTags. They attach identifiers linking supported resources to their provisioning source."
+    facts: ["autotag-identifiers"]
 ---
 AWS Service Catalog gives users approved infrastructure templates they can deploy themselves. A product is the offering, a portfolio is its access-controlled collection, and a provisioned product is a deployed instance.
 

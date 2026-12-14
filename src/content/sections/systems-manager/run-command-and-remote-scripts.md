@@ -60,15 +60,6 @@ facts:
   - id: send-command
     text: "The SendCommand API runs an SSM document on managed nodes chosen by instance IDs or tags, so code such as a Lambda function can trigger Run Command."
     source: https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_SendCommand.html#API_SendCommand
-  - id: command-history-retention
-    text: "Systems Manager Run Command retains each command history for up to 30 days."
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/running-commands.html
-  - id: command-invocation-status
-    text: "Systems Manager Run Command reports status separately for each managed-node invocation."
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/monitor-commands.html#monitor-about-status
-  - id: command-platform-documents
-    text: "Systems Manager provides AWS-RunShellScript for Linux and AWS-RunPowerShellScript for Windows managed nodes."
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-param-runcommand.html#param-test-console
 diagrams:
   - id: ssm-remote-script
     title: Run Command sends instructions; the node retrieves the script
@@ -173,14 +164,6 @@ cards:
     facts:
       - send-command
       - command-target
-  - id: systems-manager-144
-    q: "Which Systems Manager Run Command documents run shell commands on Linux and PowerShell commands on Windows?"
-    a: "Use AWS-RunShellScript for Linux and AWS-RunPowerShellScript for Windows."
-    facts: [command-platform-documents]
-  - id: systems-manager-145
-    q: "Where can an operator review Systems Manager Run Command execution results for individual managed nodes?"
-    a: "Inspect each invocation status and command history. Command history is available for up to 30 days."
-    facts: [command-history-retention, command-invocation-status]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -200,8 +183,6 @@ Run Command executes a document on managed nodes so an operator can apply the sa
 
 ### Exam cues
 
-- If the question says run a command on Linux or Windows managed nodes, think AWS-RunShellScript or AWS-RunPowerShellScript respectively, because each is a supported Run Command document.
-- If the question says inspect the outcome on each managed node, think Run Command invocation status, because each node reports its own status and command history is retained for up to 30 days.
 - If the question says scripts already live in GitHub or S3, think `AWS-RunRemoteScript`, because it downloads and runs them.
 - If the question says a reviewed document revision must be repeatable, think an explicit document version, because editing content creates a new revision.
 - If the question says Auto Scaling launch events must configure managed nodes, think EventBridge targeting Run Command, because Run Command is a supported event target.

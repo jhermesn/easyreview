@@ -173,9 +173,9 @@ cards:
     a: Create an AMI from the customized instance and launch a replacement from that AMI.
     facts: [ami-instance-recovery]
   - id: ec2-185
-    q: "Can an EC2 instance boot from instance store?"
-    a: "Yes. Supported Linux instance types can boot from an S3-backed AMI with an instance store root volume."
-    facts: [instance-store-root]
+    q: "An EC2 launch fails because the selected AMI is incompatible with the instance type. What should the operator change?"
+    a: "Select an AMI compatible with the instance type used for the launch."
+    facts: ["compatible-type"]
 ---
 An EC2 instance type sets the CPU, memory, storage and networking of a virtual server. Types are grouped into categories by what they're good at, so the first choice is the category that matches the workload.
 

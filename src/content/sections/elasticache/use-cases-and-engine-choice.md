@@ -36,9 +36,6 @@ facts:
   - id: create-node-type
     text: "CreateCacheCluster accepts CacheNodeType when creating an ElastiCache Memcached cluster."
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_CreateCacheCluster.html
-  - id: memcached-vertical
-    text: "Node-based ElastiCache Memcached clusters on engine version 1.5 or later can change node type with Auto Discovery enabled."
-    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Scaling-self-designed.mem-heading.html
 cards:
   - id: elasticache-018
     q: A mobile game needs a real-time global leaderboard that updates with every score change for millions of players. Which service and data structure fit?
@@ -82,14 +79,9 @@ cards:
     a: "Use a larger node type or add nodes to increase capacity."
     facts: [memcached-evictions]
   - id: elasticache-037
-    q: "How can a new ElastiCache Memcached cluster specify its node type through the API?"
-    a: "Call CreateCacheCluster with CacheNodeType."
-    facts: [create-node-type]
-  - id: elasticache-038
-    q: "Can an eligible ElastiCache Memcached cluster change node type without replacement?"
-    a: "Yes. Enable Auto Discovery and modify the cluster node type."
-    facts: [memcached-vertical]
-
+    q: "An ElastiCache Memcached cluster has excessive evictions. Which capacity changes should the operator consider?"
+    a: "Choose a larger node type or add more nodes to increase cache capacity."
+    facts: [memcached-evictions]
 ---
 ElastiCache is more than a database cache. Valkey and Redis OSS add data structures, replication and pub/sub; Memcached stays a simple, multi-threaded object cache.
 
@@ -108,7 +100,6 @@ ElastiCache is more than a database cache. Valkey and Redis OSS add data structu
 
 ### Exam cues
 
-- If the question says change node type on an eligible Memcached cluster, think vertical scaling with Auto Discovery, because supported clusters can modify their node type.
 
 - If the question says create a Memcached cluster with a specific node type, think CreateCacheCluster with CacheNodeType, because the request sets the node type.
 

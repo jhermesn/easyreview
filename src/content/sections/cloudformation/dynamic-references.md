@@ -118,9 +118,9 @@ cards:
     a: "Use `ssm`. The `ssm-secure` reference is for encrypted SecureString values."
     facts: [ssm-plaintext, ssm-secure]
   - id: cloudformation-192
-    q: "Which CloudFormation resources generate and schedule rotation of a Secrets Manager secret?"
-    a: "Use GenerateSecretString on AWS::SecretsManager::Secret and AWS::SecretsManager::RotationSchedule for rotation."
-    facts: [generate-secret, rotation-schedule]
+    q: "A CloudFormation stack attaches a Secrets Manager secret to a database, but the credentials never rotate. Which configuration is missing?"
+    a: "A rotation schedule. SecretTargetAttachment supplies connection details; it does not enable rotation. Configure AWS::SecretsManager::RotationSchedule."
+    facts: [attachment-not-rotation, rotation-schedule]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."

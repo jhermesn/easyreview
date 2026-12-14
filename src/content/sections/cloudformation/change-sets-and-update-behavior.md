@@ -220,8 +220,8 @@ cards:
     trap: true
     facts: [lambda-s3-code]
   - id: cloudformation-182
-    q: "What Principal can a CloudFormation stack policy specify?"
-    a: "Only the wildcard, which applies the statement to all principals."
+    q: "An operator retries a blocked CloudFormation stack update with a different IAM identity. Why does the same stack policy statement still apply?"
+    a: "A stack policy statement applies to all principals, so changing the caller does not avoid it."
     facts: [policy-principal]
   - id: cloudformation-195
     q: "How can CloudFormation roll out an Auto Scaling group change in batches while waiting for readiness?"

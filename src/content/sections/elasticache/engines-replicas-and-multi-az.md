@@ -246,9 +246,9 @@ cards:
     a: The configured authentication token or password.
     facts: [auth-password]
   - id: elasticache-036
-    q: "Can ElastiCache Redis OSS 2.8.22 or later use appendonly and appendfsync?"
-    a: "No. ElastiCache does not support those parameters for these versions."
-    facts: [redis-aof-unsupported]
+    q: "An ElastiCache Redis OSS primary fails and a replica takes over, but some recent writes are missing. What explains the loss when durability is disabled?"
+    a: "Asynchronous replication lag. A promoted replica can be missing recent writes from the failed primary."
+    facts: [loss, promotion]
   - id: elasticache-039
     q: "An application uses an ElastiCache cache and an RDS database. Does enabling Multi-AZ on the cache enable automatic database failover?"
     a: "No. Enable RDS Multi-AZ separately."

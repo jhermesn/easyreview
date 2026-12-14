@@ -245,9 +245,9 @@ cards:
     a: "Yes. Point the name at the distribution domain name in that DNS provider; Route 53 alias records are optional."
     facts: [any-dns-provider]
   - id: cloudfront-083
-    q: "How can CloudFront require viewers to authenticate with client certificates?"
-    a: "Enable viewer mutual TLS with a trust store and require valid client certificates."
-    facts: [viewer-mtls]
+    q: "A CloudFront distribution must reject viewer connections using older TLS versions. Which setting should the operator change?"
+    a: "Choose a viewer security policy with the required minimum TLS version. That policy also controls the allowed encryption ciphers."
+    facts: ["tls-security-policy"]
   - id: cloudfront-084
     q: "What certificate must a CloudFront distribution attach for an alternate domain name?"
     a: "A certificate from a trusted certificate authority that covers the domain name."

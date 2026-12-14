@@ -74,9 +74,9 @@ cards:
     a: "Splitting it, for example into nested stacks, because one template can declare at most 500 resources."
     facts: [resource-limits]
   - id: cloudformation-191
-    q: "Can OnFailure be set as an AWS::CloudFormation::Stack nested resource property?"
-    a: "No. OnFailure is a CreateStack request option."
-    facts: [nested-failure-option]
+    q: "A team has changed a nested CloudFormation template. From which stack should it initiate the deployment?"
+    a: "Start the update from the root stack. CloudFormation updates nested stacks whose templates changed."
+    facts: [nested-update]
 diagrams:
   - id: cfn-nested-values
     title: Pass an output between nested stacks

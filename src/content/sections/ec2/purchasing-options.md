@@ -169,9 +169,9 @@ cards:
     trap: true
     facts: [capacity-request-failure]
   - id: ec2-171
-    q: "Which placement groups support EC2 Capacity Reservations?"
-    a: "Cluster and Precision Time placement groups."
-    facts: [cr-placement]
+    q: "An EC2 instance is not using a targeted Capacity Reservation. Which launch setting should the operator check?"
+    a: "Check that the instance explicitly names the targeted Capacity Reservation. Targeted reservations are used only by instances that name them."
+    facts: ["cr-matching"]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

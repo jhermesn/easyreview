@@ -49,9 +49,6 @@ facts:
   - id: cfn-hup-interval
     text: "cfn-hup checks resource metadata for changes every 15 minutes by default; the interval setting in cfn-hup.conf changes it."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-hup.html
-  - id: missing-signal
-    text: "When a required success signal does not arrive, CloudFormation waits until the creation policy timeout and fails creation."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-creationpolicy.html#aws-attribute-creationpolicy
 cards:
   - id: cloudformation-011
     q: A CloudFormation stack must wait for EC2 software setup before creation completes. What should
@@ -100,10 +97,6 @@ cards:
       are not included in every image.
     facts:
       - helpers
-  - id: cloudformation-185
-    q: "A CloudFormation bootstrap script exits before cfn-signal runs. What happens to a required creation signal?"
-    a: "The signal is missing, so CloudFormation waits until the timeout and fails creation."
-    facts: [missing-signal]
 diagrams:
   - id: cfn-bootstrap-signals
     title: Configure software before reporting readiness
@@ -167,7 +160,6 @@ CloudFormation bootstrap helpers configure EC2 software, while signals report wh
 
 ### Exam cues
 
-- If the question says a bootstrap script ends before sending its required signal, think a missing signal and timeout, because CloudFormation waits for the required successes.
 - If the question says wait for EC2 application setup, think `CreationPolicy` plus `cfn-signal`, because instance provisioning alone does not report software readiness.
 - If the question says apply changed metadata to a running instance, think `cfn-hup`, because metadata updates do not invoke `cfn-init` automatically.
 
