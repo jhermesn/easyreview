@@ -15,9 +15,6 @@ facts:
   - id: triggers-2
     text: Other AWS services, such as Amazon S3 and Amazon DynamoDB, can invoke Lambda functions with events.
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html
-  - id: dynamodb-stream-mapping
-    text: "Enable DynamoDB Streams and configure a Lambda event source mapping. Lambda polls stream records and invokes the function with batches."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html
   - id: edge
     text: Lambda@Edge runs Lambda functions at AWS locations closer to CloudFront viewers.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html
@@ -31,10 +28,6 @@ facts:
     text: "A five-minute job fits within Lambda's configurable function timeout; set the timeout high enough for the expected work."
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html#configuration-timeout
 cards:
-  - id: lambda-080
-    q: How can AWS Lambda run code in response to events from Amazon DynamoDB?
-    a: "Enable DynamoDB Streams and configure a Lambda event source mapping. Lambda polls stream records and invokes the function with batches."
-    facts: [dynamodb-stream-mapping]
   - id: lambda-081
     q: "How does billing work for AWS Lambda compute resources?"
     a: "You pay only for the compute resources used when your code runs, with no servers to provision or manage."
@@ -65,7 +58,7 @@ revised:
     cards: [lambda-081]
   - date: 2026-12-14
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
-    cards: [lambda-080]
+    cards: []
 ---
 AWS Lambda runs your code when an event happens, with no servers for you to manage.
 

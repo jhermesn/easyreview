@@ -40,12 +40,6 @@ facts:
   - id: filter-dimensions-limit
     text: "JSON and space-delimited metric filters can publish up to three dimensions; dimension values are charged like custom metrics, so avoid high-cardinality fields such as IP addresses or request IDs."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntaxForMetricFilters.html#logs-metric-filters-dimensions
-  - id: filter-field-value
-    text: "A CloudWatch Logs metric filter can use a numeric field from a matching event as the metric value."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html#search-filter-concepts
-  - id: filter-percentile-nonnegative
-    text: "CloudWatch percentile statistics are unavailable for a metric when it has negative values."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html#MonitoringLogData
 diagrams:
   - id: cloudwatch-log-metric-alarm
     title: From application logs to an alarm
@@ -135,10 +129,6 @@ cards:
     a: "No. Metric filters allow up to three dimensions, and each distinct value is charged like a custom metric, so high-cardinality fields such as request IDs drive up cost."
     trap: true
     facts: [filter-dimensions-limit]
-  - id: cloudwatch-170
-    q: "A CloudWatch Logs metric filter extracts latency values for percentile analysis. What value constraint applies?"
-    a: "Use nonnegative values. A metric with negative values cannot provide percentile statistics."
-    facts: [filter-field-value, filter-percentile-nonnegative]
 ---
 A CloudWatch Logs metric filter converts matching incoming log events into numbers that an alarm can monitor. Think of it as a counter on arriving events, rather than a search over stored history.
 
@@ -151,7 +141,6 @@ A CloudWatch Logs metric filter converts matching incoming log events into numbe
 
 ### Exam cues
 
-- If the question says calculate percentiles from a log field, think a metric filter that extracts nonnegative values, because negative metric values prevent percentile statistics.
 - If the question says alert on new application error messages, think metric filter followed by metric alarm, because the filter converts log matches into measurements.
 - If the question says JSON logs have numeric status 500, think `{ $.status = 500 }`, because it matches that field value.
 - If the question says count errors already stored before filter creation, think Logs Insights, because metric filters do not backfill.

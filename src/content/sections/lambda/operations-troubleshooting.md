@@ -1,0 +1,56 @@
+---
+title: Lambda operations and troubleshooting
+level: associate
+order: 900
+facts:
+  - id: java-go-runtimes
+    text: "Lambda supports Java managed runtimes and supports Go with an OS-only runtime."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html
+  - id: go-container
+    text: "Lambda supports Go functions packaged as container images."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/go-image.html
+  - id: dynamodb-stream-mapping
+    text: "Enable DynamoDB Streams and configure a Lambda event source mapping. Lambda polls stream records and invokes the function with batches."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html
+  - id: active-tracing
+    text: Lambda Active tracing automatically sends segments for sampled requests.
+    source: https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html
+cards:
+  - id: lambda-102
+    q: "How can AWS Lambda run Java and Go functions?"
+    a: "Use a Java managed runtime or an OS-only runtime for Go."
+    facts: [java-go-runtimes]
+  - id: lambda-104
+    q: "Can an AWS Lambda Go function be deployed as a container image?"
+    a: "Yes. Build a compatible container image for the Go function."
+    facts: [go-container]
+  - id: lambda-080
+    q: How can AWS Lambda run code in response to events from Amazon DynamoDB?
+    a: "Enable DynamoDB Streams and configure a Lambda event source mapping. Lambda polls stream records and invokes the function with batches."
+    facts: [dynamodb-stream-mapping]
+  - id: lambda-105
+    q: "An operator needs request segments from a Lambda function to diagnose a serverless application with AWS X-Ray. Which function setting should be enabled?"
+    a: "Enable Lambda Active tracing. It automatically sends segments for sampled requests."
+    facts: [active-tracing]
+---
+Lambda operations include choosing runtime and packaging options and configuring stream-driven invocation.
+
+### How it works
+
+1. Choose a Java managed runtime for Java functions or an OS-only runtime for Go functions.
+2. Package a Go function as a compatible container image when using image deployment.
+3. Enable DynamoDB Streams and configure a Lambda event source mapping. Lambda polls records and invokes the function with batches.
+
+### Exam cues
+
+- If the question says obtain Lambda request segments for troubleshooting, think Active tracing, because it automatically sends segments for sampled requests.
+- If the question says choose a Lambda runtime for Go, think OS-only runtime, because Lambda supports Go through that runtime option.
+- If the question says deploy a Go Lambda function as an image, think a compatible container image, because Lambda supports that packaging.
+- If the question says invoke Lambda for DynamoDB stream records, think enable Streams and configure an event source mapping, because Lambda polls the stream and invokes the function with batches.
+
+### Remember
+
+- Java has managed runtimes; Go has an OS-only runtime option.
+- DynamoDB event source mappings invoke functions with record batches.
+
+> **Trap:** A DynamoDB stream integration requires an event source mapping for Lambda to poll and batch the records.

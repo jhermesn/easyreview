@@ -142,9 +142,9 @@ cards:
     a: "TLS/SSL to the RDS Proxy endpoint. Set the TLS requirement in the client connection configuration."
     facts: [proxy-client-tls]
   - id: rds-137
-    q: "Does Aurora MySQL max_connect_errors set the concurrent connection limit?"
-    a: "No. It concerns successive interrupted requests from a client host and has no effect when skip_name_resolve is 1."
-    facts: [mysql-connect-errors]
+    q: "An application repeatedly opens short-lived connections and exhausts its Amazon RDS connection budget. What should the operator configure?"
+    a: "Point the application at RDS Proxy so it can share and reuse database connections."
+    facts: ["pooling", "client-endpoint"]
   - id: rds-149
     q: "Does RDS Proxy guarantee an Aurora Multi-AZ failover time reduction of at least 66 percent?"
     a: "No. AWS describes a reduction of up to 66 percent, not a minimum."

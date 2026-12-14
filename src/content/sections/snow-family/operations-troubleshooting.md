@@ -18,9 +18,9 @@ cards:
     a: "Import the data into S3, then configure an S3 Lifecycle transition to an archive class."
     facts: [edge-import, lifecycle-archive]
   - id: snow-family-010
-    q: "Can a new AWS customer order a Snowball Edge device?"
-    a: "No. AWS Snowball Edge is unavailable to new customers."
-    facts: [new-customers]
+    q: "An existing AWS Snowball Edge customer has returned an import device. What must happen before S3 Lifecycle can archive the imported data?"
+    a: "AWS must import the device data into Amazon S3. S3 Lifecycle can then transition the objects to an archive storage class."
+    facts: ["edge-import", "lifecycle-archive"]
 ---
 AWS Snowball Edge supports physical data transfer for existing customers.
 

@@ -45,14 +45,8 @@ facts:
   - id: predictive-equal-capacity
     text: "Predictive scaling assumes instances have equal capacity, so forecasts can be inaccurate when a group uses unequal instance sizes."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-policy-overview.html#predictive-scaling-considerations
-  - id: launch-suspended
-    text: "Suspending Launch prevents scale-out launches and stops AZRebalance from rebalancing."
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/understand-how-suspending-processes-affects-other-processes.html
   - id: rebalance-suspended
     text: "Suspending AZRebalance does not stop other scaling processes."
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/understand-how-suspending-processes-affects-other-processes.html
-  - id: terminate-suspended
-    text: "With Terminate suspended, AZRebalance can launch without removing old instances, leaving the group above its maximum until Terminate resumes."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/understand-how-suspending-processes-affects-other-processes.html
   - id: queue-step-alarm
     text: "A CloudWatch alarm on an SQS queue metric can invoke a step scaling policy for an EC2 Auto Scaling group."
@@ -116,15 +110,6 @@ cards:
     q: "Why can EC2 Auto Scaling predictive scaling forecast inaccurately for mixed instance sizes?"
     a: "It assumes the group instances have equal capacity."
     facts: [predictive-equal-capacity]
-  - id: ec2-auto-scaling-099
-    q: "An EC2 Auto Scaling group has Launch suspended but AZRebalance active. Can it launch instances for scale-out?"
-    a: "No. Launch suspension blocks scale-out and stops rebalancing."
-    facts: [launch-suspended]
-  - id: ec2-auto-scaling-100
-    q: "An EC2 Auto Scaling group suspends Terminate while AZRebalance remains active. What can happen?"
-    a: "Rebalancing can launch instances without removing old ones, leaving capacity above the maximum until Terminate resumes."
-    facts: [terminate-suspended]
-
   - id: ec2-auto-scaling-105
     q: "How can an SQS queue metric trigger EC2 Auto Scaling step scaling?"
     a: "Configure a CloudWatch alarm on the queue metric and attach the step scaling policy as its action."
@@ -151,9 +136,6 @@ Scaling policies change the desired capacity of an EC2 Auto Scaling group as dem
 ### Exam cues
 
 - If the question says scale workers using an SQS metric alarm, think a step scaling policy, because a CloudWatch alarm can invoke it.
-
-- If the question says a suspended Launch process blocks scale-out, think resume Launch, because AZRebalance cannot rebalance without it.
-- If the question says rebalancing leaves extra instances when Terminate is suspended, think resume Terminate, because rebalancing can launch without removing old instances.
 
 - If the question says predictive scaling uses mixed instance sizes, think forecast accuracy, because the policy assumes equal instance capacity.
 - If the question says keep average CPU near a target, think target tracking, because it adjusts capacity and manages the alarms.

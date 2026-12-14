@@ -66,24 +66,12 @@ facts:
   - id: dynamic-resizing
     text: "On supported versions, an Aurora cluster volume shrinks automatically when data is removed, such as by dropping or truncating a table, which lowers storage charges."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html
-  - id: backtrack-postgres
-    text: "Aurora PostgreSQL does not offer Backtrack."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Managing.Backtrack.html
   - id: restore-endpoint
     text: "Point-in-time recovery creates a new Aurora DB cluster."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-pitr.html
   - id: cluster-endpoint
     text: "Each Aurora DB cluster has its own cluster endpoint, which connects to the cluster's current primary DB instance."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Cluster.html
-  - id: replica-lag-max
-    text: "AuroraReplicaLagMaximum reports the largest lag between the primary instance and any instance in the Aurora cluster."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html
-  - id: replica-lag-instance
-    text: "AuroraReplicaLag measures replication time for an individual reader from the writer in a single-Region Aurora cluster."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html
-  - id: binlog-lag
-    text: "AuroraBinlogReplicaLag measures how far an Aurora MySQL binary log replica cluster trails its replication source."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html
   - id: insert-latency
     text: "InsertLatency measures the average duration of insert operations in Aurora MySQL."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html
@@ -153,14 +141,6 @@ cards:
     q: "A team drops large tables in an Amazon Aurora cluster. Does it keep paying for the storage those tables used?"
     a: "No, on supported versions. Aurora shrinks the cluster volume automatically when data is removed, lowering storage charges."
     facts: [dynamic-resizing]
-  - id: aurora-061
-    q: "Can an Aurora PostgreSQL cluster use Backtrack to rewind data?"
-    a: "No. Aurora PostgreSQL does not support Backtrack."
-    facts: [backtrack-postgres]
-  - id: aurora-062
-    q: "Which Aurora metrics distinguish the slowest cluster reader, one reader, and a MySQL binary log replica cluster?"
-    a: "Use AuroraReplicaLagMaximum for the maximum, AuroraReplicaLag for an individual reader, and AuroraBinlogReplicaLag for the binary log replica cluster."
-    facts: [replica-lag-max, replica-lag-instance, binlog-lag]
 diagrams:
   - id: aurora-shared-storage
     title: Instances share storage while endpoints select connections
@@ -247,8 +227,7 @@ An Aurora cluster separates database instances from a shared storage volume. The
 
 ### Exam cues
 
-- If the question says rewind Aurora PostgreSQL, think restore to a new cluster, because Backtrack is unavailable for that engine. Connect to the restored cluster endpoint.
-- If the question says compare replica delay, think AuroraReplicaLagMaximum for the largest cluster lag and AuroraReplicaLag for an individual reader. AuroraBinlogReplicaLag tracks a MySQL binary log replica cluster; InsertLatency measures average insert duration.
+- If the question says measure Aurora MySQL insert duration, think `InsertLatency`, because it measures the average duration of insert operations.
 - If the question says durable storage but only one database instance, think add a reader in another zone, because storage copies alone are not spare compute.
 - If the question says automatically adjust reader count, think Aurora Auto Scaling, because it uses target tracking within configured limits.
 - If the question says a single read session overloads one reader, think connection balancing, because the reader endpoint does not balance each query.

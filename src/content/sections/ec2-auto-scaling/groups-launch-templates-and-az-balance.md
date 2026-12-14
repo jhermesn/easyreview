@@ -52,12 +52,6 @@ facts:
   - id: instance-source
     text: "An existing EC2 instance can provide settings for a launch template used to create an Auto Scaling group."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-from-instance.html
-  - id: terminate-no-decrement
-    text: "The EC2 Auto Scaling terminate-instance-in-auto-scaling-group CLI requires a decrement choice; the no-decrement option preserves desired capacity and causes a replacement launch."
-    source: https://docs.aws.amazon.com/cli/latest/reference/autoscaling/terminate-instance-in-auto-scaling-group.html
-  - id: terminate-request
-    text: "An EC2 Auto Scaling termination call requests termination; the instance does not terminate immediately."
-    source: https://docs.aws.amazon.com/cli/latest/reference/autoscaling/terminate-instance-in-auto-scaling-group.html
 diagrams:
   - id: asg-alb-zones
     title: Load balancing across an Auto Scaling group
@@ -147,10 +141,6 @@ cards:
     q: "How can an EC2 Auto Scaling launch template use a new AMI without creating a new template version?"
     a: "Reference a Systems Manager parameter for the AMI ID and update the parameter."
     facts: [parameter-ami]
-  - id: ec2-auto-scaling-101
-    q: "A team terminates an instance with EC2 Auto Scaling and keeps desired capacity unchanged. What happens?"
-    a: "The group launches a replacement. The termination request does not terminate the instance immediately."
-    facts: [terminate-no-decrement, terminate-request]
 ---
 An Auto Scaling group uses a launch template as its versioned recipe for new EC2 instances, including the machine image, instance type, and security groups. A machine image supplies the software to boot the instance, while security groups control incoming and outgoing network traffic.
 
@@ -165,7 +155,6 @@ An Auto Scaling group uses a launch template as its versioned recipe for new EC2
 
 ### Exam cues
 
-- If the question says terminate an Auto Scaling instance but keep desired capacity, think no decrement, because the group launches a replacement.
 - If the question says create a group from an existing EC2 configuration, think a launch template based on the instance, because it supplies launch settings.
 
 - If the question says update an Auto Scaling group AMI without changing its launch template, think a Systems Manager parameter, because the template can resolve the current parameter value.

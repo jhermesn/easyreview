@@ -21,9 +21,6 @@ facts:
   - id: tag-prefixes
     text: "AWS-generated cost allocation tags carry the reserved aws: prefix, such as aws:createdBy, while user-defined tags appear with the user: prefix in the cost allocation report."
     source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/custom-tags.html#custom-tags
-  - id: activation-delay
-    text: "Once user-defined tags have been applied, their keys may need up to 24 hours before they are available to activate as cost allocation tags. Activation can take up to another 24 hours."
-    source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html
   - id: backfill
     text: "The management account can request a backfill that applies the current activation status of cost allocation tags to up to twelve past months."
     source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-backfill.html#cost-allocation-backfill
@@ -39,9 +36,6 @@ facts:
   - id: tag-editor-search
     text: "Tag Editor can find taggable resources, including untagged resources, in selected Regions and add tags."
     source: https://docs.aws.amazon.com/tag-editor/latest/userguide/find-resources-to-tag.html
-  - id: management-activation
-    text: "The Organizations management account activates cost allocation tags for the organization."
-    source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html
 cards:
   - id: billing-and-cost-management-016
     q: A company wants to see AWS costs per department. What should it do?
@@ -64,14 +58,6 @@ cards:
     q: "How do cost allocation tags help a company understand its AWS spending?"
     a: "They organize resource costs in a cost allocation report so the company can categorize and track them."
     facts: [report]
-  - id: billing-and-cost-management-061
-    q: "A team has just applied user-defined resource tags, but their keys are missing from the cost allocation activation list. What should it allow for?"
-    a: "Allow up to 24 hours for the keys to become available for activation. Activation can take up to another 24 hours."
-    facts: [activation-delay]
-  - id: billing-and-cost-management-062
-    q: "An organization needs to activate cost allocation tags for member accounts. Which account should perform the activation?"
-    a: "The AWS Organizations management account activates cost allocation tags for the organization."
-    facts: [management-activation]
 ---
 Cost allocation tags split the AWS bill by business dimension, such as team, project or environment. A tag is a key and value on a resource; activating it makes billing tools use it.
 

@@ -129,9 +129,12 @@ diagrams:
       - Deleting the current marker by its version ID exposes the preceding version.
 cards:
   - id: s3-298
-    q: Does the Amazon S3 expected bucket owner parameter recover a deleted object?
-    a: No. It checks the bucket owner account ID before processing the request.
-    facts: [expected-bucket-owner]
+    q: An Amazon S3 object was deleted without a version ID in a versioning-enabled bucket. How should an operator
+      expose the preceding version?
+    a: Permanently delete the current delete marker by its version ID. This exposes the preceding object version.
+    facts:
+    - delete-marker
+    - recover-marker
   - id: s3-293
     q: Can an Amazon S3 Object Lock protected version prevent a new version or delete marker for the same key?
     a: No. Object Lock protects the selected version; new versions and delete markers can still be created.

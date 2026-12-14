@@ -52,9 +52,6 @@ facts:
   - id: flow-needs-traffic
     text: "A new VPC flow log does not show flow data until the monitored interface, subnet or VPC has active traffic."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
-  - id: nlb-interface-flow
-    text: "Network Load Balancer flow logs show frontend and backend connections; without client IP preservation, the target sees the load balancer private IP as the source."
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-monitoring.html
 cards:
   - id: vpc-021
     q: A team wants to inspect HTTP request bodies from historical VPC Flow Logs. Can it do that?
@@ -108,10 +105,6 @@ cards:
     q: "Why might a new Amazon VPC flow log have no flow data for an idle subnet?"
     a: "There must be active traffic on the monitored resource before flow data appears."
     facts: [flow-needs-traffic]
-  - id: vpc-180
-    q: "Why can the source in an Amazon VPC flow log at a Network Load Balancer target differ from the client address?"
-    a: "Without client IP preservation the target sees the load balancer private IP. The load balancer interface logs the frontend connection."
-    facts: [nlb-interface-flow]
 revised:
   - date: 2026-12-10
     note: "Added delivery-role requirements and clarified custom DNS, router-address, and mirrored-traffic logging."
@@ -141,7 +134,6 @@ Flow Logs exclude traffic to the reserved default VPC router address and to the 
 
 ### Exam cues
 
-- If the question says a target flow log shows the Network Load Balancer as source, think client IP preservation is disabled, because the backend connection uses the load balancer private IP.
 - If the question says a new flow log is empty for an idle subnet, think generate traffic, because flow data needs active traffic on the monitored resource.
 - If the question says diagnose accepted versus rejected network connections, think Flow Logs, because they record flow metadata and actions.
 - If the question says read an HTTP body, think packet contents are unavailable in Flow Logs, because records contain metadata only.

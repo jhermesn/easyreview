@@ -96,12 +96,6 @@ facts:
   - id: config-expiration-check
     text: "The AWS Config managed rule acm-certificate-expiration-check flags certificates that expire within a set number of days, 14 by default."
     source: https://docs.aws.amazon.com/config/latest/developerguide/acm-certificate-expiration-check.html#acm-certificate-expiration-check
-  - id: ses-smime
-    text: "Amazon SES can sign email with an S/MIME certificate imported into ACM."
-    source: https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-smime.html
-  - id: ses-smime-setup
-    text: "For SES S/MIME signing, associate a suitable imported ACM certificate with the verified email identity for the matching From address, enable signing on a configuration set, send using that configuration set, and ensure the certificate association is ACTIVE."
-    source: https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-smime.html
   - id: amazon-owned-domains
     text: "ACM does not issue requested certificates for Amazon-owned domain names."
     source: https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-cert-requests.html
@@ -221,10 +215,6 @@ cards:
     q: "Third-party certificates imported into ACM must trigger an alert 30 days before they expire. What fits with the least effort?"
     a: "The AWS Config managed rule acm-certificate-expiration-check with daysToExpiration set to 30, sending noncompliance to SNS. ACM never renews imported certificates, so they need this watch. A CloudWatch alarm on DaysToExpiry also works."
     facts: [imported-no-renewal, config-expiration-check, days-to-expiry]
-  - id: acm-027
-    q: "How can Amazon SES use an imported ACM certificate for email signing?"
-    a: "Attach the suitable imported ACM S/MIME certificate to the verified SES email identity for the matching From address, enable S/MIME signing on a configuration set, and send using that configuration set. The certificate association must be ACTIVE."
-    facts: [ses-smime, ses-smime-setup]
   - id: acm-028
     q: "Can ACM issue a requested certificate for an Amazon-owned domain?"
     a: "No. Request certificates for domains you control."
@@ -260,7 +250,6 @@ ACM issues and manages certificates for TLS, the protocol that authenticates ser
 ### Exam cues
 
 - If the question says request a certificate for an Amazon-owned domain, think request failure, because ACM does not issue certificates for those names.
-- If the question says SES must sign email using a certificate, think an imported S/MIME certificate in ACM, because SES can attach it to an email identity.
 - If the question says public browsers and internal clients need different trust, think public ACM certificates and private CA certificates, because private trust must be installed in client trust stores.
 - If the question says renew without repeated email approval, think DNS validation, because public CNAME records provide reusable domain-control proof.
 - If the question says a certificate is unavailable to an endpoint, think its Region, because ALB and Regional APIs need local certificates while CloudFront and edge-optimized API domains use `us-east-1`.

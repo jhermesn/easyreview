@@ -33,26 +33,27 @@ facts:
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-cli.html#cloudtrail-log-file-validation-cli
 cards:
   - id: cloudtrail-047
-    q: A CloudTrail trail cannot deliver logs because its S3 bucket policy is incorrect. What happens while delivery remains misconfigured?
-    a: CloudTrail retries S3 delivery for 30 days, and attempted deliveries are subject to standard CloudTrail charges. Repair the bucket policy.
+    q: An AWS CloudTrail trail cannot deliver to a misconfigured S3 destination. What should the team account
+      for while it repairs delivery?
+    a: CloudTrail retries delivery, and attempted deliveries can incur standard CloudTrail charges. Restore a
+      working S3 destination to resume delivery.
     facts:
-      - s3-redelivery
-      - delivery-errors
+    - s3-redelivery
   - id: cloudtrail-052
-    q: "An organization trail already logs management events, and each account also creates its own trail for them. What does that cost?"
-    a: "The extra trails deliver additional copies of management events, which are charged; only one copy is free. S3 storage is billed too."
+    q: An AWS CloudTrail design adds trails that duplicate management events already delivered to S3. What cost
+      tradeoff should the team consider?
+    a: Additional management-event copies incur charges. One ongoing copy delivered to S3 is free, and S3 storage
+      is billed separately.
     trap: true
-    facts: [free-copy]
-  - id: cloudtrail-015
-    q: How can auditors detect whether CloudTrail files changed after delivery?
-    a: Enable log file integrity validation, retain hourly signed digests, then run validate-logs. Log
-      hashes use SHA-256 and digest signatures use SHA-256 with RSA.
     facts:
-      - integrity-purpose
-      - hash-algorithm
-      - digest-delivery
-      - digest-signature
-      - cli-validation
+    - free-copy
+  - id: cloudtrail-015
+    q: Auditors need to detect modification or deletion of AWS CloudTrail log files after delivery. Which trail
+      capability should the design include?
+    a: Enable CloudTrail log file integrity validation. It detects modification or deletion of delivered log
+      files.
+    facts:
+    - integrity-purpose
 ---
 CloudTrail trail delivery has costs and failure behavior to consider. Log file integrity validation also helps auditors detect changes or deletion after delivery.
 

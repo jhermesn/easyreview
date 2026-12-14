@@ -11,8 +11,8 @@ facts:
     source: https://docs.aws.amazon.com/config/latest/developerguide/ec2-volume-inuse-check.html
 cards:
   - id: config-073
-    q: "Which intervals can a periodic AWS Config custom rule use?"
-    a: "Every 1, 3, 6, 12 or 24 hours."
+    q: "An AWS Config custom rule must reevaluate compliance daily. How should the operator schedule it?"
+    a: "Configure a periodic custom rule with a 24-hour evaluation interval."
     facts: [periodic-frequencies]
   - id: config-080
     q: "An AWS Config ec2-volume-inuse-check result briefly becomes NON_COMPLIANT after an EC2 instance terminates. What can explain it?"

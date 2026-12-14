@@ -18,9 +18,11 @@ cards:
     a: "No. Sequence numbers are specific to a shard."
     facts: [shard-sequence]
   - id: kinesis-data-streams-032
-    q: "How can a Kinesis Data Streams producer guarantee increasing sequence numbers for one partition key?"
-    a: "Write serially and pass the previous sequence number in SequenceNumberForOrdering."
-    facts: [strict-order, putrecord-result]
+    q: An operator compares Amazon Kinesis Data Streams sequence numbers from different shards to reconstruct
+      record order. Is this a valid approach?
+    a: No. Compare sequence numbers only within a shard; they do not establish order across shards.
+    facts:
+    - shard-sequence
 ---
 Amazon Kinesis Data Streams accepts records through PutRecord. Each call writes one record and returns its assigned shard ID and sequence number.
 

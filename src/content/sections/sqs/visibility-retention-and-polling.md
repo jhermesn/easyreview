@@ -48,12 +48,6 @@ facts:
   - id: queue-action-arns
     text: "SQS policies can scope SendMessage, ReceiveMessage and DeleteMessage permissions to selected queue ARNs."
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-api-permissions-reference.html
-  - id: queue-available
-    text: "GetQueueAttributes returns ApproximateNumberOfMessages as an estimate of messages available for retrieval."
-    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html#API_GetQueueAttributes_RequestParameters
-  - id: queue-delayed-inflight
-    text: "GetQueueAttributes reports delayed messages with ApproximateNumberOfMessagesDelayed and in-flight messages with ApproximateNumberOfMessagesNotVisible."
-    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html#API_GetQueueAttributes_RequestParameters
   - id: queue-arn-attribute
     text: "GetQueueAttributes can return QueueArn to identify the queue."
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html#API_GetQueueAttributes_RequestParameters
@@ -146,10 +140,6 @@ cards:
     trap: true
     facts:
       - visibility-ceiling
-  - id: sqs-031
-    q: "Which SQS queue attributes distinguish available, delayed and in-flight messages?"
-    a: "Use ApproximateNumberOfMessages, ApproximateNumberOfMessagesDelayed and ApproximateNumberOfMessagesNotVisible, respectively."
-    facts: [queue-available, queue-delayed-inflight]
   - id: sqs-032
     q: "How can an IAM policy restrict SQS message operations to a particular queue?"
     a: "Specify the required message actions and the queue ARN as the resource."
@@ -174,7 +164,6 @@ SQS separates when a message becomes available, how long a consumer can process 
 
 ### Exam cues
 
-- If the question says count available, delayed or in-flight SQS messages, think GetQueueAttributes, because it returns separate approximate counts.
 - If the question says restrict SQS message operations to one queue, think action permissions scoped to its queue ARN, because each action supports a queue resource.
 
 - If the question says two workers repeat work while one is still processing, think visibility timeout and safe duplicate handling, because the processing window may have expired.

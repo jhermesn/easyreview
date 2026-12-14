@@ -81,12 +81,6 @@ facts:
   - id: direct-custom-metrics
     text: "Applications can send custom measurements to CloudWatch through PutMetricData without using the CloudWatch agent."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#publishingDataPoints
-  - id: agent-multiple-configs
-    text: "A CloudWatch agent can use multiple configuration files together when each has a different file name."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/create-cloudwatch-agent-configuration-file.html#CloudWatch-Agent-multiple-config-files
-  - id: agent-config-name-collision
-    text: "Appending an agent configuration file with an active file name replaces that file, even when the paths differ."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/create-cloudwatch-agent-configuration-file.html#CloudWatch-Agent-multiple-config-files
   - id: agent-ami
     text: "An AMI can include the CloudWatch agent so instances launched from it already have the agent installed."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-application-telemetry.html#omni-send-application-telemetry-amazon-ec2-install-the-agent-and-enable-otlp
@@ -174,10 +168,6 @@ cards:
     a: "No. It can publish custom metrics through PutMetricData. The CloudWatch agent is another way to collect guest measurements."
     trap: true
     facts: [direct-custom-metrics, guest-metrics]
-  - id: cloudwatch-164
-    q: "A CloudWatch agent must collect settings from two configuration files. What naming rule prevents replacement?"
-    a: "Give each file a different name. Appending a file with the same name replaces the active file even if its path differs."
-    facts: [agent-multiple-configs, agent-config-name-collision]
   - id: cloudwatch-173
     q: "How can a team make the CloudWatch agent available on EC2 instances as soon as they launch?"
     a: "Include the agent in the AMI used to launch the instances."
@@ -197,7 +187,6 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 ### Exam cues
 
 - If the question says launch instances with the CloudWatch agent already installed, think a custom AMI containing the agent, because each new instance starts with that software.
-- If the question says combine CloudWatch agent configuration files, think distinct file names, because appending a matching name replaces the active file.
 - If the question says monitor one application process, think procstat, because it collects process measurements using a PID file, process name, or command line to select the workload.
 - If the question says the agent runs but logs are missing, think destination settings as well as permissions and connectivity, because the configured Region or log group may differ from the console view.
 - If the question says the CloudWatch agent cannot send data, think endpoint connectivity as well as IAM permissions, because publishing needs HTTPS access through a route such as an internet gateway, NAT gateway, interface VPC endpoint, or proxy.

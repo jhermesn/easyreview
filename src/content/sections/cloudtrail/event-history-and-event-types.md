@@ -57,9 +57,6 @@ facts:
   - id: iam-api-calls
     text: "CloudTrail records IAM API calls for auditing."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html
-  - id: source-identity
-    text: "When configured, source identity in CloudTrail role session events identifies the original user, including a federated user."
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-user-identity.html#STS-API-source-identity
 cards:
   - id: cloudtrail-001
     q: A security group was changed outside a CloudFormation deployment yesterday. How can investigators
@@ -114,10 +111,6 @@ cards:
     q: "How can AWS CloudTrail help audit IAM API calls?"
     a: "Inspect CloudTrail events for the IAM API activity."
     facts: [iam-api-calls]
-  - id: cloudtrail-076
-    q: "How can AWS CloudTrail identify a federated user who made a request through an assumed role?"
-    a: "Check the sourceIdentity in the role session event when source identity has been configured."
-    facts: [source-identity]
 ---
 CloudTrail records supported activity in an AWS account so investigators can identify an action and its caller. An API is the interface a tool uses to ask a service to perform an action. CloudTrail events include API calls and some actions such as console sign-ins.
 
@@ -137,7 +130,6 @@ CloudTrail records supported activity in an AWS account so investigators can ide
 
 ### Exam cues
 
-- If the question says trace an assumed-role request to a federated user, think source identity, because CloudTrail records it when configured.
 - If the question says audit IAM API activity, think CloudTrail, because it records IAM API calls.
 - If the question says audit KMS Decrypt calls, think CloudTrail management events, because KMS operations are recorded subject to event selection.
 - If the question says a security group changed outside a deployment, think CloudTrail management events, because the event identifies the caller and action.

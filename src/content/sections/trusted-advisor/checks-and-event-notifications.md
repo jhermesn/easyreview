@@ -124,14 +124,6 @@ cards:
     q: Trusted Advisor flags public S3 access and open inbound ports. What changes fit?
     a: Restrict bucket permissions, enable Block Public Access, and narrow inbound source addresses.
     facts: [security-bucket-access, security-restrict-ports]
-  - id: trusted-advisor-026
-    q: "An AWS Trusted Advisor service limit check turns yellow. What operational response does that status call for?"
-    a: "Investigate the quota usage. Yellow means investigation is recommended."
-    facts: [check-severity]
-  - id: trusted-advisor-027
-    q: "A team wants an automated notification when an AWS Trusted Advisor check changes status. Which notification path should it configure?"
-    a: "Create an EventBridge rule in US East (N. Virginia) matching Trusted Advisor check status changes and target SNS. Event delivery is best effort."
-    facts: [eventbridge, event-region]
 diagrams:
   - id: trusted-advisor-events
     title: Check status notification

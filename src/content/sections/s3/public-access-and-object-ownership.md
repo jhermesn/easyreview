@@ -83,14 +83,7 @@ facts:
   - id: acl-bucket-write
     text: "S3 bucket ACL WRITE permits object creation; overwriting or deleting existing objects also depends on bucket or object ownership."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#permissions
-  - id: website-bucket-name
-    text: An S3 website bucket name must match the DNS record used to route traffic to it.
-    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-s3-bucket-website-hosting.html
 cards:
-  - id: s3-299
-    q: "What naming requirement must an S3 website bucket meet for a Route 53 alias record?"
-    a: The bucket name must exactly match the DNS record name.
-    facts: [website-bucket-name]
   - id: s3-017
     q: How can an S3 administrator block public access even when bucket-level permissions grant it?
     a: Enable Block Public Access at the account level, or enforce it through an organization policy.
@@ -182,7 +175,6 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 
 ### Exam cues
 
-- If the question says a Route 53 alias cannot target an S3 website bucket, think bucket name, because it must match the DNS record.
 
 
 - If the question says add server-side logic to an S3 static website, think a separate compute service, because S3 does not run server-side scripts.

@@ -9,32 +9,65 @@ facts:
   - id: getresources-untagged
     text: "The Resource Groups Tagging API GetResources operation excludes resources that have never been tagged."
     source: https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/API_GetResources.html
+  - id: remove-import
+    text: "A recipient can remove an imported Service Catalog portfolio but cannot delete it."
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/portfoliomgmt-create.html
+  - id: autotag-identifiers
+    text: "Service Catalog AutoTags include the ARNs of the provisioning principal, portfolio, product and provisioned product on supported resources."
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/autotags.html
+  - id: tagoption-template
+    text: A Service Catalog TagOption is a managed key and value template for an AWS tag.
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html
+  - id: tagoption-launch
+    text: Service Catalog combines portfolio and product TagOptions when a product is launched.
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html
 cards:
   - id: service-catalog-040
     q: "How can AWS Config remediate missing tags detected by its required-tags rule?"
     a: "Configure a custom Systems Manager Automation runbook for remediation."
     facts: [required-tags-remediation]
   - id: service-catalog-042
-    q: "Can Resource Groups Tagging API GetResources find resources that have never had tags?"
-    a: "No. GetResources excludes resources that have never been tagged."
+    q: "An operator investigating missing tags for AWS Service Catalog resources uses Resource Groups Tagging API GetResources, but never-tagged resources are absent. Should this result be used as the complete untagged-resource inventory?"
+    a: "No. Account for the missing resources in the investigation: GetResources excludes resources that have never been tagged."
     facts: [getresources-untagged]
+  - id: service-catalog-046
+    q: How can AWS Service Catalog offer predefined tag choices when a user launches a product?
+    a: Associate TagOptions with the product or portfolio. Service Catalog applies them during provisioning.
+    facts: [tagoption-template, tagoption-launch]
+  - id: service-catalog-039
+    q: "A recipient account no longer needs an imported AWS Service Catalog portfolio. What action can its operator take locally?"
+    a: "Remove the imported portfolio from the recipient account. The recipient cannot delete the portfolio."
+    facts: ["remove-import"]
+  - id: service-catalog-041
+    q: "An operator needs tags that identify the AWS Service Catalog provisioning source of supported resources. Which feature should the operator use?"
+    a: "Use Service Catalog AutoTags. They attach identifiers linking supported resources to their provisioning source."
+    facts: ["autotag-identifiers"]
 ---
-Tag troubleshooting involves both remediation and discovery. AWS Config can remediate tag errors, while Resource Groups Tagging API has a limit on which untagged resources it returns.
+AWS Service Catalog operations include tag troubleshooting and portfolio cleanup. AWS Config can remediate tag errors, while Resource Groups Tagging API has a limit on which untagged resources it returns. TagOptions supply predefined tag choices, and AutoTags identify provisioning sources.
 
 ### How it works
 
 1. Use the AWS Config required-tags rule to detect tag errors.
 2. Configure a custom Systems Manager Automation runbook for remediation.
 3. When using GetResources, account for its exclusion of resources that have never been tagged.
+4. Associate TagOptions, managed key and value templates for tags, with a product or portfolio. Service Catalog combines both sets when the product launches.
+5. Use AutoTags on supported resources to identify the provisioning principal, portfolio, product and provisioned product by their ARNs.
+6. Remove an imported portfolio locally when the recipient no longer needs it. The recipient cannot delete it.
 
 ### Exam cues
 
 - If the question says remediate errors detected by required-tags, think a custom Automation runbook, because the Config rule can use it for remediation.
 - If the question says GetResources misses a resource that never had tags, think its discovery limit, because the operation excludes never-tagged resources.
 
+- If the question says offer predefined tags at Service Catalog launch, think TagOptions, because product and portfolio TagOptions are combined during launch.
+- If the question says identify the provisioning source of supported resources, think AutoTags, because they include the provisioning principal, portfolio, product and provisioned product ARNs.
+- If the question says a recipient no longer needs an imported portfolio, think remove it locally, because the recipient cannot delete it.
+
 ### Remember
 
 - required-tags can use a custom Systems Manager Automation runbook.
 - GetResources excludes resources that have never been tagged.
+- TagOptions are managed key and value templates combined at product launch.
+- A recipient can remove an imported portfolio but cannot delete it.
 
 > **Trap:** GetResources does not discover every resource without tags. Never-tagged resources are excluded.

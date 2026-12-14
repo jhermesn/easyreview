@@ -226,10 +226,6 @@ cards:
     q: "An IAM role has an Allow for an operation, but another applicable policy explicitly denies it. What should the operator investigate to restore access?"
     a: "Find and correct the applicable explicit Deny. Adding another Allow does not override it."
     facts: [explicit-deny]
-  - id: iam-176
-    q: "An IAM policy must allow access only during a scheduled maintenance window. Which condition should the operator configure?"
-    a: "Use date conditions with aws:CurrentTime to bound access to the window, such as DateGreaterThan and DateLessThan."
-    facts: [date-window]
 ---
 
 IAM policy evaluation decides whether a request has permission to perform an action on a resource. A principal is the identity making the request. Start with the request's action, resource and context, then find every policy that applies.

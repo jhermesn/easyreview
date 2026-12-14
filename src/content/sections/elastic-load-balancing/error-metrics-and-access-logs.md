@@ -63,10 +63,6 @@ facts:
     text: An ALB access log S3 bucket must be in the same Region as the load balancer.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html#access-log-create-bucket
 cards:
-  - id: elastic-load-balancing-103
-    q: "Application Load Balancer 5xx responses have increased. Which metrics should an operator compare to determine whether the load balancer or its targets generated them?"
-    a: "Compare HTTPCode_ELB_5XX_Count with HTTPCode_Target_5XX_Count using Sum. The first counts ALB-generated errors; the second counts target-generated errors."
-    facts: ["elb-errors", "target-errors", "sum"]
   - id: elastic-load-balancing-104
     q: Where must the S3 bucket for an Application Load Balancer's access logs be located?
     a: In the same AWS Region as the load balancer.

@@ -25,9 +25,9 @@ cards:
     a: "Match the successful createSnapshot event in EventBridge and invoke a Lambda function that copies the snapshot."
     facts: [snapshot-completion-event, snapshot-event-copy]
   - id: ebs-091
-    q: "Can an EBS snapshot be accessed through the Amazon S3 API?"
-    a: "No. EBS stores snapshots in S3 buckets that customers cannot access through the S3 API."
-    facts: [snapshot-s3]
+    q: "An age-based Amazon EBS Data Lifecycle Manager policy was in error when snapshots expired. After the policy resumes, how should an operator enforce retention for those snapshots?"
+    a: "Manually delete the snapshots that expired during the error. They remain retained after the policy resumes."
+    facts: ["dlm-error-age"]
 ---
 EBS snapshot operations can use completion events to start a copy to another Region. Retention also needs attention when an age-based Data Lifecycle Manager (DLM) policy enters an error state.
 

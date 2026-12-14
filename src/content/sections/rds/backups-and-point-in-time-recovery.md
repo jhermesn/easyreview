@@ -80,9 +80,6 @@ facts:
   - id: aurora-export-no-restore
     text: Aurora cannot restore exported snapshot data from S3 into a new DB cluster.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-export-snapshot.Considerations.html
-  - id: aurora-pitr-writer
-    text: "For an Aurora point-in-time restore, the console creates the writer; CLI and API restores require a separate primary DB instance."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-pitr.html
   - id: dms-ongoing
     text: "AWS DMS ongoing replication applies changes from a source database to a target database."
     source: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html
@@ -181,10 +178,6 @@ cards:
     a: No. Aurora exports snapshot data for analysis, but the exported data cannot restore a DB cluster.
     trap: true
     facts: [aurora-snapshot-export, aurora-export-no-restore]
-  - id: rds-134
-    q: "An Aurora point-in-time restore uses the CLI. How is its writer created?"
-    a: "Create the primary DB instance separately. The console creates it automatically."
-    facts: [aurora-pitr-writer]
   - id: rds-135
     q: "Does AWS DMS ongoing replication replace a historical RDS backup for point-in-time recovery?"
     a: "No. Ongoing replication applies source changes to the target; use a backup for historical recovery."
@@ -223,8 +216,6 @@ RDS backups provide earlier copies of a database for recovery after a data error
 - If the question says how can a team schedule Amazon RDS snapshots with AWS Backup, think configure periodic snapshots in an AWS Backup plan, because aWS Backup can schedule periodic RDS snapshot backups under a backup plan.
 
 - If the question says does AWS DMS ongoing replication replace a historical RDS backup for point-in-time recovery, think no. Ongoing replication applies source changes to the target; use a backup for historical recovery, because aWS DMS ongoing replication applies changes from a source database to a target database.
-
-- If the question says an Aurora point-in-time restore uses the CLI. How is its writer created, think create the primary DB instance separately. The console creates it automatically, because for an Aurora point-in-time restore, the console creates the writer; CLI and API restores require a separate primary DB instance.
 
 - If the question says restore an Aurora cluster, think a DB cluster snapshot, because exported snapshot data in S3 cannot restore a cluster.
 

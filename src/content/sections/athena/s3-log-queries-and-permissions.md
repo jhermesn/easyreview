@@ -170,9 +170,9 @@ diagrams:
       - Athena writes output to the configured customer-owned S3 result location.
 cards:
   - id: athena-027
-    q: How can an Amazon Redshift user query external data stored in Amazon S3 with SQL?
-    a: Use Redshift Spectrum external tables to query the S3 data.
-    facts: [redshift-spectrum]
+    q: "An operator needs SQL analysis of VPC flow logs stored in Amazon S3 without managing query servers. Which service should the operator use?"
+    a: "Use Amazon Athena to query the VPC flow log dataset in S3."
+    facts: ["sql", "logs"]
   - id: athena-001
     q: A team needs SQL analysis of CloudTrail trail logs stored in S3. How can it use Athena?
     a: Define an external table with the CloudTrail fields and the S3 log location, then run SQL

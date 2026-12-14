@@ -35,9 +35,9 @@ facts:
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html
 cards:
   - id: direct-connect-025
-    q: How can a company encrypt an eligible AWS Direct Connect link between its router and AWS?
-    a: Enable MACsec on a supported connection to encrypt the link.
-    facts: [macsec-link]
+    q: "An AWS Direct Connect dedicated connection is waiting for its cross connect. Which AWS-issued document should the operator give the network provider?"
+    a: "Give the provider the LOA-CFA (Letter of Authorization and Connecting Facility Assignment). The provider needs it to request the cross connect at the Direct Connect location."
+    facts: [loa-cross-connect]
   - id: direct-connect-026
     q: How can a company use IPsec over AWS Direct Connect without public IP addresses?
     a: Use a private IP Site-to-Site VPN over Direct Connect.

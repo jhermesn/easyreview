@@ -20,21 +20,21 @@ facts:
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html#UsingWithRDS.IAMDBAuth
 cards:
   - id: rds-056
-    q: "A legacy Oracle application needs OS-level customization of the database host and higher availability. Which managed option fits?"
-    a: "RDS Custom for Oracle with a Multi-AZ deployment. Regular RDS for Oracle gives no OS access, and EC2 leaves all failover work to the team. Note that AWS ends support for RDS Custom for Oracle on March 31, 2027."
-    facts: [custom-multiaz, custom-oracle-eos]
+    q: "An existing RDS Custom database needs a synchronous standby in another Availability Zone. Which availability option should the design use?"
+    a: "A Multi-AZ deployment. RDS Custom for Oracle and SQL Server support a synchronous standby in another AZ."
+    facts: ["custom-multiaz"]
   - id: rds-089
-    q: "A team is choosing a data layout for a transactional database on Amazon RDS that frequently accesses complete records. Which layout fits?"
-    a: "A row-based layout. Transactional access to whole records suits rows; large analytical scans of selected fields suit a columnar layout."
-    facts: [transactional-row-layout]
+    q: "A team is choosing between transactional and analytical database designs for an Amazon RDS application that reads and updates complete records. Which workload should the design prioritize?"
+    a: "Transactional processing of complete records. Analytical designs focus on scans of selected columns."
+    facts: ["transactional-row-layout"]
   - id: rds-114
-    q: "Which plugin authenticates an IAM-enabled RDS for MySQL database user?"
-    a: "AWSAuthenticationPlugin."
+    q: "An application needs IAM database authentication for its Amazon RDS for MySQL users. Can that engine support the design?"
+    a: "Yes. RDS for MySQL supports database users configured for IAM authentication."
     facts: [iam-mysql-plugin]
   - id: rds-122
-    q: "Can an Amazon RDS database still use standard authentication after IAM database authentication is enabled?"
-    a: "Yes. Users can keep signing in with passwords.\nOn PostgreSQL, a user granted `rds_iam` must use IAM: it takes precedence over that user's password."
-    facts: [iam-password]
+    q: "An Amazon RDS design requires standard database authentication for some users. Must enabling IAM database authentication remove that option for every user?"
+    a: "No. Standard database authentication can remain available alongside IAM database authentication."
+    facts: ["iam-password"]
 ---
 Amazon RDS design choices include availability for customized databases, data layout for access patterns, and authentication for database users. Each choice depends on the workload or engine.
 

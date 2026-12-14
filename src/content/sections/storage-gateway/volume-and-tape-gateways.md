@@ -46,9 +46,6 @@ facts:
   - id: gateway-vm-recovery
     text: "Storage Gateway does not support restoring a gateway VM from a hypervisor snapshot or an EC2 AMI."
     source: https://docs.aws.amazon.com/storagegateway/latest/vgw/best-practices.html
-  - id: filesystem-fsck
-    text: "For a corrupted gateway file system, fsck can check for errors and attempt a repair."
-    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/best-practices.html
   - id: gateway-tls
     text: "Storage Gateway encrypts data transferred between its appliance and AWS storage with TLS."
     source: https://docs.aws.amazon.com/storagegateway/latest/tgw/encryption.html
@@ -102,10 +99,6 @@ cards:
     q: "How should a failed Storage Gateway VM be replaced?"
     a: "Activate a new gateway and recover its data, rather than restoring a VM snapshot or AMI."
     facts: [gateway-vm-recovery]
-  - id: storage-gateway-024
-    q: "A Storage Gateway file system reports corruption. What recovery action should the operator attempt?"
-    a: "Check the file system for errors and attempt a repair."
-    facts: ["filesystem-fsck"]
   - id: storage-gateway-026
     q: "How is traffic between a Storage Gateway appliance and AWS storage protected?"
     a: "Storage Gateway encrypts it with TLS."
@@ -196,8 +189,6 @@ Volume Gateway gives existing servers block storage, which they access as disks.
 - If the question says select encryption for gateway data in S3, think SSE-S3 by default or SSE-KMS, because both are supported.
 
 - If the question says protect gateway traffic to AWS storage, think TLS, because Storage Gateway encrypts the transfer.
-
-- If the question says a gateway file system is corrupted, think fsck, because it can check for errors and attempt repair.
 
 - If the question says recover a failed gateway VM, think activate a new gateway, because hypervisor snapshots and AMIs do not restore a gateway VM.
 

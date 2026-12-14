@@ -173,10 +173,7 @@ A read replica is a database copy used to move read queries away from an RDS sou
 
 ### Exam cues
 
-- If the question says use DMS migration to determine the cost of RDS read scaling, think a separate cost comparison, because DMS migrates data between databases.
-
 - If the question says an RDS workload needs more compute and memory, think a larger suitable DB instance class, because the class determines those capacities.
-
 
 - If the question says reporting queries overload the source, think read replicas, because they move read work to separate database instances.
 - If the question says recover in another Region with a running database copy, think cross-Region read replica promotion, because the replica can become standalone. Account for recent writes that have not replicated.

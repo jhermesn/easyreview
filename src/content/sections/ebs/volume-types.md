@@ -113,9 +113,6 @@ facts:
   - id: windows-nvme
     text: "After enlarging an NVMe EBS volume on Windows without the AWS NVMe driver, reboot for Windows to see the new size."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html
-  - id: raid1-write
-    text: "AWS advises against RAID 1 with EBS because mirrored writes consume more EC2 to EBS bandwidth without improving write performance."
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html#raid-config
   - id: raid0-redundancy
     text: "RAID 0 stripes EBS volumes without mirroring their data."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html#raid-config
@@ -134,14 +131,7 @@ facts:
   - id: force-detach-risk
     text: "Force detachment is a last resort for a stuck EBS volume and requires a file system check and repair."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
-  - id: auto-enable-io
-    text: The EBS autoEnableIO attribute automatically restores I/O when a volume may have inconsistent data.
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/volumeIO.html
 cards:
-  - id: ebs-096
-    q: What happens when an impaired Amazon EBS volume has autoEnableIO enabled?
-    a: I/O is automatically restored even if the volume data may be inconsistent. Check consistency and replace the volume if needed.
-    facts: [auto-enable-io]
   - id: ebs-061
     q: What EBS volume type can suit a small, infrequently accessed dataset when performance is not a priority?
     a: Previous-generation Magnetic volumes. Cold HDD is another option for infrequently accessed sequential data.
@@ -222,10 +212,6 @@ cards:
     q: "An attached Amazon EBS volume needs a capacity change. Which feature lets the operator modify a supported volume without detaching it?"
     a: "Elastic Volumes supports modifying attached volumes without detaching them."
     facts: [elastic-attached]
-  - id: ebs-083
-    q: "An Amazon EBS workload uses more instance-to-volume bandwidth after enabling RAID 1, with no write performance gain. What explains this?"
-    a: "RAID 1 mirrors each write. The mirrored writes consume extra EC2-to-EBS bandwidth without improving write performance."
-    facts: [raid1-write]
   - id: ebs-085
     q: "Does detaching an EBS volume stop its storage charges?"
     a: "Detachment alone does not stop charges. A retained volume can still incur charges."
@@ -269,10 +255,7 @@ EKS Auto Mode manages block storage without installing that CSI controller. Its 
 
 ### Exam cues
 
-- If the question says an impaired EBS volume restores I/O automatically, think autoEnableIO, because it overrides the default behavior for potentially inconsistent data.
-
 - If the question says a stuck volume needs force detachment, think last resort and file system repair, because force detachment can damage data.
-- If the question says an impaired volume resumed I/O automatically, think Auto-Enabled I/O and check consistency, because the data may be inconsistent.
 - If the question says a resized volume has no extra usable space, think extend the partition and file system, because changing EBS capacity does not extend them inside the operating system.
 - If the question says separate operating system and durable data, think separate EBS volumes, because the data volume can persist after termination.
 - If the question says a detached volume still costs money, think retained storage charges, because detaching does not delete it.

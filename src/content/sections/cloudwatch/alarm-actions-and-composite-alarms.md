@@ -40,18 +40,6 @@ facts:
   - id: recovery-identity
     text: "Successful automatic EC2 instance recovery retains the instance ID and its public, private, and Elastic IP addresses."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-automatic-instance-recovery-key-concepts
-  - id: ec2-overall-status
-    text: "EC2 StatusCheckFailed indicates whether all instance status checks passed; individual status metrics identify the check."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html#status-check-metrics
-  - id: ec2-stop-start-host
-    text: "After a system status check failure, stopping and starting an EBS-backed EC2 instance usually moves it to another host."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html#system-status-checks
-  - id: ec2-reboot-host
-    text: "An EC2 reboot keeps the instance on the same host."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html#instance-reboot
-  - id: ec2-terminate-final
-    text: "A terminated EC2 instance cannot be recovered."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html#instance-termination
   - id: ec2-stop-root
     text: "EC2 stop and start applies to EBS-backed instances."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html#lifecycle-differences
@@ -104,14 +92,6 @@ cards:
     q: "An EC2 instance is recovered after a host failure using a CloudWatch recovery alarm. What happens to its instance ID and IP addresses?"
     a: "They are retained. Recovery preserves the instance ID and the public, private, and Elastic IP addresses."
     facts: [recovery-identity]
-  - id: cloudwatch-168
-    q: "A CloudWatch EC2 alarm reports StatusCheckFailed. How can an operator identify the failed check?"
-    a: "Inspect the individual status check metrics. StatusCheckFailed indicates whether all checks passed."
-    facts: [ec2-overall-status]
-  - id: cloudwatch-169
-    q: "An EBS-backed EC2 instance fails a system status check. How does stopping and starting compare with rebooting?"
-    a: "Stop and start usually moves it to another host. Reboot keeps it on the same host; termination cannot be reversed."
-    facts: [ec2-stop-start-host, ec2-reboot-host, ec2-terminate-final]
 ---
 CloudWatch alarm actions turn a detected condition into a notification or response. A composite alarm combines other alarms so related symptoms can produce a single notification.
 
@@ -131,7 +111,6 @@ CloudWatch alarm actions turn a detected condition into a notification or respon
 
 ### Exam cues
 
-- If the question says an EC2 system check fails, think stop and start for an EBS-backed instance, because it usually moves to another host; reboot stays on the same host.
 - If the question says several related alarms cause duplicate paging, think a composite condition, because it combines child states before notifying.
 - If the question says one combined alert and EC2 recovery, think separate composite and metric actions, because a composite cannot recover EC2.
 - If the question says the EC2 host has a system status failure, think recovery with `StatusCheckFailed_System`, because recovery addresses underlying host impairment.

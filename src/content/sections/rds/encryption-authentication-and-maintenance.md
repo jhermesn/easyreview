@@ -66,18 +66,12 @@ facts:
   - id: iam-connect-resource
     text: "An IAM policy authorizes RDS IAM database authentication with rds-db:connect on a resource ARN identifying the DB instance resource ID and database user name."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html
-  - id: rds-pg-force-ssl
-    text: "For RDS for PostgreSQL, setting rds.force_ssl to 1 in the DB parameter group requires TLS connections."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html
   - id: no-direct-encrypted-restore
     text: "RDS cannot restore an unencrypted backup or snapshot directly to an encrypted DB instance."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Limitations
   - id: no-disable-encryption
     text: "Encryption cannot be turned off on an existing encrypted RDS DB instance."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Limitations
-  - id: mandatory-optional-os
-    text: "RDS applies mandatory operating system updates after their apply date during a maintenance window; optional operating system updates require customer action."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
@@ -146,10 +140,6 @@ cards:
     q: "An application role must connect as a configured database user through Amazon RDS IAM database authentication. Which IAM permission and resource scope authorize that connection?"
     a: "Allow `rds-db:connect` on the database-user ARN containing the DB instance resource ID and that database user name."
     facts: [iam-connect-resource]
-  - id: rds-136
-    q: "How can a team require TLS for RDS for PostgreSQL connections?"
-    a: "Set rds.force_ssl to 1 in the DB parameter group."
-    facts: [rds-pg-force-ssl]
   - id: rds-138
     q: "Can Amazon RDS directly restore an unencrypted snapshot to an encrypted DB instance?"
     a: "No. Make an encrypted snapshot copy first, then restore it."
@@ -158,10 +148,6 @@ cards:
     q: "Can encryption be disabled on an existing encrypted Amazon RDS DB instance?"
     a: "No. The encrypted instance cannot be changed to unencrypted."
     facts: [no-disable-encryption]
-  - id: rds-140
-    q: "How do mandatory and optional RDS operating system updates differ?"
-    a: "RDS applies a mandatory update after its apply date during a maintenance window. Customers must apply optional updates."
-    facts: [mandatory-optional-os]
 ---
 RDS security includes encryption at rest and SSL/TLS encryption for connections. Maintenance behavior on Multi-AZ is another common exam topic.
 
@@ -181,13 +167,9 @@ For IAM database authentication, grant the application role `rds-db:connect` on 
 
 ### Exam cues
 
-- If the question says how do mandatory and optional RDS operating system updates differ, think rDS applies a mandatory update after its apply date during a maintenance window. Customers must apply optional updates, because rDS applies mandatory operating system updates after their apply date during a maintenance window; optional operating system updates require customer action.
-
 - If the question says can encryption be disabled on an existing encrypted Amazon RDS DB instance, think no. The encrypted instance cannot be changed to unencrypted, because encryption cannot be turned off on an existing encrypted RDS DB instance.
 
 - If the question says can Amazon RDS directly restore an unencrypted snapshot to an encrypted DB instance, think no. Make an encrypted snapshot copy first, then restore it, because rDS cannot restore an unencrypted backup or snapshot directly to an encrypted DB instance.
-
-- If the question says how can a team require TLS for RDS for PostgreSQL connections, think set rds.force_ssl to 1 in the DB parameter group, because for RDS for PostgreSQL, setting rds.force_ssl to 1 in the DB parameter group requires TLS connections.
 
 - If the question says authorize an application role to connect as an RDS database user through IAM authentication, think `rds-db:connect` on that database-user ARN, because the grant identifies both the DB instance and the user.
 - If the question says reduce downtime for an RDS MySQL major upgrade, think an upgraded read replica and a controlled promotion, because writes must stop at cutover.

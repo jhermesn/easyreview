@@ -124,10 +124,6 @@ cards:
     q: "An S3 client gets a 403 for a missing object in a general purpose bucket. Why might it not get 404?"
     a: "A missing object returns 403 when the caller lacks s3:ListBucket; with that permission it returns 404."
     facts: [missing-object-status]
-  - id: s3-290
-    q: "An application downloads entire large S3 objects but only needs part of each object. Which request should the operator use to reduce the data read?"
-    a: "Use a byte-range GET with the Range header to retrieve only the required part of the object."
-    facts: ["byte-range"]
 revised:
   - date: 2026-11-21
     note: Amazon S3 now supports at least 11,000 GET/HEAD requests per second per prefix, up from 5,500, and recommends a hash character at the start of key names to spread load.

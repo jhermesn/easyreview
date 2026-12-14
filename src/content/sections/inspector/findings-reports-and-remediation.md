@@ -33,9 +33,15 @@ cards:
     a: "An S3 bucket for the report and an AWS KMS key to encrypt it.\nThe export file format is CSV or JSON."
     facts: [findings-report-export]
   - id: inspector-016
-    q: "Which Amazon Inspector API can automation call to create a findings report?"
-    a: "CreateFindingsReport."
-    facts: [report-api]
+    q: An Amazon Inspector findings report cannot be exported to S3. What should an operator check about the
+      destination bucket and encryption key?
+    a: Check Region alignment and resource policies. The bucket must share the findings' Region, the KMS key
+      must share the bucket's Region, and both policies must allow Inspector to write and encrypt the report.
+    facts:
+    - findings-report-bucket-region
+    - findings-report-key-region
+    - findings-report-bucket-policy
+    - findings-report-key-policy
 ---
 Amazon Inspector findings describe affected resources, severity, and how to remediate a detected vulnerability. Export a findings report when a team needs a CSV or JSON file for review outside the console. The export goes to Amazon S3 and uses the AWS KMS key you select for encryption.
 
