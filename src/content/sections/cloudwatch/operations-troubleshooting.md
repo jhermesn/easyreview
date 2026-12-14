@@ -37,6 +37,9 @@ facts:
   - id: ec2-explicit-math
     text: "CloudWatch metric math can calculate an expression using selected individual EC2 metrics."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#adding-metrics-expression-console
+  - id: cpu-credit-balance
+    text: "Burstable EC2 instances publish CPUCreditUsage and CPUCreditBalance; the balance drains when the instance bursts and spends credits faster than it earns them."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-monitoring-cpu-credits.html
 cards:
   - id: cloudwatch-164
     q: "A CloudWatch agent must collect settings from two configuration files. What naming rule prevents replacement?"
@@ -58,6 +61,10 @@ cards:
     q: "A team needs a CloudWatch sum of individual EC2 metrics from instances using basic monitoring. What can it use?"
     a: "Use metric math on the selected individual metrics. EC2 automatic aggregate statistics exclude basic monitoring instances."
     facts: [ec2-detailed-aggregate, ec2-explicit-math, ec2-basic]
+  - id: cloudwatch-174
+    q: "A burstable Amazon EC2 instance slows down every afternoon after a busy morning. Which CloudWatch metric shows whether it ran out of CPU credits?"
+    a: "CPUCreditBalance. It drains when the instance spends credits faster than it earns them."
+    facts: [cpu-credit-balance]
 ---
 CloudWatch operational troubleshooting connects collection settings and metric behavior to the evidence needed for diagnosis and recovery.
 
@@ -75,6 +82,7 @@ CloudWatch operational troubleshooting connects collection settings and metric b
 - If the question says an EBS-backed instance has a system check failure, think stop and start, because it usually moves the instance to another host.
 - If the question says combine EC2 metrics from basic monitoring, think metric math on selected individual metrics, because automatic aggregate statistics exclude those instances.
 - If the question says percentile statistics are unavailable for a metric extracted from logs, think negative values, because metrics with negative values cannot provide percentile statistics.
+- If the question says a burstable instance slows after busy periods, think CPUCreditBalance, because it shows whether CPU credits ran out.
 
 ### Remember
 
