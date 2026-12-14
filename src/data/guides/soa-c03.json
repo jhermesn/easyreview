@@ -34,7 +34,8 @@
                 "cloudwatch/metric-streams",
                 "cloudtrail/log-delivery-and-encryption",
                 "cloudtrail/log-integrity-and-protection",
-                "s3/inventory-and-access-logging"
+                "s3/inventory-and-access-logging",
+                "cloudwatch/operations-troubleshooting"
               ]
             },
             {
@@ -44,7 +45,8 @@
               "sections": [
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/container-insights",
-                "reference-architectures/monitoring-and-automated-remediation"
+                "reference-architectures/monitoring-and-automated-remediation",
+                "cloudwatch/operations-troubleshooting"
               ]
             },
             {
@@ -57,7 +59,8 @@
                 "eventbridge/event-buses-and-patterns",
                 "eventbridge/target-retries-and-dead-letter-queues",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "cloudwatch/anomaly-detection"
+                "cloudwatch/anomaly-detection",
+                "cloudwatch/operations-troubleshooting"
               ]
             },
             {
@@ -82,7 +85,9 @@
                 "health/event-notifications-basics",
                 "managed-prometheus/alerting-rules-and-sns",
                 "reference-architectures/serverless-event-driven-application",
-                "health/account-events-and-affected-resources"
+                "health/account-events-and-affected-resources",
+                "cloudwatch/operations-troubleshooting",
+                "health/operations-troubleshooting"
               ]
             }
           ]
@@ -110,7 +115,8 @@
                 "kiro/operations-with-mcp",
                 "reference-architectures/monitoring-and-automated-remediation",
                 "ecs/task-troubleshooting",
-                "s3/operations-troubleshooting"
+                "s3/operations-troubleshooting",
+                "cloudwatch/operations-troubleshooting"
               ]
             },
             {
@@ -159,7 +165,9 @@
                 "ec2/purchasing-options",
                 "ec2/design-details-3",
                 "ec2/fleets-and-spot-requests",
-                "ec2/reserved-instance-flexibility-and-sharing"
+                "ec2/reserved-instance-flexibility-and-sharing",
+                "cloudwatch/operations-troubleshooting",
+                "billing-and-cost-management/operations-troubleshooting"
               ]
             },
             {
@@ -205,7 +213,8 @@
                 "ebs/multi-attach",
                 "efs/basics",
                 "fsx-for-windows/basics",
-                "storage-gateway/basics"
+                "storage-gateway/basics",
+                "efs/operations-troubleshooting"
               ]
             },
             {
@@ -218,7 +227,8 @@
                 "rds/proxy-connection-pooling",
                 "rds/read-replicas-and-regional-recovery",
                 "cloudwatch/alarm-evaluation-and-missing-data",
-                "rds/performance-recommendations"
+                "rds/performance-recommendations",
+                "rds/operations-troubleshooting"
               ]
             },
             {
@@ -239,7 +249,8 @@
                 "ec2/instance-store-lifecycle",
                 "ec2/hibernation-user-data-and-instance-connect",
                 "ebs/multi-attach",
-                "ebs/volume-types-basics"
+                "ebs/volume-types-basics",
+                "cloudwatch/operations-troubleshooting"
               ]
             }
           ]
@@ -272,7 +283,8 @@
                 "ec2-auto-scaling/lifecycle-hooks",
                 "ec2-auto-scaling/design-details",
                 "ec2-auto-scaling/warm-pools",
-                "ec2-auto-scaling/basics"
+                "ec2-auto-scaling/basics",
+                "ec2-auto-scaling/operations-troubleshooting"
               ]
             },
             {
@@ -302,7 +314,9 @@
                 "dynamodb/capacity-scaling-and-throttling",
                 "application-auto-scaling/scalable-targets-and-policies",
                 "rds/managed-vs-self-managed-databases",
-                "redshift/operations-troubleshooting"
+                "redshift/operations-troubleshooting",
+                "aurora/operations-troubleshooting",
+                "rds/operations-troubleshooting"
               ]
             }
           ]
@@ -351,7 +365,10 @@
                 "ec2/automatic-instance-recovery",
                 "ec2/design-details-4",
                 "elastic-load-balancing/operations-troubleshooting",
-                "opensearch/operations-troubleshooting"
+                "opensearch/operations-troubleshooting",
+                "ec2-auto-scaling/operations-troubleshooting",
+                "aurora/operations-troubleshooting",
+                "efs/operations-troubleshooting"
               ]
             }
           ]
@@ -376,7 +393,9 @@
                 "ebs/snapshots-and-cross-az-recovery",
                 "rds/design-details",
                 "ebs/operations-troubleshooting",
-                "snow-family/operations-troubleshooting"
+                "snow-family/operations-troubleshooting",
+                "storage-gateway/operations-troubleshooting",
+                "rds/operations-troubleshooting"
               ]
             },
             {
@@ -393,7 +412,8 @@
                 "disaster-recovery/recovery-strategy-selection",
                 "ebs/fast-snapshot-restore",
                 "reference-architectures/multi-region-warm-standby",
-                "reference-architectures/backup-and-cross-region-restore"
+                "reference-architectures/backup-and-cross-region-restore",
+                "rds/operations-troubleshooting"
               ]
             },
             {
@@ -486,7 +506,9 @@
                 "cdk/bootstrap-resources-and-roles",
                 "reference-architectures/container-microservices",
                 "ec2-auto-scaling/launch-failure-troubleshooting",
-                "elastic-beanstalk/operations-troubleshooting"
+                "elastic-beanstalk/operations-troubleshooting",
+                "iam/operations-troubleshooting",
+                "vpc/operations-troubleshooting"
               ]
             },
             {
@@ -575,7 +597,9 @@
                 "lambda/async-destinations-and-dead-letter-queues",
                 "lambda/basics",
                 "sqs/standard-and-fifo-queues",
-                "kinesis-data-streams/operations-troubleshooting"
+                "kinesis-data-streams/operations-troubleshooting",
+                "sqs/operations-troubleshooting",
+                "lambda/operations-troubleshooting"
               ]
             }
           ]
@@ -611,7 +635,8 @@
                 "s3/buckets-objects-and-durability",
                 "opensearch/operations-troubleshooting",
                 "cognito/operations-troubleshooting",
-                "directory-service/operations-troubleshooting"
+                "directory-service/operations-troubleshooting",
+                "iam/operations-troubleshooting"
               ]
             },
             {
@@ -622,7 +647,9 @@
                 "cloudtrail/event-history-and-event-types",
                 "iam/access-analyzer",
                 "iam/more-essentials",
-                "iam/policy-evaluation"
+                "iam/policy-evaluation",
+                "cloudtrail/operations-troubleshooting",
+                "iam/operations-troubleshooting"
               ]
             },
             {
@@ -647,7 +674,8 @@
               "sections": [
                 "trusted-advisor/basics",
                 "trusted-advisor/checks-and-event-notifications",
-                "trusted-advisor/security-check-remediation"
+                "trusted-advisor/security-check-remediation",
+                "trusted-advisor/operations-troubleshooting"
               ]
             },
             {
@@ -700,7 +728,8 @@
                 "reference-architectures/backup-and-cross-region-restore",
                 "kms/imported-key-material",
                 "kms/more-essentials",
-                "cloudhsm/operations-troubleshooting"
+                "cloudhsm/operations-troubleshooting",
+                "rds/operations-troubleshooting"
               ]
             },
             {
@@ -712,7 +741,8 @@
                 "acm/renewal-imports-and-exports",
                 "cloudfront/tls-and-field-level-encryption",
                 "elastic-load-balancing/alb-authentication-and-certificates",
-                "ses/transport-security"
+                "ses/transport-security",
+                "acm/operations-troubleshooting"
               ]
             },
             {
@@ -746,7 +776,8 @@
                 "inspector/findings-reports-and-remediation",
                 "reference-architectures/monitoring-and-automated-remediation",
                 "detective/basics",
-                "config/operations-troubleshooting"
+                "config/operations-troubleshooting",
+                "inspector/operations-troubleshooting"
               ]
             }
           ]
@@ -773,7 +804,8 @@
                 "reference-architectures/three-tier-web-application",
                 "vpc/more-essentials",
                 "lambda/vpc-connectivity",
-                "rds/design-details"
+                "rds/design-details",
+                "vpc/operations-troubleshooting"
               ]
             },
             {
@@ -811,7 +843,8 @@
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "vpc/ip-addressing-and-nat-instances",
                 "privatelink/interface-endpoints-and-private-access",
-                "direct-connect/connections-lags-and-gateways"
+                "direct-connect/connections-lags-and-gateways",
+                "vpc/operations-troubleshooting"
               ]
             }
           ]
@@ -880,7 +913,8 @@
                 "vpc/network-access-and-reachability-analyzers",
                 "vpc/flow-logs",
                 "transit-gateway/attachments-route-tables-and-sharing",
-                "reference-architectures/hybrid-network-hub"
+                "reference-architectures/hybrid-network-hub",
+                "vpc/operations-troubleshooting"
               ]
             },
             {
@@ -898,7 +932,9 @@
                 "waf/web-acl-scope-and-rule-actions",
                 "waf/web-acl-logs",
                 "cloudfront/logs-for-troubleshooting",
-                "redshift/operations-troubleshooting"
+                "redshift/operations-troubleshooting",
+                "cloudwatch/operations-troubleshooting",
+                "vpc/operations-troubleshooting"
               ]
             },
             {
