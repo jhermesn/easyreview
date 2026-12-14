@@ -86,6 +86,9 @@ facts:
   - id: delete-event-version
     text: "The S3 ObjectRemoved:Delete event reports permanent deletion of a version, while ObjectRemoved:DeleteMarkerCreated reports creation of a delete marker."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html
+  - id: delivery-latency
+    text: "S3 event notifications usually arrive within seconds, but delivery can take a minute or longer."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html#EventNotifications
 diagrams:
   - id: s3-eventbridge-fifo
     title: Routing S3 events to a FIFO queue
@@ -207,6 +210,10 @@ cards:
     q: "Which Amazon S3 event distinguishes creation of a delete marker from permanent deletion of a version?"
     a: "ObjectRemoved:DeleteMarkerCreated reports a marker; ObjectRemoved:Delete reports permanent version deletion."
     facts: [delete-event-version]
+  - id: s3-305
+    q: "An application treats Amazon S3 event notifications as instant and fails when one arrives a minute after the upload. Is that delay expected?"
+    a: "Yes. Notifications usually arrive within seconds but can take a minute or longer, so consumers must not assume immediate delivery."
+    facts: [delivery-latency]
 ---
 S3 event notifications start work when selected bucket events occur. They let a file arrival trigger processing without an application repeatedly listing the bucket.
 
@@ -229,6 +236,7 @@ S3 event notifications start work when selected bucket events occur. They let a 
 - If the question says an S3-triggered Lambda repeatedly processes its own output, think input-prefix isolation or separate buckets, because output uploads can trigger the same notification.
 - If the question says an `s3:ObjectRemoved:Delete` notification arrived, think an object deletion, not an empty bucket, because the event describes the removed object.
 - If a notification must report S3 Lifecycle deletions, select lifecycle expiration events, because ObjectRemoved excludes automatic lifecycle deletions.
+- If the question says an S3 notification arrived a minute late, think expected behavior, because delivery usually takes seconds but can take a minute or longer.
 
 ### Remember
 

@@ -31,6 +31,15 @@ facts:
   - id: budget-cost-alert
     text: AWS Budgets can alert on actual or forecast costs against a configured budget.
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  - id: notification-permissions
+    text: "Before S3 can deliver event notifications, it needs permission to publish to the SNS topic or SQS queue or to invoke the Lambda function. The console adds the Lambda permission when it configures the notification; with the API or CLI the operator adds it."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-destinations-permissions-to-s3.html
+  - id: storage-request-metrics
+    text: "S3 reports bucket storage metrics such as BucketSizeBytes and NumberOfObjects to CloudWatch once per day at no extra cost; request metrics come at 1-minute intervals only after they are enabled and are billed like custom metrics."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html
+  - id: expired-delete-marker
+    text: "In a versioned bucket, the lifecycle ExpiredObjectDeleteMarker action removes delete markers that have no noncurrent versions left."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html#intro-lifecycle-rules-actions
 cards:
   - id: s3-289
     q: "Can an Amazon Glacier vault archive be accessed as an S3 object or uploaded through the Glacier console?"
@@ -56,6 +65,18 @@ cards:
     q: Which AWS tool alerts on actual or forecast Amazon S3 costs against a budget?
     a: AWS Budgets tracks costs against a configured budget and sends alerts.
     facts: [budget-cost-alert]
+  - id: s3-302
+    q: "An S3 event notification to a Lambda function was configured with the AWS CLI, and the function is never invoked. What should the operator check first?"
+    a: "The function resource-based policy: it must allow Amazon S3 to invoke the function. The console adds this permission automatically, but the CLI does not."
+    facts: [notification-permissions]
+  - id: s3-303
+    q: "An Amazon S3 BucketSizeBytes graph in CloudWatch changes only once a day, and the team needs per-minute request activity. What should the operator do?"
+    a: "Enable S3 request metrics on the bucket. Storage metrics are reported daily; request metrics arrive every minute once enabled and are billed like custom metrics."
+    facts: [storage-request-metrics]
+  - id: s3-304
+    q: "A versioned Amazon S3 bucket keeps delete markers whose noncurrent versions have all expired. Which lifecycle action removes them?"
+    a: "ExpiredObjectDeleteMarker. It removes delete markers that have no noncurrent versions left."
+    facts: [expired-delete-marker]
 ---
 Enable S3 request metrics to monitor 5xxErrors in CloudWatch. Server access logs also support error monitoring. Operators also need to distinguish S3 objects from archives in the standalone Amazon Glacier service.
 
@@ -80,6 +101,9 @@ Enable S3 request metrics to monitor 5xxErrors in CloudWatch. Server access logs
 - If the question says read only part of an S3 object, think a byte-range GET, because the Range header selects part of the object.
 - If the question says an S3 website alias has a bucket naming problem, think match the DNS record name, because the bucket name must match it.
 - If the question says alert on actual or forecast S3 costs, think AWS Budgets, because it alerts against a configured budget.
+- If the question says an S3 notification configured with the CLI never invokes Lambda, think the function's resource-based policy, because only the console adds the S3 invoke permission.
+- If the question says S3 storage graphs update once a day, think daily storage metrics, because per-minute request metrics must be enabled separately.
+- If the question says leftover delete markers in a versioned bucket, think the ExpiredObjectDeleteMarker lifecycle action, because it removes markers with no noncurrent versions.
 
 ### Remember
 
