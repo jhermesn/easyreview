@@ -15,6 +15,12 @@ facts:
   - id: invalidation-status
     text: "A CloudFront invalidation can remain in progress after submission; its status becomes Completed when the batch finishes."
     source: https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_Invalidation.html
+  - id: error-caching-ttl
+    text: "CloudFront caches error responses from the origin for the error caching minimum TTL, which is 10 seconds by default."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HTTPStatusCodes.html
+  - id: invalidation-wildcard
+    text: "A CloudFront invalidation path can end in the * wildcard, which matches zero or more characters, to invalidate many files in one path."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/invalidation-specifying-objects.html
 cards:
   - id: cloudfront-081
     q: "A CloudFront origin does not respond before the request expires. Which HTTP error can result?"
@@ -32,6 +38,14 @@ cards:
     q: "How can a team tell when a CloudFront invalidation has finished?"
     a: "Check the invalidation status until it is Completed."
     facts: [invalidation-status]
+  - id: cloudfront-095
+    q: "An origin was fixed, but CloudFront keeps returning the same 503 error page to viewers for a short time. Which setting controls that delay?"
+    a: "The error caching minimum TTL. CloudFront caches origin error responses for it, 10 seconds by default."
+    facts: [error-caching-ttl]
+  - id: cloudfront-096
+    q: "A team must remove every cached object under /images/ from a CloudFront distribution in one request. What invalidation path should it use?"
+    a: "/images/*. The * wildcard must be the last character and matches zero or more characters."
+    facts: [invalidation-wildcard]
 ---
 CloudFront origin errors and invalidation status help operators diagnose failed requests and unfinished cache updates. Custom origin headers also determine which values reach an origin.
 
@@ -47,6 +61,8 @@ CloudFront origin errors and invalidation status help operators diagnose failed 
 - If the question says a recreated S3 bucket causes AuthorizationHeaderMalformed, think update the distribution, because CloudFront must find the bucket's current Region.
 - If the question says an origin fails to respond before expiry, think HTTP 504, because the origin request can time out.
 - If the question says an invalidation was submitted, think check its status, because the batch can still be in progress.
+- If the question says CloudFront keeps serving an error page after the origin recovers, think the error caching minimum TTL, 10 seconds by default.
+- If the question says invalidate a whole folder, think a path ending in the * wildcard.
 
 ### Remember
 
