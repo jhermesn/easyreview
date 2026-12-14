@@ -15,6 +15,9 @@ facts:
   - id: terminate-request
     text: "An EC2 Auto Scaling termination call requests termination; the instance does not terminate immediately."
     source: https://docs.aws.amazon.com/cli/latest/reference/autoscaling/terminate-instance-in-auto-scaling-group.html
+  - id: group-metrics-enable
+    text: "Auto Scaling group metrics such as GroupInServiceInstances are published to CloudWatch at one-minute granularity at no extra charge, but only after group metrics are enabled."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-metrics.html
 cards:
   - id: ec2-auto-scaling-099
     q: "An EC2 Auto Scaling group has Launch suspended but AZRebalance active. Can it launch instances for scale-out?"
@@ -28,6 +31,10 @@ cards:
     q: "A team terminates an instance with EC2 Auto Scaling and keeps desired capacity unchanged. What happens?"
     a: "The group launches a replacement. The termination request does not terminate the instance immediately."
     facts: [terminate-no-decrement, terminate-request]
+  - id: ec2-auto-scaling-106
+    q: "A CloudWatch dashboard shows no GroupInServiceInstances data for an EC2 Auto Scaling group. What should the operator do?"
+    a: "Enable group metrics collection on the Auto Scaling group. The metrics are free at one-minute granularity but off until enabled."
+    facts: [group-metrics-enable]
 ---
 EC2 Auto Scaling operational troubleshooting includes checking suspended processes and the desired-capacity choice on termination requests. Those settings explain blocked launches, excess capacity and replacement instances.
 
@@ -44,6 +51,7 @@ EC2 Auto Scaling operational troubleshooting includes checking suspended process
 - If the question says rebalancing leaves capacity above maximum with Terminate suspended, think resume Terminate, because rebalancing can launch without removing old instances.
 - If the question says terminate an Auto Scaling instance while preserving desired capacity, think no decrement, because the group launches a replacement.
 - If the question says the instance remains after a termination call returns, think termination request, because termination is not immediate.
+- If the question says Auto Scaling group metrics are missing in CloudWatch, think enable group metrics collection, because they are off by default.
 
 ### Remember
 
