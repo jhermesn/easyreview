@@ -41,7 +41,7 @@ cards:
     a: Deny updates to the database logical resource in a stack policy and allow updates to the other resources.
     facts: [policy-selective-protection]
   - id: cloudformation-197
-    q: How does CloudFormation evaluate an update with no stack policy Allow, or with both a matching Allow and Deny?
+    q: A CloudFormation stack has a stack policy. How is an update evaluated when no statement allows it, or when both an Allow and a Deny match it?
     a: Both are denied. Updates need explicit Allow coverage, and a matching Deny takes precedence.
     facts: [policy-default-deny, policy-deny-precedence]
   - id: cloudformation-198

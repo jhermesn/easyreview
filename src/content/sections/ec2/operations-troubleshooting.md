@@ -25,7 +25,7 @@ facts:
     text: EC2 Capacity Reservations cannot be transferred between accounts, but eligible reservations can be shared.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
   - id: cr-matching
-    text: "An open Capacity Reservation is used automatically by any running or new instance with matching type, platform and Availability Zone; a targeted one only by instances that name it, and future-dated reservations start as targeted."
+    text: "An open Capacity Reservation serves running or new instances whose instance type, platform, Availability Zone and tenancy match, unless the instance opts out; a targeted one serves only instances that target it by ID or through a resource group, and future-dated reservations start as targeted."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cr-concepts.html#cr-instance-eligibility
 cards:
   - id: ec2-177
@@ -51,7 +51,7 @@ cards:
     facts: [cr-sharing]
   - id: ec2-171
     q: "An EC2 instance is not using a targeted Capacity Reservation. Which launch setting should the operator check?"
-    a: "Check that the instance explicitly names the targeted Capacity Reservation. Targeted reservations are used only by instances that name them."
+    a: "Check that the instance targets the reservation, by its ID or through a Capacity Reservation resource group that contains it. Targeted reservations serve only instances that target them."
     facts: ["cr-matching"]
 ---
 Creating an EC2 AMI from a running instance involves a choice between rebooting before snapshots and skipping the reboot without a file system integrity guarantee.

@@ -12,11 +12,14 @@ facts:
   - id: athena-serverless
     text: "Athena SQL is serverless, so nothing needs provisioning, and charges follow the queries that run."
     source: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+  - id: athena-cloudtrail-table
+    text: "To query CloudTrail logs in S3 with Athena, create a table over the log location and run SQL against it."
+    source: https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html
 cards:
   - id: redshift-017
     q: "An operator needs occasional SQL queries on CloudTrail logs in Amazon S3 and runs no Amazon Redshift warehouse. Why is Athena a better fit than Redshift Spectrum?"
-    a: "Athena is serverless and queries the logs in S3 with nothing to set up. Redshift Spectrum tables are queried from Amazon Redshift, so the operator would first need a Redshift warehouse."
-    facts: [athena-serverless, spectrum-from-redshift]
+    a: "Athena is serverless: the operator creates a table over the logs in S3 and queries it, with no warehouse to provision. Redshift Spectrum tables are queried from Amazon Redshift, so the operator would first need a Redshift warehouse."
+    facts: [athena-serverless, athena-cloudtrail-table, spectrum-from-redshift]
 ---
 Amazon Redshift is a managed data warehouse. Redshift Spectrum extends its SQL to files in Amazon S3, but those queries still run from Redshift. Amazon Athena queries S3 directly with no infrastructure to manage.
 

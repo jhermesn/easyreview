@@ -20,8 +20,8 @@ facts:
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html#UsingWithRDS.IAMDBAuth
 cards:
   - id: rds-056
-    q: "An existing RDS Custom database needs a synchronous standby in another Availability Zone. Which availability option should the design use?"
-    a: "A Multi-AZ deployment. RDS Custom for Oracle and SQL Server support a synchronous standby in another AZ."
+    q: "An eligible Amazon RDS Custom for SQL Server database needs an AWS-managed synchronous standby in another Availability Zone. Which availability option should the design use?"
+    a: "A Multi-AZ deployment, after its prerequisites are set up. RDS Custom for SQL Server supports a synchronous standby in another AZ."
     facts: ["custom-multiaz"]
   - id: rds-089
     q: "A team is choosing between transactional and analytical database designs for an Amazon RDS application that reads and updates complete records. Which workload should the design prioritize?"

@@ -7,10 +7,10 @@ facts:
     text: "For an Aurora point-in-time restore, the console creates the writer; CLI and API restores require a separate primary DB instance."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-pitr.html
   - id: rds-pg-force-ssl
-    text: "For RDS for PostgreSQL, setting rds.force_ssl to 1 in the DB parameter group requires TLS connections."
+    text: "For RDS for PostgreSQL, requiring TLS means setting rds.force_ssl to 1 in a custom DB parameter group that the instance uses."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html
   - id: mandatory-optional-os
-    text: "RDS applies mandatory operating system updates after their apply date during a maintenance window; optional operating system updates require customer action."
+    text: "RDS applies mandatory operating system updates after their apply date during a maintenance window; optional operating system updates are installed only when the customer chooses to apply them."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html
 cards:
   - id: rds-134
@@ -19,11 +19,11 @@ cards:
     facts: [aurora-pitr-writer]
   - id: rds-136
     q: "How can a team require TLS for RDS for PostgreSQL connections?"
-    a: "Set rds.force_ssl to 1 in the DB parameter group."
+    a: "Set rds.force_ssl to 1 in a custom DB parameter group and associate that group with the instance."
     facts: [rds-pg-force-ssl]
   - id: rds-140
     q: "How do mandatory and optional RDS operating system updates differ?"
-    a: "RDS applies a mandatory update after its apply date during a maintenance window. Customers must apply optional updates."
+    a: "RDS applies a mandatory update after its apply date during a maintenance window. Optional updates are installed only if the customer chooses to apply them."
     facts: [mandatory-optional-os]
 ---
 RDS operations include completing Aurora restores, configuring encrypted connections and scheduling operating system updates.

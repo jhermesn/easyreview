@@ -4,14 +4,14 @@ level: associate
 order: 150
 facts:
   - id: nlb-interface-flow
-    text: "Network Load Balancer flow logs show frontend and backend connections; without client IP preservation, the target sees the load balancer private IP as the source."
+    text: "Network Load Balancer flow logs show frontend and backend connections; without client IP preservation, the target sees the load balancer private IP as the source. With TLS listeners, the flow logs record only rejected traffic."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-monitoring.html
   - id: mirror-target-mtu
     text: Traffic Mirroring truncates a packet that exceeds the target MTU when the target is a standalone instance.
     source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-network-limitations.html
-  - id: igw
-    text: "An internet gateway scales horizontally and is redundant and highly available across the VPC. Internet access also requires public addresses, a suitable subnet route, and security controls permitting the traffic."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html#vpc-igw-internet-access
+  - id: igw-internet-access
+    text: "For internet access through an internet gateway, the subnet route table needs a route to the gateway, the instance needs a public IPv4 or IPv6 address, and its security groups must allow the traffic."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/working-with-igw.html
   - id: vpc-delete-prerequisites
     text: "Before deleting a VPC, terminate its EC2 instances and remove resources that created requester-managed network interfaces."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/delete-vpc.html
@@ -21,7 +21,7 @@ facts:
 cards:
   - id: vpc-180
     q: "Why can the source in an Amazon VPC flow log at a Network Load Balancer target differ from the client address?"
-    a: "Without client IP preservation the target sees the load balancer private IP. The load balancer interface logs the frontend connection."
+    a: "Without client IP preservation the target sees the load balancer private IP as the source."
     facts: [nlb-interface-flow]
   - id: vpc-182
     q: "A VPC Traffic Mirroring session leaves Packet Length unset, but the encapsulated packet exceeds a standalone instance target MTU. Why is the mirrored packet truncated?"
@@ -30,7 +30,7 @@ cards:
   - id: vpc-171
     q: "An Amazon VPC instance in a public subnet cannot reach the internet. Which prerequisites should the operator check beyond the attached internet gateway?"
     a: "Check the subnet route to the internet gateway, a public IP address on the instance, and security controls permitting the traffic. Attaching the gateway alone is insufficient."
-    facts: [igw]
+    facts: [igw-internet-access]
   - id: vpc-173
     q: "What must happen to EC2 instances before deleting their Amazon VPC?"
     a: "Terminate the instances and remove resources that created requester-managed network interfaces."

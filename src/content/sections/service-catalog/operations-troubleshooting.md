@@ -19,7 +19,7 @@ facts:
     text: A Service Catalog TagOption is a managed key and value template for an AWS tag.
     source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html
   - id: tagoption-launch
-    text: Service Catalog combines portfolio and product TagOptions when a product is launched.
+    text: For supported product types, Service Catalog combines portfolio and product TagOptions at launch; Terraform Open Source and Terraform Cloud products do not support TagOptions.
     source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html
 cards:
   - id: service-catalog-040
@@ -31,7 +31,7 @@ cards:
     a: "No. Account for the missing resources in the investigation: GetResources excludes resources that have never been tagged."
     facts: [getresources-untagged]
   - id: service-catalog-046
-    q: How can AWS Service Catalog offer predefined tag choices when a user launches a product?
+    q: How can AWS Service Catalog offer predefined tag choices when a user launches a CloudFormation product?
     a: Associate TagOptions with the product or portfolio. Service Catalog applies them during provisioning.
     facts: [tagoption-template, tagoption-launch]
   - id: service-catalog-039

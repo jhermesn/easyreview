@@ -14,7 +14,7 @@ facts:
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create-filters.html
 cards:
   - id: billing-and-cost-management-062
-    q: "An organization needs to activate cost allocation tags for member accounts. Which account should perform the activation?"
+    q: "An AWS Organizations organization needs cost allocation tags activated for its member accounts. Which account performs the activation?"
     a: "The AWS Organizations management account activates cost allocation tags for the organization."
     facts: [management-activation]
   - id: billing-and-cost-management-064

@@ -17,7 +17,7 @@ facts:
     source: https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html
 cards:
   - id: lambda-102
-    q: "How can AWS Lambda run Java and Go functions?"
+    q: "How can AWS Lambda run Java and Go functions deployed as .zip file archives?"
     a: "Use a Java managed runtime or an OS-only runtime for Go."
     facts: [java-go-runtimes]
   - id: lambda-104

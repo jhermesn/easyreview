@@ -170,7 +170,7 @@ diagrams:
       - Athena writes output to the configured customer-owned S3 result location.
 cards:
   - id: athena-027
-    q: "An operator needs SQL analysis of VPC flow logs stored in Amazon S3 without managing query servers. Which service should the operator use?"
+    q: "An operator needs SQL analysis of VPC flow logs stored in Amazon S3 without managing query servers or a data warehouse. Which AWS service should the operator use?"
     a: "Use Amazon Athena to query the VPC flow log dataset in S3."
     facts: ["sql", "logs"]
   - id: athena-001

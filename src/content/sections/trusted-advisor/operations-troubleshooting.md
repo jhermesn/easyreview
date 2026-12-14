@@ -9,7 +9,7 @@ facts:
     source: https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html#view-check-categories
   - id: eventbridge
     text: EventBridge rules can match Trusted Advisor check status changes and invoke targets such as Lambda
-      or SNS.
+      or SNS. Creating these rules needs a Business Support+, Enterprise Support or Unified Operations plan.
     source: https://docs.aws.amazon.com/awssupport/latest/user/cloudwatch-events-ta.html
   - id: event-region
     text: Trusted Advisor events are emitted to EventBridge in US East (N. Virginia), and delivery is best effort.
@@ -21,7 +21,7 @@ cards:
     facts: [check-severity]
   - id: trusted-advisor-027
     q: "A team wants an automated notification when an AWS Trusted Advisor check changes status. Which notification path should it configure?"
-    a: "Create an EventBridge rule in US East (N. Virginia) matching Trusted Advisor check status changes and target SNS. Event delivery is best effort."
+    a: "Create an EventBridge rule in US East (N. Virginia) matching Trusted Advisor check status changes and target SNS. The account needs a Business Support+, Enterprise Support or Unified Operations plan, and event delivery is best effort."
     facts: [eventbridge, event-region]
 ---
 AWS Trusted Advisor check statuses indicate when investigation or action is recommended. EventBridge can route check status changes to notification or automation targets.

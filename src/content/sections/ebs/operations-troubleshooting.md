@@ -38,7 +38,7 @@ cards:
     facts: [auto-enable-io]
   - id: ebs-096
     q: What happens when an impaired Amazon EBS volume has autoEnableIO enabled?
-    a: I/O is automatically restored even if the volume data may be inconsistent. Check consistency and replace the volume if needed.
+    a: I/O is automatically restored even if the volume data may be inconsistent.
     facts: [auto-enable-io-attribute]
   - id: ebs-083
     q: "An Amazon EBS workload uses more instance-to-volume bandwidth after enabling RAID 1, with no write performance gain. What explains this?"
