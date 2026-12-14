@@ -13,8 +13,8 @@ facts:
     text: An AMI can launch instances only in its own AWS Region.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/CopyingAMIs.html
   - id: share-launch
-    text: Sharing an AMI grants another account launch permission without transferring ownership of the source AMI.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sharingamis-explicit.html#considerations-for-sharing-AMI-with-accounts
+    text: "EC2 AMI launch permissions can grant specific accounts access without making the image public; the owner keeps launch permission and ownership."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sharingamis-explicit.html
   - id: share-storage
     text: The source account continues paying for the storage of a shared AMI.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ami-copy-works.html#copy-ami-across-accounts
@@ -90,7 +90,27 @@ facts:
   - id: copy-independent
     text: A copied AMI has its own ID and remains unaffected if the source AMI is changed or deregistered.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ami-copy-works.html
+  - id: approved-launch
+    text: Resource-level permissions on ec2:RunInstances can restrict the AMI resources a user may use to launch instances.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-ec2-console.html#ex-launch-wizard
+  - id: approved-running
+    text: The AWS Config rule approved-amis-by-id marks running EC2 instances NON_COMPLIANT when their AMI is outside the configured list of approved AMI IDs.
+    source: https://docs.aws.amazon.com/config/latest/developerguide/approved-amis-by-id.html#approved-amis-by-id
+  - id: image-device-mapping
+    text: "An EC2 AMI block-device mapping specifies the root and additional storage devices for launches, including EC2 device names; guest operating-system names can differ."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html#parts-of-a-block-device-mapping
+  - id: launch-root-volume
+    text: "Launching an EC2 instance from an EBS-backed AMI creates a new root EBS volume from the image's root-volume snapshot."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html#process-creating-an-ami-ebs
 cards:
+  - id: ec2-027
+    q: A team needs to identify running EC2 instances whose AMI IDs are outside its approved list. Which AWS Config rule fits?
+    a: approved-amis-by-id. Configure the approved AMI IDs; the rule marks running instances using other images NON_COMPLIANT.
+    facts: [approved-running]
+  - id: ec2-026
+    q: A team must restrict which AMIs a user can use to launch EC2 instances. Which permission should it scope to approved image resources?
+    a: ec2:RunInstances in the user's IAM policy. Resource-level permissions can restrict which AMIs the user may launch.
+    facts: [approved-launch]
   - id: ec2-004
     q: Does sharing an EC2 AMI create a copy owned by the recipient account?
     a: No. It grants launch permission; the source account retains ownership and storage charges. Copying the AMI creates a recipient-owned image.
@@ -139,6 +159,18 @@ cards:
     q: "An EBS-backed EC2 AMI was deregistered, but a suitable root-volume snapshot or an EBS-backed instance launched from it remains. How can a replacement AMI be created?"
     a: "Register a new AMI from the retained root snapshot, or create an AMI from the surviving EBS-backed instance."
     facts: [snapshot-image, instance-image]
+  - id: ec2-205
+    q: "An Amazon EC2 AMI must define its root and additional launch volumes. Which image configuration describes those devices?"
+    a: "The block-device mapping. It specifies the devices and their EC2 device names; names inside the guest can differ."
+    facts: [image-device-mapping]
+  - id: ec2-207
+    q: "Two Amazon EC2 instances launch from the same EBS-backed AMI. Do they share the AMI's root snapshot as a writable root disk?"
+    a: "No. Each launch creates a new EBS root volume from the snapshot."
+    facts: [launch-root-volume]
+  - id: ec2-218
+    q: "An Amazon EC2 AMI must be launchable by one other AWS account without being exposed publicly. How should its owner grant access?"
+    a: "Grant launch permission to that specific account. The owner retains ownership and launch permission."
+    facts: [share-launch]
 diagrams:
   - id: ec2-ami-zone-replacement
     title: Relocate within a Region by launching from an AMI
@@ -164,6 +196,9 @@ revised:
   - date: 2026-11-23
     note: The card now covers existing public AMIs after block public access is enabled.
     cards: [ec2-104]
+  - date: 2026-12-14
+    note: "Added AMI launch, copy readiness and approval controls at associate level."
+    cards: []
 ---
 An Amazon Machine Image (AMI) is a software template for setting up and booting EC2 instances. Sharing lets another account launch from your template; copying creates a separate image. An EBS-backed AMI uses EBS snapshots, point-in-time backups of disk volumes.
 
@@ -182,6 +217,14 @@ An Amazon Machine Image (AMI) is a software template for setting up and booting 
 | Another account needs its own image | Copy the shared AMI | Recipient owns the copy |
 | Instances must run in another Region | Copy the AMI into that Region | Launch from the destination image |
 | Instance must run in another zone | Launch a replacement from an AMI in the destination subnet | New instance and changed addresses |
+
+Restrict launch-time image choices with resource-level permissions on `ec2:RunInstances`. To detect running instances outside an approved image list, use AWS Config's `approved-amis-by-id` rule with explicit AMI IDs.
+
+The AMI's block-device mapping describes its root and additional launch volumes. Treat EC2 device names as mapping entries; the guest operating system can present a different volume name.
+
+Each launch from an EBS-backed AMI creates a new root EBS volume from the image's snapshot. The image is a reusable launch template, not a shared writable root disk.
+
+Grant launch permission to specific account IDs when access must remain limited. The owner retains launch permission even if other launch permissions are removed.
 
 ### Exam cues
 

@@ -7,8 +7,8 @@ facts:
     text: Instances launched into an IPv6-only subnet get IPv6 addresses only, with no IPv4 address at all.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-vpc.html#ec2-ipv6-only-subnets
   - id: private-ipv4
-    text: EC2 instances launched into IPv4-only or dual-stack subnets receive a private IPv4 address from the subnet.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html
+    text: "An EC2 interface in an IPv4-only or dual-stack subnet has a primary private IPv4 address and can have secondary private IPv4 addresses from that subnet."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#eni-basics
   - id: eip
     text: An Elastic IP address is a static public IPv4 address allocated to your account until you release it; remapping it to another instance masks an instance failure.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#elastic-ip-addresses-eip
@@ -31,7 +31,7 @@ facts:
     text: "Each network interface attached to an instance has a delete-on-termination setting that decides whether the interface is deleted or kept when the instance terminates."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#using-eni
   - id: connect-timeout
-    text: "A Connection timed out error when connecting to an instance points at the network path: a security group or network ACL that blocks the port, or a subnet route table with no route to the internet gateway."
+    text: "An EC2 SSH connection timeout can result from blocked security group or network ACL rules, a missing internet gateway route, or an overloaded instance; check CPU load as well as the network path."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#TroubleshootingInstancesConnectionTimeout
   - id: shutdown-behavior
     text: "By default an OS shutdown of an EBS-backed instance stops it; setting InstanceInitiatedShutdownBehavior to terminate makes it terminate instead."
@@ -40,7 +40,7 @@ facts:
     text: "Stop protection blocks accidental stop and termination through EC2, but not a shutdown run inside the operating system or Auto Scaling terminations."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-stop-protection.html#ec2-stop-protection
   - id: split-horizon-dns
-    text: "EC2 hostnames use split-horizon DNS: queried from inside the VPC they resolve to the private IP address, and a public DNS name resolves to the public IPv4 address from outside."
+    text: "EC2 private hostnames resolve only within the VPC; public hostnames resolve to private addresses for queries inside the VPC and public addresses for queries from the internet."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hostname-types.html
   - id: public-ip-nat
     text: "For EC2 internet access over IPv4, the instance uses its private address internally and the internet gateway translates traffic for its public IPv4 address."
@@ -72,6 +72,18 @@ facts:
   - id: stop-persistent-addresses
     text: Private IPv4 addresses and associated Elastic IP addresses persist when an EC2 instance is stopped.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html
+  - id: interface-capacity
+    text: "The EC2 instance type limits how many network interfaces can attach to an instance."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#eni-basics
+  - id: ipv6-reachability
+    text: "EC2 network interfaces can have multiple IPv6 addresses, and AWS supports both public and private IPv6 addressing; routing and security rules control reachability."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html#ipv6-addressing
+  - id: ssh-source-range
+    text: "For EC2 SSH access, AWS recommends allowing port 22 only from specific trusted IP ranges; an IPv4 source of 0.0.0.0/0 permits traffic from any IPv4 address."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html#security-group-basics
+  - id: eip-replaces-public
+    text: "Associating an Elastic IP with an EC2 instance or its primary interface releases its existing automatic public IPv4 address back to the Amazon pool."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#eip-basics
 cards:
   - id: ec2-077
     q: A licensed application is tied to a fixed public IP. If its EC2 instance fails, a standby instance must take over at the same address quickly. What fits?
@@ -134,10 +146,41 @@ cards:
     q: "Can an EC2 instance in an IPv6-only subnet have no IPv4 address?"
     a: "Yes. An instance in an IPv6-only subnet receives IPv6 but no IPv4 address."
     facts: [private-ip]
+  - id: ec2-193
+    q: "An Amazon EC2 instance cannot attach another secondary network interface. Which instance property should the operator check?"
+    a: "The instance type's supported network interface count."
+    facts: [interface-capacity]
+  - id: ec2-197
+    q: "SSH to an Amazon EC2 instance times out even though its security group, network ACL and subnet route allow the connection. What instance condition should the operator investigate?"
+    a: "High CPU load or instance overload. Check CloudWatch metrics alongside network connectivity."
+    facts: [connect-timeout]
+  - id: ec2-200
+    q: "An Amazon EC2 network interface has several IPv6 addresses. Does assigning IPv6 alone mean every address is reachable from the internet?"
+    a: "No. AWS supports public and private IPv6 addressing, and reachability depends on routing and security rules."
+    facts: [ipv6-reachability]
+  - id: ec2-202
+    q: "An Amazon EC2 private hostname cannot be resolved by an internet client. Where is that hostname intended to resolve?"
+    a: "Within the VPC. Public hostnames provide the public-facing name and use split-horizon resolution."
+    facts: [split-horizon-dns]
+  - id: ec2-203
+    q: "An application needs extra private IPv4 addresses on an existing Amazon EC2 network interface. What kind of addresses can the operator assign?"
+    a: "Secondary private IPv4 addresses from the interface's subnet."
+    facts: [private-ipv4]
+  - id: ec2-224
+    q: "An Amazon EC2 security group allows SSH on port 22 from 0.0.0.0/0. Which source restriction should the operator apply for administrator access?"
+    a: "Limit the source to trusted administrator IP ranges."
+    facts: [ssh-source-range]
+  - id: ec2-225
+    q: "An operator associates an Elastic IP with an Amazon EC2 instance that already has an automatic public IPv4 address. What happens to the old address?"
+    a: "It is released to the Amazon address pool and cannot be reused by that instance."
+    facts: [eip-replaces-public]
 revised:
   - date: 2026-12-03
     note: EBS optimization provides dedicated bandwidth and minimizes contention with other instance traffic, without guaranteeing that contention is eliminated.
     cards: [ec2-080, ec2-098]
+  - date: 2026-12-14
+    note: "Expanded interface addressing and SSH troubleshooting guidance."
+    cards: []
 ---
 An EC2 instance's network identity is its network interfaces and their addresses. Knowing which addresses stay and which can move answers most failover and licensing questions.
 
@@ -155,6 +198,20 @@ An EC2 instance's network identity is its network interfaces and their addresses
 | Prevent accidental termination from the console or API | Termination protection |
 | High packets per second, low latency | Enhanced networking |
 | Minimize contention between EBS I/O and other traffic | EBS-optimized instance |
+
+Check the instance type's network interface limit before adding secondary interfaces.
+
+A timeout can also come from an overloaded instance. If the connection path permits SSH, check CPU load in CloudWatch before changing network rules.
+
+An interface can carry multiple IPv6 addresses. Check whether the address space is public or private and inspect routing and security rules before assuming internet reachability.
+
+Private hostnames serve internal VPC resolution. Public hostnames use split-horizon DNS: private addresses inside the VPC and public addresses outside it.
+
+In IPv4-only or dual-stack subnets, an interface has a primary private IPv4 address and can also hold secondary private IPv4 addresses from its subnet.
+
+Limit SSH ingress on port 22 to trusted administrator address ranges. A source of `0.0.0.0/0` allows traffic from every IPv4 address.
+
+Associating an Elastic IP replaces the instance's automatic public IPv4 address and releases the old address to the Amazon pool.
 
 ### Exam cues
 

@@ -7,7 +7,7 @@ facts:
     text: EC2 system status checks detect problems in the AWS infrastructure hosting an instance.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html#system-status-checks
   - id: instance-check
-    text: EC2 instance status checks monitor the individual instance's software and network connectivity.
+    text: "EC2 instance status checks monitor guest software and network connectivity; failures can reflect incorrect startup or network configuration, exhausted memory or file system corruption."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html#instance-status-checks
   - id: system-metric
     text: StatusCheckFailed_System is 0 for a passed system check and 1 for a failed system check.
@@ -49,7 +49,7 @@ facts:
     text: Simplified automatic recovery does not support instances with instance store volumes.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-configuration-recovery.html#requirements-for-simplified-automatic-recovery
   - id: cloudwatch-config
-    text: CloudWatch action based recovery requires configuring an alarm recovery action and works with StatusCheckFailed_System.
+    text: "CloudWatch action based EC2 recovery requires a configured recover action on StatusCheckFailed_System; an isolated instance or attached-EBS check failure does not trigger that system-metric alarm."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cloudwatch-recovery.html#ec2-instance-recover-cloudwatch-configure
   - id: instance-reboot
     text: An alarm on StatusCheckFailed_Instance can reboot an instance but cannot use the recover action.
@@ -96,6 +96,15 @@ facts:
   - id: secondary-interface
     text: Move a secondary network interface to another EC2 instance in the same Availability Zone, and it keeps its attributes, including private IP addresses.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#using-eni
+  - id: startup-readiness
+    text: "On Linux instances using systemd-networkd, network-based EC2 instance status checks can pass before other startup tasks finish."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html#instance-status-checks
+  - id: keep-placement-group
+    text: "Automatic EC2 instance recovery retains the instance's placement group."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-automatic-instance-recovery-key-concepts
+  - id: attached-ebs-check
+    text: "On Nitro instances, StatusCheckFailed_AttachedEBS reports whether one or more attached EBS volumes cannot be reached or complete I/O; prolonged impairment can justify failover to another instance or Availability Zone."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html#attached-ebs-status-checks
 cards:
   - id: ec2-002
     q: Which CloudWatch alarm action attempts to move an impaired EC2 instance to another host while preserving its ID and IP addresses?
@@ -142,6 +151,26 @@ cards:
     q: An EC2 secondary network interface moves between instances in the same Availability Zone. What happens to its private IP addresses?
     a: They stay with the network interface when it is moved.
     facts: [secondary-interface]
+  - id: ec2-195
+    q: "A Linux Amazon EC2 instance using systemd-networkd passes its instance status check while startup configuration is still running. Does that check prove startup tasks are complete?"
+    a: "No. Network-based health can pass before the remaining startup tasks finish."
+    facts: [startup-readiness]
+  - id: ec2-208
+    q: "An Amazon EC2 instance belongs to a placement group before automatic recovery from a host failure. Does successful recovery retain that group?"
+    a: "Yes. Automatic instance recovery retains the placement group."
+    facts: [keep-placement-group]
+  - id: ec2-211
+    q: "An Amazon EC2 instance status check fails while the system status check passes. Which guest-side problems should the operator investigate?"
+    a: "Startup or network misconfiguration, exhausted memory and file system corruption."
+    facts: [instance-check]
+  - id: ec2-213
+    q: "An Amazon EC2 Nitro instance reports a prolonged StatusCheckFailed_AttachedEBS failure. What does it indicate, and what availability response can an operator consider?"
+    a: "An attached EBS volume is unreachable or cannot complete I/O. Consider failover to another instance or Availability Zone."
+    facts: [attached-ebs-check]
+  - id: ec2-221
+    q: "An Amazon EC2 instance fails only its attached EBS status check while StatusCheckFailed_System stays healthy. Will a recover-action alarm on the system metric handle that failure?"
+    a: "No. That alarm watches StatusCheckFailed_System; investigate the EBS failure and its own failover response."
+    facts: [cloudwatch-config]
 diagrams:
   - id: ec2-cloudwatch-recovery-flow
     title: CloudWatch recovery attempts to restore the same instance
@@ -164,6 +193,9 @@ revised:
   - date: 2026-12-13
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [ec2-020]
+  - date: 2026-12-14
+    note: "Expanded recovery boundaries, startup readiness and attached EBS health guidance."
+    cards: []
 ---
 EC2 automatic instance recovery attempts to restore an instance after a problem in its underlying host, the computer running it. The successful operation looks like an unplanned reboot while retaining the instance's identity. It also retains the Availability Zone, an isolated location within an AWS Region, which is a separate geographic area.
 
@@ -184,6 +216,16 @@ EC2 automatic instance recovery attempts to restore an instance after a problem 
 | Unhealthy Auto Scaling group member | Auto Scaling replacement | Neither individual-instance recovery mechanism supports group members |
 
 For a separate failover approach, a network interface is a virtual network card. A primary interface cannot be detached, but a secondary interface and its private IP addresses can move between EC2 instances within one Availability Zone.
+
+A passing instance check is not proof that startup configuration has finished. With `systemd-networkd`, networking can become healthy before other startup tasks complete.
+
+Successful automatic recovery also retains the instance's placement group.
+
+For guest-side check failures, investigate startup and network configuration, memory exhaustion and file system corruption.
+
+On Nitro instances, inspect `StatusCheckFailed_AttachedEBS` for attached-volume reachability and I/O failures. If the impairment persists, consider failing over to another instance or Availability Zone; this metric is available only on Nitro instances.
+
+A recover-action alarm evaluates `StatusCheckFailed_System`. A guest or attached-EBS failure alone does not make that system-metric alarm trigger.
 
 ### Exam cues
 

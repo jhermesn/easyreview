@@ -19,7 +19,7 @@ facts:
     text: A partition placement group can span Availability Zones in a Region with up to seven partitions per zone, and shows which instance is in which partition for topology-aware applications.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html#placement-groups-partition
   - id: spread
-    text: A spread placement group puts each instance on distinct hardware, for a small number of critical instances that must not fail together.
+    text: "A rack-level spread placement group separates instances onto racks with independent network and power sources and can span Availability Zones in one Region."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html#placement-groups-spread
   - id: spread-limit
     text: A rack-level spread placement group supports seven running instances per Availability Zone in a Region; multiple groups can hold more, but hardware separation is guaranteed only within each group.
@@ -74,10 +74,17 @@ cards:
     a: No. Dedicated Hosts cannot be launched in placement groups.
     trap: true
     facts: [no-dedicated-hosts]
+  - id: ec2-196
+    q: "A small Amazon EC2 fleet needs separate racks with independent network and power sources across two Availability Zones in one Region. Which placement strategy supports this?"
+    a: "A rack-level spread placement group. It can span Availability Zones within one Region."
+    facts: [spread]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [ec2-133]
+  - date: 2026-12-14
+    note: "Clarified rack-level spread isolation and multi-zone support."
+    cards: []
 ---
 Placement groups tell EC2 how to place instances on hardware: close together for speed, apart for resilience.
 
@@ -92,6 +99,8 @@ Placement groups tell EC2 how to place instances on hardware: close together for
 | Cluster | Close together in one AZ | HPC, low-latency node-to-node traffic |
 | Partition | Groups of racks, up to 7 partitions per AZ | HDFS, HBase, Cassandra, Kafka |
 | Spread | Each instance on distinct hardware, max 7 per AZ per group | A few critical instances |
+
+Rack-level spread groups give instances separate racks with independent network and power sources. A group can extend across Availability Zones within the same Region.
 
 ### Exam cues
 

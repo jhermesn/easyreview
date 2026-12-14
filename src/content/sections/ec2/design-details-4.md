@@ -16,7 +16,7 @@ facts:
     text: "Application status checks are optional and are created, associated and managed by the customer."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
   - id: resize-ebs
-    text: "To change a compatible EBS-backed EC2 instance type, stop the instance first and plan for downtime."
+    text: "Changing a compatible EBS-backed EC2 instance to another instance type requires stopping it, changing its type and starting it again, with workload downtime."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/change-instance-type-of-ebs-backed-instance.html
   - id: resize-store
     text: "Changing the type of an EC2 instance with an instance store root volume requires migration to a new instance."
@@ -60,10 +60,17 @@ cards:
     q: "How should an operator distinguish an EC2 instance quota error from InsufficientInstanceCapacity?"
     a: "A quota error means the account limit is exceeded. InsufficientInstanceCapacity means EC2 lacks capacity; retry without a zone or in another zone."
     facts: [launch-quota-error, launch-capacity-error, launch-another-zone]
+  - id: ec2-194
+    q: "An operator must change the instance type of a compatible EBS-backed Amazon EC2 instance. What sequence and availability impact should be planned?"
+    a: "Stop the instance, change its type and start it again. Plan a downtime window."
+    facts: [resize-ebs]
 revised:
   - date: 2026-12-13
     note: A stop releases an automatic public IPv4 address, and restart replaces it only when the instance is eligible.
     cards: [ec2-125]
+  - date: 2026-12-14
+    note: "Clarified the stop, change and restart sequence for EBS-backed resizing."
+    cards: []
 ---
 EC2 instance operations include managing status checks, changing instance types and diagnosing launch failures. The root volume type and the reported error help determine what to do next.
 

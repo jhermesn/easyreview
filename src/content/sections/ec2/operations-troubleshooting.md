@@ -7,7 +7,7 @@ facts:
     text: "For EC2 CreateImage, NoReboot defaults to false, so EC2 reboots a running instance before taking snapshots."
     source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html
   - id: image-no-reboot
-    text: "When EC2 CreateImage uses NoReboot=true, the instance is not rebooted and file system integrity is not guaranteed."
+    text: "EC2 CreateImage normally reboots a running instance so snapshots capture data at rest; NoReboot=true skips that reboot without guaranteeing file system integrity."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html#how-to-create-ebs-ami
   - id: scheduled-tagged-instances
     text: Instance Scheduler on AWS uses tags to identify EC2 instances for scheduled start and stop actions.
@@ -53,6 +53,14 @@ cards:
     q: "An EC2 instance is not using a targeted Capacity Reservation. Which launch setting should the operator check?"
     a: "Check that the instance targets the reservation, by its ID or through a Capacity Reservation resource group that contains it. Targeted reservations serve only instances that target them."
     facts: ["cr-matching"]
+  - id: ec2-210
+    q: "An operator wants an Amazon EC2 AMI to capture data in a consistent state. Why keep the default reboot during image creation?"
+    a: "The reboot lets EC2 take snapshots with data at rest. Skipping it removes the file system integrity guarantee."
+    facts: [image-no-reboot]
+revised:
+  - date: 2026-12-14
+    note: "Clarified why image creation reboots the instance by default."
+    cards: []
 ---
 Creating an EC2 AMI from a running instance involves a choice between rebooting before snapshots and skipping the reboot without a file system integrity guarantee.
 
@@ -65,6 +73,8 @@ Creating an EC2 AMI from a running instance involves a choice between rebooting 
 4. Check that the AMI is compatible with the instance type selected for launch.
 5. Check Capacity Reservation eligibility. Dedicated Hosts cannot use reservations; eligible reservations can be shared across accounts.
 6. Explicitly name a targeted Capacity Reservation when launching an instance that must use it.
+
+The default reboot gives image creation a consistent, at-rest disk state. Skip it only after accounting for the missing file system integrity guarantee.
 
 ### Exam cues
 

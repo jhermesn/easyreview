@@ -24,12 +24,6 @@ facts:
   - id: imagebuilder-reencrypt
     text: Image Builder re-encrypts distributed encrypted images using the designated destination Region key.
     source: https://docs.aws.amazon.com/imagebuilder/latest/userguide/cross-account-dist.html#cross-account-dist-prereqs
-  - id: approved-launch
-    text: Resource-level permissions on ec2:RunInstances can restrict the AMI resources a user may use to launch instances.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-ec2-console.html#iam-policies-ec2-console
-  - id: approved-running
-    text: The AWS Config rule approved-amis-by-id marks running EC2 instances NON_COMPLIANT when their AMI is outside the configured list of approved AMI IDs.
-    source: https://docs.aws.amazon.com/config/latest/developerguide/approved-amis-by-id.html#approved-amis-by-id
   - id: efa-excluded
     text: Neither simplified automatic recovery nor CloudWatch action based recovery supports instances using an Elastic Fabric Adapter.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cloudwatch-recovery.html#requirements-for-cloudwatch-action-based-recovery
@@ -51,14 +45,6 @@ cards:
     q: A team needs encrypted EC2 images delivered into other accounts through Image Builder. What key access is required?
     a: Access to source and destination KMS keys. Image Builder re-encrypts the distributed image with the designated destination Region key; destination accounts can launch or modify their images.
     facts: [imagebuilder-distribution, imagebuilder-keys, imagebuilder-reencrypt]
-  - id: ec2-026
-    q: A team must restrict which AMIs a user can use to launch EC2 instances. Which permission should it scope to approved image resources?
-    a: ec2:RunInstances in the user's IAM policy. Resource-level permissions can restrict which AMIs the user may launch.
-    facts: [approved-launch]
-  - id: ec2-027
-    q: A team needs to identify running EC2 instances whose AMI IDs are outside its approved list. Which AWS Config rule fits?
-    a: approved-amis-by-id. Configure the approved AMI IDs; the rule marks running instances using other images NON_COMPLIANT.
-    facts: [approved-running]
   - id: ec2-019
     q: An EC2 workload uses an Elastic Fabric Adapter. Can either simplified automatic recovery or CloudWatch action based recovery restore the instance after a host failure?
     a: No. Both mechanisms exclude instances using EFA.
@@ -68,6 +54,10 @@ cards:
     q: How should missing data be handled for a CloudWatch alarm configured to recover an EC2 instance?
     a: Treat missing data as missing and trigger the action only in ALARM state. AWS recommends this configuration for EC2 action alarms.
     facts: [missing-data]
+revised:
+  - date: 2026-12-14
+    note: "AMI launch approval and AWS Config allowlist cards moved to AMI scope and sharing."
+    cards: []
 ---
 EC2 operations can require control over how Amazon Machine Images (AMIs) are distributed and used, as well as attention to recovery limits. Sharing, copying and distribution have different permission requirements, while recovery depends on the instance configuration and alarm settings.
 
@@ -76,15 +66,12 @@ EC2 operations can require control over how Amazon Machine Images (AMIs) are dis
 1. To launch from a shared AMI, the backing EBS snapshots need not be shared separately. Copying a shared EBS-backed AMI requires read permission for those snapshots.
 2. A copy has a new AMI ID and is independent of its source. Its launch permissions are not copied, so grant them on the new AMI.
 3. Image Builder cross-account distribution delivers images that destination accounts can launch or modify. For encrypted images, provide access to the source and destination KMS keys; Image Builder re-encrypts with the designated destination Region key.
-4. Restrict which AMIs a user can launch with resource-level permissions for `ec2:RunInstances`. To identify running instances outside an approved list, configure the AWS Config rule `approved-amis-by-id`.
-5. Check recovery eligibility: neither simplified nor CloudWatch action based recovery supports instances using an Elastic Fabric Adapter (EFA). For EC2 action alarms, AWS recommends treating missing data as missing and triggering actions only in `ALARM` state.
+4. Check recovery eligibility: neither simplified nor CloudWatch action based recovery supports instances using an Elastic Fabric Adapter (EFA). For EC2 action alarms, AWS recommends treating missing data as missing and triggering actions only in `ALARM` state.
 
 ### Exam cues
 
 - If the question says a shared AMI launches but cannot be copied, think backing snapshot read permission, because copying needs access that launching does not.
 - If the question says encrypted images must reach other accounts through Image Builder, think source and destination KMS key access, because distribution re-encrypts with the destination Region key.
-- If the question says restrict launch images, think `ec2:RunInstances` resource permissions, because they can limit the AMIs a user may use.
-- If the question says find running instances using unapproved images, think `approved-amis-by-id`, because it compares their AMI IDs with the configured list.
 - If the question says an instance uses EFA, think recovery exclusion, because neither recovery mechanism supports it.
 
 ### Remember

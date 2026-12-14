@@ -4,7 +4,7 @@ level: foundational
 order: 1
 facts:
   - id: instance-type
-    text: An EC2 instance type determines the hardware of the host computer; each type offers different compute, memory and storage capabilities and belongs to an instance family grouped by those capabilities.
+    text: "An EC2 instance type determines its host hardware capabilities; families group different compute, memory and storage capabilities, and selection should match the application requirements."
     source: https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html#instance-types
   - id: general
     text: General purpose instances balance compute, memory and networking, which suits applications that use them in equal proportions, such as web servers and code repositories.
@@ -172,6 +172,10 @@ cards:
     q: How can a team use a customized EC2 instance to prepare a replacement instance?
     a: Create an AMI from the customized instance and launch a replacement from that AMI.
     facts: [ami-instance-recovery]
+revised:
+  - date: 2026-12-14
+    note: "Clarified choosing an instance family from application resource needs."
+    cards: []
 ---
 An EC2 instance type sets the CPU, memory, storage and networking of a virtual server. Types are grouped into categories by what they're good at, so the first choice is the category that matches the workload.
 

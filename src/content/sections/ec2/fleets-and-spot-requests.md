@@ -31,11 +31,29 @@ facts:
     text: "A Spot capacity pool consists of unused EC2 capacity for a single instance type within a single Availability Zone."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html#spot-features
   - id: rebalance
-    text: "An EC2 rebalance recommendation signals that a Spot Instance is at elevated interruption risk; it can arrive before the two-minute interruption notice, but sometimes arrives with it."
+    text: "An EC2 rebalance recommendation signals elevated Spot interruption risk on a best-effort basis; it can precede the interruption notice or arrive alongside it, so an earlier signal is not guaranteed."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/rebalance-recommendations.html
   - id: interruption-notice
     text: "EC2 delivers Spot interruption notices on a best-effort basis via instance metadata and Amazon EventBridge; notices for stopping or terminating give two minutes, while hibernation starts immediately."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html
+  - id: spot-reclaim-causes
+    text: "EC2 can reclaim Spot Instances to reuse capacity, maintain a host or decommission hardware."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html
+  - id: spot-hibernation-request
+    text: "EC2 Spot hibernation requires a persistent Spot Instance request in addition to the instance hibernation prerequisites."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html#hibernation-prereqs-spot-request
+  - id: spot-stop-request
+    text: "A Spot request must be persistent to select stop as its interruption behavior; one-time requests support only termination."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html
+  - id: spot-event-type
+    text: "Amazon EventBridge identifies an EC2 Spot interruption notice with the detail type EC2 Spot Instance Interruption Warning."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html#ec2-spot-instance-interruption-warning-event
+  - id: spot-default-action
+    text: "The default EC2 Spot interruption behavior is termination."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html
+  - id: spot-max-price
+    text: "EC2 interrupts a Spot Instance if its Spot price exceeds a configured maximum; with no custom maximum, the price is capped at the On-Demand price."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html
 cards:
   - id: ec2-073
     q: A batch workload must keep 200 vCPUs of cheap capacity running across several instance types and AZs, replacing Spot Instances when they are interrupted. Which feature fits?
@@ -70,6 +88,38 @@ cards:
     q: "An EC2 Spot application needs automated interruption handling. Where can it receive notices, and can it assume a notice always arrives?"
     a: "Amazon EventBridge or instance metadata. Delivery is best effort, so the application must tolerate an interruption without a notice."
     facts: [interruption-notice]
+  - id: ec2-192
+    q: "An Amazon EC2 Spot Instance is interrupted even though its workload is healthy. Which infrastructure events can cause EC2 to reclaim it?"
+    a: "Capacity reuse, host maintenance or hardware decommissioning can cause reclamation."
+    facts: [spot-reclaim-causes]
+  - id: ec2-201
+    q: "An Amazon EC2 Spot Instance meets the AMI, memory and encrypted root-volume prerequisites for hibernation. Which Spot request type is also required?"
+    a: "A persistent Spot Instance request."
+    facts: [spot-hibernation-request]
+  - id: ec2-214
+    q: "An Amazon EC2 Spot request must stop its instance when interrupted. Can the operator use a one-time request?"
+    a: "No. Stop requires a persistent request; a one-time request supports only termination."
+    facts: [spot-stop-request]
+  - id: ec2-215
+    q: "An Amazon EventBridge rule must handle Amazon EC2 Spot interruption notices. Which detail type should it match?"
+    a: "EC2 Spot Instance Interruption Warning."
+    facts: [spot-event-type]
+  - id: ec2-220
+    q: "An Amazon EC2 one-time Spot request does not specify an interruption behavior. What happens by default when the instance is interrupted?"
+    a: "The instance is terminated."
+    facts: [spot-default-action]
+  - id: ec2-223
+    q: "An Amazon EC2 Spot application relies on always receiving a rebalance recommendation before its interruption notice. Is that assumption safe?"
+    a: "No. Delivery is best effort, and the signals can arrive together."
+    facts: [rebalance]
+  - id: ec2-227
+    q: "An Amazon EC2 Spot Instance has a custom maximum price below the new Spot price. What can cause interruption even when capacity is otherwise available?"
+    a: "The Spot price exceeded the configured maximum."
+    facts: [spot-max-price]
+revised:
+  - date: 2026-12-14
+    note: "Expanded Spot interruption handling and request prerequisites."
+    cards: []
 ---
 Fleets and Spot request types control how EC2 keeps cheap capacity running when Spot Instances come and go.
 
@@ -80,6 +130,20 @@ Fleets and Spot request types control how EC2 keeps cheap capacity running when 
 3. When Spot Instances are interrupted, the fleet requests replacements.
 4. Handle interruption signals from Amazon EventBridge or instance metadata. Delivery is best effort; hibernation begins immediately rather than allowing two minutes to prepare.
 5. Single Spot requests are one-time (default) or persistent (resubmitted after interruption).
+
+EC2 can reclaim Spot capacity for other demand, host maintenance or hardware decommissioning. A healthy application does not prevent these interruptions.
+
+To hibernate Spot Instances, use persistent requests and satisfy the instance hibernation prerequisites, including a supported AMI and an encrypted EBS root volume with room for memory.
+
+Use a persistent request when choosing stop as the interruption behavior. One-time requests support only termination.
+
+For an EventBridge rule that handles Spot interruptions, match the detail type `EC2 Spot Instance Interruption Warning`.
+
+Termination is the default Spot interruption behavior. Select another supported behavior explicitly when the workload requires it.
+
+Rebalance recommendations are best effort. Do not depend on receiving one early enough to prepare before the interruption notice.
+
+A custom maximum price introduces another interruption condition: EC2 interrupts the instance if the Spot price exceeds it. Without a custom maximum, the price is capped at the On-Demand price.
 
 ### Exam cues
 

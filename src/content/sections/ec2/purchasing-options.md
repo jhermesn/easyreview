@@ -16,14 +16,14 @@ facts:
     text: Savings Plans can save up to 72% on compute; Compute Savings Plans apply regardless of instance family, size, OS, tenancy or Region, and also to AWS Fargate and AWS Lambda.
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html#what-is-savings-plans
   - id: reserved
-    text: Reserved Instances lower costs in exchange for a commitment to a consistent instance configuration, including instance type and Region, for 1 or 3 years; they are a billing discount, not physical instances.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html#ec2-reserved-instances
+    text: "EC2 Reserved Instances discount matching On-Demand usage for a one- or three-year commitment; instance attributes include type, Region, platform and tenancy, with flexibility depending on the reservation scope."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html#ri-pricing-variable-instance-attributes
   - id: prefer-sp
     text: AWS recommends Savings Plans over Reserved Instances; both offer up to 72% off On-Demand, but Savings Plans don't tie you to an instance configuration.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html#ec2-reserved-instances
   - id: spot
-    text: Spot Instances use spare EC2 capacity at steep discounts and suit applications that are flexible about when they run and can be interrupted, such as batch jobs, data analysis and background processing.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html#using-spot-instances
+    text: "Spot Instances use spare EC2 capacity at discounted prices; EC2 can reclaim that capacity, so they suit interruptible, time-flexible work such as batch processing and data analysis."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html#spot-features
   - id: spot-notice
     text: "EC2 Spot interruption notices are best effort: stop and termination notices give two minutes of warning, while a hibernation notice arrives as hibernation begins."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html#spot-instance-termination-notices
@@ -49,7 +49,7 @@ facts:
     text: "There are four Savings Plans types: Compute, EC2 Instance, Database and SageMaker AI Savings Plans."
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
   - id: sp-rates
-    text: EC2 Instance Savings Plans save up to 72% for a commitment to one instance family in one Region; Compute Savings Plans save up to 66% but apply across instance families, Regions, Fargate and Lambda.
+    text: "EC2 Instance Savings Plans save up to 72% for one family in one Region while allowing changes of size, operating system and tenancy; Compute Savings Plans save up to 66% across families and Regions and also cover Fargate and Lambda."
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
   - id: stopped-billing
     text: "A stopped EC2 instance is not billed for usage or data transfer, but its attached EBS volumes keep being charged."
@@ -84,6 +84,9 @@ facts:
   - id: dedicated-instance-billing
     text: "Dedicated Instances are billed for instance usage on single-tenant hardware."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+  - id: on-demand-interruption-control
+    text: "On-Demand EC2 customers choose when to stop, hibernate or terminate their instances; Spot Instances can also be interrupted when EC2 reclaims capacity."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html#key-differences-spot-on-demand
 cards:
   - id: ec2-036
     q: A company runs a steady workload on EC2 for the next three years but may change instance families. Which purchasing option saves the most while staying flexible?
@@ -162,10 +165,29 @@ cards:
     a: No. The request can fail if EC2 lacks sufficient capacity.
     trap: true
     facts: [capacity-request-failure]
+  - id: ec2-206
+    q: "Why must an Amazon EC2 batch workload tolerate interruptions before it uses Spot Instances?"
+    a: "EC2 can reclaim the spare capacity. Spot fits work that can tolerate interruptions."
+    facts: [spot]
+  - id: ec2-212
+    q: "An Amazon EC2 workload cannot tolerate spare capacity being reclaimed. Which purchasing option gives the customer control of stop, hibernate and termination timing?"
+    a: "On-Demand Instances. Spot Instances can be interrupted when EC2 needs their capacity."
+    facts: [on-demand-interruption-control]
+  - id: ec2-216
+    q: "An Amazon EC2 operator investigates why On-Demand usage does not receive a Reserved Instance discount. Which configuration attributes should be compared?"
+    a: "Instance type, Region, platform and tenancy, accounting for the reservation's scope and flexibility."
+    facts: [reserved]
+  - id: ec2-226
+    q: "An Amazon EC2 workload changes operating system and instance size within the same family and Region. Can its EC2 Instance Savings Plan still apply?"
+    a: "Yes. The plan allows size, operating-system and tenancy changes within its committed family and Region."
+    facts: [sp-rates]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [ec2-127]
+  - date: 2026-12-14
+    note: "Clarified Spot reclamation and commitment discount matching."
+    cards: []
 ---
 Amazon EC2 charges the same instance in different ways depending on how much you commit and how much interruption you accept. Choosing well can cut compute costs sharply.
 
@@ -185,6 +207,14 @@ Amazon EC2 charges the same instance in different ways depending on how much you
 2. Cover steady usage with Savings Plans; AWS recommends them over Reserved Instances.
 3. Move fault-tolerant work to Spot. Notices are best effort; stop and termination notices give two minutes, while hibernation begins immediately.
 4. Use Dedicated Hosts when licenses are tied to sockets or cores.
+
+Spot uses spare capacity that EC2 can reclaim. Select it for work that can tolerate interruptions and flexible run times.
+
+On-Demand gives the customer control of interruption timing. Spot also permits EC2 to reclaim capacity, so account for that operational difference when choosing a purchasing option.
+
+When checking Reserved Instance discount matching, compare instance type, Region, operating-system platform and tenancy, then account for the reservation's scope and flexibility.
+
+An EC2 Instance Savings Plan stays tied to a family and Region, but supports changes of size, operating system and tenancy within that scope.
 
 ### Exam cues
 
