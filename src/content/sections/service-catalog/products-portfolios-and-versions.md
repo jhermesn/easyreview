@@ -98,9 +98,6 @@ AWS Service Catalog gives users approved infrastructure templates they can deplo
 
 ### Exam cues
 
-- If the question says keep a shared portfolio synchronized across accounts, think a shared reference, because StackSets catalog copies need redeployment for updates.
-- If the question says give local users an imported product, think a local portfolio, because recipients can associate the product and grant access there.
-- If the question says change products in an imported portfolio, think the source administrator, because recipients cannot add or change its products.
 - If the question says which identifiers can AWS Service Catalog AutoTags attach to supported provisioned resources, think the provisioning principal, portfolio, product and provisioned product ARNs, because service Catalog AutoTags include the ARNs of the provisioning principal, portfolio, product and provisioned product on supported resources.
 
 - If the question says can a recipient delete an imported AWS Service Catalog portfolio, think no. The recipient can remove the imported portfolio locally, because a recipient can remove an imported Service Catalog portfolio but cannot delete it.

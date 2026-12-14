@@ -162,7 +162,6 @@ The public path `/aws/service/ami-windows-latest` contains Windows AMI IDs. A st
 
 ### Exam cues
 
-- If the question says conditionally publish an output, think an output Condition, because parameters do not have that property.
 - If the question says one template must serve test and production, think parameters and conditions, because inputs and conditional resources avoid manual template edits.
 - If the question says a string input must match an approved pattern, think `AllowedPattern`, because the parameter constraint rejects other values.
 - If the question says current AMI IDs must work across Regions, think an SSM parameter type with an AWS public parameter key, because the stack operation resolves the value.

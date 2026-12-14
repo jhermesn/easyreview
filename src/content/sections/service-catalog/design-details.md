@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER service-catalog/design-details"
+title: Shared references and catalog copies
 level: associate
 order: 80
 facts:
@@ -29,18 +29,23 @@ cards:
     a: "No. The source administrator controls its products; the recipient can use the imported products locally."
     facts: [imported-restrictions, imported-local-access]
 ---
-PLACEHOLDER first paragraph.
+AWS Service Catalog can share a portfolio reference across accounts or deploy catalog copies with CloudFormation StackSets. The choice affects how updates reach recipient accounts.
 
 ### How it works
 
-PLACEHOLDER
+1. Share a portfolio account to account or through AWS Organizations. The imported reference follows changes to the source portfolio's products and constraints.
+2. To give local users access, the recipient can add an imported product to a local portfolio and grant users access to it.
+3. The recipient cannot add products to the imported portfolio or change its products. Catalog copies deployed with StackSets need redeployment to receive updates.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says portfolio changes should reach recipient accounts, think a shared reference, because its products and constraints follow the source.
+- If the question says grant local users access to an imported product, think a local portfolio, because the recipient can add the product and grant access there.
+- If the question says update a catalog deployed as StackSets copies, think redeployment, because copies do not receive updates through a shared reference.
 
 ### Remember
 
-PLACEHOLDER
+- Account-to-account and AWS Organizations sharing import a reference that follows source changes.
+- Recipients cannot add or change products in an imported portfolio.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** An imported portfolio is not a catalog copy deployed with StackSets. The reference follows source changes, while the copies need redeployment.

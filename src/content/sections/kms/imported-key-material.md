@@ -50,15 +50,18 @@ cards:
     a: No. KMS never returns imported key material, so the team must keep its own copy outside KMS.
     facts: [no-export]
   - id: kms-084
-    q: "A security team brings its own signing and HMAC material to AWS KMS. Is importing limited to symmetric encryption keys?"
-    a: "No. Supported asymmetric and HMAC keys also accept imported material. ML-DSA and ML-KEM keys do not."
-    trap: true
-    facts: [supported-import-types]
+    q: "A team imports key material into AWS KMS and sets it to expire. What happens when the material expires, and how can the team restore the key?"
+    a: "The KMS key becomes unusable. Reimport the same key material to restore it, so keep a copy outside KMS."
+    facts: [delete-expire, no-export]
   - id: kms-085
     q: "A team backs up imported symmetric AWS KMS material and imports the same bytes into an unrelated KMS key. Can that key or the external backup decrypt the original KMS ciphertext?"
     a: "No. Symmetric KMS ciphertext is bound to its original KMS key and is not portable to an unrelated key or an external decryptor."
     trap: true
     facts: [symmetric-ciphertext-binding]
+revised:
+  - date: 2026-12-14
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [kms-084]
 ---
 Imported key material lets you bring your own key bytes into a KMS key. You gain control over the material and take on responsibility for its availability.
 

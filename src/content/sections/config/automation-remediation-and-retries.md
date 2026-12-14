@@ -291,12 +291,6 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 
 ### Exam cues
 
-- If the question says remove unrestricted SSH on port 22, think AWS-DisableIncomingSSHOnPort22, because it removes the matching security group rules.
-
-- If the question says add tags after a compliance finding, think a Systems Manager Automation runbook, because it can call a tagging API.
-
-- If the question says a periodic evaluation kept the same status, think no new compliance change notification, because the status did not change.
-
 - If the question says invoke Lambda after an AWS Config compliance change, think an EventBridge rule, because it can match the event and target the function.
 - If the question says automatically correct noncompliant resources, think Config remediation plus an Automation runbook, because the evaluation and corrective action have separate responsibilities.
 - If the question says alert on unrestricted incoming SSH but let a person decide the fix, think `restricted-ssh`, EventBridge, SNS, and manual remediation, because automatic correction is not required for notification.

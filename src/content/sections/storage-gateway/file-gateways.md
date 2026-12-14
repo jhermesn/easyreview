@@ -145,8 +145,6 @@ S3 File Gateway lets existing applications use shared files while storing their 
 
 ### Exam cues
 
-- If the question says replace an S3 File Gateway with an empty cache, think upload pending writes first, because the replacement downloads cached data from AWS.
-
 - If the question says a file share cannot read an archived object, think restore the object, because Glacier Flexible Retrieval objects require restoration.
 
 - If the question says install software inside a Storage Gateway appliance, think the managed update mechanism, because other changes can cause malfunction.

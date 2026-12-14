@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cloudtrail/design-details"
+title: Delivery costs and digest validation
 level: associate
 order: 110
 facts:
@@ -54,18 +54,24 @@ cards:
       - digest-signature
       - cli-validation
 ---
-PLACEHOLDER first paragraph.
+CloudTrail trail delivery has costs and failure behavior to consider. Log file integrity validation also helps auditors detect changes or deletion after delivery.
 
 ### How it works
 
-PLACEHOLDER
+1. If an S3 destination is misconfigured, CloudTrail retries delivery for 30 days. Attempted deliveries are subject to standard CloudTrail charges.
+2. Check `GetTrailStatus` for delivery errors. `LatestDeliveryError` reports S3 errors, except request timeouts; `LatestCloudWatchLogsDeliveryError` reports CloudWatch Logs errors.
+3. Enable integrity validation. CloudTrail uses SHA-256 hashes for log files and delivers an hourly digest with references and hashes for delivered logs. A hash is a fingerprint of a file.
+4. CloudTrail signs each digest with SHA-256 and RSA using a Region-specific private key. The matching public key verifies the signature, and each digest includes the previous digest signature when one exists. Run `validate-logs` to check digest files and referenced log files for modification or deletion.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a bucket policy prevents delivery, think 30 days of retries, because CloudTrail attempts redelivery to a misconfigured S3 destination.
+- If the question says account trails duplicate an organization trail's management events, think additional charges, because only one copy of ongoing management events delivered to S3 by a trail is free.
+- If the question says detect changes to delivered log files, think integrity validation and `validate-logs`, because signed digests contain references and hashes for the logs.
 
 ### Remember
 
-PLACEHOLDER
+- Additional management event copies, data events and network activity events are charged. S3 storage is billed separately.
+- Digest delivery is hourly. Log hashes use SHA-256; digest signatures use SHA-256 with RSA.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A free copy of management events does not make every trail copy free. Additional copies are charged, and S3 storage is billed separately.

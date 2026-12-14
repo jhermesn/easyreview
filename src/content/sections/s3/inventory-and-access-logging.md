@@ -126,9 +126,13 @@ cards:
     trap: true
     facts: [public-access-paths]
   - id: s3-266
-    q: "An Amazon S3 bucket contains older unencrypted objects. How can a team select them for a batch encryption job without handling every object manually?"
-    a: "Query S3 Inventory encryption metadata with Athena, use the selected objects in a manifest, and run S3 Batch Operations Copy to write encrypted copies."
-    facts: [inventory-encryption-copy, inventory-metadata, inventory-query]
+    q: "A team needs to identify unencrypted Amazon S3 objects in a weekly report and analyze the results with SQL. Which features should it use?"
+    a: "Configure S3 Inventory to include encryption status, then query the report with Amazon Athena."
+    facts: [inventory-purpose, inventory-metadata, inventory-query]
+revised:
+  - date: 2026-12-14
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [s3-266]
 ---
 S3 Inventory answers what objects exist and which metadata they have. Access logging and CloudTrail data events answer what requests were made; they serve different audit needs.
 
@@ -147,7 +151,6 @@ S3 Inventory answers what objects exist and which metadata they have. Access log
 
 ### Exam cues
 
-- If the question says estimate the cost of S3 access logs delivered to a bucket, think storage and access charges, because enablement and delivery add no charge.
 
 - If the question says an S3 audit needs a scheduled object catalog, think Inventory, because it lists objects and selected metadata.
 - If the question says an S3 audit needs object read and write calls, think CloudTrail data events, because Inventory is not a request log.

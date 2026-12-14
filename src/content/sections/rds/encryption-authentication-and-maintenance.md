@@ -181,8 +181,6 @@ For IAM database authentication, grant the application role `rds-db:connect` on 
 
 ### Exam cues
 
-- If the question says where can a team inspect pending maintenance for an Amazon RDS DB instance, think in the RDS console, review the instance maintenance status, because the RDS console shows pending maintenance and its status for each DB instance.
-
 - If the question says how do mandatory and optional RDS operating system updates differ, think rDS applies a mandatory update after its apply date during a maintenance window. Customers must apply optional updates, because rDS applies mandatory operating system updates after their apply date during a maintenance window; optional operating system updates require customer action.
 
 - If the question says can encryption be disabled on an existing encrypted Amazon RDS DB instance, think no. The encrypted instance cannot be changed to unencrypted, because encryption cannot be turned off on an existing encrypted RDS DB instance.

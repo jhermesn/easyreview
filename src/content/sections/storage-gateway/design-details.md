@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER storage-gateway/design-details"
+title: Cache and Volume Operations
 level: associate
 order: 40
 facts:
@@ -58,18 +58,26 @@ cards:
     a: "Read requests served from cache and the share of cache storage in use, respectively."
     facts: [cache-hit, cache-used]
 ---
-PLACEHOLDER first paragraph.
+Storage Gateway cache and volume operations help manage gateway replacement, storage capacity and recovery. The right procedure depends on whether the disk holds cache, an upload buffer or a stored volume.
 
 ### How it works
 
-PLACEHOLDER
+1. To replace an S3 File Gateway with an empty cache, wait for pending writes to upload before setting up the replacement.
+2. To recover an irrecoverable stored volume, create a volume using the original local disk and select Preserve existing data.
+3. To expand a volume, create a snapshot and use it to create a larger volume. A cached volume can also be cloned into a larger new volume.
+4. Before detaching an EBS volume allocated to the upload buffer of an EC2-hosted gateway, shut down the gateway.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says replace an S3 File Gateway with a fresh cache, think upload pending writes first, because the replacement can start with an empty cache.
+- If the question says recover an irrecoverable stored volume from its local disk, think Preserve existing data, because the original disk can be used to recreate the volume.
+- If the question says expand a cached volume without a snapshot, think clone it into a larger volume, because cached volumes support cloning.
+- If the question says detach an EBS upload buffer volume from an EC2-hosted gateway, think shut down the gateway first, because that is required before detaching it.
 
 ### Remember
 
-PLACEHOLDER
+- `CacheHitPercent` is the percentage of read requests served from the gateway cache.
+- `CachePercentUsed` is the percentage of allocated gateway cache storage in use.
+- Removing or resizing an allocated cache disk can take the gateway offline.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Cache hit percentage measures reads served from cache, not how much cache storage is in use.

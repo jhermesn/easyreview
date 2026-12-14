@@ -29,9 +29,9 @@ facts:
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html#configuration-timeout
 cards:
   - id: lambda-080
-    q: Which Lambda feature runs code at AWS locations close to CloudFront viewers?
-    a: Lambda@Edge.
-    facts: [edge, edge-events]
+    q: How can AWS Lambda run code in response to events from Amazon DynamoDB?
+    a: Amazon DynamoDB can invoke a Lambda function when an event occurs.
+    facts: [triggers-2]
   - id: lambda-081
     q: "How does billing work for AWS Lambda compute resources?"
     a: "You pay only for the compute resources used when your code runs, with no servers to provision or manage."
@@ -60,6 +60,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [lambda-081]
+  - date: 2026-12-14
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [lambda-080]
 ---
 AWS Lambda runs your code when an event happens, with no servers for you to manage.
 

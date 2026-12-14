@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER elastic-load-balancing/design-details-2"
+title: Queue metrics and target selection
 level: associate
 order: 100
 facts:
@@ -51,18 +51,27 @@ cards:
     facts: [target-health-counts, deregistration-counts]
     trap: true
 ---
-PLACEHOLDER first paragraph.
+Load balancer metrics distinguish waiting work, rejected requests, failed connections, and target health. ALB routing and health check settings control target selection and response deadlines.
 
 ### How it works
 
-PLACEHOLDER
+1. For Classic Load Balancer, use `SurgeQueueLength` to count HTTP requests or TCP connections waiting for a healthy instance. `SpilloverCount` counts requests rejected when the surge queue is full, while `BackendConnectionErrors` counts failed connections to registered instances, including health check connection errors.
+2. For ALB, the least outstanding requests algorithm selects the target with the fewest requests in progress. `HealthCheckTimeoutSeconds` sets how long a target can go without responding before a health check fails.
+3. Use `HealthyHostCount` and `UnHealthyHostCount` to track target health for an ALB and target group. Deregistering a target lowers the healthy count without raising the unhealthy count.
+4. Use `ActiveConnectionCount` for concurrent TCP connections on both the client and target sides of an ALB.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says requests are rejected when a Classic Load Balancer queue is full, think `SpilloverCount`, because it counts those rejections.
+- If the question says distinguish waiting work from failed instance connections, think `SurgeQueueLength` and `BackendConnectionErrors`, because they measure the queue and connection failures respectively.
+- If the question says choose the ALB target with the fewest requests in progress, think least outstanding requests, because it selects by outstanding work.
+- If the question says an ALB target does not respond to a health check in time, think `HealthCheckTimeoutSeconds`, because it sets the response deadline.
+- If the question says the ALB healthy target count fell, think deregistration as well as target health, because deregistration can lower that count without raising the unhealthy count.
 
 ### Remember
 
-PLACEHOLDER
+- Classic Load Balancer `BackendConnectionErrors` includes health check connection errors.
+- ALB `ActiveConnectionCount` includes concurrent TCP connections on both sides of the load balancer.
+- ALB target deregistration lowers `HealthyHostCount` without raising `UnHealthyHostCount`.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** ALB `ActiveConnectionCount` is not a count of distinct users. It counts concurrent TCP connections on both sides of the load balancer.

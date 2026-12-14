@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER s3/more-essentials"
+title: S3 costs, transfers, and MFA Delete
 level: foundational
 order: 250
 facts:
@@ -40,18 +40,28 @@ cards:
     a: "No additional S3 notification fee applies; destination services can charge."
     facts: [event-notification-cost]
 ---
-PLACEHOLDER first paragraph.
+Amazon S3 offers options for transferring objects and adding authentication to sensitive versioning operations. Understanding request, transfer and notification charges helps estimate costs.
 
 ### How it works
 
-PLACEHOLDER
+1. GET and COPY request charges depend on the request type and storage class.
+2. Internet data transfer into S3 is free. Transfer out is subject to pricing and applicable allowances.
+3. S3 Transfer Acceleration supports both GET and PUT requests through its acceleration endpoint.
+4. When MFA Delete is enabled, permanently deleting an object version or changing the bucket versioning state requires additional authentication.
+5. S3 Event Notifications have no additional S3 notification charge, but destination services can charge.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says estimate GET or COPY request costs, think request type and storage class, because both affect charges.
+- If the question says transfer data over the internet, think free transfer in and priced transfer out, because outbound transfer is subject to pricing and applicable allowances.
+- If the question says download or upload with Transfer Acceleration, think GET or PUT through the acceleration endpoint, because it supports both requests.
+- If the question says add authentication for permanent version deletion or versioning state changes, think MFA Delete, because it requires additional authentication for those operations.
+- If the question says estimate Event Notification costs, think destination service charges, because S3 adds no notification charge.
 
 ### Remember
 
-PLACEHOLDER
+- Internet transfer into S3 is free; transfer out is subject to pricing and applicable allowances.
+- MFA Delete covers permanent version deletion and changes to bucket versioning state.
+- Event Notifications have no additional S3 notification charge; destination charges can apply.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Transfer Acceleration supports downloads as well as uploads. Use its acceleration endpoint for GET and PUT requests.

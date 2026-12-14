@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ebs/operations-in-depth-3"
+title: Snapshot events and retention errors
 level: professional
 order: 90
 facts:
@@ -29,18 +29,23 @@ cards:
     a: "No. EBS stores snapshots in S3 buckets that customers cannot access through the S3 API."
     facts: [snapshot-s3]
 ---
-PLACEHOLDER first paragraph.
+EBS snapshot operations can use completion events to start a copy to another Region. Retention also needs attention when an age-based Data Lifecycle Manager (DLM) policy enters an error state.
 
 ### How it works
 
-PLACEHOLDER
+1. When a snapshot creation operation completes, EBS emits a `createSnapshot` event with a succeeded or failed result.
+2. An EventBridge rule can match the successful event and invoke a Lambda function to copy the snapshot to another Region.
+3. If snapshots expire while an age-based DLM policy is in error, they remain until manually deleted.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says copy a snapshot after creation, think EventBridge and Lambda, because a successful `createSnapshot` event can trigger the copy.
+- If the question says snapshots expired while an age-based DLM policy was in error, think manual deletion, because those snapshots remain retained.
+- If the question says access a snapshot through the S3 API, think no direct access, because the S3 buckets storing EBS snapshots are inaccessible to customers.
 
 ### Remember
 
-PLACEHOLDER
+- Snapshot creation completion events can report success or failure.
+- EBS snapshots are stored in S3, but customers cannot access their buckets through the S3 console or API.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Snapshots that expired while an age-based DLM policy was in error remain until manually deleted, even after the policy resumes.

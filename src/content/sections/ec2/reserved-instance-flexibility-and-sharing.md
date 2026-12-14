@@ -65,14 +65,13 @@ revised:
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [ec2-143]
 ---
-Reserved Instances are discounts on EC2 usage that matches their attributes. Their scope decides how flexible the discount is and whether it reserves capacity. In AWS Organizations, the discount can be shared across accounts.
+Reserved Instances are discounts on EC2 usage that matches their attributes. Their scope decides how flexible the discount is and whether it reserves capacity.
 
 ### How it works
 
 1. Buy for one or three years; three years saves more.
 2. Pick the class: Standard (biggest discount, modify only) or Convertible (exchangeable).
 3. Pick the scope: regional for flexibility, zonal for a capacity reservation.
-4. In an organization, the management account decides how discounts are shared among accounts.
 
 | Scope | Reserves capacity | AZ flexibility | Size flexibility |
 |---|---|---|---|
@@ -85,9 +84,8 @@ Reserved Instances are discounts on EC2 usage that matches their attributes. The
 - If the question says exchange an upfront Convertible Reserved Instance for No Upfront, think unavailable, because that exchange is not allowed.
 - If the question says maximize the Reserved Instance payment discount, think All Upfront, because it provides the largest discount against On-Demand pricing.
 - If the question says RI discount across instance sizes, think regional RI size flexibility.
-- If the question says reserve capacity in an AZ, think zonal RI or Capacity Reservation.
-- If the question says share RI discounts across accounts, think AWS Organizations consolidated billing.
-- If the question says change instance family during the term, think Convertible RIs or Savings Plans.
+- If the question says reserve capacity in an AZ, think zonal RI, because it reserves capacity in a specific AZ.
+- If the question says exchange a Reserved Instance, think Convertible, because Standard RIs can only be modified.
 
 ### Remember
 

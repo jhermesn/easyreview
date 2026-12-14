@@ -147,10 +147,7 @@ Data Lifecycle Manager (DLM) automates EBS snapshot and EBS-backed Amazon Machin
 
 ### Exam cues
 
-- If the question says access an EBS snapshot through the S3 API, think EBS snapshot APIs, because the underlying S3 bucket is not directly accessible.
 - If the question says an EBS volume is in error, think restore from a backup, because the volume data is unrecoverable.
-- If the question says an age-based DLM policy was in error when snapshots expired, think manual deletion, because those snapshots remain retained.
-- If the question says copy an EBS snapshot after creation, think EventBridge and Lambda, because the completion event can trigger copy logic.
 - If the question says delete selected snapshots on a schedule with Lambda, think custom selection and deletion logic, because EventBridge only invokes the function.
 - If the question says tagged EBS volumes need scheduled snapshots, cleanup and regional copies, think DLM, because its policy covers that lifecycle.
 - If the question says one backup plan spans storage and databases, think AWS Backup, because it supports multiple services.

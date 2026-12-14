@@ -165,8 +165,6 @@ CloudFormation bootstrap helpers configure EC2 software, while signals report wh
 
 `sources` downloads and unpacks an archive.
 
-Use `cfn-get-metadata` to fetch metadata without applying it. `cfn-init` applies the configuration.
-
 ### Exam cues
 
 - If the question says a bootstrap script ends before sending its required signal, think a missing signal and timeout, because CloudFormation waits for the required successes.

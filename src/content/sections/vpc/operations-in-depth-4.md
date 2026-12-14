@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER vpc/operations-in-depth-4"
+title: Traffic Mirroring packet limits and ACL commands
 level: professional
 order: 140
 facts:
@@ -26,18 +26,24 @@ cards:
     a: "Use create-network-acl-entry to add a rule and replace-network-acl-entry to replace one."
     facts: [acl-cli-entry]
 ---
-PLACEHOLDER first paragraph.
+Traffic Mirroring can limit the portion of each packet it copies. The target's maximum transmission unit (MTU) can also truncate a mirrored packet. Network ACL entries can be added or replaced through the AWS CLI.
 
 ### How it works
 
-PLACEHOLDER
+1. Set the optional packet length in a Traffic Mirroring session to limit the number of bytes copied from each packet.
+2. When the target is a standalone instance, Traffic Mirroring truncates a mirrored packet that exceeds the target MTU.
+3. Use `create-network-acl-entry` to add a network ACL entry and `replace-network-acl-entry` to replace one.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says to copy only part of each packet, think session packet length, because it limits the bytes mirrored.
+- If the question says mirrored packets exceed a standalone instance target's MTU, think truncation, because Traffic Mirroring cuts them to the target MTU.
+- If the question says to add or replace a network ACL entry through the AWS CLI, think `create-network-acl-entry` or `replace-network-acl-entry`, because each command performs the named operation.
 
 ### Remember
 
-PLACEHOLDER
+- Packet length is an optional limit on bytes mirrored per packet.
+- A standalone instance target's MTU can truncate an oversized mirrored packet.
+- The CLI uses separate commands to add and replace network ACL entries.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Leaving packet length unset does not prevent truncation. A mirrored packet that exceeds a standalone instance target's MTU is still truncated.

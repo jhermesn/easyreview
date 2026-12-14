@@ -189,29 +189,17 @@ Volume Gateway gives existing servers block storage, which they access as disks.
 
 ### Exam cues
 
-- If the question says expand gateway cache, think add and allocate a new host disk, because existing allocated disks should not be resized.
-
-- If the question says compare cache read hits with cache occupancy, think CacheHitPercent and CachePercentUsed, because they measure different aspects of cache use.
+- If the question says expand gateway cache, think add and allocate a new host disk, because it adds cache capacity.
 
 - If the question says schedule volume backups centrally, think an AWS Backup plan, because it supports Storage Gateway volumes.
-
-- If the question says expand a cached volume by cloning, think a larger new volume, because cached volumes support this method.
-
-- If the question says expand a stored volume, think snapshot and create a larger volume, because the new volume can be based on the snapshot.
-
-- If the question says detach an EBS upload buffer volume, think shut down the gateway first, because that is the removal procedure.
 
 - If the question says select encryption for gateway data in S3, think SSE-S3 by default or SSE-KMS, because both are supported.
 
 - If the question says protect gateway traffic to AWS storage, think TLS, because Storage Gateway encrypts the transfer.
 
-- If the question says recover an irrecoverable stored volume from its disk, think a new volume with Preserve existing data, because the original local disk can be reused.
-
 - If the question says a gateway file system is corrupted, think fsck, because it can check for errors and attempt repair.
 
 - If the question says recover a failed gateway VM, think activate a new gateway, because hypervisor snapshots and AMIs do not restore a gateway VM.
-
-- If the question says resize an allocated gateway cache disk, think avoid it, because the gateway can go offline.
 
 - If the question says all block data must remain local for low latency, think stored volumes, because only backups move to AWS asynchronously.
 - If the question says reduce local block storage while retaining fast hot-data reads, think cached volumes, because S3 holds the primary dataset.

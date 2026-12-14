@@ -198,16 +198,11 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 
 - If the question says an S3-backed EC2 AMI, think instance store root on supported Linux instance types, because that image uses a local root volume.
 - If the question says select an EC2 instance for network throughput, think instance type and size, because bandwidth varies across them.
-- If the question says an EC2 launch fails, distinguish quota exhaustion from insufficient capacity, because each reports a different error.
 - If the question says an EC2 instance must forward traffic for another host, think disable source and destination checks, because they are enabled by default.
 - If the question says patch an EC2 guest operating system, think customer responsibility, because AWS manages the underlying infrastructure.
-- If the question says resize an instance store root, think migrate to a new instance, because it cannot be resized in place.
-- If the question says burst beyond earned credits, think Unlimited mode, because surplus credits can incur charges.
-- If the question says an instance terminates immediately after launch, think EBS quota, KMS access or a missing S3-backed image part, because each can prevent a successful launch.
-- If the question says insufficient EC2 capacity, think another Availability Zone, because available capacity differs by zone.
-- If the question says an EC2 instance needs a persistent public IPv4 address, think an Elastic IP address, because it is optional and can be moved.
+- If the question says an EC2 instance needs a persistent public IPv4 address, think an Elastic IP address, because it provides one and is optional.
 - If the question says launch a replacement with an EC2 instance's customizations, think an AMI created from the instance, because it can launch another instance.
-- If the question says launch the same EC2 image in another Region, think copy the AMI first, because an AMI is regional.
+- If the question says launch the same EC2 image in another Region, think copy the AMI, because the copy can launch instances there.
 - If the question says configure an EC2 instance at launch, think user data, because it can run configuration scripts.
 - If the question says balanced or general web workload, think general purpose.
 - If the question says CPU-bound processing, think compute optimized.

@@ -187,7 +187,6 @@ For a separate failover approach, a network interface is a virtual network card.
 
 ### Exam cues
 
-- If the question says disable EC2 system checks, think unavailable, because EC2 manages those checks; application checks are optional and customer managed.
 - If the question says host failure while preserving instance ID and addresses, think recover, because it attempts to restore the same instance on other hardware.
 - If the question says only the instance status check fails, think reboot or instance repair, because the recover action cannot use `StatusCheckFailed_Instance`.
 - If the question says an instance belongs to an Auto Scaling group, think group health-based replacement, because individual-instance recovery excludes group members.
@@ -199,7 +198,6 @@ For a separate failover approach, a network interface is a virtual network card.
 - `StatusCheckFailed_System`: 0 means passed; 1 means failed.
 - Simplified recovery is enabled by default only on supported instances. CloudWatch recovery needs an alarm action.
 - With instance store volumes attached at launch, CloudWatch recovery supports M3, C3, R3, X1, X1e, X2idn and X2iedn. It loses their local data.
-- A stop and start typically moves an EBS-backed instance to a new host and releases an automatically assigned public IPv4 address.
 
 > **Trap:** Recovery preserves instance identity, addresses and EBS volumes, but not RAM or instance store contents. It is not a guarantee of recovery when capacity is unavailable.
 

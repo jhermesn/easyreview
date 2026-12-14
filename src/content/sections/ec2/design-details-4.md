@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ec2/design-details-4"
+title: Instance operations and launch issues
 level: associate
 order: 170
 facts:
@@ -65,18 +65,27 @@ revised:
     note: A stop releases an automatic public IPv4 address, and restart replaces it only when the instance is eligible.
     cards: [ec2-125]
 ---
-PLACEHOLDER first paragraph.
+EC2 instance operations include managing status checks, changing instance types and diagnosing launch failures. The root volume type and the reported error help determine what to do next.
 
 ### How it works
 
-PLACEHOLDER
+1. EC2 manages system, instance, attached EBS and performance status checks. Application status checks are optional and managed by the customer.
+2. To change a compatible EBS-backed instance's type, stop it first and plan for downtime. An instance with an instance store root volume must migrate to a new instance to change type.
+3. Starting a stopped EBS-backed instance typically moves it to a new host. A manual stop releases an automatically assigned public IPv4 address; a new one is assigned at start only if the instance is configured and eligible.
+4. If an instance terminates immediately after launch, check the EBS volume quota, access to the KMS key for the root EBS volume and whether the S3-backed AMI is missing an image part.
+5. If a launch reports a quota error, the requested instances would exceed the account quota. `InsufficientInstanceCapacity` means EC2 lacks available On-Demand capacity; retry without specifying an Availability Zone or use another zone.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says disable EC2 system status checks, think unavailable, because EC2 manages them and does not allow them to be disabled.
+- If the question says change the type of an instance with an instance store root, think migration to a new instance, because that root volume requires it.
+- If the question says an instance terminates immediately after launch, think EBS quota, root volume KMS key access or a missing S3-backed AMI image part, because each can cause termination.
+- If the question says `InsufficientInstanceCapacity`, think another Availability Zone or no specified zone, because the error reports a lack of available On-Demand capacity.
 
 ### Remember
 
-PLACEHOLDER
+- Application status checks are optional; EC2 managed checks cannot be disabled or deleted.
+- Stop a compatible EBS-backed instance before changing its type and allow for downtime.
+- A manual stop releases an automatically assigned public IPv4 address. A replacement depends on configuration and eligibility.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** An instance quota error and `InsufficientInstanceCapacity` have different causes. The first means the request would exceed the account quota; the second means EC2 lacks available On-Demand capacity.

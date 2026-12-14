@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cloudformation/operations-in-depth-3"
+title: Stack protection and template operations
 level: professional
 order: 260
 facts:
@@ -67,18 +67,28 @@ cards:
     a: "A Lambda-backed custom resource."
     facts: [lambda-custom-resource]
 ---
-PLACEHOLDER first paragraph.
+CloudFormation provides controls and helpers for stack updates and template operations. Choose the feature by its purpose: protect resources, inspect metadata, process template content, share outputs, or invoke a custom resource provider.
 
 ### How it works
 
-PLACEHOLDER
+1. Use a stack policy to restrict update actions on selected resources. Allow the updates you need and explicitly deny updates to a resource that needs protection. IAM controls access to AWS actions and resources.
+2. Use `cfn-get-metadata` to fetch and print resource metadata. Use `cfn-init` to read `AWS::CloudFormation::Init` metadata and apply packages, files, commands, and services.
+3. Use `Fn::Transform` to invoke a macro that processes part of a template. To share an output instead, publish it with `Outputs.Export` and read it with `Fn::ImportValue` in another stack.
+4. Attach a condition to an output to control whether it is created. A parameter definition has no `Condition` property.
+5. Use a Lambda-backed custom resource when its provider must be invoked as the custom resource is created, updated, or deleted.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says protect a database while updating other resources, think an explicit stack policy `Deny` for the database and an `Allow` for the intended updates, because `Deny` overrides an overlapping `Allow`.
+- If the question says inspect metadata without applying it, think `cfn-get-metadata`, because it fetches and prints the metadata.
+- If the question says process part of a template with a macro, think `Fn::Transform`, because `Fn::ImportValue` reads an exported output.
+- If the question says create an output only when a condition is met, think a condition on the output, because parameter definitions do not support `Condition`.
+- If the question says invoke a Lambda provider for custom resource creation, update, or deletion, think a Lambda-backed custom resource, because CloudFormation invokes its provider for those operations.
 
 ### Remember
 
-PLACEHOLDER
+- Once a stack policy is set, updates without an explicit `Allow` are denied.
+- An explicit `Deny` overrides an overlapping `Allow`.
+- `NotResource` can exclude a resource from an `Allow`, but AWS recommends an explicit `Deny` to protect it.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A stack policy restricts resource update actions. Use IAM to control access to AWS actions and resources.

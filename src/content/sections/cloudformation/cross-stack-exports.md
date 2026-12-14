@@ -75,7 +75,6 @@ Cross-stack exports share values between independently managed CloudFormation st
 
 ### Exam cues
 
-- If the question says process a template fragment with a macro, think Fn::Transform, because Fn::ImportValue reads a stack export.
 - If the question says independent application stacks share a network identifier in one account and Region, think exports and `Fn::ImportValue`, because they share outputs across separate stack lifecycles.
 - If the question says deletion of an exporting stack is blocked, think remaining imports, because consumers lock the exported value and its producing stack.
 

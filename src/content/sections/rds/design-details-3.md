@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER rds/design-details-3"
+title: Custom availability and authentication details
 level: associate
 order: 120
 facts:
@@ -36,18 +36,25 @@ cards:
     a: "Yes. Users can keep signing in with passwords.\nOn PostgreSQL, a user granted `rds_iam` must use IAM: it takes precedence over that user's password."
     facts: [iam-password]
 ---
-PLACEHOLDER first paragraph.
+Amazon RDS design choices include availability for customized databases, data layout for access patterns, and authentication for database users. Each choice depends on the workload or engine.
 
 ### How it works
 
-PLACEHOLDER
+1. RDS Custom for Oracle and SQL Server can use a synchronous standby in another Availability Zone (AZ) for Multi-AZ deployments. Set up the prerequisites first, because RDS Custom runs inside your account.
+2. For transactional access to complete records, use a row-based layout. Columnar layouts suit analytical queries that scan selected columns.
+3. For an IAM-enabled RDS for MySQL user, authentication uses `AWSAuthenticationPlugin`. Standard database authentication can remain available when IAM database authentication is enabled.
+4. For a PostgreSQL user granted `rds_iam`, IAM authentication takes precedence over password authentication.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says an RDS Custom deployment needs a standby, think Multi-AZ, because it supports a synchronous standby in another AZ after prerequisites are set up.
+- If the question says a transactional workload accesses complete records, think row-based layout, because it suits that access pattern.
+- If the question says an IAM-enabled RDS for MySQL user needs authentication, think `AWSAuthenticationPlugin`, because that is the plugin used for the user.
+- If the question says a PostgreSQL user has `rds_iam`, think IAM authentication, because it takes precedence over that user's password.
 
 ### Remember
 
-PLACEHOLDER
+- RDS Custom for Oracle support ends March 31, 2027. After that date, its console and resources cannot be accessed.
+- IAM database authentication can coexist with standard database authentication.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Enabling IAM database authentication does not remove standard authentication for every user. A PostgreSQL user granted `rds_iam`, however, must use IAM authentication rather than a password.

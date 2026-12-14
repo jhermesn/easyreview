@@ -93,7 +93,6 @@ CloudTrail sends audit logs to S3 and can also send selected events to CloudWatc
 1. Configure the trail destination and encryption. The trail creation console enables SSE-KMS by default; disabling it selects SSE-S3.
 2. For SSE-KMS, choose a key in the bucket Region and authorize CloudTrail to generate data keys and describe the key. Readers need S3 read access and KMS decrypt permission. A disabled key or incorrect key policy blocks delivery.
 3. For CloudWatch Logs, select a log group in the current account and trail home Region. A log group holds related event streams. Give CloudTrail a role it can assume with `logs:CreateLogStream` and `logs:PutLogEvents` on those streams, and include organization stream permissions for an organization trail. The trail delivers the management, data, and Insights events it is configured to log.
-4. If delivery fails, inspect `GetTrailStatus`. `LatestDeliveryError` reports S3 errors, while `LatestCloudWatchLogsDeliveryError` reports CloudWatch Logs errors. The S3 error field does not report request timeouts.
 
 ### Exam cues
 
@@ -105,6 +104,5 @@ CloudTrail sends audit logs to S3 and can also send selected events to CloudWatc
 
 - `StopLogging` stops recording and delivery for the specified trail.
 - The KMS key Region follows the S3 bucket Region.
-- CloudTrail retries delivery to a misconfigured S3 destination for 30 days; attempted deliveries are subject to standard CloudTrail charges.
 
 > **Trap:** A multi-Region trail does not let its S3 encryption key reside in any Region. The key must match the destination bucket Region.

@@ -66,9 +66,9 @@ cards:
       - regional-targets
       - nfs-port
   - id: efs-023
-    q: Can an EC2 instance in another AWS Region mount an Amazon EFS file system?
-    a: Yes. Configure efs-utils with the file system's Region; the instance also needs network access to the file system.
-    facts: [other-region]
+    q: What type of storage does Amazon EFS provide, and how does its capacity change?
+    a: Shared file storage. Its capacity grows automatically as files are added, without provisioning capacity.
+    facts: [shared-files]
   - id: efs-028
     q: "How can on-premises Linux servers mount an Amazon EFS file system?"
     a: "Connect to its VPC through AWS Direct Connect or Site-to-Site VPN."
@@ -81,6 +81,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [efs-012, efs-029]
+  - date: 2026-12-14
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [efs-023]
 ---
 Amazon Elastic File System (Amazon EFS) is a shared file system that grows and shrinks with the files stored in it.
 

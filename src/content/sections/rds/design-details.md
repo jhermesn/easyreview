@@ -139,24 +139,21 @@ RDS design choices affect database access, availability and operations. These de
 
 ### How it works
 
-1. A Multi-AZ DB instance uses a synchronous standby. Automated backups can still cause elevated latency; Multi-AZ does not guarantee a backup window without performance impact. RDS Custom for Oracle and SQL Server also support a synchronous standby in another Availability Zone, but require prerequisites.
+1. Automated backups can still cause elevated latency in a Multi-AZ deployment; Multi-AZ does not guarantee a backup window without performance impact.
 2. For MariaDB, MySQL and PostgreSQL, IAM database authentication lets clients use a short-lived token instead of a password.
 3. Every DB instance has a private IP address in its VPC, a private virtual network. To make an instance publicly accessible, every subnet in its DB subnet group must be public, and the VPC must have DNS hostnames and DNS resolution enabled. See working with a DB instance in a VPC.
 4. RDS Proxy must be in the database's VPC and cannot be public. During failover, most client connections remain open, but connections in the middle of a transaction or SQL statement are canceled. The proxy accepts new connections immediately.
 5. A stopped DB instance starts automatically after its maximum stop period, so it does not miss required maintenance.
-6. For data modeling, relational tables store records as rows and attributes as columns. Row layouts suit transactions that touch complete records. Key-value access suits looking up a value by its key.
+6. For data modeling, relational tables store records as rows and attributes as columns. Key-value access suits looking up a value by its key.
 7. A DB instance can host multiple logical databases, depending on its engine. Estimate instance compute, provisioned storage and any provisioned IOPS separately.
 8. An eligible instance can change VPCs through a destination DB subnet group, after resolving Multi-AZ and replica restrictions.
 
 ### Exam cues
 
-- If the question says retain standard authentication after enabling RDS IAM authentication, think user-specific authentication, because PostgreSQL users granted rds_iam must use IAM.
 - If the question says protect traffic for an RDS IAM database authentication connection, think SSL or TLS, because IAM database authentication encrypts database traffic.
-- If the question says configure an RDS for MySQL database user for IAM authentication, think AWSAuthenticationPlugin, because it authenticates that user through IAM.
 - If the question says an EC2 application needs IAM database authentication to RDS, think instance profile credentials, because they can be used to access the database.
 - If the question says avoid storing a database password for a PostgreSQL client, think IAM database authentication, because it uses a token.
 - If the question says public access is enabled but the DB subnet group contains private subnets, think subnet configuration, because every subnet in the group must be public.
-- If the question says RDS Custom needs a standby, think Multi-AZ and its prerequisites, because RDS Custom runs inside your account.
 - If the question says a proxy client was executing a transaction during failover, think canceled connection, because in-flight work is interrupted.
 - If the question says a test instance should remain stopped indefinitely, think automatic restart, because RDS limits the stop period.
 - If the question says size RDS storage, think engine and instance class limits, because the primary volume maximum is not the same for every configuration.
@@ -166,7 +163,6 @@ RDS design choices affect database access, availability and operations. These de
 - IAM authentication tokens last 15 minutes.
 - A DB instance can remain stopped for at most 7 consecutive days.
 - RDS for MySQL supports up to 15 read replicas per source DB instance in the same Region.
-- RDS Custom for Oracle support ends March 31, 2027; its console and resources cannot be accessed afterward.
 - IAM database authentication decides who connects; database privileges decide what that user can do.
 
 > **Trap:** Public access on a DB instance does not make RDS Proxy public. The proxy remains private even when its database is publicly accessible.

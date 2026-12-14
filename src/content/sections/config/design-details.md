@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER config/design-details"
+title: Compliance notifications and remediation examples
 level: associate
 order: 80
 facts:
@@ -27,18 +27,23 @@ cards:
     facts: [disable-ssh-runbook]
 
 ---
-PLACEHOLDER first paragraph.
+AWS Config sends a notification when a resource's compliance status changes. Systems Manager Automation runbooks can also add tags or remove unrestricted SSH rules.
 
 ### How it works
 
-PLACEHOLDER
+1. When a resource's compliance status changes, AWS Config sends a compliance change notification.
+2. For tagging, a Systems Manager Automation runbook can use `aws:createTags` to add tags to EC2 or managed instances.
+3. For unrestricted SSH, the `AWS-DisableIncomingSSHOnPort22` runbook removes unrestricted inbound TCP port 22 rules from security groups.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a compliance status stays the same, think no new compliance change notification, because the status did not change.
+- If the question says add tags to an EC2 or managed instance, think `aws:createTags` in an Automation runbook, because it can add those tags.
+- If the question says remove unrestricted inbound SSH on port 22, think `AWS-DisableIncomingSSHOnPort22`, because it removes those security group rules.
 
 ### Remember
 
-PLACEHOLDER
+- Compliance change notifications follow a change in resource compliance status.
+- `AWS-DisableIncomingSSHOnPort22` removes unrestricted inbound TCP port 22 rules.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** An unchanged compliance result does not generate a new compliance change notification.

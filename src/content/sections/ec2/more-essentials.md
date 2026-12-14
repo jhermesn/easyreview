@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ec2/more-essentials"
+title: Reserved Instance payments and exchanges
 level: foundational
 order: 140
 facts:
@@ -27,18 +27,23 @@ cards:
     trap: true
     facts: [convertible-exchange-value]
 ---
-PLACEHOLDER first paragraph.
+EC2 Reserved Instances have payment options and can share discounts across accounts in an organization. Convertible Reserved Instances can also be exchanged when the required configuration changes.
 
 ### How it works
 
-PLACEHOLDER
+1. Choose All Upfront, Partial Upfront or No Upfront when paying for a Reserved Instance. With Partial or No Upfront, the rest is billed monthly over the term.
+2. The organization's management account controls sharing of Reserved Instance and Savings Plans discounts across accounts, account groups or the organization.
+3. Exchange a Convertible Reserved Instance for a reservation of equal or higher value. The instance family, operating system or tenancy can change.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says another account needs a Reserved Instance discount, think discount sharing, because the management account controls sharing across the organization.
+- If the question says pay for a Reserved Instance over the term, think Partial Upfront or No Upfront, because the remaining balance is billed monthly.
+- If the question says change the instance family, operating system or tenancy of a Convertible Reserved Instance, think exchange, because those attributes can change when the new reservation has equal or higher value.
 
 ### Remember
 
-PLACEHOLDER
+- Payment options: All Upfront, Partial Upfront or No Upfront.
+- Convertible exchanges have no limit on their number.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A Convertible Reserved Instance can be exchanged more than once, but the new reservation must be of equal or higher value.

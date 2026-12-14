@@ -124,8 +124,6 @@ ALB metrics show trends in errors, connections, and response time. Access logs r
 
 ### Exam cues
 
-- If the question says Classic Load Balancer requests are rejected after the queue fills, think `SpilloverCount`, because it counts those rejected requests.
-- If the question says count ALB users from active connections, think TCP connections on both sides, because `ActiveConnectionCount` is not a distinct user count.
 - If the question says trace an ALB request, think `X-Amzn-Trace-Id`, because ALB adds or updates that header.
 - If the question says choose an S3 bucket for ALB access logs, think the load balancer's Region, because the bucket must be in that Region.
 - If the question says an ALB returns HTTP 504 despite healthy targets, think connection and response timeouts, because health checks do not guarantee timely handling of every request.

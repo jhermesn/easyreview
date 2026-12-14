@@ -142,8 +142,6 @@ Flow Logs exclude traffic to the reserved default VPC router address and to the 
 ### Exam cues
 
 - If the question says a target flow log shows the Network Load Balancer as source, think client IP preservation is disabled, because the backend connection uses the load balancer private IP.
-- If the question says copy only part of each mirrored packet, think the session packet length, because it limits the bytes copied.
-- If the question says mirrored packets are truncated at a standalone instance, think target MTU, because oversized mirrored packets are truncated.
 - If the question says a new flow log is empty for an idle subnet, think generate traffic, because flow data needs active traffic on the monitored resource.
 - If the question says diagnose accepted versus rejected network connections, think Flow Logs, because they record flow metadata and actions.
 - If the question says read an HTTP body, think packet contents are unavailable in Flow Logs, because records contain metadata only.

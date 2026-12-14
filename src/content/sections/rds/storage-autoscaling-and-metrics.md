@@ -138,10 +138,6 @@ RDS storage autoscaling automatically grows a DB instance's allocated disk space
 
 ### Exam cues
 
-- If the question says which Amazon RDS metric measures disk space used by MySQL binary logs, think binLogDiskUsage, because binLogDiskUsage measures the disk space used by binary logs on RDS for MySQL and MariaDB.
-
-- If the question says which Amazon RDS metric measures available memory, think freeableMemory, because freeableMemory measures available random access memory for an RDS DB instance.
-
 - If the question says unpredictable disk growth, think storage autoscaling with a suitable maximum, because RDS can automatically increase allocated storage up to that limit.
 - If the question says rising disk queues and slow queries, think queue, latency, IOPS, and throughput metrics together, because they describe different parts of disk activity. IOPS means operations per second; throughput means bytes transferred per second.
 - If the question says CPU and memory use by process, think Enhanced Monitoring, because its process list reports both.

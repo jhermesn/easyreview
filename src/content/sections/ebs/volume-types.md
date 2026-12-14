@@ -269,9 +269,7 @@ EKS Auto Mode manages block storage without installing that CSI controller. Its 
 
 ### Exam cues
 
-- If the question says an EBS device name is already in use, think an available device name, because the instance may already use it.
 - If the question says a stuck volume needs force detachment, think last resort and file system repair, because force detachment can damage data.
-- If the question says a resized volume has no extra usable space, think extend the partition and file system, because changing EBS capacity does not extend them inside the operating system.
 - If the question says an impaired volume resumed I/O automatically, think Auto-Enabled I/O and check consistency, because the data may be inconsistent.
 - If the question says separate operating system and durable data, think separate EBS volumes, because the data volume can persist after termination.
 - If the question says a detached volume still costs money, think retained storage charges, because detaching does not delete it.
@@ -284,9 +282,7 @@ EKS Auto Mode manages block storage without installing that CSI controller. Its 
 
 - gp3 comes with 3000 IOPS plus 125 MiB/s.
 - gp2 baseline is 3 IOPS per GiB, bounded by 100 and 16000 IOPS. Eligible small volumes can burst to 3000 IOPS.
-- st1 and sc1 cannot boot an EC2 instance.
 - For direct volume creation, the console defaults to gp3; command line tools, API and SDK default to gp2.
-- EBS volume and instance: same AZ.
 - st1: 0.125 to 16 TiB, baseline 40 MiB/s per TiB, burst bucket, 500 MiB/s maximum.
 
 > **Trap:** An EBS IOPS setting alone does not establish application performance. The I/O size, instance limits and workload demand also matter.

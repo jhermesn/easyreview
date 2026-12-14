@@ -183,10 +183,10 @@ S3 buckets can hold source packages, build artifacts, and delivered log files. A
 
 1. Enable versioning for a CodePipeline S3 source and provide ZIP input when downstream actions require it. The artifact bucket is separate from this source bucket; artifact encryption can use a symmetric customer managed KMS key.
 2. Grant each log producer delivery access. An ALB log bucket must be in the load balancer Region and supports SSE-S3 only. Scope CloudTrail delivery grants to the required trails with `aws:SourceArn`.
-3. Use S3 arrival events to invoke Lambda for custom parsing. Read the bucket information and decode the URL-encoded object key from the JSON notification to locate the log file. Give the function source read access and destination write access; it can index records in OpenSearch or send batches to a CloudWatch Logs stream with `PutLogEvents`.
+3. Use S3 arrival events to invoke Lambda for custom parsing and indexing in OpenSearch. Give the function source read access and destination write access.
 4. Apply lifecycle transitions and expiration, including noncurrent-version actions. Protect retained log versions with Object Lock compliance retention when deletion must be prevented.
 5. For large uploads, initiate multipart upload, send parts in parallel, and complete it. Retry failed parts individually; complete or abort abandoned uploads to stop part-storage charges.
-6. For distant uploaders, consider Transfer Acceleration. Enable it and use the accelerate endpoint. A checksum is a calculated value used to detect data changes. Validate transfers with checksums rather than assuming an ETag, the object entity tag, is an MD5 digest of the file.
+6. For distant uploaders, consider Transfer Acceleration. Enable it and use the accelerate endpoint.
 
 ### Exam cues
 
@@ -197,11 +197,9 @@ S3 buckets can hold source packages, build artifacts, and delivered log files. A
 
 ### Remember
 
-- S3 arrival notifications identify the bucket and object; their object keys are URL encoded.
 - ALB delivery requires a same-Region destination, a delivery policy, and SSE-S3. CloudTrail has its own delivery policy.
 - Lifecycle needs separate noncurrent-version actions to remove older versions.
 - `bucket-name.s3-accelerate.amazonaws.com` is the Transfer Acceleration endpoint.
-- S3 rejects a supplied checksum mismatch with `BadDigest`; request stored checksums when downloading.
-- MD5 is a checksum algorithm. An ETag is the file MD5 only for qualifying single-part operations using plaintext or SSE-S3, not for multipart, SSE-KMS, or SSE-C objects.
+- MD5 is a checksum algorithm. An ETag is the file MD5 for qualifying single-part operations using plaintext or SSE-S3, but not for SSE-KMS or SSE-C objects.
 
 > **Trap:** A single blanket encryption policy can break a log producer. ALB access log delivery supports SSE-S3 rather than SSE-KMS.

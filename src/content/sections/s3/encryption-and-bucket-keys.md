@@ -238,7 +238,6 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 
 ### Exam cues
 
-- If the question says explicitly request SSE-KMS for an S3 upload, think the encryption header set to `aws:kms`, because that selects SSE-KMS.
 - If the question says enforce a particular KMS key without requiring upload headers, think a matching bucket default and a key-specific policy, because a policy can allow the default to supply the key.
 
 - If the question asks about rotation of AWS managed KMS keys, think annual rotation, because KMS rotates their key material every year.

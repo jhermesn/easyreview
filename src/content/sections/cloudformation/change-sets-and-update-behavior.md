@@ -243,12 +243,11 @@ A CloudFormation change set is a preview of a proposed stack operation. It separ
 | Some interruption | Update can disrupt resource operation |
 | Replacement | Create a resource with a new physical ID |
 
-The direct-update console workflow shows a change set preview. A stack policy requires explicit allows after it is set. Its `Principal` is `*`. `NotResource` can exclude a resource from an allow, but an explicit deny is recommended to protect it.
+The direct-update console workflow shows a change set preview. A stack policy's `Principal` is `*`.
 
 ### Exam cues
 
 - If the question says roll out an Auto Scaling group in batches, think AutoScalingRollingUpdate, because it can maintain capacity and wait for readiness signals.
-- If the question says protect a resource during stack updates, think a stack policy with an explicit Deny, because Deny overrides an overlapping Allow. IAM controls access to actions and resources.
 - If the question says a database might be replaced, think `Replacement` and `RequiresRecreation`, because the preview exposes resource and property replacement requirements.
 - If the question says all child-stack changes need review, think `IncludeNestedStacks`, because it previews the hierarchy before root execution.
 - If the question says an RDS DB instance needs a major upgrade, think `EngineVersion` plus `AllowMajorVersionUpgrade: true`, because one selects the version and the other permits that major change.

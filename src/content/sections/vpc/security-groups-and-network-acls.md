@@ -247,7 +247,6 @@ A VPC owner can also share its eligible security groups through AWS RAM with acc
 ### Exam cues
 
 - If the question says an application initiates a database connection, think allow its outbound traffic, because security groups control new outbound connections.
-- If the question says automate a network ACL rule change, think the create-network-acl-entry or replace-network-acl-entry CLI commands, because they manage ACL entries.
 - If the question says block inbound internet traffic to a VPC that has an internet gateway, with the least effort, think VPC Block Public Access in ingress-only mode, because NAT gateways and egress-only internet gateways keep outbound access working.
 - If the question says allow RDP administration, think trusted administrator IP ranges, because broad inbound access exposes the service.
 - If the question says block an IP range for an entire subnet, think an early ACL deny rule, because security groups cannot express deny rules.

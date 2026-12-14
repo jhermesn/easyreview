@@ -203,8 +203,6 @@ Multi-AZ keeps database copies in separate Availability Zones (AZs), which are i
 
 - If the question says a public RDS endpoint must be reached from outside its VPC, think the public IP address, because a publicly accessible DB instance has one in addition to its private address.
 
-- If the question says what is the default port for an RDS for MySQL DB instance, think 3306, unless a different port is configured, because rDS for MySQL uses port 3306 by default, unless a different port is configured.
-
 - If the question says compare RDS Single-AZ and Multi-AZ costs, think added standby resources, because Multi-AZ includes another instance and its storage.
 - If the question says storage under an RDS Multi-AZ primary fails, think automatic failover, because storage failure is a failover condition.
 - If the question says automatic recovery from an AZ failure, think Multi-AZ, because RDS manages a copy in another AZ and the failover.

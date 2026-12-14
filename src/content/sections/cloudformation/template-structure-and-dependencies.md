@@ -199,9 +199,9 @@ CloudFormation turns a JSON or YAML template into a stack, a group of resources 
 | Outputs | Expose selected stack values |
 | Metadata | Additional template information |
 | Rules | Validate parameters together |
-| Transform | Apply template macros, which process template content |
+| Transform | Optional template section |
 
-A public EC2 instance in a template that also creates its VPC and internet gateway needs `DependsOn` on the gateway attachment. Resource import adopts supported resources, while drift detection compares actual settings with the expected configuration. A Lambda-backed custom resource runs its provider during stack lifecycle operations.
+A public EC2 instance in a template that also creates its VPC and internet gateway needs `DependsOn` on the gateway attachment. Resource import adopts supported resources, while drift detection compares actual settings with the expected configuration.
 
 ### Exam cues
 

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ec2/operations-in-depth-3"
+title: Network cards and capacity reservations
 level: professional
 order: 150
 facts:
@@ -29,18 +29,23 @@ cards:
     a: "It cannot be transferred or used on a Dedicated Host. Eligible reservations can be shared."
     facts: [cr-sharing, cr-host]
 ---
-PLACEHOLDER first paragraph.
+EC2 network interface placement affects public IPv4 assignment and available bandwidth. Capacity Reservations have separate restrictions on sharing and Dedicated Hosts.
 
 ### How it works
 
-PLACEHOLDER
+1. When an instance stops or hibernates, EC2 releases its automatically assigned public IPv4 address. If a secondary network interface is attached, EC2 does not automatically assign a replacement when the instance starts.
+2. On some instance types, attach network interfaces to separate network cards to increase available bandwidth.
+3. Eligible Capacity Reservations can be shared across accounts, but cannot be transferred to another account or used with Dedicated Hosts.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a stopped instance has a secondary network interface, think no automatic public IPv4 replacement on restart, because EC2 released the original address and the secondary interface prevents replacement.
+- If the question says a supported instance needs more available network bandwidth, think interfaces on separate network cards, because some instance types support this arrangement.
+- If the question says another account needs reserved capacity, think sharing an eligible Capacity Reservation, because the reservation cannot be transferred.
 
 ### Remember
 
-PLACEHOLDER
+- EC2 releases an automatically assigned public IPv4 address on stop or hibernation.
+- Capacity Reservations cannot be used with Dedicated Hosts.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Sharing an eligible Capacity Reservation does not transfer it to another account. A Capacity Reservation cannot be used with a Dedicated Host.

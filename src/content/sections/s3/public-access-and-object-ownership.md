@@ -175,9 +175,6 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 
 ### Exam cues
 
-- If the question says an S3 object writer must grant the bucket owner access, think `PutObjectAcl` with ACLs enabled, because the object owner can grant permissions.
-- If the question says require a canned ACL on S3 uploads, think a bucket policy condition, because the policy can restrict the permitted request ACL.
-- If the question says edit the bucket ACL, think `WRITE_ACP` or `FULL_CONTROL`, because those grants include ACL write permission.
 
 - If the question says add server-side logic to an S3 static website, think a separate compute service, because S3 does not run server-side scripts.
 - If the question says an external account cannot access an S3 bucket, think check both bucket and identity permissions, because both accounts must grant access in this model.

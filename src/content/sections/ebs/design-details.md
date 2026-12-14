@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ebs/design-details"
+title: Volume resizing and device names
 level: associate
 order: 100
 facts:
@@ -32,18 +32,23 @@ cards:
     a: "Check the instance disk devices and choose an available device name."
     facts: [device-name-availability]
 ---
-PLACEHOLDER first paragraph.
+After enlarging an Amazon EBS volume, extend its partition and file system to use the extra capacity. When attaching a volume, check that its EC2 device name is available.
 
 ### How it works
 
-PLACEHOLDER
+1. After enlarging the volume, extend its partition if it has one, then extend its file system.
+2. On Windows, rescan disks and extend the volume using Disk Management or PowerShell.
+3. Before attaching another volume, check the instance's devices and choose an available device name.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says an enlarged EBS volume still has the old file system size, think partition and file system extension, because the extra capacity must be made usable.
+- If the question says Windows cannot extend a volume in Disk Management, think disk rescan, adjacent unallocated space and partition style, because the space must be immediately to the right and MBR has a size limit.
+- If the question says an EBS device name is already in use, think an available device name, because the volume needs an available name for attachment.
 
 ### Remember
 
-PLACEHOLDER
+- Windows Disk Management requires unallocated space immediately to the right of a volume to extend it.
+- A Windows volume using MBR partitioning cannot exceed 2 TB.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Enlarging the EBS volume alone does not extend its file system. Extend the partition if present, then extend the file system.

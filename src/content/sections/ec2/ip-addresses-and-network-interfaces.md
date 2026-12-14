@@ -162,8 +162,6 @@ An EC2 instance's network identity is its network interfaces and their addresses
 - If the question says EC2 public IPv4 assignment, think subnet defaults and launch settings, because the launch setting can override the subnet.
 - If the question says stop and start an EC2 instance, think retained private and Elastic IP addresses, because they persist with its network interfaces.
 - If the question says an IPv6-only subnet, think no IPv4 address, because the instance receives IPv6 only.
-- If the question says a restarted instance has a secondary network interface, think no automatic public IPv4 replacement, because that interface prevents it.
-- If the question says increase bandwidth on a supported multi-card instance, think interfaces on different network cards, because an extra interface alone does not increase bandwidth.
 - If the question says enhanced networking on a T3a instance, think ENA, because T3a uses the Nitro System.
 - If the question says move an EC2 network interface to a replacement, think a secondary interface, because the primary interface cannot be detached.
 - If the question says keep the same public IP across instance replacement, think Elastic IP.

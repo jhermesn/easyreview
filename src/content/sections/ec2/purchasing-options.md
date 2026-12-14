@@ -198,18 +198,15 @@ Amazon EC2 charges the same instance in different ways depending on how much you
 
 ### Exam cues
 
-- If the question says lowestPrice for Spot Fleet, think higher interruption risk, because the strategy does not consider capacity availability.
 - If the question compares Dedicated Host and Dedicated Instance costs, think per host versus per instance, because the active host is billed regardless of its instance count.
-- If the question says a Spot Instance is interrupted, think the configured stop, hibernate or terminate behavior, because Spot can use any of these actions.
-- If the question says share reserved EC2 capacity across accounts, think sharing rather than transfer, because ownership stays with the original account.
-- If the question says reserve capacity in a placement group, think cluster or Precision Time, because Dedicated Hosts cannot use Capacity Reservations.
+- If the question says reserve capacity in a placement group, think cluster or Precision Time, because Capacity Reservations support those placement groups.
 - If the question says an immediate Capacity Reservation is guaranteed to succeed, think no, because the requested capacity might be unavailable.
 - If the question says buy a new Scheduled Instance, think unavailable, because EC2 no longer sells Scheduled Instances.
 - If the question says steady usage for one or three years, think Savings Plans or Reserved Instances.
 - If the question says can be interrupted or flexible start times, think Spot.
 - If the question says short-term, unpredictable, no commitment, think On-Demand.
 - If the question says bring per-core licenses or physical server, think Dedicated Hosts.
-- If the question says guaranteed capacity in a specific AZ, think Capacity Reservations (or zonal RIs).
+- If the question says guaranteed capacity in a specific AZ, think Capacity Reservations.
 
 ### Remember
 

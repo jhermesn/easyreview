@@ -112,9 +112,7 @@ An ALB health check evaluates a target's response. Health thresholds decide when
 
 ### Exam cues
 
-- If the question says an ALB health check does not receive a response in time, think health check timeout, because it sets the response deadline.
 - If the question says compare EC2 instance status with ALB target health, think instance checks and target group metrics, because they cover different scopes.
-- If the question says choose the ALB target with the fewest requests in progress, think least outstanding requests, because it selects by outstanding work.
 - If the question says an NLB cannot reach a target in a peered VPC, think IP target registration and network rules, because instance ID registration does not cover that VPC.
 - If the question says every registered target failed health checks, think fail open, because ALB still tries the targets.
 - If the question says remove a zone from DNS before capacity is exhausted, think DNS failover thresholds, because they control the health of the zone node in DNS.
