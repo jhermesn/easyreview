@@ -99,7 +99,21 @@ facts:
   - id: ipv6-subnet-prefix
     text: "An IPv6 subnet prefix can range from /44 to /64 in four-bit increments and must fit within an associated VPC IPv6 CIDR."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html
+  - id: mirror-target-mtu
+    text: Traffic Mirroring truncates a packet that exceeds the target MTU when the target is a standalone instance.
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-network-limitations.html
+  - id: mirror-packet-length
+    text: A Traffic Mirroring session can specify how many bytes of each packet to mirror.
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/create-traffic-mirroring-session.html
 cards:
+  - id: vpc-182
+    q: Why might a mirrored packet arrive truncated at a standalone VPC Traffic Mirroring target?
+    a: The encapsulated mirrored packet can exceed the target MTU. Check the source and target MTU settings.
+    facts: [mirror-target-mtu]
+  - id: vpc-183
+    q: How can a VPC Traffic Mirroring session capture only part of each packet?
+    a: Set the session packet length to the required number of bytes.
+    facts: [mirror-packet-length]
   - id: vpc-036
     q: "How many usable IPv4 addresses does a standard Amazon VPC /24 subnet have?"
     a: "251. Five addresses are reserved in a standard subnet; IPv4 BYOIP ranges allow all addresses to be used."
@@ -269,6 +283,9 @@ NAT costs include provisioned hours, processed GB and applicable data transfer. 
 Default VPCs can be extended with additional CIDRs and subnets.
 
 ### Exam cues
+
+- If the question says mirrored packets are truncated at a standalone instance, think target MTU, because packets exceeding it are truncated.
+- If the question says capture only part of each packet, think session packet length, because it sets the number of bytes to mirror.
 
 - If the question says choose an IPv6 subnet size, think /44 through /64 in four-bit increments, because the subnet range must fit an associated VPC IPv6 CIDR.
 - If the question says add IPv6 to an existing instance, think assign an address after associating VPC and subnet IPv6 CIDRs, because the address comes from the subnet range.

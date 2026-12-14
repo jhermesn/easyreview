@@ -90,7 +90,22 @@ facts:
   - id: dedicated-instance-billing
     text: "Dedicated Instances are billed for instance usage on single-tenant hardware."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+  - id: cr-no-hosts
+    text: EC2 Capacity Reservations cannot be used with Dedicated Hosts.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+  - id: cr-sharing
+    text: EC2 Capacity Reservations cannot be transferred between accounts, but eligible reservations can be shared.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
 cards:
+  - id: ec2-187
+    q: Can an EC2 Capacity Reservation be used with a Dedicated Host?
+    a: No. Capacity Reservations support cluster placement groups but cannot be used with Dedicated Hosts.
+    trap: true
+    facts: [cr-no-hosts, cr-placement]
+  - id: ec2-188
+    q: Can an EC2 Capacity Reservation be transferred to another AWS account?
+    a: No. Eligible Capacity Reservations can be shared with other accounts.
+    facts: [cr-sharing]
   - id: ec2-036
     q: A company runs a steady workload on EC2 for the next three years but may change instance families. Which purchasing option saves the most while staying flexible?
     a: A Compute Savings Plan, which applies across instance family, size, OS, tenancy and Region, plus Fargate and Lambda.
@@ -197,6 +212,9 @@ Amazon EC2 charges the same instance in different ways depending on how much you
 4. Use Dedicated Hosts when licenses are tied to sockets or cores.
 
 ### Exam cues
+
+- If the question says reserve EC2 capacity on a Dedicated Host, think Capacity Reservations do not apply, because they cannot be used with Dedicated Hosts.
+- If the question says use reserved capacity from another account, think sharing, because a Capacity Reservation cannot be transferred between accounts.
 
 - If the question compares Dedicated Host and Dedicated Instance costs, think per host versus per instance, because the active host is billed regardless of its instance count.
 - If the question says reserve capacity in a placement group, think cluster or Precision Time, because Capacity Reservations support those placement groups.

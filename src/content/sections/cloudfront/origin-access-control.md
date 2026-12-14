@@ -71,6 +71,15 @@ facts:
   - id: vpc-origins
     text: "CloudFront VPC origins reach supported Application Load Balancers, Network Load Balancers and EC2 instances in private subnets without giving those origins public access."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html#origin-resources
+  - id: custom-origin-header
+    text: An internet-facing ALB origin can check a custom CloudFront header and reject requests without the expected value.
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html
+  - id: custom-header-disclosure
+    text: A client that learns the custom header name and value can send them directly to an internet-facing ALB origin.
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html
+  - id: viewer-signed-access
+    text: CloudFront signed URLs and signed cookies control viewer access to private content.
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html
 diagrams:
   - id: cloudfront-oac-private-origin
     title: CloudFront signs requests to a private S3 origin
@@ -121,6 +130,14 @@ diagrams:
         distribution access.
 
 cards:
+  - id: cloudfront-093
+    q: Why is a custom CloudFront origin header alone insufficient if its name and value are disclosed?
+    a: A client can send the same header directly to the internet-facing ALB. Restrict origin network access as well.
+    facts: [custom-origin-header, custom-header-disclosure, managed-prefix-list]
+  - id: cloudfront-094
+    q: Which CloudFront features restrict viewer access to private content?
+    a: Use signed URLs or signed cookies to control viewer access.
+    facts: [viewer-signed-access]
   - id: cloudfront-054
     q: "An internal ALB in private subnets must serve users through CloudFront without any public endpoint of its own. What does CloudFront offer?"
     a: "A VPC origin. CloudFront reaches ALBs, NLBs and EC2 instances in private subnets over a private connection and becomes the only way in."
@@ -198,6 +215,10 @@ For `no-override`, add `Authorization` to the cache policy on relevant S3 behavi
 For supported ALBs, NLBs and EC2 instances in private subnets, choose a CloudFront VPC origin to keep the origin private. This is a separate origin access mechanism from S3 OAC.
 
 ### Exam cues
+
+- If the question says an ALB origin must reject requests missing a CloudFront header, think a listener rule checking the header, because CloudFront adds it to origin requests.
+- If the question says a custom origin header is disclosed, think direct requests can reuse it, because the header alone does not prove a request came from CloudFront.
+- If the question says restrict viewers of private CloudFront content, think signed URLs or signed cookies, because they control viewer access.
 
 
 - If the question says keep S3 private while serving through CloudFront, think OAC plus a distribution-scoped bucket policy, because S3 must authorize CloudFront's signed requests.

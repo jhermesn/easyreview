@@ -27,7 +27,21 @@ facts:
   - id: loa-cross-connect
     text: "After a dedicated connection request, AWS issues the LOA-CFA (Letter of Authorization and Connecting Facility Assignment). Your network provider needs it to request the cross connect in that Direct Connect location."
     source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html
+  - id: macsec-link
+    text: MACsec encrypts the link between the customer router and AWS at a supported Direct Connect location.
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
+  - id: private-ip-vpn
+    text: A private IP Site-to-Site VPN uses IPsec over Direct Connect without public IP addresses.
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html
 cards:
+  - id: direct-connect-025
+    q: How can a company encrypt an eligible AWS Direct Connect link between its router and AWS?
+    a: Enable MACsec on a supported connection to encrypt the link.
+    facts: [macsec-link]
+  - id: direct-connect-026
+    q: How can a company use IPsec over AWS Direct Connect without public IP addresses?
+    a: Use a private IP Site-to-Site VPN over Direct Connect.
+    facts: [private-ip-vpn]
   - id: direct-connect-009
     q: A company needs a 200 Mbps Direct Connect link. Can it order a dedicated connection from AWS at that speed?
     a: "No. Dedicated connections are 1, 10, 100 or 400 Gbps; sub-1 Gbps speeds come as hosted connections from a Direct Connect Partner."
@@ -86,6 +100,9 @@ Direct Connect choices come down to speed, who provisions the link, and how far 
 Budget for provisioned port time and data transfer out of AWS. Connection capacity affects the port price; keeping a port provisioned incurs charges even without traffic.
 
 ### Exam cues
+
+- If the question says encrypt the Direct Connect link, think MACsec, because it protects the link to the AWS location.
+- If the question says encrypt traffic over Direct Connect without public IP addresses, think private IP Site-to-Site VPN, because it uses IPsec over the connection.
 
 - If the question says less than 1 Gbps, think hosted connection, because dedicated connections start at 1 Gbps.
 - If the question says reach VPCs in several Regions over one Direct Connect connection, think Direct Connect gateway, because it is global and supports gateway associations across Regions except China Regions.

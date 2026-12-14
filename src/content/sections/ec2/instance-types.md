@@ -102,7 +102,14 @@ facts:
   - id: source-dest-check
     text: Source and destination checks are enabled by default and prevent an EC2 instance from receiving traffic not addressed to it.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html#EIP_Disable_SrcDestCheck
+  - id: scheduled-tagged-instances
+    text: Instance Scheduler on AWS uses tags to identify EC2 instances for scheduled start and stop actions.
+    source: https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html
 cards:
+  - id: ec2-186
+    q: How can a team schedule selected Amazon EC2 instances to stop outside business hours without maintaining a list of instance IDs?
+    a: Tag the selected instances and configure Instance Scheduler on AWS to apply the schedule.
+    facts: [scheduled-tagged-instances]
   - id: ec2-030
     q: A company runs a web server that uses CPU, memory and network in roughly equal amounts. Which EC2 instance category fits?
     a: General purpose.
@@ -195,6 +202,8 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 | High-performance computing | Price performance for HPC at scale | Large simulations, deep learning |
 
 ### Exam cues
+
+- If the question says stop selected EC2 instances outside business hours, think tag-based Instance Scheduler, because it identifies instances using tags.
 
 - If the question says an S3-backed EC2 AMI, think instance store root on supported Linux instance types, because that image uses a local root volume.
 - If the question says select an EC2 instance for network throughput, think instance type and size, because bandwidth varies across them.

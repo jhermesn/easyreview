@@ -134,7 +134,14 @@ facts:
   - id: force-detach-risk
     text: "Force detachment is a last resort for a stuck EBS volume and requires a file system check and repair."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
+  - id: auto-enable-io
+    text: The EBS autoEnableIO attribute automatically restores I/O when a volume may have inconsistent data.
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/volumeIO.html
 cards:
+  - id: ebs-096
+    q: What happens when an impaired Amazon EBS volume has autoEnableIO enabled?
+    a: I/O is automatically restored even if the volume data may be inconsistent. Check consistency and replace the volume if needed.
+    facts: [auto-enable-io]
   - id: ebs-061
     q: What EBS volume type can suit a small, infrequently accessed dataset when performance is not a priority?
     a: Previous-generation Magnetic volumes. Cold HDD is another option for infrequently accessed sequential data.
@@ -261,6 +268,8 @@ For Kubernetes on EKS, the standard EBS Container Storage Interface (CSI) driver
 EKS Auto Mode manages block storage without installing that CSI controller. Its StorageClass, a set of rules for provisioning disks, uses the separate `ebs.csi.eks.amazonaws.com` provisioner to set volume type and encryption.
 
 ### Exam cues
+
+- If the question says an impaired EBS volume restores I/O automatically, think autoEnableIO, because it overrides the default behavior for potentially inconsistent data.
 
 - If the question says a stuck volume needs force detachment, think last resort and file system repair, because force detachment can damage data.
 - If the question says an impaired volume resumed I/O automatically, think Auto-Enabled I/O and check consistency, because the data may be inconsistent.

@@ -17,7 +17,9 @@
     "organizations",
     "control-tower",
     "resource-access-manager",
-    "service-catalog"
+    "service-catalog",
+    "cognito",
+    "directory-service"
    ]
   },
   {
@@ -87,7 +89,10 @@
     "rds",
     "aurora",
     "dynamodb",
-    "elasticache"
+    "elasticache",
+    "kinesis-data-streams",
+    "redshift",
+    "snow-family"
    ]
   },
   {

@@ -15,7 +15,14 @@ facts:
   - id: dashboards-saml
     text: "OpenSearch Dashboards supports direct SAML authentication with providers including Active Directory Federation Services."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/saml.html
+  - id: ip-domain-policy
+    text: An IP-based OpenSearch Service domain policy restricts access by IP address or CIDR block.
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ac.html
 cards:
+  - id: opensearch-021
+    q: Does an IP-based Amazon OpenSearch Service domain policy provide corporate identity federation?
+    a: No. It restricts network source addresses. Use an identity provider for federated sign-in.
+    facts: [ip-domain-policy, dashboards-saml]
   - id: opensearch-019
     q: "Why does Amazon OpenSearch Service recommend three dedicated master nodes rather than two?"
     a: "Three retain a quorum after one node fails, allowing a new master election."
@@ -43,6 +50,8 @@ Amazon OpenSearch Service operations include maintaining master elections, choos
 4. For Active Directory Federation Services (AD FS), configure direct SAML authentication to OpenSearch Dashboards.
 
 ### Exam cues
+
+- If the question says federate corporate identities to OpenSearch Dashboards, think SAML authentication, because an IP-based policy only restricts network sources.
 
 - If the question says preserve the master quorum after one node fails, think three dedicated master nodes, because two do not retain quorum after a failure.
 - If the question says distribute four data nodes across two Availability Zones, think Multi-AZ without standby, because that configuration supports this placement.

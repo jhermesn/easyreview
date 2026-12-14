@@ -45,7 +45,17 @@ facts:
   - id: autotag-identifiers
     text: "Service Catalog AutoTags include the ARNs of the provisioning principal, portfolio, product and provisioned product on supported resources."
     source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/autotags.html
+  - id: tagoption-template
+    text: A Service Catalog TagOption is a managed key and value template for an AWS tag.
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html
+  - id: tagoption-launch
+    text: Service Catalog combines portfolio and product TagOptions when a product is launched.
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html
 cards:
+  - id: service-catalog-046
+    q: How can AWS Service Catalog offer predefined tag choices when a user launches a product?
+    a: Associate TagOptions with the product or portfolio. Service Catalog applies them during provisioning.
+    facts: [tagoption-template, tagoption-launch]
   - id: service-catalog-019
     q: Auditors need to know who can launch an AWS Service Catalog product and which role and parameter restrictions apply. Where should they look?
     a: The portfolio access associations and the product constraints in that portfolio. IAM permissions also govern catalog actions.
@@ -97,6 +107,8 @@ AWS Service Catalog gives users approved infrastructure templates they can deplo
 4. The administrator can publish additional versions. Users with portfolio access can select them.
 
 ### Exam cues
+
+- If the question says offer predefined tags at Service Catalog launch, think TagOptions, because associated templates supply tag choices.
 
 - If the question says which identifiers can AWS Service Catalog AutoTags attach to supported provisioned resources, think the provisioning principal, portfolio, product and provisioned product ARNs, because service Catalog AutoTags include the ARNs of the provisioning principal, portfolio, product and provisioned product on supported resources.
 

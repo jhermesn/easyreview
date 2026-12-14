@@ -301,7 +301,8 @@
                 "aurora/serverless-v2-capacity-and-promotion",
                 "dynamodb/capacity-scaling-and-throttling",
                 "application-auto-scaling/scalable-targets-and-policies",
-                "rds/managed-vs-self-managed-databases"
+                "rds/managed-vs-self-managed-databases",
+                "redshift/operations-troubleshooting"
               ]
             }
           ]
@@ -374,7 +375,8 @@
                 "reference-architectures/backup-and-cross-region-restore",
                 "ebs/snapshots-and-cross-az-recovery",
                 "rds/design-details",
-                "ebs/operations-troubleshooting"
+                "ebs/operations-troubleshooting",
+                "snow-family/operations-troubleshooting"
               ]
             },
             {
@@ -572,7 +574,8 @@
                 "lambda/queue-and-stream-event-sources",
                 "lambda/async-destinations-and-dead-letter-queues",
                 "lambda/basics",
-                "sqs/standard-and-fifo-queues"
+                "sqs/standard-and-fifo-queues",
+                "kinesis-data-streams/operations-troubleshooting"
               ]
             }
           ]
@@ -606,7 +609,9 @@
                 "iam/passrole-and-service-linked-roles",
                 "iam/users-groups-and-policies",
                 "s3/buckets-objects-and-durability",
-                "opensearch/operations-troubleshooting"
+                "opensearch/operations-troubleshooting",
+                "cognito/operations-troubleshooting",
+                "directory-service/operations-troubleshooting"
               ]
             },
             {
@@ -892,7 +897,8 @@
                 "cloudfront/ttl-stale-content-and-invalidation",
                 "waf/web-acl-scope-and-rule-actions",
                 "waf/web-acl-logs",
-                "cloudfront/logs-for-troubleshooting"
+                "cloudfront/logs-for-troubleshooting",
+                "redshift/operations-troubleshooting"
               ]
             },
             {

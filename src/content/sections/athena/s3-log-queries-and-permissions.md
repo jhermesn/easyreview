@@ -122,6 +122,9 @@ facts:
   - id: quicksight-encrypted-data
     text: "For an Athena dataset used by Amazon QuickSight, authorize access to the S3 bucket and grant the QuickSight IAM role KMS Decrypt permission when the data files use a KMS key."
     source: https://docs.aws.amazon.com/quicksight/latest/user/athena.html#configuring-access-to-amazon-athena
+  - id: redshift-spectrum
+    text: Amazon Redshift Spectrum runs Redshift SQL queries on external data in S3.
+    source: https://docs.aws.amazon.com/redshift/latest/dg/c-spectrum-external-tables.html
 diagrams:
   - id: athena-s3-query-results
     title: S3 log query with a customer-owned results bucket
@@ -166,6 +169,10 @@ diagrams:
       - Athena reads log objects using the catalog table definition.
       - Athena writes output to the configured customer-owned S3 result location.
 cards:
+  - id: athena-027
+    q: How can an Amazon Redshift user query external data stored in Amazon S3 with SQL?
+    a: Use Redshift Spectrum external tables to query the S3 data.
+    facts: [redshift-spectrum]
   - id: athena-001
     q: A team needs SQL analysis of CloudTrail trail logs stored in S3. How can it use Athena?
     a: Define an external table with the CloudTrail fields and the S3 log location, then run SQL
@@ -279,6 +286,8 @@ Managed query results became available in June 2025. This option needs no custom
 Federated queries use connectors to read supported sources outside S3 in place. Since April 21, 2026, certain newly created Glue Data Catalog connectors use no Lambda function in your account. Athena data catalog connectors, including custom connectors, still require one. For existing CloudTrail Lake customers, event data store federation uses Glue metadata and Lake Formation access control. CloudTrail Lake closed to new customers on May 31, 2026.
 
 ### Exam cues
+
+- If the question says query S3 data from Amazon Redshift, think Redshift Spectrum, because Redshift SQL can query external tables.
 
 - If the question says occasional SQL over S3 service logs without servers, think Athena, because it queries those objects through table definitions.
 - If the question says access denied despite Athena permissions, think source data, catalog, results, and KMS permissions, because query permission alone does not grant those other accesses.

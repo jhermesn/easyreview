@@ -45,7 +45,31 @@ facts:
   - id: ri-usage-lookback
     text: "AWS Cost Explorer bases reservation purchase recommendations on On-Demand usage in a selected historical lookback period."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/ri-recommendations.html
+  - id: budget-alerts
+    text: AWS Budgets can email alerts when actual or forecast cost crosses a configured percentage of the budget.
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-configure.html
+  - id: budget-filters
+    text: AWS Budgets supports cost filters such as service, Region and activated cost allocation tags.
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create-filters.html
+  - id: spend-anomalies
+    text: AWS Cost Anomaly Detection uses machine learning to alert on unusual spending patterns.
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html
+  - id: calculator-estimate
+    text: AWS Pricing Calculator estimates the cost of a planned AWS configuration.
+    source: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html
 cards:
+  - id: billing-and-cost-management-064
+    q: A team needs an email when forecast AWS spending exceeds a percentage of its service budget. What should it configure?
+    a: Configure an AWS Budgets cost budget with a service filter and a forecast alert.
+    facts: [budget-alerts, budget-filters]
+  - id: billing-and-cost-management-065
+    q: Which AWS tool detects unusual spending patterns instead of alerting on a fixed budget threshold?
+    a: AWS Cost Anomaly Detection uses machine learning to detect unusual spending.
+    facts: [spend-anomalies, budget-alerts]
+  - id: billing-and-cost-management-066
+    q: Which AWS tool estimates the cost of a proposed configuration before deployment?
+    a: AWS Pricing Calculator estimates the cost of planned usage.
+    facts: [calculator-estimate]
   - id: billing-and-cost-management-005
     q: Which AWS tool helps a company view and analyze its costs and usage?
     a: AWS Cost Explorer provides graphs and reports for costs and usage.
@@ -100,6 +124,10 @@ AWS Cost Explorer is the analysis tool for past and forecast costs. It charts sp
 | AWS Cost and Usage Reports | What is every line item, in full detail? |
 
 ### Exam cues
+
+- If the question says email a forecast cost alert for one service, think AWS Budgets, because a filtered budget can alert at a percentage threshold.
+- If the question says find unusual spending, think Cost Anomaly Detection, because it detects patterns in cost data.
+- If the question says estimate a planned configuration, think AWS Pricing Calculator, because it estimates costs before deployment.
 
 - If the question says estimate reservation savings from past On-Demand usage, think Cost Explorer recommendations, because they use usage from a selected lookback period.
 - If the question says estimate future AWS usage from past usage, think Cost Explorer forecasts, because they use historical usage.
