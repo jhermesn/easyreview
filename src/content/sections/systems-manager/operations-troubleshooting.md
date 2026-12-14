@@ -12,6 +12,12 @@ facts:
   - id: command-invocation-status
     text: "Systems Manager Run Command reports status separately for each managed-node invocation."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/monitor-commands.html#monitor-about-status
+  - id: agent-preinstalled
+    text: "SSM Agent comes preinstalled only on some AMIs from AWS and trusted third parties; an instance from another image needs the agent installed before it can become a managed node."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/ami-preinstalled-agent.html
+  - id: parameter-update-event
+    text: "Parameter Store sends an event to EventBridge when a parameter value is updated, on a best-effort basis."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/monitoring-eventbridge-events.html
 cards:
   - id: systems-manager-144
     q: "Which Systems Manager Run Command documents run shell commands on Linux and PowerShell commands on Windows?"
@@ -21,6 +27,14 @@ cards:
     q: "Where can an operator review Systems Manager Run Command execution results for individual managed nodes?"
     a: "Inspect each invocation status and command history. Command history is available for up to 30 days."
     facts: [command-history-retention, command-invocation-status]
+  - id: systems-manager-149
+    q: "An EC2 instance launched from a custom AMI never appears as a Systems Manager managed node, although its instance profile is correct. What should the operator check?"
+    a: "Whether SSM Agent is installed. It is preinstalled only on some AWS and trusted third-party AMIs."
+    facts: [agent-preinstalled]
+  - id: systems-manager-150
+    q: "A team must start an automation whenever a Systems Manager Parameter Store value is updated. Which service delivers the change notification?"
+    a: "Amazon EventBridge. Parameter Store sends an event when a parameter value is updated, on a best-effort basis."
+    facts: [parameter-update-event]
 ---
 Systems Manager Run Command provides documents for Linux and Windows commands and reports the execution status for each managed node.
 
@@ -34,6 +48,8 @@ Systems Manager Run Command provides documents for Linux and Windows commands an
 
 - If the question says execute PowerShell on Windows managed nodes, think AWS-RunPowerShellScript, because it is the Windows Run Command document.
 - If the question says verify execution on each node, think invocation status, because Run Command reports each managed-node invocation separately.
+- If the question says an instance from a custom AMI never becomes a managed node, think a missing SSM Agent, because only some AMIs ship with it.
+- If the question says react to a Parameter Store value change, think an EventBridge rule, because Parameter Store emits update events.
 
 ### Remember
 
