@@ -20,7 +20,7 @@ facts:
     text: Sum is the useful statistic for ALB and target 5XX count metrics.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html#load-balancer-metric-table
   - id: alb-503-no-targets
-    text: "An ALB returns HTTP 503 when the target groups for the load balancer have no registered targets or all registered targets are unused."
+    text: "An ALB answers HTTP 503 when none of its target groups has a registered target, or when every registered target is in the unused state."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html#http-503-issues
   - id: target-sg-from-lb
     text: "To let targets receive traffic only from an ALB, use the load balancer security group as the source in the target security group ingress rule; the load balancer must reach targets on both the listener and health check ports."

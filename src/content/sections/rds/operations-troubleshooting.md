@@ -25,10 +25,10 @@ facts:
     text: "Restoring an RDS DB snapshot creates a new DB instance with its own name, so applications must be pointed at the new instance endpoint."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html
   - id: single-az-snapshot-io
-    text: "A DB snapshot of a Single-AZ RDS DB instance briefly suspends I/O, from a few seconds to a few minutes depending on the instance size and class."
+    text: "A DB snapshot of a Single-AZ RDS DB instance briefly suspends I/O; the pause lasts seconds to minutes, based on the size and class of the instance."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html
   - id: autoscaling-trigger
-    text: "RDS storage autoscaling grows storage when free space is at or below 10 percent of allocated storage, the previous storage optimization has finished, and fewer than four storage changes happened in the past 24 hours."
+    text: "RDS storage autoscaling grows storage when free space falls to 10 percent or less of the allocated size, the previous storage optimization has finished, and fewer than four storage changes happened in the past 24 hours."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html
 cards:
   - id: rds-134
