@@ -42,9 +42,6 @@ facts:
   - id: repository-encryption-fixed
     text: "An Amazon ECR repository keeps the encryption configuration chosen at creation; it cannot be changed in place."
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html#encryption-at-rest-considerations
-  - id: regional-auth-token
-    text: "aws ecr get-login-password returns a regional Amazon ECR authorization token that is valid for 12 hours in the Region that issued it."
-    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html
 cards:
   - id: ecr-002
     q: A team must prevent release tags in an ECR repository from being overwritten. Which setting
@@ -72,10 +69,6 @@ cards:
     q: "An Amazon ECR repository uses Amazon S3-managed encryption keys, but a new requirement calls for AWS KMS. Can its encryption configuration be updated in place?"
     a: "No. Create a repository with the required encryption configuration and move the images to it."
     facts: [repository-encryption-fixed]
-  - id: ecr-031
-    q: "A Docker push to Amazon ECR worked in the morning but fails with an authorization error the next day. What should the operator do?"
-    a: "Authenticate again with aws ecr get-login-password. The regional token it returns is valid for 12 hours in its Region."
-    facts: [regional-auth-token]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -98,7 +91,6 @@ Amazon ECR stores container images in repositories. A registry is the collection
 
 - If the question says release tags must never move, think `IMMUTABLE`, because it rejects overwriting an existing tag.
 - If the question says pull a specific image manifest, think image digest, because it identifies the manifest by its SHA-256 digest.
-- If the question says ECR pushes fail a day after login, think an expired 12-hour token, because get-login-password must be run again.
 
 ### Remember
 

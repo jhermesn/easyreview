@@ -102,9 +102,6 @@ facts:
   - id: keep-placement-group
     text: "Automatic EC2 instance recovery retains the instance's placement group."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-automatic-instance-recovery-key-concepts
-  - id: attached-ebs-check
-    text: "On Nitro instances, StatusCheckFailed_AttachedEBS reports whether one or more attached EBS volumes cannot be reached or complete I/O; prolonged impairment can justify failover to another instance or Availability Zone."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html#attached-ebs-status-checks
 cards:
   - id: ec2-002
     q: Which CloudWatch alarm action attempts to move an impaired EC2 instance to another host while preserving its ID and IP addresses?
@@ -163,10 +160,6 @@ cards:
     q: "An Amazon EC2 instance status check fails while the system status check passes. Which guest-side problems should the operator investigate?"
     a: "Startup or network misconfiguration, exhausted memory and file system corruption."
     facts: [instance-check]
-  - id: ec2-213
-    q: "An Amazon EC2 Nitro instance reports a prolonged StatusCheckFailed_AttachedEBS failure. What does it indicate, and what availability response can an operator consider?"
-    a: "An attached EBS volume is unreachable or cannot complete I/O. Consider failover to another instance or Availability Zone."
-    facts: [attached-ebs-check]
   - id: ec2-221
     q: "An Amazon EC2 instance fails only its attached EBS status check while StatusCheckFailed_System stays healthy. Will a recover-action alarm on the system metric handle that failure?"
     a: "No. That alarm watches StatusCheckFailed_System; investigate the EBS failure and its own failover response."
@@ -222,8 +215,6 @@ A passing instance check is not proof that startup configuration has finished. W
 Successful automatic recovery also retains the instance's placement group.
 
 For guest-side check failures, investigate startup and network configuration, memory exhaustion and file system corruption.
-
-On Nitro instances, inspect `StatusCheckFailed_AttachedEBS` for attached-volume reachability and I/O failures. If the impairment persists, consider failing over to another instance or Availability Zone; this metric is available only on Nitro instances.
 
 A recover-action alarm evaluates `StatusCheckFailed_System`. A guest or attached-EBS failure alone does not make that system-metric alarm trigger.
 

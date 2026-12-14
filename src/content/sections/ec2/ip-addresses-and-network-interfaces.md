@@ -150,10 +150,6 @@ cards:
     q: "An Amazon EC2 instance cannot attach another secondary network interface. Which instance property should the operator check?"
     a: "The instance type's supported network interface count."
     facts: [interface-capacity]
-  - id: ec2-197
-    q: "SSH to an Amazon EC2 instance times out even though its security group, network ACL and subnet route allow the connection. What instance condition should the operator investigate?"
-    a: "High CPU load or instance overload. Check CloudWatch metrics alongside network connectivity."
-    facts: [connect-timeout]
   - id: ec2-200
     q: "An Amazon EC2 network interface has several IPv6 addresses. Does assigning IPv6 alone mean every address is reachable from the internet?"
     a: "No. AWS supports public and private IPv6 addressing, and reachability depends on routing and security rules."
@@ -200,8 +196,6 @@ An EC2 instance's network identity is its network interfaces and their addresses
 | Minimize contention between EBS I/O and other traffic | EBS-optimized instance |
 
 Check the instance type's network interface limit before adding secondary interfaces.
-
-A timeout can also come from an overloaded instance. If the connection path permits SSH, check CPU load in CloudWatch before changing network rules.
 
 An interface can carry multiple IPv6 addresses. Check whether the address space is public or private and inspect routing and security rules before assuming internet reachability.
 

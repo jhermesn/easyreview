@@ -27,6 +27,33 @@ facts:
   - id: cr-matching
     text: "An open Capacity Reservation serves running or new instances whose instance type, platform, Availability Zone and tenancy match, unless the instance opts out; a targeted one serves only instances that target it by ID or through a resource group, and future-dated reservations start as targeted."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cr-concepts.html#cr-instance-eligibility
+  - id: attached-ebs-check
+    text: "On Nitro instances, StatusCheckFailed_AttachedEBS reports whether one or more attached EBS volumes cannot be reached or complete I/O; prolonged impairment can justify failover to another instance or Availability Zone."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html#attached-ebs-status-checks
+  - id: ami-volume-snapshots
+    text: "Creating an EBS-backed EC2 AMI snapshots the root and attached EBS volumes; the new AMI starts pending and becomes available when creation finishes."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html#how-to-create-ebs-ami
+  - id: user-data-interpretation
+    text: "EC2 returns user data as supplied; software inside the instance must interpret that data."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html#user-data
+  - id: ssh-ami-username
+    text: "The default SSH username depends on the Linux AMI: Amazon Linux uses ec2-user and Ubuntu uses ubuntu."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#TroubleshootingInstancesCommonCauses
+  - id: ssh-private-key-access
+    text: "An SSH client can reject an EC2 private key file when other users can access it; restrict the file permissions to its owner."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#troubleshoot-unprotected-key
+  - id: hibernate-prereqs
+    text: "EC2 hibernation needs an encrypted EBS root volume with room for RAM; Linux instances require less than 150 GiB of RAM and Windows instances at most 16 GiB."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html
+  - id: connect-timeout
+    text: "An EC2 SSH connection timeout can result from blocked security group or network ACL rules, a missing internet gateway route, or an overloaded instance; check CPU load as well as the network path."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#TroubleshootingInstancesConnectionTimeout
+  - id: reserved
+    text: "EC2 Reserved Instances discount matching On-Demand usage for a one- or three-year commitment; instance attributes include type, Region, platform and tenancy, with flexibility depending on the reservation scope."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html#ri-pricing-variable-instance-attributes
+  - id: sp-rates
+    text: "EC2 Instance Savings Plans save up to 72% for one family in one Region while allowing changes of size, operating system and tenancy; Compute Savings Plans save up to 66% across families and Regions and also cover Fargate and Lambda."
+    source: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
 cards:
   - id: ec2-177
     q: "How does NoReboot affect EC2 AMI creation from a running instance?"
@@ -57,6 +84,42 @@ cards:
     q: "An operator wants an Amazon EC2 AMI to capture data in a consistent state. Why keep the default reboot during image creation?"
     a: "The reboot lets EC2 take snapshots with data at rest. Skipping it removes the file system integrity guarantee."
     facts: [image-no-reboot]
+  - id: ec2-213
+    q: "An Amazon EC2 Nitro instance reports a prolonged StatusCheckFailed_AttachedEBS failure. What does it indicate, and what availability response can an operator consider?"
+    a: "An attached EBS volume is unreachable or cannot complete I/O. Consider failover to another instance or Availability Zone."
+    facts: [attached-ebs-check]
+  - id: ec2-199
+    q: "An Amazon EC2 EBS-backed AMI is still pending after image creation was requested. Which state should the operator wait for before using it?"
+    a: "Available. AMI creation first snapshots the instance's EBS volumes."
+    facts: [ami-volume-snapshots]
+  - id: ec2-189
+    q: "An Amazon EC2 instance receives user data that does not configure the guest as expected. Which component interprets the supplied data?"
+    a: "Software inside the instance. EC2 treats user data as an opaque payload."
+    facts: [user-data-interpretation]
+  - id: ec2-190
+    q: "SSH to an Ubuntu Amazon EC2 instance fails with authentication errors when the client uses ec2-user. Which login setting should the operator change?"
+    a: "Use ubuntu, the default username for an Ubuntu AMI. Amazon Linux uses ec2-user."
+    facts: [ssh-ami-username]
+  - id: ec2-191
+    q: "An SSH client reports an unprotected private key file while connecting to Amazon EC2. What should the operator correct?"
+    a: "Restrict access to the private key file to its owner, then retry SSH."
+    facts: [ssh-private-key-access]
+  - id: ec2-209
+    q: "An Amazon EC2 Windows instance has 32 GiB of RAM. Does it meet the memory prerequisite for hibernation?"
+    a: "No. Windows hibernation requires at most 16 GiB of RAM; Linux requires less than 150 GiB."
+    facts: [hibernate-prereqs]
+  - id: ec2-197
+    q: "SSH to an Amazon EC2 instance times out even though its security group, network ACL and subnet route allow the connection. What instance condition should the operator investigate?"
+    a: "High CPU load or instance overload. Check CloudWatch metrics alongside network connectivity."
+    facts: [connect-timeout]
+  - id: ec2-216
+    q: "An Amazon EC2 operator investigates why On-Demand usage does not receive a Reserved Instance discount. Which configuration attributes should be compared?"
+    a: "Instance type, Region, platform and tenancy, accounting for the reservation's scope and flexibility."
+    facts: [reserved]
+  - id: ec2-226
+    q: "An Amazon EC2 workload changes operating system and instance size within the same family and Region. Can its EC2 Instance Savings Plan still apply?"
+    a: "Yes. The plan allows size, operating-system and tenancy changes within its committed family and Region."
+    facts: [sp-rates]
 revised:
   - date: 2026-12-14
     note: "Clarified why image creation reboots the instance by default."
@@ -86,6 +149,15 @@ The default reboot gives image creation a consistent, at-rest disk state. Skip i
 - If the question says use a Capacity Reservation with a Dedicated Host, think unsupported, because Capacity Reservations cannot be used with Dedicated Hosts.
 - If the question says another account needs reserved capacity, think sharing an eligible reservation, because reservations cannot be transferred.
 - If the question says an instance misses a targeted Capacity Reservation, think explicitly name the reservation, because only instances naming it can use it.
+- If the question says a Nitro instance fails only its attached EBS status check, think StatusCheckFailed_AttachedEBS, because it reports unreachable or stalled attached volumes.
+- If the question says a new AMI is still pending, think wait for available, because creation first snapshots the volumes.
+- If the question says user data did not configure the guest, think the software inside the instance, because EC2 passes user data through unchanged.
+- If the question says SSH to Ubuntu fails as ec2-user, think the AMI login name ubuntu.
+- If the question says the SSH client rejects an unprotected key file, think restrict the key file to its owner.
+- If the question says SSH times out although the network path allows it, think an overloaded instance and check CPU in CloudWatch.
+- If the question says a 32 GiB Windows instance cannot hibernate, think the Windows limit of 16 GiB of RAM.
+- If the question says usage gets no Reserved Instance discount, think compare instance type, Region, platform and tenancy with the reservation.
+- If the question says an Instance Savings Plan after a size or OS change, think it still applies within the same family and Region.
 
 ### Remember
 

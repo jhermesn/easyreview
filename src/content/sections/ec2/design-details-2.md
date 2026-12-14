@@ -26,10 +26,6 @@ cards:
     q: What subnet can EC2 select when a launch does not specify one and a default VPC exists?
     a: A default subnet in the Region's default VPC.
     facts: [default-subnet]
-  - id: ec2-199
-    q: "An Amazon EC2 EBS-backed AMI is still pending after image creation was requested. Which state should the operator wait for before using it?"
-    a: "Available. AMI creation first snapshots the instance's EBS volumes."
-    facts: [ami-volume-snapshots]
 revised:
   - date: 2026-12-14
     note: "Added the AMI readiness check after EBS snapshots are requested."
@@ -42,8 +38,6 @@ EC2 applies default behaviors when you launch an instance or create an EBS-backe
 1. When you launch an EC2 instance without specifying a subnet in a Region that has a default VPC, AWS selects a default subnet.
 2. On Linux, EC2 user data scripts run as root on the first boot by default. If a script must run on later restarts, configure the instance to run user data again.
 3. When you create an EBS-backed AMI from an EC2 instance, EC2 creates snapshots of both the root volume and any attached EBS volumes.
-
-Wait for the AMI state to change from `pending` to `available` before using the image. Submitting the image request does not finish the snapshot work immediately.
 
 ### Exam cues
 

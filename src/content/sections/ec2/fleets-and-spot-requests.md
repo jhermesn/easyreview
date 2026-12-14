@@ -45,9 +45,6 @@ facts:
   - id: spot-stop-request
     text: "A Spot request must be persistent to select stop as its interruption behavior; one-time requests support only termination."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html
-  - id: spot-event-type
-    text: "Amazon EventBridge identifies an EC2 Spot interruption notice with the detail type EC2 Spot Instance Interruption Warning."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html#ec2-spot-instance-interruption-warning-event
   - id: spot-default-action
     text: "The default EC2 Spot interruption behavior is termination."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html
@@ -100,10 +97,6 @@ cards:
     q: "An Amazon EC2 Spot request must stop its instance when interrupted. Can the operator use a one-time request?"
     a: "No. Stop requires a persistent request; a one-time request supports only termination."
     facts: [spot-stop-request]
-  - id: ec2-215
-    q: "An Amazon EventBridge rule must handle Amazon EC2 Spot interruption notices. Which detail type should it match?"
-    a: "EC2 Spot Instance Interruption Warning."
-    facts: [spot-event-type]
   - id: ec2-220
     q: "An Amazon EC2 one-time Spot request does not specify an interruption behavior. What happens by default when the instance is interrupted?"
     a: "The instance is terminated."
@@ -136,8 +129,6 @@ EC2 can reclaim Spot capacity for other demand, host maintenance or hardware dec
 To hibernate Spot Instances, use persistent requests and satisfy the instance hibernation prerequisites, including a supported AMI and an encrypted EBS root volume with room for memory.
 
 Use a persistent request when choosing stop as the interruption behavior. One-time requests support only termination.
-
-For an EventBridge rule that handles Spot interruptions, match the detail type `EC2 Spot Instance Interruption Warning`.
 
 Termination is the default Spot interruption behavior. Select another supported behavior explicitly when the workload requires it.
 

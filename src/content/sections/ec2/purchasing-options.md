@@ -15,9 +15,6 @@ facts:
   - id: savings-72
     text: Savings Plans can save up to 72% on compute; Compute Savings Plans apply regardless of instance family, size, OS, tenancy or Region, and also to AWS Fargate and AWS Lambda.
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html#what-is-savings-plans
-  - id: reserved
-    text: "EC2 Reserved Instances discount matching On-Demand usage for a one- or three-year commitment; instance attributes include type, Region, platform and tenancy, with flexibility depending on the reservation scope."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html#ri-pricing-variable-instance-attributes
   - id: prefer-sp
     text: AWS recommends Savings Plans over Reserved Instances; both offer up to 72% off On-Demand, but Savings Plans don't tie you to an instance configuration.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html#ec2-reserved-instances
@@ -173,14 +170,6 @@ cards:
     q: "An Amazon EC2 workload cannot tolerate spare capacity being reclaimed. Which purchasing option gives the customer control of stop, hibernate and termination timing?"
     a: "On-Demand Instances. Spot Instances can be interrupted when EC2 needs their capacity."
     facts: [on-demand-interruption-control]
-  - id: ec2-216
-    q: "An Amazon EC2 operator investigates why On-Demand usage does not receive a Reserved Instance discount. Which configuration attributes should be compared?"
-    a: "Instance type, Region, platform and tenancy, accounting for the reservation's scope and flexibility."
-    facts: [reserved]
-  - id: ec2-226
-    q: "An Amazon EC2 workload changes operating system and instance size within the same family and Region. Can its EC2 Instance Savings Plan still apply?"
-    a: "Yes. The plan allows size, operating-system and tenancy changes within its committed family and Region."
-    facts: [sp-rates]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -211,10 +200,6 @@ Amazon EC2 charges the same instance in different ways depending on how much you
 Spot uses spare capacity that EC2 can reclaim. Select it for work that can tolerate interruptions and flexible run times.
 
 On-Demand gives the customer control of interruption timing. Spot also permits EC2 to reclaim capacity, so account for that operational difference when choosing a purchasing option.
-
-When checking Reserved Instance discount matching, compare instance type, Region, operating-system platform and tenancy, then account for the reservation's scope and flexibility.
-
-An EC2 Instance Savings Plan stays tied to a family and Region, but supports changes of size, operating system and tenancy within that scope.
 
 ### Exam cues
 

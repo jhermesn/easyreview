@@ -84,24 +84,9 @@ facts:
   - id: ami-inherited-ssh-key
     text: "A Linux AMI can retain an instance's SSH public keys, giving their private-key holders access to instances launched from that image. Remove unwanted authorized_keys entries before creating the image."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/building-shared-amis.html#public-amis-install-credentials
-  - id: user-data-interpretation
-    text: "EC2 returns user data as supplied; software inside the instance must interpret that data."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html#user-data
-  - id: ssh-ami-username
-    text: "The default SSH username depends on the Linux AMI: Amazon Linux uses ec2-user and Ubuntu uses ubuntu."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#TroubleshootingInstancesCommonCauses
-  - id: ssh-private-key-access
-    text: "An SSH client can reject an EC2 private key file when other users can access it; restrict the file permissions to its owner."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#troubleshoot-unprotected-key
   - id: ebs-termination-setting
     text: "EC2 deletes an EBS volume at instance termination only when its DeleteOnTermination setting is true; the block-device mapping defaults this to true for the root volume and false for additional volumes."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html#parts-of-a-block-device-mapping
-  - id: imdsv2-request-sequence
-    text: "An IMDSv2 client obtains a session token with PUT and includes that token in subsequent metadata GET requests."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html#instance-metadata-v2-how-it-works
-  - id: hibernate-supported-types
-    text: "EC2 hibernation requires a supported instance family and does not support bare metal instances."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html#hibernation-prereqs-supported-instance-families
 cards:
   - id: ec2-067
     q: A Java application on EC2 takes 20 minutes to load caches after boot. The instances are stopped at night and must resume ready to serve in the morning. Which EC2 feature fits?
@@ -109,8 +94,8 @@ cards:
     facts: [hibernate, prewarm]
   - id: ec2-068
     q: What does an EC2 instance need to be hibernated?
-    a: "Hibernation enabled at launch, a supported instance family and an encrypted EBS root volume with room for RAM. Linux requires less than 150 GiB of RAM; Windows allows at most 16 GiB."
-    facts: [hibernate-prereqs, hibernate-launch, hibernate-supported-types]
+    a: "Hibernation enabled at launch, an encrypted EBS root volume big enough for the RAM, and (on Linux) less than 150 GiB of RAM."
+    facts: [hibernate-prereqs, hibernate-launch]
   - id: ec2-069
     q: Do you pay EC2 instance charges while an instance is hibernated?
     a: "No instance usage charges while it's stopped; you still pay for its EBS volumes, including the saved RAM."
@@ -196,30 +181,10 @@ cards:
     q: "A team creates a Linux EC2 AMI from an instance used by an administrator. How can it prevent that administrator's SSH key from granting access to new instances?"
     a: "Remove the unwanted public key from authorized_keys before creating the AMI. The image can carry that key into new instances."
     facts: [ami-inherited-ssh-key]
-  - id: ec2-189
-    q: "An Amazon EC2 instance receives user data that does not configure the guest as expected. Which component interprets the supplied data?"
-    a: "Software inside the instance. EC2 treats user data as an opaque payload."
-    facts: [user-data-interpretation]
-  - id: ec2-190
-    q: "SSH to an Ubuntu Amazon EC2 instance fails with authentication errors when the client uses ec2-user. Which login setting should the operator change?"
-    a: "Use ubuntu, the default username for an Ubuntu AMI. Amazon Linux uses ec2-user."
-    facts: [ssh-ami-username]
-  - id: ec2-191
-    q: "An SSH client reports an unprotected private key file while connecting to Amazon EC2. What should the operator correct?"
-    a: "Restrict access to the private key file to its owner, then retry SSH."
-    facts: [ssh-private-key-access]
   - id: ec2-198
     q: "An Amazon EC2 instance will be terminated, and its EBS data must be retained. Which per-volume setting should the operator inspect?"
     a: "DeleteOnTermination. A true value deletes that volume when the instance terminates."
     facts: [ebs-termination-setting]
-  - id: ec2-209
-    q: "An Amazon EC2 Windows instance has 32 GiB of RAM. Does it meet the memory prerequisite for hibernation?"
-    a: "No. Windows hibernation requires at most 16 GiB of RAM; Linux requires less than 150 GiB."
-    facts: [hibernate-prereqs]
-  - id: ec2-222
-    q: "An Amazon EC2 script must read metadata from an instance that requires IMDSv2. Which request sequence should the script use?"
-    a: "Obtain a token with PUT, then include it in metadata GET requests."
-    facts: [imdsv2-request-sequence]
 revised:
   - date: 2026-12-14
     note: "Added Windows hibernation limits, instance-family eligibility, SSH troubleshooting and metadata request guidance."
@@ -245,21 +210,11 @@ Three EC2 features help manage instance state and access: hibernation keeps memo
 | Hibernate | Saved to EBS root | Kept | None while stopped |
 | Terminate | Lost | Gone | None |
 
-EC2 passes user data through as supplied. The guest software must interpret it, so uploading a payload alone does not establish that its intended configuration succeeded.
-
-For SSH authentication failures, check the AMI's login name: Amazon Linux defaults to `ec2-user`, while Ubuntu defaults to `ubuntu`. Use the username for an existing guest account if that account has been configured.
-
-If the SSH client reports an unprotected private key file, restrict the local file to its owner before retrying. This error concerns the client's key file permissions.
-
 Before termination, inspect `DeleteOnTermination` on each EBS volume. The block-device mapping defaults to deleting the root volume and retaining additional volumes; the configured setting controls the outcome.
 
 Check the supported AMI, instance family and memory size before choosing the instance configuration.
 
 Hibernation memory limits differ by operating system: Linux requires less than 150 GiB of RAM, while Windows allows at most 16 GiB.
-
-For IMDSv2 clients, first obtain a session token with `PUT`, then send it with metadata `GET` requests.
-
-Check that the instance family supports hibernation. Bare metal instances are excluded even when the root volume meets the storage requirements.
 
 ### Exam cues
 
@@ -276,7 +231,7 @@ Check that the instance family supports hibernation. Bare metal instances are ex
 ### Remember
 
 - EC2 Serial Console access is disabled by default and requires account enablement plus IAM permissions.
-- Hibernation: enable at launch on a supported instance family, encrypted EBS root, Linux RAM under 150 GiB or Windows RAM at most 16 GiB.
+- Hibernation: enable at launch, encrypted EBS root, Linux RAM under 150 GiB or Windows RAM at most 16 GiB.
 - User data is limited to 16 KB before base64 encoding; stop an EBS-backed instance to change it.
 - Instance Connect key lives 60 seconds in instance metadata.
 - Metadata defaults can require IMDSv2; launch settings take precedence over account and AMI defaults.
