@@ -10,7 +10,7 @@ facts:
     text: "You query Redshift Spectrum external tables from Amazon Redshift and can join them like any other Redshift table."
     source: https://docs.aws.amazon.com/redshift/latest/dg/c-spectrum-overview.html
   - id: athena-serverless
-    text: "Athena SQL is serverless: there is no infrastructure to set up or manage, and you pay for the queries you run."
+    text: "Athena SQL is serverless, so nothing needs provisioning, and charges follow the queries that run."
     source: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
 cards:
   - id: redshift-017

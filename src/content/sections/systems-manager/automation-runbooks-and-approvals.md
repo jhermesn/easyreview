@@ -132,7 +132,7 @@ facts:
     text: A custom runbook's assumeRole field selects its execution role and can reference an input parameter.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-schemas-features.html#automation-doc-syntax-examples
   - id: automation-shared-document
-    text: "Systems Manager documents can be shared with other AWS accounts in the same Region."
+    text: "A Systems Manager document can be shared with other AWS accounts, within the Region where it lives."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-ssm-sharing.html
   - id: automation-quotas
     text: "Systems Manager Automation has quotas for concurrent executions and execution duration."

@@ -4,7 +4,7 @@ level: associate
 order: 900
 facts:
   - id: managed-ad-trust
-    text: "AWS Managed Microsoft AD supports one-way and two-way trusts with self-managed Active Directory."
+    text: "AWS Managed Microsoft AD can trust a self-managed Active Directory in one direction or in both directions."
     source: https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_setup_trust.html
   - id: identity-sync
     text: "IAM Identity Center synchronizes users, groups and memberships from Active Directory but not passwords."
