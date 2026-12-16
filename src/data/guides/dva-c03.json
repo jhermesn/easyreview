@@ -15,61 +15,114 @@
               "id": "1.1.s1",
               "kind": "skill",
               "text": "Identify tightly coupled and loosely coupled systems, and use AWS services to decouple system components.",
-              "sections": []
+              "sections": [
+                "event-processing-patterns/routing-queuing-and-streaming",
+                "event-processing-patterns/durable-fan-out",
+                "sqs/standard-and-fifo-queues",
+                "eventbridge/event-buses-and-patterns",
+                "reference-architectures/serverless-event-driven-application"
+              ]
             },
             {
               "id": "1.1.s2",
               "kind": "skill",
               "text": "Choose between synchronous and asynchronous patterns (for example, Amazon API Gateway synchronous invocation, Amazon SQS based asynchronous processing, Amazon EventBridge event-driven workflows).",
-              "sections": []
+              "sections": [
+                "api-gateway/integrations-and-monitoring",
+                "lambda/invocation-and-retries",
+                "sqs/basics",
+                "eventbridge/event-buses-and-patterns",
+                "event-processing-patterns/routing-queuing-and-streaming",
+                "reference-architectures/serverless-event-driven-application"
+              ]
             },
             {
               "id": "1.1.s3",
               "kind": "skill",
               "text": "Create and maintain fault-tolerant and resilient applications (for example, by configuring retry with backoff, graceful degradation).",
-              "sections": []
+              "sections": [
+                "lambda/invocation-and-retries",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "step-functions/retry-and-catch",
+                "sdks/credential-providers-pagination-and-retries"
+              ]
             },
             {
               "id": "1.1.s4",
               "kind": "skill",
               "text": "Create, extend, and maintain APIs (for example, configure response/request transformations, by enforcing validation rules).",
-              "sections": []
+              "sections": [
+                "api-gateway/basics",
+                "api-gateway/integrations-and-monitoring",
+                "waf/web-acl-scope-and-rule-actions"
+              ]
             },
             {
               "id": "1.1.s5",
               "kind": "skill",
               "text": "Develop code that interacts with AWS services by using APIs and AWS SDKs.",
-              "sections": []
+              "sections": [
+                "sdks/basics",
+                "sdks/credential-providers-pagination-and-retries"
+              ]
             },
             {
               "id": "1.1.s6",
               "kind": "skill",
               "text": "Manage streaming data by using AWS services.",
-              "sections": []
+              "sections": [
+                "kinesis-data-streams/basics",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "kinesis-data-streams/retention-and-replay",
+                "firehose/basics",
+                "firehose/destinations-and-buffering"
+              ]
             },
             {
               "id": "1.1.s7",
               "kind": "skill",
               "text": "Serialize and deserialize data to integrate application code with AWS services.",
-              "sections": []
+              "sections": [
+                "lambda/invocation-and-retries",
+                "firehose/transformations-and-format-conversion"
+              ]
             },
             {
               "id": "1.1.s8",
               "kind": "skill",
               "text": "Implement event-driven patterns (for example, by using EventBridge, Amazon S3 Event Notifications, Amazon SQS, Amazon SNS).",
-              "sections": []
+              "sections": [
+                "eventbridge/event-buses-and-patterns",
+                "s3/event-notifications",
+                "sqs/basics",
+                "sns/topics-subscriptions-and-fan-out",
+                "lambda/queue-and-stream-event-sources",
+                "reference-architectures/serverless-event-driven-application"
+              ]
             },
             {
               "id": "1.1.s9",
               "kind": "skill",
               "text": "Use AI-assisted development tools to generate, review, and optimize code (for example, spec-driven code generation, automated code reviews, intelligent code completion, refactoring suggestions, security scanning).",
-              "sections": []
+              "sections": [
+                "amazon-q/generative-ai-assistant",
+                "codeguru/reviewer-profiler-and-availability",
+                "kiro/agentic-development",
+                "kiro/specs-hooks-and-pipeline-gates"
+              ]
             },
             {
               "id": "1.1.s10",
               "kind": "skill",
               "text": "Integrate managed AWS AI services into applications.",
-              "sections": []
+              "sections": [
+                "bedrock/foundation-models-on-bedrock",
+                "comprehend/text-analysis",
+                "rekognition/image-and-video-analysis",
+                "quicksight/basics",
+                "reference-architectures/rag-generative-ai-application"
+              ]
             }
           ]
         },
@@ -81,25 +134,48 @@
               "id": "1.2.s1",
               "kind": "skill",
               "text": "Grant Lambda functions access to private resources in VPCs.",
-              "sections": []
+              "sections": [
+                "lambda/vpc-connectivity",
+                "vpc/security-groups-and-network-acls"
+              ]
             },
             {
               "id": "1.2.s2",
               "kind": "skill",
               "text": "Configure Lambda functions by defining environment variables and parameters (for example, memory, concurrency, timeout, runtime, handler, layers, extensions).",
-              "sections": []
+              "sections": [
+                "lambda/basics",
+                "lambda/memory-timeout-and-snapstart",
+                "lambda/concurrency-controls",
+                "lambda/versions-and-aliases",
+                "lambda/packages-layers-and-extensions"
+              ]
             },
             {
               "id": "1.2.s3",
               "kind": "skill",
               "text": "Handle event lifecycles and errors (for example, by using Lambda destinations, dead-letter queues).",
-              "sections": []
+              "sections": [
+                "lambda/async-destinations-and-dead-letter-queues",
+                "lambda/invocation-and-retries",
+                "lambda/queue-and-stream-event-sources",
+                "sqs/dead-letter-queues-and-redrive",
+                "reference-architectures/serverless-event-driven-application"
+              ]
             },
             {
               "id": "1.2.s4",
               "kind": "skill",
               "text": "Integrate Lambda functions with AWS services by using code, event source mappings, and destinations (for example, API Gateway, Amazon DynamoDB).",
-              "sections": []
+              "sections": [
+                "lambda/queue-and-stream-event-sources",
+                "lambda/execution-roles-and-resource-policies",
+                "lambda/async-destinations-and-dead-letter-queues",
+                "api-gateway/integrations-and-monitoring",
+                "dynamodb/streams-and-consumer-limits",
+                "s3/event-notifications",
+                "reference-architectures/serverless-event-driven-application"
+              ]
             }
           ]
         },
@@ -111,25 +187,43 @@
               "id": "1.3.s1",
               "kind": "skill",
               "text": "Manage data lifecycles (for example, by using Amazon S3 Lifecycle policies, TTL, retention periods).",
-              "sections": []
+              "sections": [
+                "s3/lifecycle-basics",
+                "s3/lifecycle-and-retention",
+                "dynamodb/time-to-live"
+              ]
             },
             {
               "id": "1.3.s2",
               "kind": "skill",
               "text": "Choose AWS data stores (for example, Amazon ElastiCache, DynamoDB, Amazon S3, Amazon RDS) based on access patterns.",
-              "sections": []
+              "sections": [
+                "dynamodb/basics",
+                "elasticache/use-cases-and-engine-choice",
+                "s3/buckets-objects-and-durability",
+                "aurora/basics",
+                "ebs/volume-types-basics",
+                "efs/basics"
+              ]
             },
             {
               "id": "1.3.s3",
               "kind": "skill",
               "text": "Determine the appropriate caching solution based on data store selection.",
-              "sections": []
+              "sections": [
+                "elasticache/use-cases-and-engine-choice",
+                "dynamodb/dax-read-caching"
+              ]
             },
             {
               "id": "1.3.s4",
               "kind": "skill",
               "text": "Configure DynamoDB to support applications (for example, by selecting high-cardinality partition keys, applying read consistency models, performing query and scan operations, by defining keys, attributes, and indexes).",
-              "sections": []
+              "sections": [
+                "dynamodb/basics",
+                "dynamodb/indexes-and-read-consistency",
+                "dynamodb/capacity-scaling-and-throttling"
+              ]
             }
           ]
         }
@@ -147,43 +241,75 @@
               "id": "2.1.s1",
               "kind": "skill",
               "text": "Implement identity federation.",
-              "sections": []
+              "sections": [
+                "iam/saml-and-oidc-federation",
+                "cognito/user-pools-and-identity-pools"
+              ]
             },
             {
               "id": "2.1.s2",
               "kind": "skill",
               "text": "Implement access control (for example, fine-grained permissions, security tokens, MFA).",
-              "sections": []
+              "sections": [
+                "iam/users-groups-and-policies",
+                "iam/policy-evaluation",
+                "iam/credentials-and-mfa",
+                "iam/permissions-boundaries-and-session-policies"
+              ]
             },
             {
               "id": "2.1.s3",
               "kind": "skill",
               "text": "Configure programmatic access to AWS.",
-              "sections": []
+              "sections": [
+                "iam/credentials-and-mfa",
+                "iam/roles-basics",
+                "sdks/credential-providers-pagination-and-retries",
+                "cloudshell/basics",
+                "cli/basics",
+                "cli/pagination-and-error-handling"
+              ]
             },
             {
               "id": "2.1.s4",
               "kind": "skill",
               "text": "Use presigned URLs to provide secure, time-limited access (for example, by using Amazon S3 and Amazon CloudFront).",
-              "sections": []
+              "sections": [
+                "s3/requester-pays-and-presigned-urls",
+                "cloudfront/signed-urls-and-cookies"
+              ]
             },
             {
               "id": "2.1.s5",
               "kind": "skill",
               "text": "Make authenticated calls to AWS services.",
-              "sections": []
+              "sections": [
+                "sdks/basics",
+                "sdks/credential-providers-pagination-and-retries",
+                "iam/credentials-and-mfa",
+                "iam/sts-sessions-and-role-chaining"
+              ]
             },
             {
               "id": "2.1.s6",
               "kind": "skill",
               "text": "Define permissions for IAM principals (for example, users, roles, services) and resources.",
-              "sections": []
+              "sections": [
+                "iam/users-groups-and-policies",
+                "iam/policy-evaluation",
+                "iam/identities-roles-and-instance-profiles",
+                "iam/permissions-boundaries-and-session-policies"
+              ]
             },
             {
               "id": "2.1.s7",
               "kind": "skill",
               "text": "Assume an IAM role.",
-              "sections": []
+              "sections": [
+                "iam/roles-basics",
+                "iam/sts-sessions-and-role-chaining",
+                "iam/cross-account-roles-and-resource-policies"
+              ]
             }
           ]
         },
@@ -195,43 +321,69 @@
               "id": "2.2.s1",
               "kind": "skill",
               "text": "Apply encryption at rest and in transit.",
-              "sections": []
+              "sections": [
+                "kms/encryption-at-rest-and-in-transit",
+                "s3/encryption-and-bucket-keys",
+                "dynamodb/encryption-and-private-access",
+                "rds/encryption-authentication-and-maintenance"
+              ]
             },
             {
               "id": "2.2.s2",
               "kind": "skill",
               "text": "Manage certificates by using AWS services (for example, AWS Certificate Manager, AWS Private CA).",
-              "sections": []
+              "sections": [
+                "acm/public-certificates-and-domain-validation",
+                "private-ca/private-certificates-and-trust"
+              ]
             },
             {
               "id": "2.2.s3",
               "kind": "skill",
               "text": "Select and apply client-side or server-side encryption.",
-              "sections": []
+              "sections": [
+                "s3/encryption-and-bucket-keys",
+                "kms/envelope-encryption-and-context",
+                "cloudwatch/log-encryption-and-data-protection"
+              ]
             },
             {
               "id": "2.2.s4",
               "kind": "skill",
               "text": "Use encryption keys to encrypt and decrypt data.",
-              "sections": []
+              "sections": [
+                "kms/envelope-encryption-and-context",
+                "kms/key-policies-and-grants"
+              ]
             },
             {
               "id": "2.2.s5",
               "kind": "skill",
               "text": "Generate certificates and SSH keys for development purposes.",
-              "sections": []
+              "sections": [
+                "acm/public-certificates-and-domain-validation",
+                "private-ca/private-certificates-and-trust",
+                "acm/renewal-imports-and-exports"
+              ]
             },
             {
               "id": "2.2.s6",
               "kind": "skill",
               "text": "Identify, mask, and limit access to sensitive data (for example, personally identifiable information [PII], protected health information [PHI]) by using AWS services.",
-              "sections": []
+              "sections": [
+                "macie/sensitive-data-discovery-and-jobs",
+                "cloudwatch/log-encryption-and-data-protection"
+              ]
             },
             {
               "id": "2.2.s7",
               "kind": "skill",
               "text": "Use secret management services to secure sensitive data.",
-              "sections": []
+              "sections": [
+                "secrets-manager/basics",
+                "secrets-manager/secret-versions-and-runtime-access",
+                "systems-manager/securestring-encryption"
+              ]
             }
           ]
         },
@@ -243,31 +395,52 @@
               "id": "2.3.s1",
               "kind": "skill",
               "text": "Request and manage access to AI services.",
-              "sections": []
+              "sections": [
+                "bedrock/security-and-monitoring",
+                "bedrock/foundation-models-on-bedrock",
+                "reference-architectures/rag-generative-ai-application"
+              ]
             },
             {
               "id": "2.3.s2",
               "kind": "skill",
               "text": "Use data privacy controls to transmit data to AI services (for example, by using VPC endpoints to establish private connectivity, ensuring that inputs and outputs are not used to train AI models).",
-              "sections": []
+              "sections": [
+                "bedrock/security-and-monitoring",
+                "bedrock/foundation-models-on-bedrock",
+                "privatelink/interface-endpoints-and-private-access",
+                "reference-architectures/rag-generative-ai-application"
+              ]
             },
             {
               "id": "2.3.s3",
               "kind": "skill",
               "text": "Filter and control AI model inputs and outputs (for example, by applying content filtering, sensitive information detection, PII/PHI redaction, denied topic policies, prompt injection and manipulation protection).",
-              "sections": []
+              "sections": [
+                "bedrock/guardrails",
+                "comprehend/text-analysis",
+                "reference-architectures/rag-generative-ai-application"
+              ]
             },
             {
               "id": "2.3.s4",
               "kind": "skill",
               "text": "Secure AI agent interactions (for example, by using tool-use authorization, session isolation, human-in-the-loop approval flows for sensitive actions).",
-              "sections": []
+              "sections": [
+                "bedrock/foundation-models-on-bedrock",
+                "bedrock/security-and-monitoring",
+                "iam/roles-basics",
+                "bedrock-agentcore/agentcore-services"
+              ]
             },
             {
               "id": "2.3.s5",
               "kind": "skill",
               "text": "Protect sensitive content in monitoring logs during interactions with AI services.",
-              "sections": []
+              "sections": [
+                "bedrock/security-and-monitoring",
+                "cloudwatch/log-encryption-and-data-protection"
+              ]
             }
           ]
         }
@@ -285,31 +458,55 @@
               "id": "3.1.s1",
               "kind": "skill",
               "text": "Manage dependencies for code modules (for example, environment variables, configuration files, container images) within packages.",
-              "sections": []
+              "sections": [
+                "elastic-beanstalk/configuration-files-and-hooks",
+                "codeartifact/domains-and-repositories",
+                "codeartifact/authentication-tokens",
+                "codeartifact/upstream-repositories",
+                "lambda/packages-layers-and-extensions"
+              ]
             },
             {
               "id": "3.1.s2",
               "kind": "skill",
               "text": "Build and manage container images for deployment (for example, by using Amazon ECR, Docker files, container image tagging, lifecycle policies).",
-              "sections": []
+              "sections": [
+                "codebuild/container-image-builds",
+                "ecr/repositories-and-image-tags",
+                "ecr/lifecycle-policies",
+                "reference-architectures/container-microservices"
+              ]
             },
             {
               "id": "3.1.s3",
               "kind": "skill",
               "text": "Use code repositories in deployment environments.",
-              "sections": []
+              "sections": [
+                "codecommit/repositories-and-git-access",
+                "codepipeline/stages-actions-and-triggers",
+                "amplify/frontend-and-mobile-apps"
+              ]
             },
             {
               "id": "3.1.s4",
               "kind": "skill",
               "text": "Manage environment-specific application configuration by using AWS services (for example, AWS AppConfig, AWS Systems Manager Parameter Store, AWS Secrets Manager, Amazon API Gateway, AWS Lambda).",
-              "sections": []
+              "sections": [
+                "lambda/design-details",
+                "systems-manager/parameter-store-tiers-and-policies",
+                "secrets-manager/secret-versions-and-runtime-access",
+                "appconfig/configuration-validation",
+                "api-gateway/deployments-and-stages",
+                "appconfig/deployment-strategies-and-alarm-rollback"
+              ]
             },
             {
               "id": "3.1.s5",
               "kind": "skill",
               "text": "Use API Gateway features and resources (for example, stage-specific URLs, endpoints).",
-              "sections": []
+              "sections": [
+                "api-gateway/deployments-and-stages"
+              ]
             }
           ]
         },
@@ -321,31 +518,50 @@
               "id": "3.2.s1",
               "kind": "skill",
               "text": "Develop and validate tests (for example, by using AWS SAM, AWS CDK, AWS CloudFormation).",
-              "sections": []
+              "sections": [
+                "sam/build-package-and-deploy",
+                "cdk/assertions-and-snapshot-tests",
+                "codebuild/test-and-coverage-reports"
+              ]
             },
             {
               "id": "3.2.s2",
               "kind": "skill",
               "text": "Use mock APIs for external dependencies by using AWS services and tools (for example, API Gateway).",
-              "sections": []
+              "sections": [
+                "api-gateway/mock-integrations-and-test-invocations"
+              ]
             },
             {
               "id": "3.2.s3",
               "kind": "skill",
               "text": "Create application test events (for example, by using JSON payloads to test Lambda functions and API Gateway APIs).",
-              "sections": []
+              "sections": [
+                "sam/build-package-and-deploy",
+                "api-gateway/mock-integrations-and-test-invocations",
+                "lambda/test-events-and-structured-logs"
+              ]
             },
             {
               "id": "3.2.s4",
               "kind": "skill",
               "text": "Create and configure application environments (for example, Lambda aliases, container image tags, AWS Amplify branches, AWS Copilot environments, API Gateway APIs).",
-              "sections": []
+              "sections": [
+                "lambda/versions-and-aliases",
+                "api-gateway/deployments-and-stages",
+                "ecr/repositories-and-image-tags",
+                "amplify/frontend-and-mobile-apps",
+                "copilot/container-application-workflows-and-support"
+              ]
             },
             {
               "id": "3.2.s5",
               "kind": "skill",
               "text": "Use AWS AI tools to generate tests and automate repetitive testing workflows (for example, automated test execution, test result analysis, regression testing automation, test coverage).",
-              "sections": []
+              "sections": [
+                "kiro/specs-hooks-and-pipeline-gates",
+                "kiro/agentic-development"
+              ]
             }
           ]
         },
@@ -357,55 +573,102 @@
               "id": "3.3.s1",
               "kind": "skill",
               "text": "Use Lambda deployment packaging methods to optimize deployment efficiency (for example, .zip files, container images, layers).",
-              "sections": []
+              "sections": [
+                "lambda/basics",
+                "lambda/packages-layers-and-extensions"
+              ]
             },
             {
               "id": "3.3.s2",
               "kind": "skill",
               "text": "Deploy containerized applications by using AWS container orchestration services (for example, Amazon ECS task definitions, Amazon EKS manifests, AWS Fargate launch types, rolling updates).",
-              "sections": []
+              "sections": [
+                "ecs/basics",
+                "ecs/task-definitions-tasks-and-services",
+                "ecs/rolling-deployments",
+                "eks/deployments-and-readiness",
+                "reference-architectures/container-microservices"
+              ]
             },
             {
               "id": "3.3.s3",
               "kind": "skill",
               "text": "Use infrastructure as code (IaC) templates (for example, CloudFormation templates, AWS SAM templates).",
-              "sections": []
+              "sections": [
+                "cloudformation/template-structure-and-dependencies",
+                "sam/templates-and-globals",
+                "sam/build-package-and-deploy",
+                "cdk/synthesis-and-deployment"
+              ]
             },
             {
               "id": "3.3.s4",
               "kind": "skill",
               "text": "Deploy application revisions to target environments by using AWS CodeDeploy.",
-              "sections": []
+              "sections": [
+                "codedeploy/applications-and-deployment-groups",
+                "codedeploy/appspec-and-file-handling",
+                "codedeploy/deployment-configurations",
+                "reference-architectures/canary-release-with-automatic-rollback"
+              ]
             },
             {
               "id": "3.3.s5",
               "kind": "skill",
               "text": "Use AWS CodePipeline to orchestrate CI/CD pipelines (for example, invoke pipelines from linked code repositories, orchestrate progression through multiple environments).",
-              "sections": []
+              "sections": [
+                "codepipeline/stages-actions-and-triggers",
+                "codepipeline/artifacts-and-variables"
+              ]
             },
             {
               "id": "3.3.s6",
               "kind": "skill",
               "text": "Implement deployment strategies for application releases (for example, blue/green, canary, rolling).",
-              "sections": []
+              "sections": [
+                "api-gateway/canary-releases",
+                "ecs/rolling-deployments",
+                "codedeploy/ec2-blue-green",
+                "lambda/versions-and-aliases",
+                "elastic-beanstalk/rolling-deployment-policies",
+                "elastic-beanstalk/immutable-and-traffic-splitting",
+                "elastic-beanstalk/blue-green-environments",
+                "codedeploy/lambda-and-ecs-traffic-shifting",
+                "sam/gradual-deployments",
+                "reference-architectures/canary-release-with-automatic-rollback"
+              ]
             },
             {
               "id": "3.3.s7",
               "kind": "skill",
               "text": "Implement automatic or manual rollback by using AWS services (for example, CloudFormation, CodeDeploy).",
-              "sections": []
+              "sections": [
+                "codedeploy/rollbacks",
+                "cloudformation/creation-and-deletion-failures",
+                "api-gateway/deployments-and-stages",
+                "codedeploy/lambda-and-ecs-traffic-shifting",
+                "sam/gradual-deployments",
+                "cloudformation/change-sets-and-update-behavior",
+                "reference-architectures/canary-release-with-automatic-rollback"
+              ]
             },
             {
               "id": "3.3.s8",
               "kind": "skill",
               "text": "Use source control features to manage application versions and releases (for example, labels, branches).",
-              "sections": []
+              "sections": [
+                "codecommit/repositories-and-git-access",
+                "codepipeline/stages-actions-and-triggers"
+              ]
             },
             {
               "id": "3.3.s9",
               "kind": "skill",
               "text": "Use AWS AI tools to support CI/CD workflows (for example, automated deployment approvals, environment provisioning, post-deployment validation).",
-              "sections": []
+              "sections": [
+                "kiro/specs-hooks-and-pipeline-gates",
+                "codepipeline/manual-approvals"
+              ]
             }
           ]
         }
@@ -423,31 +686,55 @@
               "id": "4.1.s1",
               "kind": "skill",
               "text": "Debug application code and service integration issues to identify defects.",
-              "sections": []
+              "sections": [
+                "lambda/operations-troubleshooting",
+                "api-gateway/integrations-and-monitoring",
+                "ecs/task-troubleshooting",
+                "codebuild/exit-codes-and-failure-handling",
+                "cloudtrail/event-history-and-event-types"
+              ]
             },
             {
               "id": "4.1.s2",
               "kind": "skill",
               "text": "Interpret application metrics, logs, and traces.",
-              "sections": []
+              "sections": [
+                "cloudwatch/application-signals-and-slos",
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "xray/traces-segments-and-propagation",
+                "xray/trace-analysis-and-retention"
+              ]
             },
             {
               "id": "4.1.s3",
               "kind": "skill",
               "text": "Query logs to find relevant data.",
-              "sections": []
+              "sections": [
+                "cloudwatch/logs-insights",
+                "athena/s3-log-queries-and-permissions",
+                "opensearch/basics"
+              ]
             },
             {
               "id": "4.1.s4",
               "kind": "skill",
               "text": "Troubleshoot deployment failures by using output logs.",
-              "sections": []
+              "sections": [
+                "codebuild/service-role-and-troubleshooting",
+                "cloudformation/creation-and-deletion-failures",
+                "elastic-beanstalk/health-and-deployment-troubleshooting",
+                "codedeploy/lifecycle-hooks",
+                "reference-architectures/canary-release-with-automatic-rollback"
+              ]
             },
             {
               "id": "4.1.s5",
               "kind": "skill",
               "text": "Use AWS AI tools to analyze errors and to generate troubleshooting suggestions.",
-              "sections": []
+              "sections": [
+                "amazon-q/generative-ai-assistant",
+                "devops-agent/incident-investigations"
+              ]
             }
           ]
         },
@@ -459,31 +746,53 @@
               "id": "4.2.s1",
               "kind": "skill",
               "text": "Implement effective logging strategies to record application behavior and state (for example, by using structured logging for application events and user actions).",
-              "sections": []
+              "sections": [
+                "lambda/test-events-and-structured-logs",
+                "cloudwatch/logs-insights"
+              ]
             },
             {
               "id": "4.2.s2",
               "kind": "skill",
               "text": "Implement code that emits custom metrics.",
-              "sections": []
+              "sections": [
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/agent-and-custom-metrics"
+              ]
             },
             {
               "id": "4.2.s3",
               "kind": "skill",
               "text": "Implement notification alerts for specific actions (for example, quota limits, deployment completions).",
-              "sections": []
+              "sections": [
+                "cloudwatch/alarm-actions-and-composite-alarms",
+                "sns/topics-subscriptions-and-fan-out",
+                "eventbridge/event-buses-and-patterns",
+                "service-quotas/quotas-and-increases",
+                "reference-architectures/canary-release-with-automatic-rollback"
+              ]
             },
             {
               "id": "4.2.s4",
               "kind": "skill",
               "text": "Implement tracing by using AWS services and tools.",
-              "sections": []
+              "sections": [
+                "xray/service-instrumentation",
+                "adot/instrumentation-collectors-and-exporters"
+              ]
             },
             {
               "id": "4.2.s5",
               "kind": "skill",
               "text": "Monitor workload health (for example, by using application health checks, liveness and readiness probes).",
-              "sections": []
+              "sections": [
+                "eks/deployments-and-readiness",
+                "ecs/task-definitions-tasks-and-services",
+                "cloudwatch/synthetics-and-release-diagnostics",
+                "elastic-load-balancing/target-health-and-fail-open",
+                "route53/basics",
+                "reference-architectures/container-microservices"
+              ]
             }
           ]
         },
@@ -495,37 +804,61 @@
               "id": "4.3.s1",
               "kind": "skill",
               "text": "Apply concurrency concepts (for example, AWS Lambda provisioned concurrency, Amazon EC2 Auto Scaling, thread pool management, connection pooling).",
-              "sections": []
+              "sections": [
+                "lambda/concurrency-controls",
+                "rds/design-details",
+                "reference-architectures/container-microservices"
+              ]
             },
             {
               "id": "4.3.s2",
               "kind": "skill",
               "text": "Optimize memory and compute power for an application.",
-              "sections": []
+              "sections": [
+                "lambda/memory-timeout-and-snapstart",
+                "ec2/instance-types"
+              ]
             },
             {
               "id": "4.3.s3",
               "kind": "skill",
               "text": "Optimize application messaging (for example, by using Amazon SQS queues, Amazon SNS fan-out patterns).",
-              "sections": []
+              "sections": [
+                "sqs/standard-and-fifo-queues",
+                "sqs/basics",
+                "sns/topics-subscriptions-and-fan-out",
+                "reference-architectures/serverless-event-driven-application"
+              ]
             },
             {
               "id": "4.3.s4",
               "kind": "skill",
               "text": "Implement caching by using AWS services (for example, Amazon ElastiCache, Amazon DynamoDB Accelerator [DAX], Amazon CloudFront).",
-              "sections": []
+              "sections": [
+                "dynamodb/dax-read-caching",
+                "elasticache/use-cases-and-engine-choice",
+                "cloudfront/cache-behaviors-and-policies"
+              ]
             },
             {
               "id": "4.3.s5",
               "kind": "skill",
               "text": "Detect performance bottlenecks by using AWS services (for example, Amazon CloudWatch).",
-              "sections": []
+              "sections": [
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/application-signals-and-slos",
+                "codeguru/reviewer-profiler-and-availability"
+              ]
             },
             {
               "id": "4.3.s6",
               "kind": "skill",
               "text": "Use AWS AI tools to identify optimization opportunities (for example, performance bottleneck detection, resource usage optimization, code efficiency improvement).",
-              "sections": []
+              "sections": [
+                "compute-optimizer/resource-rightsizing",
+                "amazon-q/generative-ai-assistant",
+                "codeguru/reviewer-profiler-and-availability"
+              ]
             }
           ]
         }
@@ -826,5 +1159,49 @@
       ]
     }
   ],
-  "scenarios": []
+  "scenarios": [
+    {
+      "title": "Serverless API with event-driven processing",
+      "items": [
+        "1.1.s1",
+        "1.1.s2",
+        "1.1.s8",
+        "1.2.s3",
+        "1.2.s4",
+        "4.3.s3"
+      ],
+      "section": "reference-architectures/serverless-event-driven-application"
+    },
+    {
+      "title": "Gradual Lambda release with automatic rollback",
+      "items": [
+        "3.3.s4",
+        "3.3.s6",
+        "3.3.s7",
+        "4.1.s4",
+        "4.2.s3"
+      ],
+      "section": "reference-architectures/canary-release-with-automatic-rollback"
+    },
+    {
+      "title": "Containerized service built, stored and scaled on ECS",
+      "items": [
+        "3.1.s2",
+        "3.3.s2",
+        "4.2.s5",
+        "4.3.s1"
+      ],
+      "section": "reference-architectures/container-microservices"
+    },
+    {
+      "title": "Generative AI feature with private, filtered model access",
+      "items": [
+        "1.1.s10",
+        "2.3.s1",
+        "2.3.s2",
+        "2.3.s3"
+      ],
+      "section": "reference-architectures/rag-generative-ai-application"
+    }
+  ]
 }

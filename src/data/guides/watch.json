@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-11",
+  "checked": "2026-12-16",
   "pages": {
     "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html": "4276ea1330715917",
     "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html": "87a530e65cb0a13c",
@@ -29,6 +29,16 @@
     "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html": "fbf67f2075cac2c5",
     "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html": "c7dada9e4a22476d",
     "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html": "ff2915fe175b8907",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html": "7c77953206718972",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html": "fec41e70d555bb35",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html": "24fb66dcd1ba0373",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html": "bc513d38173f854b",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html": "35441596ab5d92b4",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html": "02022a2ffbb84b8f",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html": "05c333a339ad22b5",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-out-of-scope-services.html": "1d34bb65208f77f1",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-service-mentions.html": "a9660800847ea4cf",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-technologies-concepts.html": "6135e86f9c17687a",
     "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/soa-03-in-scope-services.html": "3ab95d0d8c1471fb",
     "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/soa-03-out-of-scope-services.html": "b3f4f5750ffecc71",
     "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/soa-03-revisions.html": "174187e812115ba3",

@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-11",
+  "retrieved": "2026-12-16",
   "exams": {
     "clf-c02": {
       "source": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
@@ -49,7 +49,12 @@
       "format": "65 questions; either multiple choice or multiple response",
       "cost": "150 USD. Visit Exam pricing for additional cost information, including foreign exchange rates",
       "testing": "Pearson VUE testing center or online proctored exam",
-      "languages": "English, Japanese, Korean, Portuguese (Brazil), Simplified Chinese, and Spanish (Latin America)."
+      "languages": "English, Japanese, Korean, Portuguese (Brazil), Simplified Chinese, and Spanish (Latin America).",
+      "guide": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html",
+      "passingScore": "720",
+      "scaledScore": "100–1,000",
+      "scoredQuestions": "50",
+      "unscoredQuestions": "15"
     },
     "soa-c03": {
       "source": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",

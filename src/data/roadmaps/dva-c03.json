@@ -1,0 +1,189 @@
+{
+  "cert": "dva-c03",
+  "stages": [
+    {
+      "id": "access",
+      "title": {
+        "en": "Identity and programmatic access",
+        "pt-br": "Identidade e acesso programático"
+      },
+      "goal": {
+        "en": "IAM roles and policies, Cognito user pools and identity pools, and calling AWS from the CLI, CloudShell and the SDKs.",
+        "pt-br": "Roles e políticas do IAM, user pools e identity pools do Cognito, e chamadas à AWS pela CLI, pelo CloudShell e pelos SDKs."
+      },
+      "units": [
+        "iam",
+        "cognito",
+        "cli",
+        "cloudshell",
+        "sdks"
+      ]
+    },
+    {
+      "id": "lambda",
+      "title": {
+        "en": "Serverless compute and APIs",
+        "pt-br": "Computação serverless e APIs"
+      },
+      "goal": {
+        "en": "Lambda configuration, packaging, event sources and error handling, plus API Gateway stages, integrations and mocks.",
+        "pt-br": "Configuração, empacotamento, fontes de eventos e tratamento de erros do Lambda, além de stages, integrações e mocks do API Gateway."
+      },
+      "units": [
+        "lambda",
+        "api-gateway",
+        "step-functions"
+      ]
+    },
+    {
+      "id": "integration",
+      "title": {
+        "en": "Messaging and events",
+        "pt-br": "Mensageria e eventos"
+      },
+      "goal": {
+        "en": "Decoupling with SQS, SNS and EventBridge, streaming with Kinesis and Firehose, and common event-driven patterns.",
+        "pt-br": "Desacoplamento com SQS, SNS e EventBridge, streaming com Kinesis e Firehose, e padrões comuns orientados a eventos."
+      },
+      "units": [
+        "sqs",
+        "sns",
+        "eventbridge",
+        "kinesis-data-streams",
+        "firehose",
+        "event-processing-patterns"
+      ]
+    },
+    {
+      "id": "data",
+      "title": {
+        "en": "Data stores and caching",
+        "pt-br": "Armazenamento de dados e cache"
+      },
+      "goal": {
+        "en": "DynamoDB keys, indexes and capacity, S3, RDS and Aurora, ElastiCache, and the storage behind instances and containers.",
+        "pt-br": "Chaves, índices e capacidade do DynamoDB, S3, RDS e Aurora, ElastiCache, e o armazenamento por trás de instâncias e contêineres."
+      },
+      "units": [
+        "dynamodb",
+        "s3",
+        "rds",
+        "aurora",
+        "elasticache",
+        "ebs",
+        "efs",
+        "athena",
+        "opensearch"
+      ]
+    },
+    {
+      "id": "compute",
+      "title": {
+        "en": "Containers and other compute",
+        "pt-br": "Contêineres e outras opções de computação"
+      },
+      "goal": {
+        "en": "EC2 basics, Elastic Beanstalk, container images in ECR, ECS and EKS, and the networking that reaches them.",
+        "pt-br": "Fundamentos do EC2, Elastic Beanstalk, imagens de contêiner no ECR, ECS e EKS, e a rede que chega até eles."
+      },
+      "units": [
+        "ec2",
+        "elastic-beanstalk",
+        "ecr",
+        "ecs",
+        "eks",
+        "copilot",
+        "amplify",
+        "vpc",
+        "privatelink",
+        "elastic-load-balancing",
+        "route53",
+        "cloudfront"
+      ]
+    },
+    {
+      "id": "security",
+      "title": {
+        "en": "Encryption and secrets",
+        "pt-br": "Criptografia e segredos"
+      },
+      "goal": {
+        "en": "KMS keys and envelope encryption, certificates with ACM and Private CA, secrets and parameters, and protecting sensitive data.",
+        "pt-br": "Chaves do KMS e envelope encryption, certificados com ACM e Private CA, segredos e parâmetros, e proteção de dados sensíveis."
+      },
+      "units": [
+        "kms",
+        "acm",
+        "private-ca",
+        "secrets-manager",
+        "systems-manager",
+        "macie",
+        "waf"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": {
+        "en": "AI services and AI-assisted development",
+        "pt-br": "Serviços de IA e desenvolvimento assistido por IA"
+      },
+      "goal": {
+        "en": "Calling Bedrock and managed AI services safely, securing agents with AgentCore, and using Kiro and other AI tools to write, test and review code.",
+        "pt-br": "Chamar o Bedrock e serviços gerenciados de IA com segurança, proteger agentes com o AgentCore, e usar o Kiro e outras ferramentas de IA para escrever, testar e revisar código."
+      },
+      "units": [
+        "bedrock",
+        "bedrock-agentcore",
+        "comprehend",
+        "rekognition",
+        "quicksight",
+        "kiro",
+        "amazon-q",
+        "codeguru",
+        "devops-agent"
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": {
+        "en": "Build, test and deploy",
+        "pt-br": "Build, testes e deploy"
+      },
+      "goal": {
+        "en": "SAM, CloudFormation and CDK templates, AppConfig, CodeArtifact, CodeCommit, CodeBuild, CodeDeploy and CodePipeline, with gradual releases and rollback.",
+        "pt-br": "Templates de SAM, CloudFormation e CDK, AppConfig, CodeArtifact, CodeCommit, CodeBuild, CodeDeploy e CodePipeline, com releases graduais e rollback."
+      },
+      "units": [
+        "sam",
+        "cloudformation",
+        "cdk",
+        "appconfig",
+        "codeartifact",
+        "codecommit",
+        "codebuild",
+        "codedeploy",
+        "codepipeline",
+        "reference-architectures"
+      ]
+    },
+    {
+      "id": "observability",
+      "title": {
+        "en": "Troubleshooting and optimization",
+        "pt-br": "Troubleshooting e otimização"
+      },
+      "goal": {
+        "en": "CloudWatch logs, metrics and alarms, X-Ray and ADOT tracing, CloudTrail, quotas, and tuning memory, concurrency and cost.",
+        "pt-br": "Logs, métricas e alarmes do CloudWatch, tracing com X-Ray e ADOT, CloudTrail, cotas, e ajuste de memória, concorrência e custo."
+      },
+      "units": [
+        "cloudwatch",
+        "xray",
+        "adot",
+        "cloudtrail",
+        "service-quotas",
+        "compute-optimizer"
+      ]
+    }
+  ]
+}
