@@ -1,6 +1,6 @@
 ---
 title: Gradual deployments
-level: professional
+level: associate
 order: 30
 facts:
   - id: alias-required

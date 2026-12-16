@@ -1,6 +1,6 @@
 ---
 title: Lambda and ECS traffic shifting
-level: professional
+level: associate
 order: 80
 facts:
   - id: lambda-alias
