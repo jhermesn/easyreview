@@ -16,7 +16,7 @@ facts:
     text: Memory optimized instances deliver fast performance for workloads that process large data sets in memory.
     source: https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html#mo
   - id: storage
-    text: Storage optimized instances suit workloads that need high, sequential read and write access to very large data sets on local storage, delivering tens of thousands of low-latency random IOPS.
+    text: Storage optimized instances suit workloads that need high, sequential read and write access to very large data sets on local storage, delivering tens of thousands of low-latency random IOPS; local storage IOPS vary by instance family and size.
     source: https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html#so
   - id: accelerated
     text: Accelerated computing instances use hardware accelerators, or co-processors, for functions such as floating point calculations, graphics processing or data pattern matching more efficiently than CPUs.
@@ -102,6 +102,15 @@ facts:
   - id: source-dest-check
     text: Source and destination checks are enabled by default and prevent an EC2 instance from receiving traffic not addressed to it.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html#EIP_Disable_SrcDestCheck
+  - id: instance-size
+    text: "Within an EC2 instance family, larger sizes provide more virtual CPUs (vCPUs) and memory."
+    source: https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html#gp_hardware
+  - id: processor-architecture
+    text: "EC2 instance families offer Intel or AMD processors using x86_64, or AWS Graviton processors using the Arm architecture (arm64)."
+    source: https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html#gp_summary
+  - id: fixed-cpu-performance
+    text: "AWS recommends fixed-performance EC2 instances for applications that need consistently high CPU utilization; burstable instances use CPU credits to exceed their baseline."
+    source: https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html#instance-performance
 cards:
   - id: ec2-030
     q: A company runs a web server that uses CPU, memory and network in roughly equal amounts. Which EC2 instance category fits?
@@ -172,7 +181,27 @@ cards:
     q: How can you launch an EC2 instance with the same customizations as an existing instance?
     a: Create an AMI from the customized instance and launch a replacement from that AMI.
     facts: [ami-instance-recovery]
+  - id: ec2-228
+    q: "An Amazon EC2 application needs more CPU and memory while staying in the same instance family. Which instance selection should the developer compare?"
+    a: "Larger sizes within that family. Size determines the allocated vCPUs and memory."
+    facts: [instance-size]
+  - id: ec2-229
+    q: "Which processor architectures can a developer choose when selecting an Amazon EC2 instance family?"
+    a: "x86_64 with Intel or AMD, or arm64 with AWS Graviton."
+    facts: [processor-architecture]
+  - id: ec2-230
+    q: "An Amazon EC2 application keeps CPU utilization high throughout the day. Should its developer choose fixed-performance or burstable instances?"
+    a: "Fixed-performance instances. AWS recommends them for consistently high CPU demand; burstable instances rely on CPU credits above baseline."
+    facts: [fixed-cpu-performance]
+  - id: ec2-232
+    q: "An Amazon EC2 application needs high random IOPS from local instance store. Is selecting any storage optimized instance sufficient to determine its IOPS?"
+    a: "No. Compare the specific instance family and size; local storage IOPS vary across configurations."
+    trap: true
+    facts: [storage]
 revised:
+  - date: 2026-12-17
+    note: "Added instance sizing, processor architectures, sustained CPU selection and local storage performance guidance."
+    cards: []
   - date: 2026-12-14
     note: "Clarified choosing an instance family from application resource needs."
     cards: []
@@ -183,6 +212,9 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 
 1. Identify the workload's bottleneck: CPU, memory, local disk, or specialized math such as graphics.
 2. Pick the matching category, then an instance family suited to the workload.
+3. Compare sizes within the family for the required virtual CPUs (vCPUs) and memory. Processor choices include Intel and AMD using x86_64, and AWS Graviton using Arm (arm64).
+4. For consistently high CPU demand, choose fixed-performance instances. Burstable instances use CPU credits to run above their baseline.
+5. Check local storage performance for the selected family and size. Local disk IOPS (I/O operations per second) vary across configurations.
 
 | Category | Strength | Example workloads |
 |---|---|---|
@@ -195,6 +227,7 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 
 ### Exam cues
 
+- If the question says sustained high CPU utilization on EC2, think fixed-performance instances, because AWS recommends them for consistent CPU demand.
 - If the question says an S3-backed EC2 AMI, think instance store root on supported Linux instance types, because that image uses a local root volume.
 - If the question says select an EC2 instance for network throughput, think instance type and size, because bandwidth varies across them.
 - If the question says an EC2 instance must forward traffic for another host, think disable source and destination checks, because they are enabled by default.
@@ -212,5 +245,7 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 ### Remember
 
 - Six categories: general purpose, compute, memory, storage, accelerated computing, HPC.
+- Within a family, larger sizes provide more vCPUs and memory.
+- Intel and AMD use x86_64; AWS Graviton uses arm64.
 
 > **Trap:** Storage optimized instances suit workloads that need high, sequential access to large data sets on local storage.

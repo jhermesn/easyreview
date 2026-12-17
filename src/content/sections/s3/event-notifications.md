@@ -3,6 +3,9 @@ title: Event notifications
 level: associate
 order: 120
 revised:
+  - date: 2026-12-17
+    note: "Listed the object creation operations covered by ObjectCreated notifications."
+    cards: []
   - date: 2026-12-03
     note: S3 emits ObjectAcl:Put only when the request changes the object's ACL; a request that leaves it unchanged produces no event.
     cards: [s3-128]
@@ -44,7 +47,7 @@ facts:
       repeatedly; use separate buckets or distinct input prefixes.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html#EventNotifications
   - id: events-created
-    text: s3:ObjectCreated:* covers object creation events including completed multipart uploads.
+    text: "s3:ObjectCreated:* includes creation through PUT, POST, COPY, and completed multipart uploads."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html#supported-notification-event-types
   - id: events-object-deleted
     text: "s3:ObjectRemoved:Delete reports an object deletion; s3:ObjectRemoved:DeleteMarkerCreated reports creation of a delete marker in a versioned bucket. Neither event means that the bucket is empty."
@@ -214,6 +217,10 @@ cards:
     q: "An application treats Amazon S3 event notifications as instant and fails when one arrives a minute after the upload. Is that delay expected?"
     a: "Yes. Notifications usually arrive within seconds but can take a minute or longer, so consumers must not assume immediate delivery."
     facts: [delivery-latency]
+  - id: s3-318
+    q: "An Amazon S3 application must process objects created by uploads, copies, and multipart completion. Which event notification selection covers all of them?"
+    a: "s3:ObjectCreated:*. It includes PUT, POST, COPY, and CompleteMultipartUpload creation events."
+    facts: [events-created]
 ---
 S3 event notifications start work when selected bucket events occur. They let a file arrival trigger processing without an application repeatedly listing the bucket.
 
@@ -244,7 +251,7 @@ S3 event notifications start work when selected bucket events occur. They let a 
 - Native Lambda, SNS, and SQS targets must be in the bucket Region. SNS and SQS targets must be standard types.
 - Delivery is at least once, with possible duplicates and reordering.
 - Prefix and suffix filters do not support wildcards; overlapping filters for the same event types can be invalid.
-- `s3:ObjectCreated:*` includes completed multipart uploads.
+- `s3:ObjectCreated:*` includes PUT, POST, COPY, and completed multipart uploads.
 - `s3:ObjectAcl:Put` requires an ACL change; putting the same ACL again produces no event.
 
 > **Trap:** A FIFO destination does not retroactively make S3 emit events in object-operation order.

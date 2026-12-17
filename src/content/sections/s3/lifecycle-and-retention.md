@@ -3,6 +3,9 @@ title: Lifecycle and retention
 level: associate
 order: 60
 revised:
+  - date: 2026-12-17
+    note: "Added Flexible Retrieval to Deep Archive transitions and the configurable inactivity ranges for optional Intelligent-Tiering archive tiers."
+    cards: []
   - date: 2026-12-03
     note: Uploads without an explicit storage class use the bucket default, which can be configured to a class other than S3 Standard.
     cards: [s3-186]
@@ -79,9 +82,8 @@ facts:
       access.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intelligent-tiering-overview
   - id: tiering-archive
-    text: Intelligent-Tiering optional Archive Access and Deep Archive Access tiers require activation
-      and have minimum no-access periods of 90 and 180 days respectively.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intelligent-tiering-overview
+    text: "Intelligent-Tiering optional Archive Access and Deep Archive Access require activation; their inactivity thresholds can be set to 90 through 730 days and 180 through 730 days, respectively."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition
   - id: tiering-small
     text: Intelligent-Tiering objects smaller than 128 KB are not monitored or automatically tiered and
       remain in Frequent Access.
@@ -117,7 +119,7 @@ facts:
     text: "S3 Batch Operations applies a tag set to every object in a supplied list in one job, which can cover billions of objects."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html#object-tagging
   - id: transition-waterfall
-    text: "S3 Lifecycle can move Standard objects to Standard-IA, Intelligent-Tiering, One Zone-IA or Glacier classes. Standard-IA can move to Intelligent-Tiering, One Zone-IA or Glacier classes. Glacier Instant Retrieval can move to Flexible Retrieval or Deep Archive; One Zone-IA can move only to Flexible Retrieval or Deep Archive. No class transitions back to Standard."
+    text: "S3 Lifecycle can move Standard objects to Standard-IA, Intelligent-Tiering, One Zone-IA or Glacier classes. Standard-IA can move to Intelligent-Tiering, One Zone-IA or Glacier classes. Glacier Instant Retrieval can move to Flexible Retrieval or Deep Archive; One Zone-IA can move only to Flexible Retrieval or Deep Archive. Flexible Retrieval can move to Deep Archive. No class transitions back to Standard."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html#supported-lifecycle-transitions
   - id: transition-request-charge
     text: "Each lifecycle transition is billed as a transition request per object, which is why S3 by default skips transitioning objects smaller than 128 KB."
@@ -254,6 +256,14 @@ cards:
     q: "New Amazon S3 objects will be rarely accessed from the start. Must they first be uploaded to Standard before using Standard-IA or One Zone-IA?"
     a: "No. Select Standard-IA or One Zone-IA during upload. If no class is specified, S3 uses the bucket default, which is Standard unless configured otherwise."
     facts: [upload-storage-class]
+  - id: s3-314
+    q: "An Amazon S3 application no longer needs its Glacier Flexible Retrieval objects restored as quickly. Which colder class can a Lifecycle rule transition them to?"
+    a: "S3 Glacier Deep Archive. Lifecycle supports this transition."
+    facts: [transition-waterfall]
+  - id: s3-315
+    q: "An Amazon S3 application enables the optional Intelligent-Tiering archive tiers. What inactivity thresholds can it configure?"
+    a: "90 to 730 days for Archive Access, or 180 to 730 days for Deep Archive Access."
+    facts: [tiering-archive]
 ---
 S3 Lifecycle applies rules to move aging objects between storage classes or remove them. A storage class is a choice of access speed, storage placement, and billing terms; choose it before scheduling transitions.
 
@@ -263,7 +273,7 @@ S3 Lifecycle applies rules to move aging objects between storage classes or remo
 2. Use lifecycle rules when age determines the move. Select the whole bucket or filter by prefix or tags. Use Intelligent-Tiering when changing access patterns should determine the access tier; reads from its Infrequent Access or Archive Instant Access tiers return objects to Frequent Access.
 3. Configure current-version and noncurrent-version actions separately. In a versioning-enabled bucket, current-version expiration adds a delete marker; noncurrent expiration removes old versions permanently.
 4. Add `AbortIncompleteMultipartUpload` for abandoned uploads. It removes unfinished parts after the configured age.
-5. Allow each class's minimum storage duration before another transition in the same rule. Separate rules can move objects sooner but still incur remaining-duration charges. Objects in Glacier Instant Retrieval can move to Deep Archive or Flexible Retrieval. Intelligent-Tiering destinations depend on the access tier. Lifecycle cannot move Deep Archive objects back to Standard; restore and copy them.
+5. Allow each class's minimum storage duration before another transition in the same rule. Separate rules can move objects sooner but still incur remaining-duration charges. Objects in Glacier Instant Retrieval can move to Deep Archive or Flexible Retrieval; Flexible Retrieval can transition onward to Deep Archive. Intelligent-Tiering destinations depend on the access tier. Lifecycle cannot move Deep Archive objects back to Standard; restore and copy them.
 6. Rules apply to existing objects as well as new ones.
 
 | Choice | Suitable access pattern or tradeoff |
@@ -296,7 +306,7 @@ S3 Lifecycle applies rules to move aging objects between storage classes or remo
 - From September 2024, new or modified configurations block transitions below 128 KB by default; size filters can override this. Older configurations keep their earlier behavior until changed.
 - Minimum billing: IA classes 30 days; Glacier Instant and Flexible 90 days; Deep Archive 180 days. Early exit can still incur charges.
 - Intelligent-Tiering moves unaccessed objects after 30 days to Infrequent Access and 90 days to Archive Instant Access.
-- Optional Archive Access and Deep Archive Access need activation, with minimum no-access periods of 90 and 180 days. Objects below 128 KB stay in Frequent Access. The optional archive tiers require restoration before reading.
+- Optional Archive Access and Deep Archive Access need activation, with configurable no-access periods of 90 to 730 days and 180 to 730 days, respectively. Objects below 128 KB stay in Frequent Access. The optional archive tiers require restoration before reading.
 - Lifecycle does not expire locked noncurrent versions or act on versions with pending or failed replication.
 - Physical removal may occur after expiration.
 

@@ -2,6 +2,10 @@
 title: Requester Pays and presigned URLs
 level: associate
 order: 160
+revised:
+  - date: 2026-12-17
+    note: "Explicitly included IAM role temporary credentials as a presigned URL signing option."
+    cards: []
 facts:
   - id: rp-what
     text: In a Requester Pays bucket the requester, not the bucket owner, pays for requests and data downloads, while the owner still pays for storage.
@@ -19,7 +23,7 @@ facts:
     text: A presigned URL allows a user to upload or download a specific S3 object for a limited time, without AWS credentials or a bucket policy change.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html#using-presigned-url
   - id: presign-creator
-    text: "Valid AWS credentials are sufficient to create a presigned URL, but using it succeeds only when its signer has permission for the requested operation."
+    text: "Valid AWS credentials, including temporary IAM role credentials, can sign a presigned URL; using it succeeds only when the signer has permission for the operation."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html#who-presigned-url
   - id: presign-expiry
     text: Presigned URLs from the console last 1 minute to 12 hours, and up to 7 days from the AWS CLI or SDKs; a URL signed with temporary credentials expires when those credentials expire.
@@ -58,13 +62,17 @@ cards:
     q: "An application generates an Amazon S3 presigned GET URL using a role that lacks object-read permission. Does generating the URL prove that the download will work?"
     a: "No. Valid credentials can create the URL, but using it requires the signer to have permission to read the object."
     facts: [presign-creator]
+  - id: s3-316
+    q: "An Amazon S3 backend runs with an IAM role and must issue presigned upload URLs. Does it need long-term IAM user access keys?"
+    a: "No. Sign with the IAM role temporary credentials. The role must permit the upload, and the URL cannot outlive those credentials."
+    facts: [presign-creator, presign-expiry]
 ---
 Two ways to share S3 data without opening the bucket: Requester Pays moves the bill to whoever downloads, and presigned URLs give one person temporary access to one object.
 
 ### How it works
 
 1. Requester Pays: the owner enables it on the bucket; requesters authenticate and send `x-amz-request-payer` to accept charges.
-2. Presigned URL: a backend signs a URL for one object, one HTTP method and an expiry. Successful signing does not prove access; the signer must have permission when the URL is used.
+2. Presigned URL: a backend can use temporary IAM role credentials to sign a URL for one object, one HTTP method and an expiry. Successful signing does not prove access; the signer must have permission when the URL is used.
 3. Anyone holding the URL can attempt its operation until it expires or the signing credentials stop being valid.
 
 ### Exam cues

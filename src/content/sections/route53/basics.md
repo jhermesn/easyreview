@@ -30,6 +30,9 @@ facts:
   - id: simple-routing
     text: "Route 53 simple routing suits a domain name whose traffic needs one resource performing a particular role, such as one web server."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-simple.html
+  - id: public-checker-locations
+    text: "Route 53 monitors public endpoint health from locations around the world and combines the checkers' results into an endpoint health status."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html#dns-failover-determining-health-of-endpoints-monitor-endpoint
 cards:
   - id: route53-074
     q: "A company needs to register a domain and route its traffic to resources on AWS. Which service fits?"
@@ -68,6 +71,10 @@ cards:
     q: "Which Amazon Route 53 routing policy fits a domain served by one web server without geographic or failover selection?"
     a: "Simple routing. It fits one resource performing the domain's required function."
     facts: [simple-routing]
+  - id: route53-105
+    q: "An application uses an Amazon Route 53 public endpoint health check. Where do its probes originate?"
+    a: "Locations around the world. Route 53 combines results from its distributed health checkers to determine endpoint health."
+    facts: [public-checker-locations]
 ---
 Amazon Route 53 is AWS's DNS service: it registers domains, answers DNS queries and checks endpoint health.
 
@@ -75,7 +82,7 @@ Amazon Route 53 is AWS's DNS service: it registers domains, answers DNS queries 
 
 1. Register a domain or use an existing one.
 2. Create DNS records pointing to resources.
-3. Health checks steer traffic away from failed endpoints.
+3. For public endpoints, health checkers send probes from locations around the world. Route 53 combines their results into a health status that DNS routing can use to steer traffic away from failed endpoints.
 
 ### Exam cues
 
@@ -86,5 +93,6 @@ Amazon Route 53 is AWS's DNS service: it registers domains, answers DNS queries 
 ### Remember
 
 - Domain registration, DNS routing, health checks.
+- Public endpoint checks use health checkers around the world.
 
 > **Trap:** Route 53 answers DNS queries; it does not carry the application traffic.

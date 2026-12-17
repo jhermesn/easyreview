@@ -2,6 +2,10 @@
 title: Buckets, objects, and durability
 level: foundational
 order: 1
+revised:
+  - date: 2026-12-17
+    note: "Clarified Regional object placement and the zero-byte marker created for a console folder."
+    cards: ["s3-127"]
 facts:
   - id: object-storage
     text: Amazon S3 is an object storage service for storing and protecting any amount of data for uses such as data lakes, websites, mobile applications, backup and restore, archive and big data analytics.
@@ -10,8 +14,8 @@ facts:
     text: In Amazon S3 an object is a file and any metadata that describes it, and a bucket is a container for objects; each object has a key that identifies it uniquely within the bucket.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#CoreConcepts
   - id: region
-    text: To store data in Amazon S3 you create a bucket, choosing its name and AWS Region, then upload data to it as objects.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#CoreConcepts
+    text: "An S3 bucket is created in a chosen AWS Region; its objects stay in that Region unless explicitly transferred or replicated elsewhere."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#Regions
   - id: private
     text: S3 buckets and objects are private and accessible only when access is explicitly granted, through bucket policies, IAM policies, ACLs or access points.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#CoreConcepts
@@ -25,7 +29,7 @@ facts:
     text: S3 Versioning keeps multiple versions of an object in the same bucket, so accidentally deleted or overwritten objects can be restored.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#CoreConcepts
   - id: flat
-    text: S3 buckets have a flat structure, not a file system hierarchy; console folders are shared key name prefixes.
+    text: "S3 object names form a flat key space. Creating a folder in the S3 console adds an empty object whose key is the folder name followed by /; objects shown inside it share that key prefix."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-folders.html
   - id: transfer-acceleration
     text: S3 Transfer Acceleration speeds up long-distance transfers to a bucket by routing them through CloudFront edge locations.
@@ -83,7 +87,7 @@ cards:
     facts: [transfer-acceleration]
   - id: s3-127
     q: Does Amazon S3 store objects in a folder hierarchy like a file system?
-    a: No. S3 is flat; folders in the console are shared key name prefixes.
+    a: No. S3 uses flat object keys. A console folder is a shared key prefix; creating one adds a zero-byte object whose key ends in /.
     trap: true
     facts: [flat]
   - id: s3-136
@@ -115,13 +119,17 @@ cards:
     q: "How can an Amazon S3 bucket notify another service when a configured event occurs?"
     a: "Use S3 Event Notifications."
     facts: [event-notifications]
+  - id: s3-317
+    q: "An Amazon S3 application uploads an object to a bucket in one AWS Region. Does S3 automatically move that object to other Regions?"
+    a: "No. Objects remain in their chosen Region unless explicitly transferred or replicated to another Region."
+    facts: [region]
 ---
 Amazon S3 stores data as objects in buckets. It is built for any amount of data with very high durability, so it is the default place on AWS for files, backups, data lakes and static website content.
 
 ### How it works
 
-1. Create a bucket in a Region.
-2. Upload objects. Each one is a file plus metadata, identified by a key.
+1. Create a bucket in a Region. Objects stay there unless you explicitly transfer or replicate them to another Region.
+2. Upload objects. Each one is a file plus metadata, identified by a key. Console folders group shared key prefixes; creating a folder adds a zero-byte object with a key ending in `/`.
 3. S3 stores each object across at least three Availability Zones in most storage classes.
 4. Grant access explicitly with policies; everything starts private.
 
