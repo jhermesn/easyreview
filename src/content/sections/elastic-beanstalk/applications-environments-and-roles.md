@@ -141,7 +141,6 @@ cards:
     q: "Where can a team retrieve or stream Elastic Beanstalk instance logs?"
     a: "Retrieve requested tail or bundle logs from Amazon S3, or stream logs to Amazon CloudWatch Logs."
     facts: [logs-s3, logs-cloudwatch]
-
 diagrams:
   - id: beanstalk-https-request
     title: HTTPS termination and backend access

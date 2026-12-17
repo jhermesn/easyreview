@@ -96,6 +96,9 @@ facts:
   - id: config-expiration-check
     text: "The AWS Config managed rule acm-certificate-expiration-check flags certificates that expire within a set number of days, 14 by default."
     source: https://docs.aws.amazon.com/config/latest/developerguide/acm-certificate-expiration-check.html#acm-certificate-expiration-check
+  - id: amazon-owned-domains
+    text: "ACM does not issue requested certificates for Amazon-owned domain names."
+    source: https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-cert-requests.html
 diagrams:
   - id: acm-dns-issuance
     title: DNS validation and ALB attachment with Route 53
@@ -212,6 +215,10 @@ cards:
     q: "Third-party certificates imported into ACM must trigger an alert 30 days before they expire. What fits with the least effort?"
     a: "The AWS Config managed rule acm-certificate-expiration-check with daysToExpiration set to 30, sending noncompliance to SNS. ACM never renews imported certificates, so they need this watch. A CloudWatch alarm on DaysToExpiry also works."
     facts: [imported-no-renewal, config-expiration-check, days-to-expiry]
+  - id: acm-028
+    q: "Can ACM issue a requested certificate for an Amazon-owned domain?"
+    a: "No. Request certificates for domains you control."
+    facts: [amazon-owned-domains]
 ---
 ACM issues and manages certificates for TLS, the protocol that authenticates servers and encrypts client-server traffic. A certificate binds an identity to a public key. A certificate authority (CA) signs that binding so clients can decide whether to trust it.
 
@@ -242,6 +249,7 @@ ACM issues and manages certificates for TLS, the protocol that authenticates ser
 
 ### Exam cues
 
+- If the question says request a certificate for an Amazon-owned domain, think request failure, because ACM does not issue certificates for those names.
 - If the question says public browsers and internal clients need different trust, think public ACM certificates and private CA certificates, because private trust must be installed in client trust stores.
 - If the question says renew without repeated email approval, think DNS validation, because public CNAME records provide reusable domain-control proof.
 - If the question says a certificate is unavailable to an endpoint, think its Region, because ALB and Regional APIs need local certificates while CloudFront and edge-optimized API domains use `us-east-1`.

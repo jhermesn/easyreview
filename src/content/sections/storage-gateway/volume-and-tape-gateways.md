@@ -43,9 +43,21 @@ facts:
     text: Archived tape retrieval typically takes 3 to 5 hours from S3 Glacier Flexible Retrieval or 12
       hours from S3 Glacier Deep Archive.
     source: https://docs.aws.amazon.com/storagegateway/latest/tgw/StorageGatewayConcepts.html
-  - id: tape-limits
-    text: "Virtual tapes range from 100 GiB to 15 TiB, and one Tape Gateway holds at most 1,500 of them, up to 1 PiB altogether."
-    source: https://docs.aws.amazon.com/storagegateway/latest/tgw/resource-gateway-limits.html
+  - id: gateway-vm-recovery
+    text: "Storage Gateway does not support restoring a gateway VM from a hypervisor snapshot or an EC2 AMI."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/best-practices.html
+  - id: gateway-tls
+    text: "Storage Gateway encrypts data transferred between its appliance and AWS storage with TLS."
+    source: https://docs.aws.amazon.com/storagegateway/latest/tgw/encryption.html
+  - id: gateway-sse
+    text: "Storage Gateway defaults to SSE-S3 for data stored in S3 and supports SSE-KMS."
+    source: https://docs.aws.amazon.com/storagegateway/latest/tgw/encryption.html
+  - id: backup-plan
+    text: "AWS Backup plans can schedule backups of Storage Gateway volumes."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/backing-up-volumes.html
+  - id: cache-add-disk
+    text: "To add gateway cache capacity, create a new disk on the host and allocate it as cache."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/ConfiguringLocalDiskStorage.html
 cards:
   - id: storage-gateway-002
     q: How do AWS Volume Gateway cached and stored volumes differ?
@@ -83,10 +95,26 @@ cards:
     facts:
       - iscsi
       - not-objects
-  - id: storage-gateway-013
-    q: "What are the size and count limits for virtual tapes in an AWS Tape Gateway?"
-    a: "From 100 GiB to 15 TiB per tape. One gateway holds at most 1,500 tapes, up to 1 PiB altogether."
-    facts: [tape-limits]
+  - id: storage-gateway-023
+    q: "How should a failed Storage Gateway VM be replaced?"
+    a: "Activate a new gateway and recover its data, rather than restoring a VM snapshot or AMI."
+    facts: [gateway-vm-recovery]
+  - id: storage-gateway-026
+    q: "How is traffic between a Storage Gateway appliance and AWS storage protected?"
+    a: "Storage Gateway encrypts it with TLS."
+    facts: [gateway-tls]
+  - id: storage-gateway-027
+    q: "How does Storage Gateway encrypt cloud data by default?"
+    a: "It uses SSE-S3 by default and supports SSE-KMS."
+    facts: [gateway-sse]
+  - id: storage-gateway-032
+    q: "How can Storage Gateway volume backups be scheduled centrally?"
+    a: "Use an AWS Backup plan."
+    facts: [backup-plan]
+  - id: storage-gateway-034
+    q: "How should Storage Gateway cache capacity be expanded?"
+    a: "Add a new host disk and allocate it as cache."
+    facts: [cache-add-disk]
 diagrams:
   - id: storage-tape-archive
     title: Tape writes and archival
@@ -131,7 +159,10 @@ diagrams:
 revised:
   - date: 2026-11-23
     note: The card now covers virtual tape limits.
-    cards: [storage-gateway-013]
+    cards: []
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: []
 ---
 Volume Gateway gives existing servers block storage, which they access as disks. Tape Gateway gives backup software a virtual tape library, a software replacement for tape drives and a tape changer. Both use iSCSI, a protocol that sends storage commands over an IP network.
 
@@ -150,6 +181,16 @@ Volume Gateway gives existing servers block storage, which they access as disks.
 | Replace physical tape infrastructure | Tape Gateway | iSCSI virtual tape library |
 
 ### Exam cues
+
+- If the question says expand gateway cache, think add and allocate a new host disk, because it adds cache capacity.
+
+- If the question says schedule volume backups centrally, think an AWS Backup plan, because it supports Storage Gateway volumes.
+
+- If the question says select encryption for gateway data in S3, think SSE-S3 by default or SSE-KMS, because both are supported.
+
+- If the question says protect gateway traffic to AWS storage, think TLS, because Storage Gateway encrypts the transfer.
+
+- If the question says recover a failed gateway VM, think activate a new gateway, because hypervisor snapshots and AMIs do not restore a gateway VM.
 
 - If the question says all block data must remain local for low latency, think stored volumes, because only backups move to AWS asynchronously.
 - If the question says reduce local block storage while retaining fast hot-data reads, think cached volumes, because S3 holds the primary dataset.

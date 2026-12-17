@@ -37,18 +37,22 @@ cards:
     a: AWS IoT Greengrass. Its components can collect and process data offline.
     facts: [edge-runtime, offline]
   - id: iot-greengrass-003
-    q: How can AWS IoT Greengrass components exchange messages on a device?
-    a: Use local publish and subscribe messaging. Components send messages to topics that other components receive.
-    facts: [messaging]
+    q: "A company wants to run machine learning predictions directly on factory devices instead of sending every reading to the cloud. Which AWS service supports this?"
+    a: "AWS IoT Greengrass. It provides an edge runtime that can run machine learning predictions locally on devices."
+    facts: [edge-runtime, inference]
   - id: iot-greengrass-004
-    q: A disconnected device must send stored data to AWS after reconnecting. Does AWS IoT Greengrass make that automatic for every application?
-    a: No. Design the edge application to store and forward the data when connectivity returns.
+    q: "Should you use AWS IoT Core to run application software locally on an edge device while it is offline?"
+    a: "No. AWS IoT Core connects devices with the cloud. Use AWS IoT Greengrass to run software and process data on devices offline."
     trap: true
-    facts: [forwarding, offline]
+    facts: [core-role, local-code, offline]
   - id: iot-greengrass-005
     q: How do AWS IoT Greengrass and AWS IoT Core work together for device data?
     a: Greengrass runs software locally. Its devices can communicate with AWS IoT Core, which connects devices and the cloud.
     facts: [local-code, core, core-role]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [iot-greengrass-003, iot-greengrass-004]
 ---
 AWS IoT Greengrass runs IoT software on edge devices, close to where data is produced. The edge is the device side of a system, away from the cloud.
 

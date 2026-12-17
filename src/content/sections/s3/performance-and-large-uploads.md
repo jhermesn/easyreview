@@ -33,9 +33,6 @@ facts:
   - id: ta-when
     text: Transfer Acceleration suits customers uploading to a central bucket from around the world, regular cross-continent transfers of gigabytes to terabytes, and uploads that can't use the available internet bandwidth.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration-why-use
-  - id: ta-endpoint
-    text: "Transfer Acceleration requires an enabled bucket with a DNS-compliant name without periods. Use bucket-name.s3-accelerate.amazonaws.com, or bucket-name.s3-accelerate.dualstack.amazonaws.com for IPv6."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration-requirements
   - id: ta-cost
     text: Transfer Acceleration can add data transfer charges on top of standard S3 pricing.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration
@@ -63,6 +60,15 @@ facts:
   - id: batch-lambda
     text: "S3 Batch Operations can invoke a Lambda function to perform custom actions on objects in a job manifest."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-invoke-lambda.html
+  - id: retry-backoff
+    text: "AWS SDKs retry S3 503 errors with exponential backoff; applications without an SDK should implement retries with backoff."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-design-patterns.html
+  - id: select-query
+    text: "S3 Select retrieves selected data from an individual object; it is unavailable to new customers."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
+  - id: missing-object-status
+    text: "For a missing S3 object in a general purpose bucket, GetObject returns 404 when the caller has s3:ListBucket and 403 when the caller lacks it."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
 cards:
   - id: s3-132
     q: An application writes 20,000 objects per second into a single S3 prefix and gets HTTP 503 Slow Down errors. What design change fixes it?
@@ -106,18 +112,25 @@ cards:
     q: "Is Amazon S3 data transfer to an EC2 instance in the same Region charged by S3?"
     a: "No S3 data transfer charge applies."
     facts: [same-region-free]
-  - id: s3-225
-    q: "Can one Amazon S3 GET request retrieve multiple byte ranges?"
-    a: "No. Use separate GET requests for the ranges."
-    facts: [single-range]
   - id: s3-230
     q: "How can Amazon S3 Batch Operations run custom code for objects in a manifest?"
     a: "Use its Lambda invocation operation."
     facts: [batch-lambda]
+  - id: s3-284
+    q: "How should an S3 client respond to transient HTTP 503 errors?"
+    a: "Retry with exponential backoff. AWS SDKs implement this retry behavior."
+    facts: [retry-backoff]
+  - id: s3-283
+    q: "An S3 client gets a 403 for a missing object in a general purpose bucket. Why might it not get 404?"
+    a: "A missing object returns 403 when the caller lacks s3:ListBucket; with that permission it returns 404."
+    facts: [missing-object-status]
 revised:
   - date: 2026-11-21
     note: Amazon S3 now supports at least 11,000 GET/HEAD requests per second per prefix, up from 5,500, and recommends a hash character at the start of key names to spread load.
     cards: [s3-132]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: []
 ---
 Amazon S3 scales per prefix, so performance problems are usually design problems: one hot prefix, single-stream uploads, or long-distance transfers.
 
@@ -138,6 +151,11 @@ Amazon S3 scales per prefix, so performance problems are usually design problems
 
 ### Exam cues
 
+- If the question says an S3 GET for a missing key returns 403, think missing `s3:ListBucket`, because that permission affects the response.
+
+- If the question says S3 returns 503, think exponential backoff, because retries allow time for transient errors to clear.
+- If the question says query selected data inside one S3 object, think S3 Select for an existing customer, because it does not list the bucket.
+
 - If the question says run custom processing for many S3 objects, think S3 Batch Operations invoking Lambda, because it invokes the function for objects in a manifest.
 - If the question says fetch several byte ranges from one S3 object, think separate GET requests, because one GET cannot return multiple ranges.
 - If the question says transfer S3 data to EC2 in the same Region, think no S3 data transfer charge, because that transfer is free.
@@ -149,6 +167,6 @@ Amazon S3 scales per prefix, so performance problems are usually design problems
 
 - At least 3,500 writes and 11,000 reads per second per prefix (5,500 reads until November 2026).
 - Single PUT up to 5 GB; multipart up to 50 TB, parts 1 to 10,000.
-- Transfer Acceleration: enable on bucket, `s3-accelerate` endpoint, no periods in the name, extra charges may apply. IPv6 clients use `bucket-name.s3-accelerate.dualstack.amazonaws.com`.
+- Transfer Acceleration can add data transfer charges.
 
 > **Trap:** Abandoned multipart uploads keep their parts until completed or stopped. Add a lifecycle rule that aborts incomplete multipart uploads.

@@ -141,20 +141,21 @@ cards:
     facts:
       - enhanced-filters
   - id: ecr-013
-    q: A team switches an ECR registry from basic to enhanced scanning and can no longer see its basic
-      results. Were those results permanently deleted by the switch?
-    a: No. Earlier scans are unavailable under the other scan type, but become available again if the
-      team switches back.
-    trap: true
+    q: A team wants Amazon ECR to rescan container images when new vulnerabilities are discovered. Which scanning option fits?
+    a: Use enhanced scanning with continuous scanning. Amazon Inspector rescans eligible images when relevant new vulnerabilities enter its database.
     facts:
-      - switch-results
+      - enhanced-packages
+      - enhanced-frequency
+      - continuous-updates
   - id: ecr-014
-    q: A security pipeline reads ECR DescribeImages but receives no current basic scan summary. Which
-      API should it call?
-    a: DescribeImageScanFindings. Current basic scanning no longer uses the DescribeImages scan-summary
-      fields to return scan results.
+    q: A team needs to scan Amazon ECR container images for vulnerabilities in both operating system and programming language packages. Which option fits?
+    a: Use enhanced scanning. It uses Amazon Inspector to scan both operating system and programming language packages.
     facts:
-      - results-api
+      - enhanced-packages
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [ecr-013, ecr-014]
 ---
 ECR image scanning finds software vulnerabilities, flaws that may let software be attacked. A CVE, or Common Vulnerabilities and Exposures entry, identifies a publicly known vulnerability. A finding is a reported vulnerability in an image package.
 

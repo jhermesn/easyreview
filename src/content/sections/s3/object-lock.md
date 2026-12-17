@@ -50,6 +50,9 @@ facts:
     text: An ordinary DELETE of a protected object can succeed by adding a delete marker while the
       protected version remains locked.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html#object-lock-how-deletes-work
+  - id: retain-date
+    text: "An individual S3 Object Lock fixed retention setting can specify a retain-until date for an object version."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html#object-lock-retention-periods
 cards:
   - id: s3-019
     q: What distinguishes S3 Object Lock governance and compliance retention modes?
@@ -94,6 +97,10 @@ cards:
     facts:
       - lock-enable-existing
       - lock-permanent-setting
+  - id: s3-276
+    q: "An S3 bucket needs a default retention period, but one object version needs a specific expiry date. What settings fit?"
+    a: "Set a bucket default in days or years and specify a retain-until date on the individual version."
+    facts: [lock-default, retain-date]
 ---
 S3 Object Lock prevents protected object versions from being overwritten or deleted. Its write-once-read-many model means data can be read repeatedly while the saved version remains protected.
 
@@ -112,6 +119,8 @@ S3 Object Lock prevents protected object versions from being overwritten or dele
 | Legal hold | Explicit removal by an authorized caller |
 
 ### Exam cues
+
+- If the question says a version needs a particular retention expiry, think an individual retain-until date, because bucket defaults use a duration.
 
 - If the question says even the S3 account root user must not delete a backup version during retention, think compliance mode, because it has no governance-style bypass.
 - If the question says S3 audit data must remain locked until an investigator releases it, think legal hold, because it has no expiry.

@@ -84,13 +84,12 @@ cards:
       - ms-buffer
       - ms-cross
   - id: cloudwatch-044
-    q: How can a CloudWatch metric stream select metrics, and which output formats are supported?
-    a: Use up to 1000 include filters or exclude filters, but not both modes. Formats are JSON,
-      OpenTelemetry 1.0.0, and OpenTelemetry 0.7.0. New matching metrics are included automatically.
+    q: A team wants a CloudWatch metric stream to deliver only selected namespaces to Amazon S3. How can it select the metrics?
+    a: Use include filters for the desired namespaces. New metrics matching the filters are included automatically, and the stream delivers updates through Data Firehose to S3.
     facts:
       - ms-filters
-      - ms-formats
       - ms-new
+      - ms-purpose
   - id: cloudwatch-085
     q: A CloudWatch metric stream is Running but its destination receives no data. Can its filters
       explain this?
@@ -153,6 +152,10 @@ diagrams:
       - The metric stream sends selected CloudWatch metric updates to Firehose using its delivery
         role.
       - Firehose buffers and delivers records to the configured S3 destination.
+revised:
+  - date: 2026-12-13
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [cloudwatch-044]
 ---
 A metric stream continuously sends CloudWatch metric updates through Data Firehose to S3 or another supported destination. It moves measurements that already exist in CloudWatch to another system.
 

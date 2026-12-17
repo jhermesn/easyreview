@@ -31,12 +31,14 @@ facts:
     text: Delegated role creation can require iam:PermissionsBoundary to equal an approved policy ARN.
     source: https://aws.amazon.com/blogs/security/when-and-where-to-use-iam-permissions-boundaries/
   - id: protect-boundary
-    text: Delegates must be prevented from removing the required boundary or changing its policy to escape its
-      limits.
-    source: https://aws.amazon.com/blogs/security/when-and-where-to-use-iam-permissions-boundaries/
+    text: Delegated IAM administrators must not edit boundary policies or remove boundaries from themselves or managed users; the delegation must also protect administrator identities.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html#access_policies_boundaries-delegate
   - id: no-service-linked-boundary
     text: A permissions boundary cannot be set on a service-linked role.
     source: https://docs.aws.amazon.com/cli/latest/reference/iam/put-role-permissions-boundary.html
+  - id: delegated-user-boundary
+    text: "A delegated IAM user administrator can be limited to creating users with one approved boundary and setting existing users' boundaries only to that policy; the delegate also needs its own restricted permissions."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html#access_policies_boundaries-delegate
 cards:
   - id: iam-004
     q: A team wants to cap the permissions identity policies can grant to an IAM role. Which IAM feature should it
@@ -57,8 +59,7 @@ cards:
   - id: iam-023
     q: A team lead must create IAM roles without escaping an approved privilege ceiling. How should an
       administrator delegate that work?
-    a: Require the approved iam:PermissionsBoundary policy ARN during role creation, and prevent removal or
-      modification of that boundary.
+    a: Require the approved iam:PermissionsBoundary policy ARN during role creation. Prevent boundary removal or policy edits, including for the delegate, and protect administrator identities from delegated changes.
     facts:
       - require-boundary
       - protect-boundary
@@ -69,6 +70,14 @@ cards:
     trap: true
     facts:
       - boundary-no-grant
+  - id: iam-170
+    q: "An IAM delegate should create users only under an approved permissions boundary. What must the delegation enforce beyond attaching that boundary to new users?"
+    a: "Require the approved boundary on creation and boundary updates, and restrict the delegate's own permissions. Protect the boundary policy from edits and removal."
+    facts: [delegated-user-boundary, protect-boundary]
+revised:
+  - date: 2026-12-10
+    note: Delegated administration must also protect the delegate's boundary and administrator identities.
+    cards: [iam-023]
 ---
 
 Permissions boundaries let an administrator delegate IAM management while limiting what identity policies may grant. A session policy applies a further limit to a temporary session. Think of each as a filter on a grant.
@@ -77,7 +86,7 @@ Permissions boundaries let an administrator delegate IAM management while limiti
 
 1. Attach a managed policy as the boundary of an IAM user or role. An identity-policy Allow must also be allowed by that boundary.
 2. When requesting a role or federated-user session, pass a session policy to narrow its identity-policy permissions. For `AssumeRole`, it intersects with the role's permissions; for `GetFederationToken`, it intersects with the calling user's policies.
-3. When delegating role creation, require `iam:PermissionsBoundary` to equal the approved policy ARN. Prevent the delegate from removing the boundary or editing its policy to escape the restriction.
+3. When delegating role creation, require `iam:PermissionsBoundary` to equal the approved policy ARN. For delegated user creation, also require the approved boundary when creating users or changing their boundaries. Restrict the delegate's own permissions, prevent edits or removal of boundary protections, and exclude protected administrator identities from delegated changes.
 4. Inspect resource grants separately. A policy naming a user or session directly has different implicit-deny rules from one naming a role ARN.
 
 ### Exam cues

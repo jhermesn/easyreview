@@ -125,15 +125,15 @@ cards:
       - fifo-name
       - fifo-order
   - id: sqs-009
-    q: Which SQS FIFO attributes enable high-throughput mode?
-    a: Set DeduplicationScope to messageGroup and FifoThroughputLimit to perMessageGroupId. Distribute independent work across distinct message groups.
+    q: An Amazon SQS FIFO workload needs higher throughput while keeping related messages in order. How should it organize independent work?
+    a: Use distinct message groups for independent work. Ordering is preserved within each group, and multiple groups help distribute work across partitions.
     facts:
-      - fifo-high-settings
+      - fifo-order
       - fifo-high-region
   - id: sqs-027
-    q: "Thousands of short-lived clients each need a reply queue in a request-response pattern, and creating real SQS queues per client is slow and costly. What fits?"
-    a: "**SQS temporary queues** through the Temporary Queue Client, which maps them onto one SQS queue."
-    facts: [temporary-queues]
+    q: "An application needs to separate incoming requests from background processing so its workers can handle queued work. Which Amazon SQS queue type fits if occasional duplicate or out-of-order messages are acceptable?"
+    a: "Use an SQS standard queue. It decouples producers from consumers and provides at-least-once delivery with best-effort ordering."
+    facts: [queue-buffer, standard-delivery]
   - id: sqs-028
     q: "Pro users jobs must be processed before lite users jobs. How can SQS standard queues provide that priority?"
     a: "Use two queues, one per class, and have the workers poll the pro queue first. A standard queue has only best-effort ordering, so one queue cannot rank messages."
@@ -142,6 +142,10 @@ cards:
     q: "A queue must use encryption keys whose use the security team can audit and restrict. SSE-SQS or SSE-KMS?"
     a: "SSE-KMS, which uses keys in AWS KMS that the team controls through key policies. SSE-SQS keys are managed by SQS itself."
     facts: [sse-options]
+revised:
+  - date: 2026-12-14
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [sqs-009, sqs-027]
 ---
 SQS queues buffer work between producers, which send messages, and consumers, which receive and process them. Standard queues suit work that tolerates duplicate delivery and occasional reordering. FIFO (first-in, first-out) queues preserve order within each message group.
 

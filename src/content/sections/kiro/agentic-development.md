@@ -18,14 +18,18 @@ cards:
     a: Kiro.
     facts: [what]
   - id: kiro-002
-    q: A company uses the Amazon Q Developer IDE plugin. Which AWS tool is the recommended successor for agentic coding?
-    a: Kiro. Q Developer IDE plugin sign-ups ended May 15, 2026, and support ends April 30, 2027.
-    facts: [q-developer]
+    q: How can Kiro help a team throughout software development?
+    a: Kiro helps developers plan, build, test and ship software with AI agents.
+    facts: [what]
   - id: kiro-003
     q: To give developers AI coding help, should a company build its own app on Amazon Bedrock?
     a: "Usually not. A ready-made assistant such as Kiro covers software development help."
     trap: true
     facts: [assistant]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [kiro-002]
 ---
 Kiro brings agents into software development: they help plan features, write and change code, run tests and use tools through MCP. It's the AWS path forward for the Amazon Q Developer IDE plugins.
 

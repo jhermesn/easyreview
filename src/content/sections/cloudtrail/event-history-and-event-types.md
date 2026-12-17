@@ -51,6 +51,12 @@ facts:
   - id: insights-default
     text: CloudTrail trails do not log Insights events by default.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html#understanding-insight-selectors
+  - id: iam-kms-api
+    text: "CloudTrail records AWS KMS operations, including Decrypt, subject to event selection."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/logging-using-cloudtrail.html
+  - id: iam-api-calls
+    text: "CloudTrail records IAM API calls for auditing."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html
 cards:
   - id: cloudtrail-001
     q: A security group was changed outside a CloudFormation deployment yesterday. How can investigators
@@ -97,6 +103,14 @@ cards:
     trap: true
     facts:
       - history-scope
+  - id: cloudtrail-072
+    q: "How can CloudTrail help audit AWS KMS Decrypt operations?"
+    a: "Inspect CloudTrail events for the AWS KMS Decrypt operation, ensuring KMS events have not been excluded from the trail."
+    facts: [iam-kms-api]
+  - id: cloudtrail-073
+    q: "How can AWS CloudTrail help audit IAM API calls?"
+    a: "Inspect CloudTrail events for the IAM API activity."
+    facts: [iam-api-calls]
 ---
 CloudTrail records supported activity in an AWS account so investigators can identify an action and its caller. An API is the interface a tool uses to ask a service to perform an action. CloudTrail events include API calls and some actions such as console sign-ins.
 
@@ -116,6 +130,8 @@ CloudTrail records supported activity in an AWS account so investigators can ide
 
 ### Exam cues
 
+- If the question says audit IAM API activity, think CloudTrail, because it records IAM API calls.
+- If the question says audit KMS Decrypt calls, think CloudTrail management events, because KMS operations are recorded subject to event selection.
 - If the question says a security group changed outside a deployment, think CloudTrail management events, because the event identifies the caller and action.
 - If the question says the change occurred more than 90 days ago, think previously retained trail logs or an event data store, because Event history has a fixed window.
 - If the question says an object was downloaded, think data events, because object operations are data plane activity.

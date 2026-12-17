@@ -42,6 +42,9 @@ facts:
   - id: scalability
     text: Scalability measures a system's ability to grow as demand increases.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html
+  - id: cost-optimization-2
+    text: Cost optimization is the ability to run systems that deliver business value at the lowest price point.
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html#definitions
 cards:
   - id: well-architected-002
     q: A team wants to run its workload effectively, learn from operations and keep improving its procedures. Which AWS Well-Architected pillar covers this?
@@ -95,6 +98,15 @@ cards:
     q: What does scalability measure in the AWS Well-Architected Framework?
     a: A system's ability to grow to accommodate increased demand.
     facts: [scalability]
+  - id: well-architected-009
+    q: Is cost optimization in the AWS Well-Architected Framework about spending as little as possible?
+    a: No. It means delivering business value at the lowest price point.
+    trap: true
+    facts: [cost-optimization-2]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [well-architected-009]
 ---
 The AWS Well-Architected pillars address different aspects of a workload, from running it effectively to using resources efficiently and reducing its environmental impact. Their design principles help teams identify practices for each goal.
 

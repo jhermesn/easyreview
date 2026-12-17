@@ -38,6 +38,9 @@ facts:
   - id: "emrfs-custom-key"
     text: "EMRFS client-side encryption can use a custom Java key provider to decrypt S3 objects after download."
     source: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-data-encryption-options.html"
+  - id: managed-scaling
+    text: "Amazon EMR managed scaling adds or removes cluster instances automatically as the workload changes, using cluster metrics to balance cost and speed."
+    source: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-managed-scaling.html#emr-managed-scaling-overview
 diagrams:
   - id: emr-node-roles
     title: EMR on EC2 node roles
@@ -110,6 +113,14 @@ cards:
     q: "How can Amazon EMR decrypt client-side encrypted S3 objects with an application supplied key?"
     a: "Configure EMRFS client-side encryption with a custom Java key provider."
     facts: [emrfs-custom-key]
+  - id: emr-016
+    q: "An Amazon EMR cluster runs Spark jobs whose load changes through the day. How can the cluster add and remove instances automatically to match the workload?"
+    a: "Turn on Amazon EMR managed scaling. It resizes the cluster from cluster metrics to balance cost and speed."
+    facts: [managed-scaling]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [emr-016]
 ---
 
 Amazon EMR is a managed platform for running distributed data processing frameworks such as Apache Spark and Hadoop. The examples below use EMR on EC2, where a cluster is a group of machines working on the data.

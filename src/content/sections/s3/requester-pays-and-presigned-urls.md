@@ -65,7 +65,7 @@ Two ways to share S3 data without opening the bucket: Requester Pays moves the b
 
 1. Requester Pays: the owner enables it on the bucket; requesters authenticate and send `x-amz-request-payer` to accept charges.
 2. Presigned URL: a backend signs a URL for one object, one HTTP method and an expiry. Successful signing does not prove access; the signer must have permission when the URL is used.
-3. Anyone holding the URL can use it until it expires or the signing credentials stop being valid.
+3. Anyone holding the URL can attempt its operation until it expires or the signing credentials stop being valid.
 
 ### Exam cues
 

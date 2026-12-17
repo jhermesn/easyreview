@@ -23,9 +23,16 @@ cards:
     trap: true
     facts: [investigate]
   - id: detective-002
-    q: How much historical event data can Amazon Detective make available?
-    a: Up to one year.
-    facts: [history]
+    q: What is Amazon Detective used for after suspicious activity is found?
+    a: Investigating the activity and finding its root cause using visualizations of log data.
+    facts: [investigate]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [detective-002]
+  - date: 2026-12-14
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [detective-002]
 ---
 Amazon Detective is an investigation tool: after something suspicious is found, it shows the related activity to explain what happened.
 

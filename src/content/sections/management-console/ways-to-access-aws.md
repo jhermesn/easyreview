@@ -29,12 +29,15 @@ cards:
     trap: true
     facts: [repeatable, console]
   - id: management-console-007
-    q: "How many identities can use the AWS Management Console in one browser after opting in to multi-session support?"
-    a: "Up to five identities, including root, IAM and federated roles from the same or different accounts."
-    facts: [multi-session]
+    q: "What is the AWS Management Console, and what can you access from it?"
+    a: "A web-based application giving centralized access to all AWS service consoles, along with search, notifications, AWS CloudShell, and account and billing information."
+    facts: [console]
 revised:
   - date: 2026-11-23
     note: The card now covers the console multi-session identity limit.
+    cards: [management-console-007]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [management-console-007]
 ---
 AWS CloudFormation templates help create resources consistently across Regions. The AWS Management Console also supports signing in to multiple identities in one browser. CloudFormation | Multi-session support

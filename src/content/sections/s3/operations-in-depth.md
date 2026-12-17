@@ -2,6 +2,10 @@
 title: S3 operational troubleshooting
 level: professional
 order: 180
+revised:
+  - date: 2026-12-10
+    note: "Clarified the regional exceptions to the April 2026 default SSE-C block."
+    cards: [s3-058]
 facts:
   - id: cors-fields
     text: AllowedOrigins, AllowedMethods, and AllowedHeaders define the origins, methods, and headers a
@@ -32,9 +36,8 @@ facts:
       be updated.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html#bucket-key-policies
   - id: ssec-update
-    text: From April 2026, SSE-C is blocked by default in new general purpose buckets and in existing
-      buckets in accounts without SSE-C objects.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html#ServerSideEncryptionCustomerKeys
+    text: "Since April 2026, new general purpose S3 buckets block SSE-C by default outside Middle East (Bahrain) and Middle East (UAE). Existing buckets in accounts without SSE-C objects were also blocked; SSE-C can be explicitly enabled when required."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-s3-c-encryption-setting-faq.html
   - id: ssec-enable
     text: To enable SSE-C explicitly, use PutBucketEncryption with BlockedEncryptionTypes set to NONE.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html#ServerSideEncryptionCustomerKeys
@@ -146,8 +149,7 @@ cards:
   - id: s3-058
     q: A new S3 bucket rejects SSE-C uploads although the caller supplies the correct key. Which dated
       default should be checked?
-    a: SSE-C is blocked by default from April 2026 for new general purpose buckets. Explicitly enable it
-      through PutBucketEncryption with BlockedEncryptionTypes set to NONE if required.
+    a: "The April 2026 SSE-C block applies to new general purpose buckets outside Middle East (Bahrain) and Middle East (UAE). Explicitly enable SSE-C through PutBucketEncryption with BlockedEncryptionTypes set to NONE when required."
     facts:
       - ssec-update
       - ssec-enable
@@ -262,7 +264,7 @@ S3 operations depend on configuration details that affect access, encryption, ev
 
 ### Exam cues
 
-- If a new bucket rejects SSE-C uploads, check the default block. Since April 2026 it applies to new general purpose buckets and existing buckets in accounts without SSE-C objects. Explicitly enable SSE-C with `PutBucketEncryption` and `BlockedEncryptionTypes` set to `NONE`.
+- If a new bucket rejects SSE-C uploads, check the default block. Since April 2026 it applies to new general purpose buckets outside Middle East (Bahrain) and Middle East (UAE), and to existing buckets in accounts without SSE-C objects. Explicitly enable SSE-C with `PutBucketEncryption` and `BlockedEncryptionTypes` set to `NONE`.
 - If an SSE-KMS upload specifies no KMS key, think `aws/s3` in the uploading account, because S3 uses that AWS managed key.
 - If a queue rejects S3 notifications, check `MaximumMessageSize`, because notifications can reach 64 KB.
 - If an S3 Inventory report must go to another account, use a destination bucket in the source Region with a delivery policy. Direct S3 server access log delivery requires the same account and Region as the source. Inventory destinations | Access logging

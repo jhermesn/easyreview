@@ -54,6 +54,12 @@ facts:
   - id: geo-uses
     text: "Geolocation routing can serve content in the user's language or limit content to the locations where you have distribution rights."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html
+  - id: weighted-healthy
+    text: "For active-active weighted routing with health checks, Route 53 can exclude unhealthy records while healthy records remain."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html
+  - id: latency-dns-selection
+    text: "Route 53 latency routing chooses DNS answers using latency measurements to AWS Regions."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html
 cards:
   - id: route53-016
     q: How do Route 53 geolocation, geoproximity and IP-based routing differ?
@@ -103,6 +109,14 @@ cards:
     q: "A video service may stream some titles only in licensed countries. Which Amazon Route 53 routing policy helps?"
     a: "Geolocation routing. It can limit content to the locations where you have distribution rights."
     facts: [geo-uses]
+  - id: route53-100
+    q: "How does Amazon Route 53 handle an unhealthy record in a health-checked active-active weighted group?"
+    a: "It can exclude the unhealthy record and answer using healthy records."
+    facts: [weighted-healthy]
+  - id: route53-101
+    q: "Does Amazon Route 53 latency routing cache website content?"
+    a: "No. It selects a DNS answer using latency measurements; content caching is a separate function."
+    facts: [latency-dns-selection]
 diagrams:
   - id: route53-regional-alias-tree
     title: Latency selection above regional weighted records
@@ -198,16 +212,18 @@ A bias expands or shrinks the geographic area served by a geoproximity resource.
 
 ### Exam cues
 
+- If the question says select a Region by latency, think Route 53 latency routing, because it selects DNS answers using latency measurements.
+- If the question says a weighted endpoint fails its health check, think select healthy records, because active-active routing can exclude the failed record.
 - If the question says gradually move DNS answers to a new stack, think weighted routing, because weights control relative answer shares.
 - If the question says route users by country, think geolocation with a default record, because unmapped locations otherwise receive no answer.
 - If the question says shift traffic gradually between two environments with DNS, think weighted records for two separate endpoints, because each environment needs its own load balancer to weight.
 
 ### Remember
 
-- A simple record returns all its values; multivalue records can check each resource.
+- Simple records return all their values; multivalue answers return up to eight healthy records.
 - The smallest matching geolocation wins.
 - An unchecked record counts as healthy.
-- Weighted with health checks: zero-weight records answer only when every nonzero record is unhealthy. If every record is unhealthy, Route 53 treats all as healthy.
+- With weighted health checks, Route 53 can exclude unhealthy records while healthy records remain.
 - Multivalue answers are not a substitute for a load balancer.
 - Geolocation can localize content or enforce distribution rights.
 

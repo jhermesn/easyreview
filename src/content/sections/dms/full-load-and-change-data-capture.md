@@ -57,6 +57,15 @@ facts:
   - id: dms-views
     text: Views can be migrated with full-load-only tasks but not with tasks that include CDC.
     source: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html
+  - id: cdc-stop-time
+    text: "AWS DMS can stop an ongoing replication task at a specified source commit time or replication instance server time."
+    source: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html
+  - id: postgres-s3
+    text: "AWS DMS can migrate data from Amazon RDS for PostgreSQL to Amazon S3."
+    source: https://docs.aws.amazon.com/dms/latest/sbs/postgresql-s3datalake.html
+  - id: s3-csv-default
+    text: "AWS DMS writes full load and change data capture files to an S3 target in CSV format by default."
+    source: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.S3.html
 cards:
   - id: dms-021
     q: "Can AWS DMS use Oracle Standard Edition as a migration source?"
@@ -91,6 +100,10 @@ cards:
     q: Which AWS DMS task type can migrate database views?
     a: A full-load-only task. Tasks that include change data capture cannot migrate views.
     facts: [dms-views]
+  - id: dms-024
+    q: "How can AWS DMS migrate Amazon RDS for PostgreSQL data into CSV files on Amazon S3?"
+    a: "Use PostgreSQL as the source and S3 as the target. CSV is the default S3 output format."
+    facts: [postgres-s3, s3-csv-default]
 diagrams:
   - id: dms-replication-flow
     title: DMS replication
@@ -110,13 +123,14 @@ revised:
   - date: 2026-11-23
     note: The DMS card now covers task support for migrating views.
     cards: [dms-010]
+
 ---
 AWS Database Migration Service (DMS) moves data between supported data stores and can keep a target updated while the source changes. Think of a full load as the initial copy and change data capture (CDC) as the stream of later changes.
 
 ### How it works
 
-1. Use source and target endpoints. An AWS service must serve as at least one of the endpoints.
-2. Select a replication instance, which reads and loads data, or use DMS Serverless to provision and scale capacity automatically. Multi-AZ gives a provisioned instance a synchronous standby in another Availability Zone.
+1. Migrate between supported data stores, with at least one endpoint on an AWS service.
+2. Choose a DMS replication instance or DMS Serverless, which provisions and scales capacity automatically. Multi-AZ gives a provisioned instance a synchronous standby in another Availability Zone.
 3. Choose the task type. Full load plus CDC copies existing data while caching changes for each table once its load starts, applies those changes, then continues replication from source logs. Configure the source for CDC as required by its engine.
 4. After replication reaches a steady state, stop the application, allow remaining changes to reach the target, and restart the application against the target.
 
@@ -128,6 +142,8 @@ AWS Database Migration Service (DMS) moves data between supported data stores an
 
 ### Exam cues
 
+- If the question says stop replication at a selected time, think a CDC stop time, because DMS supports source commit time and replication instance server time. A full load copies existing source data.
+- If the question says migrate PostgreSQL data to S3, think AWS DMS with an S3 target, because it supports that source and destination and uses CSV by default.
 - If the question says migrate from Oracle Standard Edition, think an AWS DMS Oracle source endpoint, because that edition is supported.
 - If the question says reduce migration cutover downtime, think full load plus CDC, because ongoing changes are applied after the initial copy.
 - If the question says automatic failover of a provisioned DMS instance, think Multi-AZ, because it maintains a synchronous standby.
@@ -137,7 +153,7 @@ AWS Database Migration Service (DMS) moves data between supported data stores an
 
 ### Remember
 
-- CDC is not real time and has no latency SLA. Latency is the delay in applying changes.
+- CDC is not real time and has no latency SLA.
 - Use a full-load-only task to migrate views.
 
 > **Trap:** CDC is not real time and has no latency SLA. Use a full-load-only task when the migration must include views.

@@ -127,13 +127,13 @@ cards:
     a: "Global: IAM, CloudFront, Route 53. Regional: S3, EFS, AWS Batch. Zonal: EC2 instances and EBS volumes, which live in one Availability Zone."
     facts: [global-services, regional-services, zonal-services]
   - id: global-infrastructure-023
-    q: "Which AWS Regions are designed for workloads with specific US government compliance requirements?"
-    a: "AWS GovCloud (US) Regions."
-    facts: [govcloud]
+    q: "Why do Availability Zones in the same AWS Region not share single points of failure?"
+    a: "Availability Zones are supplied by different power substations and do not share common points of failure such as generators and cooling equipment."
+    facts: [az-no-shared]
   - id: global-infrastructure-024
-    q: "Does AWS Security Token Service have Regional endpoints as well as its global endpoint?"
-    a: "Yes. AWS STS provides both global and Regional endpoints."
-    facts: [sts-endpoints]
+    q: "How do Regional AWS services such as Amazon S3 achieve high availability inside a Region?"
+    a: "They are built across several Availability Zones in one Region and spread data and requests over them."
+    facts: [regional-services]
   - id: global-infrastructure-026
     q: "How can a Multi-AZ workload avoid waiting for new capacity after an Availability Zone fails?"
     a: "Pre-provision enough capacity in the surviving Availability Zones to carry the workload."
@@ -157,6 +157,10 @@ diagrams:
     steps:
       - Users reach the nearest edge location, which answers from its cache when it can.
       - On a cache miss, the edge location fetches the content from the origin in the Region.
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [global-infrastructure-023, global-infrastructure-024]
 ---
 The AWS global infrastructure has three building blocks. A Region is a geographic area. Inside it, Availability Zones (AZs) are isolated groups of data centers. Edge locations, outside the Regions, deliver content close to users. Regions · Availability Zones
 

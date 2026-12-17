@@ -15,15 +15,12 @@ facts:
   - id: savings-72
     text: Savings Plans can save up to 72% on compute; Compute Savings Plans apply regardless of instance family, size, OS, tenancy or Region, and also to AWS Fargate and AWS Lambda.
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html#what-is-savings-plans
-  - id: reserved
-    text: Reserved Instances lower costs in exchange for a commitment to a consistent instance configuration, including instance type and Region, for 1 or 3 years; they are a billing discount, not physical instances.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html#ec2-reserved-instances
   - id: prefer-sp
     text: AWS recommends Savings Plans over Reserved Instances; both offer up to 72% off On-Demand, but Savings Plans don't tie you to an instance configuration.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html#ec2-reserved-instances
   - id: spot
-    text: Spot Instances use spare EC2 capacity at steep discounts and suit applications that are flexible about when they run and can be interrupted, such as batch jobs, data analysis and background processing.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html#using-spot-instances
+    text: "Spot Instances use spare EC2 capacity at discounted prices; EC2 can reclaim that capacity, so they suit interruptible, time-flexible work such as batch processing and data analysis."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html#spot-features
   - id: spot-notice
     text: "EC2 Spot interruption notices are best effort: stop and termination notices give two minutes of warning, while a hibernation notice arrives as hibernation begins."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html#spot-instance-termination-notices
@@ -49,7 +46,7 @@ facts:
     text: "There are four Savings Plans types: Compute, EC2 Instance, Database and SageMaker AI Savings Plans."
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
   - id: sp-rates
-    text: EC2 Instance Savings Plans save up to 72% for a commitment to one instance family in one Region; Compute Savings Plans save up to 66% but apply across instance families, Regions, Fargate and Lambda.
+    text: "EC2 Instance Savings Plans save up to 72% for one family in one Region while allowing changes of size, operating system and tenancy; Compute Savings Plans save up to 66% across families and Regions and also cover Fargate and Lambda."
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
   - id: stopped-billing
     text: "A stopped EC2 instance is not billed for usage or data transfer, but its attached EBS volumes keep being charged."
@@ -63,9 +60,6 @@ facts:
   - id: cr-billing
     text: "A Capacity Reservation is billed at the On-Demand rate whether or not instances run in it; Savings Plans and Regional Reserved Instances can apply their discount to it."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-pricing-billing.html
-  - id: cr-matching
-    text: "An open Capacity Reservation is used automatically by any running or new instance with matching type, platform and Availability Zone; a targeted one only by instances that name it, and future-dated reservations start as targeted."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cr-concepts.html#cr-instance-eligibility
   - id: sp-hourly
     text: "Savings Plans are a commitment to a set amount of compute usage per hour for one or three years, in exchange for lower prices than On-Demand; they are a pricing model, not reserved capacity."
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
@@ -78,6 +72,18 @@ facts:
   - id: capacity-request-failure
     text: An EC2 Capacity Reservation request can fail if sufficient capacity is unavailable.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-create.html
+  - id: host-billing
+    text: "On-Demand Dedicated Host pricing varies by instance family and Region, and the allocated host is billed regardless of the number or size of instances on it."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-billing.html
+  - id: host-payment
+    text: "Dedicated Host pricing varies with the payment option."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-billing.html
+  - id: dedicated-instance-billing
+    text: "Dedicated Instances are billed for instance usage on single-tenant hardware."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+  - id: on-demand-interruption-control
+    text: "On-Demand EC2 customers choose when to stop, hibernate or terminate their instances; Spot Instances can also be interrupted when EC2 reclaims capacity."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html#key-differences-spot-on-demand
 cards:
   - id: ec2-036
     q: A company runs a steady workload on EC2 for the next three years but may change instance families. Which purchasing option saves the most while staying flexible?
@@ -143,9 +149,10 @@ cards:
     trap: true
     facts: [sp-hourly, cr-billing]
   - id: ec2-127
-    q: Can a customer purchase new EC2 Scheduled Instances?
-    a: No. Scheduled Instances are no longer available for purchase.
-    facts: [scheduled-unavailable]
+    q: Does an Amazon EC2 Dedicated Instance provide the same physical host visibility and per-core licensing support as a Dedicated Host?
+    a: No. Dedicated Instances run on single-tenant hardware, but only Dedicated Hosts give host-level visibility, placement control and per-core software licensing.
+    trap: true
+    facts: [dedicated-instance, dedicated-host]
   - id: ec2-128
     q: How do EC2 Spot Instance prices change as spare capacity supply and demand change?
     a: They adjust gradually with long-term trends in supply and demand.
@@ -155,6 +162,21 @@ cards:
     a: No. The request can fail if EC2 lacks sufficient capacity.
     trap: true
     facts: [capacity-request-failure]
+  - id: ec2-206
+    q: "Why must an Amazon EC2 batch workload tolerate interruptions before it uses Spot Instances?"
+    a: "EC2 can reclaim the spare capacity. Spot fits work that can tolerate interruptions."
+    facts: [spot]
+  - id: ec2-212
+    q: "An Amazon EC2 workload cannot tolerate spare capacity being reclaimed. Which purchasing option gives the customer control of stop, hibernate and termination timing?"
+    a: "On-Demand Instances. Spot Instances can be interrupted when EC2 needs their capacity."
+    facts: [on-demand-interruption-control]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ec2-127]
+  - date: 2026-12-14
+    note: "Clarified Spot reclamation and commitment discount matching."
+    cards: []
 ---
 Amazon EC2 charges the same instance in different ways depending on how much you commit and how much interruption you accept. Choosing well can cut compute costs sharply.
 
@@ -175,15 +197,21 @@ Amazon EC2 charges the same instance in different ways depending on how much you
 3. Move fault-tolerant work to Spot. Notices are best effort; stop and termination notices give two minutes, while hibernation begins immediately.
 4. Use Dedicated Hosts when licenses are tied to sockets or cores.
 
+Spot uses spare capacity that EC2 can reclaim. Select it for work that can tolerate interruptions and flexible run times.
+
+On-Demand gives the customer control of interruption timing. Spot also permits EC2 to reclaim capacity, so account for that operational difference when choosing a purchasing option.
+
 ### Exam cues
 
+- If the question compares Dedicated Host and Dedicated Instance costs, think per host versus per instance, because the active host is billed regardless of its instance count.
+- If the question says reserve capacity in a placement group, think cluster or Precision Time, because Capacity Reservations support those placement groups.
 - If the question says an immediate Capacity Reservation is guaranteed to succeed, think no, because the requested capacity might be unavailable.
 - If the question says buy a new Scheduled Instance, think unavailable, because EC2 no longer sells Scheduled Instances.
 - If the question says steady usage for one or three years, think Savings Plans or Reserved Instances.
 - If the question says can be interrupted or flexible start times, think Spot.
 - If the question says short-term, unpredictable, no commitment, think On-Demand.
 - If the question says bring per-core licenses or physical server, think Dedicated Hosts.
-- If the question says guaranteed capacity in a specific AZ, think Capacity Reservations (or zonal RIs).
+- If the question says guaranteed capacity in a specific AZ, think Capacity Reservations.
 
 ### Remember
 

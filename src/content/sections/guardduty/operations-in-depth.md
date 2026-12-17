@@ -45,7 +45,14 @@ facts:
     text: The GuardDuty delegated administrator and members must be configured in each desired Region,
       using the same delegated administrator account across Regions.
     source: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_organizations.html#delegated_admin_important
+  - id: malware-snapshot-retention
+    text: "When snapshot retention is enabled before a Malware Protection for EC2 scan, GuardDuty retains EBS snapshots if malware is found and a finding is generated."
+    source: https://docs.aws.amazon.com/guardduty/latest/ug/malware-protection-customizations.html#mp-snapshots-retention
 cards:
+  - id: guardduty-045
+    q: "An incident team wants to keep the EBS snapshots used by Amazon GuardDuty Malware Protection for EC2 when a scan detects malware. What setting must it enable before the scan?"
+    a: "Enable snapshots retention. GuardDuty retains the snapshots when malware is found and a finding is generated."
+    facts: [malware-snapshot-retention]
   - id: guardduty-008
     q: An EC2 instance uses a non-AWS DNS resolver. Can GuardDuty analyze its DNS queries through its foundational DNS source?
     a: No. GuardDuty accesses that source through AWS DNS resolvers.
@@ -103,6 +110,7 @@ GuardDuty monitoring and finding delivery depend on the data source, protection 
 
 ### Exam cues
 
+- If the question says keep EBS snapshots when a malware scan finds malware, think snapshots retention enabled before scanning, because GuardDuty can retain snapshots when it generates a finding.
 - If EC2 uses a non-AWS DNS resolver, think the foundational DNS source cannot see those queries, because it accesses queries through AWS DNS resolvers.
 - If a team needs operating system events, think Runtime Monitoring and the security agent for EC2, because the agent supplies its runtime events.
 - If a team needs database login and Lambda network detection, think RDS Protection and Lambda Protection, respectively, because they analyze those signals.

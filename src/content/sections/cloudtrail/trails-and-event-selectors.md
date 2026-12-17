@@ -38,6 +38,21 @@ facts:
   - id: sns-delivery-notice
     text: "A trail can publish an Amazon SNS notification when CloudTrail delivers log files, which it does about every 5 minutes."
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/how-cloudtrail-works.html
+  - id: update-multi-region
+    text: An existing single-Region trail can be updated to apply to all enabled Regions using update-trail with --is-multi-region-trail from its home Region.
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail-by-using-the-aws-cli-update-trail.html
+  - id: management-exclusions
+    text: "A CloudTrail trail can omit AWS KMS or Amazon RDS Data API management events; those exclusions do not affect Event history."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html#logging-management-events-with-the-cloudtrail-console-trail
+  - id: org-admin
+    text: "The management account or a delegated CloudTrail administrator manages an organization trail."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html#creating-trail-organization
+  - id: org-members
+    text: "Users with CloudTrail permissions in member accounts can view an organization trail but cannot change or stop it."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html#creating-trail-organization
+  - id: org-delivery
+    text: "An organization trail delivers selected activity from organization accounts to a shared S3 bucket."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html#creating-trail-organization
 cards:
   - id: cloudtrail-004
     q: A CloudTrail trail existed before an S3 download, but S3 data events were disabled. Can its
@@ -76,6 +91,23 @@ cards:
     q: "A team wants an automated process to start each time AWS CloudTrail delivers new log files to S3. What can the trail send?"
     a: "An Amazon SNS notification on each log file delivery."
     facts: [sns-delivery-notice]
+  - id: cloudtrail-064
+    q: An existing AWS CloudTrail trail only logs a single Region, and the security team wants it to cover all enabled Regions. Must they create a new trail?
+    a: No. Update the existing trail from its home Region with `update-trail --is-multi-region-trail` (or in the console) so it applies to all enabled Regions.
+    facts:
+      - update-multi-region
+  - id: cloudtrail-069
+    q: "An AWS CloudTrail trail excludes AWS KMS management events. Are those events also excluded from CloudTrail Event history?"
+    a: "No. The trail exclusion does not affect Event history. Trails can exclude AWS KMS or Amazon RDS Data API management events."
+    facts: [management-exclusions]
+  - id: cloudtrail-074
+    q: "Who can manage an AWS CloudTrail organization trail, and what can member accounts do?"
+    a: "The management account or a delegated administrator manages it. Authorized member users can view the trail but cannot change or stop it."
+    facts: [org-admin, org-members]
+  - id: cloudtrail-075
+    q: "How can AWS CloudTrail collect selected activity from organization member accounts in one S3 bucket?"
+    a: "Create an organization trail that delivers the selected events to the shared bucket."
+    facts: [org-delivery]
 ---
 A trail is the CloudTrail configuration that sends selected events to S3 for an ongoing audit record. An event selector is a filter that decides which activity the trail records.
 
@@ -97,14 +129,19 @@ AWS data event selection · Advanced selector fields
 
 ### Exam cues
 
+- If the question says centrally collect member account activity, think an organization trail, because it delivers selected events to a shared S3 bucket.
+- If the question says a member wants to stop an organization trail, think management account or delegated administrator, because members can view the trail but cannot change it.
 - If the question says audit one S3 prefix, think advanced data event selectors, because a resource ARN filter limits collection to that prefix.
 - If the question says audit a Lambda invocation, think data event selectors, because function invocations require explicit selection.
 - If the question says a trail was created in the console, think all enabled Regions, because console-created trails are multi-Region.
 
 ### Remember
 
+- Trails can exclude KMS or RDS Data API management events; Event history does not inherit those exclusions.
+
 - Data events are opt-in and incur additional charges.
 - Console-created trails cover all enabled Regions.
+- Single-Region trails can be updated in place from their home Region to apply to all enabled Regions (`--is-multi-region-trail`).
 - First copy of management events per Region: free. Duplicate trails for the same events: charged.
 - SNS can notify on each log file delivery (about every 5 minutes).
 

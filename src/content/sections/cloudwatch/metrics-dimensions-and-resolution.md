@@ -71,6 +71,15 @@ facts:
   - id: quota-percent-alarm
     text: "For services that publish usage metrics to Service Quotas, the metric math expression m1/SERVICE_QUOTA(m1)*100 shows usage as a percentage of the quota, and a CloudWatch alarm on it can notify before the quota is reached."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Quotas-Visualize-Alarms.html#CloudWatch-Quotas-Visualize-Alarms
+  - id: ec2-network-bytes
+    text: "EC2 NetworkIn and NetworkOut count received and sent bytes across all instance network interfaces."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html#ec2-cloudwatch-metrics
+  - id: ec2-instance-store-bytes
+    text: "EC2 DiskReadBytes and DiskWriteBytes count bytes read from and written to instance store volumes."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html#ec2-cloudwatch-metrics
+  - id: cli-put-metric-data
+    text: "The AWS CLI put-metric-data command publishes custom CloudWatch metric data."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#publishingDataPoints
 cards:
   - id: cloudwatch-001
     q: What identifies a traditional CloudWatch metric, and what does a new dimension value do?
@@ -92,15 +101,10 @@ cards:
       - high-resolution-publish
       - high-resolution-alarms
   - id: cloudwatch-003
-    q: How long does CloudWatch retain traditional metric data at each granularity?
-    a: "Sub-minute: 3 hours. One minute: 15 days. Five minutes: 63 days. One hour: 455 days. Older data
-      is aggregated before it finally expires."
+    q: Which AWS Region owns a traditional custom Amazon CloudWatch metric published in us-east-1?
+    a: us-east-1. Traditional CloudWatch metrics belong to the Region where they are created.
     facts:
-      - retention-subminute
-      - retention-minute
-      - retention-five-minute
-      - retention-hour
-      - retention-rollup
+      - metric-region
   - id: cloudwatch-004
     q: An EC2 fleet uses basic monitoring, but its CloudWatch CPU alarm needs fresh data each minute.
       What should change?
@@ -123,6 +127,14 @@ cards:
     a: "Graph the usage metric, add the metric math expression m1/SERVICE_QUOTA(m1)*100, and create an alarm on it with a threshold of 80 that notifies the SNS topic."
     facts:
       - quota-percent-alarm
+  - id: cloudwatch-165
+    q: "Which EC2 CloudWatch metrics measure network bytes and instance store disk bytes?"
+    a: "NetworkIn and NetworkOut measure network bytes across interfaces. DiskReadBytes and DiskWriteBytes measure instance store I/O."
+    facts: [ec2-network-bytes, ec2-instance-store-bytes]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [cloudwatch-003]
 ---
 CloudWatch metrics store measurements over time, such as CPU use or request latency, the delay a request experiences. For traditional metrics, the namespace is the container, the metric name is the measurement, and dimensions are name and value pairs identifying what was measured.
 
@@ -135,6 +147,8 @@ CloudWatch metrics store measurements over time, such as CPU use or request late
 
 ### Exam cues
 
+- If the question says compare EC2 network and instance store traffic, think NetworkIn and NetworkOut for network bytes and DiskReadBytes and DiskWriteBytes for instance store bytes.
+- If the question says publish custom metric data from the AWS CLI, think `put-metric-data`, because it sends measurements to CloudWatch.
 - If the question says EC2 CPU data must arrive each minute, think detailed monitoring, because basic CPU monitoring uses 5-minute periods.
 - If the question says a healthy average hides slow requests, think a high latency percentile, because it exposes the slower part of the distribution.
 - If the question says alert before a service quota is reached, think a CloudWatch alarm on usage divided by SERVICE_QUOTA, because metric math turns usage into a percentage of the quota.

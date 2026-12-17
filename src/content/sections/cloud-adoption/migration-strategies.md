@@ -46,9 +46,8 @@ A migration strategy is how one workload moves to AWS. AWS names seven, the 7 Rs
 
 ### How it works
 
-1. Assess each application: its business value, dependencies, risk and target.
-2. Pick one of the 7 Rs for it.
-3. For a large migration, consider rehosting, relocating or replatforming first, then modernizing afterward.
+1. Choose one of the 7 Rs for each workload.
+2. For a large migration, consider rehosting, relocating or replatforming first, then modernizing afterward.
 
 | Strategy | Also called | What happens |
 |---|---|---|

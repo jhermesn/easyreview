@@ -138,10 +138,9 @@ cards:
     a: "Send records straight to **Data Firehose** with **Direct PUT** (PutRecord or PutRecordBatch). A Kinesis data stream is not needed."
     facts: [direct-put, parquet]
   - id: reference-architectures-087
-    q: Some JSON records fail Parquet conversion in Firehose. What happens to them?
-    a: "Firehose writes them to an **S3 error prefix**. If that write fails too, it retries indefinitely and blocks further delivery."
-    trap: true
-    facts: [conversion-errors]
+    q: A streaming data lake must encrypt event records at rest while they are buffered in Amazon Kinesis Data Streams before reaching S3. How is that configured?
+    a: "Enable server-side encryption on the Kinesis data stream using an AWS KMS key."
+    facts: [kms-stream]
   - id: reference-architectures-088
     q: Analysts with Athena and S3 permissions get access denied when querying a data lake encrypted with a KMS customer managed key. What is missing?
     a: "**kms:Decrypt** permission on the key used to encrypt the data."
@@ -151,6 +150,10 @@ cards:
     q: Raw event files older than 90 days are rarely queried but must be kept cheaply. What handles that automatically?
     a: "An **S3 Lifecycle** rule that transitions them to a cheaper storage class, or expires them when no longer needed."
     facts: [lifecycle]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [reference-architectures-087]
 ---
 Analytics questions describe events or logs that arrive continuously and must be queryable cheaply, often by several teams with different access. The answer is a data lake: stream into S3 in a columnar format, catalog it once, and query it in place with serverless engines.
 

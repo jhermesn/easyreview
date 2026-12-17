@@ -15,9 +15,8 @@ facts:
       HSMs or key management outside AWS.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html#choosing-key-store
   - id: cloudhsm-store
-    text: A CloudHSM key store associates KMS keys with a customer-owned CloudHSM cluster, where key material and
-      cryptographic operations reside.
-    source: https://docs.aws.amazon.com/kms/latest/developerguide/keystore-cloudhsm.html
+    text: "A CloudHSM key store uses a customer-owned CloudHSM cluster in the same account and Region for key material and cryptographic operations; a cluster can back only one CloudHSM key store."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/keystore-cloudhsm.html#concept-cluster
   - id: cloudhsm-setup
     text: CloudHSM key store setup requires at least two active HSMs in different Availability Zones and a
       dedicated crypto user for KMS.
@@ -67,6 +66,9 @@ facts:
   - id: cloudhsm-cloudtrail
     text: CloudTrail records CloudHSM control plane API calls, while HSM audit logs track operations on the HSM.
     source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/bp-monitoring.html
+  - id: kms-cloudtrail
+    text: AWS CloudTrail records KMS management, cryptographic, and internal API calls.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/logging-using-cloudtrail.html
 diagrams:
   - id: kms-cloudhsm-store-flow
     title: KMS forwards cryptographic requests to the customer HSM cluster
@@ -218,6 +220,15 @@ cards:
     facts:
       - custom-limits
       - custom-rotation
+  - id: kms-062
+    q: Which AWS service records AWS KMS management and cryptographic API calls for auditing?
+    a: AWS CloudTrail records KMS management, cryptographic, and internal API calls.
+    facts:
+      - kms-cloudtrail
+  - id: kms-086
+    q: "A team designs AWS KMS CloudHSM key stores across accounts and Regions. Where must each backing CloudHSM cluster be, and can two stores share one cluster?"
+    a: "In the same AWS account and Region as its key store. Each cluster can be associated with only one CloudHSM key store."
+    facts: [cloudhsm-store]
 ---
 A KMS custom key store lets KMS use key material held in a key manager you control. It meets requirements for dedicated hardware or external key custody while retaining the KMS interface. A hardware security module (HSM) is a specialized device that protects and uses cryptographic secrets.
 
@@ -236,6 +247,8 @@ A KMS custom key store lets KMS use key material held in a key manager you contr
 
 Importing material into a standard key store gives control over its generation and removal, but places it in KMS. It does not meet an external-only custody requirement.
 
+Place a CloudHSM backing cluster in the same AWS account and Region as its KMS key store. Each cluster can back only one CloudHSM key store, so two stores cannot share a cluster.
+
 ### Exam cues
 
 - If the question says inspect HSM operations, think CloudHSM audit logs in CloudWatch Logs, because each HSM produces its own log. CloudTrail records control plane API calls.
@@ -247,6 +260,7 @@ Importing material into a standard key store gives control over its generation a
 
 - Custom stores support symmetric encryption keys only.
 - No asymmetric or HMAC keys, imported material, multi-Region keys, automatic rotation, or on-demand rotation.
+- CloudTrail records KMS management, cryptographic, and internal API calls.
 - Standard-store availability SLA: 99.999 percent. The KMS comparison lists no KMS availability SLA for custom stores.
 - Custom stores add cost, operational work, and lower performance.
 

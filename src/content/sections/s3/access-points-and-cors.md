@@ -4,9 +4,8 @@ level: associate
 order: 110
 facts:
   - id: access-point
-    text: An S3 access point is a named endpoint with its own policy and network controls for object
-      operations.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html#access-points
+    text: "An S3 access point is a named endpoint with its own policy and network controls; its policy can limit object reads and writes to a named principal and key prefix."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html#access-points-policy-examples
   - id: access-point-bucket
     text: An access point policy works together with the underlying bucket policy.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html#access-points
@@ -57,20 +56,6 @@ facts:
     text: "Presigned URLs are bearer tokens: anyone possessing a valid URL can use its permitted
       operation."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html#PresignedUrlUploadObject-LimitCapabilities
-  - id: lambda-transform
-    text: S3 Object Lambda uses Lambda to transform GET, LIST, or HEAD responses.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
-  - id: lambda-transform-access
-    text: An Object Lambda Access Point uses a supporting access point to access original data.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
-  - id: lambda-original
-    text: Object Lambda can filter or redact returned data without requiring changes to the stored
-      original.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
-  - id: lambda-availability
-    text: Since November 7, 2025, S3 Object Lambda is limited to existing customers and selected partner
-      solutions.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html#amazons3-ol-change
   - id: vpc-definition
     text: A VPC is a logically isolated virtual network in AWS.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html#what-is-amazon-vpc
@@ -95,6 +80,18 @@ facts:
   - id: vpc-direct-access
     text: "An S3 access point network restriction applies to requests made through that access point."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html
+  - id: tag-public-policy
+    text: "A bucket policy using an object tag condition can grant public read access to tagged objects even when the upload itself carries no public ACL."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/granting-public-access.html
+  - id: ap-cross-account
+    text: "A cross-account S3 access point grants access only when the underlying bucket owner also permits the access point's account in the bucket policy."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
+  - id: ap-no-replication-dest
+    text: "An S3 access point cannot serve as the destination for S3 Replication."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html
+  - id: endpoint-console-deny
+    text: "A bucket policy that denies requests not using a specified aws:SourceVpce also blocks S3 console access because console requests do not use that endpoint."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html#example-bucket-policies-restrict-accesss-vpc-endpoint
 diagrams:
   - id: s3-object-lambda-response
     title: Transforming an Object Lambda response
@@ -172,17 +169,6 @@ cards:
       - presign-purpose
       - presign-expiry
       - presign-bearer
-  - id: s3-069
-    q: An existing S3 Object Lambda customer needs a redacted GET response without editing the source
-      object. Which mechanism fits?
-    a: An Object Lambda Access Point invokes Lambda to transform the response through a supporting
-      access point. Since November 2025, availability is limited to existing customers and selected
-      partner solutions.
-    facts:
-      - lambda-transform
-      - lambda-transform-access
-      - lambda-original
-      - lambda-availability
   - id: s3-159
     q: "Thousands of corporate directory users each need access to their own S3 prefixes, beyond what bucket policies scale to. Which S3 feature fits?"
     a: "S3 Access Grants, which maps prefix-level permissions to IAM principals and to directory users and groups."
@@ -195,32 +181,53 @@ cards:
     q: "Does a VPC-only Amazon S3 access point automatically restrict direct bucket access?"
     a: "No. Its network restriction applies to requests through the access point; restrict direct bucket access separately."
     facts: [vpc-direct-access]
+  - id: s3-241
+    q: "An Amazon S3 upload has no public ACL, yet the object becomes publicly readable. How can a bucket policy cause this?"
+    a: "A bucket policy with an object tag condition can grant public access to objects carrying a matching tag."
+    trap: true
+    facts: [tag-public-policy]
+  - id: s3-245
+    q: "A team creates an Amazon S3 access point in another account, but requests through it are denied. What is missing?"
+    a: "Permission from the bucket owner.\nThe bucket policy must allow the access point owner's account to access the bucket."
+    facts: [ap-cross-account]
+  - id: s3-246
+    q: "Can an Amazon S3 access point be used as the destination for S3 Replication?"
+    a: "No. S3 access points cannot be S3 Replication destinations."
+    facts: [ap-no-replication-dest]
+  - id: s3-257
+    q: "Two teams share an Amazon S3 bucket but should read and write only their own object prefixes. How can access points separate their grants?"
+    a: "Give each team an access point policy scoped to its principal and object prefix. The underlying bucket policy must also permit access."
+    facts: [access-point, access-point-bucket]
+  - id: s3-258
+    q: "An Amazon S3 bucket becomes inaccessible from the console after its policy denies requests outside one VPC endpoint. Why?"
+    a: "Console requests do not originate from that VPC endpoint. The aws:SourceVpce deny therefore blocks console access too."
+    facts: [endpoint-console-deny]
 ---
 S3 access points give a shared bucket separate named entry points and permission controls. CORS, or cross-origin resource sharing, lets browser code use permitted resources from another origin; an origin combines protocol, host, and port.
 
 ### How it works
 
-1. Create an access point for each required access policy or private-network boundary. For a VPC, a private AWS network, restrict the point to that VPC. The access point policy and bucket policy work together.
+1. Create an access point for each required access policy or private-network boundary. Scope each team's object grants by principal and key prefix. For a VPC, a private AWS network, restrict the point to that VPC. The access point policy and bucket policy work together, and cross-account access points still require permission from the bucket owner.
 2. For browser access, configure CORS. When a preflight check is needed, the browser sends `OPTIONS` before the actual request.
-3. Authorize the actual request independently. A VPC endpoint provides private connectivity to AWS services.
+3. Authorize the actual request independently. A VPC endpoint provides private connectivity to AWS services. A bucket-policy deny outside a specified `aws:SourceVpce` blocks console access too, because console requests do not use that endpoint.
 4. For temporary sharing, issue a presigned URL for a specific object and operation. A presigned `PUT` lets a recipient upload without AWS credentials, but does not outlive its signing credentials.
-5. For eligible existing users, S3 Object Lambda invokes Lambda through an Object Lambda Access Point to transform returned data. A supporting access point provides access to the original object.
 
 ### Exam cues
 
 - If the question says an S3 access point is VPC-only, think restrict direct bucket access separately, because access point network controls apply to requests through that access point.
 - If the question says restrict S3 bucket access to a VPC, think a bucket policy using aws:SourceVpc, because an access point restriction alone applies to that access point.
 - If the question says different teams need different S3 policies for a shared dataset, think access points, because each endpoint has its own access controls.
-- If the question says authorized browser code cannot read S3 from another origin, think CORS matching, because browser permission and object authorization are separate checks.
+- If the question says an object uploaded without a public ACL is still public, think a tag-based bucket policy, because a bucket policy can grant public access by object tag.
+- If the question says authorized browser code cannot read S3 from another origin, think S3 CORS configuration, because browser cross-origin access and object authorization are separate checks.
 - If the question says temporary S3 uploads must work without handing out credentials, think a presigned PUT URL, because it delegates one permitted operation.
-- If the question says an existing Object Lambda user needs filtered S3 responses, think a response transformation, because the original object can remain unchanged.
 
 ### Remember
 
+- An endpoint-only bucket-policy deny also blocks requests from the S3 console.
 - CORS does not grant object permissions. A different protocol, host, or port is a different origin.
 - Access points are for object operations, not bucket administration.
+- Access points cannot be S3 Replication destinations.
 - Signature Version 4 (SigV4) signs AWS API requests. CLI or SDK SigV4 presigned URLs can last up to 7 days only while their signing credentials remain valid. Treat URLs as bearer tokens.
 - A presigned upload to an existing key replaces its current data; versioning determines whether earlier versions remain.
-- Since November 2025, Object Lambda is restricted to existing customers and selected partner solutions.
 
 > **Trap:** CORS permits a cross-origin browser request but does not grant permission to access the object.

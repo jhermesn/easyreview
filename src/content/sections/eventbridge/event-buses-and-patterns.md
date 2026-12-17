@@ -129,6 +129,9 @@ facts:
   - id: target-permission-types
     text: "EventBridge reaches CloudWatch Logs targets through resource-based policies, Lambda, SNS and SQS targets through a resource-based policy or an IAM execution role, and Kinesis streams through an IAM role."
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-resource-based.html#eb-use-resource-based
+  - id: event-envelope
+    text: "Amazon EventBridge events use JSON with common top-level metadata, including source, detail-type, account, Region and time; detail holds fields specific to the originating service and event."
+    source: https://docs.aws.amazon.com/eventbridge/latest/ref/overiew-event-structure.html
 diagrams:
   - id: eventbridge-bus-routing
     title: "Classic bus: select events before invoking a target"
@@ -280,13 +283,17 @@ cards:
     a: "No. Kinesis targets use an IAM role that EventBridge assumes; resource-based policies are the path for targets such as Lambda, SNS, SQS and CloudWatch Logs."
     trap: true
     facts: [target-permission-types]
+  - id: eventbridge-055
+    q: "An Amazon EventBridge rule must select a service event and inspect its resource-specific status. Where should the event pattern look?"
+    a: "Use top-level metadata such as `source` and `detail-type` to identify the event, then match its service-specific fields inside `detail`."
+    facts: [event-envelope]
 ---
 An EventBridge event bus routes JSON events, which are messages describing something that happened, to matching targets. A target is the resource or endpoint that receives the event. Think of a Classic bus as a sorting desk: rules select events, then send them to the configured destinations.
 
 ### How it works
 
 1. Choose the bus for the producer, the system sending events. The default bus receives AWS service events. A custom Classic bus separates application traffic, and a partner bus receives events from a software as a service (SaaS) provider.
-2. Create a rule with an event pattern, a JSON filter over fields such as `source`, `detail-type`, and `detail.state`. Required fields must exist at the same nesting level. Omitted fields are ignored.
+2. Events have common top-level metadata for the source, account, Region, and time. Their `detail` object holds service-specific fields. Create a rule with an event pattern, a JSON filter over fields such as `source`, `detail-type`, and `detail.state`. Required fields must exist at the same nesting level. Omitted fields are ignored.
 3. Test the pattern with `TestEventPattern`.
 4. Grant permission to invoke each target. A rule can send matches directly to SNS, Lambda, Step Functions, Systems Manager Automation or Run Command, or an ECS task.
 5. If the target needs a different message shape, use an input transformer. JSONPath, a path expression that selects a JSON value, extracts fields from the original event into a target template.
@@ -308,6 +315,7 @@ The Custom Event Bus model uses subscribers instead of rules. Each subscriber fi
 
 ### Remember
 
+- Event metadata is at the top level; service-specific event data is inside `detail`.
 - At most five targets per rule.
 - API destination requests time out after five seconds, then follow the retry policy.
 - Trusted Advisor and Organizations events arrive in US East (N. Virginia). Trusted Advisor's built-in emails are weekly.

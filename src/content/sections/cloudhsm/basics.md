@@ -6,6 +6,9 @@ facts:
   - id: dedicated-hsm
     text: "AWS CloudHSM provides hardware security modules (HSMs), devices that run cryptographic operations and store keys, under the customer's full control."
     source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html#introduction
+  - id: single-tenant-hardware
+    text: "AWS CloudHSM uses HSM hardware reserved for one customer rather than sharing that hardware between customers."
+    source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html
 cards:
   - id: cloudhsm-013
     q: "A regulation requires encryption keys in a single-tenant hardware security module that only the company controls. Which AWS service fits?"
@@ -15,6 +18,10 @@ cards:
     q: "Who controls the keys in AWS CloudHSM?"
     a: "The customer, who has full control of the HSM and its keys."
     facts: [dedicated-hsm]
+  - id: cloudhsm-020
+    q: "Which AWS service supplies dedicated HSM hardware for a company that requires single tenancy?"
+    a: "AWS CloudHSM. Its hardware security modules are single tenant."
+    facts: [single-tenant-hardware]
 ---
 AWS CloudHSM gives you your own hardware security modules in AWS for storing keys and running cryptographic operations.
 
@@ -26,6 +33,7 @@ AWS CloudHSM gives you your own hardware security modules in AWS for storing key
 
 ### Exam cues
 
+- If the question says HSM hardware must be dedicated to one customer, think AWS CloudHSM, because its HSMs are single tenant.
 - If the question says dedicated hardware security module under the customer's own control, think CloudHSM.
 
 ### Remember

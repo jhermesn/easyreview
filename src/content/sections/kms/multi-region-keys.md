@@ -18,8 +18,8 @@ facts:
     text: Related multi-Region keys have different ARNs because the Region portion differs.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html#mrk-sync-properties
   - id: mrk-create
-    text: Choose the multi-Region property when creating the key; it cannot later be changed.
-    source: https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html#multi-region-keys-overview
+    text: "KMS creates single-Region keys by default; choose MultiRegion=true at creation for a multi-Region primary, because the property cannot be changed later."
+    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_CreateKey.html#KMS-CreateKey-request-MultiRegion
   - id: mrk-topology
     text: A related set has one primary key and at most one related key per Region, all within the same AWS
       partition.
@@ -47,6 +47,9 @@ facts:
     text: S3 cross-Region replication still decrypts and re-encrypts data keys under the destination key even when
       related multi-Region keys are used.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html#multi-region-keys-overview
+  - id: primary-region-change
+    text: "Changing the primary Region promotes a related replica to primary and makes the former primary a replica, preserving the keys and their properties."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-update.html#update-primary-region
 diagrams:
   - id: kms-multi-region-local-use
     title: Replicate key material, then use a local key in each Region
@@ -169,6 +172,14 @@ cards:
     facts:
       - mrk-independent
       - mrk-independent-use
+  - id: kms-073
+    q: "An AWS KMS design must relocate the primary role of an existing multi-Region key set. How can it keep the related keys?"
+    a: "Update the primary Region to promote a related replica. The previous primary becomes a replica; the key ARNs and key material remain unchanged."
+    facts: [primary-region-change]
+  - id: kms-074
+    q: "A team creates an AWS KMS key without selecting multi-Region support and later needs related replicas. Can it change the existing key to multi-Region?"
+    a: "No. Keys are single-Region by default, and the multi-Region property is fixed at creation. Create a multi-Region primary for related replicas."
+    facts: [mrk-create]
 ---
 Multi-Region KMS keys are related Regional keys with the same key ID and key material. An application can encrypt in one Region and decrypt through a related key in another Region, avoiding a call back to the first Region.
 
@@ -185,6 +196,8 @@ Multi-Region KMS keys are related Regional keys with the same key ID and key mat
 | ID, material, origin, specification, algorithms, usage | Yes | Create replicas explicitly |
 | Rotation | Yes | Configure or initiate it on the primary |
 | Policy, grants, aliases, tags, description, enabled state | No | Manage each Regional key independently |
+
+KMS keys are single-Region by default. Select multi-Region support during creation when related replicas are required. To move the primary role later, update the primary Region: a related replica becomes primary and the old primary becomes a replica. This preserves their ARNs and key material.
 
 ### Exam cues
 

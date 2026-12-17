@@ -99,6 +99,15 @@ facts:
   - id: auth-password
     text: Valkey and Redis OSS AUTH can require clients to supply a password before running commands.
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth.html
+  - id: redis-aof-unsupported
+    text: "ElastiCache does not support the appendonly and appendfsync parameters for Redis OSS 2.8.22 and later."
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html
+  - id: rds-multi-az
+    text: "For an RDS Multi-AZ DB instance deployment, RDS automatically switches to a standby in another Availability Zone after a qualifying outage."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html
+  - id: redis-online-down
+    text: "Supported ElastiCache Redis OSS clusters can scale down online while serving requests."
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/redis-cluster-vertical-scaling.html
 diagrams:
   - id: elasticache-multi-az
     title: A replica in another Availability Zone can become primary
@@ -224,17 +233,37 @@ cards:
     a: "IAM authentication (Valkey or Redis OSS 7 and later), with access granted by IAM policies."
     facts: [iam-auth]
   - id: elasticache-029
-    q: How long can an IAM-authenticated Amazon ElastiCache connection remain open without reauthentication, and how long is its authentication token valid?
-    a: The connection disconnects after 12 hours without renewal. An IAM authentication token is valid for 15 minutes.
-    facts: [iam-token-expiry, iam-connection-expiry]
+    q: A team needs an in-memory cache that replicates data across Availability Zones with automatic failover. Should it choose Amazon ElastiCache node-based Memcached?
+    a: "No. Node-based Memcached partitions data across nodes without replicating between them.\nChoose Valkey or Redis OSS with Multi-AZ for replication and automatic failover."
+    trap: true
+    facts: [memcached, multi-az]
   - id: elasticache-030
-    q: Can an IAM-authenticated Amazon ElastiCache connection reauthenticate inside a MULTI/EXEC transaction?
-    a: No. Data commands can run inside the transaction, but reauthentication must happen outside it.
-    facts: [iam-transaction-reauth]
+    q: A team wants clients to authenticate to Amazon ElastiCache for Valkey or Redis OSS using IAM identities instead of passwords. What can it use?
+    a: Use ElastiCache IAM authentication for Valkey or Redis OSS version 7 or later.
+    facts: [iam-auth]
   - id: elasticache-031
     q: What must a client provide before running commands on an Amazon ElastiCache Redis OSS server protected by AUTH?
     a: The configured authentication token or password.
     facts: [auth-password]
+  - id: elasticache-036
+    q: "An ElastiCache Redis OSS primary fails and a replica takes over, but some recent writes are missing. What explains the loss when durability is disabled?"
+    a: "Asynchronous replication lag. A promoted replica can be missing recent writes from the failed primary."
+    facts: [loss, promotion]
+  - id: elasticache-039
+    q: "An application uses an ElastiCache cache and an RDS database. Does enabling Multi-AZ on the cache enable automatic database failover?"
+    a: "No. Enable RDS Multi-AZ separately."
+    facts: [multi-az, rds-multi-az]
+  - id: elasticache-040
+    q: "Can a supported ElastiCache Redis OSS cluster serve requests while scaling down its node type?"
+    a: "Yes. Online vertical scaling supports scaling down with minimal downtime."
+    facts: [redis-online-down]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [elasticache-029]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [elasticache-030]
 ---
 ElastiCache keeps data in memory to serve application reads without repeatedly querying an underlying database. Choose an engine and a deployment type before deciding how to partition data, add replicas, or recover from failure.
 
@@ -256,6 +285,12 @@ ElastiCache keeps data in memory to serve application reads without repeatedly q
 | Node-based Memcached growth | Partition data across more nodes; these nodes do not replicate each other |
 
 ### Exam cues
+
+- If the question says reduce Redis OSS node size while serving requests, think online vertical scaling, because supported clusters continue to serve requests.
+
+- If the question says protect both cache and database from a Zone failure, think separate ElastiCache and RDS Multi-AZ configurations, because each protects its own service.
+
+- If the question says enable append-only persistence on Redis OSS 2.8.22 or later in ElastiCache, think unsupported parameters, because appendonly and appendfsync are unavailable.
 
 - If the question says protect commands on a Redis OSS server with AUTH, think a client password, because AUTH can require one before commands run.
 - If the question says renew an IAM-authenticated ElastiCache connection during a transaction, think reauthenticate outside the MULTI/EXEC block, because reauthentication is not supported inside it.

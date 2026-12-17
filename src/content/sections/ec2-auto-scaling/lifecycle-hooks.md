@@ -33,6 +33,9 @@ facts:
   - id: event-lambda
     text: EventBridge rules can filter lifecycle notifications and route them to Lambda, SNS or SQS.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html#lifecycle-hooks
+  - id: direct-notification-targets
+    text: EC2 Auto Scaling lifecycle hooks can send notifications directly to an SNS topic, an SQS queue, or a Lambda function.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/adding-lifecycle-hooks.html
   - id: ssm
     text: An EventBridge rule can target Systems Manager Run Command to install software on a newly created Auto Scaling managed node or collect logs before termination.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/monitoring-systems-manager-targets.html#monitoring-systems-manager-targets
@@ -45,6 +48,12 @@ facts:
   - id: termination-events
     text: "EC2 Auto Scaling emits a termination lifecycle action event when an instance enters the wait state and a successful termination event after termination."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-event-reference.html
+  - id: worker-protection
+    text: "An EC2 Auto Scaling worker can enable instance scale-in protection during a job and turn it off after processing."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html
+  - id: protection-limits
+    text: "Instance scale-in protection does not prevent unhealthy instance replacement or manual termination."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html
 cards:
   - id: ec2-auto-scaling-014
     q: An EC2 Auto Scaling instance must finish installing software before load balancer registration. What should the group use?
@@ -88,6 +97,14 @@ cards:
     q: "Which EC2 Auto Scaling event can start log collection before an instance terminates?"
     a: "The termination lifecycle action event, emitted as the instance enters the wait state."
     facts: [termination-events]
+  - id: ec2-auto-scaling-098
+    q: Can an EC2 Auto Scaling lifecycle hook send a notification directly to a Lambda function?
+    a: Yes. A hook can target Lambda directly, or an EventBridge rule can invoke Lambda from a lifecycle event.
+    facts: [direct-notification-targets, event-lambda]
+  - id: ec2-auto-scaling-102
+    q: "How can an EC2 Auto Scaling queue worker avoid scale-in during a long job?"
+    a: "Enable instance scale-in protection while processing and disable it when the job finishes. It does not prevent unhealthy replacement or manual termination."
+    facts: [worker-protection, protection-limits]
 diagrams:
   - id: asg-launch-hook-flow
     title: Launch hook before load balancer registration
@@ -151,11 +168,15 @@ A lifecycle hook pauses an EC2 Auto Scaling instance while custom work finishes.
 
 1. A launch hook holds the instance in Pending:Wait. Auto Scaling emits a lifecycle event to EventBridge.
 2. A script or event-triggered action finishes setup. EventBridge can route notifications to Lambda; a Run Command target can install software on a Systems Manager managed node, meaning an instance managed by Systems Manager.
-3. Complete the action with CONTINUE to allow registration and service entry. Send heartbeats if work needs more time, within the global timeout.
-4. A termination hook holds an instance in Terminating:Wait while automation collects logs. Completing the action permits termination.
+3. Complete the action with CONTINUE to allow registration and service entry. Send heartbeats if work needs more time.
+4. A termination hook holds an instance in Terminating:Wait while automation collects logs.
+
 ### Exam cues
 
+- If the question says a worker must finish a job before scale-in, think instance scale-in protection, because the worker can enable it while processing.
+
 - If the question says collect logs before an Auto Scaling instance terminates, think a termination lifecycle action event, because the successful termination event arrives after termination.
+- If the question says invoke Lambda for an EC2 Auto Scaling lifecycle hook, think a direct notification target or an EventBridge rule, because both can invoke the function.
 - If the question says log collection exceeds a termination hook timeout, think termination proceeds, because the wait has expired.
 - If the question says finish setup before receiving traffic, think launch hook, because registration waits for the action to complete.
 - If the question says collect logs before removal, think termination hook with EventBridge automation, because the instance pauses in Terminating:Wait.

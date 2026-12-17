@@ -36,6 +36,9 @@ facts:
   - id: resource-limits
     text: "One template can declare up to 500 resources, and one operation in a nested stack hierarchy can create, update or delete at most 2,500 resources, though the hierarchy may hold more."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-limits.html
+  - id: nested-failure-option
+    text: "OnFailure is a CreateStack request option, not a property of the AWS::CloudFormation::Stack resource."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudformation-stack.html
 cards:
   - id: cloudformation-002
     q: How should a team update a reusable nested CloudFormation stack?
@@ -70,6 +73,10 @@ cards:
     q: "A template needs 700 resources. What does CloudFormation require?"
     a: "Splitting it, for example into nested stacks, because one template can declare at most 500 resources."
     facts: [resource-limits]
+  - id: cloudformation-191
+    q: "A team has changed a nested CloudFormation template. From which stack should it initiate the deployment?"
+    a: "Start the update from the root stack. CloudFormation updates nested stacks whose templates changed."
+    facts: [nested-update]
 diagrams:
   - id: cfn-nested-values
     title: Pass an output between nested stacks
@@ -125,6 +132,7 @@ Nested stacks reuse a CloudFormation template as a child of another stack. They 
 
 ### Exam cues
 
+- If the question says configure OnFailure for a nested resource, think CreateStack request option, because the nested stack resource has no OnFailure property.
 - If the question says reuse a template inside a stack hierarchy, think a nested stack, because `AWS::CloudFormation::Stack` references the reusable child template.
 - If the question says one nested stack needs another child's output, think parent wiring with `GetAtt` and `Parameters`, because child outputs can become sibling inputs.
 

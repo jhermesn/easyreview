@@ -27,10 +27,6 @@ facts:
     text: An IAM user home-directory policy can use ${aws:username} in S3 object ARNs and s3:prefix conditions on
       s3:ListBucket.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_home-directory-console.html#reference_policies_examples_s3_home-directory-console
-  - id: home-role-limit
-    text: The aws:username variable is unavailable for IAM role requests, so that user home-directory example does
-      not work unchanged for roles.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_home-directory-console.html#reference_policies_examples_s3_home-directory-console
   - id: permission-set-definition
     text: A permission set is a collection of IAM policies used to assign account access in IAM Identity Center.
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html#permissionsetsconcept
@@ -57,14 +53,6 @@ cards:
       - abac-definition
       - abac-keys
       - abac-service-support
-  - id: iam-058
-    q: An S3 home-directory IAM policy uses ${aws:username}. Can a federated IAM role use that policy unchanged?
-    a: No. aws:username is unavailable for role requests. Use suitable role or session attributes in a policy
-      designed for that principal.
-    trap: true
-    facts:
-      - home-role-limit
-      - abac-session-tags
 ---
 
 Role-based access control (RBAC) assigns permissions by job function. Attribute-based access control (ABAC) uses attributes, represented as key-value tags in AWS. A tag such as `project=payments` can connect an identity's access to the resources it should use.
@@ -80,7 +68,6 @@ Role-based access control (RBAC) assigns permissions by job function. Attribute-
 - If the question says allow termination only for tagged EC2 instances, think a resource tag condition, because EC2 termination supports that restriction.
 - If the question says project resources grow frequently, think ABAC tag matching, because matching resources can be covered without listing each new ARN.
 - If the question says each IAM user gets an S3 home path, think a policy variable such as `${aws:username}` in the object ARN plus `s3:prefix` on `s3:ListBucket`, because listing and object access use different resource scopes.
-- If the question says federated role access fails with that home-path policy, think unavailable `aws:username`, because a role request does not have that IAM user attribute.
 
 ### Remember
 

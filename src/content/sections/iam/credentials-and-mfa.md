@@ -3,17 +3,11 @@ title: Credentials and MFA
 level: foundational
 order: 3
 facts:
-  - id: password-policy-timing
-    text: "Changed IAM password length and character requirements apply when users next change their passwords; expiration settings take effect immediately."
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html#password-policy-rules
   - id: mfa
     text: Multi-factor authentication (MFA) requires a user to provide unique authentication from a device in addition to their sign-in credentials; it can protect the root user and IAM users.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
   - id: phishing-resistant
     text: AWS recommends phishing-resistant MFA such as passkeys and security keys, FIDO-based authenticators that resist phishing, man-in-the-middle and replay attacks better than TOTP options.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
-  - id: eight-devices
-    text: The root user and each IAM user can register up to eight MFA devices of any type, and need only one to sign in.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
   - id: password-policy
     text: An account password policy sets complexity requirements and mandatory rotation periods for IAM user passwords; without one, the default AWS password policy applies.
@@ -51,15 +45,29 @@ facts:
   - id: ec2-key-pair
     text: An EC2 key pair helps authenticate connections to an EC2 instance.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+  - id: deactivate-exposed-key
+    text: A deactivated IAM user access key can no longer be used in API calls, and an administrator can activate it again later.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html#admin-deactivate-access-key
+  - id: mfa-scope
+    text: "Enabling MFA for the AWS account root user does not enable MFA for IAM users, whose credentials have separate MFA settings."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
+  - id: individual-identities
+    text: "Give people individual identities and avoid sharing credentials."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02-bp02.html
+  - id: root-no-access-keys
+    text: "AWS recommends not creating access keys for the account root user."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html
+  - id: account-alias-unique
+    text: "An AWS account alias is unique within its partition and belongs to one account."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/console-account-alias.html
+  - id: general-signin
+    text: "IAM users can enter their account ID or alias at the general AWS console sign-in endpoint."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_sign-in.html
 cards:
-  - id: iam-135
-    q: "When do changed IAM password length and character requirements affect existing user passwords?"
-    a: "At the next password change. Password expiration settings take effect immediately."
-    facts: [password-policy-timing]
   - id: iam-127
-    q: How can an IAM user authenticate an SSH connection to a CodeCommit repository?
-    a: Associate the SSH public key with the IAM user and use the matching private key for the connection.
-    facts: [codecommit-ssh]
+    q: "Does enabling MFA for the AWS account root user also enable it for IAM users?"
+    a: "No. Each identity has its own MFA configuration."
+    facts: [mfa-scope]
   - id: iam-128
     q: Does an EC2 instance key pair sign AWS API requests?
     a: No. The key pair helps connect to the instance. AWS access keys sign programmatic API requests.
@@ -102,15 +110,25 @@ cards:
     q: Which MFA types does IAM support, and which one needs no extra hardware?
     a: Passkeys and security keys, virtual MFA apps, and hardware TOTP tokens. A virtual MFA app runs on an existing phone or computer.
     facts: [mfa-types]
-  - id: iam-099
-    q: "How many MFA devices can an AWS root user or IAM user register, and how many are needed to sign in?"
-    a: "Up to eight devices can be registered; one is needed to sign in."
-    facts: [eight-devices]
+  - id: iam-157
+    q: An IAM user access key is found in a public repository. What is the immediate step to stop further use while investigating?
+    a: Deactivate the access key. An inactive key can't be used in API calls, and unlike a deleted key it can be activated again if the investigation needs it.
+    facts: [deactivate-exposed-key]
 
+  - id: iam-174
+    q: "How should a team give people access to AWS without sharing credentials?"
+    a: "Give each person an individual identity and separate credentials."
+    facts: [individual-identities]
 revised:
   - date: 2026-11-23
     note: The MFA card now tests device registration and sign-in limits.
-    cards: [iam-099]
+    cards: []
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [iam-127]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [iam-127]
 ---
 Credentials prove who is calling AWS. People sign in to the console with passwords and MFA; programs use access keys or, better, temporary credentials from roles. Fewer long-term credentials mean less to leak.
 
@@ -131,17 +149,18 @@ Credentials prove who is calling AWS. People sign in to the console with passwor
 
 ### Exam cues
 
-- If the question says IAM password complexity changed for existing users, think enforcement at their next password change, because existing passwords are not forced to change for those settings.
+- If the question says people share AWS credentials, think individual identities, because each person needs separate access. Avoid root access keys.
+- If the question says IAM user sign-in, think account ID or alias at the general console endpoint. An alias is unique within its partition.
 - If the question says require a second factor at sign-in, think MFA.
 - If the question says password length and rotation rules, think account password policy.
 - If the question says store and rotate database credentials, think AWS Secrets Manager.
 - If the question says one sign-in for many accounts, think IAM Identity Center.
 - If the question says connect to CodeCommit over SSH, think an SSH public key associated with the IAM user, because CodeCommit uses the matching key pair for authentication.
 - If the question says connect to an EC2 instance, think an EC2 key pair, because AWS access keys instead sign API requests.
+- If the question says an IAM access key was exposed, think deactivating the key first, because an inactive key can't make API calls and can still be reactivated, while deletion can't be undone.
 
 ### Remember
 
-- Up to eight MFA devices per user; one is enough to sign in.
 - Up to two access keys per user; the secret shows only once.
 - The password policy skips the root user and access keys.
 - MFA types: passkeys and security keys, virtual MFA app, hardware TOTP token.

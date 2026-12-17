@@ -38,8 +38,8 @@ facts:
       does not grant application containers AWS permissions.
     source: https://docs.aws.amazon.com/eks/latest/userguide/pod-execution-role.html
   - id: imds
-    text: Restrict access to the EC2 Instance Metadata Service to prevent Pods retrieving the node role
-      in addition to workload-role credentials.
+    text: Pods can still read the node role from the EC2 Instance Metadata Service unless Pod access to
+      it is blocked, even when they have workload-role credentials.
     source: https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html#pod-id-benefits
   - id: target-role
     text: Pod Identity can assume a same-account association role and then a target role in another
@@ -53,18 +53,10 @@ facts:
     text: In June 2025, EKS Pod Identity added simplified cross-account access using a target role in
       the association.
     source: https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-eks-pod-identity-cross-account-access/
-  - id: session-policy
-    text: A Pod Identity association session policy restricts role permissions by intersection and
-      requires disableSessionTags to be true; with a target role it restricts that role only.
-    source: https://docs.aws.amazon.com/eks/latest/APIReference/API_CreatePodIdentityAssociation.html#AmazonEKS-CreatePodIdentityAssociation-request-policy
   - id: association-cache
     text: Association changes do not reset cached credentials; the cache lasts six hours without a
       target role and 59 minutes with one. Recreating Pods can apply changes sooner.
     source: https://docs.aws.amazon.com/eks/latest/userguide/pod-id-assign-target-role.html#_caching_considerations
-  - id: agent-proxy
-    text: Pods using a proxy must exclude the Pod Identity Agent link-local addresses 169.254.170.23
-      and fd00:ec2::23 from the proxy using no_proxy or NO_PROXY.
-    source: https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html#pod-id-considerations
   - id: host-network-imds
     text: Pods with hostNetwork true always have IMDS access, although supported SDKs and the CLI use
       Pod Identity credentials when enabled.
@@ -77,10 +69,6 @@ facts:
     text: Nodes in private subnets need an EKS Auth interface endpoint for the Pod Identity Agent to
       reach the EKS Auth API.
     source: https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.html#pod-id-agent-prereqs
-  - id: agent-ipv6
-    text: The Pod Identity Agent listens on IPv4 and IPv6 by default and cannot start when IPv6
-      localhost addresses are unavailable unless its IPv6 configuration is disabled.
-    source: https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.html#pod-id-agent-considerations
 diagrams:
   - id: eks-pod-credentials
     title: How Pod Identity supplies credentials
@@ -166,8 +154,8 @@ cards:
       - agent
   - id: eks-030
     q: Does assigning EKS Pod Identity by itself stop a Pod from retrieving the EC2 node role?
-    a: No. Restrict access to EC2 Instance Metadata Service as well, so Pods cannot retrieve node-role
-      credentials.
+    a: No. Pods must also be blocked from the EC2 Instance Metadata Service, or they can still read
+      node-role credentials.
     facts:
       - imds
     trap: true
@@ -180,14 +168,6 @@ cards:
       - target-role
       - target-role-permissions
       - target-role-date
-  - id: eks-047
-    q: An EKS Pod Identity association needs a session policy to limit a shared IAM role. What setting
-      is required, and can the policy add permissions?
-    a: Disable session tags. The session policy intersects with role permissions, so it only restricts
-      access. With a target role, it restricts the target role.
-    trap: true
-    facts:
-      - session-policy
   - id: eks-048
     q: An EKS Pod Identity association is updated but running Pods still use the old credentials. What
       should the team do?
@@ -195,13 +175,6 @@ cards:
       refresh. Changing the association does not reset the cache.
     facts:
       - association-cache
-  - id: eks-049
-    q: An EKS Pod using an HTTP proxy cannot obtain Pod Identity credentials from the node agent. What
-      proxy configuration should be checked?
-    a: Exclude 169.254.170.23 and fd00:ec2::23 using no_proxy or NO_PROXY so agent requests bypass
-      the proxy.
-    facts:
-      - agent-proxy
   - id: eks-050
     q: Can an EKS Pod with hostNetwork true be prevented from reaching the node IMDS merely by enabling
       Pod Identity?
@@ -218,12 +191,6 @@ cards:
     facts:
       - agent-node-permission
       - agent-private-endpoint
-  - id: eks-052
-    q: An EKS Pod Identity Agent fails to start on nodes with IPv6 disabled. What configuration change
-      should be checked?
-    a: Disable the agent's IPv6 configuration. It listens on both IPv4 and IPv6 by default.
-    facts:
-      - agent-ipv6
 ---
 EKS workload identity gives an application AWS permissions through a Kubernetes service account, an identity used by Pods. Pod Identity associates that service account with an IAM role, which grants temporary AWS credentials. IAM roles for service accounts (IRSA) is another mechanism for the same purpose.
 
@@ -236,9 +203,7 @@ EKS workload identity gives an application AWS permissions through a Kubernetes 
 5. For IRSA, configure the cluster's IAM OpenID Connect (OIDC) provider, which lets IAM trust cluster-issued identity tokens. The SDK exchanges the service account token with AWS STS using `AssumeRoleWithWebIdentity`.
 6. For cross-account access, associate a role in the cluster account and specify a target role in the resource account. Grant the first role permission to assume the target and configure the target's trust. EKS performs the role chaining, or successive role assumptions, and supplies target credentials.
 
-A session policy is an additional policy that limits a role session. An association session policy requires session tags to be disabled and cannot grant more than the role allows. If a target role is specified, the policy limits the target role only.
-
-The node role needs `eks-auth:AssumeRoleForPodIdentity`, and private nodes need an EKS Auth interface endpoint. If IPv6 localhost addresses are unavailable, disable the agent's IPv6 configuration so it can start.
+The node role needs `eks-auth:AssumeRoleForPodIdentity`, and private nodes need an EKS Auth interface endpoint.
 
 | Mechanism | Credential path | Distinguishing requirement |
 |---|---|---|
@@ -252,7 +217,6 @@ The node role needs `eks-auth:AssumeRoleForPodIdentity`, and private nodes need 
 - If the question says a Fargate application needs AWS API permissions, think IRSA, because Pod Identity does not support Fargate and the execution role is for infrastructure.
 - If the question says an association exists but old credentials are still used, think the SDK credential chain, because an earlier credential source takes precedence.
 - If an EKS Pod needs S3 access in another account without application-managed role chaining, think a Pod Identity target role, because EKS assumes both roles and supplies the resulting credentials.
-- If a proxy prevents agent credential requests, exclude the agent's link-local IPv4 and IPv6 addresses with `no_proxy` or `NO_PROXY`.
 - If private nodes cannot reach EKS Auth, think its interface endpoint and node-role permission, because the agent must call that API.
 
 ### Remember

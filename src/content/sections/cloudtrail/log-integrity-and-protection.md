@@ -6,17 +6,6 @@ facts:
   - id: integrity-purpose
     text: CloudTrail log file integrity validation detects modification or deletion after delivery.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
-  - id: hash-algorithm
-    text: CloudTrail integrity validation uses SHA-256 hashes for log files.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
-  - id: digest-delivery
-    text: CloudTrail delivers a digest file each hour containing references and hashes for delivered log
-      files.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
-  - id: digest-signature
-    text: CloudTrail signs digests using SHA-256 with RSA, and each digest includes the previous digest
-      signature when one exists.
-    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
   - id: digest-location
     text: Digest files arrive in the same S3 bucket as logs but in a separate folder.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
@@ -37,16 +26,6 @@ facts:
       files.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro
 cards:
-  - id: cloudtrail-015
-    q: How can auditors detect whether CloudTrail files changed after delivery?
-    a: Enable log file integrity validation, retain hourly signed digests, then run validate-logs. Log
-      hashes use SHA-256 and digest signatures use SHA-256 with RSA.
-    facts:
-      - integrity-purpose
-      - hash-algorithm
-      - digest-delivery
-      - digest-signature
-      - cli-validation
   - id: cloudtrail-016
     q: Does enabling CloudTrail integrity validation stop audit log deletion?
     a: No. It provides evidence for detecting changes or deletion. Protect stored versions separately
@@ -74,25 +53,22 @@ cards:
       - validation-separate
       - cli-validation
 ---
-CloudTrail log file integrity validation gives auditors evidence that delivered files stayed unchanged. A hash is a fingerprint calculated from file contents. A signed digest is an index of those fingerprints whose signature can be checked. It acts as a tamper-evident seal on the archive.
+CloudTrail log file integrity validation helps auditors detect changes or deletion after delivery. S3 Object Lock protects stored object versions against deletion or overwrite.
 
 ### How it works
 
-1. Enable integrity validation. CloudTrail calculates a SHA-256 hash for each delivered log file.
-2. Each hour, CloudTrail delivers a digest containing log references and hashes in a separate folder of the same bucket. It signs the digest using SHA-256 with RSA and links it to the previous digest signature.
-3. Validate separately. `validate-logs` checks the digests and the log files they reference.
-4. Apply storage protection as well. S3 Object Lock retains object versions using a write-once-read-many model, meaning a retained version cannot be overwritten or deleted under its protection. Retention periods and legal holds control how long protection applies. CLI validation · Object Lock
+1. Enable integrity validation. CloudTrail delivers digest files in the same S3 bucket as the logs, in a separate folder.
+2. Validate separately. `validate-logs` checks the digests and the log files they reference for modification or deletion.
+3. Apply storage protection as well. S3 Object Lock uses write-once-read-many storage to protect object versions against deletion or overwrite for a retention period or legal hold.
 
 ### Exam cues
 
-- If the question says prove audit files were not altered, think integrity validation followed by `validate-logs`, because signed digests provide the evidence the validator checks.
+- If the question says check audit files for changes, think integrity validation followed by `validate-logs`, because the command checks digest files and referenced logs.
 - If the question says prevent permanent deletion of retained versions, think S3 Object Lock, because a digest supplies detection evidence rather than a storage lock.
 - If the question says validation was enabled but no validator ran, think separate validation, because digest delivery alone does not validate the files.
 
 ### Remember
 
-- Hash: SHA-256. Digest signature: SHA-256 with RSA. Digest delivery: hourly.
 - Enabling digest delivery and running validation are separate actions.
-- MFA Delete adds protection for digest files.
 
 > **Trap:** Integrity validation detects changes or deletion; it does not prevent deletion. Use storage protection as well.

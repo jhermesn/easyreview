@@ -34,6 +34,10 @@ facts:
     text: Hooks can evaluate resource operations performed through the Cloud Control API as well as
       CloudFormation.
     source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-concepts.html#hook-terms-hook
+  - id: guard-vs-lint
+    text: CloudFormation Guard evaluates templates and structured data against policy-as-code rules,
+      whereas cfn-lint checks template syntax and allowed property types.
+    source: https://docs.aws.amazon.com/cfn-guard/latest/ug/what-is-guard.html
 cards:
   - id: cloudformation-022
     q: A team must reject noncompliant CloudFormation resource configurations before provisioning. What
@@ -67,6 +71,14 @@ cards:
       DELETE target actions.
     facts:
       - hook-actions
+  - id: cloudformation-165
+    q: A security team needs to validate CloudFormation templates against custom compliance rules in
+      CI/CD, while developers check template syntax and valid property types. Which tool fits each
+      need?
+    a: Use AWS CloudFormation Guard for policy-as-code compliance rules and cfn-lint for template
+      structure and property validation.
+    facts:
+      - guard-vs-lint
 ---
 A CloudFormation Hook checks a proposed configuration before an operation proceeds. It can enforce an organization's rules at the resource, stack, or change set boundary, and can also evaluate Cloud Control API operations.
 
@@ -87,6 +99,7 @@ A CloudFormation Hook checks a proposed configuration before an operation procee
 
 - If the question says reject a noncompliant resource before CloudFormation provisions it, think a Hook with `FAIL`, because failed evaluation stops provisioning.
 - If the question says assess a new policy without blocking stacks, think `WARN`, because provisioning continues with a warning.
+- If the question says validate templates against policy-as-code compliance rules rather than syntax errors, think AWS CloudFormation Guard, because `cfn-lint` checks template structure and property types while Guard evaluates policy rules.
 
 ### Remember
 

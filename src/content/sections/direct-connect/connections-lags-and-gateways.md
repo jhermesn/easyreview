@@ -24,10 +24,17 @@ facts:
   - id: partner-extension
     text: "A Direct Connect Partner can provide the network extension from an office or data center to a Direct Connect location."
     source: https://aws.amazon.com/directconnect/faqs/
-  - id: loa-cross-connect
-    text: "After a dedicated connection request, AWS issues the LOA-CFA (Letter of Authorization and Connecting Facility Assignment). Your network provider needs it to request the cross connect in that Direct Connect location."
-    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html
+  - id: macsec-link
+    text: MACsec encrypts the link between the customer router and AWS at a supported Direct Connect location.
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
+  - id: private-ip-vpn
+    text: A private IP Site-to-Site VPN uses IPsec over Direct Connect without public IP addresses.
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html
 cards:
+  - id: direct-connect-026
+    q: How can a company use IPsec over AWS Direct Connect without public IP addresses?
+    a: Use a private IP Site-to-Site VPN over Direct Connect.
+    facts: [private-ip-vpn]
   - id: direct-connect-009
     q: A company needs a 200 Mbps Direct Connect link. Can it order a dedicated connection from AWS at that speed?
     a: "No. Dedicated connections are 1, 10, 100 or 400 Gbps; sub-1 Gbps speeds come as hosted connections from a Direct Connect Partner."
@@ -55,18 +62,25 @@ cards:
     a: "A Direct Connect Partner can extend the company network to the location."
     facts: [partner-extension]
   - id: direct-connect-021
-    q: "AWS has approved a new AWS Direct Connect dedicated connection. Which document must the network provider use to order a cross connect at that Direct Connect location?"
-    a: "The LOA-CFA (Letter of Authorization and Connecting Facility Assignment)."
-    facts: [loa-cross-connect]
+    q: "Can a link aggregation group (LAG) combine AWS Direct Connect connections across two different Direct Connect locations?"
+    a: "No. A LAG uses LACP to combine multiple Direct Connect connections at one location into a single logical connection."
+    trap: true
+    facts: [lag]
+revised:
+  - date: 2026-12-11
+    note: "Private VIF prefix limits default to 100 per address family and can be configured up to 1,000 with prefix controls."
+    cards: []
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [direct-connect-021]
 ---
 Direct Connect choices come down to speed, who provisions the link, and how far it reaches.
 
 ### How it works
 
-1. Order a dedicated connection from AWS (1 to 400 Gbps) or a hosted connection from a Partner (50 Mbps to 25 Gbps). A Direct Connect Partner can extend the office or data center network to the connection location.
-2. Bundle several connections at one location into a LAG for more bandwidth.
-3. Create virtual interfaces; attach a private or transit VIF to a Direct Connect gateway.
-4. Associate virtual private gateways or transit gateways in any Region with that Direct Connect gateway.
+1. Order a dedicated connection from AWS (1, 10, 100, or 400 Gbps) or a hosted connection from a Direct Connect Partner (50 Mbps to 25 Gbps). A Partner can extend the office or data center network to the connection location.
+2. Bundle several connections at one location into a link aggregation group (LAG). It uses Link Aggregation Control Protocol (LACP) to combine them into one logical connection with more bandwidth.
+3. Use a Direct Connect gateway to reach VPCs through virtual private gateways or transit gateways in different Regions, except China Regions.
 
 | Need | Option |
 |---|---|
@@ -74,15 +88,17 @@ Direct Connect choices come down to speed, who provisions the link, and how far 
 | 1, 10, 100 or 400 Gbps from AWS | Dedicated connection |
 | More bandwidth at one location | LAG |
 | One link to VPCs in many Regions | Direct Connect gateway |
-| Survive a location failure | Connections at two or more locations |
 
 Budget for provisioned port time and data transfer out of AWS. Connection capacity affects the port price; keeping a port provisioned incurs charges even without traffic.
 
 ### Exam cues
 
-- If the question says less than 1 Gbps, think hosted connection.
-- If the question says reach VPCs in several Regions over one Direct Connect, think Direct Connect gateway.
-- If the question says VPCs must talk to each other, a Direct Connect gateway is not the answer; think peering or Transit Gateway.
+- If the question says encrypt the Direct Connect link, think MACsec, because it protects the link to the AWS location.
+- If the question says encrypt traffic over Direct Connect without public IP addresses, think private IP Site-to-Site VPN, because it uses IPsec over the connection.
+
+- If the question says less than 1 Gbps, think hosted connection, because dedicated connections start at 1 Gbps.
+- If the question says reach VPCs in several Regions over one Direct Connect connection, think Direct Connect gateway, because it is global and supports gateway associations across Regions except China Regions.
+- If the question says attached VPCs must talk to each other, think the Direct Connect gateway's routing restriction, because it does not route between its gateway associations.
 
 ### Remember
 
@@ -90,6 +106,5 @@ Budget for provisioned port time and data transfer out of AWS. Connection capaci
 - LAG: same location, LACP.
 - Port time remains billable while a provisioned connection is idle.
 - Direct Connect gateway: global, but no VPC-to-VPC routing.
-- Dedicated connection: AWS issues the LOA-CFA; the network provider uses it to order the cross connect.
 
-> **Trap:** Some practice answers say a Direct Connect gateway gives transitive routing between attached VPCs. It doesn't: associations on the same gateway can't send traffic to each other.
+> **Trap:** A shared Direct Connect gateway does not provide VPC-to-VPC routing. Its gateway associations cannot send traffic to each other through it.

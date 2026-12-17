@@ -82,7 +82,7 @@ facts:
       certificate, followed by installation on its target.
     source: https://docs.aws.amazon.com/acm/latest/userguide/renew-private-cert.html#automating-export
   - id: expiration-event-timing
-    text: "By default ACM sends the Approaching Expiration event daily, starting 45 days before expiry for imported and private certificates and 30 days before for public ones."
+    text: "By default ACM sends the Approaching Expiration event daily, starting 45 days before expiry for imported and private certificates and 30 days before for public ones; PutAccountConfiguration changes the warning lead time."
     source: https://docs.aws.amazon.com/acm/latest/userguide/supported-events.html#expiration-approaching-event
 diagrams:
   - id: acm-private-export-renewal
@@ -194,6 +194,10 @@ cards:
     q: "Admins must get an email well before any ACM certificate on their load balancers expires, with the least custom code. What should they build?"
     a: "An EventBridge rule matching ACM Certificate Approaching Expiration events, which ACM sends daily from 30 or 45 days before expiry, with an SNS topic as the target."
     facts: [expiration-event, expiration-event-timing]
+  - id: acm-026
+    q: "An imported AWS Certificate Manager certificate protects a load balancer. Which EventBridge event warns before expiration, and can its warning period be changed?"
+    a: "Use `ACM Certificate Approaching Expiration`. It arrives daily from 45 days before an imported certificate expires by default; change the lead time with `PutAccountConfiguration`."
+    facts: [expiration-event-timing]
 ---
 ACM managed renewal replaces eligible certificates before expiration. Renewal and installation are separate steps: integrated services can receive replacements automatically, while exported certificates need deployment to their target hosts.
 
@@ -223,6 +227,7 @@ ACM managed renewal replaces eligible certificates before expiration. Renewal an
 
 - Imported, expired, and directly issued Private CA certificates are ineligible for ACM managed renewal.
 - `ACM Certificate Approaching Expiration` covers active public, private, and imported certificates.
+- Daily warnings begin 45 days before imported or private certificates expire, or 30 days before public certificates expire, by default. Configure the lead time with `PutAccountConfiguration`.
 
 > **Trap:** Imported certificates are not eligible for ACM managed renewal. Renew with the issuer and reimport the replacement.
 

@@ -70,8 +70,35 @@ facts:
     text: An external identity provider manages MFA settings instead of Identity Center.
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/mfa-getting-started.html
   - id: instance-types
-    text: "An organization instance of IAM Identity Center, enabled in the Organizations management account, supports all features and is recommended; an account instance is bound to one account and Region for simpler single-account application access."
-    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-instances.html#identity-center-instances
+    text: "The recommended IAM Identity Center organization instance is enabled in the Organizations management account and supports all features, including multi-account access; an account instance serves applications in one account and Region and can be enabled in a standalone account without Organizations."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-instances.html#identity-center-instances-account-types
+  - id: customer-policy-match
+    text: A customer managed policy referenced by an IAM Identity Center permission set must be created in each target account with the specified name and path.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetcustom.html#permissionsetscmpconcept
+  - id: customer-policy-content
+    text: IAM Identity Center permits customer managed policies to grant different permissions across accounts, though AWS recommends matching them.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtocmp.html
+  - id: revoke-role-sessions
+    text: The IAM Identity Center revocation procedure uses an SCP deny for the user and removes permission set assignments to stop active role access and prevent new role sessions.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html
+  - id: revoke-portal-sessions
+    text: IAM Identity Center can delete a user's active portal sessions, and AWS directs administrators to delete them before disabling user access in the console.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html
+  - id: mfa-device-types
+    text: "IAM Identity Center supports virtual authenticator apps and FIDO2 authenticators, including hardware security keys and built-in device authenticators."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/mfa-types.html
+  - id: predefined-permission-set
+    text: "A predefined IAM Identity Center permission set uses one AWS managed policy selected from the job-function or common-permission policies."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtocreatepermissionset.html
+  - id: mfa-device-enforcement
+    text: "IAM Identity Center can require users without an MFA device to enroll during sign-in, require an email verification code, block sign-in, or allow sign-in without a registered device."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-configure-mfa-device-enforcement.html
+  - id: sp-metadata
+    text: "IAM Identity Center supplies service provider SAML metadata to the external identity provider."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-connect-idp.html
+  - id: idp-metadata-certificate
+    text: "External identity provider metadata uploaded to IAM Identity Center contains a public X.509 certificate used to trust provider messages."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-connect-idp.html
 diagrams:
   - id: identity-center-account-access
     title: Sign in and access an account
@@ -125,6 +152,43 @@ cards:
     q: "A company wants one place to give workforce users access to many AWS accounts. Which IAM Identity Center instance type fits?"
     a: "An organization instance, enabled in the Organizations management account. Account instances cannot manage access to multiple AWS accounts."
     facts: [instance-types]
+  - id: iam-identity-center-011
+    q: Why does an IAM Identity Center permission set using a customer managed policy fail in a target account?
+    a: Create the customer managed policy in that account with the name and path specified in the permission set. Identity Center does not create it.
+    facts: [customer-policy-match]
+  - id: iam-identity-center-012
+    q: An administrator wants to cap the maximum permissions that any policy inside an IAM Identity Center permission set can grant to a role. What feature should they attach to the permission set?
+    a: "A permissions boundary (AWS managed or customer managed).\nA permission set can contain managed or inline policies plus a permissions boundary that sets the maximum permissions."
+    facts: [policy-types, boundary]
+  - id: iam-identity-center-013
+    q: A user signs out of the IAM Identity Center access portal. Do their active IAM role sessions in AWS accounts end immediately?
+    a: No. Existing IAM role sessions continue for their configured duration after the original sign-in session ends.
+    trap: true
+    facts: [independent-session]
+  - id: iam-identity-center-014
+    q: "A standalone AWS account needs IAM Identity Center application assignments without joining AWS Organizations. Which instance type fits?"
+    a: "An account instance. Organization instances provide organization-wide AWS account access."
+    facts: [instance-types]
+  - id: iam-identity-center-015
+    q: "An IAM Identity Center deployment needs MFA through phone-generated codes or hardware security keys. Which device types are supported?"
+    a: "Virtual authenticator apps and FIDO2 authenticators, including security keys and built-in authenticators."
+    facts: [mfa-device-types]
+  - id: iam-identity-center-016
+    q: "An administrator creates a predefined permission set in IAM Identity Center for a standard job function. What supplies its permissions?"
+    a: "One selected AWS managed policy from the job-function or common-permission policies."
+    facts: [predefined-permission-set]
+  - id: iam-identity-center-017
+    q: "IAM Identity Center users without an MFA device must enroll before entering the AWS access portal. Which MFA device enforcement choice meets this requirement?"
+    a: "Require users to register an MFA device at sign-in. Allowing sign-in without registration is a separate, less restrictive policy choice."
+    facts: [mfa-device-enforcement]
+  - id: iam-identity-center-018
+    q: "What SAML metadata does IAM Identity Center exchange with an external identity provider?"
+    a: "Provide the Identity Center service provider metadata to the provider and upload the provider metadata, including its public certificate, to Identity Center."
+    facts: [sp-metadata, idp-metadata-certificate]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [iam-identity-center-012, iam-identity-center-013]
 ---
 
 IAM Identity Center gives workforce users single sign-on access to assigned AWS accounts and applications. A single sign-on lets users sign in once and reach their assigned resources.
@@ -144,6 +208,10 @@ IAM Identity Center gives workforce users single sign-on access to assigned AWS 
 
 ### Exam cues
 
+- If the question says connect an external SAML identity provider, think exchange metadata, because each side needs the other side’s configuration and Identity Center trusts the provider certificate.
+
+- If the question says an IAM Identity Center customer managed policy is missing in a target account, think create it with the specified name and path, because Identity Center does not create it.
+- If the question says revoke an active IAM Identity Center user, think deny active role sessions, remove assignments and delete portal sessions, because disabling the user alone does not end all active access.
 - If the question says corporate users need access to many accounts, think permission sets and group assignments, because Identity Center creates roles in the assigned accounts.
 - If the question says synchronize users from an external provider, think SCIM, because SAML sign-in does not query the provider for users and groups.
 - If the question says department must match a resource tag, think attributes for access control and `aws:PrincipalTag`, because Identity Center passes selected attributes as session tags. Enable the feature and map the Department key to the populated `${path:enterprise.department}` attribute from an external provider.
@@ -151,6 +219,12 @@ IAM Identity Center gives workforce users single sign-on access to assigned AWS 
 - If the question says multi-factor authentication (MFA) should prompt on changed sign-in context, think context-aware MFA, because a trusted device is checked against the sign-in context. With an external provider, configure MFA at that provider.
 
 ### Remember
+
+- For users without an MFA device, the enforcement policy can require enrollment, require an email code, block access, or allow sign-in.
+
+- A standalone account can enable an account instance for application access without Organizations.
+- Predefined permission sets use a single AWS managed policy.
+- Supported MFA devices include virtual authenticator apps and FIDO2 security keys or built-in authenticators.
 
 - One identity source per organization. The Identity Center directory is the default.
 - Permission sets can use AWS managed, customer managed, or inline policies and a managed policy as a permissions boundary.

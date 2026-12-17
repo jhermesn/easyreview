@@ -76,13 +76,16 @@ cards:
     a: "At least two Availability Zones."
     facts: [alb-availability-zones]
   - id: elastic-load-balancing-082
-    q: "Which target group routing algorithms can an Application Load Balancer use?"
-    a: "Round robin, least outstanding requests or weighted random."
-    facts: [alb-routing-algorithms]
+    q: "Besides Amazon EC2 instances, which kinds of targets can Elastic Load Balancing spread incoming traffic across?"
+    a: "Targets such as containers and IP addresses, in one or more Availability Zones."
+    facts: [distributes]
 revised:
   - date: 2026-11-23
     note: One card now tests how an Application Load Balancer checks target health.
     cards: [elastic-load-balancing-058]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [elastic-load-balancing-082]
 ---
 Elastic Load Balancing puts one entry point in front of many targets and spreads the traffic among the healthy ones.
 

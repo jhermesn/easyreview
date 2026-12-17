@@ -143,9 +143,15 @@ cards:
     facts:
       - practice
   - id: application-recovery-controller-018
-    q: "Can an Application Load Balancer disable cross-zone load balancing for one target group?"
-    a: "Yes. Cross-zone load balancing stays enabled at the load balancer level, but the target group can turn it off."
-    facts: [alb-cross-zone-setting]
+    q: During an incident, ARC zonal autoshift shifts an ALB's traffic out of an Availability Zone
+      even though the application's own targets appear healthy. Why, and when does traffic return?
+    a: Zonal autoshift relies on AWS internal telemetry rather than individual resource health checks,
+      so it can shift an unimpacted resource. AWS automatically ends the autoshift and lets traffic
+      return when the affected Availability Zone recovers.
+    facts:
+      - auto
+      - telemetry
+      - autoshift-end
 diagrams:
   - id: arc-zonal-target-exclusion
     title: ALB shifts new traffic away from the impaired zone
@@ -201,6 +207,10 @@ diagrams:
     steps:
       - Enable the resource and start a shift away from one zone.
       - With remaining healthy capacity, ALB sends new traffic to targets outside the shifted zone.
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [application-recovery-controller-018]
 ---
 ARC zonal shift temporarily moves a supported resource's traffic away from one Availability Zone, an isolated location within a Region. It lets the application use the other zones while a zonal problem is investigated.
 

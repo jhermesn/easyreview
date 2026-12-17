@@ -45,6 +45,12 @@ facts:
   - id: predictive-equal-capacity
     text: "Predictive scaling assumes instances have equal capacity, so forecasts can be inaccurate when a group uses unequal instance sizes."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-policy-overview.html#predictive-scaling-considerations
+  - id: rebalance-suspended
+    text: "Suspending AZRebalance does not stop other scaling processes."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/understand-how-suspending-processes-affects-other-processes.html
+  - id: queue-step-alarm
+    text: "A CloudWatch alarm on an SQS queue metric can invoke a step scaling policy for an EC2 Auto Scaling group."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html
 cards:
   - id: ec2-auto-scaling-003
     q: Which EC2 Auto Scaling policy keeps average CPU near a target without manually maintaining its alarms?
@@ -104,6 +110,10 @@ cards:
     q: "Why can EC2 Auto Scaling predictive scaling forecast inaccurately for mixed instance sizes?"
     a: "It assumes the group instances have equal capacity."
     facts: [predictive-equal-capacity]
+  - id: ec2-auto-scaling-105
+    q: "How can an SQS queue metric trigger EC2 Auto Scaling step scaling?"
+    a: "Configure a CloudWatch alarm on the queue metric and attach the step scaling policy as its action."
+    facts: [queue-step-alarm]
 ---
 Scaling policies change the desired capacity of an EC2 Auto Scaling group as demand changes. Scale-out adds capacity; scale-in removes it. Choose a policy based on whether the trigger is current utilization, a known time or a recurring demand pattern.
 
@@ -124,6 +134,8 @@ Scaling policies change the desired capacity of an EC2 Auto Scaling group as dem
 | Predictive scaling | Add capacity ahead of forecast demand |
 
 ### Exam cues
+
+- If the question says scale workers using an SQS metric alarm, think a step scaling policy, because a CloudWatch alarm can invoke it.
 
 - If the question says predictive scaling uses mixed instance sizes, think forecast accuracy, because the policy assumes equal instance capacity.
 - If the question says keep average CPU near a target, think target tracking, because it adjusts capacity and manages the alarms.

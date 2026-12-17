@@ -28,9 +28,6 @@ facts:
   - id: convert
     text: Athena CREATE TABLE AS SELECT can convert source data into Parquet or ORC.
     source: https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html#convert-to-columnar
-  - id: ctas
-    text: CREATE TABLE AS SELECT creates a table from query output.
-    source: https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html#convert-to-columnar
   - id: glue-convert
     text: Glue ETL jobs can transform CSV or JSON into Parquet or ORC.
     source: https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html#convert-to-columnar
@@ -53,7 +50,7 @@ facts:
     text: Athena cannot read more than one million partitions in a single scan.
     source: https://docs.aws.amazon.com/athena/latest/ug/partitions.html#partitions-considerations-limitations
   - id: schema-on-read
-    text: "An Athena table only describes the schema and S3 location of data for read-time querying; Athena does not modify the data in Amazon S3."
+    text: "Defining an external Athena table describes the schema and S3 location of existing data for read-time querying without changing those source objects."
     source: https://docs.aws.amazon.com/athena/latest/ug/creating-tables.html
   - id: workgroups
     text: "Athena workgroups separate workloads, control team access, enforce settings, track query metrics and control costs."
@@ -154,10 +151,9 @@ cards:
       supported conversion path.
     facts:
       - convert
-      - ctas
       - glue-convert
   - id: athena-020
-    q: "Does creating an Amazon Athena table load or change the underlying data in Amazon S3?"
+    q: "Does defining an Amazon Athena external table over existing S3 objects load or change those source objects?"
     a: "No. The table only describes the schema and location for read-time querying."
     facts: [schema-on-read]
   - id: athena-021
@@ -178,7 +174,7 @@ Partitioning and columnar storage reduce the data Athena needs to read. A partit
 ### How it works
 
 1. Choose partition keys that match common filters. Define partition columns as STRING so Athena can push their filtering into the Glue Data Catalog.
-2. Convert logs to Parquet or ORC with CREATE TABLE AS SELECT (CTAS), which creates a table from query output, or with a Glue extract, transform, and load (ETL) job.
+2. Convert logs to Parquet or ORC with CREATE TABLE AS SELECT (CTAS) or with a Glue extract, transform, and load (ETL) job.
 3. Filter partition columns in SQL. Parquet and ORC also use block statistics for predicate pushdown, which skips blocks that cannot satisfy a filter.
 4. Compact small files, meaning combine them into larger files, to reduce listing and request overhead. Inspect planned partition values with EXPLAIN.
 
@@ -203,7 +199,7 @@ Partitioning and columnar storage reduce the data Athena needs to read. A partit
 - Choose partition keys for common queries; excessive keys can create too many small files.
 - Athena cannot read more than one million partitions in one scan.
 - Most compressed text files cannot be split across readers. Avoid consolidating into too few files that prevent parallel reading.
-- Tables describe data in S3 for read-time queries; Athena never changes that data.
+- External table definitions describe existing S3 data for read-time queries without changing those source objects.
 - Workgroups separate teams, track query metrics and control costs.
 
 > **Trap:** Partitioning does not automatically restrict a query to the dates you intended. Include conditions on the partition columns and inspect EXPLAIN when the scan is unexpectedly broad.

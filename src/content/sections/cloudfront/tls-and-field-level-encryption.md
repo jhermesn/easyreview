@@ -109,6 +109,15 @@ facts:
   - id: any-dns-provider
     text: "The DNS service routes a CloudFront distribution's alternate domain name. An alias record in Route 53 can do this, as can a different DNS provider that points to the distribution domain name."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CreatingCNAME.html
+  - id: viewer-mtls
+    text: "CloudFront mutual TLS can require clients to present valid certificates checked against a configured trust store."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/enable-mtls-distributions.html
+  - id: alternate-trusted-ca
+    text: "A CloudFront alternate domain requires an attached certificate from a trusted certificate authority that covers the name."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html
+  - id: alternate-domain-registration
+    text: "Register a domain with Route 53 or another registrar before adding it as a CloudFront alternate domain."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CreatingCNAME.html
 diagrams:
   - id: cloudfront-field-encryption-flow
     title: Selected fields stay encrypted through the application
@@ -235,6 +244,18 @@ cards:
     q: "A company's domain is hosted at a third-party DNS provider. Can it still serve www.example.com through Amazon CloudFront?"
     a: "Yes. Point the name at the distribution domain name in that DNS provider; Route 53 alias records are optional."
     facts: [any-dns-provider]
+  - id: cloudfront-083
+    q: "A CloudFront distribution must reject viewer connections using older TLS versions. Which setting should the operator change?"
+    a: "Choose a viewer security policy with the required minimum TLS version. That policy also controls the allowed encryption ciphers."
+    facts: ["tls-security-policy"]
+  - id: cloudfront-084
+    q: "What certificate must a CloudFront distribution attach for an alternate domain name?"
+    a: "A certificate from a trusted certificate authority that covers the domain name."
+    facts: [alternate-trusted-ca]
+  - id: cloudfront-092
+    q: "What must a team do with its domain before adding it as a CloudFront alternate domain?"
+    a: "Register the domain with Route 53 or another registrar."
+    facts: [alternate-domain-registration]
 ---
 CloudFront uses Transport Layer Security (TLS) to protect HTTPS connections. The viewer connection and the custom-origin connection have separate settings. Field-level encryption protects selected form values beyond those connections so they stay encrypted inside the application until the component with the private key reads them.
 
@@ -255,6 +276,11 @@ CloudFront uses Transport Layer Security (TLS) to protect HTTPS connections. The
 Field-level encryption supports up to 10 fields per request. Require viewer `Redirect HTTP to HTTPS` or `HTTPS only`, origin `Match viewer` or `HTTPS only`, and allow `GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE` on the behavior.
 
 ### Exam cues
+
+- If the question says prepare a custom domain for CloudFront, think register the domain with a registrar, because adding an alternate domain requires registration.
+
+- If the question says require client certificates at CloudFront, think viewer mutual TLS with a trust store, because CloudFront validates certificates during the handshake.
+- If the question says add an alternate domain to CloudFront, think a trusted certificate covering the name, because CloudFront uses it to validate the domain.
 
 - If the question says a custom domain cannot use its ACM certificate, think `us-east-1` and SAN coverage, because those are requirements for the viewer certificate.
 - If the question says modern clients need custom-domain HTTPS without dedicated addresses, think SNI, because the requested domain selects the certificate.

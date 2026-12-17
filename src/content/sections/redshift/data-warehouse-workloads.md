@@ -25,7 +25,7 @@ facts:
     text: The AWS Glue Data Catalog stores technical metadata, including table descriptions, for use by Redshift Spectrum.
     source: https://docs.aws.amazon.com/glue/latest/dg/components-overview.html#data-catalog-intro
   - id: warehouse-routing-support
-    text: Redshift clusters and Serverless workgroups support enhanced VPC routing.
+    text: Redshift enhanced VPC routing sends COPY and UNLOAD traffic between data repositories and a cluster through its VPC. Redshift clusters and Serverless workgroups support the feature.
     source: https://docs.aws.amazon.com/redshift/latest/mgmt/enhanced-vpc-routing.html#enhanced-vpc-routing
   - id: warehouse-spectrum-routing
     text: Redshift Spectrum cannot use enhanced VPC routing.
@@ -80,9 +80,9 @@ cards:
     a: "Amazon Redshift Serverless automatically provisions resources and scales warehouse capacity."
     facts: [warehouse-purpose, warehouse-serverless]
   - id: redshift-006
-    q: Which Amazon Redshift command writes query results to files in S3?
-    a: UNLOAD writes query results to files in S3.
-    facts: [warehouse-unload]
+    q: "A team wants Amazon Redshift COPY and UNLOAD traffic to S3 to use its VPC and an S3 VPC endpoint. Which feature enables this, and what is its limitation with Redshift Spectrum?"
+    a: "Enable enhanced VPC routing on the Redshift cluster or Serverless workgroup with an S3 VPC endpoint in the same Region.\nRedshift Spectrum cannot use enhanced VPC routing."
+    facts: [warehouse-routing-support, warehouse-endpoint, warehouse-spectrum-routing]
   - id: redshift-007
     q: How does Amazon Redshift use massively parallel processing to run a query?
     a: Compute nodes run the same compiled query segments on different parts of the data.
@@ -106,6 +106,9 @@ revised:
   - date: 2026-11-23
     note: The card now covers how massively parallel processing runs queries.
     cards: [redshift-007]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [redshift-006]
 ---
 Redshift warehouse workloads build on the basics with capacity, processing, and recovery choices.
 

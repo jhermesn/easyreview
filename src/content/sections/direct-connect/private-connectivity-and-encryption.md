@@ -36,6 +36,9 @@ facts:
   - id: private-ip-vpn
     text: "Private IP Site-to-Site VPN runs IPsec over Direct Connect without public IP addresses, encrypting traffic between on premises and AWS."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html
+  - id: dx-vpn-consistency
+    text: Combining Site-to-Site VPN with Direct Connect delivers lower latency and a more consistent network experience than an internet-based VPN connection.
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect-site-to-site-vpn.html
 cards:
   - id: direct-connect-001
     q: A company uses AWS Direct Connect and requires encryption in transit. What options should it consider?
@@ -57,9 +60,10 @@ cards:
     trap: true
     facts: [dx-macsec-support]
   - id: direct-connect-008
-    q: How does AWS Direct Connect select between routes on private and transit virtual interfaces?
-    a: Longest prefix comes first, then local preference communities, AS_PATH length, and MED.
-    facts: [bgp-path-order]
+    q: "A company enables MACsec on a new AWS Direct Connect connection and keeps the default mode. What happens if MACsec negotiation fails?"
+    a: "Traffic keeps flowing without encryption, because a new MACsec connection starts in should_encrypt mode."
+    trap: true
+    facts: [dx-mode-default, dx-modes]
   - id: direct-connect-015
     q: "Does AWS Direct Connect encrypt traffic in transit by default?"
     a: "No. Add encryption in transit, such as an IPsec VPN over the connection or MACsec on a supported connection."
@@ -68,6 +72,12 @@ cards:
     q: "A regulated company needs IPsec encryption over its Direct Connect link without exposing any public IP addresses. Which option fits?"
     a: "**Private IP Site-to-Site VPN** over Direct Connect. It encrypts the traffic without public tunnel addresses."
     facts: [private-ip-vpn]
+  - id: direct-connect-022
+    q: A company requires IPsec-encrypted hybrid connectivity with lower latency and a more consistent network experience than internet-based VPNs. Which design fits?
+    a: Run AWS Site-to-Site VPN over AWS Direct Connect. Direct Connect provides consistent, low-latency transport while IPsec provides end-to-end encryption.
+    facts:
+      - dx-vpn
+      - dx-vpn-consistency
 diagrams:
   - id: direct-connect-vpn-flow
     title: IPsec VPN over Direct Connect
@@ -87,20 +97,26 @@ revised:
   - date: 2026-11-23
     note: The routing card now tests route selection order on private and transit virtual interfaces.
     cards: [direct-connect-008]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [direct-connect-008]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [direct-connect-008]
 ---
-Direct Connect encryption builds on its private network connection. A private path is not automatically an encrypted path.
+Traffic over Direct Connect is not encrypted in transit by default.
 
 ### How it works
 
-1. Create a virtual interface, a logical connection to an AWS destination.
-2. If encryption is required, use Site-to-Site VPN tunnels, encrypted links using IPsec, over a public interface, or MACsec, link-level encryption, on a supported connection. IPsec encrypts between VPN endpoints; MACsec encrypts the link between the customer device and the Direct Connect device.
-3. To encrypt traffic without public IP addresses, use private IP Site-to-Site VPN over Direct Connect. For active and passive private virtual interfaces, use local preference Border Gateway Protocol (BGP) communities to influence route selection. Private IP VPN and routing
+1. If encryption is required, use Site-to-Site VPN tunnels, encrypted links using IPsec, over a public virtual interface, or MACsec, link-level encryption, on a supported connection. IPsec encrypts between VPN endpoints; MACsec encrypts the link between the customer device and the Direct Connect device.
+2. To encrypt traffic without public IP addresses, use private IP Site-to-Site VPN over Direct Connect. For active and passive private virtual interfaces, use local preference Border Gateway Protocol (BGP) communities to influence route selection.
 
 ### Exam cues
 
 - If the question says traffic must remain encrypted when MACsec negotiation fails, think `must_encrypt`, because `should_encrypt` can fall back to cleartext.
 - If the question says IPsec without public IP addresses, think private IP Site-to-Site VPN over Direct Connect, because it encrypts traffic without public tunnel addresses.
 - If the question says prefer one private interface as active and another as passive, think local preference BGP communities, because AWS recommends them for active and passive paths.
+- If the question says encrypted hybrid connectivity with lower latency and more consistent performance than internet VPN, think Site-to-Site VPN over Direct Connect, because Direct Connect avoids public internet variability.
 
 ### Remember
 

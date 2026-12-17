@@ -46,6 +46,9 @@ facts:
     text: RegisterScalableTarget can suspend dynamic scaling with DynamicScalingInSuspended and
       DynamicScalingOutSuspended.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html#service-auto-scaling-deployments
+  - id: windows-ended
+    text: "From August 7, 2026, ECS Anywhere no longer supports Windows Server 2022, 2019, 2016 or 20H2 on external instances."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html#ecs-anywhere-supported-os
 cards:
   - id: ecs-015
     q: How does ECS managed scaling decide to add EC2 instances?
@@ -85,6 +88,15 @@ cards:
     facts:
       - ecs-scale-deploy
       - ecs-scale-suspend
+  - id: ecs-083
+    q: "A company wants to register its on-premises Windows Server machines as Amazon ECS Anywhere external instances. Is this supported?"
+    a: "No. ECS Anywhere support for Windows Server 2022, 2019, 2016 and 20H2 on external instances ended on August 7, 2026."
+    trap: true
+    facts: [windows-ended]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ecs-083]
 ---
 Amazon ECS operations depend on capacity provider settings, external instance credentials, and service scaling controls. Understanding these settings helps diagnose tasks that cannot start and scaling that behaves differently during deployments.
 

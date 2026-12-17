@@ -7,9 +7,6 @@ facts:
     text: A Secrets Manager secret contains a string or binary value and metadata; JSON key-value pairs
       can hold several related string values.
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.html
-  - id: size
-    text: The Secrets Manager secret value size quota is 65,536 bytes.
-    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_limits.html
   - id: encryption
     text: Secrets Manager encrypts stored secret values using a KMS key and encrypts secrets in transit.
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.html#whats-in-a-secret-metadata
@@ -22,10 +19,6 @@ facts:
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.html#term_version
   - id: default-version
     text: GetSecretValue returns AWSCURRENT if neither VersionId nor VersionStage is specified.
-    source: https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_GetSecretValue.html#API_GetSecretValue_RequestParameters
-  - id: version-selector
-    text: GetSecretValue can select VersionId or VersionStage; if both are provided they must identify
-      the same version.
     source: https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_GetSecretValue.html#API_GetSecretValue_RequestParameters
   - id: permission
     text: GetSecretValue requires secretsmanager:GetSecretValue; a customer managed KMS key also
@@ -41,23 +34,22 @@ facts:
   - id: ecs-exposure
     text: Code, logs, and debugging tools inside an ECS container can access its environment variables.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html
-  - id: reference
-    text: Parameter Store can retrieve a Secrets Manager secret through the reserved
-      /aws/reference/secretsmanager/ path using GetParameter or GetParameters; it enforces the
-      secret permissions and does not retain secret data.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html#integration-ps-secretsmanager-restrictions
-  - id: discovery
-    text: CodeGuru Reviewer integrates with Secrets Manager to find unprotected secrets in code and
-      guide replacement of hardcoded values.
-    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating-codeguru.html
-  - id: discovery-date
-    text: Since November 7, 2025, CodeGuru Reviewer cannot create new repository associations and can be
-      used only with existing associations.
-    source: https://docs.aws.amazon.com/codeguru/latest/reviewer-ug/codeguru-reviewer-availability-change.html
   - id: stored-vs-target
     text: Credential rotation updates both the stored secret and the credential in the target database
       or service.
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  - id: private-endpoint
+    text: "A Secrets Manager interface VPC endpoint provides a private connection through AWS PrivateLink; enabling private DNS lets clients keep using the service's standard Regional DNS name."
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html
+  - id: lambda-db-secret
+    text: "AWS recommends Secrets Manager over Lambda environment variables for database credentials."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html
+  - id: lambda-runtime-secret
+    text: "A Lambda function can retrieve database credentials from Secrets Manager at runtime."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html
+  - id: deletion-recovery-window
+    text: "Secrets Manager does not delete a secret at once: it makes the secret inaccessible and schedules deletion after a recovery window of at least seven days, during which restore-secret can bring it back."
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_delete-secret.html
 cards:
   - id: secrets-manager-011
     q: What does Secrets Manager return when GetSecretValue has no VersionId or VersionStage?
@@ -66,14 +58,6 @@ cards:
     facts:
       - default-version
       - labels
-  - id: secrets-manager-012
-    q: An application must retrieve the previous Secrets Manager value for troubleshooting. Which
-      selector should it use?
-    a: VersionStage set to AWSPREVIOUS. If VersionId is also provided, both selectors must identify the
-      same version.
-    facts:
-      - labels
-      - version-selector
   - id: secrets-manager-013
     q: An application reads a Secrets Manager secret encrypted with a customer managed KMS key. Which
       permissions are required?
@@ -87,32 +71,28 @@ cards:
       startup do not update automatically.
     facts:
       - ecs-injection
-  - id: secrets-manager-015
-    q: What is the Secrets Manager secret value size quota?
-    a: 65,536 bytes.
-    facts:
-      - size
-  - id: secrets-manager-016
-    q: A deployment tool supports Parameter Store references but the credential is in Secrets Manager.
-      What reference can it use?
-    a: Use /aws/reference/secretsmanager/ followed by the secret name with GetParameter or
-      GetParameters. Secrets Manager permissions still apply.
-    facts:
-      - reference
-  - id: secrets-manager-017
-    q: Can a team create a new CodeGuru Reviewer repository association to discover hardcoded secrets?
-    a: No. Since November 7, 2025, only existing repository associations can use CodeGuru Reviewer.
-      Those associations can use its Secrets Manager integration to find exposed secrets.
-    facts:
-      - discovery
-      - discovery-date
-    trap: true
+  - id: secrets-manager-038
+    q: "A VPC-connected AWS Lambda function must retrieve an AWS Secrets Manager value over a private connection while keeping the standard Regional service name. What should the team configure?"
+    a: "A Secrets Manager interface VPC endpoint with private DNS enabled. The standard Regional name then reaches the service through the private endpoint."
+    facts: [private-endpoint]
+  - id: secrets-manager-039
+    q: "Where does AWS recommend storing database credentials used by an AWS Lambda function?"
+    a: "Use AWS Secrets Manager rather than storing the credentials in Lambda environment variables."
+    facts: [lambda-db-secret]
+  - id: secrets-manager-040
+    q: "How can an AWS Lambda function obtain database credentials without embedding their values in its configuration?"
+    a: "Retrieve a Secrets Manager secret at runtime, for example with the parameters and secrets Lambda extension."
+    facts: [lambda-runtime-secret]
+  - id: secrets-manager-041
+    q: "An operator deleted an AWS Secrets Manager secret yesterday, and an application now fails without it. Can the secret be recovered?"
+    a: "Yes, while its recovery window lasts (at least seven days): restore the secret before the deletion date."
+    facts: [deletion-recovery-window]
 ---
 Secrets Manager stores encrypted credentials separately from application code. A secret has metadata and versions of its value; applications retrieve the required version at runtime, meaning while the application is running.
 
 ### How it works
 
-1. Store a string or binary value. A JSON object, a set of named key-value pairs, can hold related fields such as a username and password. The value size quota is 65,536 bytes.
+1. Store a string or binary value. A JSON object, a set of named key-value pairs, can hold related fields such as a username and password.
 2. Secrets Manager encrypts the stored value with a KMS encryption key. A value change creates a new version, which is a saved copy of the encrypted value.
 3. Use staging labels, names attached to versions, to identify their roles.
 
@@ -122,24 +102,22 @@ Secrets Manager stores encrypted credentials separately from application code. A
    | AWSPREVIOUS | Previous value |
    | AWSPENDING | Value being prepared during rotation |
 
-4. Call GetSecretValue with permission to read the secret and, for a customer managed key, permission to decrypt with that key. A VersionId selects a specific version; VersionStage selects a label. If both are supplied, they must agree. Retrieval creates a CloudTrail audit event.
+4. For private access from a VPC-connected Lambda function, create a Secrets Manager interface VPC endpoint. Enable private DNS to retain the standard Regional service name. Call GetSecretValue with permission to read the secret and, for a customer managed key, permission to decrypt with that key. Retrieval creates a CloudTrail audit event.
 5. Account for how the consumer receives updates. ECS environment injection happens at container startup, so rotated values require new tasks. Environment variables are available to code, logs, and debugging tools inside the container.
-6. A tool that accepts Parameter Store references can use /aws/reference/secretsmanager/ followed by the secret name with GetParameter or GetParameters. This passes the request through to Secrets Manager and preserves its access controls.
-
-Existing CodeGuru Reviewer repository associations can find unprotected secrets and guide replacement with Secrets Manager references. Since November 7, 2025, CodeGuru Reviewer has not accepted new repository associations.
 
 ### Exam cues
 
+- If the question says avoid embedding database passwords in Lambda configuration, think runtime retrieval from Secrets Manager, because the function can retrieve the stored secret.
+- If the question says a Lambda function needs database credentials, think Secrets Manager, because AWS recommends it over environment variables for sensitive values.
 - If the question says read the current password without pinning a version, think GetSecretValue without version selectors, because AWSCURRENT is the default.
 - If the question says ECS kept the old password after rotation, think new tasks, because startup injection does not refresh a running container.
-- If the question says use an existing Parameter Store integration for a Secrets Manager value, think the reserved reference path, because Parameter Store passes through the request.
+- If the question says a secret was deleted by mistake, think restore during the recovery window, because deletion waits at least seven days.
 
 ### Remember
 
-- Secret value quota: 65,536 bytes.
+- An interface VPC endpoint supplies a private Secrets Manager connection; private DNS preserves the standard service name.
 - Retrieval requires secretsmanager:GetSecretValue and, for a customer managed key, kms:Decrypt.
 - GetSecretValue defaults to AWSCURRENT.
 - AWSPREVIOUS is a version label, not a command that changes the database password.
-- CodeGuru Reviewer accepts only existing repository associations as of November 7, 2025.
 
 > **Trap:** Updating a Secrets Manager version does not refresh an environment variable already injected into a running ECS container.

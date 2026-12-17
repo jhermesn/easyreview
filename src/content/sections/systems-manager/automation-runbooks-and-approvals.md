@@ -86,6 +86,60 @@ facts:
   - id: status-events
     text: Automation execution status changes are sent to EventBridge, so a rule on Failed or TimedOut can notify an SNS topic.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/monitoring-eventbridge-events.html
+  - id: automation-reset-access
+    text: "AWSSupport-ResetAccess stops an inaccessible EC2 instance and attaches its root volume to a temporary SSM-enabled helper to restore access; for Linux it injects a new SSH key and stores the private key encrypted in Parameter Store."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-ec2reset.html#automation-ec2reset-how
+  - id: automation-troubleshoot-ssh
+    text: "The AWSSupport-TroubleshootSSH runbook uses EC2Rescue for Linux to check or repair common SSH connectivity problems; offline repair requires explicit permission and can stop and start the instance."
+    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshootssh.html
+  - id: windows-run-command-password
+    text: "On a Windows EC2 instance managed by Systems Manager, the EC2Rescue Run Command document's ResetAccess action resets the local Administrator password on that instance and saves the random new password in Parameter Store under /EC2Rescue/Password/<instance ID>."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2rw-ssm.html#ec2rw-ssm
+  - id: remove-exposed-ssh-key
+    text: "To revoke access through a Linux EC2 SSH key, delete its public-key entry from the instance authorized_keys file."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/replacing-key-pair.html
+  - id: custom-schema
+    text: Automation documents use schemaVersion 0.3, with parameters for inputs and mainSteps for actions.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-schemas-features.html#automation-doc-syntax-examples
+  - id: custom-format
+    text: Custom Automation runbooks can be authored as JSON or YAML.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html
+  - id: custom-outputs
+    text: A runbook step can expose named outputs for later steps to consume as inputs.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html
+  - id: custom-api-action
+    text: aws:executeAwsApi invokes most AWS API operations, but excludes operations with streaming inputs or outputs.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-action-executeAwsApi.html
+  - id: custom-script-action
+    text: aws:executeScript can contain Python or PowerShell code inside a runbook.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html
+  - id: custom-branch-action
+    text: aws:branch selects the next runbook step by testing parameter values or earlier step outputs.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-action-branch.html
+  - id: custom-console-start
+    text: The Systems Manager Automation console starts a selected runbook with supplied input parameters.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/running-simple-automations.html#simple-console
+  - id: custom-cli-start
+    text: The CLI start-automation-execution command starts a runbook with its parameters.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/running-simple-automations.html#simple-cli
+  - id: custom-sdk-start
+    text: SDK callers start runbooks with the StartAutomationExecution API.
+    source: https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_StartAutomationExecution.html
+  - id: custom-event-start
+    text: EventBridge can start Automation by targeting a runbook when a rule matches an event.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/running-automations-event-bridge.html
+  - id: custom-assume-role
+    text: A custom runbook's assumeRole field selects its execution role and can reference an input parameter.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-schemas-features.html#automation-doc-syntax-examples
+  - id: automation-shared-document
+    text: "A Systems Manager document can be shared with other AWS accounts, within the Region where it lives."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-ssm-sharing.html
+  - id: automation-quotas
+    text: "Systems Manager Automation has quotas for concurrent executions and execution duration."
+    source: https://docs.aws.amazon.com/general/latest/gr/ssm.html#automation
+  - id: ec2rescue-log-collection
+    text: "EC2Rescue for Windows Server can collect operating system logs for troubleshooting."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Windows-Server-EC2Rescue.html
 diagrams:
   - id: ssm-approval-flow
     title: An approval step gates later runbook actions
@@ -245,6 +299,42 @@ cards:
     q: An operations team needs scripts on instances to run in a fixed order, stop on failure, and alert by email if a run fails, without custom code. What fits?
     a: A Systems Manager Automation runbook with aws:runCommand steps, plus an EventBridge rule on Failed executions that notifies SNS.
     facts: [run-command-step, status-events]
+  - id: systems-manager-133
+    q: "A Linux EC2 instance has an unusable SSH key and cannot receive commands through SSM Agent. Which AWS Systems Manager runbook can recover access?"
+    a: "Use `AWSSupport-ResetAccess`. It stops the instance and repairs the root volume through a temporary managed helper, then stores the new Linux private key encrypted in Parameter Store."
+    facts: [automation-reset-access]
+  - id: systems-manager-134
+    q: "A Linux Amazon EC2 instance has SSH connectivity problems. Which AWS Systems Manager runbook can check or repair them, and what must be considered before offline repair?"
+    a: "Use `AWSSupport-TroubleshootSSH`. It runs EC2Rescue for Linux; offline repair must be explicitly allowed and can stop and start the instance."
+    facts: [automation-troubleshoot-ssh]
+  - id: systems-manager-137
+    q: "A Windows EC2 instance is managed by Systems Manager and its local Administrator password is lost. How can an administrator reset it on the instance through Run Command, and where is the new password?"
+    a: "Run the EC2Rescue Run Command document with the ResetAccess action. The new random password is stored in Parameter Store under /EC2Rescue/Password/<instance ID>."
+    facts: [windows-run-command-password]
+  - id: systems-manager-138
+    q: "A Linux EC2 SSH key is exposed. After Systems Manager AWSSupport-ResetAccess generates a replacement key, what must responders do to revoke the old key?"
+    a: "Delete the old public key from authorized_keys on the instance. Generating a replacement key does not by itself establish that the old key has been removed."
+    facts: [automation-reset-access, remove-exposed-ssh-key]
+  - id: systems-manager-139
+    q: A custom Systems Manager Automation needs an AWS API call, embedded Python, and a conditional next step. Which actions fit?
+    a: Use aws:executeAwsApi, aws:executeScript, and aws:branch, respectively. Pass named outputs between steps.
+    facts: [custom-api-action, custom-script-action, custom-branch-action, custom-outputs]
+  - id: systems-manager-140
+    q: How should a custom Systems Manager Automation declare inputs, actions, and an AutomationAssumeRole parameter?
+    a: Use schemaVersion 0.3, parameters, and mainSteps. Reference AutomationAssumeRole from the top-level assumeRole field.
+    facts: [custom-schema, custom-assume-role]
+  - id: systems-manager-141
+    q: A Systems Manager Automation must run after an AWS event or from application code. How can each caller start it?
+    a: Target the runbook with an EventBridge rule; application code calls StartAutomationExecution. Operators can also use the console or CLI.
+    facts: [custom-event-start, custom-sdk-start, custom-console-start, custom-cli-start]
+  - id: systems-manager-146
+    q: "Can an AWS Systems Manager document be shared with another AWS account?"
+    a: "Yes. Share it with accounts in the same Region, for example using AWS Resource Access Manager."
+    facts: [automation-shared-document]
+  - id: systems-manager-147
+    q: "What should operators check when many AWS Systems Manager Automation executions run together or for a long time?"
+    a: "Check the Automation concurrency and execution duration quotas."
+    facts: [automation-quotas]
 ---
 Systems Manager Automation runs a runbook, an ordered set of maintenance or deployment actions. It can coordinate AWS resource operations and pause for a person to approve a step.
 
@@ -254,9 +344,19 @@ Systems Manager Automation runs a runbook, an ordered set of maintenance or depl
 2. Add `aws:approve` before the action that needs approval. Specify approvers and the required approval count. If sending SNS notifications, use a topic whose name starts with `Automation`. Approve or reject in the console or with `SendAutomationSignal`.
 3. Use a runbook suited to the task. `AWS-UpdateLinuxAmi` produces a patched Amazon Machine Image (AMI), the template used to launch an instance. `IncludePackages` and `ExcludePackages` control package selection; `PreUpdateScript` and `PostUpdateScript` add scripts around the update. A golden AMI is the organization's maintained base image. The AWS tutorial invokes Lambda afterward to publish the new image ID in Parameter Store.
 4. For an unreachable instance, `AWSSupport-ExecuteEC2Rescue` stops and backs it up, attaches its root volume, the disk used to boot the operating system, to a temporary managed helper, attempts repairs, then restores the volume and restarts the original instance.
+5. For Linux SSH connectivity problems, `AWSSupport-TroubleshootSSH` uses EC2Rescue to check or repair common causes. Allow offline remediation explicitly when needed; it can stop and start the instance.
+
+For lost Windows administrator access or Linux SSH keys, `AWSSupport-ResetAccess` also works through a temporary managed helper and stops the original instance. Linux recovery injects a new SSH key and stores its private key encrypted in Parameter Store; the repair command runs on the helper.
 
 ### Exam cues
 
+- If the question says reuse a Systems Manager document across accounts, think document sharing, because accounts in the same Region can receive it.
+- If the question says diagnose a Windows EC2 instance using collected logs, think EC2Rescue for Windows Server, because it collects logs for troubleshooting.
+- If the question says many or long-running Automation executions, think service quotas, because both concurrency and duration are limited.
+- If the question says author a custom Systems Manager workflow, think JSON or YAML with schema `0.3`, `parameters`, and `mainSteps`, because Automation has its own document schema. Bind `AutomationAssumeRole` through `assumeRole` for role-based execution.
+- If the question says combine API calls, embedded code, node commands, and conditions, think `aws:executeAwsApi`, `aws:executeScript`, `aws:runCommand`, and `aws:branch`, because each action handles a different step. Named outputs carry results forward.
+- If the question says start a runbook after an event, think an EventBridge target, because a matching rule can initiate Automation. Manual callers use the console or CLI; SDK callers use `StartAutomationExecution`.
+- If the question says diagnose or repair Linux SSH access through a runbook, think `AWSSupport-TroubleshootSSH`, because it runs EC2Rescue for Linux.
 - If the question says change an EC2 instance type with a reusable workflow, think `AWS-ResizeInstance`, because the runbook performs that change.
 - If the question says publish the new golden AMI ID, think Automation followed by a Parameter Store update, because the AWS tutorial connects those steps with Lambda.
 - If the question says Windows boot or firewall settings prevent access, think EC2Rescue, because it can inspect boot and connectivity issues through a helper.

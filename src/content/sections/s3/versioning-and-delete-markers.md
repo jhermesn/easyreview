@@ -60,6 +60,33 @@ facts:
     text: The current version is returned by default; a previous version becomes noncurrent when a newer
       version becomes current.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html#versioning-workflows
+  - id: strong-consistency
+    text: "S3 provides strong read-after-write consistency for object writes and deletes."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel
+  - id: object-lock-versioning
+    text: S3 Object Lock requires versioning and protects individual object versions.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+  - id: object-lock-default-duration
+    text: An S3 bucket default retention period is expressed in days or years.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html#object-lock-retention-periods
+  - id: object-lock-retain-date
+    text: Fixed retention for an individual S3 object version can specify a retain-until date.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html#object-lock-retention-periods
+  - id: object-lock-new-versions
+    text: An S3 Object Lock retention period or legal hold does not prevent new versions or delete markers for the same key.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+  - id: object-lock-compliance
+    text: S3 Object Lock compliance mode prevents all users, including root, from deleting a protected version during its retention period.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html#object-lock-retention-modes
+  - id: object-lock-governance
+    text: S3 Object Lock governance mode can be bypassed with the bypass permission and request header.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html#object-lock-retention-modes
+  - id: object-lock-legal-hold
+    text: An S3 Object Lock legal hold remains in place until it is removed.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html#object-lock-legal-holds
+  - id: expected-bucket-owner
+    text: An S3 request can specify the expected bucket owner account ID and fails if it does not match.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-owner-condition.html
 diagrams:
   - id: s3-delete-marker-recovery
     title: Recovering from an ordinary versioned delete
@@ -101,6 +128,22 @@ diagrams:
       - A DELETE without a version ID adds a delete marker and hides the saved object.
       - Deleting the current marker by its version ID exposes the preceding version.
 cards:
+  - id: s3-298
+    q: An Amazon S3 object was deleted without a version ID in a versioning-enabled bucket. How should an operator
+      expose the preceding version?
+    a: Permanently delete the current delete marker by its version ID. This exposes the preceding object version.
+    facts:
+    - delete-marker
+    - recover-marker
+  - id: s3-293
+    q: Can an Amazon S3 Object Lock protected version prevent a new version or delete marker for the same key?
+    a: No. Object Lock protects the selected version; new versions and delete markers can still be created.
+    trap: true
+    facts: [object-lock-versioning, object-lock-new-versions]
+  - id: s3-294
+    q: How do S3 Object Lock compliance retention, governance retention and legal holds differ?
+    a: Compliance blocks deletion even by root. Governance permits authorized bypass. A legal hold lasts until removed.
+    facts: [object-lock-compliance, object-lock-governance, object-lock-legal-hold]
   - id: s3-004
     q: What happens when an S3 object is deleted without a version ID in a versioning-enabled bucket?
     a: S3 adds a delete marker. Earlier versions remain; deleting the current marker by its version ID
@@ -144,6 +187,10 @@ cards:
       - mfa-root-interface
       - mfa-actions
       - mfa-lifecycle
+  - id: s3-291
+    q: "What consistency does S3 provide after a successful object write or delete?"
+    a: "Strong read-after-write consistency."
+    facts: [strong-consistency]
 ---
 S3 Versioning keeps earlier copies when an object is overwritten or deleted. An object key is its name within a bucket; a version ID selects one saved copy of that name.
 
@@ -156,11 +203,24 @@ S3 Versioning keeps earlier copies when an object is overwritten or deleted. An 
 
 ### Exam cues
 
+- If the question says check the destination S3 bucket owner, think the expected bucket owner parameter, because S3 rejects an account mismatch.
+
+- If the question says protect S3 object versions from deletion, think Object Lock, because it protects versions in a versioning-enabled bucket.
+- If the question says an Object Lock bucket accepts a delete marker, think version protection, because a marker does not delete the protected version.
+- If the question says prevent even root from deleting a retained version, think compliance mode, because governance mode permits authorized bypass.
+- If the question says retention must last until explicitly lifted, think legal hold, because it has no automatic expiry.
+
+- If the question says read an S3 object after a successful write or delete, think strong consistency, because later reads reflect that operation.
+
+- If the question says verify the bucket account before a request, think expected bucket owner, because S3 rejects a mismatch.
+
 - If the question says an overwritten S3 file must be recovered, think versioning and retrieval of the earlier version, because each write retains a separate copy.
 - If the question says an S3 object vanished after an ordinary delete, think delete-marker removal, because the earlier versions remain.
 - If the question says permanent version deletion must require MFA, think root-enabled MFA delete, because this protection covers version deletion and versioning-state changes.
 
 ### Remember
+
+- A bucket default retention uses days or years. Fixed retention on a version can use a retain-until date.
 
 - Versioning starts disabled; after enabling it, you can only enable or suspend it.
 - Suspension preserves existing versions but new writes can overwrite the `null` version.

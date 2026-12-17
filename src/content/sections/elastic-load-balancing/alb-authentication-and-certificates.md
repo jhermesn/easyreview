@@ -21,7 +21,23 @@ facts:
   - id: acm-domain-validation
     text: ACM requires validation of all domain names when requesting the replacement certificate.
     source: https://docs.aws.amazon.com/acm/latest/userguide/acm-bestpractices.html
+  - id: alb-listener-protocols
+    text: Application Load Balancer listeners support HTTP and HTTPS.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html#listener-configuration
+  - id: alb-listener-termination
+    text: An Application Load Balancer HTTPS listener decrypts the client connection at the load balancer.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html#listener-configuration
+  - id: listener-tls-policy
+    text: "An Application Load Balancer HTTPS security policy determines which TLS protocol versions and cipher suites the listener accepts."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html#tls-security-policies
+  - id: tls-client-compatibility
+    text: "Application Load Balancer security policies can restrict TLS versions for compliance or allow deprecated ciphers needed by legacy clients."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html#tls-security-policies
 cards:
+  - id: elastic-load-balancing-088
+    q: Where does an Application Load Balancer HTTPS listener decrypt client traffic?
+    a: At the load balancer.
+    facts: [alb-listener-termination]
   - id: elastic-load-balancing-060
     q: "An Application Load Balancer must authenticate users before forwarding requests to an application. What can the team configure?"
     a: "Configure authentication on an HTTPS listener using an OIDC identity provider or an Amazon Cognito user pool."
@@ -39,6 +55,14 @@ cards:
     q: An Application Load Balancer uses an ACM certificate and a team needs another domain on that certificate. What must the team do?
     a: Request a new ACM certificate with the revised domain list and validate each domain.
     facts: [acm-new-domains, acm-domain-validation]
+  - id: elastic-load-balancing-089
+    q: "An Application Load Balancer must reject TLS versions and ciphers prohibited by a security standard. What listener setting controls this?"
+    a: "Select an HTTPS listener security policy whose protocols and cipher suites meet the standard."
+    facts: [listener-tls-policy]
+  - id: elastic-load-balancing-090
+    q: "An Application Load Balancer must meet a TLS compliance requirement while serving older clients. What should the team check before changing the policy?"
+    a: "Check that the policy meets the required protocol restrictions and supports the ciphers those clients need."
+    facts: [tls-client-compatibility]
 ---
 An Application Load Balancer can do two jobs that apps often repeat: signing users in, and serving the right TLS certificate for each domain.
 
@@ -47,15 +71,20 @@ An Application Load Balancer can do two jobs that apps often repeat: signing use
 1. Add an `authenticate-cognito` or `authenticate-oidc` action before the `forward` action in an HTTPS listener rule.
 2. Unauthenticated users are redirected to the identity provider; after sign-in, the ALB sets a secure session cookie.
 3. For several domains, add their certificates to the HTTPS listener's certificate list; the client's SNI hostname selects the certificate.
+4. Select a security policy for the listener's TLS protocol versions and cipher suites, the cryptographic algorithms used by the connection. Check both compliance requirements and the capabilities of clients that must connect.
 
 ### Exam cues
 
+- If the question says require specific TLS versions and ciphers, think an HTTPS listener security policy, because it determines what clients can negotiate.
+- If the question says a stricter TLS policy breaks older clients, think protocol and cipher compatibility, because the selected policy must also support those clients.
+- If the question says an ALB must decrypt client HTTPS traffic, think an HTTPS listener, because it terminates the client connection.
 - If the question says add a domain to an ACM certificate, think request and validate a new certificate, because existing certificates cannot change their domain names.
 - If the question says sign users in at the load balancer, social or corporate identities, no app changes, think ALB authentication with Cognito or OIDC.
 - If the question says several HTTPS domains on one load balancer, think the certificate list with SNI.
 
 ### Remember
 
+- ALB listeners support HTTP and HTTPS.
 - Authentication actions need an HTTPS listener.
 - Cognito user pools bring social and SAML identities; OIDC IdPs connect directly.
 - SNI lets one listener serve many certificates.

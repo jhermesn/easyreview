@@ -159,15 +159,20 @@ cards:
     facts:
       - partial-batch
   - id: eventbridge-047
-    q: An EventBridge Pipe encounters internal errors while reading a Kinesis stream. Do those retries count against the pipe's maximum retry attempts?
-    a: No. Internal retries do not count against that limit and continue until the source record expires.
+    q: An EventBridge Pipe reads from an SQS queue. How can failed messages be retained for investigation after retries?
+    a: Configure the source queue redrive policy and dead-letter queue. The pipe uses that queue policy for failed messages.
     facts:
-      - internal-retry
+      - sqs-retries
+      - sqs-dlq
   - id: eventbridge-048
     q: An EventBridge Pipe cannot read an SQS source encrypted with a customer managed KMS key. What encryption permissions should be checked?
     a: Allow kms:Decrypt for the pipe execution role in both the role permissions and the key policy.
     facts:
       - source-key-permission
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [eventbridge-047]
 ---
 EventBridge Pipes connects one source to one target and prepares selected events between them. Filtering selects messages; enrichment adds or changes their data before delivery. It is a point-to-point connection, meaning one input source and one output target.
 

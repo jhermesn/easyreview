@@ -98,10 +98,6 @@ facts:
       different sequence numbers; an application-level key can identify duplicates.
     source: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html#kinesis-record-processor-duplicates-producer
 cards:
-  - id: kinesis-data-streams-002
-    q: Can a Kinesis Data Streams producer override the default partition key mapping to a shard?
-    a: Yes. The default MD5 partition key mapping can be explicitly overridden.
-    facts: [shard-hash]
   - id: kinesis-data-streams-001
     q: What sustained write and shared-read capacity does one Kinesis Data Streams shard provide?
     a: "Writes: 1 MB/s or 1000 records/s. Shared reads: 2 MB/s with up to 5 GetRecords calls/s.
@@ -174,7 +170,7 @@ cards:
 revised:
   - date: 2026-11-23
     note: The partition key card now tests whether the default shard mapping can be overridden.
-    cards: [kinesis-data-streams-002]
+    cards: []
   - date: 2026-11-23
     note: Two cards now cover encryption at rest and TLS for Kinesis API connections.
     cards: [kinesis-data-streams-023, kinesis-data-streams-025]
@@ -244,7 +240,7 @@ Kinesis Data Streams shard capacity builds on real-time streams. A shard is an o
 
 - If the question says adjust provisioned stream capacity, think UpdateShardCount or shard splits and merges, because the shard count controls capacity.
 - If the question says a producer retries after a timeout, think duplicate records and an application key, because the first write may have succeeded with a different sequence number.
-- If the question says strict order for one partition key, think PutRecord with SequenceNumberForOrdering, because it orders writes for that key.
+- If the question says maintain increasing sequence numbers from one client for the same partition key, think `PutRecord` with `SequenceNumberForOrdering` set to the previous sequence number, because that supports ordering for those writes.
 - If the question says most shards are idle but writes throttle, think hot partition key, because the same key maps to one shard.
 - If the question says unpredictable traffic with no shard management, think On-demand Standard, because it automatically manages capacity.
 - If the question says server log lines must reach a stream without changing the application, think Kinesis Agent, because it watches log files and sends new lines to the stream.

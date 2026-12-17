@@ -20,6 +20,7 @@
                 "organizations/basics",
                 "organizations/resource-control-policies",
                 "iam/cross-account-roles-and-resource-policies",
+                "iam/design-details-3",
                 "resource-access-manager/resource-sharing-and-invitations",
                 "resource-access-manager/basics",
                 "multi-account-strategy/account-boundaries-and-shared-services",
@@ -34,9 +35,13 @@
                 "iam/saml-and-oidc-federation",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-3",
+                "iam/design-details-2",
                 "iam/roles-basics",
+                "iam/more-essentials-2",
                 "directory-service/managed-ad-ad-connector-and-simple-ad",
-                "reference-architectures/secure-multi-account-access"
+                "reference-architectures/secure-multi-account-access",
+                "iam/roles-anywhere"
               ]
             },
             {
@@ -55,8 +60,12 @@
               "text": "AWS security best practices (for example, the principle of least privilege)",
               "sections": [
                 "iam/users-groups-and-policies",
+                "iam/design-details",
+                "iam/more-essentials-2",
                 "iam/more-essentials",
                 "iam/policy-evaluation",
+                "iam/design-details-3",
+                "iam/design-details-2",
                 "iam/access-analyzer",
                 "iam/root-user"
               ]
@@ -75,7 +84,8 @@
               "text": "Applying AWS security best practices to IAM users and root users (for example, multi-factor authentication [MFA])",
               "sections": [
                 "iam/root-user",
-                "iam/credentials-and-mfa"
+                "iam/credentials-and-mfa",
+                "iam/design-details"
               ]
             },
             {
@@ -84,12 +94,17 @@
               "text": "Designing a flexible authorization model that includes IAM users, groups, roles, and policies",
               "sections": [
                 "iam/users-groups-and-policies",
+                "iam/design-details",
                 "iam/more-essentials",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-3",
                 "iam/roles-basics",
+                "iam/more-essentials-2",
                 "iam/rbac-and-abac",
+                "iam/design-details-2",
                 "iam/permissions-boundaries-and-session-policies",
-                "lambda/execution-roles-and-resource-policies"
+                "lambda/execution-roles-and-resource-policies",
+                "lambda/design-details"
               ]
             },
             {
@@ -98,7 +113,9 @@
               "text": "Designing a role-based access control strategy (for example, AWS STS, role switching, cross-account access)",
               "sections": [
                 "iam/cross-account-roles-and-resource-policies",
+                "iam/design-details-3",
                 "iam/rbac-and-abac",
+                "iam/design-details-2",
                 "iam/external-id-and-mfa-conditions",
                 "reference-architectures/secure-multi-account-access",
                 "ecs/task-and-execution-roles"
@@ -126,10 +143,13 @@
               "text": "Determining the appropriate use of resource policies for AWS services",
               "sections": [
                 "iam/cross-account-roles-and-resource-policies",
+                "iam/design-details-3",
                 "kms/key-policies-and-grants",
+                "kms/design-details",
                 "s3/public-access-and-object-ownership",
                 "s3/design-details",
                 "lambda/execution-roles-and-resource-policies",
+                "lambda/design-details",
                 "reference-architectures/secure-multi-account-access"
               ]
             },
@@ -140,6 +160,7 @@
               "sections": [
                 "directory-service/managed-ad-ad-connector-and-simple-ad",
                 "iam/saml-and-oidc-federation",
+                "iam/design-details-2",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "reference-architectures/secure-multi-account-access"
               ]
@@ -158,7 +179,10 @@
                 "secrets-manager/managed-and-lambda-rotation",
                 "systems-manager/parameter-store-tiers-and-policies",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-3",
+                "iam/design-details-2",
                 "iam/roles-basics",
+                "iam/more-essentials-2",
                 "secrets-manager/secret-versions-and-runtime-access",
                 "systems-manager/securestring-encryption"
               ]
@@ -180,9 +204,12 @@
               "text": "Control ports, protocols, and network traffic on AWS",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "network-firewall/firewall-endpoints-and-routing",
                 "vpc/flow-logs",
+                "vpc/design-details",
                 "vpc/security-basics",
+                "vpc/more-essentials",
                 "route53/resolver-dns-firewall",
                 "network-firewall/stateful-domain-and-suricata-rules"
               ]
@@ -211,6 +238,7 @@
                 "guardduty/data-sources-and-threat-findings",
                 "guardduty/basics",
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
                 "inspector/ec2-ecr-and-lambda-scanning",
                 "detective/finding-investigation",
                 "security-hub/findings-standards-and-config-dependency"
@@ -233,8 +261,11 @@
               "text": "Designing VPC architectures with security components (for example, security groups, route tables, network ACLs, NAT gateways)",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "vpc/security-basics",
+                "vpc/more-essentials",
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "vpc/subnets-and-gateways",
                 "vpc/ip-addressing-and-nat-instances",
                 "reference-architectures/three-tier-web-application",
@@ -248,7 +279,10 @@
               "sections": [
                 "vpc/subnets-and-gateways",
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
+                "vpc/design-details",
                 "vpc/security-basics",
+                "vpc/more-essentials",
                 "multi-account-strategy/account-boundaries-and-shared-services",
                 "systems-manager/session-manager",
                 "reference-architectures/three-tier-web-application"
@@ -263,6 +297,7 @@
                 "shield/basics",
                 "waf/managed-and-rate-based-rules",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/design-details",
                 "waf/basics",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "elastic-load-balancing/alb-authentication-and-certificates",
@@ -298,14 +333,18 @@
                 "s3/public-access-and-object-ownership",
                 "s3/design-details",
                 "iam/policy-evaluation",
+                "iam/design-details-3",
+                "iam/design-details-2",
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
                 "cloudtrail/trails-and-event-selectors",
                 "cloudfront/origin-access-control",
                 "cloudfront/basics",
                 "cloudfront/design-details",
                 "s3/inventory-and-access-logging",
                 "cloudtrail/event-history-and-event-types",
-                "cloudtrail/log-delivery-and-encryption"
+                "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/design-details"
               ]
             },
             {
@@ -316,6 +355,7 @@
                 "backup/plans-vaults-and-recovery-points",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "dynamodb/design-details",
                 "s3/versioning-and-delete-markers",
@@ -332,6 +372,7 @@
                 "s3/design-details",
                 "s3/lifecycle-and-retention",
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
                 "cloudwatch/log-groups-and-retention"
               ]
             },
@@ -342,6 +383,7 @@
               "sections": [
                 "kms/key-policies-and-grants",
                 "kms/key-rotation",
+                "kms/design-details",
                 "kms/multi-region-keys",
                 "cloudhsm/dedicated-hsm-workloads",
                 "kms/custom-key-stores"
@@ -360,7 +402,9 @@
                 "backup/vault-lock-and-air-gapped-vaults",
                 "control-tower/basics",
                 "cloudtrail/log-integrity-and-protection",
-                "config/managed-custom-and-proactive-rules"
+                "cloudtrail/design-details",
+                "config/managed-custom-and-proactive-rules",
+                "config/conformance-packs"
               ]
             },
             {
@@ -371,11 +415,16 @@
                 "kms/encryption-at-rest-and-in-transit",
                 "kms/more-essentials",
                 "kms/envelope-encryption-and-context",
+                "kms/design-details",
                 "s3/encryption-and-bucket-keys",
+                "s3/design-details-3",
                 "ebs/encryption-and-regional-copies",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-4",
                 "rds/design-details",
-                "reference-architectures/three-tier-web-application"
+                "rds/design-details-3",
+                "reference-architectures/three-tier-web-application",
+                "dynamodb/encryption-and-private-access"
               ]
             },
             {
@@ -387,7 +436,9 @@
                 "cloudfront/tls-and-field-level-encryption",
                 "elastic-load-balancing/alb-authentication-and-certificates",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-4",
                 "rds/design-details",
+                "rds/design-details-3",
                 "reference-architectures/three-tier-web-application"
               ]
             },
@@ -396,7 +447,8 @@
               "kind": "skill",
               "text": "Implementing access policies for encryption keys",
               "sections": [
-                "kms/key-policies-and-grants"
+                "kms/key-policies-and-grants",
+                "kms/design-details"
               ]
             },
             {
@@ -409,6 +461,7 @@
                 "backup/cross-account-copies",
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "efs/replication-and-failover",
                 "reference-architectures/multi-region-warm-standby"
               ]
@@ -431,6 +484,7 @@
               "text": "Rotating encryption keys and renewing certificates",
               "sections": [
                 "kms/key-rotation",
+                "kms/design-details",
                 "acm/renewal-imports-and-exports",
                 "secrets-manager/managed-and-lambda-rotation"
               ]
@@ -507,6 +561,7 @@
                 "s3/event-notifications",
                 "sns/topics-subscriptions-and-fan-out",
                 "lambda/queue-and-stream-event-sources",
+                "lambda/design-details-3",
                 "event-processing-patterns/durable-fan-out",
                 "eventbridge/scheduler",
                 "reference-architectures/serverless-event-driven-application"
@@ -592,8 +647,11 @@
               "text": "Serverless technologies and patterns (for example, AWS Fargate, AWS Lambda)",
               "sections": [
                 "lambda/invocation-and-retries",
+                "lambda/design-details-2",
+                "lambda/design-details",
                 "lambda/basics",
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "step-functions/standard-and-express",
@@ -607,6 +665,8 @@
               "text": "Storage types with associated characteristics (for example, object, file, block)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -636,6 +696,7 @@
               "sections": [
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
                 "aurora/design-details"
@@ -713,6 +774,8 @@
               "text": "Determining when to use serverless technologies and patterns",
               "sections": [
                 "lambda/invocation-and-retries",
+                "lambda/design-details-2",
+                "lambda/design-details",
                 "lambda/basics",
                 "fargate/compute-and-isolation",
                 "fargate/basics",
@@ -730,12 +793,16 @@
               "text": "Recommending appropriate compute, storage, networking, and database technologies based on requirements",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-3",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "elastic-load-balancing/load-balancer-types",
                 "elastic-load-balancing/basics",
                 "rds/managed-vs-self-managed-databases",
                 "rds/design-details",
+                "rds/design-details-3",
                 "rds/more-essentials",
                 "dynamodb/capacity-scaling-and-throttling",
                 "dynamodb/design-details"
@@ -801,6 +868,7 @@
               "text": "Basic networking concepts (for example, route tables)",
               "sections": [
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "vpc/subnets-and-gateways",
                 "vpc/ip-addressing-and-nat-instances"
               ]
@@ -838,8 +906,7 @@
                 "aurora/global-database-switchover-and-failover",
                 "cloudfront/origin-failover",
                 "reference-architectures/multi-region-warm-standby",
-                "dynamodb/global-tables",
-                "route53/alarm-based-health-checks"
+                "dynamodb/global-tables"
               ]
             },
             {
@@ -859,6 +926,7 @@
                 "elastic-load-balancing/load-balancer-types",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-3",
                 "elastic-load-balancing/draining-slow-start-and-stickiness"
               ]
             },
@@ -868,7 +936,8 @@
               "text": "Proxy concepts (for example, Amazon RDS Proxy)",
               "sections": [
                 "rds/proxy-connection-pooling",
-                "rds/design-details"
+                "rds/design-details",
+                "rds/design-details-3"
               ]
             },
             {
@@ -878,7 +947,8 @@
               "sections": [
                 "service-quotas/quotas-and-increases",
                 "api-gateway/endpoint-types-and-throttling",
-                "lambda/concurrency-controls"
+                "lambda/concurrency-controls",
+                "lambda/design-details-3"
               ]
             },
             {
@@ -887,6 +957,8 @@
               "text": "Storage options and characteristics (for example, durability, replication)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/snapshots-and-cross-az-recovery",
@@ -918,7 +990,8 @@
                 "cloudformation/bootstrap-helpers-and-signals",
                 "systems-manager/maintenance-windows",
                 "systems-manager/run-command-and-remote-scripts",
-                "systems-manager/basics"
+                "systems-manager/basics",
+                "cloudformation/stacksets-basics"
               ]
             },
             {
@@ -929,6 +1002,8 @@
                 "elastic-load-balancing/cross-zone-balancing",
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "ec2-auto-scaling/basics",
+                "ec2-auto-scaling/design-details",
+                "ec2-auto-scaling/design-details-2",
                 "rds/multi-az-and-failover-tests",
                 "aurora/global-database-switchover-and-failover",
                 "route53/dns-failover-and-testing",
@@ -947,9 +1022,9 @@
                 "health/account-events-and-affected-resources",
                 "health/basics",
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/metric-filters-and-patterns",
                 "cloudwatch/logs-insights",
-                "route53/alarm-based-health-checks",
                 "elastic-load-balancing/error-metrics-and-access-logs",
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/basics",
@@ -964,10 +1039,12 @@
                 "scalable-architectures/scaling-state-and-coupling",
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "rds/multi-az-and-failover-tests",
-                "well-architected/framework-pillars",
+                "well-architected/more-essentials-2",
                 "ec2/ip-addresses-and-network-interfaces",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
                 "ec2-auto-scaling/basics",
+                "ec2-auto-scaling/design-details",
+                "ec2-auto-scaling/design-details-2",
                 "reference-architectures/three-tier-web-application",
                 "availability-targets/static-stability-basics"
               ]
@@ -978,6 +1055,8 @@
               "text": "Implementing strategies to ensure the durability and availability of data (for example, backups)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
+                "s3/design-details-2",
                 "s3/versioning-and-delete-markers",
                 "backup/plans-vaults-and-recovery-points",
                 "ebs/snapshots-and-cross-az-recovery",
@@ -1003,6 +1082,8 @@
                 "ec2/automatic-instance-recovery",
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "ec2-auto-scaling/basics",
+                "ec2-auto-scaling/design-details",
+                "ec2-auto-scaling/design-details-2",
                 "route53/dns-failover-and-testing",
                 "elastic-disaster-recovery/replication-and-staging",
                 "sqs/standard-and-fifo-queues",
@@ -1056,6 +1137,8 @@
               "text": "Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -1070,6 +1153,8 @@
               "text": "Storage types with associated characteristics (for example, object, file, block)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -1101,6 +1186,8 @@
               "text": "Determining storage services that can scale to accommodate future needs",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "fsx-for-netapp-ontap/multiprotocol-storage-and-availability"
@@ -1122,8 +1209,11 @@
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "ec2/instance-types",
+                "ec2/design-details-3",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "elastic-beanstalk/applications-environments-and-roles",
                 "elastic-beanstalk/basics",
                 "reference-architectures/cost-optimized-batch-processing",
@@ -1166,7 +1256,9 @@
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "ec2-auto-scaling/lifecycle-hooks",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
-                "ec2-auto-scaling/basics"
+                "ec2-auto-scaling/basics",
+                "ec2-auto-scaling/design-details",
+                "ec2-auto-scaling/design-details-2"
               ]
             },
             {
@@ -1175,11 +1267,14 @@
               "text": "Serverless technologies and patterns (for example, AWS Lambda, Fargate)",
               "sections": [
                 "lambda/invocation-and-retries",
+                "lambda/design-details-2",
+                "lambda/design-details",
                 "lambda/basics",
                 "lambda/vpc-connectivity",
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "lambda/queue-and-stream-event-sources",
+                "lambda/design-details-3",
                 "lambda/memory-timeout-and-snapstart"
               ]
             },
@@ -1219,6 +1314,7 @@
                 "cloudwatch/alarm-evaluation-and-missing-data",
                 "ecs/service-auto-scaling",
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/basics",
                 "reference-architectures/container-microservices"
@@ -1230,6 +1326,8 @@
               "text": "Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-3",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "ec2/placement-groups-and-efa",
                 "ec2/accelerated-computing-for-ai",
@@ -1244,8 +1342,11 @@
               "text": "Selecting the appropriate resource type and size (for example, the amount of Lambda memory) to meet business requirements",
               "sections": [
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "compute-optimizer/resource-rightsizing",
                 "ec2/instance-types",
+                "ec2/design-details-3",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "lambda/memory-timeout-and-snapstart"
               ]
@@ -1286,6 +1387,7 @@
               "sections": [
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "dynamodb/capacity-scaling-and-throttling",
                 "dynamodb/design-details",
                 "dynamodb/dax-read-caching",
@@ -1313,7 +1415,8 @@
               "text": "Database connections and proxies",
               "sections": [
                 "rds/proxy-connection-pooling",
-                "rds/design-details"
+                "rds/design-details",
+                "rds/design-details-3"
               ]
             },
             {
@@ -1334,6 +1437,7 @@
               "sections": [
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "rds/multi-az-and-failover-tests",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
@@ -1365,6 +1469,7 @@
               "sections": [
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
                 "aurora/design-details"
@@ -1380,6 +1485,7 @@
                 "aurora/global-database-switchover-and-failover",
                 "rds/proxy-connection-pooling",
                 "rds/design-details",
+                "rds/design-details-3",
                 "dynamodb/indexes-and-read-consistency",
                 "dynamodb/global-tables",
                 "dynamodb/streams-and-consumer-limits"
@@ -1394,7 +1500,9 @@
                 "rds/more-essentials",
                 "aurora/storage-configurations-and-babelfish",
                 "rds/encryption-authentication-and-maintenance",
-                "rds/design-details"
+                "rds/design-details-4",
+                "rds/design-details",
+                "rds/design-details-3"
               ]
             },
             {
@@ -1457,6 +1565,7 @@
                 "vpc/ip-addressing-and-nat-instances",
                 "vpc/subnets-and-gateways",
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "ec2/ip-addresses-and-network-interfaces"
               ]
             },
@@ -1641,6 +1750,7 @@
                 "glue/data-integration-and-catalog",
                 "athena/partitions-and-columnar-formats",
                 "s3/encryption-and-bucket-keys",
+                "s3/design-details-3",
                 "reference-architectures/streaming-data-lake"
               ]
             },
@@ -1757,9 +1867,11 @@
               "sections": [
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/budgets",
+                "billing-and-cost-management/more-essentials-2",
                 "billing-and-cost-management/more-essentials",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "billing-and-cost-management/design-details",
                 "compute-optimizer/resource-rightsizing"
               ]
             },
@@ -1769,6 +1881,7 @@
               "text": "AWS storage services with appropriate use cases (for example, Amazon FSx, Amazon EFS, Amazon S3, Amazon EBS)",
               "sections": [
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -1790,6 +1903,7 @@
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "dynamodb/design-details",
                 "s3/versioning-and-delete-markers"
@@ -1836,6 +1950,7 @@
               "text": "Storage access patterns",
               "sections": [
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "s3/performance-and-large-uploads",
                 "ebs/multi-attach",
                 "efs/mount-targets-and-access-points"
@@ -1847,6 +1962,7 @@
               "text": "Storage tiering (for example, cold tiering for object storage)",
               "sections": [
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "s3/lifecycle-and-retention",
                 "s3/glacier-retrieval",
                 "s3/design-details",
@@ -1859,6 +1975,8 @@
               "text": "Storage types with associated characteristics (for example, object, file, block)",
               "sections": [
                 "s3/buckets-objects-and-durability",
+                "s3/more-essentials",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -1874,7 +1992,8 @@
               "text": "Designing appropriate storage strategies (for example, batch uploads to Amazon S3 compared with individual uploads)",
               "sections": [
                 "s3/performance-and-large-uploads",
-                "s3/storage-classes"
+                "s3/storage-classes",
+                "s3/design-details-2"
               ]
             },
             {
@@ -1897,7 +2016,8 @@
                 "datasync/online-data-transfer",
                 "snow-family/offline-transfer-and-edge-devices",
                 "direct-connect/connections-lags-and-gateways",
-                "billing-and-cost-management/data-transfer-costs"
+                "billing-and-cost-management/data-transfer-costs",
+                "billing-and-cost-management/design-details"
               ]
             },
             {
@@ -1920,6 +2040,7 @@
               "sections": [
                 "s3/lifecycle-and-retention",
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "reference-architectures/cost-optimized-batch-processing"
               ]
             },
@@ -1932,7 +2053,8 @@
                 "s3/glacier-retrieval",
                 "s3/design-details",
                 "storage-gateway/volume-and-tape-gateways",
-                "s3/storage-classes"
+                "s3/storage-classes",
+                "s3/design-details-2"
               ]
             },
             {
@@ -1946,7 +2068,6 @@
                 "storage-gateway/file-gateways",
                 "storage-gateway/basics",
                 "cloud-adoption/migration-services",
-                "cloud-adoption/migration-planning-tools",
                 "transfer-family/basics"
               ]
             },
@@ -1956,6 +2077,7 @@
               "text": "Selecting the appropriate storage tier",
               "sections": [
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
@@ -1980,6 +2102,7 @@
               "text": "Selecting the most cost-effective storage service for a workload",
               "sections": [
                 "s3/storage-classes",
+                "s3/design-details-2",
                 "ebs/volume-types",
                 "ebs/basics",
                 "efs/regional-and-one-zone-file-systems",
@@ -2011,9 +2134,11 @@
               "sections": [
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/budgets",
+                "billing-and-cost-management/more-essentials-2",
                 "billing-and-cost-management/more-essentials",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "billing-and-cost-management/design-details",
                 "compute-optimizer/resource-rightsizing",
                 "trusted-advisor/checks-and-event-notifications",
                 "trusted-advisor/basics"
@@ -2035,7 +2160,9 @@
               "text": "AWS purchasing options (for example, Spot Instances, Reserved Instances, Savings Plans)",
               "sections": [
                 "ec2/purchasing-options",
+                "ec2/design-details-3",
                 "ec2/reserved-instance-flexibility-and-sharing",
+                "ec2/more-essentials",
                 "ec2/design-details",
                 "ec2/fleets-and-spot-requests",
                 "license-manager/license-inventory-and-rules",
@@ -2072,6 +2199,8 @@
               "text": "Instance types, families, and sizes (for example, memory optimized, compute optimized, virtualization)",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-3",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "ec2/accelerated-computing-for-ai"
               ]
@@ -2085,6 +2214,7 @@
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "ecs/capacity-providers"
               ]
             },
@@ -2125,10 +2255,13 @@
               "text": "Determining cost-effective AWS compute services with appropriate use cases (for example, AWS Lambda, Amazon EC2, AWS Fargate)",
               "sections": [
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "ec2/purchasing-options",
                 "ec2/instance-types",
+                "ec2/design-details-3",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "reference-architectures/cost-optimized-batch-processing"
               ]
@@ -2141,6 +2274,7 @@
                 "availability-targets/service-slas-and-workload-targets",
                 "availability-targets/downtime-budgets-and-nines",
                 "ec2/purchasing-options",
+                "ec2/design-details-3",
                 "ec2/design-details"
               ]
             },
@@ -2150,6 +2284,8 @@
               "text": "Selecting the appropriate instance family for a workload",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-3",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "ec2/accelerated-computing-for-ai"
               ]
@@ -2160,6 +2296,8 @@
               "text": "Selecting the appropriate instance size for a workload",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-3",
+                "ec2/design-details-2",
                 "ec2/design-details",
                 "compute-optimizer/resource-rightsizing",
                 "scalable-architectures/scaling-state-and-coupling"
@@ -2188,9 +2326,11 @@
               "sections": [
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/budgets",
+                "billing-and-cost-management/more-essentials-2",
                 "billing-and-cost-management/more-essentials",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "billing-and-cost-management/design-details",
                 "compute-optimizer/resource-rightsizing"
               ]
             },
@@ -2216,6 +2356,7 @@
                 "backup/plans-vaults-and-recovery-points",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "dynamodb/time-to-live"
               ]
             },
@@ -2236,7 +2377,8 @@
               "text": "Database connections and proxies",
               "sections": [
                 "rds/proxy-connection-pooling",
-                "rds/design-details"
+                "rds/design-details",
+                "rds/design-details-3"
               ]
             },
             {
@@ -2257,6 +2399,7 @@
               "sections": [
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "rds/multi-az-and-failover-tests",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
@@ -2271,6 +2414,7 @@
               "sections": [
                 "rds/managed-vs-self-managed-databases",
                 "rds/design-details",
+                "rds/design-details-3",
                 "rds/more-essentials",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
@@ -2292,6 +2436,7 @@
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details",
+                "rds/design-details-3",
                 "backup/cross-region-copies-and-pitr-limits"
               ]
             },
@@ -2304,7 +2449,9 @@
                 "rds/more-essentials",
                 "aurora/storage-configurations-and-babelfish",
                 "rds/encryption-authentication-and-maintenance",
-                "rds/design-details"
+                "rds/design-details-4",
+                "rds/design-details",
+                "rds/design-details-3"
               ]
             },
             {
@@ -2318,6 +2465,7 @@
                 "aurora/storage-configurations-and-babelfish",
                 "rds/managed-vs-self-managed-databases",
                 "rds/design-details",
+                "rds/design-details-3",
                 "rds/more-essentials"
               ]
             },
@@ -2367,9 +2515,11 @@
               "sections": [
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/budgets",
+                "billing-and-cost-management/more-essentials-2",
                 "billing-and-cost-management/more-essentials",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "billing-and-cost-management/design-details",
                 "compute-optimizer/resource-rightsizing"
               ]
             },
@@ -2381,6 +2531,7 @@
                 "elastic-load-balancing/load-balancer-types",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-3",
                 "elastic-load-balancing/draining-slow-start-and-stickiness"
               ]
             },
@@ -2390,7 +2541,8 @@
               "text": "NAT gateways (for example, NAT instance costs compared with NAT gateway costs)",
               "sections": [
                 "vpc/ip-addressing-and-nat-instances",
-                "vpc/route-tables-and-peering"
+                "vpc/route-tables-and-peering",
+                "vpc/design-details"
               ]
             },
             {
@@ -2412,6 +2564,7 @@
               "sections": [
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "reference-architectures/hybrid-network-hub"
               ]
             },
@@ -2434,6 +2587,7 @@
               "text": "Configuring appropriate NAT gateway types for a network (for example, a single shared NAT gateway compared with NAT gateways for each Availability Zone)",
               "sections": [
                 "vpc/route-tables-and-peering",
+                "vpc/design-details",
                 "vpc/subnets-and-gateways",
                 "vpc/ip-addressing-and-nat-instances"
               ]
@@ -2459,6 +2613,7 @@
               "text": "Configuring appropriate network routes to minimize network transfer costs (for example, Region to Region, Availability Zone to Availability Zone, private to public, AWS Global Accelerator, VPC endpoints)",
               "sections": [
                 "billing-and-cost-management/data-transfer-costs",
+                "billing-and-cost-management/design-details",
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "global-accelerator/regional-endpoint-routing",
                 "global-accelerator/basics",
@@ -2485,8 +2640,11 @@
               "text": "Reviewing existing workloads for network optimizations",
               "sections": [
                 "billing-and-cost-management/data-transfer-costs",
+                "billing-and-cost-management/design-details",
                 "vpc/flow-logs",
+                "vpc/design-details",
                 "vpc/security-basics",
+                "vpc/more-essentials",
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "well-architected/well-architected-tool"
               ]
@@ -2499,7 +2657,8 @@
                 "api-gateway/endpoint-types-and-throttling",
                 "api-gateway/authentication-and-api-keys",
                 "waf/managed-and-rate-based-rules",
-                "lambda/concurrency-controls"
+                "lambda/concurrency-controls",
+                "lambda/design-details-3"
               ]
             },
             {

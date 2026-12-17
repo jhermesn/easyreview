@@ -11,13 +11,17 @@ facts:
     source: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html#welcome
 cards:
   - id: codepipeline-057
-    q: "How can CodePipeline create or update a CloudFormation stack as part of a release?"
-    a: "Use a CloudFormation deploy action with CREATE_UPDATE."
+    q: "Can AWS CodePipeline create or update an AWS CloudFormation stack as part of an automated release?"
+    a: "Yes. CodePipeline supports a CloudFormation deploy action to create or update stacks."
     facts: [cloudformation-deploy]
   - id: codepipeline-056
     q: "A team wants every code change to flow automatically through build, test and deploy stages. Which service fits?"
     a: "AWS CodePipeline."
     facts: [release]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [codepipeline-057]
 ---
 AWS CodePipeline automates a release process as a series of stages.
 

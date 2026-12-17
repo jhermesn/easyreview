@@ -167,13 +167,16 @@ cards:
       - route-alert
       - sns-config
   - id: managed-prometheus-013
-    q: An AMP alerting rule depends on a recording rule result. How should the rules be arranged for ordered
-      evaluation?
-    a: Place the recording rule before the alerting rule within the same rule group. Do not rely on ordering
-      across groups or files.
+    q: A team wants Amazon Managed Service for Prometheus to send alerts to an Amazon SNS topic when a metric condition is met. What should it configure?
+    a: Configure an alerting rule and an alert manager receiver for an SNS Standard topic. Alert manager routes triggered alerts to the receiver.
     facts:
-      - rule-order
-    trap: true
+      - alert-rule
+      - route-alert
+      - sns-config
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [managed-prometheus-013]
 ---
 AMP rules turn stored metrics into computed values or alerts. Alert manager handles notification routing after an alerting rule fires; the SNS topic then carries the notification to its subscribers.
 

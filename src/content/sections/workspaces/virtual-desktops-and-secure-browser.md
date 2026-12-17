@@ -24,9 +24,9 @@ cards:
     a: Amazon WorkSpaces, which provisions virtual cloud desktops.
     facts: [workspaces, access]
   - id: workspaces-002
-    q: Contractors must open internal web apps from their own laptops without a VPN, in a browser that leaves nothing behind. Which AWS service was built for this?
-    a: Amazon WorkSpaces Secure Browser. It closed to new customers on October 29, 2026.
-    facts: [secure-browser, secure-browser-closed]
+    q: "Can Amazon WorkSpaces provide Linux desktops to remote employees?"
+    a: "Yes. Amazon WorkSpaces supports Linux desktops as well as Windows desktops."
+    facts: [workspaces]
   - id: workspaces-003
     q: What is the difference between WorkSpaces Personal and WorkSpaces Pools?
     a: Personal gives each user a persistent desktop; Pools serve non-persistent, curated desktops on ephemeral infrastructure.
@@ -36,6 +36,13 @@ cards:
     a: No. The desktops run in AWS; users connect from devices they already have.
     trap: true
     facts: [workspaces, access]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [workspaces-002]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [workspaces-002]
 ---
 Amazon WorkSpaces puts users' desktops in the cloud. Users connect from laptops, thin clients or browsers to a Windows or Linux desktop that runs on AWS. Amazon WorkSpaces Secure Browser covers lighter needs: secure access to web applications only.
 

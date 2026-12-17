@@ -105,9 +105,13 @@ cards:
     a: No. Only eligible Standard Reserved Instances can be sold there.
     facts: [ri-market-convertible, ri-market-term]
   - id: ec2-142
-    q: What minimum remaining term and activation period are required to sell a Standard EC2 Reserved Instance in the Reserved Instance Marketplace?
-    a: At least one month must remain in the term, and the reservation must have been active in the account for at least 30 days.
-    facts: [ri-market-term, ri-market-active]
+    q: A team creates an EC2 Capacity Reservation for a production workload. Can Savings Plans or Regional Reserved Instances reduce the cost of that reservation?
+    a: "Yes. Savings Plans and Regional Reserved Instances can apply their discount to a Capacity Reservation.\nWithout them, the reservation is billed at the On-Demand rate whether or not instances run in it."
+    facts: [cr-billing]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ec2-142]
 ---
 EC2 design choices include the instance type, tenancy and how capacity is paid for. Reading the instance name and understanding charges across its lifecycle helps you choose and operate instances.
 

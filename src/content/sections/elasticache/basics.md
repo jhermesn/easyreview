@@ -28,13 +28,17 @@ cards:
     a: "Valkey, Memcached and Redis OSS, as a serverless cache or a node-based cluster."
     facts: [engines]
   - id: elasticache-028
-    q: Can Amazon ElastiCache store JSON documents in Valkey or Redis OSS clusters?
-    a: Yes. Supported Valkey and Redis OSS versions can store and access JSON documents.
-    facts: [json-documents]
+    q: How can adding Amazon ElastiCache in front of a database help lower costs?
+    a: Caching frequently requested data reduces the database capacity needed and lowers costs.
+    facts: [cache-cost]
   - id: elasticache-033
     q: How can Amazon ElastiCache reduce repeated work for SQL database queries?
     a: Store query results in a cache and reuse them when requested again.
     facts: [sql-query-cache]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [elasticache-028]
 ---
 Amazon ElastiCache is a managed in-memory cache that speeds up reads.
 

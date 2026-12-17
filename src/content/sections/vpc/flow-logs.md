@@ -38,7 +38,19 @@ facts:
     text: "Flow logs published to S3 can be queried with SQL in Amazon Athena to investigate traffic patterns and threats."
     source: https://docs.aws.amazon.com/athena/latest/ug/vpc-flow-logs.html
   - id: not-logged
-    text: "Flow logs do not record traffic to the Amazon DNS server, instance metadata at 169.254.169.254, Amazon Time Sync at 169.254.169.123, DHCP or Windows license activation."
+    text: "VPC Flow Logs exclude traffic to the Amazon DNS server, instance metadata at 169.254.169.254, Amazon Time Sync at 169.254.169.123, DHCP, Windows license activation, and the reserved default VPC router address. Traffic to a custom DNS server is logged."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
+  - id: cwl-insights-flow-query
+    text: CloudWatch Logs Insights discovers VPC flow log fields such as srcAddr, dstAddr, action and bytes on its own, so queries can filter and aggregate on them.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData-discoverable-fields.html#CWL_AnalyzeLogData-discoverable-fields
+  - id: flow-delivery-role
+    text: "Publishing VPC Flow Logs to CloudWatch Logs requires an IAM role in the flow log owner's account with permission to publish to the log group and a trust policy that allows the flow logs service to assume it."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-iam-role.html
+  - id: mirror-cross-vpc-gwlb
+    text: "A Traffic Mirroring design can place the mirror source and a Gateway Load Balancer endpoint in a consumer VPC while the Gateway Load Balancer and monitoring appliances run in a provider VPC."
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-targets.html#traffic-mirroring-targets-gwlb
+  - id: flow-needs-traffic
+    text: "A new VPC flow log does not show flow data until the monitored interface, subnet or VPC has active traffic."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
 cards:
   - id: vpc-021
@@ -74,9 +86,29 @@ cards:
     facts: [athena-query]
   - id: vpc-065
     q: "An engineer searches VPC Flow Logs for instance calls to 169.254.169.254 and to the Amazon-provided DNS server and finds none. Why?"
-    a: "Flow logs **do not record** traffic to instance metadata, the Amazon DNS server, Amazon Time Sync, DHCP or Windows license activation."
+    a: "Flow logs **do not record** traffic to instance metadata, the Amazon DNS server, Amazon Time Sync, DHCP, Windows license activation, or the reserved default VPC router address."
     trap: true
     facts: [not-logged]
+  - id: vpc-124
+    q: "How can a team aggregate VPC Flow Logs stored in CloudWatch Logs by source IP, destination IP, and time window?"
+    a: "Run a **CloudWatch Logs Insights** query against the flow log group."
+    facts: [cwl-insights-flow-query]
+  - id: vpc-151
+    q: "Amazon VPC Flow Logs cannot publish to a CloudWatch Logs group. Which IAM role requirements should the team check?"
+    a: "Check a role in the flow log owner's account with log-publishing permissions and a trust policy allowing the flow logs service to assume it."
+    facts: [flow-delivery-role]
+  - id: vpc-159
+    q: "An Amazon VPC Traffic Mirroring design must send packet copies to monitoring appliances hosted behind a Gateway Load Balancer in another VPC. Which mirror target fits?"
+    a: "A Gateway Load Balancer endpoint in the source's consumer VPC. The Gateway Load Balancer and monitoring appliances can reside in the provider VPC."
+    facts: [mirror-cross-vpc-gwlb]
+  - id: vpc-175
+    q: "Why might a new Amazon VPC flow log have no flow data for an idle subnet?"
+    a: "There must be active traffic on the monitored resource before flow data appears."
+    facts: [flow-needs-traffic]
+revised:
+  - date: 2026-12-10
+    note: "Added delivery-role requirements and clarified custom DNS, router-address, and mirrored-traffic logging."
+    cards: [vpc-065]
 ---
 
 VPC Flow Logs record information about IP traffic at network interfaces. They help investigate allowed and rejected connections without collecting packet contents. A network interface is the virtual network attachment through which a resource sends and receives traffic.
@@ -86,21 +118,31 @@ VPC Flow Logs record information about IP traffic at network interfaces. They he
 1. Choose VPC, subnet, or network-interface scope. Choose accepted traffic, rejected traffic, or all traffic.
 2. Select CloudWatch Logs, S3, or Data Firehose as the destination. Collection happens outside the traffic path.
 3. Aggregate traffic into flow records containing addresses, ports, protocol, counts, times, an action, and a logging status. Metadata describes a connection; it does not contain the application data inside packets.
-4. Compare request and response records. An accepted request followed by a rejected reply can point to a subnet ACL missing its return-path rule.
+4. Compare request and response records. An accepted request followed by a rejected reply can point to a subnet ACL missing its return-path rule. Use CloudWatch Logs Insights to query and aggregate flow logs by source, destination, and time.
+5. For packet content inspection, use Traffic Mirroring on supported interfaces.
+
+For monitoring appliances in another VPC, a mirror source can send packet copies to a Gateway Load Balancer endpoint in its consumer VPC. The Gateway Load Balancer and its monitoring appliances reside in the provider VPC.
 
 | Field value | Meaning |
 |---|---|
 | `ACCEPT` | Traffic was accepted |
 | `REJECT` | Traffic was rejected, including by a group or ACL, or after connection closure |
 
+For CloudWatch Logs delivery, supply an IAM role in the flow log owner's account with publishing permissions and a trust policy allowing the flow logs service to assume it. Missing delivery permissions can prevent publication.
+
+Flow Logs exclude traffic to the reserved default VPC router address and to the Amazon DNS server. Traffic to custom DNS servers is logged.
+
 ### Exam cues
 
+- If the question says a new flow log is empty for an idle subnet, think generate traffic, because flow data needs active traffic on the monitored resource.
 - If the question says diagnose accepted versus rejected network connections, think Flow Logs, because they record flow metadata and actions.
 - If the question says read an HTTP body, think packet contents are unavailable in Flow Logs, because records contain metadata only.
 - If the question says GuardDuty already runs but audit logs need retention, think configure your own flow logs, because GuardDuty's separate stream is not exposed for retention.
+- If the question says query and group CloudWatch flow logs by source, destination, and time, think CloudWatch Logs Insights, because it aggregates flow log fields.
 
 ### Remember
 
+- Router-address and Amazon DNS traffic are excluded, while custom DNS traffic is logged.
 - Default maximum aggregation interval: ten minutes. One minute is selectable. This is a capture window; publication adds delay.
 - Nitro instance interfaces aggregate in one minute or less. Nitro is the EC2 platform used by those instances.
 - Collection and publication can take several minutes; this is not a real-time stream.

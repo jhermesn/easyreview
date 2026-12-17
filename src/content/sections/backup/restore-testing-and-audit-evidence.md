@@ -141,13 +141,10 @@ cards:
       - testing-purpose
       - restore-time-control
   - id: backup-030
-    q: An AWS Backup test resource must remain available while automated health checks run. Which
-      setting controls cleanup timing?
-    a: Set the validation retention window, from 1 to 168 hours in the console. Cleanup follows
-      completed validation or window expiry.
+    q: A team needs to check that an application works after an AWS Backup restore test. How can it automate the check?
+    a: Use an EventBridge rule for the completed restore job to invoke a validation workflow such as Lambda.
     facts:
-      - cleanup-window
-      - test-cleanup
+      - event-validation
   - id: backup-031
     q: An AWS Backup restore-time audit control passes. Does AWS guarantee future restores meet that
       duration?
@@ -158,11 +155,14 @@ cards:
       - restore-time-control
       - restore-no-sla
   - id: backup-032
-    q: An AWS Backup restore testing job reports failed resource deletion. What must the operator do?
-    a: Clean up the restored resource manually. Check whether the awsbackup-restore-test tag was
-      removed.
+    q: A team needs evidence of how long recovery takes. How can AWS Backup help assess its recovery time objective?
+    a: Schedule restore tests and compare the recorded restore job durations with the recovery time objective.
     facts:
-      - cleanup-failure
+      - testing-purpose
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [backup-030, backup-032]
 ---
 
 AWS Backup restore testing runs scheduled restores and measures their duration. Add application validation to check that restored resources work, then use AWS Backup Audit Manager to compare resource restore time with a target.

@@ -21,6 +21,9 @@ facts:
   - id: eks-alb
     text: "An Amazon EKS application exposed through an Application Load Balancer can use an AWS WAF web ACL."
     source: https://docs.aws.amazon.com/eks/latest/userguide/auto-configure-alb.html
+  - id: application-layer
+    text: "AWS WAF applies request filtering at the application layer (layer 7), where HTTP and HTTPS operate."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
 cards:
   - id: waf-025
     q: "A web application behind CloudFront must block SQL injection attempts and requests from certain IP addresses. Which service fits?"
@@ -42,6 +45,10 @@ cards:
     q: "How can an Amazon EKS application behind an Application Load Balancer filter HTTP requests with AWS WAF?"
     a: "Associate an AWS WAF web ACL with the Application Load Balancer."
     facts: [eks-alb]
+  - id: waf-042
+    q: "Which network layer does AWS WAF inspect when filtering HTTP and HTTPS requests?"
+    a: "Layer 7, the application layer."
+    facts: [application-layer]
 ---
 AWS WAF filters web requests before they reach an application.
 
@@ -53,6 +60,7 @@ AWS WAF filters web requests before they reach an application.
 
 ### Exam cues
 
+- If the question says filter HTTP or HTTPS at layer 7, think AWS WAF, because it inspects application requests.
 - If the question says protect an EKS application behind an Application Load Balancer, think an AWS WAF web ACL, because WAF can inspect requests at the load balancer.
 - If the question says filter CloudFront requests by a header or URI path, think AWS WAF web ACL, because its rules inspect those request components.
 - If the question says block SQL injection, cross-site scripting or IP addresses at the web layer, think AWS WAF.

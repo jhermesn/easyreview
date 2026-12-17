@@ -1,6 +1,6 @@
 ---
 title: Canary release with automatic rollback
-level: professional
+level: associate
 order: 90
 facts:
   - id: canary

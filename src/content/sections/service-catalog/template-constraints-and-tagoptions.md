@@ -93,6 +93,8 @@ Template constraints restrict the input parameters a user can choose for a Cloud
 
 ### Exam cues
 
+
+
 - If the question says restrict instance sizes differently for each team, think template constraints in each portfolio, because they narrow launch parameters across product versions.
 - If the question says approved cost allocation labels, think TagOptions, because selected values become tags on the provisioned product.
 - If the question says invalid parameters pass the catalog console for a transformed template, think CloudFormation Rules evaluation after Transform, because the console skips that evaluation.

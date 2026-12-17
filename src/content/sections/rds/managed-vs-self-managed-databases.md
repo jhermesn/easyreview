@@ -37,9 +37,13 @@ cards:
     a: "Amazon RDS. It helps set up, operate and scale relational databases and manages common administration tasks."
     facts: [rds]
   - id: rds-067
-    q: "A company needs a managed relational database but also needs to customize its operating system for a legacy application. Which Amazon RDS option fits?"
-    a: "Amazon RDS Custom provides access to customize the database environment and operating system while automating administration tasks."
-    facts: [rds-custom]
+    q: "What type of database does Amazon RDS manage, and what is a benefit of using it?"
+    a: "Amazon RDS manages relational databases and handles common database administration tasks."
+    facts: [rds]
+revised:
+  - date: 2026-12-14
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [rds-067]
 ---
 AWS offers managed services for relational databases, NoSQL databases and blockchain networks. Amazon RDS handles common administration tasks for relational databases, while RDS Custom allows access to the database environment and operating system.
 

@@ -18,10 +18,10 @@ cards:
     q: Which storage services can AWS Transfer Family write to?
     a: "Amazon S3 and Amazon EFS."
     facts: [what]
-  - id: transfer-family-005
-    q: Which protocols does AWS Transfer Family support?
-    a: "SFTP, FTPS, FTP and AS2, plus browser-based web apps."
-    facts: [what]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: []
 ---
 AWS Transfer Family gives partners a managed SFTP (and similar protocols) endpoint backed by AWS storage.
 

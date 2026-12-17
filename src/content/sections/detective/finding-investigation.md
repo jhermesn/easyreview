@@ -25,8 +25,8 @@ facts:
     text: Detective finding groups bring related findings and entities together for investigation.
     source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#detective-features
   - id: accounts
-    text: A Detective behavior graph can link analyzed data from one or more AWS accounts; an administrator can invite member accounts to contribute.
-    source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#detective-who-uses
+    text: "An Amazon Detective administrator can invite member accounts into a behavior graph, including accounts outside the organization into its organization behavior graph."
+    source: https://docs.aws.amazon.com/detective/latest/userguide/accounts-invited-members.html
   - id: pivot
     text: Detective integrates with GuardDuty and Security Hub CSPM so an investigator can pivot from a GuardDuty finding to Detective.
     source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#detective-who-uses
@@ -35,9 +35,9 @@ facts:
     source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#detective-related-services
 cards:
   - id: detective-001
-    q: Which optional Amazon Detective source package ingests Security Hub CSPM findings?
-    a: The AWS security findings package.
-    facts: [security-findings]
+    q: A security analyst sees a GuardDuty threat finding in GuardDuty or Security Hub CSPM and wants to investigate its root cause over time. Which service should they pivot to?
+    a: Amazon Detective. It uses event data and machine learning to build an interactive behavior graph for investigating findings and suspicious activity.
+    facts: [purpose, graph, pivot, guardduty]
   - id: detective-003
     q: A security team needs to investigate related findings and affected resources together. What Amazon Detective feature helps?
     a: Finding groups. They bring related findings and entities together for investigation.
@@ -51,6 +51,10 @@ cards:
     a: No. Detective uses independent streams and does not use existing logging configurations.
     facts: [separate-streams]
     trap: true
+  - id: detective-010
+    q: "A security team needs an external AWS account to contribute data to its Amazon Detective organization behavior graph. How can it add the account?"
+    a: "Invite the external account as a member of the organization behavior graph."
+    facts: [accounts]
 diagrams:
   - id: detective-source-graph
     title: Core sources feed the behavior graph
@@ -73,13 +77,16 @@ revised:
   - date: 2026-11-23
     note: The card now covers the optional AWS security findings source package.
     cards: [detective-001]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [detective-001]
 ---
 
 Amazon Detective uses a behavior graph to connect activity and resources over time.
 
 ### How it works
 
-1. Detective collects core data from CloudTrail logs, VPC Flow Logs, which describe network flows, and GuardDuty findings. It uses independent event streams without using existing logging configurations.
+1. Detective uses independent CloudTrail and VPC Flow Logs event streams without using existing logging configurations.
 2. Detective analyzes the data and builds a behavior graph, a linked view of resource activity and interactions.
 3. Investigators explore the timeline and resource relationships to understand a finding. Finding groups bring related findings and entities together.
 4. A graph administrator can invite other AWS accounts to contribute data. Investigators can move from a GuardDuty finding in GuardDuty or Security Hub CSPM into Detective.
@@ -92,7 +99,8 @@ Amazon Detective uses a behavior graph to connect activity and resources over ti
 
 ### Remember
 
-- Core sources include CloudTrail, VPC Flow Logs and GuardDuty findings for accounts enrolled in GuardDuty.
+- The organization behavior graph can include invited accounts outside the organization.
+
 - Detective uses independent CloudTrail and VPC flow log streams without using existing logging configurations.
 
 > **Trap:** Detective investigates findings; GuardDuty identifies potentially malicious activity. They are complementary, not interchangeable.

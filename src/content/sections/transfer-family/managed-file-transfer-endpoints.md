@@ -24,6 +24,9 @@ facts:
   - id: identity-providers
     text: "Transfer Family servers authenticate users as service-managed users, through AWS Directory Service for Microsoft Active Directory, or through a custom identity provider reached with Lambda or an API Gateway method."
     source: https://docs.aws.amazon.com/transfer/latest/userguide/create-server-sftp.html#create-server-sftp
+  - id: what
+    text: AWS Transfer Family is a fully managed service for transferring files into and out of Amazon S3 or Amazon EFS over SFTP, FTPS, FTP, AS2 and web browser-based transfers.
+    source: https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html#what-is-aws-transfer-family
 cards:
   - id: transfer-family-001
     q: Must vendors replace their existing SFTP clients when a company moves its file transfer endpoint to AWS Transfer Family?
@@ -50,10 +53,17 @@ cards:
     q: "An SFTP endpoint on Transfer Family must authenticate partners against an existing Okta or LDAP directory. How?"
     a: "Use a custom identity provider: a Lambda function, or an API Gateway method backed by Lambda, that checks the credentials."
     facts: [identity-providers]
+  - id: transfer-family-005
+    q: "Which file transfer protocols and access method does AWS Transfer Family support?"
+    a: "SFTP, FTPS, FTP, AS2 and web browser-based transfers."
+    facts: [what]
 revised:
   - date: 2026-11-23
     note: The vendor transfer card now tests existing client compatibility.
     cards: [transfer-family-001]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [transfer-family-005]
 ---
 AWS Transfer Family endpoints build on managed file transfers with endpoint networking, user access controls and workflows.
 

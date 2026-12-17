@@ -104,6 +104,33 @@ facts:
   - id: transaction-queue
     text: Transaction-intensive EBS workloads can keep latency down while maintaining high IOPS with a low queue length and enough available IOPS.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html
+  - id: st1-workload
+    text: "Throughput Optimized HDD (st1) suits frequently accessed, large sequential workloads."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html
+  - id: elastic-attached
+    text: "Elastic Volumes can modify supported attached volumes without detaching them."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html
+  - id: windows-nvme
+    text: "After enlarging an NVMe EBS volume on Windows without the AWS NVMe driver, reboot for Windows to see the new size."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html
+  - id: raid0-redundancy
+    text: "RAID 0 stripes EBS volumes without mirroring their data."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html#raid-config
+  - id: detached-cost
+    text: "A detached EBS volume can continue to incur charges while it exists."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
+  - id: ebs-metric-period
+    text: "EBS sends attached volume metrics to CloudWatch every minute except VolumeConsumedBytes, which is sent hourly."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/using_cloudwatch_ebs.html
+  - id: separate-data
+    text: "AWS recommends separate EBS volumes for the operating system and data, with the data volume set to persist after termination."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-best-practices.html
+  - id: boot-piops
+    text: "Provisioned IOPS SSD volumes support boot use when the volume configuration supports it."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+  - id: force-detach-risk
+    text: "Force detachment is a last resort for a stuck EBS volume and requires a file system check and repair."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
 cards:
   - id: ebs-061
     q: What EBS volume type can suit a small, infrequently accessed dataset when performance is not a priority?
@@ -177,8 +204,32 @@ cards:
     q: "What is the maximum throughput of an Amazon EBS Throughput Optimized HDD (st1) volume, and what limits a small one?"
     a: "500 MiB/s. A small st1 volume has a low baseline (40 MiB/s per TiB) and bursts on throughput credits."
     facts: [hdd-throughput]
+  - id: ebs-080
+    q: "Can Elastic Volumes modify an attached EBS volume without detaching it?"
+    a: "Yes, when the instance supports Elastic Volumes."
+    facts: [elastic-attached]
+  - id: ebs-082
+    q: "An attached Amazon EBS volume needs a capacity change. Which feature lets the operator modify a supported volume without detaching it?"
+    a: "Elastic Volumes supports modifying attached volumes without detaching them."
+    facts: [elastic-attached]
+  - id: ebs-085
+    q: "Does detaching an EBS volume stop its storage charges?"
+    a: "Detachment alone does not stop charges. A retained volume can still incur charges."
+    facts: [detached-cost]
+  - id: ebs-086
+    q: "An operator needs to monitor an attached Amazon EBS volume. Which monitoring service receives its volume metrics?"
+    a: "Amazon CloudWatch receives metrics for attached EBS volumes."
+    facts: [ebs-metric-period]
+  - id: ebs-087
+    q: "Can a Provisioned IOPS SSD EBS volume be used as an EC2 boot volume?"
+    a: "Yes, if its configuration supports boot use."
+    facts: [boot-piops]
+  - id: ebs-094
+    q: "Which EBS HDD volume type fits frequently read sequential data, and which fits infrequently read sequential data?"
+    a: "Choose st1 for frequent access and sc1 for infrequent access."
+    facts: [st1-workload, sc1]
 ---
-Amazon EBS provides block storage, disks attached to EC2 instances. Choose solid-state drive (SSD) storage for transactional I/O, meaning application reads and writes, and hard disk drive (HDD) storage for large sequential transfers.
+Amazon EBS provides block storage through volumes that attach to EC2 instances. It offers solid-state drive (SSD) and hard disk drive (HDD) volume types.
 
 ### How it works
 
@@ -204,6 +255,9 @@ EKS Auto Mode manages block storage without installing that CSI controller. Its 
 
 ### Exam cues
 
+- If the question says a stuck volume needs force detachment, think last resort and file system repair, because force detachment can damage data.
+- If the question says separate operating system and durable data, think separate EBS volumes, because the data volume can persist after termination.
+- If the question says a detached volume still costs money, think retained storage charges, because detaching does not delete it.
 - If the question says a transaction workload is sensitive to EBS latency, think a low queue length and sufficient IOPS, because excessive queued I/O increases latency.
 - If the question says a small gp2 disk slows after sustained I/O, think BurstBalance, because its above-baseline performance consumes credits.
 - If the question says storage size is sufficient but performance must increase, think gp3, because IOPS and throughput can be provisioned independently of size.
@@ -213,9 +267,6 @@ EKS Auto Mode manages block storage without installing that CSI controller. Its 
 
 - gp3 comes with 3000 IOPS plus 125 MiB/s.
 - gp2 baseline is 3 IOPS per GiB, bounded by 100 and 16000 IOPS. Eligible small volumes can burst to 3000 IOPS.
-- st1 and sc1 cannot boot an EC2 instance.
 - For direct volume creation, the console defaults to gp3; command line tools, API and SDK default to gp2.
-- EBS volume and instance: same AZ.
-- st1: 0.125 to 16 TiB, baseline 40 MiB/s per TiB, burst bucket, 500 MiB/s maximum.
 
 > **Trap:** An EBS IOPS setting alone does not establish application performance. The I/O size, instance limits and workload demand also matter.

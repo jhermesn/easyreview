@@ -26,18 +26,17 @@ cards:
     trap: true
     facts: [schema-not-data]
 ---
-When a database moves to a different engine, such as Oracle to Amazon Aurora PostgreSQL, its schema has to be converted before the data can follow. That conversion covers tables, views and code. AWS SCT and DMS Schema Conversion do it; AWS DMS moves the data.
+AWS SCT converts an existing database schema from one database engine to another. DMS Schema Conversion is an AWS DMS feature that converts schemas for Aurora, Amazon RDS or Amazon Redshift. AWS DMS migrates the data.
 
 ### How it works
 
-1. Create a migration project with source and target databases.
-2. Convert the schema for the target database.
-3. Migrate the data with AWS DMS, with change data capture if the source stays live.
+1. Convert the source schema with AWS SCT or DMS Schema Conversion.
+2. Migrate the data with AWS DMS.
 
-| Migration | Schema step | Data step |
+| Need | Tool | Role |
 |---|---|---|
-| Same engine (homogeneous), such as MySQL to Amazon RDS for MySQL | Usually none | AWS DMS |
-| Different engine (heterogeneous), such as Oracle to Aurora PostgreSQL | AWS SCT or DMS Schema Conversion | AWS DMS |
+| Convert a database schema | AWS SCT or DMS Schema Conversion | Convert the schema for a target engine |
+| Move database data | AWS DMS | Migrate the data |
 
 ### Exam cues
 
@@ -45,7 +44,7 @@ When a database moves to a different engine, such as Oracle to Amazon Aurora Pos
 
 ### Remember
 
-- Schema conversion converts structure and code, not data.
-- Targets include Amazon RDS engines, Aurora and Redshift.
+- Schema conversion converts the schema, not the data.
+- AWS SCT output supports Amazon RDS for MySQL, MariaDB, Oracle, SQL Server and PostgreSQL, Amazon Aurora, Amazon Redshift and databases on EC2.
 
-> **Trap:** AWS DMS alone does not rewrite an Oracle schema for PostgreSQL. A heterogeneous migration needs schema conversion too.
+> **Trap:** AWS DMS data migration moves data, not schema. Convert the schema with AWS SCT or DMS Schema Conversion.

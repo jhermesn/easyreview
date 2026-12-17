@@ -21,12 +21,21 @@ facts:
   - id: tag-prefixes
     text: "AWS-generated cost allocation tags carry the reserved aws: prefix, such as aws:createdBy, while user-defined tags appear with the user: prefix in the cost allocation report."
     source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/custom-tags.html#custom-tags
-  - id: activation-delay
-    text: "Once user-defined tags have been applied, their keys may need up to 24 hours before they are available to activate as cost allocation tags. Activation can take up to another 24 hours."
-    source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html
   - id: backfill
     text: "The management account can request a backfill that applies the current activation status of cost allocation tags to up to twelve past months."
     source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-backfill.html#cost-allocation-backfill
+  - id: creator-identity
+    text: "The AWS-generated aws:createdBy cost allocation tag identifies the creator of supported resources."
+    source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html
+  - id: creator-activation
+    text: "The management account activates aws:createdBy for member accounts; AWS applies it to supported resources created after activation."
+    source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html
+  - id: creator-limits
+    text: "AWS adds AWS-generated cost allocation tags on a best-effort basis, and it fills aws:createdBy only in Regions that support it."
+    source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html
+  - id: tag-editor-search
+    text: "Tag Editor can find taggable resources, including untagged resources, in selected Regions and add tags."
+    source: https://docs.aws.amazon.com/tag-editor/latest/userguide/find-resources-to-tag.html
 cards:
   - id: billing-and-cost-management-016
     q: A company wants to see AWS costs per department. What should it do?
@@ -64,6 +73,9 @@ Cost allocation tags split the AWS bill by business dimension, such as team, pro
 | User-defined | You | Department, Project, Environment |
 
 ### Exam cues
+
+- If the question says identify who created a supported resource for cost allocation, think aws:createdBy, because the management account activates this AWS-generated tag.
+- If the question says find untagged resources in selected Regions, think Tag Editor, because it can find and tag supported resources.
 
 - If the question says track costs by department or project, think cost allocation tags.
 - If the question says a tag is missing from billing reports, think the tag isn't activated.

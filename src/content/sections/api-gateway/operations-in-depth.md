@@ -65,6 +65,10 @@ facts:
   - id: private-alb-v2
     text: "API Gateway REST API private integrations support an Application Load Balancer through a VPC link V2."
     source: https://docs.aws.amazon.com/whitepapers/latest/best-practices-api-gateway-private-apis-integration/rest-api.html
+  - id: restriction
+    text: While canary is enabled, a stage cannot be associated with another non-canary deployment until
+      the canary settings are removed.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html#api-gateway-canary-release-deployment-overview
 cards:
   - id: api-gateway-005
     q: An API Gateway REST API stage uses a variable for its Lambda target and receives an invocation
@@ -159,6 +163,16 @@ cards:
     q: "How can an API Gateway REST API privately reach an Application Load Balancer?"
     a: "Use a private integration with a VPC link V2."
     facts: [private-alb-v2]
+  - id: api-gateway-010
+    q: A team wants to deploy a new non-canary REST API version to an API Gateway stage that still has an active canary configuration. Why is the deployment blocked?
+    a: A stage cannot be associated with another non-canary deployment while canary is enabled.
+      Remove the stage canary settings first.
+    facts:
+      - restriction
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [api-gateway-010]
 ---
 API Gateway offers settings and diagnostics for operating deployed APIs, from stage configuration and caching to integration troubleshooting and client SDK generation.
 

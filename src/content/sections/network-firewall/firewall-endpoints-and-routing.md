@@ -2,10 +2,14 @@
 title: Firewall endpoints and routing
 level: associate
 order: 10
+revised:
+  - date: 2026-12-10
+    note: Stateful Network Firewall inspection can examine packet payloads as well as traffic flow context.
+    cards: [network-firewall-001]
 facts:
   - id: firewall-purpose
-    text: Network Firewall filters traffic using stateless packet rules and stateful inspection of traffic flows.
-    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-rules-engines.html
+    text: Network Firewall filters packets with stateless rules and inspects traffic flows with stateful rules that can perform deep inspection of packet payloads.
+    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policy-processing.html
   - id: firewall-subnets
     text: For VPC firewalls, provide a subnet in each selected Availability Zone; reserve endpoint subnets exclusively for Network Firewall.
     source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/vpc-config-subnets.html
@@ -36,10 +40,13 @@ facts:
   - id: tls-inspection
     text: "A TLS inspection configuration lets Network Firewall decrypt inbound and outbound TLS traffic, inspect it with stateful rules and re-encrypt it before forwarding."
     source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-configurations.html
+  - id: tls-inspection-certificates
+    text: "AWS Network Firewall TLS inspection uses domain server certificates in AWS Certificate Manager for inbound traffic and an imported certificate authority certificate in ACM for outbound traffic."
+    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-certificate-requirements-outbound-inspection
 cards:
   - id: network-firewall-001
     q: What does AWS Network Firewall inspect, and where are its VPC endpoints placed?
-    a: It applies stateless packet rules and stateful flow inspection. Place endpoints in dedicated firewall subnets in the selected Availability Zones.
+    a: Stateless packet rules and stateful flow inspection, including packet payload inspection. Place endpoints in dedicated firewall subnets in the selected Availability Zones.
     facts:
       - firewall-purpose
       - firewall-subnets
@@ -76,6 +83,10 @@ cards:
     q: "AWS Network Firewall stateful rules must inspect HTTPS payloads. What is required?"
     a: "A TLS inspection configuration, which decrypts, inspects and re-encrypts the traffic."
     facts: [tls-inspection]
+  - id: network-firewall-021
+    q: "An AWS Network Firewall deployment must inspect inbound and outbound TLS traffic. Which certificates must its TLS inspection configuration use?"
+    a: "ACM server certificates for the inbound domains and a CA certificate imported into ACM for outbound inspection."
+    facts: [tls-inspection-certificates]
 diagrams:
   - id: network-firewall-internet-path
     title: Example outbound path; return traffic uses the same endpoint
@@ -117,7 +128,7 @@ diagrams:
       - The firewall subnet route sends inspected internet-bound traffic to the internet gateway; return routing inserts the same endpoint.
 ---
 
-AWS Network Firewall filters VPC traffic that is routed through its firewall endpoints. An endpoint is the insertion point for inspection. Creating the firewall and steering packets through it are separate parts of the setup.
+AWS Network Firewall filters VPC traffic that is routed through its firewall endpoints. Stateless rules filter individual packets, while stateful rules inspect flows and can examine packet payloads. An endpoint is the insertion point for inspection. Creating the firewall and steering packets through it are separate parts of the setup.
 
 ### How it works
 
@@ -146,6 +157,6 @@ AWS Network Firewall filters VPC traffic that is routed through its firewall end
 - Endpoint associations support additional endpoints and VPCs within the documented zone constraints.
 - Stateful log destinations are S3, CloudWatch Logs, and Firehose; log types include flow, alert, and TLS.
 - A firewall can attach directly to a transit gateway.
-- TLS inspection decrypts, inspects and re-encrypts traffic.
+- TLS inspection decrypts, inspects and re-encrypts traffic. Inbound inspection uses domain server certificates in AWS Certificate Manager (ACM); outbound inspection uses an imported certificate authority (CA) certificate in ACM.
 
 > **Trap:** Adding a firewall without changing the required routes does not put application traffic on the inspection path.

@@ -97,6 +97,24 @@ facts:
   - id: internet-access
     text: "In the public-subnet Client VPN internet-access setup, clients need an endpoint route and authorization for 0.0.0.0/0, a subnet route to an attached internet gateway, and outbound security-group access."
     source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/how-it-works.html#scenario-internet
+  - id: cloudwatch-metrics
+    text: "AWS Client VPN reports active connections, authentication failures and inbound and outbound traffic to Amazon CloudWatch."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/monitoring-cloudwatch.html
+  - id: saml-provider
+    text: "SAML authentication on an AWS Client VPN endpoint uses a single identity provider."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/federated-authentication.html#saml-requirements
+  - id: directory-mfa
+    text: "AWS Client VPN supports directory-based MFA through AWS Managed Microsoft AD or AD Connector; users supply their directory credentials and an MFA code when connecting."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/ad.html
+  - id: subnet-interfaces
+    text: "Associating a subnet with an AWS Client VPN endpoint creates network interfaces in that subnet to carry traffic from VPN clients into the VPC."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html#what-is-components
+  - id: client-route-conflicts
+    text: "More specific local routes can divert AWS Client VPN traffic from its tunnel. Client Route Enforcement detects conflicting entries in the device's main routing table and changes them to follow endpoint routes."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-cre.html#route-conflict-cre
+  - id: saml-client-restriction
+    text: "An AWS Client VPN endpoint that uses SAML federation cannot accept connections from third-party OpenVPN clients."
+    source: https://docs.aws.amazon.com/vpn/latest/clientvpn-user/connect.html
 diagrams:
   - id: client-vpn-subnet-path
     title: Subnet-based remote access path
@@ -224,6 +242,35 @@ cards:
     q: "AWS Client VPN users can reach their VPC but need internet access through an associated public subnet. What network configuration is required?"
     a: "An endpoint route and authorization rule for `0.0.0.0/0`, a subnet route to an attached internet gateway, and security-group rules allowing outbound traffic."
     facts: [internet-access]
+  - id: client-vpn-014
+    q: "A security team needs connection counts, authentication failures and traffic volumes for an AWS Client VPN endpoint. Where should it monitor them?"
+    a: "Amazon CloudWatch metrics for the Client VPN endpoint."
+    facts: [cloudwatch-metrics]
+  - id: client-vpn-015
+    q: "A company wants one AWS Client VPN endpoint to authenticate users through two separate SAML identity providers. Does the endpoint support this?"
+    a: "No. A Client VPN endpoint supports one SAML identity provider."
+    facts: [saml-provider]
+  - id: client-vpn-016
+    q: "An AWS Client VPN endpoint must authenticate existing Active Directory users with a second factor. Which directory integration supports this?"
+    a: "AWS Managed Microsoft AD or AD Connector with directory MFA enabled. Users provide their user name, password and MFA code when connecting."
+    facts: [directory-mfa]
+  - id: client-vpn-017
+    q: "An AWS Client VPN endpoint is associated with a VPC subnet. How does traffic from connected VPN clients enter the VPC?"
+    a: "Through Client VPN network interfaces created in the associated subnet."
+    facts: [subnet-interfaces]
+  - id: client-vpn-018
+    q: "How should you configure target subnets for a subnet-based AWS Client VPN endpoint to provide redundancy?"
+    a: "Associate at least two target subnets in the same VPC across different Availability Zones."
+    facts: [redundancy, subnet]
+  - id: client-vpn-019
+    q: "Can a user connect to a SAML-federated AWS Client VPN endpoint with a third-party OpenVPN client?"
+    a: "No. SAML federation is a client compatibility restriction; an arbitrary OpenVPN client cannot connect to that endpoint."
+    trap: true
+    facts: [saml-client-restriction]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [client-vpn-018]
 ---
 AWS Client VPN gives individual users encrypted access from their devices to AWS and connected on-premises resources. It uses an OpenVPN-based client and Transport Layer Security (TLS), the protocol that encrypts the connection. Site-to-Site VPN connects networks through IPsec, a suite of network encryption protocols.
 
@@ -231,7 +278,7 @@ AWS Client VPN gives individual users encrypted access from their devices to AWS
 
 1. Create an endpoint, the connection point for user sessions, with a server certificate in ACM in the endpoint Region. Choose user authentication through Active Directory or SAML, an identity federation standard, or mutual certificate authentication that checks the client's certificate. A combined configuration requires both checks to succeed.
 2. For an IPv4 setup, choose a non-overlapping client CIDR, the address range assigned to connected clients. It must be from `/22` through `/12` and cannot change after creation.
-3. Choose a network association. A subnet-based endpoint connects through VPC subnets. A Transit Gateway-associated endpoint connects directly to the network hub; one endpoint cannot mix the two association types.
+3. Choose a network association. A subnet-based endpoint creates Client VPN network interfaces in each associated subnet to carry client traffic into the VPC. A Transit Gateway-associated endpoint connects directly to the network hub; one endpoint cannot mix the two association types.
 4. Add destination routes and authorization grants. Authentication identifies who connected; authorization decides which destination networks that user may access. Rules grant access, use the most specific matching network prefix, and process `0.0.0.0/0`, any IPv4 destination, last.
 5. For subnet-based access, allow traffic at the destination resource's security group, a virtual firewall, from the Client VPN association security group. Keep the same destination routes on all subnet associations.
 6. Choose traffic routing. Full tunnel is the default. Split tunnel sends only traffic matching endpoint routes through the VPN. Connection logs in CloudWatch Logs help diagnose access failures.
@@ -254,6 +301,11 @@ Direct Transit Gateway attachment preserves client source IPs. Source network ad
 - If the question says direct remote access to networks on a Transit Gateway, think Transit Gateway-associated Client VPN, because it can attach directly without an intermediate VPC.
 
 ### Remember
+
+- Directory authentication can use MFA enabled for AWS Managed Microsoft AD or AD Connector; connecting users provide their credentials and MFA code.
+
+- CloudWatch metrics report connections, failed authentication and traffic volumes.
+- Each endpoint supports one SAML identity provider.
 
 - Internet access through a public target subnet needs an endpoint default route and authorization, plus a subnet route to an internet gateway and outbound security-group access.
 - Endpoint associations and client connections are billed hourly; data transfer and optional logging can add charges.

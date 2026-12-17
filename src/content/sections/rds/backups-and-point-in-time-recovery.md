@@ -71,6 +71,27 @@ facts:
   - id: cross-region-copy-duration
     text: "An RDS cross-Region DB snapshot copy can take hours, depending on the Regions and amount of data."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html
+  - id: cluster-pitr
+    text: "RDS DB cluster point-in-time recovery (RestoreDBClusterToPointInTime) creates a new DB cluster restored to an available time within its backup retention period."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBClusterToPointInTime.html
+  - id: aurora-snapshot-export
+    text: Aurora can export data from automated or manual DB cluster snapshots to Amazon S3.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-export-snapshot.html
+  - id: aurora-export-no-restore
+    text: Aurora cannot restore exported snapshot data from S3 into a new DB cluster.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-export-snapshot.Considerations.html
+  - id: dms-ongoing
+    text: "AWS DMS ongoing replication applies changes from a source database to a target database."
+    source: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html
+  - id: aws-backup-scheduled
+    text: "AWS Backup can schedule periodic RDS snapshot backups under a backup plan."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/rds-backup.html
+  - id: aws-backup-retention
+    text: "AWS Backup snapshot retention can exceed the 35-day maximum for continuous backups."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html
+  - id: mysql-standby-snapshot
+    text: "For a Multi-AZ RDS for MySQL DB instance, snapshots use the standby without suspending I/O on the primary."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html
 cards:
   - id: rds-007
     q: An accidental table deletion is committed on an RDS Multi-AZ DB instance. Is failover sufficient
@@ -148,6 +169,31 @@ cards:
     q: "Does scheduling an RDS snapshot every hour guarantee an hourly recovery point in another Region?"
     a: "No. Cross-Region snapshot copies can take hours to complete."
     facts: [cross-region-copy-duration]
+  - id: rds-125
+    q: "How does Amazon RDS DB cluster point-in-time recovery (RestoreDBClusterToPointInTime) restore data?"
+    a: "It creates a new DB cluster restored to an available time within the source cluster's backup retention period, leaving the source cluster unchanged."
+    facts: [cluster-pitr]
+  - id: rds-132
+    q: Can an Aurora snapshot export to Amazon S3 be restored directly as a DB cluster?
+    a: No. Aurora exports snapshot data for analysis, but the exported data cannot restore a DB cluster.
+    trap: true
+    facts: [aurora-snapshot-export, aurora-export-no-restore]
+  - id: rds-135
+    q: "Does AWS DMS ongoing replication replace a historical RDS backup for point-in-time recovery?"
+    a: "No. Ongoing replication applies source changes to the target; use a backup for historical recovery."
+    facts: [dms-ongoing, pitr-window]
+  - id: rds-141
+    q: "How can a team schedule Amazon RDS snapshots with AWS Backup?"
+    a: "Configure periodic snapshots in an AWS Backup plan."
+    facts: [aws-backup-scheduled]
+  - id: rds-142
+    q: "Can AWS Backup retain Amazon RDS snapshots longer than the continuous backup window?"
+    a: "Yes. Snapshot retention can exceed the 35-day continuous backup maximum."
+    facts: [aws-backup-retention]
+  - id: rds-146
+    q: "Does an RDS for MySQL Multi-AZ DB instance snapshot suspend primary I/O?"
+    a: "No. The backup is taken from the standby."
+    facts: [mysql-standby-snapshot]
 ---
 
 RDS backups provide earlier copies of a database for recovery after a data error. Point-in-time recovery (PITR) combines backups and transaction logs, which record database changes, to recover to an available time within the retention window. The backup guide describes backups of the whole DB instance.
@@ -156,12 +202,22 @@ RDS backups provide earlier copies of a database for recovery after a data error
 
 1. Set automated backup retention. A value of 0 disables automated backups for a DB instance; changing between 0 and a nonzero value causes an outage.
 2. RDS stores automated backups and manual DB snapshots in Amazon S3, and uploads transaction logs every five minutes. Check `LatestRestorableTime` before selecting a recovery point.
-3. Use PITR to restore to an available time before the error. RDS restores to a new DB instance without altering the source.
+3. Use PITR to restore to an available time before the error. RDS restores to a new DB instance or DB cluster (`RestoreDBClusterToPointInTime`) without altering the source.
 4. Preserve a manual or final snapshot when deleting an instance if you need a lasting recovery copy. Automated backups require an explicit retain choice to survive deletion for their retention period.
 5. For supported DB instances, cross-Region automated backup replication copies snapshots and transaction logs to a destination Region. Multi-AZ DB clusters do not support this feature.
 6. A snapshot restore can be available before all data has loaded from Amazon S3. Include this background loading and its effect on queries when assessing recovery readiness.
 
 ### Exam cues
+
+- If the question says does an RDS for MySQL Multi-AZ DB instance snapshot suspend primary I/O, think no. The backup is taken from the standby, because for a Multi-AZ RDS for MySQL DB instance, snapshots use the standby without suspending I/O on the primary.
+
+- If the question says can AWS Backup retain Amazon RDS snapshots longer than the continuous backup window, think yes. Snapshot retention can exceed the 35-day continuous backup maximum, because aWS Backup snapshot retention can exceed the 35-day maximum for continuous backups.
+
+- If the question says how can a team schedule Amazon RDS snapshots with AWS Backup, think configure periodic snapshots in an AWS Backup plan, because aWS Backup can schedule periodic RDS snapshot backups under a backup plan.
+
+- If the question says does AWS DMS ongoing replication replace a historical RDS backup for point-in-time recovery, think no. Ongoing replication applies source changes to the target; use a backup for historical recovery, because aWS DMS ongoing replication applies changes from a source database to a target database.
+
+- If the question says restore an Aurora cluster, think a DB cluster snapshot, because exported snapshot data in S3 cannot restore a cluster.
 
 - If the question says an hourly RDS snapshot schedule guarantees an hourly cross-Region recovery point, think copy completion time, because a copy can take hours.
 - If the question says an accidental deletion has reached the Multi-AZ standby, think PITR before the deletion, because synchronous replication also copies unwanted changes.

@@ -21,9 +21,6 @@ facts:
   - id: keys
     text: "A simple primary key is a partition key; a composite primary key adds a sort key and its combined values uniquely identify an item."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html
-  - id: size
-    text: "The item maximum is 400 KB including attribute names and values."
-    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html
   - id: global-tables
     text: DynamoDB global tables replicate a table across AWS Regions with managed replication, and every replica can serve reads and writes.
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html
@@ -39,27 +36,27 @@ facts:
   - id: regional-table
     text: "A DynamoDB table without global tables is Regional."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-global-table-design.html
+  - id: on-demand-capacity
+    text: "DynamoDB on-demand mode automatically adjusts table read and write capacity to traffic, without customer server administration."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html#Introduction
 cards:
   - id: dynamodb-049
     q: "Which AWS database service is a serverless, fully managed NoSQL database?"
     a: "Amazon DynamoDB is a distributed NoSQL database with single-digit millisecond performance at any scale."
     facts: [nosql]
   - id: dynamodb-008
-    q: "An application repeatedly reads DynamoDB items and accepts eventual consistency. What provides microsecond cache reads?"
-    a: "DAX. Cache hits avoid table reads. Strong and transactional reads pass through to DynamoDB without caching results."
-    facts: [dax, hit, strong]
+    q: "Which feature gives Amazon DynamoDB an in-memory cache for microsecond read response times?"
+    a: "Amazon DynamoDB Accelerator (DAX), an in-memory cache for DynamoDB reads."
+    facts: [dax]
   - id: dynamodb-015
-    q: "How do DynamoDB keys and size limits constrain flexible item attributes?"
-    a: "Non-key attributes can vary. A simple key identifies by partition key; a composite key identifies by partition and sort key. Each item is at most 400 KB, including names and values."
-    facts: [items, keys, size]
+    q: "Do all items in an Amazon DynamoDB table have to share the exact same set of attributes?"
+    a: "No. Non-key attributes may differ between items in a DynamoDB table."
+    trap: true
+    facts: [items]
   - id: dynamodb-071
     q: "Users in several AWS Regions must read and write the same Amazon DynamoDB data with low latency in their own Region. Which DynamoDB feature fits?"
     a: "DynamoDB global tables. AWS replicates the table across Regions, and every replica serves reads and writes."
     facts: [global-tables]
-  - id: dynamodb-072
-    q: Which DynamoDB operation can put or delete multiple items in one request?
-    a: BatchWriteItem can put or delete items in one or more tables.
-    facts: [batch-write]
   - id: dynamodb-073
     q: Can Amazon DynamoDB store JSON documents?
     a: Yes. DynamoDB supports document types such as maps for JSON documents.
@@ -72,6 +69,14 @@ cards:
     q: "Does an Amazon DynamoDB table replicate across Regions without global tables?"
     a: "No. A table without global tables is Regional; global tables replicate across Regions."
     facts: [regional-table, global-tables]
+  - id: dynamodb-092
+    q: "Which Amazon DynamoDB capacity mode handles changing request traffic without planning read and write capacity?"
+    a: "On-demand mode. DynamoDB adjusts capacity automatically, with no servers for the customer to manage."
+    facts: [on-demand-capacity]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [dynamodb-008, dynamodb-015]
 ---
 Amazon DynamoDB is a serverless NoSQL database for fast key-value and document access.
 
@@ -83,6 +88,7 @@ Amazon DynamoDB is a serverless NoSQL database for fast key-value and document a
 
 ### Exam cues
 
+- If the question says serverless NoSQL with capacity that follows unpredictable traffic, think DynamoDB on-demand mode, because it adjusts read and write capacity automatically.
 - If the question says a DynamoDB table grows as items are added, think automatic storage expansion, because DynamoDB increases storage as needed.
 - If the question says replicate DynamoDB data between Regions, think global tables, because a table without them is Regional.
 - If the question says serverless NoSQL or key-value at any scale, think DynamoDB.

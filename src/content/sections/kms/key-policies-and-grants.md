@@ -39,17 +39,35 @@ facts:
       caller account IAM policy.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html
   - id: grant-purpose
-    text: A grant gives a grantee specified allowed operations on one KMS key without editing key or IAM policies.
+    text: "A grant allows selected operations on one KMS key without editing policies, for exactly one grantee: either an IAM principal or an AWS service principal."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#grants
   - id: grant-lifecycle
-    text: Authorized callers remove grant permissions by retiring or revoking the grant.
-    source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#grants
+    text: "Retiring or revoking a grant removes its permissions; retirement is performed by an authorized principal specified in the grant, while revocation is typically performed by a key administrator."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#terms-retire-grant
   - id: grant-services
     text: AWS services commonly create grants to use KMS keys for a task and retire them when the task finishes.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#grants
   - id: grant-context
     text: Encryption-context constraints can limit grant permissions for symmetric encryption keys.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#grants
+  - id: creator-no-auto-access
+    text: The IAM principal that creates a KMS key receives no automatic permissions to manage or use the key.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html
+  - id: createkey-initial-policy
+    text: A principal permitted to call CreateKey can define the initial key policy during creation and grant itself permissions to the key.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html
+  - id: source-vpce
+    text: "A KMS key policy can use aws:SourceVpce to restrict key operations to a specific interface VPC endpoint, though requests from integrated AWS services do not come through that endpoint and can fail unless exempted."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/vpce-policy-condition.html
+  - id: caller-account
+    text: "A kms:CallerAccount condition limits a KMS policy statement to identities from the specified AWS account."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-caller-account
+  - id: tag-alias-authorization
+    text: "KMS supports attribute-based access control through tags and aliases on customer managed keys; permissions to change those attributes can therefore change key access."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/abac.html#about-abac-kms
+  - id: managed-service-scope
+    text: "An AWS managed KMS key belongs to the customer account but can be used only through its associated AWS service; aliases such as aws/redshift identify that service."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-key
 diagrams:
   - id: kms-cross-account-policy-access
     title: Cross-account policy access requires permission on both sides
@@ -119,6 +137,36 @@ cards:
       - grant-context
       - grant-lifecycle
       - grant-services
+  - id: kms-055
+    q: "An IAM user creates a KMS key with a key policy that names neither the user nor the account, and no grant exists. Does creating the key let the user manage or use it?"
+    a: "No. Creating a KMS key gives the creator no automatic permissions.\nThe caller of `CreateKey` can write the initial key policy to grant itself access, as long as the policy avoids lockout."
+    trap: true
+    facts:
+      - creator-no-auto-access
+      - createkey-initial-policy
+  - id: kms-059
+    q: "A KMS key policy restricts all key actions with aws:SourceVpce to an application VPC endpoint, and encrypted EBS or RDS operations start failing. Why?"
+    a: "Calls that an integrated service such as EBS makes to KMS for you can fail a VPC or VPC endpoint condition, even when the original request came through that endpoint.\nWrite the condition so it doesn't apply to those service calls, or use a separate key for service-integrated encryption."
+    trap: true
+    facts:
+      - source-vpce
+  - id: kms-079
+    q: "An AWS KMS key policy statement names all identities as Principal but must apply only to callers from one AWS account. Which condition narrows it?"
+    a: "`kms:CallerAccount`, matched to the required account ID. It scopes the statement to that account's identities."
+    facts: [caller-account]
+  - id: kms-080
+    q: "An AWS KMS team wants policies to select customer managed keys by tags or aliases. What access model fits, and which administrative permissions become security-sensitive?"
+    a: "Attribute-based access control (ABAC). Restrict tag and alias management because changing those attributes can allow or deny key use."
+    facts: [tag-alias-authorization]
+  - id: kms-077
+    q: "Can an AWS managed KMS key for Amazon Redshift be used directly for an unrelated application?"
+    a: "No. An AWS managed key can be used only through its associated AWS service."
+    trap: true
+    facts: [managed-service-scope]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [kms-077]
 ---
 AWS KMS authorizes key management and cryptographic operations, such as encryption and decryption, through key policies, IAM policies, and grants. A key policy is the permission document attached to one key. A principal is the identity making the request, such as a user, role, or AWS service.
 
@@ -136,13 +184,20 @@ AWS KMS authorizes key management and cryptographic operations, such as encrypti
 | IAM policy | On an identity | Grants delegated permissions or explicitly denies access |
 | Grant | On one key for a grantee | Allows selected operations until retired or revoked |
 
-Programmatic creation without a supplied policy produces the account-delegation statement.
+Programmatic creation without a supplied policy produces the account-delegation statement. The creator receives no automatic permissions unless the initial policy passed to `CreateKey` grants them.
+
+The `aws:SourceVpce` condition key restricts requests to a specific interface VPC endpoint. Requests from integrated AWS services can fail unless exempted.
+
+Each grant has exactly one grantee, either an IAM principal or an AWS service principal. Retiring and revoking both remove the grant and its permissions. Retirement is performed by an authorized principal specified in the grant; revocation is typically performed by a key administrator.
+
+Use `kms:CallerAccount` to limit a policy statement to identities from a particular account. Attribute-based access control (ABAC) can select customer managed keys through tags and aliases. Restrict who can change those attributes because changes can alter key access.
 
 ### Exam cues
 
 - If the question says IAM allows decrypt but KMS denies it, think key-policy delegation and explicit denies, because an IAM allow needs the key policy's permission to delegate.
 - If the question says another account must use a key, think both owning key policy and caller IAM policy, because neither policy alone completes policy-based cross-account access.
 - If the question says a service needs access for a task, think a grant, because the service can use and retire that permission without editing policies.
+- If the question says integrated AWS services fail after adding `aws:SourceVpce`, think service-principal exemptions, because AWS services do not call KMS through your VPC endpoint.
 
 ### Remember
 
@@ -151,3 +206,4 @@ Programmatic creation without a supplied policy produces the account-delegation 
 - Grants allow operations and can be retired or revoked.
 
 > **Trap:** The default account-principal statement enables IAM delegation; it does not give every IAM identity access to the key.
+> **Trap:** A KMS key creator gets no automatic permissions to the key. Requiring `aws:SourceVpce` without exempting integrated AWS services blocks those services from calling KMS.

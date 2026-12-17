@@ -42,9 +42,6 @@ facts:
   - id: spillover
     text: Requests above provisioned capacity can use on-demand capacity when concurrency remains available and can experience cold starts.
     source: https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html#provisioned-concurrency
-  - id: scaling-rate
-    text: "Each Lambda function can scale by up to 1,000 execution environments every 10 seconds in each Region, and unused scaling capacity does not accrue."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html#scaling-rate
   - id: concurrent-executions-alarm
     text: "Lambda sends metrics such as ConcurrentExecutions, the number of function instances processing events, to CloudWatch every minute, where alarms can respond to changes in utilization."
     source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics.html
@@ -89,10 +86,6 @@ cards:
     facts:
       - spillover
       - reserved-cap
-  - id: lambda-065
-    q: "How fast can one Lambda function add concurrency during a sudden burst?"
-    a: "Up to 1,000 more execution environments every 10 seconds per function per Region, within the account concurrency quota."
-    facts: [scaling-rate]
   - id: lambda-078
     q: "An AWS Lambda function can scale out quickly and overwhelm a downstream database. How can the team be warned before concurrency gets too high?"
     a: "Create an Amazon CloudWatch alarm on the Lambda `ConcurrentExecutions` metric (or `Invocations`) with the expected threshold.\nLambda publishes these metrics to CloudWatch every minute."

@@ -7,20 +7,17 @@ facts:
     text: A role trust policy controls who may assume the role.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#term_trust-policy
   - id: role-permissions
-    text: A role permissions policy defines the actions and resources available through the role.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#iam-term-role
+    text: A role permissions policy defines its allowed actions and resources. AWS evaluates applicable policies
+      when the role makes a request, so editing permissions can affect sessions that are already active.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies-introduction
   - id: profile-limit
     text: An instance profile can contain only one role; a role can appear in multiple profiles.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html#id_roles_use_switch-role-ec2_instance-profiles
-  - id: profile-creation
-    text: The console creates an instance profile with the same name for an EC2 role; CLI and API users create the
-      profile separately.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html#id_roles_use_switch-role-ec2_instance-profiles
   - id: group-members
     text: IAM groups contain users, and users receive permissions from policies attached to their groups.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html#id_groups
   - id: group-not-principal
-    text: An IAM group cannot be a Principal in a resource policy.
+    text: An IAM user group distributes permissions but cannot authenticate, sign in, or be a Principal in a resource policy.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html#id_groups
   - id: group-no-nesting
     text: IAM groups cannot contain other groups.
@@ -67,6 +64,21 @@ facts:
   - id: role-session-duration
     text: "An AssumeRole session lasts one hour by default and can be set from 15 minutes up to the role's maximum session duration; role chaining, using one role's credentials to assume another, limits the session to one hour."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html
+  - id: cli-precedence
+    text: The AWS CLI checks credential sources in precedence order, selecting shared credentials files before EC2 instance-profile metadata credentials when both exist.
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html#configure-precedence
+  - id: sqs-queue-actions
+    text: "IAM policies can grant SQS SendMessage, ReceiveMessage and DeleteMessage on specified queue resources."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-api-permissions-reference.html
+  - id: get-role-policy
+    text: "IAM GetRole retrieves role information; GetRolePolicy retrieves an inline policy embedded in a role."
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html
+  - id: role-arn-pattern
+    text: "An IAM role ARN identifies its account and a wildcard in its resource portion can match multiple roles."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html
+  - id: autoscaling-role-delete
+    text: "Delete all dependent Auto Scaling groups before deleting their service-linked role."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-service-linked-role.html
 cards:
   - id: iam-011
     q: Does an IAM role trust policy grant the resulting session permission to read application data?
@@ -89,7 +101,7 @@ cards:
       - key-rotation
   - id: iam-028
     q: Can an IAM group contain another group or be named as Principal in an S3 bucket policy?
-    a: No. Groups contain users and distribute identity-policy permissions; they are not authenticated principals.
+    a: No. Groups distribute permissions to their user members. They cannot authenticate or sign in, so they cannot be principals in a resource policy.
     trap: true
     facts:
       - group-members
@@ -122,11 +134,16 @@ cards:
     q: "A script uses the AWS CLI on Amazon EC2 and needs AWS permissions without storing long-term access keys. How can it obtain credentials?"
     a: "Use the instance's attached IAM role. The AWS CLI can retrieve its temporary credentials from instance metadata."
     facts: [cli-instance-credentials]
-  - id: iam-125
-    q: "How is an IAM instance profile created when an EC2 role is configured in the console versus the CLI or API?"
-    a: "The console creates a profile with the same name; CLI and API users create it separately."
-    facts: [profile-creation]
-
+  - id: iam-146
+    q: An EC2 instance has an attached IAM role, yet an AWS CLI command on that instance uses an old IAM user key. Why?
+    a: The AWS CLI checks shared credentials files before EC2 instance-profile metadata. Remove or override the higher-priority credentials so it uses the instance role.
+    trap: true
+    facts: [cli-precedence]
+  - id: iam-158
+    q: "An application uses an active IAM role session when an administrator changes the role permissions policy. Must the session expire before its requests can be affected?"
+    a: "No. AWS evaluates applicable policies on requests, so permission changes can affect an active role session."
+    trap: true
+    facts: [role-permissions]
 diagrams:
   - id: iam-ec2-credentials
     title: EC2 applications use temporary role credentials
@@ -175,7 +192,7 @@ diagrams:
 revised:
   - date: 2026-11-23
     note: The role chaining card now tests instance profile creation.
-    cards: [iam-125]
+    cards: []
   - date: 2026-11-23
     note: The role policy card now tests instance profile limits.
     cards: [iam-025]
@@ -185,22 +202,24 @@ IAM identities determine who makes a request. A role supplies permissions throug
 
 ### How it works
 
-1. Set the role trust policy to identify who can assume it. Attach a permissions policy for the actions and resources the application needs.
-2. Put the role in an instance profile and attach the profile to EC2. The console creates the profile for an EC2 role; CLI and API workflows create it separately.
-3. The application retrieves temporary credentials from instance metadata, information available to software on the instance. An AWS software development kit (SDK) instance profile credential provider can refresh them as EC2 rotates them. The AWS CLI can also retrieve the attached role's temporary credentials from metadata.
+1. Set the role trust policy to identify who can assume it. Attach a permissions policy for the actions and resources the application needs. Applicable policies are evaluated on requests, so permission edits can affect sessions that are already active.
+2. Attach an IAM role to a running or stopped EC2 instance. An instance profile can contain one role.
+3. Applications and the AWS CLI can retrieve the attached role's temporary credentials from EC2 instance metadata, information available to software on the instance.
 4. For human access, IAM groups distribute policies to their user members. Multi-factor authentication (MFA) adds an independent factor: a password is something known, a security key is something held, and a biometric is something inherent to the person.
 5. If an application still uses a user access key, create its replacement while the old key is active. Update every consumer, inspect usage, deactivate the old key, test, then delete it after confirming the transition.
 
 ### Exam cues
 
-- If the question says EC2 needs AWS access without embedded keys, think role plus instance profile, because the application can retrieve refreshed temporary credentials.
+- If the question says grant an application SQS access, think SendMessage, ReceiveMessage and DeleteMessage on the required queue ARNs. Role ARNs include the account ID and can use a resource wildcard.
+- If the question says inspect an IAM role, think GetRole for role details and GetRolePolicy for its inline policy. Delete dependent Auto Scaling groups before deleting their service-linked role.
+- If the question says EC2 needs AWS access without embedded keys, think an attached IAM role, because the application can retrieve temporary credentials from instance metadata.
 - If the question says role assumption succeeds but a read fails, think role permissions policy, because trust only authorizes assumption.
-
+- If the question says AWS CLI on EC2 ignores the attached instance role, think shared credentials or environment variables, because CLI credential precedence checks them before instance metadata.
 ### Remember
 
 - An instance profile contains one role. A role can be in multiple profiles.
 - A user can have at most two access keys, allowing old and replacement keys to overlap.
-- Group policies contribute to user permissions. Groups cannot be nested or named as principals, the authenticated identities in requests.
+- Group policies contribute to user permissions. Groups cannot sign in, be nested, or be named as principals, the authenticated identities in requests.
 - Root and IAM users have separate MFA configurations.
 - A CodeArtifact token needs `sts:GetServiceBearerToken` and `codeartifact:GetAuthorizationToken`. An EC2 CloudWatch agent can use an instance role with `CloudWatchAgentServerPolicy`.
 - AssumeRole: one hour by default, 15 minutes up to the role maximum. Role chaining: one hour at most.
