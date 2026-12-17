@@ -123,6 +123,15 @@ facts:
   - id: environment-monitoring
     text: "Elastic Beanstalk uses Amazon CloudWatch to monitor environment resources, and CloudWatch alarms can watch those metrics."
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.cloudwatch.html
+  - id: eb-resources-elasticache
+    text: An Elastic Beanstalk .ebextensions Resources entry can define an ElastiCache cluster for the environment.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customize-environment-resources-elasticache.html
+  - id: eb-terminate-resources
+    text: Terminating an Elastic Beanstalk environment removes its managed resources, subject to applicable deletion policies.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environments-dashboard-actions.html
+  - id: eb-in-place-deployment
+    text: Elastic Beanstalk can deploy application versions to existing environment instances.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.html
 cards:
   - id: elastic-beanstalk-069
     q: How can Elastic Beanstalk encrypt traffic between a load balancer and its instances?
@@ -272,6 +281,8 @@ For multiple containers, use Docker Compose or the ECS-based Docker platform. Th
 
 ### Exam cues
 
+- If the question says define an ElastiCache cluster in an Elastic Beanstalk source bundle, think .ebextensions Resources, because it adds the cluster to the environment.
+- If the question says deploy a new application version, think existing environment resources can remain, because a deployment can update existing instances.
 - If the question says encrypt the load balancer connection to instances, think HTTPS forwarding and instance TLS termination, because the backend connection needs encryption too.
 - If the question says version creation fails at the quota, think manual deletion, because the lifecycle policy runs after successful creation.
 - If the question says deploy several containers, think Docker Compose or the ECS-based Docker platform, because both support multiple containers.

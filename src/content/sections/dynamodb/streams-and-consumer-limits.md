@@ -5,6 +5,21 @@
   "order": 20,
   "facts": [
     {
+      "id": "transaction-propagation",
+      "text": "After a DynamoDB transaction completes, its stream records propagate gradually and can be interleaved with records from other transactions.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html#transaction-apis-txwriteitems"
+    },
+    {
+      "id": "transaction-read-snapshot",
+      "text": "TransactGetItems can provide an atomic snapshot of items changed by a transaction.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html#transaction-apis-txwriteitems"
+    },
+    {
+      "id": "transaction-stream-guarantees",
+      "text": "DynamoDB stream consumers cannot assume transaction-level atomicity or ordering for those records.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html#transaction-apis-txwriteitems"
+    },
+    {
       "id": "stream",
       "text": "DynamoDB Streams records item modifications in near real time for 24 hours.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html"
@@ -150,6 +165,8 @@ DynamoDB Streams is a log of item changes for reacting to inserts, updates, and 
 | `NEW_AND_OLD_IMAGES` | Both images |
 
 ### Exam cues
+
+- If the question says a stream consumer needs an atomic view of a transaction, think a transactional read, because stream records can arrive separately and interleaved.
 
 - If the question says route DynamoDB API events through EventBridge, think CloudTrail, because service events reach CloudTrail on a best-effort basis.
 

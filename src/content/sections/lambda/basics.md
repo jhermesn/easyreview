@@ -27,6 +27,9 @@ facts:
   - id: five-minute-task
     text: "A five-minute job fits within Lambda's configurable function timeout; set the timeout high enough for the expected work."
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html#configuration-timeout
+  - id: configured-runtime
+    text: "A Lambda function uses a selected runtime for its language, and Lambda invokes it inside an isolated execution environment."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html
 cards:
   - id: lambda-081
     q: "How does billing work for AWS Lambda compute resources?"
@@ -53,6 +56,9 @@ cards:
     a: "Yes. Set the function timeout to allow the expected runtime and a margin for variation."
     facts: [five-minute-task]
 revised:
+  - date: 2026-12-17
+    note: "Added the relationship between the selected runtime and the execution environment."
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [lambda-081]
@@ -70,6 +76,8 @@ AWS Lambda runs your code when an event happens, with no servers for you to mana
 
 Lambda@Edge runs functions for CloudFront events near viewers without servers to manage. Lambda also supports function deployment from an Amazon ECR container image.
 
+Choose a runtime for the function language. Lambda runs the function in an isolated execution environment.
+
 ### Exam cues
 
 - If the question says a scheduled task lasts five minutes, think Lambda with an adequate timeout, because that runtime is within the configurable limit.
@@ -78,6 +86,7 @@ Lambda@Edge runs functions for CloudFront events near viewers without servers to
 
 ### Remember
 
+- The selected runtime supplies the function language environment.
 - Serverless: no servers to provision or patch.
 
 > **Trap:** Lambda is serverless compute for event-driven code; long-running servers you control are EC2.

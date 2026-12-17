@@ -54,7 +54,7 @@ facts:
     text: "When CloudWatch agent data is missing, compare the configured Region and log group with the destination being viewed in the console."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/troubleshooting-CloudWatch-Agent.html#troubleshooting-CloudWatch-Agent-data-not-appearing
   - id: agent-file-destinations
-    text: "The CloudWatch agent accepts a list of log file collection entries, each with a destination log group and stream; an entry can also set retention for its entire log group."
+    text: "The CloudWatch agent accepts log file collection entries with destination groups and streams, and optional group-wide retention; if both entry-level and global log stream names are omitted, the stream name defaults to {instance_id}."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Configuration-File-Logssection
   - id: agent-procstat
     text: "The CloudWatch agent procstat plugin monitors individual processes on Linux and supported Windows Server versions, selecting them by PID file, process name, or command line."
@@ -80,6 +80,21 @@ facts:
     text: CloudWatchAgentServerPolicy grants metric and log publishing permissions and GetParameter
       access to AmazonCloudWatch-* parameters.
     source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchAgentServerPolicy.html#CloudWatchAgentServerPolicy-json
+  - id: service-log-delivery
+    text: "AWS services can publish logs to CloudWatch Logs through service integrations; missing required delivery permissions cause log delivery to fail."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AWS-logs-and-resource-policy.html#AWS-logs-and-resource-policy
+  - id: agent-metric-protocols
+    text: "On Linux, the CloudWatch agent can receive custom metrics through collectd or StatsD; an application can send measurements using a standard StatsD client."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Linux-section
+  - id: direct-log-events
+    text: "PutLogEvents uploads a batch of application log events to a specified CloudWatch Logs stream."
+    source: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html#API_PutLogEvents
+  - id: agent-metric-dimensions
+    text: "The CloudWatch agent uses append_dimensions to attach supported EC2 dimensions to collected metrics and aggregation_dimensions to publish aggregates grouped by selected dimensions."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Common
+  - id: agent-collection-interval
+    text: "The CloudWatch agent collects metrics every 60 seconds by default; setting metrics_collection_interval below 60 seconds collects high-resolution metrics."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Configuration-File-Agentsection
 cards:
   - id: cloudwatch-005
     q: An EC2 application needs memory use, disk space use, and application log files in CloudWatch.
@@ -155,6 +170,18 @@ cards:
       writes those parameters. EC2 can use instance profile credentials; on-premises agents can use
       a shared credential profile.
     facts: [agent-server-policy-2, agent-admin-policy, agent-credentials]
+  - id: cloudwatch-191
+    q: "A Linux application already emits measurements through StatsD or collectd. How can it send those custom metrics to Amazon CloudWatch?"
+    a: "Configure the CloudWatch agent to receive the matching protocol. Applications can use a standard StatsD client to send measurements to the agent."
+    facts: [agent-metric-protocols]
+  - id: cloudwatch-195
+    q: "What is the default CloudWatch agent metric collection interval, and how can an application collect high-resolution measurements?"
+    a: "60 seconds. Set metrics_collection_interval below 60 seconds to collect high-resolution metrics."
+    facts: [agent-collection-interval]
+revised:
+  - date: 2026-12-17
+    note: "Added direct log publishing, service delivery permissions, agent protocols, and collection and stream defaults."
+    cards: []
 ---
 The CloudWatch agent collects measurements and log files from inside a server. It fills the gap between EC2 host monitoring and what the operating system or application knows, such as memory use and free disk space.
 
@@ -162,9 +189,11 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 
 1. Grant the server permission to publish telemetry, meaning operational measurements and events.
 2. Install the agent and configure which guest metrics and file paths to collect. On Linux, it can collect per-core CPU and device disk I/O measurements. Use procstat for measurements from selected processes on Linux or supported Windows servers.
-3. Give each log file collection entry its destination group and stream. An entry's retention setting applies to the entire destination log group. Start the agent to send the data.
+3. Give each log file collection entry its destination group and stream. An entry's retention setting applies to the entire destination log group. Without an entry-level or global stream name, the agent uses `{instance_id}`. Start the agent to send the data.
 4. For application metrics carried in logs, emit embedded metric format (EMF), structured log data containing metric definitions. CloudWatch extracts those metrics asynchronously without a separate PutMetricData call. Applications can also publish custom measurements directly through PutMetricData.
-5. If data is missing, compare the configured Region and log group with the console view, then check publishing permissions and endpoint access.
+5. On Linux, configure the agent to receive application measurements through StatsD or collectd. The default metric collection interval is 60 seconds; set `metrics_collection_interval` below 60 seconds for high-resolution collection. Use `append_dimensions` for supported EC2 dimensions and `aggregation_dimensions` for selected aggregates.
+6. Applications can send log event batches directly with PutLogEvents. AWS service integrations can also deliver logs to CloudWatch Logs; grant the delivery permissions each integration requires.
+7. If data is missing, compare the configured Region and log group with the console view, then check publishing permissions and endpoint access.
 
 ### Exam cues
 
@@ -178,6 +207,8 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 
 ### Remember
 
+- The agent collects metrics every 60 seconds by default; shorter intervals collect high-resolution metrics.
+- Log stream names default to `{instance_id}` when neither configuration level supplies a name.
 - File collection entries can use different log groups and streams; retention applies to the whole group.
 - PutMetricData lets an application publish its own measurements without installing the agent.
 - Traditional agent metrics use `CWAgent` by default and incur custom metric charges.

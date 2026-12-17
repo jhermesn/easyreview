@@ -51,8 +51,8 @@ facts:
     text: Signed URLs do not prevent direct origin access.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.html#private-content-overview
   - id: signed-s3-origin
-    text: OAC and removal of direct S3 read permissions prevent viewers from bypassing CloudFront via S3 URLs.
-    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.html#private-content-overview
+    text: "An S3 bucket policy can let the CloudFront service principal read a private origin through OAC, with access limited to requests for the intended distribution."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html#oac-permission-to-access-s3
   - id: signed-custom-origin
     text: "A secret custom header checked by an internet-facing ALB can restrict CloudFront origin access, but anyone who learns its name and value can send it directly; restrict the ALB security group to CloudFront origin-facing addresses as an additional control."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html#restrict-alb-add-custom-header
@@ -76,6 +76,12 @@ facts:
   - id: signed-cookie-definition
     text: A client stores cookie values and returns them in a Cookie header with later requests.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-cookies.html#private-content-how-signed-cookies-work
+  - id: legacy-active-key-limit
+    text: An AWS account can have at most two active legacy CloudFront signing key pairs managed by its root user.
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html#choosing-key-groups-or-AWS-accounts
+  - id: legacy-trusted-signer
+    text: "A legacy CloudFront trusted signer is an AWS account containing a CloudFront key pair; a cache behavior trusts that account to issue signed URLs or signed cookies."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html#private-content-trusted-signers
 diagrams:
   - id: cloudfront-signed-access-flow
     title: The application grants access and CloudFront checks it
@@ -193,7 +199,14 @@ cards:
     q: "A CloudFront team must delegate signing-key management and automate rotation without root-user access. Which signer configuration fits?"
     a: "Trusted key groups. IAM permissions and the CloudFront API support delegated management and rotation; legacy account key pairs require root-user console access."
     facts: [signed-key-management]
+  - id: cloudfront-109
+    q: "Which principal should an S3 bucket policy allow when Amazon CloudFront uses OAC to read a private origin?"
+    a: "The CloudFront service principal, cloudfront.amazonaws.com. Limit the grant to requests on behalf of the intended distribution."
+    facts: [signed-s3-origin]
 revised:
+  - date: 2026-12-17
+    note: "S3 origin permissions are scoped to a CloudFront distribution, and legacy trusted signers are identified as AWS accounts with CloudFront key pairs."
+    cards: []
   - date: 2026-12-10
     note: "A custom origin header can be replayed if disclosed; combine it with network restrictions, and prefer key groups for delegated signing-key rotation."
     cards: [cloudfront-019]
@@ -206,7 +219,7 @@ Signed URLs and signed cookies let CloudFront enforce an application's decision 
 2. The application determines whether a viewer may access the content. It uses its private key to sign a URL or cookie policy, the rules that set the permitted resource and access period.
 3. For a signed URL, the viewer requests the returned link. For signed cookies, the application sends three `Set-Cookie` headers; the client stores these values and returns them with content requests. A cookie is a value a client stores and sends with later requests.
 4. CloudFront uses the public key to check the signature and evaluates the policy. Once access is permitted, it serves a cached copy or retrieves the file from the origin.
-5. Restrict the origin separately. For S3, use origin access control (OAC); for an internet-facing ALB, require a secret custom header and restrict its security group to CloudFront origin-facing addresses. A leaked header can be sent by other clients. See the origin access control section for private VPC origins.
+5. Restrict the origin separately. For S3, use origin access control (OAC) and grant the CloudFront service principal bucket access for the intended distribution; for an internet-facing ALB, require a secret custom header and restrict its security group to CloudFront origin-facing addresses. A leaked header can be sent by other clients. See the origin access control section for private VPC origins.
 
 Use signed URLs for individual downloads or clients that cannot store cookies. Use signed cookies for access to many files while preserving existing URLs.
 
@@ -217,7 +230,7 @@ Use signed URLs for individual downloads or clients that cannot store cookies. U
 | Optional client IP range | No | Yes |
 | Wildcard resource for multiple files | No | Yes |
 
-Legacy account key pairs require root-user console management. Trusted key groups support IAM delegation and API-based rotation.
+A legacy trusted signer is an AWS account with a CloudFront key pair trusted by the cache behavior. Legacy account key pairs require root-user console management. Trusted key groups support IAM delegation and API-based rotation.
 
 ### Exam cues
 
@@ -227,6 +240,7 @@ Legacy account key pairs require root-user console management. Trusted key group
 
 ### Remember
 
+- An AWS account can have two active legacy CloudFront signing key pairs.
 - The application signs with the private key; CloudFront checks with the public key.
 - Signed cookies require three `Set-Cookie` headers.
 - A signed URL takes precedence over signed cookies when both are present.

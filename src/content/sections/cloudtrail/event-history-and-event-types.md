@@ -57,7 +57,14 @@ facts:
   - id: iam-api-calls
     text: "CloudTrail records IAM API calls for auditing."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html
+  - id: parameter-store-api
+    text: CloudTrail captures Parameter Store API activity from Systems Manager tools and SDKs.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-logging-auditing.html
 cards:
+  - id: cloudtrail-077
+    q: How can AWS CloudTrail identify who accessed a Systems Manager parameter and when?
+    a: Inspect the Parameter Store API event identity and time in CloudTrail.
+    facts: [parameter-store-api, event-fields]
   - id: cloudtrail-001
     q: A security group was changed outside a CloudFormation deployment yesterday. How can investigators
       identify the caller?
@@ -130,6 +137,7 @@ CloudTrail records supported activity in an AWS account so investigators can ide
 
 ### Exam cues
 
+- If the question says identify a Parameter Store API caller and time, think CloudTrail events, because they record Systems Manager activity and event details.
 - If the question says audit IAM API activity, think CloudTrail, because it records IAM API calls.
 - If the question says audit KMS Decrypt calls, think CloudTrail management events, because KMS operations are recorded subject to event selection.
 - If the question says a security group changed outside a deployment, think CloudTrail management events, because the event identifies the caller and action.

@@ -57,6 +57,9 @@ facts:
   - id: sqlserver-tde
     text: "SQL Server Transparent Data Encryption encrypts database files at rest and decrypts data when read."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-sqlserver-features.smk.html
+  - id: kerberos-authentication
+    text: "Amazon RDS supports Kerberos with Active Directory for centralized database-user authentication and single sign-on. Documented integrations include SQL Server, Oracle and PostgreSQL; MariaDB does not support Kerberos authentication."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/database-authentication.html#kerberos-authentication
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
@@ -117,6 +120,10 @@ cards:
     q: "What does SQL Server Transparent Data Encryption protect on Amazon RDS?"
     a: "It encrypts database files at rest and decrypts data on read."
     facts: [sqlserver-tde]
+  - id: rds-162
+    q: "An application connecting to Amazon RDS for PostgreSQL must use existing Active Directory identities for database sign-on. Which authentication option fits?"
+    a: "Kerberos authentication integrated with Active Directory. It provides centralized database-user authentication and single sign-on."
+    facts: [kerberos-authentication]
 ---
 RDS security includes encryption at rest and SSL/TLS encryption for connections. Maintenance behavior on Multi-AZ is another common exam topic.
 
@@ -126,6 +133,7 @@ RDS security includes encryption at rest and SSL/TLS encryption for connections.
 2. To fix an unencrypted instance: snapshot, encrypted copy, restore (or blue/green).
 3. To share an encrypted snapshot: it must use a customer managed key shared with the target account.
 4. Clients use SSL/TLS to encrypt connections in transit.
+5. For database-user single sign-on with Active Directory, consider Kerberos on a supported engine, such as SQL Server, Oracle or PostgreSQL. MariaDB does not support Kerberos authentication.
 
 For IAM database authentication, grant the application role `rds-db:connect` on the database-user ARN. That ARN identifies the DB instance resource ID and the configured database user name, so the grant can target one database account.
 
@@ -136,6 +144,7 @@ For IAM database authentication, grant the application role `rds-db:connect` on 
 
 ### Exam cues
 
+- If the question says use Active Directory identities for RDS database single sign-on, think Kerberos on a supported engine, because it centralizes database-user authentication.
 - If the question says encrypt SQL Server database files, think Transparent Data Encryption, because SQL Server encrypts data at rest and decrypts it on read.
 - If the question says can encryption be disabled on an existing encrypted Amazon RDS DB instance, think no. The encrypted instance cannot be changed to unencrypted, because encryption cannot be turned off on an existing encrypted RDS DB instance.
 - If the question says can Amazon RDS directly restore an unencrypted snapshot to an encrypted DB instance, think no. Make an encrypted snapshot copy first, then restore it, because rDS cannot restore an unencrypted backup or snapshot directly to an encrypted DB instance.

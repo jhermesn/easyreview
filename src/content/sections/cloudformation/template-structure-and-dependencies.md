@@ -3,6 +3,9 @@ title: Template structure and dependencies
 level: associate
 order: 10
 facts:
+  - id: stackset-cli-instances
+    text: With the CloudFormation CLI, create a StackSet before creating its stack instances in target accounts and Regions.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-getting-started-create-self-managed.html#stacksets-getting-started-self-managed-cli
   - id: resource-charges
     text: "Resources created by CloudFormation incur their applicable service charges."
     source: https://aws.amazon.com/cloudformation/pricing/
@@ -16,15 +19,15 @@ facts:
     text: Resources is the only required template section.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html#template-anatomy
   - id: logical-id
-    text: A template resource has a logical ID, a resource type, and its configuration properties.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html#template-anatomy
+    text: "A template resource declaration uses a logical ID, type, and properties; the logical ID identifies it inside the template, while a physical ID identifies the created resource outside the template."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html#resources-section-physical-id
   - id: optional-sections
     text: Parameters, Mappings, Conditions, Outputs, Metadata, Rules, and Transform are optional
       template sections.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html#template-anatomy
   - id: outputs
-    text: Outputs exposes selected stack values such as resource identifiers.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html#template-anatomy
+    text: "Each CloudFormation output defines a Value to return and may include a Description explaining that value."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html#outputs-section-structure-output-fields
   - id: ref
     text: Ref returns a parameter value or the resource-specific identifying value documented for a
       resource.
@@ -44,8 +47,7 @@ facts:
       referenced resource is created and updated first and deleted last."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-dependson.html#aws-attribute-dependson
   - id: explicit-order
-    text: DependsOn explicitly orders resource operations that CloudFormation might otherwise perform in
-      parallel.
+    text: "DependsOn accepts one logical ID or a list of logical IDs; CloudFormation creates the dependent resource after all named prerequisites have been created."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-dependson.html#aws-attribute-dependson
   - id: infrastructure-composer
     text: "AWS Infrastructure Composer visualizes and builds CloudFormation templates on a drag-and-drop canvas; its standalone console ends on December 21, 2026, leaving a visual editor in the console pages that embedded it and the full experience in the AWS Toolkit for VS Code."
@@ -60,7 +62,7 @@ facts:
     text: "The WebsiteConfiguration of an AWS::S3::Bucket can set website index and error documents."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-s3-bucket-websiteconfiguration.html#aws-properties-s3-bucket-websiteconfiguration-properties
   - id: describe-outputs
-    text: "The CloudFormation describe-stacks command returns stack outputs."
+    text: "Stack outputs can be read in the CloudFormation console Outputs tab or retrieved with the describe-stacks command."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html
   - id: gateway-dependency
     text: "An EC2 instance with a public IP in a template that creates its VPC and internet gateway depends on the VPC gateway attachment."
@@ -83,7 +85,20 @@ facts:
   - id: sam-codeuri
     text: "The AWS SAM AWS::Serverless::Function CodeUri property identifies function code using an S3 URI, a local path, or a FunctionCode object."
     source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html#sam-function-codeuri
+  - id: ec2-launch-properties
+    text: "AWS::EC2::Instance uses ImageId to choose the AMI and InstanceType to choose the instance type."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html#aws-resource-ec2-instance-properties
+  - id: parameter-interface
+    text: "AWS::CloudFormation::Interface metadata organizes parameter groups and display labels in the CloudFormation console; CLI and API calls do not use that metadata."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-cloudformation-interface.html
+  - id: property-reference
+    text: "CloudFormation resource reference pages specify a property’s type, whether it is required, and the update behavior of changing it."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html#aws-resource-s3-bucket-properties
 cards:
+  - id: cloudformation-232
+    q: Which CloudFormation CLI operations deploy a new StackSet to target accounts and Regions?
+    a: Create the StackSet, then use create-stack-instances to deploy to the targets.
+    facts: [stackset-cli-instances]
   - id: cloudformation-164
     q: "How can a team track revisions to CloudFormation infrastructure templates?"
     a: "Store the templates in a version control system."
@@ -158,6 +173,22 @@ cards:
     q: "Which AWS SAM function property identifies the location of function code?"
     a: "CodeUri on AWS::Serverless::Function."
     facts: [sam-codeuri]
+  - id: cloudformation-220
+    q: "How does a CloudFormation resource logical ID differ from its physical ID?"
+    a: "The logical ID identifies the declaration within the template. The physical ID identifies the resource that was created."
+    facts: [logical-id]
+  - id: cloudformation-221
+    q: "An application resource in CloudFormation must wait for several resources that it does not reference. How can the template express those prerequisites?"
+    a: "Set DependsOn to a list of their logical IDs. CloudFormation creates the application resource after all listed resources are created."
+    facts: [explicit-order]
+  - id: cloudformation-222
+    q: "Which CloudFormation output fields hold the returned data and explain its purpose?"
+    a: "Value holds the returned data; the optional Description explains it."
+    facts: [outputs]
+  - id: cloudformation-224
+    q: "Which AWS::EC2::Instance properties select the AMI and instance type in a CloudFormation template?"
+    a: "ImageId selects the AMI; InstanceType selects the instance type."
+    facts: [ec2-launch-properties]
 diagrams:
   - id: cfn-dependency-order
     title: Create dependencies before their consumers
@@ -202,6 +233,9 @@ diagrams:
       - Create the referenced resource before its dependent.
       - Complete the remaining stack resources according to their dependencies.
 revised:
+  - date: 2026-12-17
+    note: "Expanded template resource identifiers, explicit dependencies, output fields, parameter presentation, and property reference guidance."
+    cards: []
   - date: 2026-12-09
     note: The standalone Infrastructure Composer console now ends on December 21, 2026, not December 7.
 ---
@@ -209,10 +243,10 @@ CloudFormation turns a JSON or YAML template into a stack, a group of resources 
 
 ### How it works
 
-1. Define resources under `Resources`. A logical ID is the name used to refer to a resource inside the template.
+1. Define resources under `Resources`. A logical ID is the name used to refer to a resource inside the template; a physical ID identifies the created resource outside the template. Resource property references document types, required status, and update behavior. For `AWS::EC2::Instance`, `ImageId` selects the AMI and `InstanceType` selects the instance type.
 2. Supply optional inputs and logic using the sections below.
-3. Use `Ref` for a parameter value or a resource's identifying value, and `Fn::GetAtt` for a documented attribute. Use `Fn::Sub` to substitute string variables or `Fn::Join` to join strings with a separator.
-4. CloudFormation follows dependencies and runs independent operations in parallel. A referenced resource is created and updated first, then deleted last. Add `DependsOn` when the required order has no reference.
+3. Use `Ref` for a parameter value or a resource's identifying value, and `Fn::GetAtt` for a documented attribute. Use `Fn::Sub` to substitute string variables, `Fn::Join` to join strings with a separator, or `Fn::Split` to turn a delimited string into a list.
+4. CloudFormation follows dependencies and runs independent operations in parallel. A referenced resource is created and updated first, then deleted last. Add `DependsOn` when the required order has no reference. It accepts a logical ID or a list and waits for every named prerequisite to be created.
 5. To change an existing environment, update its stack with the revised template or parameters. CloudFormation compares them with the stack's current template and parameters to determine resource changes.
 
 | Section | Purpose |
@@ -220,15 +254,18 @@ CloudFormation turns a JSON or YAML template into a stack, a group of resources 
 | Parameters | Inputs supplied for creation or update |
 | Mappings | Lookup tables |
 | Conditions | Decide whether resources exist or properties get values |
-| Outputs | Expose selected stack values |
-| Metadata | Additional template information |
+| Outputs | Return a `Value` with an optional `Description` |
+| Metadata | Additional information; `AWS::CloudFormation::Interface` groups and labels console parameters |
 | Rules | Validate parameters together |
 | Transform | Optional template section |
+
+Read completed stack outputs in the console **Outputs** tab or with `describe-stacks`. Interface metadata only affects console presentation.
 
 A public EC2 instance in a template that also creates its VPC and internet gateway needs `DependsOn` on the gateway attachment. Resource import adopts supported resources, while drift detection compares actual settings with the expected configuration.
 
 ### Exam cues
 
+- If the question says deploy a new StackSet using the CLI, think create the StackSet and then its stack instances, because the instances deploy stacks to the selected targets.
 - If the question says embed Lambda Python or Node.js source in CloudFormation, think `Code.ZipFile` and `Handler`, because they hold the source and select its entry point.
 - If the question says locate AWS SAM function code, think `CodeUri`, because it identifies a local path or S3 location.
 - If the question says adopt an existing supported resource, think resource import, because it brings the resource under stack management without recreating it. An S3 bucket WebsiteConfiguration can set index and error documents, and describe-stacks returns outputs.

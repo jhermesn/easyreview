@@ -18,6 +18,9 @@ facts:
   - id: scheduler-lambda
     text: "EventBridge Scheduler can invoke Lambda on a recurring timetable defined by a cron expression."
     source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html
+  - id: cloudwatch-alarm-events
+    text: "CloudWatch sends an event to EventBridge whenever an alarm changes state, so EventBridge rules can route that change to targets."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-eventbridge.html#cloudwatch-and-eventbridge
 cards:
   - id: eventbridge-052
     q: "Several services must react when an order is placed, without the order service knowing about them. Which AWS service routes the events?"
@@ -31,6 +34,10 @@ cards:
     q: "Which AWS service can invoke a Lambda function on a recurring cron timetable without a scheduler server?"
     a: "Amazon EventBridge Scheduler. Configure a recurring schedule with Lambda as its target."
     facts: [scheduler-lambda]
+  - id: eventbridge-062
+    q: "How can a CloudWatch alarm state change start an automated action handled by another AWS service?"
+    a: "CloudWatch sends the state change to Amazon EventBridge, and an EventBridge rule routes it to a target."
+    facts: [cloudwatch-alarm-events]
 ---
 Amazon EventBridge routes events from sources to the targets that care about them.
 
@@ -45,6 +52,7 @@ Amazon EventBridge routes events from sources to the targets that care about the
 - If the question says run a Lambda function on a cron timetable, think EventBridge Scheduler, because it supports recurring schedules with Lambda targets.
 - If the question says route events based on their contents, think EventBridge rules, because matching rules send events to targets.
 - If the question says event-driven or react to events from AWS services or apps, think EventBridge.
+- If the question says react to a CloudWatch alarm changing state, think an EventBridge rule, because CloudWatch sends every alarm state change to EventBridge.
 
 ### Remember
 

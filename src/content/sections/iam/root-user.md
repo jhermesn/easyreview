@@ -33,6 +33,12 @@ facts:
   - id: alternate-contacts
     text: "Each account can have up to three alternate contacts, for billing, operations and security, which can be distribution lists; the root email still receives all messages."
     source: https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-alternate.html#manage-acct-update-contact-alternate
+  - id: root-identity-policy
+    text: IAM identity-based policies cannot be attached to the AWS account root user.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  - id: root-organization-policies
+    text: AWS Organizations SCPs and RCPs affect the root user of a member account.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
 cards:
   - id: iam-071
     q: What is the AWS account root user, and when should it be used?
@@ -102,7 +108,7 @@ Tasks that require the root user:
 
 ### Remember
 
-- Root has complete access; it can't be limited by IAM policies in its own account.
+- Identity-based IAM policies cannot be attached to root. Applicable Organizations SCPs and RCPs can affect root.
 - MFA is enforced for root users.
 - Never create root access keys.
 

@@ -244,6 +244,7 @@
                 "s3/lifecycle-and-retention",
                 "dynamodb/time-to-live",
                 "s3/versioning-and-delete-markers",
+                "s3/design-details-7",
                 "rds/backups-and-point-in-time-recovery",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "dynamodb/design-details-2",
@@ -380,6 +381,7 @@
                 "iam/access-analyzer",
                 "iam/more-essentials",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-7",
                 "s3/access-points-and-cors",
                 "iam/rbac-and-abac"
               ]
@@ -691,6 +693,7 @@
               "sections": [
                 "ecs/basics",
                 "ecs/task-definitions-tasks-and-services",
+                "ecs/design-details-3",
                 "ecs/design-details-2",
                 "ecs/rolling-deployments",
                 "eks/deployments-and-readiness",
@@ -708,6 +711,7 @@
                 "sam/templates-and-globals",
                 "sam/build-package-and-deploy",
                 "cloudformation/parameters-mappings-and-conditions",
+                "cloudformation/design-details-4",
                 "configuration-management/provisioning-tool-selection",
                 "cloudformation/cross-stack-exports",
                 "cdk/basics",
@@ -831,6 +835,7 @@
               "sections": [
                 "cloudwatch/application-signals-and-slos",
                 "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/design-details-2",
                 "xray/traces-segments-and-propagation",
                 "xray/trace-analysis-and-retention",
                 "xray/design-details",
@@ -892,6 +897,7 @@
               "text": "Implement code that emits custom metrics.",
               "sections": [
                 "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/design-details-2",
                 "cloudwatch/agent-and-custom-metrics"
               ]
             },
@@ -928,6 +934,7 @@
               "sections": [
                 "eks/deployments-and-readiness",
                 "ecs/task-definitions-tasks-and-services",
+                "ecs/design-details-3",
                 "ecs/design-details-2",
                 "cloudwatch/synthetics-and-release-diagnostics",
                 "elastic-load-balancing/target-health-and-fail-open",
@@ -995,6 +1002,7 @@
                 "dynamodb/dax-read-caching",
                 "elasticache/use-cases-and-engine-choice",
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "elasticache/engines-replicas-and-multi-az",
                 "cloudfront/basics",
                 "cloudfront/origin-failover",
@@ -1007,6 +1015,7 @@
               "text": "Detect performance bottlenecks by using AWS services (for example, Amazon CloudWatch).",
               "sections": [
                 "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/design-details-2",
                 "cloudwatch/application-signals-and-slos",
                 "codeguru/reviewer-profiler-and-availability",
                 "rds/storage-autoscaling-and-metrics",

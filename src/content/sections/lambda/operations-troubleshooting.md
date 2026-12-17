@@ -4,8 +4,8 @@ level: associate
 order: 900
 facts:
   - id: java-go-runtimes
-    text: "Lambda supports Java managed runtimes and supports Go with an OS-only runtime."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html
+    text: "Lambda provides managed runtimes for Java, Python, Node.js, .NET and Ruby, and OS-only runtimes for native executables such as Go. Available language versions and their support dates change over time."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported
   - id: go-container
     text: "Lambda supports Go functions packaged as container images."
     source: https://docs.aws.amazon.com/lambda/latest/dg/go-image.html
@@ -53,6 +53,14 @@ cards:
     q: "How can a developer distinguish a Lambda CreateFunction parameter error from a code storage quota error?"
     a: "Inspect the exception type. InvalidParameterValueException and CodeStorageExceededException identify different failures."
     facts: [create-errors]
+  - id: lambda-154
+    q: "Which language families have AWS Lambda managed runtimes, and why should a developer check the runtime support table before choosing a version?"
+    a: "Java, Python, Node.js, .NET and Ruby. Supported versions and deprecation dates change over time."
+    facts: [java-go-runtimes]
+revised:
+  - date: 2026-12-17
+    note: "Expanded the managed runtime families and clarified that version support changes over time."
+    cards: []
 ---
 Lambda operations include choosing runtime and packaging options and configuring stream-driven invocation.
 
@@ -61,6 +69,8 @@ Lambda operations include choosing runtime and packaging options and configuring
 1. Choose a Java managed runtime for Java functions or an OS-only runtime for Go functions.
 2. Package a Go function as a compatible container image when using image deployment.
 3. Enable DynamoDB Streams and configure a Lambda event source mapping. Lambda polls records and invokes the function with batches.
+
+A runtime supplies the language environment. Check the supported-runtime table when choosing a version, since language releases and deprecation dates change.
 
 ### Exam cues
 - If the question says calculate a Lambda function error rate, think Errors divided by Invocations, because these count function errors and function invocations.
@@ -73,6 +83,7 @@ Lambda operations include choosing runtime and packaging options and configuring
 
 ### Remember
 
+- Managed runtime families include Java, Python, Node.js, .NET and Ruby; version support changes over time.
 - Java has managed runtimes; Go has an OS-only runtime option.
 - DynamoDB event source mappings invoke functions with record batches.
 

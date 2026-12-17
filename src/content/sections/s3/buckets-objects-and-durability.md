@@ -4,6 +4,9 @@ level: foundational
 order: 1
 revised:
   - date: 2026-12-17
+    note: "Clarified default owner-account access and the empty-bucket prerequisite for deletion."
+    cards: []
+  - date: 2026-12-17
     note: "Clarified Regional object placement and the zero-byte marker created for a console folder."
     cards: ["s3-127"]
 facts:
@@ -17,8 +20,8 @@ facts:
     text: "An S3 bucket is created in a chosen AWS Region; its objects stay in that Region unless explicitly transferred or replicated elsewhere."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#Regions
   - id: private
-    text: S3 buckets and objects are private and accessible only when access is explicitly granted, through bucket policies, IAM policies, ACLs or access points.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#CoreConcepts
+    text: "S3 resources start private: the owning account root user and IAM identities in that account with the required permissions can access them; other access must be granted."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-overview.html
   - id: durability
     text: Amazon S3 is designed for 99.999999999% (11 nines) durability, and S3 Standard for 99.99% availability.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html#DataDurability
@@ -55,6 +58,9 @@ facts:
   - id: event-notifications
     text: "S3 Event Notifications send messages when configured bucket events occur."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html
+  - id: empty-before-delete
+    text: "An S3 general purpose bucket must be emptied before deletion; for a versioned bucket, remove all object versions as well."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html#delete-empty-bucket
 cards:
   - id: s3-112
     q: What kind of storage is Amazon S3, and what are its two main building blocks?
@@ -123,6 +129,10 @@ cards:
     q: "An Amazon S3 application uploads an object to a bucket in one AWS Region. Does S3 automatically move that object to other Regions?"
     a: "No. Objects remain in their chosen Region unless explicitly transferred or replicated to another Region."
     facts: [region]
+  - id: s3-343
+    q: "Who has default access to a private Amazon S3 resource in its owning account?"
+    a: "The account root user and IAM identities with the required permissions. Other access must be granted explicitly."
+    facts: [private]
 ---
 Amazon S3 stores data as objects in buckets. It is built for any amount of data with very high durability, so it is the default place on AWS for files, backups, data lakes and static website content.
 
@@ -139,8 +149,11 @@ Amazon S3 stores data as objects in buckets. It is built for any amount of data 
 | Block | Amazon EBS, instance store | Volumes attached to an instance |
 | File | Amazon EFS, Amazon FSx | Shared file systems mounted over a network |
 
+Empty a general purpose bucket before deleting it. For a versioned bucket, this includes removing every object version.
+
 ### Exam cues
 
+- If the question says S3 rejects bucket deletion because objects remain, think empty the bucket, because deletion requires an empty bucket.
 - If the question says react to bucket events, think S3 Event Notifications, because S3 sends messages for configured events.
 - If the question says retain an object version against deletion or overwrite, think S3 Object Lock, because it enforces retention.
 - If the question says prevent object deletion, think an explicit deny in the S3 bucket policy, because it restricts delete permissions.
@@ -150,6 +163,7 @@ Amazon S3 stores data as objects in buckets. It is built for any amount of data 
 
 ### Remember
 
+- S3 resources start private; IAM identities still need permission, even in the owning account.
 - Durability: 99.999999999%. S3 Standard availability: 99.99%.
 - Objects live in buckets; buckets live in a Region.
 

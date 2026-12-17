@@ -44,8 +44,8 @@ facts:
     text: Every stack operation gets an operation ID; stack events are grouped by it, and describe-events can filter one operation to failed events only (FailedEvents=true) to find the failing resource.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/view-stack-events-by-operation.html
   - id: common-create-update-failures
-    text: CloudFormation operations require IAM permissions for the underlying services used by the stack.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html
+    text: Without a service role, CloudFormation uses a temporary session derived from the caller’s credentials for resource operations, so stack permissions alone are insufficient.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html
   - id: resource-quota-failures
     text: CloudFormation resource creation or replacement can fail when it exceeds a service resource quota.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html
@@ -120,7 +120,14 @@ cards:
     q: "A CloudFormation bootstrap script exits before cfn-signal runs. What happens to a required creation signal?"
     a: "The signal is missing, so CloudFormation waits until the timeout and fails creation."
     facts: [missing-signal]
+  - id: cloudformation-229
+    q: "A developer can create CloudFormation stacks, but an application deployment without a service role fails when creating resources. Which permissions should the developer check?"
+    a: "Check the caller’s permissions for the underlying resource actions. Without a service role, CloudFormation uses a session derived from that caller’s credentials."
+    facts: [common-create-update-failures]
 revised:
+  - date: 2026-12-17
+    note: "Clarified that resource operations use the caller’s credentials when no service role is supplied."
+    cards: []
   - date: 2026-12-11
     note: "An insufficient subnet address error means the request needs more unused addresses than are available; stopped instances keep their addresses."
     cards: []
@@ -128,6 +135,8 @@ revised:
 CloudFormation events explain which resource operation failed and why. Recovery depends on whether creation failed, rollback finished, or deletion left resources behind.
 
 ### How it works
+
+Without a service role, CloudFormation uses a temporary session based on the caller’s credentials to operate on resources. Permission to submit a stack operation alone does not grant the underlying service permissions.
 
 1. Read stack events and their status reasons to find the failed resource operation.
 2. For EC2 bootstrap, inspect the relevant logs. Bootstrap means the software installation and configuration performed as an instance starts.

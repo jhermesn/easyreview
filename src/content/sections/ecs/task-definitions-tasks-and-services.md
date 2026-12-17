@@ -3,19 +3,24 @@ title: Task definitions, tasks, and services
 level: associate
 order: 10
 facts:
+  - id: docker-volume-capacity
+    text: ECS Docker volumes support EC2 tasks and are not supported on Fargate.
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html
+  - id: alb-dynamic-ports
+    text: An ECS service using an Application Load Balancer can use dynamic host ports to run multiple tasks on one EC2 container instance.
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/alb.html
+  - id: classic-static-ports
+    text: A Classic Load Balancer cannot use dynamic port mapping for ECS tasks, limiting this setup to one service task per EC2 host.
+    source: https://aws.amazon.com/blogs/compute/maintaining-transport-layer-security-all-the-way-to-your-container-using-the-network-load-balancer-with-amazon-ecs/
   - id: ecs-model-definition
     text: A task definition is a JSON description of the containers and settings used to run an
       application.
-    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html
-  - id: ecs-model-settings
-    text: Task definitions specify container images, CPU, memory, networking, logging, volumes, and an
-      application IAM role.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html
   - id: ecs-model-task-role-arn
     text: The taskRoleArn field in a task definition specifies the IAM role used by the task's containers to call AWS APIs.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#task_role_arn
   - id: ecs-model-task
-    text: Inside a cluster, a task is an instance created from a task definition.
+    text: A task is an instance of a task definition inside a cluster; the same definition can launch multiple tasks using the same container images.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html
   - id: ecs-model-service
     text: A service maintains its desired task count and replaces failed or stopped tasks.
@@ -89,7 +94,7 @@ facts:
     text: Fargate service load balancer target groups must use ip targets rather than instance targets.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
   - id: ecs-model-container
-    text: Containers package an application with the dependencies needed to run it.
+    text: Containers package application code and dependencies together so the application can run consistently across supported environments.
     source: https://aws.amazon.com/what-is/containerization/
   - id: ecs-model-volume
     text: A task volume exposes a storage location to its containers.
@@ -101,7 +106,7 @@ facts:
     text: A container definition can reference an image by digest (repository@sha256:...), so every task runs exactly that image.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definition_image
   - id: shared-kernel
-    text: "Containers use the host operating system kernel directly, while each virtual machine runs its own guest operating system."
+    text: "Containers have their own file systems, processes, and networking capabilities while using the host kernel directly; each virtual machine runs its own guest operating system."
     source: https://aws.amazon.com/compare/the-difference-between-docker-vm/
   - id: cli-create-service
     text: "The ECS create-service command accepts a task definition and desired count and assumes the default cluster when no cluster is specified."
@@ -127,6 +132,45 @@ facts:
   - id: ecs-service-linked-role
     text: "The ECS service-linked role lets Amazon ECS manage AWS resources on the customer's behalf."
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html
+  - id: image-port-publishing
+    text: "In Docker, EXPOSE identifies a container port; the docker run -p option creates a host-to-container port mapping."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-container-image.html#create-container-image-create-image
+  - id: capacity-selection
+    text: "An ECS service uses either launchType or capacityProviderStrategy, not both; when neither is supplied, it uses the cluster default capacity provider strategy."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_definition_parameters.html#sd-capacityproviderstrategy
+  - id: component-boundaries
+    text: "Related application containers can share a task definition; components with different purposes can use separate task definitions."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definition_environment
+  - id: service-discovery
+    text: "ECS service discovery uses AWS Cloud Map to let applications find service endpoints through DNS or Cloud Map API calls."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html#service-discovery-concepts
+  - id: ec2-host-control
+    text: "Self-managed ECS EC2 capacity lets customers select and maintain instances and suits applications requiring custom AMIs or privileged capabilities."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-configuration.html#ecs-configuration-capacity
+  - id: fargate-privileges
+    text: "AWS Fargate does not support privileged containers or customer access to the underlying host."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-security-considerations.html
+  - id: fargate-subnets
+    text: "Choose subnets when running an ECS Fargate task or creating a Fargate service; the subnet selection determines the task network location."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-configuration.html#ecs-configuration-networking
+  - id: registry-images
+    text: "An ECS container definition can reference images in Amazon ECR, Docker Hub, or other public or private container registries."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definition_image
+  - id: essential-container
+    text: "Every ECS task needs an essential container; when an essential container stops or fails, ECS stops the other containers in the task."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definition_environment
+  - id: service-health-checks
+    text: "For ECS rolling deployments, configured essential-container health checks and load-balancer target health checks must pass before a task counts as healthy."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_definition_parameters.html#minimumHealthyPercent
+  - id: replica-zone-spread
+    text: "The ECS REPLICA service scheduler spreads tasks across Availability Zones by default."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_definition_parameters.html#sd-schedulingstrategy
+  - id: zone-rebalancing
+    text: "With Availability Zone rebalancing, ECS starts tasks in underrepresented zones and waits for them to be healthy and running before stopping tasks in overrepresented zones."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html
+  - id: fargate-resource-billing
+    text: "AWS Fargate charges for task resources without requiring customers to manage compute infrastructure."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-configuration.html#ecs-configuration-capacity
 diagrams:
   - id: ecs-service-replacement
     title: A service replaces a stopped task
@@ -170,7 +214,54 @@ diagrams:
     steps:
       - A service task stops or fails.
       - The service scheduler launches a replacement to maintain its desired count.
+  - id: ecs-zone-rebalancing
+    title: Healthy replacements precede zone cleanup
+    width: 800
+    height: 220
+    facts: [zone-rebalancing]
+    nodes:
+      - id: start
+        label: Start tasks
+        sub: underrepresented zones
+        icon: res-elastic-container-service-task
+        x: 30
+        y: 65
+        w: 180
+        h: 86
+        tone: compute
+      - id: healthy
+        label: Check readiness
+        sub: healthy and running
+        icon: elastic-container-service
+        x: 310
+        y: 65
+        w: 180
+        h: 86
+        tone: compute
+      - id: stop
+        label: Stop excess tasks
+        sub: overrepresented zones
+        icon: res-elastic-container-service-task
+        x: 590
+        y: 65
+        w: 180
+        h: 86
+        tone: compute
+    edges:
+      - { from: start, to: healthy, step: 1 }
+      - { from: healthy, to: stop, step: 2 }
+    steps:
+      - ECS starts tasks in zones with fewer tasks and waits for them to be healthy and running.
+      - ECS stops excess tasks in zones with more tasks.
 cards:
+  - id: ecs-119
+    q: Can an Amazon ECS task on Fargate use a Docker-managed volume?
+    a: No. Docker volumes support tasks on EC2, not Fargate.
+    facts: [docker-volume-capacity]
+  - id: ecs-120
+    q: How can an Amazon ECS service place multiple load-balanced task copies on one EC2 container instance?
+    a: Use an Application Load Balancer with dynamic host port mapping. A Classic Load Balancer cannot use that mapping.
+    facts: [alb-dynamic-ports, classic-static-ports]
   - id: ecs-002
     q: How do an ECS task definition, task, and service differ?
     a: "Definition: container configuration. Task: an instance of it. Service: maintains the desired
@@ -280,6 +371,62 @@ cards:
     q: "Which ECS role lets the service manage AWS resources on a customer's behalf?"
     a: "The ECS service-linked role."
     facts: [ecs-service-linked-role]
+  - id: ecs-101
+    q: "An Amazon ECS service deployment specifies both launchType and capacityProviderStrategy. What must change?"
+    a: "Specify only one. A launch type selects compute directly; a capacity provider strategy selects the providers used by the service."
+    facts: [capacity-selection]
+  - id: ecs-104
+    q: "An Amazon ECS application needs several identical running copies. Must each copy have a different task definition?"
+    a: "No. Launch multiple tasks from the same definition; each task instantiates the referenced container configuration and images."
+    facts: [ecs-model-task]
+  - id: ecs-105
+    q: "An Amazon ECS application has a worker component whose task count must change separately from the web component. How should the containers be grouped?"
+    a: "Use separate task definitions and services for the independent components. Group containers serving a common purpose together."
+    facts: [component-boundaries, ecs-model-service]
+  - id: ecs-106
+    q: "Why package an application and its dependencies in a container image before deploying it with Amazon ECS?"
+    a: "To run the application consistently across supported environments using the packaged code and dependencies."
+    facts: [ecs-model-container]
+  - id: ecs-107
+    q: "Amazon ECS application code must locate another ECS service by DNS name as task endpoints change. Which integration fits?"
+    a: "ECS service discovery with AWS Cloud Map. Applications discover service endpoints through DNS or Cloud Map APIs."
+    facts: [service-discovery]
+  - id: ecs-109
+    q: "Can an Amazon ECS application use privileged containers on AWS Fargate?"
+    a: "No. Fargate does not support privileged containers or access to the underlying host. Choose compatible compute such as self-managed EC2 for privileged requirements."
+    facts: [fargate-privileges, ec2-host-control]
+  - id: ecs-110
+    q: "What determines the network locations available to an Amazon ECS Fargate task or service?"
+    a: "The selected VPC subnets. Choose them when running the task or creating the service."
+    facts: [fargate-subnets]
+  - id: ecs-111
+    q: "Must an Amazon ECS task pull its image from Amazon ECR?"
+    a: "No. Container definitions can reference ECR, Docker Hub, or another public or private registry."
+    facts: [registry-images]
+  - id: ecs-112
+    q: "An essential application container stops inside an Amazon ECS task that also has a helper container. What happens to the helper?"
+    a: "ECS stops it along with the other containers in that task. Every task needs at least one essential container."
+    facts: [essential-container]
+  - id: ecs-113
+    q: "An Amazon ECS rolling deployment task passes its container health check but fails its configured load-balancer target health check. Does it count as healthy?"
+    a: "No. Both configured essential-container checks and load-balancer target checks must pass."
+    facts: [service-health-checks]
+  - id: ecs-114
+    q: "How does an Amazon ECS REPLICA service distribute tasks across Availability Zones by default?"
+    a: "It spreads tasks across Availability Zones. An integrated load balancer can route requests to the service tasks."
+    facts: [replica-zone-spread, ecs-model-load-balancers]
+  - id: ecs-117
+    q: "An Amazon ECS container job should run periodically, finish, and avoid customer-managed EC2 hosts. Which configuration fits?"
+    a: "Use EventBridge Scheduler to start standalone tasks on AWS Fargate. Standalone tasks can finish and exit; Fargate charges for task resources without host management."
+    facts: [ecs-model-events, ecs-model-standalone, fargate-resource-billing]
+  - id: ecs-118
+    q: "Do containers deployed with Amazon ECS each need a separate guest operating system like a virtual machine?"
+    a: "No. Containers have their own file systems, processes, and networking capabilities while using the host kernel directly."
+    facts: [shared-kernel]
+revised:
+  - date: 2026-12-17
+    note: "Expanded task configuration, compute selection, image packaging, networking, and service health and Availability Zone behavior."
+    cards: []
 ---
 
 An ECS task definition describes how to run an application in containers, which package code and its dependencies. A task is a running copy; a service keeps the requested number of copies available.
@@ -291,6 +438,10 @@ An ECS task definition describes how to run an application in containers, which 
 3. Run a standalone task for finite work, or create a service for continuous work. EventBridge rules can launch tasks for events; EventBridge Scheduler launches them on a schedule.
 4. Choose `REPLICA` to maintain a desired count. On eligible container instances, `DAEMON` places one task per instance. Fargate does not support `DAEMON`.
 5. For a service, ECS replaces stopped tasks. `StopTask` stops the selected task without reducing the service's desired count.
+
+The same task definition can launch multiple tasks from its referenced images. Packaging code and dependencies together supports consistent execution across compatible environments. Containers have their own file systems, processes, and networking capabilities while using the host kernel.
+
+Use separate task definitions and services for components that need independent task counts. Keep containers that serve a common purpose together. Register a new revision when task configuration changes, then point the service at that revision.
 
 Image layers are read-only. The container adds a disposable writable layer, so changes there disappear when the container is replaced. Choose storage deliberately:
 
@@ -305,8 +456,28 @@ S3 Files launched in April 2026.
 
 A Fargate service can use an Application Load Balancer for HTTP/HTTPS, a Network Load Balancer for TCP/UDP, or a Gateway Load Balancer for virtual appliances such as firewalls. Classic Load Balancers are unsupported. Fargate requires `awsvpc` networking, which gives each task a network interface, its connection to the network. Use `ip` targets for load balancer target groups.
 
+Choose compute and networking separately from the application configuration:
+
+| Setting | Purpose |
+| --- | --- |
+| `requiresCompatibilities` | Validate task definition requirements against the requested capacity |
+| Service `launchType` | Select compute directly |
+| Service `capacityProviderStrategy` | Select providers; cannot be combined with `launchType` |
+| Container `portMappings` | Expose application ports through task networking |
+| Fargate subnets | Select the network locations for tasks |
+
+When neither compute selection is supplied, the service uses the cluster default capacity provider strategy. Self-managed EC2 supports custom host AMIs and privileged requirements. Fargate does not provide privileged containers or host access; its charges cover task resources without customer-managed infrastructure.
+
+Container definitions can reference ECR, Docker Hub, or other public or private registries. For local testing, `EXPOSE` identifies a container port; `docker run -p` creates the host-to-container mapping.
+
+Every task needs an essential container. If an essential container stops, ECS stops the other containers in the task. During rolling deployments, configured essential-container and load-balancer health checks must pass before a task counts as healthy.
+
+REPLICA services spread tasks across Availability Zones by default. Availability Zone rebalancing starts tasks in underrepresented zones, waits for healthy running replacements, then stops excess tasks elsewhere. It requires no placement strategy or Availability Zone spread first, and does not support `maximumPercent` of 100. Service discovery uses AWS Cloud Map so application code can find service endpoints by DNS or API calls.
+
 ### Exam cues
 
+- If the question says use a Docker-managed volume on ECS, think EC2 capacity, because Fargate does not support Docker volumes.
+- If the question says place several load-balanced copies of an ECS service task on one EC2 instance, think an Application Load Balancer with dynamic host ports, because a Classic Load Balancer cannot use dynamic port mapping.
 - If the question says choose a task definition and desired count with the ECS CLI, think create-service, because it creates a service and uses the default cluster when no cluster is specified.
 - If the question says containers in one Fargate task need temporary shared resources, think task compute and ephemeral storage, because those resources are shared within the task.
 - If the question says configure ECS EC2 placement, think run-task or create-service and update-service, because these operations accept placement strategies.
@@ -320,7 +491,11 @@ A Fargate service can use an Application Load Balancer for HTTP/HTTPS, a Network
 
 ### Remember
 
-- A task definition groups containers and their runtime settings.
+- A task definition groups containers and their runtime settings; multiple tasks can reuse it.
+- A service can select a specific task definition revision.
+- Every task needs an essential container.
+- Service launch type and capacity provider strategy are mutually exclusive.
+- Availability Zone rebalancing starts healthy replacements before removing excess tasks.
 - `DAEMON` means one task per eligible instance; Fargate requires `REPLICA` for services.
 - EFS on Fargate Linux requires platform version 1.4.0 or later.
 - Containers share the host kernel; VMs each run a guest operating system.

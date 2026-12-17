@@ -737,6 +737,7 @@
                 "iam/resource-policy-principal-edge-cases",
                 "reference-architectures/secure-multi-account-access",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-7",
                 "s3/design-details-5",
                 "s3/design-details-6",
                 "s3/operations-in-depth-4",
@@ -897,6 +898,7 @@
               "sections": [
                 "s3/object-lock",
                 "s3/versioning-and-delete-markers",
+                "s3/design-details-7",
                 "s3/design-details-5",
                 "s3/design-details-6",
                 "s3/operations-in-depth-4",

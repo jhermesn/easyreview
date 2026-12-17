@@ -3,6 +3,15 @@ title: Parameters, mappings, and conditions
 level: associate
 order: 20
 facts:
+  - id: conditional-output
+    text: A CloudFormation condition can determine whether an output is created.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html#associate-conditions-with-outputs
+  - id: condition-reference
+    text: A CloudFormation condition can refer to another condition.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html#reference-conditions-in-other-conditions
+  - id: parameter-condition
+    text: CloudFormation parameter definitions do not support the Condition key.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html#parameters-section-structure-properties
   - id: parameters
     text: Parameters supplies typed inputs each time a stack is created or updated.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html#parameters-section-structure
@@ -22,7 +31,7 @@ facts:
       CloudFormation.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.html#pseudo-parameter-reference
   - id: mapping
-    text: Mappings holds literal lookup values retrieved with Fn::FindInMap.
+    text: "Mappings stores literal values in two key levels; Fn::FindInMap retrieves a value using both keys."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/mappings-section-structure.html#mappings-section-structure
   - id: condition
     text: A Condition attached to a resource controls whether CloudFormation creates that resource.
@@ -52,13 +61,13 @@ facts:
     text: "AWS publishes Windows AMI IDs as public parameters under /aws/service/ami-windows-latest."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-ami.html
   - id: findinmap-keys
-    text: "Fn::FindInMap looks up a value by mapping name, then by its outer and inner keys; an optional DefaultValue supplies a fallback when a key is absent."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-findinmap.html
+    text: "Fn::FindInMap takes MapName, TopLevelKey, and SecondLevelKey to locate a value in a mapping; an optional DefaultValue supplies a fallback for a missing key."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-findinmap.html#w2aac24c25b7
   - id: mapping-ami
     text: "A CloudFormation mapping can associate AWS Regions with AMI IDs for lookup through Fn::FindInMap."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/mappings-section-structure.html#mappings-section-structure-multiple-values-example
   - id: parameter-list-types
-    text: "CloudFormation supports String and CommaDelimitedList as parameter types."
+    text: "CloudFormation input types include String, Number, List<Number>, and CommaDelimitedList; AWS-specific types accept identifiers for existing resources."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html#parameters-section-structure-properties
   - id: parameter-keypair
     text: "AWS::EC2::KeyPair::KeyName is a CloudFormation AWS-specific parameter type for an EC2 key pair name."
@@ -81,7 +90,24 @@ facts:
   - id: ssm-type-resolution
     text: "CloudFormation Systems Manager parameter types take a Parameter Store key and resolve its latest value for stack operations."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-parameter-types.html#cloudformation-supplied-parameter-types-overview
+  - id: condition-evaluation
+    text: "CloudFormation evaluates conditions during stack creation and reevaluates them before changing resources during stack updates."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html#conditions-section-structure-overview
+  - id: aws-input-validation
+    text: "AWS-specific parameter types require valid resource identifiers from the deployment account and Region; supported types offer existing values in the CloudFormation console."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-parameter-types.html#cloudformation-supplied-parameter-types-overview
+  - id: ami-region
+    text: "An Amazon EC2 AMI belongs to a particular Region, so a template must select an AMI available in its deployment Region."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html
 cards:
+  - id: cloudformation-213
+    q: Can a CloudFormation template conditionally create an output and combine existing conditions?
+    a: Yes. Attach a condition to the output and reference conditions within another condition.
+    facts: [conditional-output, condition-reference]
+  - id: cloudformation-214
+    q: Can a CloudFormation parameter definition use a Condition key to appear only in some deployments?
+    a: No. Parameter definitions do not support the Condition key. Use parameter values in conditions on resources or outputs.
+    facts: [parameter-condition, conditional-output, condition]
   - id: cloudformation-029
     q: How do CloudFormation parameters, pseudo parameters, and mappings differ?
     a: Parameters are supplied inputs. Pseudo parameters such as AWS::Region come from CloudFormation.
@@ -167,14 +193,31 @@ cards:
     q: "What does a CloudFormation Systems Manager parameter type resolve during a stack operation?"
     a: "It resolves the current Parameter Store value for the supplied key."
     facts: [ssm-type-resolution]
+  - id: cloudformation-215
+    q: "When does CloudFormation reevaluate template conditions during a stack update?"
+    a: "Before modifying resources. The updated condition results determine which conditional entities apply."
+    facts: [condition-evaluation]
+  - id: cloudformation-216
+    q: "A CloudFormation application template should reject a VPC identifier that does not exist in the deployment account and Region. What kind of parameter should it use?"
+    a: "Use an AWS-specific parameter type for the resource. Supported types also provide console selections from the target account and Region."
+    facts: [aws-input-validation]
+  - id: cloudformation-219
+    q: "An application template deployed with CloudFormation in another Region cannot use its original EC2 AMI ID. What should the developer check?"
+    a: "Select an AMI available in the target Region. AMIs are specific to a Region."
+    facts: [ami-region]
+revised:
+  - date: 2026-12-17
+    note: "Expanded template input types, condition composition and evaluation, and Region-specific resource selection."
+    cards: []
 ---
 Parameters, mappings, and conditions let one CloudFormation template serve different environments. Parameters are inputs, mappings are lookup tables, and conditions decide which resources or property values apply.
 
 ### How it works
 
 1. Give every parameter a `Type`. Supply a `Default` or require an input at stack creation. Use `AllowedValues`, `AllowedPattern`, string length bounds, or numeric value bounds to reject unsuitable inputs. `ConstraintDescription` explains a constraint failure.
-2. Use built-in pseudo parameters such as `AWS::Region`, `AWS::AccountId`, and `AWS::StackName` for deployment context. Read literal mapping values with `Fn::FindInMap`.
-3. Attach a `Condition` to resources that should exist only in some environments. Use `Fn::If` for property values and return `AWS::NoValue` to omit a property.
+   Common input types are `String`, `Number`, `List<Number>`, and `CommaDelimitedList`. AWS-specific types validate existing resource identifiers in the deployment account and Region and offer console selections for supported types.
+2. Use built-in pseudo parameters such as `AWS::Region`, `AWS::AccountId`, and `AWS::StackName` for deployment context. Read two-level literal mappings with `Fn::FindInMap`, supplying `MapName`, `TopLevelKey`, and `SecondLevelKey`. AMIs are Region-specific, so select an image available in the target Region.
+3. Conditions are evaluated during creation and reevaluated before resource changes during updates. Use `Fn::Equals` to compare values, `Fn::And` or `Fn::Or` to combine conditions, and `Fn::Not` to invert a result. Attach a `Condition` to resources that should exist only in some environments. Use `Fn::If` for property values and return `AWS::NoValue` to omit a property.
 4. To resolve an AMI from Parameter Store, use the SSM parameter type below. A stack operation resolves the key's latest value.
 
 To create a Parameter Store parameter, declare an `AWS::SSM::Parameter` resource. To read an existing AMI parameter, use the SSM parameter type below. An `ssm` dynamic reference can also retrieve an existing plaintext `String` or `StringList` value.
@@ -183,6 +226,9 @@ The public path `/aws/service/ami-windows-latest` contains Windows AMI IDs. A st
 
 ### Exam cues
 
+- If the question says show a stack output only for some inputs, think a condition on the output, because conditions control whether outputs are created.
+- If the question says conditionally define a parameter, think parameter definitions do not support `Condition`, because conditions apply to resources and outputs instead.
+- If the question says combine existing conditions, think a condition that references other conditions, because CloudFormation supports composing them.
 - If the question says retrieve the stack Region, account ID or name without an input, think pseudo parameters, because CloudFormation supplies these values.
 - If the question says use a current Parameter Store value in a stack, think a Systems Manager parameter type, because CloudFormation resolves the supplied key during the stack operation.
 - If the question says select a value from a mapping with a fallback, think `Fn::FindInMap`, because its mapping name and two keys select the value and `DefaultValue` handles a missing key.
@@ -195,6 +241,7 @@ The public path `/aws/service/ami-windows-latest` contains Windows AMI IDs. A st
 
 ### Remember
 
+- `Fn::And` requires all combined conditions to be true; `Fn::Or` requires at least one.
 - An SSM parameter type resolves the key's latest value for a stack operation.
 - `UsePreviousValue` preserves the SSM key, not the old resolved value.
 

@@ -551,6 +551,7 @@
                 "elasticache/engines-replicas-and-multi-az",
                 "elasticache/use-cases-and-engine-choice",
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "cloudfront/basics",
                 "cloudfront/design-details",
                 "dynamodb/dax-read-caching"
@@ -601,6 +602,7 @@
               "text": "How to appropriately use edge accelerators (for example, content delivery network [CDN])",
               "sections": [
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "cloudfront/basics",
                 "cloudfront/design-details",
                 "global-accelerator/regional-endpoint-routing",
@@ -689,6 +691,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "fsx-for-windows/smb-directory-integration-and-availability",
@@ -1178,6 +1181,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "ebs/multi-attach",
@@ -1195,6 +1199,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "fsx-for-windows/smb-directory-integration-and-availability",
@@ -1208,6 +1213,7 @@
               "text": "Determining storage services and configurations that meet performance demands",
               "sections": [
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "efs/regional-and-one-zone-file-systems",
@@ -1419,6 +1425,7 @@
                 "elasticache/use-cases-and-engine-choice",
                 "dynamodb/dax-read-caching",
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "cloudfront/basics",
                 "cloudfront/design-details"
               ]
@@ -1447,6 +1454,7 @@
                 "dynamodb/design-details",
                 "rds/storage-autoscaling-and-metrics",
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "aurora/serverless-v2-capacity-and-promotion",
@@ -1596,6 +1604,7 @@
               "text": "Edge networking services with appropriate use cases (for example, Amazon CloudFront, AWS Global Accelerator)",
               "sections": [
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "cloudfront/basics",
                 "cloudfront/design-details",
                 "cloudfront/origin-failover",
@@ -1940,6 +1949,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "fsx-for-windows/smb-directory-integration-and-availability",
@@ -1974,6 +1984,7 @@
               "text": "Block storage options (for example, hard disk drive [HDD] volume types, solid state drive [SSD] volume types)",
               "sections": [
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "ec2/instance-store-lifecycle",
@@ -2040,6 +2051,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "fsx-for-windows/smb-directory-integration-and-availability",
@@ -2063,6 +2075,7 @@
               "text": "Determining the correct storage size for a workload",
               "sections": [
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "rds/storage-autoscaling-and-metrics",
@@ -2144,6 +2157,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "reference-architectures/cost-optimized-batch-processing",
@@ -2168,6 +2182,7 @@
                 "s3/storage-classes",
                 "s3/design-details-2",
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/basics",
                 "efs/regional-and-one-zone-file-systems",
@@ -2417,6 +2432,7 @@
                 "elasticache/engines-replicas-and-multi-az",
                 "elasticache/use-cases-and-engine-choice",
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "cloudfront/basics",
                 "cloudfront/design-details",
                 "dynamodb/dax-read-caching"
@@ -2713,6 +2729,7 @@
               "text": "Determining strategic needs for content delivery networks (CDNs) and edge caching",
               "sections": [
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "cloudfront/basics",
                 "cloudfront/design-details",
                 "cloudfront/ttl-stale-content-and-invalidation",

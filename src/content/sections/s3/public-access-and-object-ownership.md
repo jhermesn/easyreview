@@ -20,10 +20,6 @@ facts:
   - id: bpa-policy
     text: BlockPublicPolicy rejects new public bucket policies without changing existing policies.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html#access-control-block-public-access-options
-  - id: bpa-restrict
-    text: RestrictPublicBuckets limits a bucket with a public policy to AWS service principals and
-      authorized users in the owner account, blocking other cross-account access.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html#access-control-block-public-access-options
   - id: ownership-default
     text: "Bucket owner enforced is the default Object Ownership setting: ACLs are disabled and the
       bucket owner owns all objects."
@@ -53,9 +49,8 @@ facts:
     text: S3 website endpoints support only publicly readable content and do not support HTTPS.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html#WebsiteEndpoints
   - id: website-index
-    text: A website endpoint returns its configured index document at the bucket root rather than the
-      REST endpoint object listing.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html#WebsiteEndpoints
+    text: "S3 website hosting requires an uploaded index document whose filename exactly matches the configured name, including case; S3 returns it for requests to the website root."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/IndexDocumentSupport.html#configuring-index-document
   - id: website-https
     text: CloudFront can provide HTTPS for a static website hosted on S3.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html#WebsiteEndpoints
@@ -63,13 +58,13 @@ facts:
     text: "IAM Access Analyzer for S3 reports general purpose buckets that allow access to the public or to other AWS accounts, and a public bucket can be blocked from that page with one action."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-analyzer.html#access-analyzer
   - id: cross-account-policies
-    text: "Cross-account S3 access can require permission from both the bucket owner and the caller account."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html
+    text: "S3 bucket policies can grant access to IAM identities in the owning account or other AWS accounts; cross-account callers also need authorization from their own account."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-overview.html#access-mgmt-bucket-policy
   - id: website-server-side
-    text: "S3 static website hosting supports static pages and client-side scripts but does not run server-side scripts."
+    text: "S3 website hosting serves static webpages and client-side scripts without running a web server for application code; it does not execute server-side scripts."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/RoutingToS3Bucket.html
   - id: bucket-public-policy
-    text: "A bucket policy can allow anonymous reads when applicable Block Public Access settings permit public access."
+    text: "An S3 bucket policy can grant anonymous object reads when the applicable Block Public Access settings allow public access."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-anonymous-user
   - id: prefix-mfa-policy
     text: "An S3 bucket policy can deny operations on a selected object prefix when aws:MultiFactorAuthAge is absent, requiring MFA-backed temporary credentials for that prefix."
@@ -94,6 +89,27 @@ facts:
     text: Since November 7, 2025, S3 Object Lambda is limited to existing customers and selected partner
       solutions.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html#amazons3-ol-change
+  - id: website-error-document
+    text: "An S3 website custom error document is optional; when configured, upload an HTML file whose name exactly matches the configured error document name, including case."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/CustomErrorDocSupport.html#custom-error-document
+  - id: website-address
+    text: "An S3 bucket website uses a Region-specific website hostname that includes the bucket name and differs from the S3 REST API endpoint."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html
+  - id: wildcard-principal
+    text: "An unrestricted wildcard Principal in an S3 bucket policy includes anyone, including anonymous callers."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-overview.html#access-mgmt-bucket-policy
+  - id: put-object-permission
+    text: "Adding an object to an S3 general purpose bucket with PutObject requires s3:PutObject permission."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
+  - id: get-object-permission
+    text: "Reading the current object from an S3 general purpose bucket with GetObject and no version ID requires s3:GetObject permission."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+  - id: list-objects-permission
+    text: "Listing objects in an S3 general purpose bucket with ListObjectsV2 requires s3:ListBucket permission on the bucket."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html
+  - id: identity-policy-attachment
+    text: "An S3 identity-based policy is attached to an IAM user, group or role in an AWS account."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-overview.html#access-mgmt-id-policy
 cards:
   - id: s3-017
     q: How can an S3 administrator block public access even when bucket-level permissions grant it?
@@ -172,6 +188,30 @@ cards:
       - lambda-transform-access
       - lambda-original
       - lambda-availability
+  - id: s3-337
+    q: "An application uses Amazon S3 to store files. Which IAM actions authorize uploading, reading the current object, and listing objects in a general purpose bucket?"
+    a: "s3:PutObject, s3:GetObject and s3:ListBucket, respectively. ListObjectsV2 uses the bucket-level s3:ListBucket permission."
+    facts: [put-object-permission, get-object-permission, list-objects-permission]
+  - id: s3-338
+    q: "An Amazon S3 website needs public reads through a bucket policy. Which principal, action and resources should the read grant address?"
+    a: "A wildcard Principal, s3:GetObject and the intended object resources. Applicable Block Public Access settings must also allow the public grant."
+    facts: [wildcard-principal, get-object-permission, bucket-public-policy]
+  - id: s3-339
+    q: "Why can an Amazon S3 bucket policy grant anonymous reads while an IAM identity policy cannot be attached to anonymous website visitors?"
+    a: "The bucket policy is attached to the S3 resource and can grant public access. An identity policy is attached to an IAM identity."
+    facts: [bucket-public-policy, wildcard-principal, identity-policy-attachment]
+  - id: s3-341
+    q: "Does an unrestricted wildcard Principal in an Amazon S3 bucket-policy Allow exclude unauthenticated requests?"
+    a: "No. It includes anonymous callers as well as authenticated identities."
+    facts: [wildcard-principal]
+  - id: s3-349
+    q: "Can an Amazon S3 bucket policy grant access to IAM identities in its own account as well as another AWS account?"
+    a: "Yes. Bucket policies support both. A cross-account caller also needs authorization from its own account."
+    facts: [cross-account-policies]
+revised:
+  - date: 2026-12-17
+    note: "Added website document configuration and API permissions, and clarified anonymous and cross-account access controls."
+    cards: []
 ---
 S3 separates public-access safeguards from object ownership. Block Public Access limits public grants; Object Ownership decides who owns uploaded objects and whether access control lists (ACLs) control access.
 
@@ -191,7 +231,13 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 | Bucket owner preferred | Bucket owner for new cross-account uploads with `bucket-owner-full-control` | Enabled |
 | Object writer | Uploading account | Enabled |
 
+Use the bucket website hostname for its Region. Upload the required index file with the exact configured name. A custom HTML error file is optional; its name must also match exactly, including case. Keep server-side application code on a compute service and static pages or client-side scripts in S3.
+
+For API calls, distinguish object permissions from bucket listing: `PutObject` uses `s3:PutObject`, a current-object `GetObject` uses `s3:GetObject`, and `ListObjectsV2` uses `s3:ListBucket`. An anonymous read grant uses a bucket policy with a wildcard principal and the intended object resources; identity policies attach to IAM identities.
+
 ### Exam cues
+
+- If the question says a public bucket policy also grants a trusted external account access, think RestrictPublicBuckets, because that setting can block the cross-account grant too.
 
 
 
@@ -203,8 +249,9 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 
 ### Remember
 
+- Website index and error document names are case sensitive. The index is required; a custom error document is optional.
 - `BlockPublicAcls` rejects new public ACLs; `IgnorePublicAcls` ignores their grants.
-- `BlockPublicPolicy` rejects new public policies; `RestrictPublicBuckets` restricts access when a policy is public.
+- `BlockPublicPolicy` rejects new public policies; `RestrictPublicBuckets` also blocks other cross-account grants when a bucket policy is public.
 - Bucket owner enforced accepts no ACL or `bucket-owner-full-control`; other upload ACLs fail with `AccessControlListNotSupported`.
 
 > **Trap:** Turning off Block Public Access does not grant anonymous reads. A bucket policy must also allow them.

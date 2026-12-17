@@ -78,6 +78,9 @@ facts:
   - id: key-region
     text: "An EC2 key pair is available in its Region; an externally generated public key can be imported into another Region."
     source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateKeyPair.html
+  - id: user-data-root
+    text: On Linux, EC2 user data scripts run as root on the first boot by default; the instance can be configured to run them again on later restarts.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html#user-data-shell-scripts
 cards:
   - id: ec2-233
     q: "How does an application on an EC2 instance make IMDSv2 metadata requests?"
@@ -160,6 +163,11 @@ cards:
     q: "An Amazon EC2 instance will be terminated, and its EBS data must be retained. Which per-volume setting should the operator inspect?"
     a: "DeleteOnTermination. A true value deletes that volume when the instance terminates."
     facts: [ebs-termination-setting]
+  - id: ec2-070
+    q: A user data script on an EC2 instance uses sudo, and an admin expects it to run on every reboot. What is wrong with both assumptions?
+    a: "On Linux, user data runs as root and only on first boot by default. Configure repeated execution if it must run on later restarts."
+    trap: true
+    facts: [user-data-root]
 revised:
   - date: 2026-12-14
     note: "Added Windows hibernation limits, instance-family eligibility, SSH troubleshooting and metadata request guidance."
@@ -192,6 +200,7 @@ Hibernation memory limits differ by operating system: Linux requires less than 1
 - If the question says long warm-up time and instances stopped on a schedule, think hibernation.
 - If the question says change user data on an EBS-backed EC2 instance, think stop the instance, because its user data can be edited while it is stopped.
 - If the question says SSH with IAM control and no shared keys, think EC2 Instance Connect, because it authorizes access with IAM and pushes a temporary key.
+- If the question says a user data script must run on every restart, think configuring repeated execution, because Linux user data runs as root only on first boot by default.
 
 ### Remember
 

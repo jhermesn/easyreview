@@ -9,6 +9,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [ebs-057]
+  - date: 2026-12-17
+    note: "The first snapshot backs up written blocks rather than allocated capacity; retained volumes can move between compatible instances in the same Availability Zone."
+    cards: []
 facts:
   - id: block-storage
     text: "Amazon EBS provides scalable, high-performance block storage volumes for use with Amazon EC2 instances."
@@ -21,8 +24,8 @@ facts:
       restore the captured data to a new volume.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html#ebs-snapshots
   - id: incremental
-    text: EBS snapshots store only blocks changed since the preceding snapshot.
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html#ebs-snapshots
+    text: "The first EBS snapshot backs up the volume's written data blocks, not its unused capacity; later snapshots store only new or changed blocks."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/how_snapshots_work.html
   - id: deletion
     text: Deleting an older EBS snapshot preserves blocks referenced by other snapshots.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html#ebs-snapshots
@@ -39,7 +42,7 @@ facts:
     text: General Purpose SSD volumes are suitable for boot volumes.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html#general-purpose
   - id: same-az
-    text: An EBS volume and the instance it attaches to must be in the same Availability Zone; EBS volumes persist independently of the instance.
+    text: "An EBS volume persists independently of its EC2 instance and must attach within its own Availability Zone; a retained volume can be detached and attached to another compatible instance there."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
   - id: pricing-dimensions
     text: EBS storage is billed per GB-month of provisioned capacity, except gp3a and io2a Adaptive Volumes,
@@ -111,24 +114,29 @@ cards:
     q: An EC2 database needs durable block storage for frequently updated data that persists independently of the instance's life. Which AWS service fits?
     a: Amazon EBS. Its volumes serve as primary storage for frequently updated data, including databases.
     facts: [frequent-updates, low-latency-block]
+  - id: ebs-104
+    q: "An application on Amazon EC2 must keep its Amazon EBS data volume while moving to another compatible instance in the same Availability Zone. Can it reuse the volume?"
+    a: "Yes. Detach the retained volume and attach it to the replacement instance in the same Availability Zone."
+    facts: [same-az]
 ---
 Amazon Elastic Block Store (Amazon EBS) gives EC2 instances network-attached disks (block storage) that keep data when the instance stops.
 
 ### How it works
 
-1. Create a volume and attach it to an EC2 instance.
+1. Create a volume in the Availability Zone where its instance runs, then attach it. A retained volume can later be detached and attached to another compatible instance in that zone.
 2. The instance uses it like a local disk.
-3. Snapshots back the volume up.
+3. The first snapshot backs up written blocks, leaving out unused capacity. Later snapshots store only new or changed blocks.
 
 ### Exam cues
 
 - If the question says an EC2 database frequently updates data and needs low-latency block storage, think Amazon EBS, because its volumes suit that access pattern.
-
 - If the question says back up a volume that is in use, think an EBS snapshot, because the volume can remain in use while the snapshot is created.
 - If the question says a disk for one EC2 instance, think EBS.
 
 ### Remember
 
 - Block storage for EC2.
+- Retained volumes can move between compatible instances in the same Availability Zone.
+- Snapshot storage follows written data and subsequent changes, not the volume's allocated capacity.
 
 > **Trap:** EBS is a disk for an instance; shared file storage across many instances is Amazon EFS.

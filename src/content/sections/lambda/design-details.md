@@ -42,6 +42,24 @@ facts:
   - id: execution-environment-log-stream
     text: "A Lambda execution environment writes to one CloudWatch Logs stream throughout its lifetime, so invocations that reuse that environment share a stream."
     source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html#monitoring-cloudwatchlogs-console
+  - id: idempotent
+    text: An idempotent operation produces no extra side effects when repeated with the same input.
+    source: https://docs.aws.amazon.com/powertools/python/latest/utilities/idempotency/
+  - id: stable-key
+    text: An idempotency key identifies a business operation using stable input fields; changing timestamps or random fields can defeat deduplication.
+    source: https://aws.amazon.com/blogs/compute/handling-lambda-functions-idempotency-with-aws-lambda-powertools/
+  - id: persistent-result
+    text: Idempotency can store a key and result in durable storage such as DynamoDB and return the existing result for a duplicate.
+    source: https://aws.amazon.com/blogs/compute/handling-lambda-functions-idempotency-with-aws-lambda-powertools/
+  - id: concurrent-lock
+    text: An idempotency lock acquired before processing prevents concurrent invocations from both treating the same operation as new.
+    source: https://aws.amazon.com/blogs/compute/handling-lambda-functions-idempotency-with-aws-lambda-powertools/
+  - id: partial-side-effects
+    text: If an operation succeeds before idempotency state is saved and the invocation then fails, a retry can repeat the side effect.
+    source: https://aws.amazon.com/blogs/compute/handling-lambda-functions-idempotency-with-aws-lambda-powertools/
+  - id: reuse-cache
+    text: Static assets cached in /tmp can be reused by subsequent invocations in the same environment.
+    source: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html#best-practices
 cards:
   - id: lambda-033
     q: A same-account Lambda client uses IAM authorization for EFS. Must both its role policy and the EFS file-system policy contain an allow for every action?
@@ -86,6 +104,22 @@ cards:
     q: "An AWS Lambda function writes several invocation request IDs into one CloudWatch Logs stream. Does each invocation need a separate stream?"
     a: "No. One execution environment keeps the same stream for its lifetime; invocations reusing that environment share it."
     facts: [execution-environment-log-stream]
+  - id: lambda-017
+    q: How should a Lambda automation prevent duplicate events from repeating a business operation?
+    a: Use a stable idempotency key and persistent state, such as DynamoDB, to recognize completed operations. Protect concurrent attempts with a lock; make individual side effects safe to retry.
+    facts:
+      - idempotent
+      - stable-key
+      - persistent-result
+      - concurrent-lock
+      - partial-side-effects
+  - id: lambda-036
+    q: A Lambda automation keeps processed-event IDs only in memory or /tmp. Is that a reliable duplicate-processing guard?
+    a: No. Local reuse applies only within the same execution environment. Store idempotency state in persistent storage such as DynamoDB.
+    trap: true
+    facts:
+      - reuse-cache
+      - persistent-result
 ---
 Lambda clients and function URLs use different access controls for file systems, callers, and browser requests, and environment variables have their own encryption choices. Knowing which policy or setting applies helps identify the missing permission or configuration.
 
@@ -109,6 +143,7 @@ Lambda clients and function URLs use different access controls for file systems,
 - If the question says limit who can decrypt Lambda environment variables, think a customer managed KMS key, because its permissions control decryption.
 - If the question says environment variables must also be protected in transit, think the console encryption helpers, because they encrypt values client-side before sending.
 - If the question says one log stream holds several invocation request IDs, think execution environment reuse, because a stream lasts as long as its environment.
+- If the question says a Lambda function must not repeat an operation for a duplicate event, think an idempotency key with state in durable storage such as DynamoDB, because memory and /tmp last only as long as one execution environment.
 
 ### Remember
 

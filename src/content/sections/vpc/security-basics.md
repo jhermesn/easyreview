@@ -16,10 +16,6 @@ facts:
   - id: flow-destinations
     text: VPC Flow Logs publish to CloudWatch Logs, S3, or Data Firehose.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html#flow-logs
-  - id: flow-fields
-    text: Flow records include source and destination addresses and ports, protocol, packet and byte
-      counts, timestamps, action, and logging status.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html#flow-logs-fields
   - id: flow-no-payload
     text: VPC Flow Logs do not capture packet contents.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/application.html

@@ -283,6 +283,7 @@
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-windows/basics",
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/design-details",
                 "ebs/basics",
@@ -471,6 +472,7 @@
                 "cloudformation/template-structure-and-dependencies",
                 "cloudformation/design-details-3",
                 "cloudformation/parameters-mappings-and-conditions",
+                "cloudformation/design-details-4",
                 "cloudformation/design-details-2",
                 "cloudformation/operations-in-depth-3",
                 "cloudformation/operations-in-depth-2",
@@ -645,6 +647,7 @@
                 "sdks/credential-providers-pagination-and-retries",
                 "sdks/operations-in-depth",
                 "cloudformation/template-structure-and-dependencies",
+                "cloudformation/design-details-4",
                 "cloudformation/design-details-3",
                 "cloudformation/operations-in-depth-3",
                 "cli/pagination-and-error-handling",
@@ -940,6 +943,7 @@
                 "eks/cluster-compute-options",
                 "eks/operations-in-depth",
                 "ecs/task-definitions-tasks-and-services",
+                "ecs/design-details-3",
                 "ecs/design-details-2",
                 "eks-distro/self-managed-kubernetes",
                 "rosa/managed-openshift",
@@ -989,6 +993,7 @@
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/operations-in-depth",
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "cloudfront/basics",
                 "disaster-recovery/availability-replication-and-backup",
                 "elasticache/engines-replicas-and-multi-az",
@@ -1012,6 +1017,7 @@
               "text": "Deploying container-based applications (for example, Amazon ECS, Amazon EKS)",
               "sections": [
                 "ecs/task-definitions-tasks-and-services",
+                "ecs/design-details-3",
                 "ecs/design-details-2",
                 "ecs/rolling-deployments",
                 "eks/deployments-and-readiness",
@@ -1053,6 +1059,7 @@
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "ecs/task-definitions-tasks-and-services",
+                "ecs/design-details-3",
                 "ecs/design-details-2",
                 "fargate/private-subnet-connectivity",
                 "lambda/vpc-connectivity",
@@ -1121,6 +1128,7 @@
                 "rds/design-details-6",
                 "rds/operations-in-depth",
                 "s3/versioning-and-delete-markers",
+                "s3/design-details-7",
                 "s3/design-details-5",
                 "s3/design-details-6",
                 "s3/operations-in-depth-4"
@@ -1197,6 +1205,7 @@
               "sections": [
                 "observability-strategy/signal-and-tool-selection",
                 "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/design-details-2",
                 "cloudwatch/basics",
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/design-details",
@@ -1223,6 +1232,7 @@
               "text": "Amazon CloudWatch metrics (for example, namespaces, metrics, dimensions, and resolution)",
               "sections": [
                 "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/design-details-2",
                 "cloudwatch/basics"
               ]
             },
@@ -1371,6 +1381,7 @@
               "text": "Common CloudWatch metrics and logs (for example, CPU utilization with Amazon EC2, queue length with Amazon RDS, 5xx errors with an Application Load Balancer [ALB])",
               "sections": [
                 "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/design-details-2",
                 "cloudwatch/basics",
                 "rds/storage-autoscaling-and-metrics",
                 "rds/design-details-2",
@@ -2096,6 +2107,7 @@
                 "s3/operations-in-depth-5",
                 "s3/design-details-3",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-7",
                 "s3/design-details-5",
                 "s3/design-details-6",
                 "s3/operations-in-depth-4",
@@ -2223,6 +2235,7 @@
                 "s3/operations-in-depth-5",
                 "s3/design-details-3",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-7",
                 "s3/design-details-5",
                 "s3/design-details-6",
                 "s3/operations-in-depth-4",

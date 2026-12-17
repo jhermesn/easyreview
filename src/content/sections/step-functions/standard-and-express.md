@@ -64,6 +64,9 @@ facts:
   - id: pass-state
     text: "A Pass state forwards its input without performing work and can add a result to its output."
     source: https://docs.aws.amazon.com/step-functions/latest/dg/state-pass.html
+  - id: task-resource
+    text: A Step Functions Task state requires a Resource URI that identifies the work to execute.
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/state-task.html#task-state-fields
 cards:
   - id: step-functions-040
     q: "Which Step Functions state passes data without performing external work?"
@@ -155,6 +158,7 @@ Step Functions runs a workflow, a sequence of steps with rules for moving betwee
 
 ### Exam cues
 
+- If the question says a Task state must identify its work, think the required Resource field, because it identifies the task to execute.
 - If the question says pass data through a Step Functions state without external work, think Pass, because it forwards input and can add a result.
 - If the question says a Standard workflow repeatedly polls for completion, think extra transitions, because Standard billing counts state transitions.
 - If the question says high-volume events need short workflows, think Express, because it is suited to high-volume event processing.

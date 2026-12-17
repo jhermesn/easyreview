@@ -186,6 +186,7 @@
               "text": "Analyze Amazon EBS performance metrics, troubleshoot issues, and optimize volume types to improve performance and reduce cost.",
               "sections": [
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/design-details",
                 "compute-optimizer/resource-rightsizing",
@@ -256,6 +257,7 @@
                 "ec2/ip-addresses-and-network-interfaces",
                 "ec2/design-details-7",
                 "ebs/volume-types",
+                "ebs/design-details-4",
                 "ebs/design-details-2",
                 "ebs/design-details",
                 "cloudwatch/agent-and-custom-metrics",
@@ -311,6 +313,7 @@
               "text": "Implement caching by using AWS services to enhance dynamic scalability (for example, Amazon CloudFront, Amazon ElastiCache).",
               "sections": [
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "cloudfront/ttl-stale-content-and-invalidation",
                 "elasticache/engines-replicas-and-multi-az",
                 "elasticache/use-cases-and-engine-choice",
@@ -448,6 +451,7 @@
               "text": "Implement versioning for storage services (for example, Amazon S3, Amazon FSx).",
               "sections": [
                 "s3/versioning-and-delete-markers",
+                "s3/design-details-7",
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-openzfs/nfs-snapshots-and-clones",
                 "s3/replication",
@@ -669,6 +673,7 @@
                 "reference-architectures/secure-multi-account-access",
                 "s3/access-points-and-cors",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-7",
                 "s3/design-details-5",
                 "s3/design-details-6",
                 "eks/pod-identity",
@@ -940,6 +945,7 @@
               "text": "Configure content and service distribution (for example, CloudFront, AWS Global Accelerator).",
               "sections": [
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "cloudfront/origin-access-control",
                 "cloudfront/tls-and-field-level-encryption",
                 "cloudfront/origin-failover",
@@ -1001,6 +1007,7 @@
               "text": "Identify and remediate CloudFront caching issues.",
               "sections": [
                 "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/design-details-3",
                 "cloudfront/ttl-stale-content-and-invalidation",
                 "cloudfront/logs-for-troubleshooting"
               ]

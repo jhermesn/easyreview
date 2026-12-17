@@ -9,9 +9,6 @@ facts:
   - id: regional
     text: A regional Reserved Instance doesn't reserve capacity, but its discount applies in any Availability Zone of the Region and, for Linux/Unix with default tenancy, to any size within the instance family.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html#reserved-instances-regional-zonal-differences
-  - id: zonal
-    text: A zonal Reserved Instance reserves capacity in a specific Availability Zone, and its discount applies only to that AZ, instance family and size.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html#reserved-instances-regional-zonal-differences
   - id: term
     text: Reserved Instances are bought for one or three years; the three-year term gives a bigger discount.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html#ri-pricing-variable-term-commitment
@@ -31,10 +28,6 @@ facts:
     text: Reserved Instances generally offer greater savings when more is paid upfront.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
 cards:
-  - id: ec2-044
-    q: What is the difference between a regional and a zonal EC2 Reserved Instance?
-    a: "- Regional: no capacity reservation; discount applies in any AZ and, for Linux, any size in the family\n- Zonal: reserves capacity in one AZ; discount only for that AZ, family and size"
-    facts: [regional, zonal]
   - id: ec2-045
     q: A company bought a regional Linux Reserved Instance for m5.xlarge and now runs two m5.large instances in the same Region. Does the discount still apply?
     a: Yes. Regional Linux/Unix Reserved Instances with default tenancy have instance size flexibility within the family.
@@ -43,11 +36,6 @@ cards:
     q: Which EC2 Reserved Instance class can be exchanged for a different configuration?
     a: Convertible. Standard RIs give a bigger discount but can only be modified, not exchanged.
     facts: [classes]
-  - id: ec2-049
-    q: Does a regional Reserved Instance guarantee EC2 capacity?
-    a: No. Only a zonal Reserved Instance (or a Capacity Reservation) reserves capacity, in one AZ.
-    trap: true
-    facts: [regional, zonal]
   - id: ec2-126
     q: Which EC2 Reserved Instance payment option gives the largest discount compared with On-Demand pricing?
     a: All Upfront, which pays the entire reservation term in advance.

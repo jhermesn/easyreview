@@ -4,8 +4,7 @@ level: associate
 order: 40
 facts:
   - id: drain
-    text: ALB stops new requests to a deregistering target while allowing in-flight work to finish
-      during deregistration delay.
+    text: "ALB stops new requests to a deregistering target and gives in-flight work time to finish during the deregistration delay; terminating a connection before that delay expires can return a 500-level error to the client."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#deregistration-delay
   - id: drain-time
     text: ALB deregistration delay defaults to 300 seconds and supports 0 to 3600 seconds.
@@ -108,6 +107,10 @@ cards:
     q: Why can Network Load Balancer sticky sessions lead to uneven target traffic?
     a: Stickiness repeatedly sends connections from a client source IP to the same target.
     facts: [stickiness-imbalance, nlb-source-ip-stickiness]
+revised:
+  - date: 2026-12-17
+    note: "Target removal notes now explicitly connect application shutdown before draining completes with client errors."
+    cards: []
 ---
 ALB target group attributes control how targets enter service, leave service, and keep a client's requests together. Draining means finishing active work after new requests stop. Slow start spreads a new target's warm-up over time. Stickiness, also called session affinity, uses cookies to keep a session on one target.
 
@@ -119,7 +122,7 @@ ALB target group attributes control how targets enter service, leave service, an
    Slow start cannot be combined with least outstanding requests or weighted random. Weighted random also cannot be combined with sticky sessions.
 
 3. Enable stickiness per target group if a client session needs one target. Duration-based stickiness uses `AWSALB`. Application-based stickiness uses the configured application cookie plus a load balancer cookie. A cookie is a value the client returns with later requests.
-4. Deregister a leaving target. It enters `draining`, stops receiving new requests, and allows active work to complete. The default delay is 300 seconds before it becomes `unused`.
+4. Deregister a leaving target. It enters `draining`, stops receiving new requests, and allows active work to complete. The default delay is 300 seconds before it becomes `unused`. Keep the application running while active work drains; closing a connection before the delay expires can produce a 500-level client response.
 5. If a duration-based cookie points to an unhealthy or deregistered target, ALB chooses a new target and updates the cookie.
 
 Session state is the application data retained between a user's requests. A shared store such as DynamoDB or ElastiCache keeps it independent of an application instance, so it can survive that instance's failure.

@@ -22,8 +22,8 @@ facts:
     text: AWS Certificate Manager (ACM) creates, stores and renews public and private SSL/TLS certificates that protect AWS websites and applications.
     source: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html#acm-overview
   - id: privatelink
-    text: AWS PrivateLink keeps traffic between a VPC or on-premises network and services on the Amazon backbone, so it does not traverse the internet.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/protecting-data-in-transit.html#protecting-data-in-transit
+    text: "AWS PrivateLink provides private connectivity through interface VPC endpoints. For AWS KMS, communication stays within the AWS network and instances do not need public IP addresses."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/kms-vpc-endpoint.html#kms-vpc-endpoint
   - id: rds-at-create
     text: An Amazon RDS DB instance is encrypted when it is created; to encrypt an existing one, restore from an encrypted copy of its snapshot, or use a blue/green deployment whose green environment is encrypted.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
@@ -56,6 +56,9 @@ cards:
     a: "AWS Key Management Service (AWS KMS) creates and controls keys and integrates with Amazon RDS encryption."
     facts: [kms, kms-integration]
 revised:
+  - date: 2026-12-17
+    note: "Private connectivity notes now include an AWS KMS interface endpoint as an example that needs no public instance IP addresses."
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [kms-050]
@@ -66,7 +69,7 @@ Encryption protects data in two states. Data at rest sits in storage; data in tr
 
 1. **At rest:** storage services encrypt data with keys. AWS KMS creates and controls those keys and integrates with services such as Amazon S3, Amazon EBS and Amazon RDS.
 2. **In transit:** TLS encrypts connections. AWS Certificate Manager issues and renews the TLS certificates.
-3. **Private paths:** AWS PrivateLink keeps traffic on the Amazon network instead of the internet.
+3. **Private paths:** AWS PrivateLink keeps traffic on the Amazon network through interface VPC endpoints. An application can use an AWS KMS endpoint without giving its instances public IP addresses.
 
 | State | Protects | AWS tools |
 |---|---|---|

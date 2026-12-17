@@ -40,9 +40,8 @@ facts:
       if no other rule matches.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html
   - id: conditions
-    text: ALB conditions can match host-header, path-pattern, http-header, http-request-method,
-      source-ip, and query-string.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html
+    text: "ALB listener conditions explicitly match host-header, path-pattern, http-header, http-request-method, source-ip or query-string; host conditions can route different subdomains to different target groups."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html
   - id: actions
     text: "An ALB rule ends with exactly one routing action: forward, redirect, or fixed-response."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html#rule-action-types
@@ -130,7 +129,7 @@ facts:
     text: "An Application Load Balancer needs subnets in at least two Availability Zones, each with at least a /27 CIDR and eight free IP addresses so the load balancer can scale."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html
   - id: nlb-one-az
-    text: "A Network Load Balancer can be created with subnets in just one Availability Zone; it handles requests when each enabled zone has a healthy target."
+    text: "A Network Load Balancer can use a single Availability Zone; each enabled zone needs a selected subnet and a healthy target to handle requests."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/create-network-load-balancer.html
   - id: clb-previous-generation
     text: "Classic Load Balancers are the previous generation of Elastic Load Balancing; AWS recommends migrating to a current-generation load balancer."
@@ -142,7 +141,7 @@ facts:
     text: "An Application Load Balancer target group's protocol sets the connection to targets: HTTP leaves it unencrypted, while HTTPS opens a separate TLS connection to each target."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-routing-configuration
   - id: nlb-high-throughput
-    text: A Network Load Balancer can handle millions of requests per second.
+    text: "A Network Load Balancer operates at transport Layer 4 and can handle millions of requests per second."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html#network-load-balancer-overview
   - id: nlb-low-latency
     text: A Network Load Balancer can serve high request volumes with low latency.
@@ -184,8 +183,14 @@ facts:
     text: An ALB redirect action uses RedirectConfig to configure the redirect.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html#redirect-actions
   - id: elb-dns-updates
-    text: Elastic Load Balancing updates its load balancer DNS record as it scales and the record has a 60-second TTL.
+    text: "Resolving an Elastic Load Balancing DNS name returns one or more load balancer node addresses; the client chooses which address to contact. Elastic Load Balancing updates DNS as it scales, with a 60-second TTL."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#request-routing
+  - id: client-address-families
+    text: "Application, Network and Gateway Load Balancers support IPv4-only and dualstack client addressing. Classic Load Balancers support IPv4 only; dualstack without public IPv4 is available only for an internet-facing Application Load Balancer."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#ip-address-types
+  - id: classic-listener-protocols
+    text: "Classic Load Balancer listeners support HTTP, HTTPS, TCP and SSL. HTTP/HTTPS listeners parse request headers, while TCP listeners forward traffic without modifying the headers."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-listener-config.html#elb-listener-protocols
 cards:
   - id: elastic-load-balancing-105
     q: How does an Application Load Balancer default listener rule handle conditions?
@@ -381,6 +386,22 @@ cards:
     q: Why should clients of a Classic Load Balancer refresh their DNS resolution?
     a: Load balancer node addresses can change as Elastic Load Balancing scales and updates DNS.
     facts: [elb-dns-updates]
+  - id: elastic-load-balancing-124
+    q: "An application must accept IPv6 clients through Elastic Load Balancing. Which load balancer families offer dualstack client addressing?"
+    a: "Application, Network and Gateway Load Balancers. Classic Load Balancers offer IPv4 only."
+    facts: [client-address-families]
+  - id: elastic-load-balancing-126
+    q: "An application needs hostname-based routing through Elastic Load Balancing. Which load balancer supports listener rules for different subdomains?"
+    a: "An Application Load Balancer. Configure host-header conditions that forward to the appropriate target groups."
+    facts: [conditions, alb]
+  - id: elastic-load-balancing-127
+    q: "How should an application choose between an Application Load Balancer for HTTP routing and a Network Load Balancer for high-volume transport connections?"
+    a: "Choose ALB for request-content routing and NLB for Layer 4 connections at high request volumes. These capabilities do not establish a universal speed ranking."
+    facts: [alb, nlb-high-throughput]
+  - id: elastic-load-balancing-129
+    q: "An application behind a Classic Load Balancer needs an HTTP header parsed by the load balancer. Which listener protocol family supports this?"
+    a: "HTTP or HTTPS. TCP listeners forward traffic without modifying its headers; use an ALB when HTTP content must select a target group."
+    facts: [classic-listener-protocols, alb]
 diagrams:
   - id: alb-weighted-request-flow
     title: ALB rules select a weighted target group
@@ -433,11 +454,16 @@ diagrams:
       - Evaluate listener rules in priority order.
       - A forward action selects a target group using its configured weight.
 revised:
+  - date: 2026-12-17
+    note: "Load balancer notes now explain client-chosen DNS addresses, address-family support and Classic listener behavior alongside ALB routing and NLB transport processing."
+    cards: []
   - date: 2026-11-23
     note: The card now compares case sensitivity for host and path conditions.
     cards: []
 ---
 An Elastic Load Balancing listener is the entry point that accepts connections on a configured protocol and port. A target group is a set of destinations, such as EC2 instances, to which listener rules can send traffic.
+
+Resolve the load balancer DNS name to reach its node addresses. The client chooses an address; DNS does not guarantee equal request counts per node. Elastic Load Balancing updates the record as it scales, with a 60-second TTL.
 
 ### How it works
 
@@ -471,6 +497,17 @@ An NLB created without security groups cannot add them later. NLB health checks 
 NLB client IP preservation determines the source address that targets see. Instance targets default to enabled; TCP and TLS IP targets default to disabled and see the NLB private address.
 
 An internet-facing load balancer can front the web tier while an internal load balancer serves the private application tier.
+
+Client-facing IP support is separate from the enabled Availability Zones and backend addressing.
+
+| Load balancer family | Client address types |
+|---|---|
+| Application | IPv4, dualstack, or internet-facing dualstack without public IPv4 |
+| Network | IPv4 or dualstack |
+| Gateway | IPv4 or dualstack |
+| Classic | IPv4 |
+
+Classic listeners support HTTP, HTTPS, TCP and SSL. HTTP/HTTPS listeners parse request headers; use ALB listener conditions when request content must select a target group.
 
 ### Exam cues
 

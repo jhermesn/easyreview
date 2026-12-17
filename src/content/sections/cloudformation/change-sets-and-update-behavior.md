@@ -45,6 +45,9 @@ facts:
   - id: direct-preview
     text: "The CloudFormation console direct-update workflow creates a change set to preview changes before submission."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-direct.html
+  - id: discard-change-set
+    text: "DeleteChangeSet removes an unwanted change set so that it cannot be executed."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteChangeSet.html#API_DeleteChangeSet
 diagrams:
   - id: cfn-change-flow
     title: Preview and execute a stack update
@@ -170,6 +173,14 @@ cards:
     a: CloudFormation sees no change in S3Bucket, S3Key or S3ObjectVersion. Use a new key or pass the new S3ObjectVersion.
     trap: true
     facts: [lambda-s3-code]
+  - id: cloudformation-228
+    q: "A developer rejects a proposed CloudFormation change set after reviewing it. How can the developer prevent its later execution?"
+    a: "Delete the change set with DeleteChangeSet. Only execute a change set whose proposed changes should be applied."
+    facts: [discard-change-set, preview]
+revised:
+  - date: 2026-12-17
+    note: "Added deletion of unwanted change sets before execution."
+    cards: []
 ---
 A CloudFormation change set is a preview of a proposed stack operation. It separates reviewing changes from executing them, so replacements and removals can be examined before resources change.
 
@@ -187,6 +198,8 @@ A CloudFormation change set is a preview of a proposed stack operation. It separ
 | Replacement | Create a resource with a new physical ID |
 
 The direct-update console workflow shows a change set preview.
+
+Delete an unwanted change set with `DeleteChangeSet` to prevent its execution. Execute a retained change set only after accepting its proposed changes.
 
 ### Exam cues
 

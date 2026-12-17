@@ -57,6 +57,21 @@ facts:
   - id: free-tier-eligibility
     text: "EC2 Free Tier lists eligible instance types and provides usage credits for eligible accounts."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html
+  - id: ri-hourly-benefit
+    text: One EC2 Reserved Instance billing benefit covers at most 3,600 seconds of matching instance usage per clock-hour; excess usage is billed at On-Demand rates.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts-reserved-instances-application.html
+  - id: dedicated-instance
+    text: Dedicated Instances run on single-tenant hardware; they don't give the host-level visibility, placement control or per-core licensing of Dedicated Hosts.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html#dedicated-hosts-overview
+  - id: dedicated-host
+    text: A Dedicated Host is a physical server fully dedicated to your instances, which lets you bring per-socket, per-core or per-VM software licenses.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html#instance-purchasing-options
+  - id: regional
+    text: A regional Reserved Instance doesn't reserve capacity, but its discount applies in any Availability Zone of the Region and, for Linux/Unix with default tenancy, to any size within the instance family.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html#reserved-instances-regional-zonal-differences
+  - id: zonal
+    text: A zonal Reserved Instance reserves capacity in a specific Availability Zone, and its discount applies only to that AZ, instance family and size.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html#reserved-instances-regional-zonal-differences
 cards:
   - id: ec2-237
     q: "How should a new AWS account check whether an EC2 instance qualifies for Free Tier usage?"
@@ -108,6 +123,20 @@ cards:
     q: "An Amazon EC2 workload cannot tolerate spare capacity being reclaimed. Which purchasing option gives the customer control of stop, hibernate and termination timing?"
     a: "On-Demand Instances. Spot Instances can be interrupted when EC2 needs their capacity."
     facts: [on-demand-interruption-control]
+  - id: ec2-127
+    q: Does an Amazon EC2 Dedicated Instance provide the same physical host visibility and per-core licensing support as a Dedicated Host?
+    a: No. Dedicated Instances run on single-tenant hardware, but only Dedicated Hosts give host-level visibility, placement control and per-core software licensing.
+    trap: true
+    facts: [dedicated-instance, dedicated-host]
+  - id: ec2-044
+    q: What is the difference between a regional and a zonal EC2 Reserved Instance?
+    a: "- Regional: no capacity reservation; discount applies in any AZ and, for Linux, any size in the family\n- Zonal: reserves capacity in one AZ; discount only for that AZ, family and size"
+    facts: [regional, zonal]
+  - id: ec2-049
+    q: Does a regional Reserved Instance guarantee EC2 capacity?
+    a: No. Only a zonal Reserved Instance (or a Capacity Reservation) reserves capacity, in one AZ.
+    trap: true
+    facts: [regional, zonal]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -115,6 +144,9 @@ revised:
   - date: 2026-12-14
     note: "Clarified Spot reclamation and commitment discount matching."
     cards: []
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [ec2-127]
 ---
 Amazon EC2 charges the same instance in different ways depending on how much you commit and how much interruption you accept. Choosing well can cut compute costs sharply.
 
@@ -148,12 +180,15 @@ On-Demand gives the customer control of interruption timing. Spot also permits E
 - If the question says can be interrupted or flexible start times, think Spot.
 - If the question says short-term, unpredictable, no commitment, think On-Demand.
 - If the question says reserve EC2 capacity in one Availability Zone, think Capacity Reservations.
+- If the question says reserve EC2 capacity in one Availability Zone, think a zonal Reserved Instance or a Capacity Reservation, because a regional Reserved Instance gives a discount without reserving capacity.
 
 ### Remember
 
+- One Reserved Instance benefit covers up to 3,600 seconds of matching usage per clock-hour.
 - Savings Plans: 1 or 3 years; Savings Plans and Reserved Instances can offer up to 72% off On-Demand.
 - Spot notices: best effort; two minutes for stop or termination, immediate hibernation.
 - Savings Plans payment: All Upfront, Partial Upfront or No Upfront.
 - On-Demand: per second, 60-second minimum.
+- Dedicated Hosts, not Dedicated Instances, give host-level visibility, placement control and per-core licensing.
 
 > **Trap:** A Savings Plan is a pricing model, not reserved capacity. Use a Capacity Reservation when the requirement is to reserve capacity in an Availability Zone.

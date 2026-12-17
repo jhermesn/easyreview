@@ -3,6 +3,9 @@ title: Groups, launch templates, and AZ balance
 level: associate
 order: 10
 facts:
+  - id: terminate-dry-run
+    text: EC2 TerminateInstances DryRun checks authorization without terminating instances and returns DryRunOperation when authorized or UnauthorizedOperation otherwise.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_TerminateInstances.html#API_TerminateInstances_RequestParameters
   - id: target-deregistration
     text: EC2 Auto Scaling deregisters a terminating group instance from an attached load balancer.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html
@@ -179,6 +182,7 @@ An Auto Scaling group uses a launch template as its versioned recipe for new EC2
 
 ### Exam cues
 
+- If the question says check EC2 termination permission without stopping an instance, think TerminateInstances DryRun, because it checks authorization without carrying out termination.
 - If the question says an instance leaves an attached load balancer during termination, think automatic deregistration, because EC2 Auto Scaling removes the target.
 - If the question says reuse an existing instance image for an Auto Scaling group, think its existing AMI ID, because the launch configuration can copy it.
 - If the question says select network placement for Auto Scaling instances, think the subnets on the group, because the group uses those subnets for launches.

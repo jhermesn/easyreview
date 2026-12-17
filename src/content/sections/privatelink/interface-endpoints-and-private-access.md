@@ -10,7 +10,7 @@ facts:
     text: An interface endpoint creates an endpoint network interface with a private IP address in each selected subnet.
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#create-interface-endpoint
   - id: security-group
-    text: The endpoint network interface security group must allow expected traffic from clients.
+    text: "An interface endpoint needs security group rules permitting the expected client traffic, and subnet network ACLs must allow traffic between clients and the endpoint network interfaces."
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#prerequisites-interface-endpoints
   - id: private-dns
     text: Private DNS requires VPC DNS hostnames and DNS resolution.
@@ -100,8 +100,8 @@ facts:
     text: "Interface endpoints connect privately to AWS services, endpoint services hosted by other AWS accounts, and AWS Marketplace partner services."
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html
   - id: endpoint-ipv6
-    text: "An interface endpoint can use IPv6 only when the AWS service supports access over IPv6."
-    source: https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html
+    text: "An interface endpoint can use IPv4, IPv6 or dual-stack addresses when both the selected subnets and the service support that address type. IPv6-only endpoints require IPv6-only subnets; dual-stack endpoints require subnets and a service supporting both protocols."
+    source: https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#create-interface-endpoint-aws
 diagrams:
   - id: privatelink-service-flow
     title: Private service access
@@ -130,8 +130,8 @@ cards:
     a: Use a provider endpoint service backed by a Network Load Balancer and a consumer interface endpoint. Transit Gateway cannot route between overlapping VPCs.
     facts: [provider, consumer-endpoint, overlapping, transit-overlap]
   - id: privatelink-003
-    q: A workload cannot connect to its AWS PrivateLink interface endpoint. Which network control should be checked first?
-    a: Check that the endpoint network interface security group allows the expected client traffic.
+    q: A workload cannot connect to its AWS PrivateLink interface endpoint. Which network controls should be checked?
+    a: Allow the expected client traffic in the endpoint network interface security group, and check that subnet network ACLs permit traffic between clients and endpoint interfaces.
     facts: [security-group]
   - id: privatelink-004
     q: What must be enabled in a VPC to use private DNS for an AWS PrivateLink interface endpoint?
@@ -179,6 +179,10 @@ cards:
     q: "Which kinds of services can an interface VPC endpoint reach privately?"
     a: "AWS services, AWS Marketplace partner services, and endpoint services in other AWS accounts."
     facts: [endpoint-targets]
+revised:
+  - date: 2026-12-17
+    note: "Endpoint access also depends on subnet network ACLs; endpoint address types must match the subnets and service."
+    cards: [privatelink-003]
 ---
 
 AWS PrivateLink connects a virtual private cloud (VPC), an isolated virtual network, to supported services privately. An interface endpoint is a private entry point in the consumer's network, not a connection to the provider's entire network.
@@ -188,7 +192,7 @@ AWS PrivateLink connects a virtual private cloud (VPC), an isolated virtual netw
 1. For a custom service, the provider creates an endpoint service backed by a Network Load Balancer, which routes requests to service targets, and grants selected AWS principals permission.
 2. The consumer creates an interface endpoint for the service. AWS places a network interface with a private IP address in each selected subnet.
 3. The consumer initiates the connection; the provider accepts or rejects it. The endpoint must be available before use.
-4. Clients use the Domain Name System (DNS) to resolve the service name to an address and send requests to the endpoint. Its security group, a virtual firewall, must allow the traffic. Private DNS requires both DNS hostnames and DNS resolution in the VPC.
+4. Clients use the Domain Name System (DNS) to resolve the service name to an address and send requests to the endpoint. Its security group, a virtual firewall, must allow the traffic. Subnet network access control lists (ACLs) must also permit traffic between the clients and endpoint interfaces. Private DNS requires both DNS hostnames and DNS resolution in the VPC.
 
 ### Exam cues
 
@@ -208,6 +212,7 @@ AWS PrivateLink connects a virtual private cloud (VPC), an isolated virtual netw
 - Use at least two Availability Zones per endpoint; billing is per endpoint-hour per zone plus per GB.
 - Regional and zonal endpoint DNS names work without private DNS.
 - UDP support since October 2024 (TCP only before).
-- Targets: AWS services, other accounts' endpoint services, AWS Marketplace partner services. IPv6 needs service support.
+- Targets: AWS services, other accounts' endpoint services, AWS Marketplace partner services.
+- Endpoint address types: IPv4, IPv6 or dual-stack. Match the service and selected subnets; IPv6-only endpoints need IPv6-only subnets.
 
 > **Trap:** A failed ping does not prove an interface endpoint is broken. Interface endpoints do not respond to ping.

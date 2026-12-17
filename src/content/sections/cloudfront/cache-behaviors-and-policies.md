@@ -7,7 +7,7 @@ facts:
     text: A distribution specifies the origins and settings CloudFront uses to deliver content.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html#HowCloudFrontWorksOverview
   - id: cache-behavior
-    text: A cache behavior applies origin selection and delivery settings to a URL path pattern.
+    text: "A CloudFront cache behavior selects origin and delivery settings for a URL path pattern, allowing static assets and application paths to use different caching settings."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html#DownloadDistValuesCacheBehavior
   - id: cache-order
     text: CloudFront uses the first matching cache behavior in configured order.
@@ -37,8 +37,8 @@ facts:
     text: A cache policy selects headers, cookies and query strings for the cache key.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#controlling-the-cache-key
   - id: cache-policy-ttl
-    text: A cache policy sets the minimum, default and maximum TTLs for cached content.
-    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#controlling-the-cache-key
+    text: "A CloudFront cache policy sets minimum, default and maximum TTLs. The default applies when the origin sends neither Cache-Control nor Expires; setting all three TTLs to zero disables caching."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-key-understand-cache-policy.html#cache-key-understand-cache-policy-ttl
   - id: cache-hit
     text: A valid cached object with the same cache key can satisfy a request without contacting the origin.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#controlling-the-cache-key
@@ -113,6 +113,9 @@ facts:
   - id: cache-api-origin
     text: "CloudFront can cache responses from an API Gateway origin when a cache policy permits caching."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/template-preconfigured-origin-settings.html#api-gateway-origin-preconfiguration
+  - id: optimized-minimum-ttl
+    text: "The CloudFront managed CachingOptimized policy has a one-second minimum TTL, so it can retain a response for that minimum even when the origin sends no-cache, no-store or private."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html#managed-cache-caching-optimized
 cards:
   - id: cloudfront-001
     q: What decides which CloudFront origin and settings handle a request?
@@ -207,16 +210,38 @@ cards:
     q: "How can Amazon CloudFront reduce repeat requests to an Amazon API Gateway origin?"
     a: "Use a cache behavior with a cache policy that permits caching of API responses."
     facts: [cache-api-origin]
+  - id: cloudfront-102
+    q: "A CloudFront cache policy has a minimum TTL of zero, but its origin sends no caching headers. Does the minimum alone stop caching?"
+    a: "No. The default TTL applies. Set minimum, default and maximum TTLs to zero to disable caching."
+    facts: [cache-policy-ttl]
+  - id: cloudfront-103
+    q: "An application serves public stylesheets and personalized account pages through Amazon CloudFront. How can it cache stylesheets without sharing account responses?"
+    a: "Use separate path-based cache behaviors. Cache the public assets and set all three TTLs to zero for the account-page behavior."
+    facts: [cache-behavior, cache-policy-ttl]
+  - id: cloudfront-105
+    q: "An Amazon CloudFront origin sends Cache-Control: private, but the distribution uses the managed CachingOptimized policy. Why can a response still be cached briefly?"
+    a: "Its one-second minimum TTL takes precedence for that minimum duration, including when the origin sends private, no-cache or no-store."
+    facts: [optimized-minimum-ttl]
+revised:
+  - date: 2026-12-17
+    note: "Cache policy notes now distinguish zero minimum TTL from disabled caching and explain compression, regional edge caches and the CachingOptimized minimum."
+    cards: []
 ---
 CloudFront delivers web content through edge locations, which are servers that keep copies near viewers, the clients requesting content. An origin holds the original content. A distribution is the configuration that connects those origins to viewers; its cache behaviors are ordered rules for different URL paths.
+
+CloudFront supplies a `cloudfront.net` hostname for the distribution; an alternate domain name gives it an application hostname.
 
 A cookie is a value stored by the client and sent with later requests. A query string carries named request values in the URL.
 
 ### How it works
 
 1. CloudFront compares the requested URL path with behavior patterns in order. The first match selects the settings and origin or origin group, a primary and secondary pair used for failover. The default `*` behavior is last; cookies and query strings do not select a behavior.
-2. The cache policy builds the cache key, the identifier used to find a stored response. Its default parts are the distribution domain and URL path. Add values that change the response, such as its language. The policy also sets time to live (TTL), how long cached content remains valid.
+2. The cache policy builds the cache key, the identifier used to find a stored response. Its default parts are the distribution domain and URL path. Add values that change the response, such as its language. The policy also sets time to live (TTL), how long cached content remains valid. Default TTL applies when the origin sends neither `Cache-Control` nor `Expires`; minimum TTL zero alone does not disable caching. Set all three TTLs to zero to disable it.
 3. A cache hit means a valid stored response matches the key. CloudFront serves it without contacting the origin. On a miss, CloudFront forwards the key values and any extra values selected by the origin request policy.
+
+Use separate behaviors for public static assets and personalized application paths. Disable caching on paths whose responses must not be shared. Automatic compression can reduce eligible files for viewers that support compressed content.
+
+For eligible cacheable requests, an edge miss can use a regional edge cache before contacting the origin. An origin response can populate both layers. Dynamic requests bypass the regional cache.
 
 | Policy | Controls | Typical use |
 |---|---|---|
@@ -241,6 +266,8 @@ CloudFront maps viewer IP addresses to countries for its distribution-wide geogr
 ### Remember
 
 - The first matching behavior wins; the default `*` rule is last.
+- Minimum, default and maximum TTLs must all be zero to disable caching.
+- `CachingOptimized` has a one-second minimum TTL, even with origin `private`, `no-cache` or `no-store` directives.
 - Cache key values are forwarded automatically.
 - Standard logs (v2) go to S3, CloudWatch Logs or Data Firehose.
 

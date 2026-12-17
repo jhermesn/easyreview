@@ -48,6 +48,9 @@ facts:
   - id: insights-policy-scope
     text: "CloudWatchLambdaInsightsExecutionRolePolicy grants stream creation and log writes for the Lambda Insights log group, while log group creation uses all resources."
     source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchLambdaInsightsExecutionRolePolicy.html
+  - id: ec2-instance-state-actions
+    text: "The EC2 IAM actions ec2:StartInstances and ec2:StopInstances authorize starting and stopping instances, respectively."
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonec2.html#list_ec2-action-StartInstances
 diagrams:
   - id: lambda-permission-directions
     title: Invocation permission and execution permission have different owners
@@ -135,7 +138,14 @@ cards:
     q: "What log resources can CloudWatchLambdaInsightsExecutionRolePolicy write to?"
     a: "Stream creation and log writes target the Lambda Insights log group. Log group creation is allowed on all resources."
     facts: [insights-policy-scope]
+  - id: lambda-156
+    q: "An AWS Lambda function must start and stop Amazon EC2 instances. Which actions belong in its execution role?"
+    a: "ec2:StartInstances and ec2:StopInstances on the intended instances. Lambda uses its execution role to call EC2."
+    facts: [ec2-instance-state-actions, execution-role]
 revised:
+  - date: 2026-12-17
+    note: "Added the execution-role actions for starting and stopping EC2 instances."
+    cards: []
   - date: 2026-12-10
     note: Added function URL authorization requirements, exact logging permissions, and execution-environment log stream reuse.
     cards: [lambda-032]
@@ -152,7 +162,11 @@ A Lambda execution role is an AWS Identity and Access Management (IAM) role that
 6. For function URLs, `NONE` permits unauthenticated access only when the function resource policy grants public invocation. URLs created from October 2025 require both `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction`.
 
 
+For code that changes EC2 instance state, grant `ec2:StartInstances` and `ec2:StopInstances` on the intended instances through the execution role.
+
 ### Exam cues
+
+- If the question says Lambda receives AccessDenied when starting EC2 instances, think ec2:StartInstances on its execution role, because the role authorizes downstream API calls.
 - If the question says inspect Lambda Insights logging permissions, think the managed policy resource scopes, because stream writes are limited to its log group.
 - If the question says a Lambda URL with `NONE` returns HTTP 403, think resource-policy permissions, because skipping authentication does not grant public access.
 - If the question says a new Lambda URL allows only `lambda:InvokeFunctionUrl`, think the additional `lambda:InvokeFunction` grant, because URLs created from October 2025 require both actions.

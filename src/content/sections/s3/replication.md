@@ -10,7 +10,7 @@ facts:
     text: "Cross-Region Replication copies objects between AWS Regions, including copies in Regions closer to geographically distributed readers to reduce access latency."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html#crr-scenario
   - id: crr-srr-srr
-    text: "Same-Region Replication copies objects between buckets in one AWS Region and can consolidate logs from several source buckets into one destination."
+    text: "Same-Region Replication copies objects between buckets in one AWS Region, such as consolidating logs or keeping a copy of data in another account in the same Region."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html#srr-scenario
   - id: replication-new
     text: Live replication covers new matching objects and does not copy objects that predate the rule.
@@ -27,8 +27,7 @@ facts:
       permissions.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html#replication-requirements
   - id: replication-owner
-    text: Bucket owner enforced Object Ownership on the destination makes the destination account own
-      replicas without an owner override.
+    text: "For cross-account S3 replication, Bucket owner enforced on the destination gives that account ownership without an owner override. Otherwise, replicas retain source-object ownership unless an owner override assigns them to the destination account."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-change-owner.html#replication-change-owner
   - id: replication-delete
     text: Version-specific deletions are not replicated to the destination.
@@ -91,6 +90,9 @@ facts:
   - id: replication-tags-permission
     text: "S3 Replication needs s3:GetObjectVersionTagging to read source tags; without it the object can replicate without its tags."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html#setting-repl-config-same-acctowner
+  - id: replication-source-owner-access
+    text: "If the source bucket account does not own an object, the object owner must grant that account READ and READ_ACP through the object ACL before S3 can replicate it."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html
 diagrams:
   - id: s3-cross-region-replication
     title: Cross-account replication for recovery
@@ -239,6 +241,14 @@ cards:
     q: "An S3 replica is present but its source tags are missing. Which replication role permission should be checked?"
     a: "Check s3:GetObjectVersionTagging on the source object."
     facts: [replication-tags-permission]
+  - id: s3-345
+    q: "Two applications in separate AWS accounts need copies of a shared Amazon S3 dataset in the same Region. Which replication option fits?"
+    a: "Same-Region Replication. It can copy objects between buckets owned by different accounts in one Region."
+    facts: [crr-srr-srr, replication-async]
+revised:
+  - date: 2026-12-17
+    note: "Clarified replica ownership alternatives, source object-owner permissions and cross-account SRR use."
+    cards: []
 ---
 S3 Replication creates copies in other buckets without making the application upload each copy. It is asynchronous: the original write can finish before its replica is available.
 
@@ -251,8 +261,11 @@ S3 Replication creates copies in other buckets without making the application up
 5. S3 copies new matching versions. Configure destination lifecycle and other bucket settings separately.
 6. To backfill existing objects or retry failures, run S3 Batch Replication with a manifest and an existing replication configuration.
 
+When another account owns an object in the source bucket, obtain `READ` and `READ_ACP` from that owner through the object ACL. For replica ownership, destination Bucket owner enforced takes precedence: it makes the destination account the owner without an owner override. With ACL-based ownership, the source object owner keeps the replica unless an owner override transfers it.
+
 ### Exam cues
 
+- If the question says source objects belong to another account and do not replicate, think the object owner grants READ and READ_ACP, because bucket ownership alone does not supply those grants.
 - If the question says replicas lack source tags, think the replication role permissions, because S3 needs permission to read the source tags.
 - If the question says new S3 writes need copies in another Region, think CRR, because it copies matching versions asynchronously across Regions.
 - If the question says S3 replicas must survive version-specific deletes in the source, think replication, because these deletes are not propagated.
@@ -262,6 +275,7 @@ S3 Replication creates copies in other buckets without making the application up
 
 ### Remember
 
+- SRR can keep a copy of objects in a bucket owned by another account in the same Region.
 - Replication is directional; buckets that both accept writes need two-way rules.
 - A destination storage-class setting overrides the source class for replicas.
 - Both buckets need versioning. Existing objects need Batch Replication.

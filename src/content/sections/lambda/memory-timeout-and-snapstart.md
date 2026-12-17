@@ -25,8 +25,8 @@ facts:
     text: "Each Lambda execution environment has its own encrypted-at-rest /tmp ephemeral storage, configurable between 512 MB and 10,240 MB."
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html#configuration-ephemeral-storage
   - id: cold-start
-    text: "A cold start happens when Lambda prepares a new execution environment by downloading code, starting the environment and running initialization code; Lambda may reuse an environment for later invocations, but reuse is not guaranteed."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html#cold-start-latency
+    text: "A cold start prepares a new Lambda execution environment and runs initialization code. Lambda can reuse an environment and its /tmp files for later invocations, but applications must not depend on that reuse."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
   - id: init-outside-handler
     text: "AWS recommends creating SDK clients and database connections outside the function handler so later invocations in the same execution environment reuse them."
     source: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html#function-code
@@ -58,7 +58,7 @@ cards:
     facts: [ephemeral-storage]
   - id: lambda-075
     q: "An AWS Lambda function caches data in a global variable. Can every invocation rely on that cache?"
-    a: "No. A reused execution environment keeps it, but a cold start creates a new environment without it."
+    a: "No. Reuse can preserve a local cache, including /tmp files, but a later invocation may use a new execution environment."
     trap: true
     facts: [cold-start]
   - id: lambda-123
@@ -70,7 +70,14 @@ cards:
     a: "No. Environments are reused across invocations, so AWS advises against keeping user data or sensitive state there."
     trap: true
     facts: [no-user-state]
+  - id: lambda-155
+    q: "Can an AWS Lambda function pass required application state to a later invocation by leaving a file in /tmp?"
+    a: "No. Files can survive in a reused environment, but later invocations are not guaranteed to use it. Pass required data explicitly or persist it outside the execution environment."
+    facts: [cold-start]
 revised:
+  - date: 2026-12-17
+    note: "Clarified temporary-file reuse and why later invocations cannot rely on local state."
+    cards: ["lambda-075"]
   - date: 2026-12-13
     note: The 30-minute timeout limit applies to on-demand Event Functions; some Managed Instances invocations allow longer.
     cards: [lambda-061, lambda-063]
@@ -86,12 +93,17 @@ Lambda sizing has one main dial: memory, which also sets CPU. Timeout caps how l
 2. Set an on-demand Event Function timeout up to 30 minutes.
 3. For Java, Python or .NET, enable SnapStart on published versions: Lambda initializes once and resumes later cold starts from a snapshot.
 
+Treat `/tmp` as a local cache: a reused environment can retain its files. Pass required data to later invocations explicitly or persist it outside the execution environment, because reuse is not guaranteed.
+
 ### Exam cues
+
+- If the question says a later Lambda invocation needs state left in /tmp, think external persistence or explicit input, because the next invocation may use another environment.
 - If the question says a Lambda function is slow or CPU-bound, think more memory.
 - If the question says cold starts for Java functions, think SnapStart (or provisioned concurrency).
 
 ### Remember
 
+- `/tmp` files can survive environment reuse; their presence in a later invocation is not guaranteed.
 - Memory 128 MB to 10,240 MB; CPU proportional.
 - On-demand Event Function timeout default 3 seconds, maximum 1,800 seconds (was 900 seconds until November 2026).
 - SnapStart: Java 11+, Python 3.12+, .NET 8+.

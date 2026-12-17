@@ -6,6 +6,9 @@ revised:
   - date: 2026-12-03
     note: EBS durability differs between single-AZ volumes and Multi-AZ gp3 or io2 volumes that replicate to a second AZ.
     cards: []
+  - date: 2026-12-17
+    note: "gp3 performance above its baseline costs extra; io2 latency targets depend on I/O size and Nitro, and throughput can hit volume or instance limits before provisioned IOPS."
+    cards: []
 facts:
   - id: running-root-persistence
     text: "The EC2 modify-instance-attribute command can set DeleteOnTermination to false for the root volume of a running instance."
@@ -17,16 +20,12 @@ facts:
     text: An EBS volume attaches to an EC2 instance and can be used like a local disk; EBS offers SSD
       and HDD volume types.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html#what-is-ebs
-  - id: iops
-    text: IOPS measures input/output operations per second; I/O size also affects the throughput reached
-      by a volume.
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html#ebs-io-characteristics
   - id: gp3-independent
     text: gp3 lets you provision performance independently of volume size and does not use burst
       performance.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html#gp3-ebs-volume-type
   - id: gp3-baseline
-    text: gp3 includes a baseline of 3000 IOPS and 125 MiB/s of throughput.
+    text: "gp3 storage includes 3000 IOPS and 125 MiB/s of throughput; provisioning either performance dimension above that baseline adds a separate charge."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html#gp3-performance
   - id: gp2-baseline
     text: gp2 baseline performance scales at 3 IOPS per GiB, with a minimum of 100 and maximum of 16000
@@ -37,8 +36,7 @@ facts:
       last; BurstBalance reports remaining credits.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html#gp2-performance
   - id: io2
-    text: io2 Block Express targets demanding workloads with low latency and higher durability than
-      General Purpose SSD.
+    text: "io2 Block Express suits demanding workloads needing higher durability than General Purpose SSD and, on Nitro-based instances, targets average latency below 500 microseconds for 16 KiB I/O."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html#io2-block-express
   - id: io2-date
     text: Since April 30, 2025, all new and existing io2 volumes use Block Express.
@@ -46,10 +44,6 @@ facts:
   - id: sc1
     text: Cold HDD (sc1) targets infrequently accessed large sequential data at lower cost than st1.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html#EBSVolumeTypes_sc1
-  - id: instance-limit
-    text: Realized EBS performance depends on instance configuration and I/O demand, not only the
-      selected volume performance.
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html#ebs-volume-types
   - id: elastic-change
     text: Elastic Volumes can migrate a gp2 volume to gp3 and modify type, IOPS and throughput without
       interrupting its EC2 instance.
@@ -58,8 +52,7 @@ facts:
     text: The create-volume console defaults to gp3; command line tools, API and SDK default to gp2.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-volume.html#ebs-creating-volume
   - id: io1
-    text: io1 volumes provide a configured IOPS rate for I/O-intensive workloads, particularly databases
-      sensitive to consistent storage performance.
+    text: "io1 volumes suit critical, I/O-intensive workloads that need low latency and a provisioned IOPS rate, particularly databases requiring consistent storage performance."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html#EBSVolumeTypes_piops
   - id: auto-mode
     text: EKS Auto Mode does not require installing the EBS CSI controller and uses the
@@ -117,6 +110,9 @@ facts:
   - id: force-detach-risk
     text: "Force detachment is a last resort for a stuck EBS volume and requires a file system check and repair."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
+  - id: ssd-io-size
+    text: "Amazon EBS counts an SSD I/O operation as at most 256 KiB; an application request larger than that is split into multiple EBS I/O operations."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html#ebs-io-iops
 cards:
   - id: ebs-101
     q: "How can an operator preserve the root EBS volume of a running EC2 instance when it terminates?"
@@ -126,13 +122,6 @@ cards:
     q: "What must happen before detaching the root EBS volume from an EC2 instance?"
     a: "Stop the instance before detaching its root volume."
     facts: [stop-before-root-detach]
-  - id: ebs-010
-    q: When should an EC2 workload choose EBS gp3 rather than io2 Block Express?
-    a: Use gp3 for general-purpose SSD storage with independently configured performance. Choose io2
-      Block Express for demanding workloads that need lower latency and higher durability.
-    facts:
-      - gp3-independent
-      - io2
   - id: ebs-016
     q: A small EBS gp2 volume slows after a period of heavy database I/O. Which metric and storage
       behavior should the team inspect?
@@ -196,13 +185,17 @@ cards:
     q: "Which EBS HDD volume type fits frequently read sequential data, and which fits infrequently read sequential data?"
     a: "Choose st1 for frequent access and sc1 for infrequent access."
     facts: [st1-workload, sc1]
+  - id: ebs-109
+    q: "An Amazon EC2 database needs Amazon EBS storage with a provisioned IOPS rate and consistent low latency for critical I/O. Which volume family fits?"
+    a: "Provisioned IOPS SSD, such as io1 or io2 Block Express. io2 Block Express also targets higher durability than General Purpose SSD."
+    facts: [io1, io2]
 ---
 Amazon EBS provides block storage through volumes that attach to EC2 instances. It offers solid-state drive (SSD) and hard disk drive (HDD) volume types.
 
 ### How it works
 
-1. Identify the access pattern. IOPS means input/output operations per second. Throughput is the amount of data transferred per second; MiB/s means mebibytes per second. Large transfers can reach a throughput limit before an IOPS limit.
-2. Choose a volume type from the table. Provision the size and performance the workload needs.
+1. Identify the access pattern. IOPS means input/output operations per second. Throughput is the I/O rate multiplied by I/O size; MiB/s means mebibytes per second. Volume throughput and instance bandwidth can limit the result before the provisioned IOPS rate is reached.
+2. Choose a volume type from the table. Provision the size and performance the workload needs. gp3 charges separately for IOPS or throughput above its included baseline.
 3. Check the EC2 instance's storage performance limits too. A faster volume cannot remove an instance bottleneck.
 4. For gp2 performance changes, consider Elastic Volumes to migrate to gp3 without interrupting the instance.
 
@@ -210,12 +203,14 @@ Amazon EBS provides block storage through volumes that attach to EC2 instances. 
 |---|---|---|
 | gp3 SSD | Performance independent of size; no burst credits | General-purpose disks and boot volumes |
 | gp2 SSD | Size-based baseline; smaller volumes can spend burst credits | Existing general-purpose disks |
-| io2 Block Express SSD | Provisioned performance, low latency and higher durability | Demanding databases |
-| io1 SSD | Provisioned IOPS | IOPS-intensive storage |
+| io2 Block Express SSD | Average latency below 500 microseconds for 16 KiB I/O on Nitro-based instances; higher durability | Demanding databases |
+| io1 SSD | Provisioned IOPS for consistent performance and low latency | Critical I/O-intensive databases |
 | st1 HDD | Throughput for frequent sequential I/O | Log processing and large sequential workloads |
 | sc1 HDD | Lower-cost throughput for infrequent sequential I/O | Cold data |
 
 Burst credits are an allowance for performance above a volume's baseline. gp2 uses them; gp3 does not. Since April 2025, all io2 volumes use Block Express.
+
+EBS counts SSD I/O in operations of up to 256 KiB. Larger application requests are split into multiple operations, so the application's request rate can differ from the EBS IOPS rate.
 
 EKS Auto Mode manages block storage without installing the standard EBS CSI controller. Its StorageClass, a set of rules for provisioning disks, uses the separate `ebs.csi.eks.amazonaws.com` provisioner to set volume type and encryption.
 
@@ -232,7 +227,9 @@ EKS Auto Mode manages block storage without installing the standard EBS CSI cont
 
 ### Remember
 
-- gp3 comes with 3000 IOPS plus 125 MiB/s.
+- gp3 comes with 3000 IOPS plus 125 MiB/s; extra provisioned performance costs extra.
+- io2 Block Express targets average latency below 500 microseconds for 16 KiB I/O on Nitro-based instances.
+- SSD requests larger than 256 KiB consume multiple EBS I/O operations.
 - gp2 baseline is 3 IOPS per GiB, bounded by 100 and 16000 IOPS. Eligible small volumes can burst to 3000 IOPS.
 - For direct volume creation, the console defaults to gp3; command line tools, API and SDK default to gp2.
 

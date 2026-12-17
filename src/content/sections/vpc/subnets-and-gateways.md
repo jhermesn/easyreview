@@ -34,7 +34,7 @@ facts:
     text: "AWS initially provides a default VPC in each Region with public default subnets, an internet gateway and DNS resolution enabled."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc.html#default-vpc
   - id: vpc-quotas
-    text: "The default quotas are 5 VPCs in each Region and 5 IPv4 CIDR blocks for each VPC, adjustable to 50. A VPC can have only one attached internet gateway at a time."
+    text: "The default quota is 5 VPCs per Region and can be increased to hundreds. The separate IPv4 CIDR quota is 5 blocks per VPC, adjustable up to 50. A VPC can have only one attached internet gateway at a time."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html
   - id: igw-route
     text: "A subnet is public if its route table directs a range of public addresses, including 0.0.0.0/0 or ::/0, to the internet gateway."
@@ -120,6 +120,9 @@ cards:
     trap: true
     facts: [vpc-pricing]
 revised:
+  - date: 2026-12-17
+    note: "Distinguished adjustable VPC counts from the 50-block IPv4 CIDR quota."
+    cards: []
   - date: 2026-11-23
     note: The NAT card now tests maintenance responsibility.
     cards: []

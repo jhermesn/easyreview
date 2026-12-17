@@ -81,6 +81,15 @@ facts:
   - id: webhook-signature
     text: "A Lambda webhook can authenticate a request by comparing its signature with an HMAC computed using a shared secret."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-webhook-tutorial.html
+  - id: synchronous-payload-quota
+    text: A synchronous Lambda invocation allows a request and a buffered response of up to 6 MB each.
+    source: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#function-configuration-deployment-and-execution
+  - id: api-gateway-binary-response
+    text: A buffered API Gateway REST API Lambda proxy integration uses base64 encoding for binary function responses.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-payload-encodings.html#api-gateway-payload-encodings-proxy
+  - id: base64-overhead
+    text: Base64 encoding adds size overhead to binary data.
+    source: https://docs.aws.amazon.com/clean-rooms/latest/userguide/verify-encryption.html
 diagrams:
   - id: lambda-async-invocation-flow
     title: Asynchronous invocation separates acceptance from execution
@@ -246,6 +255,7 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 
 ### Exam cues
 
+- If the question says a buffered binary proxy response is too large, think base64 overhead and the Lambda payload quota, because the encoded response takes more space.
 - If the question says invoke Lambda without waiting for a result, think InvocationType Event, because Lambda queues the event for asynchronous execution.
 - If the question says a Lambda caller uses deprecated InvokeAsync, think Invoke with Event, because that API supports asynchronous requests.
 - If the question says a public Lambda webhook must authenticate its sender, think signature verification in the handler, because NONE authentication does not verify the webhook signature.
@@ -257,6 +267,7 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 
 ### Remember
 
+- Synchronous Lambda requests and buffered responses: 6 MB each.
 - Function URL concurrency limits use the function's reserved concurrency.
 - Function-error retries: 2 by default, configurable from 0 to 2.
 - Timeout: 3 seconds by default, normally 1 through 1,800 seconds (900 until November 2026). Lambda Managed Instances permit up to 5,400 seconds for asynchronous and event source mapping invocations except Amazon MQ and Amazon DocumentDB.

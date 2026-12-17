@@ -4,6 +4,9 @@ level: associate
 order: 15
 revised:
   - date: 2026-12-17
+    note: "Clarified the runtime interface client requirement for Go and Rust executables."
+    cards: []
+  - date: 2026-12-17
     note: The console code editor works for .zip functions under 50 MB unzipped, not 3 MB.
     cards: []
 facts:
@@ -56,8 +59,8 @@ facts:
     text: "Node.js dependencies absent from the runtime can be packaged with the handler or supplied in a Lambda layer."
     source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.html
   - id: rust-runtime
-    text: "Rust Lambda functions can use an OS-only runtime with the Rust runtime client."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-rust.html
+    text: "Go and Rust Lambda functions can run as native executables on an OS-only runtime; the executable must include a runtime interface client to retrieve invocations and call the handler."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-provided-native
   - id: custom-runtime-loop
     text: "A Lambda custom runtime initializes, gets events through the Runtime API, calls the handler, and posts the result or error."
     source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html
@@ -136,6 +139,10 @@ cards:
     q: "What does Code.ZipFile contain in an AWS CloudFormation Lambda function?"
     a: "Inline Node.js or Python source. Use S3Bucket and S3Key for a package in S3."
     facts: [cfn-zipfile-inline]
+  - id: lambda-157
+    q: "What must a Go or Rust executable include when deployed to an AWS Lambda OS-only runtime?"
+    a: "A runtime interface client. It retrieves invocations through the Lambda Runtime API and calls the handler."
+    facts: [rust-runtime]
 ---
 Lambda code ships as a .zip archive or as a container image. Layers and extensions add shared libraries and tools to .zip functions without copying them into every package.
 
@@ -150,6 +157,8 @@ Lambda code ships as a .zip archive or as a container image. Layers and extensio
 2. For a layer, package libraries, a custom runtime or configuration as a .zip and publish it as a layer version, an immutable snapshot with its own ARN.
 3. Add that exact layer version to each function. Lambda extracts it into `/opt`, where the runtime finds it.
 4. For an extension, add it (usually as a layer). During Init, Lambda starts every executable in `/opt/extensions/` before the function runs.
+
+For Go or Rust, package a native executable with a runtime interface client. An OS-only runtime supplies the operating system; the client connects the executable to the Lambda Runtime API.
 
 ### Exam cues
 - If the question says a Node.js Lambda ZIP cannot import a library, think installed dependencies in the package or a layer, because the runtime may not include the library.
@@ -166,6 +175,7 @@ Lambda code ships as a .zip archive or as a container image. Layers and extensio
 
 ### Remember
 
+- Go and Rust executables on OS-only runtimes need a runtime interface client.
 - Five layers at most per function; Go and Rust functions should keep dependencies in the executable.
 - Extensions share the function's CPU, memory and permissions and are billed for their run time.
 

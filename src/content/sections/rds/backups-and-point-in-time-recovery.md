@@ -65,8 +65,14 @@ facts:
     text: "For Multi-AZ SQL Server deployments, RDS takes automated backups from the primary."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ManagingAutomatedBackups.html
   - id: backup-standby-engines
-    text: "For Multi-AZ MariaDB, MySQL, Oracle and PostgreSQL deployments, RDS takes automated backups from the standby."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ManagingAutomatedBackups.html
+    text: "For Multi-AZ RDS DB instances running MariaDB, MySQL, Oracle or PostgreSQL, automated backups use the standby without suspending primary I/O."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ManagingAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow
+  - id: daily-backup-window
+    text: "Amazon RDS runs automated backups daily in a preferred backup window. If no window is specified when the database is created, RDS assigns one; a backup can continue beyond the window until it completes."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ManagingAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow
+  - id: aurora-manual-retention
+    text: "An Aurora DB cluster snapshot can preserve data beyond the automated backup retention period, has no expiration, and can be restored to a new DB cluster."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html#Aurora.Managing.Backups.Backup
 cards:
   - id: rds-007
     q: An accidental table deletion is committed on an RDS Multi-AZ DB instance. Is failover sufficient
@@ -128,21 +134,32 @@ cards:
     a: "Yes. Snapshot retention can exceed the 35-day continuous backup maximum."
     facts: [aws-backup-retention]
   - id: rds-158
-    q: "Where does Amazon RDS take automated backups for Multi-AZ SQL Server and MySQL deployments?"
-    a: "SQL Server backups come from the primary. MySQL backups come from the standby."
+    q: "Where does Amazon RDS take automated backups for Multi-AZ DB instances running SQL Server, MariaDB, MySQL, Oracle or PostgreSQL?"
+    a: "SQL Server backups come from the primary. MariaDB, MySQL, Oracle and PostgreSQL backups use the standby without suspending primary I/O."
     facts: [backup-instance-engine, backup-standby-engines]
+  - id: rds-164
+    q: "An Amazon Aurora application must retain a recovery copy beyond its automated backup retention period. What should the team create?"
+    a: "A manual DB cluster snapshot. It does not expire and can restore a new DB cluster."
+    facts: [aurora-manual-retention]
+revised:
+  - date: 2026-12-17
+    note: "Multi-AZ automated backup behavior is scoped to DB instances and distinguishes standby-backed engines from SQL Server."
+    cards: [rds-158]
 ---
 
 RDS backups provide earlier copies of a database for recovery after a data error. Point-in-time recovery (PITR) combines backups and transaction logs, which record database changes, to recover to an available time within the retention window. The backup guide describes backups of the whole DB instance.
 
 ### How it works
 
-1. Set automated backup retention. A value of 0 disables automated backups for a DB instance; changing between 0 and a nonzero value causes an outage.
+1. Set automated backup retention and the preferred daily backup window. RDS assigns a window if none is chosen at creation. A running backup can finish after the window ends. A retention value of 0 disables automated backups for a DB instance; changing between 0 and a nonzero value causes an outage.
 2. Use PITR to restore to an available time before the error. RDS restores to a new DB instance or DB cluster (`RestoreDBClusterToPointInTime`) without altering the source.
 3. Preserve a manual or final snapshot when deleting an instance if you need a lasting recovery copy. Automated backups require an explicit retain choice to survive deletion for their retention period.
+4. Aurora keeps continuous, incremental automated backups that cannot be disabled. For retention beyond that window, create a manual DB cluster snapshot; it does not expire and restores to a new cluster.
+5. For Multi-AZ DB instances running MariaDB, MySQL, Oracle or PostgreSQL, automated backups use the standby without suspending primary I/O. SQL Server backups use the primary.
 
 ### Exam cues
 
+- If the question says keep an Aurora recovery copy beyond automated backup retention, think a manual DB cluster snapshot, because these snapshots do not expire.
 - If the question says compare automated backups for Multi-AZ SQL Server and MySQL, think primary for SQL Server and standby for MySQL, because RDS selects the backup source by engine.
 - If the question says can AWS Backup retain Amazon RDS snapshots longer than the continuous backup window, think yes. Snapshot retention can exceed the 35-day continuous backup maximum, because aWS Backup snapshot retention can exceed the 35-day maximum for continuous backups.
 - If the question says how can a team schedule Amazon RDS snapshots with AWS Backup, think configure periodic snapshots in an AWS Backup plan, because aWS Backup can schedule periodic RDS snapshot backups under a backup plan.

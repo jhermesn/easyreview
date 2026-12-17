@@ -42,8 +42,11 @@ facts:
     text: "Connections through NAT gateways, Network Load Balancers, PrivateLink interface endpoints, Network Firewall endpoints, egress-only internet gateways, Global Accelerator, or Lambda Hyperplane interfaces are automatically tracked regardless of security group rules."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html
   - id: sg-new-outbound
-    text: "The combined outbound rules of the associated security groups must allow a new connection initiated by a resource."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+    text: "A new connection requires permission from the sender security groups' combined outbound rules and the receiver security groups' inbound rules, including when both resources share a VPC."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html#security-group-rule-characteristics
+  - id: sg-group-by-requirements
+    text: "AWS recommends using each security group for resources with similar functions and access requirements, while keeping the number of groups to the minimum needed."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html#security-group-basics
 cards:
   - id: vpc-002
     q: A VPC subnet ACL allows inbound HTTPS, but a client gets no response. What return-path rule may
@@ -116,7 +119,19 @@ cards:
     q: "Which Amazon VPC security group rules must allow an application to initiate a database connection?"
     a: "The combined outbound rules of the application security groups must allow the connection to the database."
     facts: [sg-new-outbound]
+  - id: vpc-192
+    q: "How should a developer organize Amazon VPC security groups when application components need different network access?"
+    a: "Group resources by similar function and access requirements, using only as many security groups as needed."
+    facts: [sg-group-by-requirements]
+  - id: vpc-193
+    q: "An application and a database share an Amazon VPC. Does that alone let the application open a new database connection?"
+    a: "No. The application security groups must allow the outbound connection, and the database security groups must allow the incoming traffic."
+    trap: true
+    facts: [sg-new-outbound]
 revised:
+  - date: 2026-12-17
+    note: "Clarified security group permissions for connections within a VPC and grouping by access requirements."
+    cards: []
   - date: 2026-11-23
     note: The network ACL card now covers the rule for traffic that matches no numbered rule.
     cards: [vpc-069]
@@ -128,7 +143,8 @@ Security groups and network ACLs build on the VPC security basics with rule eval
 
 1. A custom ACL's unremovable asterisk rules deny traffic that matches no numbered rule.
 2. Security groups track connections and automatically allow response traffic. Connections through NAT gateways, Network Load Balancers, PrivateLink interface endpoints, Network Firewall endpoints, egress-only internet gateways, Global Accelerator, and Lambda Hyperplane interfaces are automatically tracked regardless of security group rules.
-3. Allow the client's ephemeral ports in ACL return-path rules. The client selects these temporary ports when it opens a connection.
+3. Allow new connections in the sender security groups' outbound rules and the receiver security groups' inbound rules, even inside one VPC. Group resources with similar functions and access requirements together, using the minimum number of groups needed.
+4. Allow the client's ephemeral ports in ACL return-path rules. The client selects these temporary ports when it opens a connection.
 
 ACL rules match protocol, applicable ports and a source CIDR inbound or destination CIDR outbound. They do not accept security group IDs.
 

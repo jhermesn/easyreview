@@ -97,7 +97,14 @@ facts:
     text: A producer retry after an uncertain acknowledgement can store duplicate payloads with
       different sequence numbers; an application-level key can identify duplicates.
     source: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html#kinesis-record-processor-duplicates-producer
+  - id: producer-reduce-throughput
+    text: When PutRecords exceeds available throughput, AWS recommends sending smaller requests or reducing their frequency.
+    source: https://docs.aws.amazon.com/kinesis/latest/APIReference/API_PutRecords.html#API_PutRecords_Errors
 cards:
+  - id: kinesis-data-streams-039
+    q: How can a Kinesis Data Streams producer reduce pressure when PutRecords exceeds available throughput?
+    a: Reduce request size or frequency.
+    facts: [producer-reduce-throughput]
   - id: kinesis-data-streams-001
     q: What sustained write and shared-read capacity does one Kinesis Data Streams shard provide?
     a: "Writes: 1 MB/s or 1000 records/s. Shared reads: 2 MB/s with up to 5 GetRecords calls/s.
@@ -241,6 +248,7 @@ Kinesis Data Streams shard capacity builds on real-time streams. A shard is an o
 
 ### Exam cues
 
+- If the question says PutRecords exceeds available throughput, think smaller or less frequent requests, because they reduce write pressure.
 - If the question says adjust provisioned stream capacity, think UpdateShardCount or shard splits and merges, because the shard count controls capacity.
 - If the question says a producer retries after a timeout, think duplicate records and an application key, because the first write may have succeeded with a different sequence number.
 - If the question says maintain increasing sequence numbers from one client for the same partition key, think `PutRecord` with `SequenceNumberForOrdering` set to the previous sequence number, because that supports ordering for those writes.

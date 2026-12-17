@@ -4,7 +4,7 @@ level: associate
 order: 100
 facts:
   - id: multiaz-backup-latency
-    text: "RDS Multi-AZ deployments can still experience elevated latency during automated backups; Multi-AZ is not a guarantee of a backup window without performance impact."
+    text: "RDS Multi-AZ deployments can experience elevated latency for a few minutes during automated backups, even for engines whose primary I/O is not suspended."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ManagingAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow
   - id: iam-auth
     text: IAM database authentication works with RDS for MariaDB, MySQL and PostgreSQL; clients connect with an authentication token that lasts 15 minutes instead of a password.
@@ -60,10 +60,13 @@ facts:
   - id: mysql-transactions
     text: "The InnoDB storage engine used by RDS for MySQL supports transactions."
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/amazon-rds-monitoring-alerting/database-instance-monitoring.html
+  - id: application-security-group
+    text: "An Amazon RDS DB instance can restrict database connections to an EC2 application by allowing inbound traffic on its database port from the application's security group."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html#Overview.RDSSecurityGroups.Scenarios
 cards:
   - id: rds-055
     q: "Does an Amazon RDS Multi-AZ deployment guarantee no performance impact during automated backups?"
-    a: "No. Multi-AZ deployments can still experience elevated latency during automated backups. Account for backup activity when planning workload performance."
+    a: "No. Multi-AZ deployments can experience elevated latency for a few minutes during automated backups, even when primary I/O is not suspended."
     facts: [multiaz-backup-latency]
   - id: rds-050
     q: A Lambda function must connect to RDS for PostgreSQL without storing a database password. Which feature fits?
@@ -137,7 +140,14 @@ cards:
     q: "Can an Amazon RDS for MySQL database use transactions with InnoDB tables?"
     a: "Yes. InnoDB supports transactions, including commit and rollback."
     facts: [mysql-transactions]
+  - id: rds-161
+    q: "An EC2 application needs to connect to Amazon RDS while database access stays limited to the application tier. What inbound rule belongs on the DB instance's security group?"
+    a: "Allow the database port with the application's security group as the source. Associate the rule's security group with the DB instance."
+    facts: [application-security-group]
 revised:
+  - date: 2026-12-17
+    note: "Multi-AZ automated backups can raise latency for a few minutes even without suspending primary I/O."
+    cards: [rds-055]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [rds-118]
@@ -146,7 +156,7 @@ RDS design choices affect database access, availability and operations. These de
 
 ### How it works
 
-1. Automated backups can still cause elevated latency in a Multi-AZ deployment; Multi-AZ does not guarantee a backup window without performance impact.
+1. Automated backups can cause elevated latency for a few minutes in a Multi-AZ deployment, even when primary I/O is not suspended.
 2. For MariaDB, MySQL and PostgreSQL, IAM database authentication lets clients use a short-lived token instead of a password.
 3. Every DB instance has a private IP address in its VPC, a private virtual network. To make an instance publicly accessible, every subnet in its DB subnet group must be public, and the VPC must have DNS hostnames and DNS resolution enabled. See working with a DB instance in a VPC.
 4. RDS Proxy must be in the database's VPC and cannot be public. During failover, most client connections remain open, but connections in the middle of a transaction or SQL statement are canceled. The proxy accepts new connections immediately.
@@ -154,9 +164,11 @@ RDS design choices affect database access, availability and operations. These de
 6. For data modeling, relational tables store records as rows and attributes as columns. Key-value access suits looking up a value by its key.
 7. A DB instance can host multiple logical databases, depending on its engine. Estimate instance compute, provisioned storage and any provisioned IOPS separately.
 8. An eligible instance can change VPCs through a destination DB subnet group, after resolving Multi-AZ and replica restrictions.
+9. For an EC2 application connecting to RDS, allow inbound traffic on the database port from the application's security group in the DB instance's security group.
 
 ### Exam cues
 
+- If the question says only the EC2 application tier may connect to RDS, think database-port ingress from the application security group, because that rule limits the permitted source.
 - If the question says group changes into a transaction in RDS for MySQL, think InnoDB, because that storage engine supports transactions.
 - If the question says protect traffic for an RDS IAM database authentication connection, think SSL or TLS, because IAM database authentication encrypts database traffic.
 - If the question says an EC2 application needs IAM database authentication to RDS, think instance profile credentials, because they can be used to access the database.

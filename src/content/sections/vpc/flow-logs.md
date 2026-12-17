@@ -11,9 +11,8 @@ facts:
       arriving after connection closure.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html#flow-logs-fields
   - id: flow-delayed
-    text: Flow logs are not real-time streams and can take several minutes to begin collecting and
-      publishing.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-basics.html#flow-logs-basics
+    text: "VPC Flow Logs deliver records after capture and processing, with best-effort delivery that can be delayed. The maximum aggregation window defaults to ten minutes or can be set to one minute; Nitro instance interfaces use one minute or less."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html#flow-logs-aggregration-interval
   - id: flow-no-payload
     text: VPC Flow Logs do not capture packet contents.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/application.html
@@ -36,6 +35,12 @@ facts:
   - id: flow-needs-traffic
     text: "A new VPC flow log does not show flow data until the monitored interface, subnet or VPC has active traffic."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
+  - id: flow-fields
+    text: "The default VPC Flow Logs record layout uses the version 2 fields in a fixed order, including source and destination addresses and ports, protocol, traffic counts, timestamps, action and logging status."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html#flow-logs-fields
+  - id: flow-custom-format
+    text: "When creating a VPC flow log with a custom record format, you choose the fields to include and their sequence."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html#flow-logs-custom
 cards:
   - id: vpc-021
     q: A team wants to inspect HTTP request bodies from historical VPC Flow Logs. Can it do that?
@@ -63,7 +68,15 @@ cards:
     q: "Why might a new Amazon VPC flow log have no flow data for an idle subnet?"
     a: "There must be active traffic on the monitored resource before flow data appears."
     facts: [flow-needs-traffic]
+  - id: vpc-190
+    q: "Can an application use Amazon VPC Flow Logs as an immediate signal that a network request failed?"
+    a: "No. Records arrive after capture and processing; delivery can be delayed."
+    trap: true
+    facts: [flow-delayed]
 revised:
+  - date: 2026-12-17
+    note: "Added default and custom record formats and clarified capture windows versus delivery delay."
+    cards: []
   - date: 2026-12-10
     note: "Added delivery-role requirements and clarified custom DNS, router-address, and mirrored-traffic logging."
     cards: []
@@ -75,7 +88,7 @@ VPC Flow Logs record information about IP traffic at network interfaces. They he
 
 1. Choose VPC, subnet, or network-interface scope. Choose accepted traffic, rejected traffic, or all traffic.
 2. Select CloudWatch Logs, S3, or Data Firehose as the destination. Collection happens outside the traffic path.
-3. Aggregate traffic into flow records containing addresses, ports, protocol, counts, times, an action, and a logging status. Metadata describes a connection; it does not contain the application data inside packets.
+3. Use the default fixed version 2 format for addresses, ports, protocol, counts, times, action and logging status. Choose a custom format at creation to select fields and their order. Metadata describes a connection; it does not contain the application data inside packets.
 4. Compare request and response records. An accepted request followed by a rejected reply can point to a subnet ACL missing its return-path rule. Use CloudWatch Logs Insights to query and aggregate flow logs by source, destination, and time.
 
 | Field value | Meaning |
@@ -94,6 +107,8 @@ For CloudWatch Logs delivery, supply an IAM role in the flow log owner's account
 
 ### Remember
 
+- The maximum capture window defaults to ten minutes; one minute is optional. Nitro instance interfaces use one minute or less. Processing and delivery follow capture.
+- The default record format has a fixed field order; a custom format chooses both fields and order.
 - Collection and publication can take several minutes; this is not a real-time stream.
 
 > **Trap:** `REJECT` alone does not name a particular security rule or prove that an ACL caused the rejection. Examine both directions and the applicable controls.

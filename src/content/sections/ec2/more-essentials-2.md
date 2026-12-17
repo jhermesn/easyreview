@@ -24,9 +24,6 @@ facts:
   - id: sql-license-included
     text: "EC2 instances can run Microsoft SQL Server with the license included from AWS, launched from license-included Windows AMIs, or with licenses you bring yourself."
     source: https://docs.aws.amazon.com/sql-server-ec2/latest/userguide/sql-server-on-ec2-licensing.html#sql-server-on-ec2-licensing
-  - id: dedicated-instance
-    text: Dedicated Instances run on single-tenant hardware; they don't give the host-level visibility, placement control or per-core licensing of Dedicated Hosts.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html#dedicated-hosts-overview
   - id: spot-price-trends
     text: EC2 Spot prices adjust gradually with long-term trends in spare capacity supply and demand.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances-history.html
@@ -59,11 +56,6 @@ cards:
     q: "A DBA needs SQL Server Standard on a server reachable by RDP, must not buy a license separately, and is unsure about sizing. What fits?"
     a: "An EC2 instance from a Windows Server AMI with SQL Server Standard license included. AWS bills the license with the instance, and the instance type can be changed later."
     facts: [sql-license-included]
-  - id: ec2-127
-    q: Does an Amazon EC2 Dedicated Instance provide the same physical host visibility and per-core licensing support as a Dedicated Host?
-    a: No. Dedicated Instances run on single-tenant hardware, but only Dedicated Hosts give host-level visibility, placement control and per-core software licensing.
-    trap: true
-    facts: [dedicated-instance, dedicated-host]
   - id: ec2-128
     q: How do EC2 Spot Instance prices change as spare capacity supply and demand change?
     a: They adjust gradually with long-term trends in supply and demand.
@@ -76,7 +68,7 @@ cards:
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [ec2-127]
+    cards: []
 ---
 Amazon EC2 purchasing choices can lower compute prices, support dedicated hardware and software licensing needs, or reserve capacity. Match the option to the workload's flexibility and hardware requirements.
 

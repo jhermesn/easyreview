@@ -4,7 +4,7 @@ level: associate
 order: 30
 facts:
   - id: mapping-batches
-    text: A Lambda event source mapping reads queue or stream records and invokes a function with a batch.
+    text: "A Lambda event source mapping uses event pollers to read a queue or stream and invoke the function with batches of records."
     source: https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html#invocation-eventsourcemapping
   - id: mapping-duplicates
     text: Event source mappings provide at-least-once processing and can repeat records.
@@ -60,6 +60,9 @@ facts:
   - id: parallel-factor
     text: ParallelizationFactor can increase concurrent batches per Kinesis shard from the default 1 to 10, while preserving partition-key ordering.
     source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#with-kinesis
+  - id: batch-time-budget
+    text: "For a Lambda SQS mapping, the function timeout must allow the whole batch to finish; reduce the batch size when individual messages take longer to process."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html#events-sqs-eventsource
 diagrams:
   - id: lambda-sqs-batch-routing
     title: An SQS source queue owns failed-message redrive
@@ -203,6 +206,14 @@ cards:
     a: ParallelizationFactor, from 1 by default through 10 concurrent batches per shard.
     facts:
       - parallel-factor
+  - id: lambda-159
+    q: "Does an AWS Lambda function consuming an Amazon SQS queue need to poll for messages inside its handler?"
+    a: "No. The event source mapping polls the queue and invokes the handler with a batch."
+    facts: [mapping-batches]
+revised:
+  - date: 2026-12-17
+    note: "Clarified that mappings poll outside the handler and that SQS batch size must fit the function timeout."
+    cards: []
 ---
 An event source mapping is a Lambda resource that reads a queue or stream and invokes a function with batches of records. Its retries belong to that source path. At-least-once processing means the same record can be processed again.
 
@@ -215,7 +226,11 @@ An event source mapping is a Lambda resource that reads a queue or stream and in
 5. Bound stream failures with `MaximumRecordAgeInSeconds` and `MaximumRetryAttempts`. Use `BisectBatchOnFunctionError` to split failed batches and isolate bad records. A mapping on-failure destination retains discarded-batch information; S3 also retains the full invocation record.
 6. A batch can be smaller than its configured maximum when messages and their metadata reach the 6 MB synchronous payload limit.
 
+Set the function timeout for the entire SQS batch. Reduce batch size when processing each message takes longer; the event source mapping performs the polling outside the handler.
+
 ### Exam cues
+
+- If the question says an SQS handler times out on a large batch, think a smaller batch, because every item must fit within the function timeout.
 - If the question says an API Gateway request invokes Lambda, think direct invocation, because event source mappings poll queues or streams.
 - If the question says reduce Lambda Kinesis consumer latency, think enhanced fan-out, because a dedicated connection pushes records from each shard.
 - If the question says an SQS batch contains fewer records than configured, think the 6 MB payload limit, because message metadata also uses space.

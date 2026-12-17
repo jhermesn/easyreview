@@ -13,9 +13,6 @@ facts:
   - id: new-version
     text: A write in a versioning-enabled bucket creates a version with a unique version ID.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html#versioning-states
-  - id: old-null
-    text: Objects present before versioning is enabled retain their null version ID; a later write creates a new version.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html#versioning-states
   - id: delete-marker
     text: A DELETE without a version ID in a versioning-enabled bucket adds a delete marker as the
       current version.
@@ -171,6 +168,13 @@ cards:
     q: "What does the S3 GetObjectLegalHold operation return?"
     a: "The current legal hold status, not the object contents."
     facts: [legal-hold-status]
+revised:
+  - date: 2026-12-17
+    note: "Clarified suspended writes and retained non-null versions alongside the existing versioning notes."
+    cards: []
+  - date: 2026-12-17
+    note: "Clarified null version IDs for objects written before versioning is enabled."
+    cards: []
 ---
 S3 Versioning keeps earlier copies when an object is overwritten or deleted. An object key is its name within a bucket; a version ID selects one saved copy of that name.
 
@@ -181,8 +185,11 @@ S3 Versioning keeps earlier copies when an object is overwritten or deleted. An 
 3. Delete without a version ID to add a delete marker, a current version that hides the object. Delete that marker by its version ID to expose the preceding version.
 4. Use a version ID to target permanent deletion of one version.
 
+Suspending versioning preserves stored versions but changes new writes: they use the `null` version ID and replace an existing null version of the same key. Earlier non-null versions remain. Once enabled, versioning can be suspended but cannot return to an unversioned state.
+
 ### Exam cues
 
+- If the question says an S3 overwrite happens after versioning is suspended, think replacement of the null version, because new writes no longer receive distinct version IDs.
 - If the question says inspect a legal hold, think GetObjectLegalHold, because it returns the hold status.
 - If the question says version only a prefix, think a separate bucket, because versioning applies to the whole bucket.
 - If the question says an object was deleted, think a current object list, because object listings reflect successful deletions. A deleted bucket can still appear temporarily in a bucket listing.
@@ -198,6 +205,7 @@ S3 Versioning keeps earlier copies when an object is overwritten or deleted. An 
 
 ### Remember
 
+- Suspended writes replace the same-key null version; earlier non-null versions remain.
 - A bucket default retention uses days or years. Fixed retention on a version can use a retain-until date.
 - Versioning starts disabled.
 - Every version incurs storage charges for a full object.

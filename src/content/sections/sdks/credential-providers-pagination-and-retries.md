@@ -3,6 +3,9 @@ title: Credential providers, pagination, and retries
 level: associate
 order: 10
 facts:
+  - id: ses-rate-backoff
+    text: An application can retry an SES maximum sending rate throttle with exponentially increasing delays after consecutive failures.
+    source: https://aws.amazon.com/blogs/messaging-and-targeting/how-to-handle-a-throttling-maximum-sending-rate-exceeded-error/
   - id: sdk-purpose
     text: AWS SDKs provide libraries and APIs that help application code access cloud services.
     source: https://aws.amazon.com/what-is/sdk/#amsc3--1chu1sx
@@ -96,6 +99,7 @@ AWS software development kits (SDKs) provide libraries for application code to c
 
 ### Exam cues
 
+- If the question says Amazon SES rejects sends for exceeding the sending rate, think exponential backoff, because increasing retry delays reduces the request rate.
 - If the question says an EC2 application must avoid embedded keys, think instance role and IMDS provider, because the SDK can obtain temporary role credentials.
 - If the question says an EC2 application uses unexpected credentials instead of its instance role, think an earlier source in the SDK credential provider chain, because the chain stops at the first valid credentials before reaching IMDS.
 - If the question says the AWS CLI on an EC2 instance uses unexpected credentials instead of the instance role, think the shared credentials file, because the AWS CLI checks it before EC2 instance metadata.

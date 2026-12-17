@@ -30,8 +30,7 @@ facts:
       StatusCheckFailed_Instance is not a recovery trigger.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/UsingAlarmActions.html#AddingRecoverActions
   - id: alarm-eventbridge
-    text: CloudWatch sends alarm state-change events to EventBridge, where rules can route them to
-      targets.
+    text: "CloudWatch sends alarm state-change events to Amazon EventBridge, a separate event routing service whose rules can route those events to targets."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-eventbridge.html#cloudwatch-and-eventbridge
   - id: ec2-stop-root
     text: "EC2 stop and start applies to EBS-backed instances."
@@ -73,6 +72,14 @@ cards:
       - metric-actions
       - alarm-eventbridge
       - ec2-recover
+  - id: cloudwatch-196
+    q: "An application needs to route Amazon CloudWatch alarm state changes to an event-driven workflow. Which separate AWS service receives those events?"
+    a: "Amazon EventBridge. Rules can match the alarm state-change events and route them to targets."
+    facts: [alarm-eventbridge]
+revised:
+  - date: 2026-12-17
+    note: "Clarified that Amazon EventBridge is a separate service receiving CloudWatch alarm state changes."
+    cards: []
 ---
 CloudWatch alarm actions turn a detected condition into a notification or response. A composite alarm combines other alarms so related symptoms can produce a single notification.
 
@@ -81,7 +88,7 @@ CloudWatch alarm actions turn a detected condition into a notification or respon
 1. Create metric alarms for the measurements that indicate trouble. Attach direct responses where needed.
 2. Create a composite rule such as `ALARM("cpu") AND ALARM("errors")`. It reads child alarm states, not metric values.
 3. Notify from the composite when the combined condition holds. Use SNS, a message delivery service, or another supported action.
-4. Keep EC2 and Auto Scaling actions on metric alarms. EventBridge rules can also route alarm state-change events to automation.
+4. Keep EC2 and Auto Scaling actions on metric alarms. CloudWatch sends alarm state-change events to Amazon EventBridge, a separate event routing service. EventBridge rules can route those events to automation.
 
 | Action | Metric alarm | Composite alarm |
 | --- | --- | --- |
