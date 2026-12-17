@@ -63,10 +63,6 @@ facts:
   - id: replication-sse
     text: SSE-S3 and SSE-C replication do not require the SSE-KMS opt-in.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html#replication-config-for-kms-objects
-  - id: replication-lock
-    text: Replication from an Object Lock bucket requires Object Lock on the destination and source
-      permissions s3:GetObjectRetention and s3:GetObjectLegalHold.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html#replication-requirements
   - id: replication-kms-types
     text: SSE-KMS uses AWS KMS keys for server-side encryption; DSSE-KMS applies two layers of
       encryption.
@@ -80,15 +76,6 @@ facts:
   - id: replication-cross-account-kms
     text: For cross-account SSE-KMS replication, use a customer managed key owned by the destination account and grant the replication role access in its key policy.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-troubleshoot.html#troubleshoot-replication-tips
-  - id: replication-requester-pays
-    text: A cross-account replication destination cannot be a Requester Pays bucket.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html#replication-requirements
-  - id: replication-config-permission
-    text: Setting a replication configuration requires s3:PutReplicationConfiguration and iam:PassRole for the caller.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html#API_PutBucketReplication
-  - id: replication-encryption-default
-    text: Replicas of SSE-S3, SSE-KMS or DSSE-KMS source objects use the source encryption type rather than the destination bucket default.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html#replication-default-encryption
   - id: replication-two-way
     text: "Synchronizing buckets that both receive writes requires two-way replication rules; a rule from one source bucket to a destination does not configure the reverse direction."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html#two-way-replication-scenario
@@ -203,22 +190,6 @@ cards:
       - replication-kms-opt-in
       - replication-kms-permissions
       - replication-kms-permissions-destination
-  - id: s3-038
-    q: An S3 design replicates bucket A to B and B to C, but objects from A never reach C. What should
-      change?
-    a: Configure A to replicate directly to the required destinations. Live replication does not copy
-      replicas created by another rule.
-    trap: true
-    facts:
-      - replication-exclusions
-  - id: s3-039
-    q: An S3 team copies immutable object versions into a recovery account. What must be enabled on the
-      destination?
-    a: Object Lock and versioning. The replication role also needs source s3:GetObjectRetention and
-      s3:GetObjectLegalHold permissions.
-    facts:
-      - replication-lock
-      - replication-versions
   - id: s3-084
     q: An S3 replication workload needs a measurable replication time target and CloudWatch metrics. What should the team enable?
     a: Enable S3 Replication Time Control. It replicates within 15 minutes for 99.9 percent of uploaded objects and enables replication metrics.
@@ -234,23 +205,6 @@ cards:
     a: Use a customer managed KMS key owned by the destination account and grant the replication role access in the key policy.
     facts:
       - replication-cross-account-kms
-  - id: s3-090
-    q: Can a cross-account S3 replication destination use Requester Pays?
-    a: No. Cross-account destination buckets cannot be Requester Pays buckets.
-    trap: true
-    facts:
-      - replication-requester-pays
-  - id: s3-105
-    q: An administrator cannot configure an S3 replication role for a bucket. Which permissions must the caller have?
-    a: The caller needs s3:PutReplicationConfiguration and iam:PassRole.
-    facts:
-      - replication-config-permission
-  - id: s3-107
-    q: An SSE-S3 encrypted S3 object is replicated to a bucket whose default encryption is SSE-KMS. Which encryption type does the replica use?
-    a: SSE-S3. Replicas of encrypted objects use the source encryption type, not the destination default.
-    trap: true
-    facts:
-      - replication-encryption-default
   - id: s3-163
     q: "Global users need faster reads of a website; separately, a copy of all data must exist in a second Region. Which feature serves which need?"
     a: "CloudFront caches content at edge locations for the reads. Cross-Region Replication keeps a full, asynchronous copy in another Region; it does not cache near users."

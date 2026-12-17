@@ -1177,7 +1177,8 @@
               "kind": "knowledge",
               "text": "Compute purchasing options (for example, On-Demand Instances, Reserved Instances, Spot Instances, Savings Plans, Dedicated Hosts, Dedicated Instances, Capacity Reservations)",
               "sections": [
-                "ec2/purchasing-options"
+                "ec2/purchasing-options",
+                "ec2/more-essentials-2"
               ]
             },
             {
@@ -1195,7 +1196,8 @@
               "kind": "skill",
               "text": "Identifying when to use various compute purchasing options",
               "sections": [
-                "ec2/purchasing-options"
+                "ec2/purchasing-options",
+                "ec2/more-essentials-2"
               ]
             },
             {

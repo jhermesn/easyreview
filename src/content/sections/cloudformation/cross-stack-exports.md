@@ -24,9 +24,6 @@ facts:
     text: Exports support independently managed stacks, while nested stacks compose resources under one
       root hierarchy.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html#output-vs-nested
-  - id: list-imports
-    text: The list-imports operation identifies stacks importing a specified export.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html#using-cfn-stack-exports
 cards:
   - id: cloudformation-003
     q: Two independent CloudFormation stacks in one account and Region need a shared identifier with
@@ -49,14 +46,6 @@ cards:
       - export
       - export-scope
       - independent
-  - id: cloudformation-099
-    q: A CloudFormation network stack cannot be deleted because another stack imports an output. What
-      must the team do first?
-    a: Remove every import of the export. Use list-imports to identify consumers, update them, and then
-      delete the producer.
-    facts:
-      - export-lock
-      - list-imports
   - id: cloudformation-100
     q: Can a CloudFormation export name depend on an identifier returned by a resource Ref?
     a: No. Export names and ImportValue expressions cannot depend on resource-dependent Ref or GetAtt

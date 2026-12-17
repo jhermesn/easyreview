@@ -147,6 +147,7 @@
                 "kms/key-policies-and-grants",
                 "kms/design-details",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-5",
                 "s3/design-details",
                 "lambda/execution-roles-and-resource-policies",
                 "lambda/design-details",
@@ -207,6 +208,7 @@
                 "vpc/design-details-2",
                 "network-firewall/firewall-endpoints-and-routing",
                 "vpc/flow-logs",
+                "vpc/design-details-3",
                 "vpc/design-details",
                 "vpc/security-basics",
                 "vpc/more-essentials",
@@ -331,6 +333,7 @@
               "sections": [
                 "lake-formation/data-lake-governance",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-5",
                 "s3/design-details",
                 "iam/policy-evaluation",
                 "iam/design-details-3",
@@ -354,11 +357,13 @@
               "sections": [
                 "backup/plans-vaults-and-recovery-points",
                 "rds/backups-and-point-in-time-recovery",
+                "rds/design-details-5",
                 "rds/design-details",
                 "rds/design-details-3",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "dynamodb/design-details",
                 "s3/versioning-and-delete-markers",
+                "s3/design-details-5",
                 "ebs/snapshots-and-cross-az-recovery",
                 "ebs/basics"
               ]
@@ -458,6 +463,7 @@
               "sections": [
                 "backup/cross-region-copies-and-pitr-limits",
                 "s3/replication",
+                "s3/design-details-5",
                 "backup/cross-account-copies",
                 "rds/read-replicas-and-regional-recovery",
                 "rds/design-details",
@@ -474,6 +480,7 @@
                 "s3/lifecycle-and-retention",
                 "s3/object-lock",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-5",
                 "s3/design-details",
                 "s3/requester-pays-and-presigned-urls"
               ]
@@ -610,6 +617,7 @@
               "text": "Load balancing concepts (for example, Application Load Balancer [ALB])",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/cross-zone-balancing",
                 "elastic-load-balancing/alb-authentication-and-certificates"
@@ -623,6 +631,7 @@
                 "scalable-architectures/scaling-state-and-coupling",
                 "vpc/subnets-and-gateways",
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/basics",
                 "reference-architectures/three-tier-web-application"
               ]
@@ -670,6 +679,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-windows/basics",
@@ -793,12 +803,14 @@
               "text": "Recommending appropriate compute, storage, networking, and database technologies based on requirements",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "s3/storage-classes",
                 "s3/design-details-2",
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/basics",
                 "rds/managed-vs-self-managed-databases",
                 "rds/design-details",
@@ -924,6 +936,7 @@
               "text": "Load balancing concepts (for example, ALB)",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/target-health-and-fail-open",
                 "elastic-load-balancing/design-details-3",
@@ -963,7 +976,8 @@
                 "efs/basics",
                 "ebs/snapshots-and-cross-az-recovery",
                 "ebs/basics",
-                "s3/replication"
+                "s3/replication",
+                "s3/design-details-5"
               ]
             },
             {
@@ -1058,6 +1072,7 @@
                 "s3/more-essentials",
                 "s3/design-details-2",
                 "s3/versioning-and-delete-markers",
+                "s3/design-details-5",
                 "backup/plans-vaults-and-recovery-points",
                 "ebs/snapshots-and-cross-az-recovery",
                 "ebs/basics"
@@ -1142,6 +1157,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "ebs/multi-attach",
                 "ebs/volume-types-basics"
@@ -1158,6 +1174,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-windows/basics",
@@ -1170,6 +1187,7 @@
               "text": "Determining storage services and configurations that meet performance demands",
               "sections": [
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
@@ -1209,6 +1227,7 @@
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
@@ -1326,12 +1345,14 @@
               "text": "Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "ec2/placement-groups-and-efa",
                 "ec2/accelerated-computing-for-ai",
                 "ec2/hibernation-user-data-and-instance-connect",
+                "ec2/design-details-6",
                 "ec2/ip-addresses-and-network-interfaces",
                 "workspaces/virtual-desktops-and-secure-browser"
               ]
@@ -1345,6 +1366,7 @@
                 "lambda/design-details-3",
                 "compute-optimizer/resource-rightsizing",
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
@@ -1404,6 +1426,7 @@
                 "dynamodb/design-details",
                 "rds/storage-autoscaling-and-metrics",
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "aurora/serverless-v2-capacity-and-promotion",
                 "ebs/volume-types-basics"
@@ -1575,6 +1598,7 @@
               "text": "Load balancing concepts (for example, Application Load Balancer [ALB])",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/cross-zone-balancing",
                 "elastic-load-balancing/alb-authentication-and-certificates"
@@ -1637,6 +1661,7 @@
               "text": "Selecting the appropriate load balancing strategy",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/cross-zone-balancing",
                 "route53/routing-policies",
@@ -1846,6 +1871,7 @@
                 "s3/requester-pays-and-presigned-urls",
                 "s3/access-points-and-cors",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-5",
                 "s3/design-details"
               ]
             },
@@ -1872,6 +1898,7 @@
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
                 "billing-and-cost-management/design-details",
+                "billing-and-cost-management/design-details-2",
                 "compute-optimizer/resource-rightsizing"
               ]
             },
@@ -1885,6 +1912,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-windows/basics",
@@ -1902,11 +1930,13 @@
                 "backup/plans-vaults-and-recovery-points",
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
+                "rds/design-details-5",
                 "rds/design-details",
                 "rds/design-details-3",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "dynamodb/design-details",
-                "s3/versioning-and-delete-markers"
+                "s3/versioning-and-delete-markers",
+                "s3/design-details-5"
               ]
             },
             {
@@ -1915,6 +1945,7 @@
               "text": "Block storage options (for example, hard disk drive [HDD] volume types, solid state drive [SSD] volume types)",
               "sections": [
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "ec2/instance-store-lifecycle",
                 "ebs/volume-types-basics"
@@ -1980,6 +2011,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-windows/basics",
@@ -2002,6 +2034,7 @@
               "text": "Determining the correct storage size for a workload",
               "sections": [
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "rds/storage-autoscaling-and-metrics",
                 "compute-optimizer/resource-rightsizing",
@@ -2017,7 +2050,8 @@
                 "snow-family/offline-transfer-and-edge-devices",
                 "direct-connect/connections-lags-and-gateways",
                 "billing-and-cost-management/data-transfer-costs",
-                "billing-and-cost-management/design-details"
+                "billing-and-cost-management/design-details",
+                "billing-and-cost-management/design-details-2"
               ]
             },
             {
@@ -2081,6 +2115,7 @@
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "reference-architectures/cost-optimized-batch-processing",
                 "ebs/volume-types-basics"
@@ -2104,6 +2139,7 @@
                 "s3/storage-classes",
                 "s3/design-details-2",
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/basics",
                 "efs/regional-and-one-zone-file-systems",
                 "efs/basics",
@@ -2139,6 +2175,7 @@
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
                 "billing-and-cost-management/design-details",
+                "billing-and-cost-management/design-details-2",
                 "compute-optimizer/resource-rightsizing",
                 "trusted-advisor/checks-and-event-notifications",
                 "trusted-advisor/basics"
@@ -2160,6 +2197,7 @@
               "text": "AWS purchasing options (for example, Spot Instances, Reserved Instances, Savings Plans)",
               "sections": [
                 "ec2/purchasing-options",
+                "ec2/more-essentials-2",
                 "ec2/design-details-3",
                 "ec2/reserved-instance-flexibility-and-sharing",
                 "ec2/more-essentials",
@@ -2199,6 +2237,7 @@
               "text": "Instance types, families, and sizes (for example, memory optimized, compute optimized, virtualization)",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
@@ -2225,7 +2264,8 @@
               "sections": [
                 "ec2-auto-scaling/scaling-policy-selection",
                 "ec2-auto-scaling/warm-pools",
-                "ec2/hibernation-user-data-and-instance-connect"
+                "ec2/hibernation-user-data-and-instance-connect",
+                "ec2/design-details-6"
               ]
             },
             {
@@ -2234,6 +2274,7 @@
               "text": "Determining an appropriate load balancing strategy (for example, Application Load Balancer [Layer 7] compared with Network Load Balancer [Layer 4] compared with Gateway Load Balancer)",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/cross-zone-balancing"
               ]
@@ -2245,6 +2286,7 @@
               "sections": [
                 "scalable-architectures/scaling-state-and-coupling",
                 "ec2/hibernation-user-data-and-instance-connect",
+                "ec2/design-details-6",
                 "ec2-auto-scaling/scaling-policy-selection",
                 "ec2-auto-scaling/warm-pools"
               ]
@@ -2259,7 +2301,9 @@
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "ec2/purchasing-options",
+                "ec2/more-essentials-2",
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
@@ -2274,6 +2318,7 @@
                 "availability-targets/service-slas-and-workload-targets",
                 "availability-targets/downtime-budgets-and-nines",
                 "ec2/purchasing-options",
+                "ec2/more-essentials-2",
                 "ec2/design-details-3",
                 "ec2/design-details"
               ]
@@ -2284,6 +2329,7 @@
               "text": "Selecting the appropriate instance family for a workload",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
@@ -2296,6 +2342,7 @@
               "text": "Selecting the appropriate instance size for a workload",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
@@ -2331,6 +2378,7 @@
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
                 "billing-and-cost-management/design-details",
+                "billing-and-cost-management/design-details-2",
                 "compute-optimizer/resource-rightsizing"
               ]
             },
@@ -2355,6 +2403,7 @@
                 "s3/lifecycle-and-retention",
                 "backup/plans-vaults-and-recovery-points",
                 "rds/backups-and-point-in-time-recovery",
+                "rds/design-details-5",
                 "rds/design-details",
                 "rds/design-details-3",
                 "dynamodb/time-to-live"
@@ -2435,6 +2484,7 @@
                 "backup/plans-vaults-and-recovery-points",
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
+                "rds/design-details-5",
                 "rds/design-details",
                 "rds/design-details-3",
                 "backup/cross-region-copies-and-pitr-limits"
@@ -2520,6 +2570,7 @@
                 "billing-and-cost-management/cost-and-usage-reports",
                 "billing-and-cost-management/anomaly-detection-and-optimization-hub",
                 "billing-and-cost-management/design-details",
+                "billing-and-cost-management/design-details-2",
                 "compute-optimizer/resource-rightsizing"
               ]
             },
@@ -2529,6 +2580,7 @@
               "text": "Load balancing concepts (for example, ALB)",
               "sections": [
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/target-health-and-fail-open",
                 "elastic-load-balancing/design-details-3",
@@ -2614,6 +2666,7 @@
               "sections": [
                 "billing-and-cost-management/data-transfer-costs",
                 "billing-and-cost-management/design-details",
+                "billing-and-cost-management/design-details-2",
                 "vpc/gateway-endpoints-and-endpoint-policies",
                 "global-accelerator/regional-endpoint-routing",
                 "global-accelerator/basics",
@@ -2641,7 +2694,9 @@
               "sections": [
                 "billing-and-cost-management/data-transfer-costs",
                 "billing-and-cost-management/design-details",
+                "billing-and-cost-management/design-details-2",
                 "vpc/flow-logs",
+                "vpc/design-details-3",
                 "vpc/design-details",
                 "vpc/security-basics",
                 "vpc/more-essentials",

@@ -90,6 +90,18 @@ facts:
   - id: logs-cloudwatch
     text: "Elastic Beanstalk can stream instance logs to Amazon CloudWatch Logs."
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.logging.html
+  - id: file-format
+    text: .ebextensions configuration files use YAML or JSON and have a .config extension.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.html#ebextensions
+  - id: file-location
+    text: AWS recommends one .ebextensions directory at the source bundle root.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.html#ebextensions
+  - id: file-order
+    text: Configuration files execute in alphabetical order.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/command-options.html#configuration-options-precedence
+  - id: unique-keys
+    text: Use each top-level key once per file; duplicate keys can cause a section to be dropped.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.html#ebextensions
 cards:
   - id: elastic-beanstalk-031
     q: Which roles distinguish Elastic Beanstalk service permissions from application instance permissions?
@@ -141,6 +153,14 @@ cards:
     q: "Where can a team retrieve or stream Elastic Beanstalk instance logs?"
     a: "Retrieve requested tail or bundle logs from Amazon S3, or stream logs to Amazon CloudWatch Logs."
     facts: [logs-s3, logs-cloudwatch]
+  - id: elastic-beanstalk-023
+    q: What format, naming, and ordering rules apply to Elastic Beanstalk .ebextensions configuration files?
+    a: Use YAML or JSON files ending in .config, preferably in a root .ebextensions directory. Files execute alphabetically. Use each top-level key once.
+    facts:
+      - file-format
+      - file-location
+      - file-order
+      - unique-keys
 diagrams:
   - id: beanstalk-https-request
     title: HTTPS termination and backend access

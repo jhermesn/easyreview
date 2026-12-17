@@ -48,21 +48,6 @@ facts:
     text: AWS public Parameter Store parameters can supply current AMI IDs without a Region-to-AMI
       mapping.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-parameter-types.html#cloudformation-supplied-parameter-types
-  - id: azs
-    text: Fn::GetAZs returns available Availability Zone names for a Region; an empty Region argument
-      means the stack Region.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getavailabilityzones.html#region
-  - id: az-filter
-    text: Fn::GetAZs returns zones with default subnets unless none have a default subnet, and its
-      result order can change.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getavailabilityzones.html#intrinsic-function-reference-getavailabilityzones
-  - id: select
-    text: Fn::Select uses a zero-based list index and fails on an invalid index or a selected null value.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-select.html#intrinsic-function-reference-select
-  - id: cidr
-    text: Fn::Cidr splits an address block into a requested list of smaller CIDR blocks, with count from
-      1 to 256.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-cidr.html#intrinsic-function-reference-cidr-parameters
   - id: windows-ami-path
     text: "AWS publishes Windows AMI IDs as public parameters under /aws/service/ami-windows-latest."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-ami.html
@@ -109,21 +94,6 @@ cards:
     facts:
       - constraints
       - constraint-message
-  - id: cloudformation-067
-    q: A CloudFormation template must select an Availability Zone without hardcoding its name. Which
-      functions should it combine?
-    a: Fn::GetAZs and Fn::Select. Verify that the selected zero-based index exists; default-subnet
-      filtering can shorten the list and its order can change.
-    trap: true
-    facts:
-      - azs
-      - az-filter
-      - select
-  - id: cloudformation-068
-    q: Which CloudFormation function generates subnet address ranges from a larger address block?
-    a: Fn::Cidr. It returns a list of smaller CIDR blocks and accepts a count from 1 to 256.
-    facts:
-      - cidr
   - id: cloudformation-136
     q: A CloudFormation template needs a new Parameter Store parameter, while another template reads an existing AMI parameter. Which features serve each need?
     a: Use an AWS::SSM::Parameter resource to create the parameter. Use AWS::SSM::Parameter::Value<AWS::EC2::Image::Id> to read an existing AMI value.

@@ -200,6 +200,7 @@
               "text": "Methods to create and generate artifacts",
               "sections": [
                 "codebuild/artifacts-and-exported-variables",
+                "codebuild/operations-in-depth-2",
                 "codebuild/container-image-builds"
               ]
             },
@@ -234,6 +235,7 @@
               "sections": [
                 "codebuild/buildspec-phases",
                 "codebuild/artifacts-and-exported-variables",
+                "codebuild/operations-in-depth-2",
                 "sam/build-package-and-deploy"
               ]
             },
@@ -280,12 +282,14 @@
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-windows/basics",
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/design-details",
                 "ebs/basics",
                 "ebs/operations-in-depth",
                 "ebs/multi-attach",
                 "ec2/instance-store-lifecycle",
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-4",
                 "ec2/design-details-3",
                 "ec2/design-details-2",
@@ -401,6 +405,7 @@
                 "elastic-beanstalk/configuration-files-and-hooks",
                 "elastic-beanstalk/worker-environments",
                 "elastic-beanstalk/database-lifecycle",
+                "elastic-beanstalk/operations-in-depth-2",
                 "lambda/versions-and-aliases",
                 "sam/gradual-deployments",
                 "reference-architectures/canary-release-with-automatic-rollback"
@@ -424,6 +429,7 @@
               "text": "Infrastructure as code (IaC) options and tools for AWS",
               "sections": [
                 "configuration-management/provisioning-tool-selection",
+                "configuration-management/operations-in-depth",
                 "proton/platform-templates-and-end-of-support",
                 "proton/operations-in-depth"
               ]
@@ -462,6 +468,7 @@
               "sections": [
                 "cloudformation/template-structure-and-dependencies",
                 "cloudformation/parameters-mappings-and-conditions",
+                "cloudformation/design-details-2",
                 "cloudformation/operations-in-depth-3",
                 "cloudformation/operations-in-depth-2",
                 "sam/templates-and-globals",
@@ -502,6 +509,7 @@
               "text": "Implementing infrastructure patterns, governance controls, and security standards into reusable IaC templates (for example, AWS Service Catalog, CloudFormation modules, AWS CDK)",
               "sections": [
                 "configuration-management/provisioning-tool-selection",
+                "configuration-management/operations-in-depth",
                 "service-catalog/products-portfolios-and-versions",
                 "service-catalog/design-details",
                 "service-catalog/launch-constraints",
@@ -512,6 +520,7 @@
                 "cloudformation/hooks",
                 "cloudformation/stack-tags",
                 "cloudformation/cross-stack-exports",
+                "cloudformation/design-details-2",
                 "cloudformation/operations-in-depth-3",
                 "cloudformation/cross-account-and-region-outputs",
                 "cloudformation/macros-and-transforms",
@@ -633,6 +642,7 @@
                 "cloudformation/template-structure-and-dependencies",
                 "cloudformation/operations-in-depth-3",
                 "cli/pagination-and-error-handling",
+                "cli/design-details",
                 "cli/operations-in-depth",
                 "cloudshell/browser-shell-and-permissions"
               ]
@@ -743,6 +753,7 @@
                 "aurora/global-database-switchover-and-failover",
                 "dynamodb/global-tables",
                 "s3/replication",
+                "s3/design-details-5",
                 "s3/operations-in-depth-2",
                 "s3/operations-in-depth",
                 "aurora/storage-replicas-and-auto-scaling",
@@ -950,6 +961,7 @@
                 "ec2-auto-scaling/scaling-policy-selection",
                 "ec2-auto-scaling/operations-in-depth",
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/design-details",
                 "elastic-load-balancing/operations-in-depth-2",
                 "elastic-load-balancing/basics",
@@ -967,6 +979,7 @@
                 "elasticache/use-cases-and-engine-choice",
                 "reference-architectures/three-tier-web-application",
                 "ec2/purchasing-options",
+                "ec2/more-essentials-2",
                 "ec2/design-details-3",
                 "ec2/operations-in-depth-3"
               ]
@@ -1074,8 +1087,10 @@
                 "ebs/snapshots-and-cross-az-recovery",
                 "ebs/basics",
                 "rds/backups-and-point-in-time-recovery",
+                "rds/design-details-5",
                 "rds/operations-in-depth",
                 "s3/versioning-and-delete-markers",
+                "s3/design-details-5",
                 "s3/operations-in-depth-4"
               ]
             },
@@ -1104,6 +1119,7 @@
                 "backup/cross-region-copies-and-pitr-limits",
                 "backup/operations-in-depth",
                 "s3/replication",
+                "s3/design-details-5",
                 "s3/operations-in-depth-2",
                 "s3/operations-in-depth",
                 "systems-manager/cross-account-and-region-automation",
@@ -2014,8 +2030,10 @@
                 "kms/operations-in-depth-3",
                 "kms/operations-in-depth",
                 "s3/encryption-and-bucket-keys",
+                "s3/operations-in-depth-5",
                 "s3/design-details-3",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-5",
                 "s3/operations-in-depth-4",
                 "cloudfront/origin-access-control",
                 "cloudfront/basics",
@@ -2136,8 +2154,10 @@
                 "waf/managed-and-rate-based-rules",
                 "waf/operations-in-depth",
                 "s3/encryption-and-bucket-keys",
+                "s3/operations-in-depth-5",
                 "s3/design-details-3",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-5",
                 "s3/operations-in-depth-4",
                 "s3/design-details-4",
                 "s3/operations-in-depth-2",
@@ -2169,6 +2189,7 @@
                 "config/operations-in-depth",
                 "cloudformation/drift-detection-and-remediation",
                 "vpc/flow-logs",
+                "vpc/design-details-3",
                 "vpc/operations-in-depth-4",
                 "vpc/design-details",
                 "vpc/operations-in-depth-2",

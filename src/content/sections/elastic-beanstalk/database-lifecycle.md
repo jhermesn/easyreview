@@ -30,9 +30,6 @@ facts:
   - id: external-access
     text: External databases can serve multiple environments and require appropriate security group and connection string configuration.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.db.html#using-features.managing.db
-  - id: retiring-group
-    text: An external reference to a retiring environment's security group can prevent termination; preserve replacement environment access before removing the old dependency.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.terminating.html#using-features.terminating
 diagrams:
   - id: beanstalk-retain-decouple
     title: Retain before decoupling
@@ -85,12 +82,6 @@ cards:
       - retain
       - snapshot
       - external-access
-  - id: elastic-beanstalk-020
-    q: An Elastic Beanstalk team selects Retain and Decouple database in one update. Which policy applies?
-    a: The previously active policy. The pending deletion policy is ignored. Apply Retain first, then decouple in a separate update.
-    trap: true
-    facts:
-      - separate-update
   - id: elastic-beanstalk-033
     q: An Elastic Beanstalk team plans blue/green and must retain its coupled database. What sequence should it follow?
     a: "Apply DBDeletionPolicy: Retain first, then set HasCoupledDatabase: false in a separate update. Configure both environments to reach the external database."
@@ -106,12 +97,6 @@ cards:
     facts:
       - snapshot
       - retain
-  - id: elastic-beanstalk-052
-    q: An old Elastic Beanstalk environment cannot terminate because another security group references its group. What should be checked?
-    a: Preserve database access from the replacement environment, then remove the reference to the retiring environment group that blocks termination.
-    facts:
-      - retiring-group
-      - external-access
 ---
 A database coupled to Elastic Beanstalk shares lifecycle management with its environment. Decoupling removes that management relationship. An external database lets environments be replaced while the same database stays available.
 

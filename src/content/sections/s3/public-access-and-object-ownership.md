@@ -74,15 +74,26 @@ facts:
   - id: prefix-mfa-policy
     text: "An S3 bucket policy can deny operations on a selected object prefix when aws:MultiFactorAuthAge is absent, requiring MFA-backed temporary credentials for that prefix."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-MFA
-  - id: acl-permission-scope
-    text: "S3 ACLs offer READ, WRITE, READ_ACP, WRITE_ACP, and FULL_CONTROL. Bucket READ lists objects; object READ retrieves data and metadata. Bucket WRITE allows object creation, while WRITE does not apply to object ACLs."
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#permissions
   - id: bucket-policy-statements
     text: "An S3 bucket policy can contain multiple statements, including a broad read Allow and a separate Deny for a sensitive prefix."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-MFA
   - id: acl-bucket-write
     text: "S3 bucket ACL WRITE permits object creation; overwriting or deleting existing objects also depends on bucket or object ownership."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#permissions
+  - id: lambda-transform
+    text: S3 Object Lambda uses Lambda to transform GET, LIST, or HEAD responses.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
+  - id: lambda-transform-access
+    text: An Object Lambda Access Point uses a supporting access point to access original data.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
+  - id: lambda-original
+    text: Object Lambda can filter or redact returned data without requiring changes to the stored
+      original.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html#transforming-objects
+  - id: lambda-availability
+    text: Since November 7, 2025, S3 Object Lambda is limited to existing customers and selected partner
+      solutions.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html#amazons3-ol-change
 cards:
   - id: s3-017
     q: How can an S3 administrator block public access even when bucket-level permissions grant it?
@@ -146,14 +157,21 @@ cards:
     q: "An Amazon S3 bucket needs MFA-protected access to one sensitive prefix while other prefixes follow different rules. Which control fits?"
     a: "A prefix-scoped bucket-policy deny when aws:MultiFactorAuthAge is absent. Obtain temporary credentials through AWS STS with MFA for the protected requests."
     facts: [prefix-mfa-policy]
-  - id: s3-254
-    q: "A legacy Amazon S3 application can list a bucket through an ACL READ grant. Does that grant also authorize reading each object?"
-    a: "No. Bucket READ authorizes listing; object READ authorizes retrieving object data and metadata. Bucket WRITE permits creating objects."
-    facts: [acl-permission-scope]
   - id: s3-255
     q: "An Amazon S3 bucket needs a read grant for one audience and a stricter condition for a sensitive prefix. Must each rule use a separate bucket policy?"
     a: "No. Combine the rules as statements in the bucket policy. A matching explicit Deny overrides an Allow."
     facts: [bucket-policy-statements]
+  - id: s3-069
+    q: An existing S3 Object Lambda customer needs a redacted GET response without editing the source
+      object. Which mechanism fits?
+    a: An Object Lambda Access Point invokes Lambda to transform the response through a supporting
+      access point. Since November 2025, availability is limited to existing customers and selected
+      partner solutions.
+    facts:
+      - lambda-transform
+      - lambda-transform-access
+      - lambda-original
+      - lambda-availability
 ---
 S3 separates public-access safeguards from object ownership. Block Public Access limits public grants; Object Ownership decides who owns uploaded objects and whether access control lists (ACLs) control access.
 

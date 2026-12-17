@@ -51,17 +51,6 @@ facts:
   - id: defaults
     text: The create-volume console defaults to gp3; command line tools, API and SDK default to gp2.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-volume.html#ebs-creating-volume
-  - id: eks-driver
-    text: The EBS Container Storage Interface (CSI) driver manages EBS volume lifecycles for Kubernetes
-      storage and needs IAM permissions to call AWS APIs.
-    source: https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html#ebs-csi
-  - id: eks-identity
-    text: Configure EBS CSI driver permissions with EKS Pod Identity or IAM roles for service accounts,
-      associating the role with the controller identity.
-    source: https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html#csi-iam-role
-  - id: eks-fargate
-    text: Amazon EBS volumes cannot be mounted to EKS Fargate Pods.
-    source: https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html#ebs-csi-considerations
   - id: io1
     text: io1 volumes provide a configured IOPS rate for I/O-intensive workloads, particularly databases
       sensitive to consistent storage performance.
@@ -89,21 +78,12 @@ facts:
   - id: piops-sizes
     text: "io1 volumes range from 4 GiB to 16 TiB; io2 Block Express goes up to 64 TiB and 4,000 MiB/s of throughput."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html#provisioned-iops
-  - id: raid0
-    text: "RAID 0 spreads I/O across EBS volumes, adding their IOPS and throughput; AWS advises against using EBS for RAID 5 or 6: parity writes consume 20 to 30 percent of usable IOPS."
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html#raid-config
   - id: az-replication
     text: "Single-AZ EBS volumes replicate across servers within one AZ: io2 targets 99.999 percent durability, while gp3 and gp2 target 99.8 to 99.9 percent. Multi-AZ volumes synchronously replicate to a second AZ, with durability targets of 99.99999999 percent for io2 and 99.9999 percent for gp3."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html
   - id: hdd-throughput
     text: "st1 volumes range from 0.125 TiB to 16 TiB and use a throughput burst bucket: baseline 40 MiB/s per TiB, with throughput capped at 500 MiB/s per volume."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html#ST1ThroughputBurst
-  - id: magnetic-previous
-    text: Previous-generation Magnetic volumes suit small datasets accessed infrequently when performance is not the primary concern.
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
-  - id: transaction-queue
-    text: Transaction-intensive EBS workloads can keep latency down while maintaining high IOPS with a low queue length and enough available IOPS.
-    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html
   - id: st1-workload
     text: "Throughput Optimized HDD (st1) suits frequently accessed, large sequential workloads."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html
@@ -132,14 +112,6 @@ facts:
     text: "Force detachment is a last resort for a stuck EBS volume and requires a file system check and repair."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
 cards:
-  - id: ebs-061
-    q: What EBS volume type can suit a small, infrequently accessed dataset when performance is not a priority?
-    a: Previous-generation Magnetic volumes. Cold HDD is another option for infrequently accessed sequential data.
-    facts: [magnetic-previous, sc1]
-  - id: ebs-062
-    q: "What keeps latency low for an EBS volume that serves many small, random I/O requests?"
-    a: "Keep the queue length low while giving the volume enough IOPS."
-    facts: [transaction-queue]
   - id: ebs-010
     q: When should an EC2 workload choose EBS gp3 rather than io2 Block Express?
     a: Use gp3 for general-purpose SSD storage with independently configured performance. Choose io2
@@ -166,20 +138,6 @@ cards:
     a: 3000 IOPS and 125 MiB/s.
     facts:
       - gp3-baseline
-  - id: ebs-020
-    q: An EKS application cannot provision EBS storage and reports UnauthorizedOperation. What should
-      the team check?
-    a: The EBS CSI controller needs an IAM role with EBS API permissions, connected through EKS Pod
-      Identity or IAM roles for service accounts.
-    facts:
-      - eks-driver
-      - eks-identity
-  - id: ebs-021
-    q: Can an EKS Fargate Pod mount an EBS volume through the EBS CSI driver?
-    a: No. EBS volumes cannot be mounted to Fargate Pods.
-    trap: true
-    facts:
-      - eks-fargate
   - id: ebs-042
     q: "An EC2 workload needs more EBS performance without increasing volume size. Which volume type supports this?"
     a: "Use gp3. Its performance can be provisioned independently of volume size."
@@ -196,10 +154,6 @@ cards:
     q: "What are the maximum IOPS and throughput of a gp3 volume?"
     a: "80,000 IOPS (at 500 IOPS per GiB, so from 160 GiB) and 2,000 MiB/s."
     facts: [gp3-max]
-  - id: ebs-050
-    q: "A database needs more IOPS than one EBS volume can give. What block-level approach adds performance across volumes?"
-    a: "A RAID 0 stripe across several EBS volumes, up to the instance EBS bandwidth limit. Avoid RAID 5 or 6, which waste IOPS on parity."
-    facts: [raid0]
   - id: ebs-054
     q: "What is the maximum throughput of an Amazon EBS Throughput Optimized HDD (st1) volume, and what limits a small one?"
     a: "500 MiB/s. A small st1 volume has a low baseline (40 MiB/s per TiB) and bursts on throughput credits."

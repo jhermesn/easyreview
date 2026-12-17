@@ -108,9 +108,6 @@ facts:
     text: ALB rule transforms rewrite the host header or URL before forwarding without changing the
       routing decision; the default rule cannot have a transform.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-transforms.html#rule-transforms
-  - id: nlb-alb-target
-    text: An NLB can forward to one ALB per target group for static IP or PrivateLink with HTTP routing; both load balancers must share an account and VPC, and the TCP target group port must match an ALB listener.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/application-load-balancer-target.html
   - id: nlb-security-group-creation
     text: An NLB created without security groups cannot have them added later; NLB health checks are subject to outbound security group rules.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-security-groups.html#security-group-considerations
@@ -120,27 +117,15 @@ facts:
   - id: nlb-fail-open
     text: If all targets fail health checks across enabled zones, an NLB fails open and routes to targets regardless of health.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html
-  - id: gwlb-endpoint
-    text: A Gateway Load Balancer endpoint connects consumer and appliance VPCs; consumer route tables direct traffic to the endpoint, which must be in a different subnet from application servers.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html#gateway-load-balancer-overview
   - id: lambda-one-function
     text: "An ALB target group of type lambda holds one Lambda function; to replace the function, AWS recommends a new target group and an updated listener rule."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html#register-lambda-function
   - id: host-wildcard
     text: "In an ALB host condition, *.example.com matches test.example.com but not example.com; host matching is not case-sensitive, while path patterns are case-sensitive."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html#host-conditions
-  - id: nlb-primary-ip
-    text: "When NLB targets are registered by instance ID, traffic goes to the primary private IP address of the instance primary network interface."
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html#request-routing-ip-addresses
   - id: grpc
     text: "An ALB target group can use protocol version HTTP/1.1 (default), HTTP/2 or gRPC; gRPC requires targets that support it."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-protocol-version
-  - id: ip-targets-onprem
-    text: "A target group of type ip can register on-premises servers reached through Direct Connect or Site-to-Site VPN, so one ALB can front AWS and on-premises targets."
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-type
-  - id: clb-no-sni
-    text: "Classic Load Balancers do not support Server Name Indication (SNI); to serve several HTTPS sites, use one certificate with a Subject Alternative Name for each site."
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-https-load-balancers.html
   - id: alb-subnets
     text: "An Application Load Balancer needs subnets in at least two Availability Zones, each with at least a /27 CIDR and eight free IP addresses so the load balancer can scale."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html
@@ -292,10 +277,6 @@ cards:
     facts:
       - transforms
       - transforms-date
-  - id: elastic-load-balancing-046
-    q: A service needs AWS PrivateLink and static IP addresses plus HTTP path routing. How can NLB and ALB be combined?
-    a: Register the ALB in an NLB target group of type `alb`. Both must share an account and VPC; use TCP and match the ALB listener port.
-    facts: [nlb-alb-target]
   - id: elastic-load-balancing-047
     q: A team created an NLB without security groups and later needs to filter its traffic with one. Can it add a security group?
     a: No. An NLB created without security groups cannot have them added later.
@@ -315,10 +296,6 @@ cards:
     a: It fails open and routes to targets regardless of health.
     trap: true
     facts: [nlb-fail-open]
-  - id: elastic-load-balancing-052
-    q: How can a Gateway Load Balancer inspect traffic from an application VPC using appliances in another VPC?
-    a: Create a Gateway Load Balancer endpoint in a separate subnet from the application servers and route the application traffic to that endpoint.
-    facts: [gwlb-endpoint]
   - id: elastic-load-balancing-054
     q: An NLB target becomes unhealthy after its NLB security group outbound rules change. What should the team check?
     a: Allow the health check traffic in the NLB security group's outbound rules.
@@ -334,23 +311,10 @@ cards:
     a: "Only test.example.com. The wildcard needs a label in front of example.com, so the bare domain does not match. Host matching ignores case."
     trap: true
     facts: [host-wildcard]
-  - id: elastic-load-balancing-065
-    q: "An NLB target group registers EC2 instances by instance ID. Which IP address receives the traffic?"
-    a: "The primary private IP address of each instance primary network interface, not a public or Elastic IP."
-    facts: [nlb-primary-ip]
   - id: elastic-load-balancing-067
     q: "Microservices talk to each other with gRPC behind a load balancer. Which load balancer and setting fit?"
     a: "An Application Load Balancer with a target group whose protocol version is gRPC."
     facts: [grpc]
-  - id: elastic-load-balancing-069
-    q: "A hybrid app must send part of its traffic through an ALB to servers in a data center connected by Direct Connect. Which target type allows it?"
-    a: "The ip target type, which accepts private IP addresses of on-premises servers reachable over Direct Connect or Site-to-Site VPN."
-    facts: [ip-targets-onprem]
-  - id: elastic-load-balancing-071
-    q: "A Classic Load Balancer must serve HTTPS for app.example.com and shop.example.org. Can it pick a certificate per hostname with SNI?"
-    a: "No. **Classic Load Balancers do not support SNI.** Use one certificate with a Subject Alternative Name per site, or move to an ALB or NLB, which support SNI."
-    trap: true
-    facts: [clb-no-sni]
   - id: elastic-load-balancing-072
     q: "What subnet requirements does an Application Load Balancer have?"
     a: "Subnets in **at least two AZs**, each with at least a **/27** CIDR and **eight free IP addresses** for scaling. An NLB can use a single AZ."

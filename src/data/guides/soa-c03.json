@@ -164,12 +164,14 @@
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/dashboards",
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-4",
                 "lambda/memory-timeout-and-snapstart",
                 "billing-and-cost-management/cost-explorer",
                 "billing-and-cost-management/cost-allocation-tags",
                 "billing-and-cost-management/cost-and-usage-reports",
                 "ec2/purchasing-options",
+                "ec2/more-essentials-2",
                 "ec2/design-details-3",
                 "ec2/fleets-and-spot-requests",
                 "ec2/reserved-instance-flexibility-and-sharing",
@@ -183,6 +185,7 @@
               "text": "Analyze Amazon EBS performance metrics, troubleshoot issues, and optimize volume types to improve performance and reduce cost.",
               "sections": [
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/design-details",
                 "compute-optimizer/resource-rightsizing",
                 "ebs/operations-troubleshooting"
@@ -244,11 +247,13 @@
               "text": "Implement, monitor, and optimize EC2 instances and their associated storage and networking capabilities (for example, EC2 placement groups).",
               "sections": [
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/design-details-4",
                 "ec2/design-details-3",
                 "ec2/placement-groups-and-efa",
                 "ec2/ip-addresses-and-network-interfaces",
                 "ebs/volume-types",
+                "ebs/design-details-2",
                 "ebs/design-details",
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/design-details",
@@ -256,6 +261,7 @@
                 "compute-optimizer/resource-rightsizing",
                 "ec2/instance-store-lifecycle",
                 "ec2/hibernation-user-data-and-instance-connect",
+                "ec2/design-details-6",
                 "ebs/multi-attach",
                 "ebs/volume-types-basics",
                 "cloudwatch/operations-troubleshooting"
@@ -351,6 +357,7 @@
                 "reference-architectures/three-tier-web-application",
                 "reference-architectures/multi-region-warm-standby",
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/draining-slow-start-and-stickiness",
                 "elastic-load-balancing/basics",
                 "route53/operations-troubleshooting"
@@ -395,6 +402,7 @@
                 "backup/plans-vaults-and-recovery-points",
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
+                "rds/design-details-5",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "storage-gateway/volume-and-tape-gateways",
                 "storage-gateway/design-details",
@@ -414,6 +422,7 @@
               "text": "Use various methods to restore databases (for example, point-in-time restore) to meet recovery time objective (RTO), recovery point objective (RPO), and cost requirements.",
               "sections": [
                 "rds/backups-and-point-in-time-recovery",
+                "rds/design-details-5",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "rds/read-replicas-and-regional-recovery",
                 "backup/cross-region-copies-and-pitr-limits",
@@ -435,6 +444,7 @@
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-openzfs/nfs-snapshots-and-clones",
                 "s3/replication",
+                "s3/design-details-5",
                 "reference-architectures/backup-and-cross-region-restore"
               ]
             },
@@ -500,6 +510,7 @@
                 "cdk/synthesis-and-deployment",
                 "cloudformation/stack-tags",
                 "cloudformation/cross-stack-exports",
+                "cloudformation/design-details-2",
                 "cloudformation/nested-stacks"
               ]
             },
@@ -646,6 +657,7 @@
                 "reference-architectures/secure-multi-account-access",
                 "s3/access-points-and-cors",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-5",
                 "eks/pod-identity",
                 "iam/passrole-and-service-linked-roles",
                 "iam/users-groups-and-policies",
@@ -935,6 +947,7 @@
                 "vpc/design-details-2",
                 "vpc/network-access-and-reachability-analyzers",
                 "vpc/flow-logs",
+                "vpc/design-details-3",
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "reference-architectures/hybrid-network-hub",
                 "vpc/operations-troubleshooting"
@@ -946,6 +959,7 @@
               "text": "Collect and interpret networking logs to troubleshoot issues (for example, VPC flow logs, ELB access logs, AWS WAF web ACL logs, CloudFront logs, container logs).",
               "sections": [
                 "vpc/flow-logs",
+                "vpc/design-details-3",
                 "elastic-load-balancing/error-metrics-and-access-logs",
                 "elastic-load-balancing/design-details-2",
                 "cloudwatch/container-insights",

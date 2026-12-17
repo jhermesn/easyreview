@@ -99,6 +99,7 @@
               "sections": [
                 "cloudtrail/basics",
                 "vpc/flow-logs",
+                "vpc/design-details-3",
                 "vpc/operations-in-depth-4",
                 "vpc/design-details",
                 "vpc/operations-in-depth-2",
@@ -179,6 +180,7 @@
               "text": "Determine and configure appropriate log sources based on network design, threats, and attacks (for example, VPC Flow Logs, transit gateway flow logs, Amazon Route 53 Resolver logs).",
               "sections": [
                 "vpc/flow-logs",
+                "vpc/design-details-3",
                 "vpc/operations-in-depth-4",
                 "vpc/design-details",
                 "vpc/operations-in-depth-2",
@@ -221,6 +223,7 @@
                 "cloudtrail/design-details",
                 "cloudtrail/operations-in-depth-2",
                 "vpc/flow-logs",
+                "vpc/design-details-3",
                 "vpc/operations-in-depth-4",
                 "vpc/design-details",
                 "vpc/operations-in-depth-2",
@@ -315,6 +318,7 @@
                 "ebs/snapshots-and-cross-az-recovery",
                 "s3/object-lock",
                 "vpc/flow-logs",
+                "vpc/design-details-3",
                 "vpc/operations-in-depth-4",
                 "vpc/design-details",
                 "vpc/operations-in-depth-2",
@@ -528,6 +532,7 @@
               "sections": [
                 "systems-manager/session-manager",
                 "ec2/hibernation-user-data-and-instance-connect",
+                "ec2/design-details-6",
                 "ec2/operations-in-depth-2",
                 "systems-manager/managed-nodes-and-hybrid-activation"
               ]
@@ -724,6 +729,7 @@
                 "iam/resource-policy-principal-edge-cases",
                 "reference-architectures/secure-multi-account-access",
                 "s3/public-access-and-object-ownership",
+                "s3/design-details-5",
                 "s3/operations-in-depth-4",
                 "s3/design-details-4",
                 "s3/operations-in-depth-2",
@@ -809,6 +815,7 @@
                 "kms/encryption-at-rest-and-in-transit",
                 "ses/transport-security",
                 "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/design-details",
                 "elastic-load-balancing/operations-in-depth-2"
               ]
@@ -856,6 +863,7 @@
                 "cloudhsm/basics",
                 "cloudhsm/dedicated-hsm-workloads",
                 "s3/encryption-and-bucket-keys",
+                "s3/operations-in-depth-5",
                 "s3/operations-in-depth-4",
                 "s3/design-details-3",
                 "ebs/encryption-and-regional-copies",
@@ -874,6 +882,7 @@
               "sections": [
                 "s3/object-lock",
                 "s3/versioning-and-delete-markers",
+                "s3/design-details-5",
                 "s3/operations-in-depth-4",
                 "backup/vault-lock-and-air-gapped-vaults",
                 "cloudtrail/log-integrity-and-protection",
@@ -912,12 +921,14 @@
                 "ebs/snapshot-lifecycle-management",
                 "ebs/operations-in-depth-3",
                 "s3/replication",
+                "s3/design-details-5",
                 "s3/operations-in-depth-2",
                 "datasync/basics",
                 "efs/replication-and-failover",
                 "dynamodb/backups-and-point-in-time-recovery",
                 "dynamodb/global-tables",
                 "rds/backups-and-point-in-time-recovery",
+                "rds/design-details-5",
                 "backup/operations-in-depth",
                 "reference-architectures/backup-and-cross-region-restore"
               ]

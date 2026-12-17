@@ -9,18 +9,6 @@ facts:
   - id: recommended
     text: Console and EB CLI recommended values are direct environment settings; remove higher-precedence values to let configuration file values apply.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/command-options.html#configuration-options-recommendedvalues
-  - id: file-format
-    text: .ebextensions configuration files use YAML or JSON and have a .config extension.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.html#ebextensions
-  - id: file-location
-    text: AWS recommends one .ebextensions directory at the source bundle root.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.html#ebextensions
-  - id: file-order
-    text: Configuration files execute in alphabetical order.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/command-options.html#configuration-options-precedence
-  - id: unique-keys
-    text: Use each top-level key once per file; duplicate keys can cause a section to be dropped.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.html#ebextensions
   - id: file-keys
     text: option_settings sets environment options; Resources defines CloudFormation resources; packages, files, commands, and container_commands customize instances.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.html#ebextensions
@@ -137,14 +125,6 @@ cards:
     facts:
       - precedence
       - recommended
-  - id: elastic-beanstalk-023
-    q: What format, naming, and ordering rules apply to Elastic Beanstalk .ebextensions configuration files?
-    a: Use YAML or JSON files ending in .config, preferably in a root .ebextensions directory. Files execute alphabetically. Use each top-level key once.
-    facts:
-      - file-format
-      - file-location
-      - file-order
-      - unique-keys
   - id: elastic-beanstalk-024
     q: How do commands and container_commands differ in Elastic Beanstalk configuration files?
     a: commands run before source extraction and application setup. container_commands run in the extracted staging directory before final deployment; leader_only limits a command to one instance during creation or deployment.

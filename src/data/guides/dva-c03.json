@@ -75,8 +75,7 @@
               "text": "Develop code that interacts with AWS services by using APIs and AWS SDKs.",
               "sections": [
                 "sdks/basics",
-                "sdks/credential-providers-pagination-and-retries",
-                "s3/design-details-4"
+                "sdks/credential-providers-pagination-and-retries"
               ]
             },
             {
@@ -293,7 +292,8 @@
                 "sdks/credential-providers-pagination-and-retries",
                 "cloudshell/basics",
                 "cli/basics",
-                "cli/pagination-and-error-handling"
+                "cli/pagination-and-error-handling",
+                "cli/design-details"
               ]
             },
             {
@@ -531,8 +531,7 @@
                 "api-gateway/deployments-and-stages",
                 "appconfig/deployment-strategies-and-alarm-rollback",
                 "secrets-manager/managed-and-lambda-rotation",
-                "ec2/hibernation-user-data-and-instance-connect",
-                "elastic-beanstalk/configuration-files-and-hooks"
+                "ec2/hibernation-user-data-and-instance-connect"
               ]
             },
             {
@@ -873,6 +872,7 @@
               "sections": [
                 "lambda/memory-timeout-and-snapstart",
                 "ec2/instance-types",
+                "ec2/design-details-5",
                 "ec2/purchasing-options"
               ]
             },
