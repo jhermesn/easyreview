@@ -176,7 +176,7 @@ A CloudFormation change set is a preview of a proposed stack operation. It separ
 ### How it works
 
 1. Submit a template or parameter changes to create a change set. Creation checks common errors such as invalid properties, name conflicts, and quota constraints.
-2. Review proposed resource changes and replacement risk.
+2. Review resource changes, `Scope`, and replacement risk. For nested stacks, set `IncludeNestedStacks` to `true` and inspect the whole hierarchy.
 3. Execute the selected change set from the root. CloudFormation applies changes in dependency order and removes the stack's other change sets.
 4. On replacement, CloudFormation usually creates a new resource, redirects dependents, and removes the old physical resource. A physical ID identifies the actual provisioned resource.
 
@@ -186,14 +186,19 @@ A CloudFormation change set is a preview of a proposed stack operation. It separ
 | Some interruption | Update can disrupt resource operation |
 | Replacement | Create a resource with a new physical ID |
 
+The direct-update console workflow shows a change set preview. A stack policy's `Principal` is `*`.
+
 ### Exam cues
 
-- If change-set creation checks pass but the operation meets a runtime problem, think execution can still fail, because the checks do not guarantee success.
-- If a stack has several change sets and one is executed, think the other previews are removed, because execution clears the stack's other change sets.
+- If the question says roll out an Auto Scaling group in batches, think AutoScalingRollingUpdate, because it can maintain capacity and wait for readiness signals.
+- If the question says a database might be replaced, think `Replacement` and `RequiresRecreation`, because the preview exposes resource and property replacement requirements.
+- If the question says all child-stack changes need review, think `IncludeNestedStacks`, because it previews the hierarchy before root execution.
+- If the question says an RDS DB instance needs a major upgrade, think `EngineVersion` plus `AllowMajorVersionUpgrade: true`, because one selects the version and the other permits that major change.
 
 ### Remember
 
 - `Replacement`: `True`, `False`, or `Conditional`.
+- `RequiresRecreation`: `Never`, `Conditionally`, or `Always`.
 - A `CREATE` change set leaves the stack in `REVIEW_IN_PROGRESS` with no provisioned resources until execution.
 
 > **Trap:** Passing change set creation checks does not guarantee successful execution. Runtime conditions can still fail.

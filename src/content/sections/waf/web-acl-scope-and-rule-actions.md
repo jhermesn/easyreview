@@ -182,9 +182,10 @@ AWS WAF filters web requests using a web access control list (web ACL), also cal
 ### How it works
 
 1. Associate the web ACL with a supported resource. Each resource can have one web ACL; one ACL can protect multiple compatible resources.
-2. WAF evaluates rules in ascending numeric priority. A terminating action ends evaluation immediately.
-3. If no rule terminates evaluation, WAF applies the configured default action. A matching rule can add labels for later rules in the same evaluation; use a non-terminating action such as Count when later rules need those labels.
-4. Test in staging and use Count with production traffic before enforcement.
+2. Match the scope: create CloudFront WAF resources in `us-east-1`, shown as Global (CloudFront). Regional resources need WAF resources in their own Region. Amplify also requires the Global CloudFront Region.
+3. WAF evaluates rules in ascending numeric priority. A terminating action ends evaluation immediately.
+4. If no rule terminates evaluation, WAF applies the configured default action. A matching rule can add labels for later rules in the same evaluation; use a non-terminating action such as Count when later rules need those labels.
+5. Test in staging and use Count with production traffic before enforcement. Enable logs in CloudWatch Logs, S3 or Data Firehose to inspect requests. WAF also publishes request metrics to CloudWatch under `AWS/WAFV2`.
 
 | Action | Effect on evaluation |
 |---|---|
@@ -193,16 +194,23 @@ AWS WAF filters web requests using a web access control list (web ACL), also cal
 | Count | Record the match and continue |
 | CAPTCHA or Challenge | Continue with a valid verification token; otherwise stop and ask the client to solve a puzzle or background challenge |
 
-A token records client verification.
+A token records client verification. A Regional ACL can protect an ALB, Elastic Load Balancing for Envoy proxy, API Gateway REST API, AppSync GraphQL API, Cognito user pool, App Runner service, Bedrock AgentCore Gateway or Verified Access instance. CloudFront uses a global ACL. NLBs and EC2 instances are not direct WAF attachment targets.
 
 String match statements compare an entire request component, its beginning or ending, a contained string, or a contained word. For request bodies, ALB and AppSync inspection covers the first 8 KB. CloudFront, API Gateway, Cognito, App Runner, Verified Access and Bedrock AgentCore Gateway default to 16 KB and allow a higher configured limit.
 
 Labels remain within web ACL evaluation and do not persist after it ends.
 
+For an ALB origin behind CloudFront, an origin is the backend serving CloudFront's requests. CloudFront can add a secret header that the ALB's WAF rule requires. Rotate the CloudFront header and the ALB rule together so direct requests without the secret remain blocked.
+
 ### Exam cues
 
 - If the question says Count metrics miss requests accepted by an earlier Allow rule, think priority order, because Allow ends evaluation before Count can run.
+- If the question says protect CloudFront with a Regional ACL, think a global ACL created in `us-east-1`, because a Regional ACL has the wrong scope.
+- If the question says audit matching web requests centrally, think WAF logging, because logs can go to CloudWatch Logs, S3 or Firehose.
+- If the question says monitor allowed or blocked WAF request counts, think CloudWatch metrics (`AWS/WAFV2`), because WAF publishes request metrics to CloudWatch rather than CloudTrail.
+- If the question says rotate an origin validation secret, think both CloudFront and the ALB WAF rule, because the sent and accepted values must stay aligned.
 - If the question says reuse an earlier rule's classification, think labels and a later label match rule, because labels become available after the first rule evaluates.
+- If the question says block countries or SQL injection, think AWS WAF, because it has geo match and SQL injection rule statements.
 - If the question says allow only a few sources, think default action Block with an allow rule, because the default action covers requests no rule terminated.
 
 ### Remember
@@ -213,6 +221,8 @@ Labels remain within web ACL evaluation and do not persist after it ends.
 - CAPTCHA and Challenge depend on token validity.
 - Body inspection: 8 KB for ALB and AppSync; 16 KB by default for the listed configurable services.
 - Labels last only for the current web ACL evaluation.
+- WAF logs can go to CloudWatch Logs, S3 or Data Firehose; delivery is best effort and may drop records under throttling.
+- WAF publishes request metrics to CloudWatch (`AWS/WAFV2`), not CloudTrail.
 - Examples of inspectable parts: method, headers, cookies, URI path, query string, body. AND, OR and NOT combine statements.
 
 > **Trap:** Count does not guarantee that a request reaches the application. A later rule or the default action can still block it.

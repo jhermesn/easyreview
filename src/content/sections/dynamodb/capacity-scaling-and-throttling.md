@@ -205,18 +205,11 @@
     },
     {
       "id": "dynamodb-079",
-      "q": "An application must set DynamoDB read and write capacity, then adjust it automatically as demand changes. Which capacity mode fits?",
-      "a": "Use provisioned capacity with Application Auto Scaling. It adjusts table and index capacity within configured minimum and maximum bounds.",
+      "q": "How do you turn on auto scaling for an existing provisioned-capacity DynamoDB table from the AWS CLI?",
+      "a": "After creating the table, register a scalable target and create an Application Auto Scaling policy.",
       "facts": [
-        "provisioned"
+        "cli-scaling"
       ]
-    }
-  ],
-  "revised": [
-    {
-      "date": "2026-12-16",
-      "note": "The CLI setup card now tests provisioned capacity and automatic scaling.",
-      "cards": ["dynamodb-079"]
     }
   ],
   "diagrams": [

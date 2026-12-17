@@ -77,7 +77,7 @@ AWS AppConfig validation checks application settings before they reach running a
 2. Create a configuration profile with the data's URI, its storage address. Feature flags use `hosted`. For existing external data, point the profile to its store.
 3. Give AppConfig an IAM retrieval role, a permission identity that can read that source. The hosted store and CodePipeline do not require this role.
 4. Attach optional validators. `JSON_SCHEMA` checks allowed properties; `LAMBDA` runs custom logic. AppConfig already applies a schema to feature flags.
-5. Start a deployment. AppConfig runs the configured checks and stops on validation errors before changing targets, the applications receiving configuration.
+5. Start a deployment. AppConfig runs the configured checks and stops on validation errors before changing targets, the applications receiving configuration. `ValidateConfigurationActivity` also invokes a configured validation Lambda.
 
 | Freeform source | Profile setup |
 |---|---|
@@ -86,7 +86,7 @@ AWS AppConfig validation checks application settings before they reach running a
 | CodePipeline | Use the pipeline as the source; no retrieval role required. |
 | Secrets Manager | Create the secret first; supply a retrieval role. |
 | Systems Manager Parameter Store | Create the parameter first; supply a retrieval role. |
-| Systems Manager document store | Supply a retrieval role. |
+| Systems Manager document store | Supply a retrieval role; the configuration requires an associated JSON Schema. |
 
 ### Exam cues
 
@@ -97,7 +97,10 @@ AWS AppConfig validation checks application settings before they reach running a
 ### Remember
 
 - Profiles allow **zero to two** validators.
+- Inline schemas support **JSON Schema 4.X**. Use Lambda for another version.
+- A validation Lambda has **15 seconds including startup** and must permit `appconfig.amazonaws.com` to invoke it.
 - Reject invalid data by throwing an exception in the validation Lambda.
+- SSM document configurations require a schema; Parameter Store validation is optional.
 
 > **Trap:** A syntactically valid configuration can still contain values that violate application rules. Use a Lambda check for those rules.
 

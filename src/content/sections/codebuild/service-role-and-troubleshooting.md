@@ -60,13 +60,13 @@ cards:
       - endpoint-policy
     trap: true
   - id: codebuild-046
-    q: "A CodeBuild project must download artifacts from S3 and write build logs. Which identity should receive those permissions?"
-    a: "Grant the CodeBuild service role only the required access, such as reading the S3 artifacts and writing the build logs."
-    facts: [role, s3-read, logs-role]
-revised:
-  - date: 2026-12-16
-    note: "The pipeline role-override card now tests service-role access to artifacts and build logs."
-    cards: [codebuild-046]
+    q: A shared CodeBuild project needs a separate least-privilege role for each CodePipeline pipeline.
+      How can the pipeline use an override role?
+    a: Set `ServiceRoleArnOverride` on the CodeBuild action. The role must be in the project account
+      and trust CodeBuild; both the pipeline editor and pipeline service role need `iam:PassRole`.
+    facts:
+      - pipeline-role-override
+      - pipeline-pass-role
 ---
 The CodeBuild service role is the permission identity used for operations CodeBuild performs on your behalf. Troubleshooting starts by finding the failed phase, then checking its permissions and network access.
 

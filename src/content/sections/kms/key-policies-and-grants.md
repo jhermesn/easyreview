@@ -145,9 +145,11 @@ cards:
       - creator-no-auto-access
       - createkey-initial-policy
   - id: kms-059
-    q: "A team must grant an application permission to use a KMS key. Which policy is attached to the key and controls who may manage or use it?"
-    a: "The key policy. Every KMS key has one, and it controls who can manage or use that key."
-    facts: [one-policy, policy-access]
+    q: "A KMS key policy restricts all key actions with aws:SourceVpce to an application VPC endpoint, and encrypted EBS or RDS operations start failing. Why?"
+    a: "Calls that an integrated service such as EBS makes to KMS for you can fail a VPC or VPC endpoint condition, even when the original request came through that endpoint.\nWrite the condition so it doesn't apply to those service calls, or use a separate key for service-integrated encryption."
+    trap: true
+    facts:
+      - source-vpce
   - id: kms-079
     q: "An AWS KMS key policy statement names all identities as Principal but must apply only to callers from one AWS account. Which condition narrows it?"
     a: "`kms:CallerAccount`, matched to the required account ID. It scopes the statement to that account's identities."
@@ -165,9 +167,6 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [kms-077]
-  - date: 2026-12-16
-    note: "The VPC endpoint policy card now tests the role of a KMS key policy."
-    cards: [kms-059]
 ---
 AWS KMS authorizes key management and cryptographic operations, such as encryption and decryption, through key policies, IAM policies, and grants. A key policy is the permission document attached to one key. A principal is the identity making the request, such as a user, role, or AWS service.
 

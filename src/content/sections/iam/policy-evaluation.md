@@ -242,10 +242,12 @@ For resource matching, use the service's ARN format:
 - If the question says multiple IAM condition operators, think logical AND. DateGreaterThan and DateLessThan exclude their exact boundaries; aws:SourceVpc applies to requests through a VPC endpoint.
 - If the question says temporary inline policy access, think a date condition or removing the policy, because inline policies do not expire on their own. Get and List action patterns do not grant S3 delete or policy changes.
 - If the question says an IAM action cannot be scoped to a resource ARN, think Resource wildcard, because the action applies to all resources in the service.
+- If the question says identify an IAM policy statement, think Sid, because it labels the statement rather than the resource.
 - If the question says several identities need the same policy, think customer managed policy, because it is reusable and an edit applies to every attached identity. Inline policies belong to one identity and are deleted with it.
 - If the question says `s3:GetObject` is allowed but objects remain inaccessible, think resource ARN matching, because a bucket ARN differs from an object ARN. `s3:ListBucket` targets the bucket; object actions target object paths.
 - If the question says a user can list Amazon S3 buckets but cannot browse their contents, think `s3:ListBucket` on the bucket ARN, because `s3:ListAllMyBuckets` only enumerates the requester's buckets.
 - If the question says restrict endpoint Regions, think an explicit deny using `aws:RequestedRegion`, because it can restrict endpoint Regions.
+- If the question says developers may launch only approved machine images (AMIs), think image ARN restrictions on `ec2:RunInstances`, because that action supports image resource permissions and conditions such as `ec2:Owner`.
 - If the question says a conditional Allow was added to restrict an existing broad Allow, think explicit Deny, because a separate Allow does not narrow another Allow.
 
 ### Remember

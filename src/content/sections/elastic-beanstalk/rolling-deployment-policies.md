@@ -139,7 +139,7 @@ Elastic Beanstalk rolling application deployments update code in batches to limi
 | Traffic splitting | Launch a new fleet and evaluate a share of traffic | Original fleet remains available |
 | Blue/green | Deploy to a separate environment | Old environment remains available |
 
-Time-based configuration updates use `PauseTime`; health-based updates use `Timeout`, which defaults to 30 minutes.
+Configuration updates use `MaxBatchSize` for replacement batch size and `MinInstancesInService` for minimum serving capacity. `RollingUpdateType` selects `Health`, `Time`, or `Immutable`. Time-based updates use `PauseTime`; health-based updates use `Timeout`. A failed rolling configuration update attempts another rolling update to restore the previous configuration. If that rollback fails, fix the underlying problem and update again.
 
 ### Exam cues
 
@@ -150,6 +150,7 @@ Time-based configuration updates use `PauseTime`; health-based updates use `Time
 ### Remember
 
 - Application settings: `DeploymentPolicy`, `BatchSize`, `BatchSizeType`.
+- Replacement settings: `MaxBatchSize`, `MinInstancesInService`, `RollingUpdateType`.
 - Health-based configuration update timeout defaults to 30 minutes.
 
 > **Trap:** An instance type change is not just a rolling code deployment. It replaces instances and uses the configuration update policy.

@@ -203,7 +203,7 @@ IAM identities determine who makes a request. A role supplies permissions throug
 ### How it works
 
 1. Set the role trust policy to identify who can assume it. Attach a permissions policy for the actions and resources the application needs. Applicable policies are evaluated on requests, so permission edits can affect sessions that are already active.
-2. Put the role in an instance profile and attach the profile to EC2.
+2. Put the role in an instance profile and attach the profile to EC2. The console creates the profile for an EC2 role; CLI and API workflows create it separately.
 3. The application retrieves temporary credentials from instance metadata, information available to software on the instance. An AWS software development kit (SDK) instance profile credential provider can refresh them as EC2 rotates them. The AWS CLI can also retrieve the attached role's temporary credentials from metadata.
 4. For human access, IAM groups distribute policies to their user members. Multi-factor authentication (MFA) adds an independent factor: a password is something known, a security key is something held, and a biometric is something inherent to the person.
 5. If an application still uses a user access key, create its replacement while the old key is active. Update every consumer, inspect usage, deactivate the old key, test, then delete it after confirming the transition.
@@ -215,6 +215,7 @@ IAM identities determine who makes a request. A role supplies permissions throug
 - If the question says EC2 needs AWS access without embedded keys, think role plus instance profile, because the application can retrieve refreshed temporary credentials.
 - If the question says role assumption succeeds but a read fails, think role permissions policy, because trust only authorizes assumption.
 - If the question says AWS CLI on EC2 ignores the attached instance role, think shared credentials or environment variables, because CLI credential precedence checks them before instance metadata.
+- If the question says removing a role from an instance profile left old permissions active, think the one-hour propagation delay, because replacing the instance profile takes effect faster.
 
 ### Remember
 

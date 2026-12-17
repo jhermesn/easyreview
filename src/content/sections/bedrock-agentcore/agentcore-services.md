@@ -97,16 +97,9 @@ cards:
     a: "Turn on user confirmation for the action, so the application user must confirm before the agent invokes the action group function."
     facts: [action-fulfillment]
   - id: bedrock-agentcore-012
-    q: "Does Amazon Bedrock AgentCore require a specific agent framework or foundation model?"
-    a: "No. It works with different frameworks and foundation models, including models hosted outside Amazon Bedrock."
-    facts: [what, frameworks]
-revised:
-  - date: 2026-12-17
-    note: "Reworded a flashcard to cover AgentCore's framework and model flexibility."
-    cards: [bedrock-agentcore-012]
-  - date: 2026-12-16
-    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
-    cards: [bedrock-agentcore-012]
+    q: "A bank must keep measuring the response quality of its deployed AgentCore agent on real customer traffic. Which AgentCore Evaluations type fits?"
+    a: "Online evaluation, which samples live production sessions and scores them continuously. On-demand evaluation targets chosen traces, and batch evaluation runs one-off jobs over many sessions."
+    facts: [evaluation-types]
 ---
 AgentCore is a set of building blocks for running agents in production: where they run, what they remember, which tools they reach, whose identity they use, what they're allowed to do and how well they perform. Use the pieces together or one at a time, with any framework or model.
 

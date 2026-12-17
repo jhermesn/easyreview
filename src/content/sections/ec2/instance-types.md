@@ -133,9 +133,9 @@ cards:
     a: Amazon EC2, which provides virtual servers (instances) that you configure and manage.
     facts: [ec2-purpose]
   - id: ec2-084
-    q: "What does an Amazon EC2 instance type describe?"
-    a: "It identifies the instance's hardware capabilities, grouped by compute, memory and storage needs."
-    facts: [instance-type]
+    q: "A team needs cloud machines to build and sign its iOS app. Which EC2 option fits?"
+    a: "EC2 Mac instances, which run macOS on Apple hardware. They run on Dedicated Hosts, billed per host with a 24-hour minimum."
+    facts: [mac-instances]
   - id: ec2-001
     q: What happens to EC2 instance store data when its instance stops, hibernates or terminates?
     a: It is erased. Use instance store for temporary data, and copy anything that must survive to persistent storage.
@@ -157,9 +157,9 @@ cards:
     a: Resource tags.
     facts: [environment-tags]
   - id: ec2-131
-    q: "A company runs an EC2 web server with similar needs for compute, memory and networking. Which instance category is a general fit?"
-    a: "General purpose instances balance compute, memory and networking for workloads such as web servers."
-    facts: [general]
+    q: Which client protocol can connect to a Windows EC2 instance's desktop?
+    a: Remote Desktop Protocol (RDP).
+    facts: [windows-rdp]
   - id: ec2-137
     q: How can a team launch an EC2 instance with the same AMI configuration in another Region?
     a: Copy the AMI to the destination Region and launch an instance from the copy.
@@ -176,12 +176,6 @@ revised:
   - date: 2026-12-14
     note: "Clarified choosing an instance family from application resource needs."
     cards: []
-  - date: 2026-12-17
-    note: "Reworded flashcards to cover instance types and family selection at foundational depth."
-    cards: [ec2-084, ec2-131]
-  - date: 2026-12-16
-    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
-    cards: [ec2-084, ec2-131]
 ---
 An EC2 instance type sets the CPU, memory, storage and networking of a virtual server. Types are grouped into categories by what they're good at, so the first choice is the category that matches the workload.
 

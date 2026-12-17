@@ -52,13 +52,14 @@ cards:
       - reviewer-analysis
       - reviewer-issue-types
   - id: codeguru-003
-    q: "A team uses CodeGuru Reviewer to check proposed code changes before merge. Where can it show incremental recommendations?"
-    a: "CodeGuru Reviewer can show incremental review recommendations in repository pull requests."
-    facts: [reviewer-analysis, reviewer-pull-requests]
+    q: A team with an existing CodeGuru Reviewer association needs to find hardcoded secrets. What integration helps?
+    a: Reviewer integrates with AWS Secrets Manager to find unprotected secrets, which can then be moved to Secrets Manager.
+    facts: [secrets, reviewer-availability]
   - id: codeguru-004
-    q: "A live application has slow requests and expensive code paths. Which CodeGuru service can reveal runtime performance bottlenecks?"
-    a: "Use Amazon CodeGuru Profiler to collect runtime performance data and identify CPU bottlenecks or expensive code."
-    facts: [profiler-runtime]
+    q: "An operations team plans to use CodeGuru Profiler heap summaries for both JVM and Python applications. What limitation must its monitoring plan account for?"
+    a: "Heap summary visualization is available only for JVM applications; Python applications need another way to inspect heap usage."
+    facts:
+      - profiler-languages
   - id: codeguru-005
     q: "Which service can scan GitHub or GitLab repositories for vulnerabilities and unintended network exposure?"
     a: "Amazon Inspector can scan discovered repositories for both."
@@ -68,10 +69,6 @@ cards:
     q: A team needs a new code review tool after CodeGuru Reviewer stopped accepting repository associations. What AWS option provides code review?
     a: Amazon Q Developer offers code review, including security and secrets detection.
     facts: [reviewer-availability, alternatives]
-revised:
-  - date: 2026-12-16
-    note: "The Reviewer integration and heap-summary cards now cover pull-request recommendations and runtime performance profiling."
-    cards: [codeguru-003, codeguru-004]
 ---
 Amazon CodeGuru offers tools for finding code defects and understanding application performance. Reviewer examines code; Profiler examines a running application.
 

@@ -121,9 +121,9 @@ cards:
     a: "Turn on higher throughput for Parameter Store (extra charge), or cache the values in the application."
     facts: [higher-throughput]
   - id: systems-manager-117
-    q: "An application stores a sensitive configuration value in AWS Systems Manager Parameter Store. Which parameter type encrypts its value?"
-    a: "Use a `SecureString` parameter."
-    facts: [parameter-types]
+    q: "Applications in private subnets with no NAT gateway must read AWS Systems Manager Parameter Store values. What should the VPC add?"
+    a: "An interface VPC endpoint for Systems Manager (AWS PrivateLink)."
+    facts: [ssm-vpc-endpoints]
   - id: systems-manager-119
     q: "An application must load every AWS Systems Manager Parameter Store value for /prod/payments/ at startup. Which naming and API fit?"
     a: "Hierarchical names such as /prod/payments/db-url, read with GetParametersByPath (recursively if needed)."
@@ -136,9 +136,6 @@ revised:
   - date: 2026-11-23
     note: The hierarchy card now tests the maximum number of levels in a parameter name.
     cards: []
-  - date: 2026-12-16
-    note: "The private endpoint card now tests encrypted configuration values with SecureString."
-    cards: [systems-manager-117]
 ---
 Parameter Store keeps application configuration as named values. The tier determines storage limits and policy support; the parameter type determines how the value is represented.
 

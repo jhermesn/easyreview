@@ -54,9 +54,9 @@ cards:
     a: The prompt attack filter, which covers prompt injection, jailbreaks and prompt leakage.
     facts: [prompt-attacks]
   - id: bedrock-031
-    q: "A team wants to check whether a model's answer is supported by retrieved documents. Which Amazon Bedrock Guardrails check can help?"
-    a: "Contextual grounding checks flag responses that are not grounded in the reference source or relevant to the user's query."
-    facts: [grounding]
+    q: An HR assistant's answers must follow the company's written leave policy exactly. Which Amazon Bedrock Guardrails feature checks answers against those rules?
+    a: Automated Reasoning checks, which validate responses against logical rules built from the policy.
+    facts: [automated-reasoning]
   - id: bedrock-032
     q: A company must stop its app from mentioning competitor brand names. Which Amazon Bedrock Guardrails filter is simplest?
     a: A word filter with the competitor names.
@@ -71,20 +71,13 @@ cards:
     a: Content filters.
     facts: [content-filters]
   - id: bedrock-053
-    q: "A chatbot needs safeguards for user prompts and model responses, even if its foundation model changes. What can it use?"
-    a: "Amazon Bedrock Guardrails applies safeguards across foundation models to filter undesirable content and protect sensitive information."
-    facts: [what]
+    q: "A guardrail with a prompt attack filter keeps flagging the developer own system prompt. How should the app limit evaluation to user input?"
+    a: "Wrap the user-supplied content in guardrail input tags (or use guardrailConfiguration blocks with Converse), so only that content is evaluated."
+    facts: [input-tags]
   - id: bedrock-061
     q: "How can Amazon Bedrock Guardrails help protect sensitive information in AI responses?"
     a: "Its sensitive information filters can block or mask personally identifiable information."
     facts: [sensitive]
-revised:
-  - date: 2026-12-17
-    note: "Reworded flashcards to cover grounding checks and the core purpose of Guardrails."
-    cards: [bedrock-031, bedrock-053]
-  - date: 2026-12-16
-    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
-    cards: [bedrock-031, bedrock-053]
 ---
 Amazon Bedrock Guardrails screens what goes into and comes out of a model, with the same policies whatever model you use. Each policy targets a different risk: harmful content, off-limits topics, banned words, PII, ungrounded answers and attacks on the prompt.
 

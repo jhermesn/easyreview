@@ -99,7 +99,9 @@ CloudWatch alarm actions turn a detected condition into a notification or respon
 
 ### Remember
 
+- Successful EC2 recovery retains the instance ID and public, private, and Elastic IP addresses.
 - Composite rules use AND, OR, NOT and state tests ALARM, OK, INSUFFICIENT_DATA.
+- Reboot suits an instance status failure; recovery suits a system status failure.
 - Cross-account composite alarm creation is unsupported.
 
 > **Trap:** A composite alarm that invokes Lambda does not gain a native EC2 recovery action. Put the native recovery action on the metric alarm.

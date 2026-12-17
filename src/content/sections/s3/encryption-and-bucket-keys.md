@@ -202,9 +202,9 @@ cards:
     a: "A bucket policy can require an explicit SSE-S3 header and deny requests that omit it."
     facts: [explicit-sse-s3-policy]
   - id: s3-229
-    q: "A new object is uploaded to Amazon S3 without an encryption option. Is it encrypted at rest, and which method is the default?"
-    a: "Yes. New uploads receive server-side encryption, and SSE-S3 is the default when no other option is selected."
-    facts: [sse-base, sse-base-default]
+    q: "How often does AWS KMS rotate AWS managed key material used with Amazon S3?"
+    a: "Every year. S3 describes its SSE-S3 root key rotation as regular."
+    facts: [aws-managed-key-rotation, sse-s3-unique-key]
   - id: s3-259
     q: "A new Amazon S3 general purpose bucket rejects SSE-C uploads even though the client supplies its key. Which default should the architect check?"
     a: "The bucket's SSE-C block. Since April 2026, new buckets block SSE-C by default outside Middle East (Bahrain) and Middle East (UAE); explicitly enable it when required."
@@ -217,10 +217,6 @@ cards:
     q: "S3 uploads must use one approved KMS key, including uploads that inherit bucket encryption settings. Which settings should the operator align?"
     a: "Configure the approved key as the bucket default and require that key in the bucket policy. Request encryption settings can override the default, so the default alone does not enforce the key."
     facts: ["specific-key-policy", "kms-default-override"]
-revised:
-  - date: 2026-12-16
-    note: "The key rotation card now tests S3's default server-side encryption behavior."
-    cards: [s3-229]
 ---
 S3 server-side encryption protects object data at rest, meaning while stored on disk. S3 encrypts data during storage and decrypts it for authorized reads; the encryption option determines who controls the keys.
 

@@ -72,9 +72,9 @@ cards:
     facts:
       - ecs-injection
   - id: secrets-manager-038
-    q: "An operator needs to investigate which identity retrieved a Secrets Manager secret. Where is the retrieval activity recorded?"
-    a: "CloudTrail records a log entry when a Secrets Manager secret is retrieved."
-    facts: [audit]
+    q: "A VPC-connected AWS Lambda function must retrieve an AWS Secrets Manager value over a private connection while keeping the standard Regional service name. What should the team configure?"
+    a: "A Secrets Manager interface VPC endpoint with private DNS enabled. The standard Regional name then reaches the service through the private endpoint."
+    facts: [private-endpoint]
   - id: secrets-manager-039
     q: "Where does AWS recommend storing database credentials used by an AWS Lambda function?"
     a: "Use AWS Secrets Manager rather than storing the credentials in Lambda environment variables."
@@ -87,10 +87,6 @@ cards:
     q: "An operator deleted an AWS Secrets Manager secret yesterday, and an application now fails without it. Can the secret be recovered?"
     a: "Yes, while its recovery window lasts (at least seven days): restore the secret before the deletion date."
     facts: [deletion-recovery-window]
-revised:
-  - date: 2026-12-16
-    note: "The private endpoint card now tests how secret retrieval is audited."
-    cards: [secrets-manager-038]
 ---
 Secrets Manager stores encrypted credentials separately from application code. A secret has metadata and versions of its value; applications retrieve the required version at runtime, meaning while the application is running.
 

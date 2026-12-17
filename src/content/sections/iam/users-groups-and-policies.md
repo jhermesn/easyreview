@@ -54,18 +54,12 @@ cards:
     a: "`s3:GetObject` names a service and an operation. `s3:*` matches the actions in that service namespace."
     facts: [action-element]
   - id: iam-106
-    q: "In IAM, what is a user group and how do its policies affect members?"
-    a: "A user group collects IAM users. Policies attached to the group grant permissions to every user in it."
-    facts: [group]
+    q: "How can an administrator make an IAM user sign-in URL easier to remember?"
+    a: "Create an account alias to replace the numeric account ID in the sign-in URL."
+    facts: [account-alias]
 revised:
   - date: 2026-11-23
     note: Two cards now cover the account alias and server certificate storage.
-    cards: [iam-106]
-  - date: 2026-12-17
-    note: "Reworded a flashcard to cover IAM user groups and their policies."
-    cards: [iam-106]
-  - date: 2026-12-16
-    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [iam-106]
 ---
 IAM controls who can do what in an AWS account. Users are identities for people, groups collect users, and policies hold the permissions. The principle of least privilege decides how much those policies allow.

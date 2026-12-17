@@ -137,17 +137,22 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 1. Grant the server permission to publish telemetry, meaning operational measurements and events.
 2. Install the agent and configure which guest metrics and file paths to collect. On Linux, it can collect per-core CPU and device disk I/O measurements. Use procstat for measurements from selected processes on Linux or supported Windows servers.
 3. Give each log file collection entry its destination group and stream. An entry's retention setting applies to the entire destination log group. Start the agent to send the data.
-4. For application metrics carried in logs, emit embedded metric format (EMF), structured log data containing metric definitions. CloudWatch extracts those metrics asynchronously without a separate PutMetricData call. Applications can also publish custom measurements directly through PutMetricData.
-5. If data is missing, compare the configured Region and log group with the console view, then check publishing permissions and endpoint access.
+4. Use Systems Manager for fleet management and Parameter Store to hold the configuration.
+5. For application metrics carried in logs, emit embedded metric format (EMF), structured log data containing metric definitions. CloudWatch extracts those metrics asynchronously without a separate PutMetricData call. Applications can also publish custom measurements directly through PutMetricData.
+6. If data is missing, compare the configured Region and log group with the console view, then check publishing permissions and endpoint access.
 
 ### Exam cues
 
 - If the question says launch instances with the CloudWatch agent already installed, think a custom AMI containing the agent, because each new instance starts with that software.
 - If the question says monitor one application process, think procstat, because it collects process measurements using a PID file, process name, or command line to select the workload.
 - If the question says the agent runs but logs are missing, think destination settings as well as permissions and connectivity, because the configured Region or log group may differ from the console view.
-- If the question says the CloudWatch agent cannot send data, think endpoint connectivity as well as IAM permissions, because publishing needs HTTPS access to the required endpoints.
+- If the question says the CloudWatch agent cannot send data, think endpoint connectivity as well as IAM permissions, because publishing needs HTTPS access through a route such as an internet gateway, NAT gateway, interface VPC endpoint, or proxy.
+- If the question says scale an Auto Scaling group on memory, think CloudWatch agent aggregation by AutoScalingGroupName, because the group needs a shared memory metric.
+- If the question says IMDSv2 and log collection, think the unified CloudWatch agent, because the deprecated Logs agent does not support IMDSv2.
+- If the question says instance store disk reads are missing, think the instance storage configuration, because the metric can be absent or zero without instance store volumes.
 - If the question says EC2 memory and disk space are missing, think CloudWatch agent, because it collects guest measurements.
 - If the question says Lambda should emit metrics without PutMetricData, think EMF, because extraction happens from log events.
+- If the question says configure many agents consistently, think Systems Manager and Parameter Store, because they manage installation and shared configuration.
 
 ### Remember
 

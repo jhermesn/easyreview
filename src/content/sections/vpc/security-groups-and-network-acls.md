@@ -126,24 +126,39 @@ Security groups and network ACLs build on the VPC security basics with rule eval
 
 ### How it works
 
-1. Some paths (such as NAT gateways, NLBs, PrivateLink interface endpoints, and Network Firewall endpoints) are automatically tracked regardless of security group rules.
-2. Allow the client's ephemeral ports in ACL return-path rules. The client selects these temporary ports when it opens a connection.
+1. An ACL evaluates rule numbers from lowest to highest and stops at the first match. Every subnet associates with one ACL at a time, and an ACL change affects every subnet associated with it, including subnets sharing the default ACL.
+2. Security group permissions combine across attached groups. A stateless subnet ACL deny in either direction immediately interrupts existing connections, even when a stateful security group still tracks them. Some paths (such as NAT gateways, NLBs, PrivateLink interface endpoints, and Network Firewall endpoints) are automatically tracked regardless of security group rules.
+3. Allow the client's ephemeral ports in ACL return-path rules. The client selects these temporary ports when it opens a connection.
 
 ACL rules match protocol, applicable ports and a source CIDR inbound or destination CIDR outbound. They do not accept security group IDs.
 
 A group reference permits matching traffic involving interfaces in the referenced group, including its own group. It does not copy that group's rules. For example, a database can allow its application tier by referring to the application's group.
 
+Before retiring an environment, preserve the replacement application's access and remove references to the retiring environment's group. Beanstalk can fail to delete an environment-managed security group while another group depends on it; a separately managed group avoids that lifecycle dependency.
+
 For mixed client operating systems, the ACL return-port range can cover 1024 through 65535. Put any narrower deny rules before the broad allow.
+
+Use AWS-managed prefix lists for changing AWS service ranges, such as S3 or CloudFront origin-facing addresses. Use customer-managed prefix lists for your own approved CIDRs; shared lists let other accounts reference the same ranges and referencing resources use the latest version.
+
+A VPC owner can also share its eligible security groups through AWS RAM with accounts in the same Organization and Region. Default groups and groups in a default VPC are excluded.
 
 ### Exam cues
 
 - If the question says an application initiates a database connection, think allow its outbound traffic, because security groups control new outbound connections.
+- If the question says block inbound internet traffic to a VPC that has an internet gateway, with the least effort, think VPC Block Public Access in ingress-only mode, because NAT gateways and egress-only internet gateways keep outbound access working.
+- If the question says allow RDP administration, think trusted administrator IP ranges, because broad inbound access exposes the service.
+- If the question says block an IP range for an entire subnet, think an early ACL deny rule, because security groups cannot express deny rules.
 - If the question says inbound access works but replies fail, think the ACL return path, because responses need their own allow rule and the correct client ports.
+- If the question says editing the default ACL broke another subnet, think shared ACL association, because an ACL affects every subnet associated with it.
 - If the question says allow only ALB traffic to reach EC2 instances, think referencing the ALB security group as the source in the instance security group.
+- If the question says immediately terminate an active tracked connection, think a subnet network ACL deny, because stateless ACLs interrupt existing connections in either direction.
 
 ### Remember
 
+- AWS maintains service prefix lists; customers maintain and can share their own CIDR lists.
+- Security group sharing requires the sharing account to own both the VPC and the group.
 - Between subnets, allow source outbound and destination inbound traffic, then both reverse directions for replies.
+- Numbered ACL rules: 1 to 32766. The asterisk rule denies unmatched traffic.
 - A new custom security group starts with no inbound rules and an allow-all outbound rule.
 
 > **Trap:** An inbound allow rule on a stateless ACL does not permit the response automatically. Choose return-path ports for the actual client, whose ephemeral range can vary.

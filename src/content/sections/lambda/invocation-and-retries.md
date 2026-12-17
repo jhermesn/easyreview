@@ -211,7 +211,8 @@ Lambda runs function code in response to invocations, meaning requests to execut
 3. Set `MaximumRetryAttempts` for function errors. An event can arrive twice even after success, so processing must be idempotent: repeating the same event must not create extra effects.
 4. An event source mapping, a Lambda resource that reads a queue or stream, follows its source-specific retry rules. For SQS, configure visibility timeout and the source queue's redrive policy, which moves repeatedly received messages to a failure queue.
 5. Set timeout, memory, and temporary storage for the work. More memory also provides more CPU capacity. Each environment has its own encrypted `/tmp` scratch directory.
-6. Reserved concurrency caps simultaneous function executions through a function URL; requests above the limit receive HTTP 429.
+6. For long-running workflows, a Lambda durable function uses checkpoints, saved progress for operations, and replay. Replay reuses completed checkpoint results; waits suspend execution without compute charges.
+7. A function URL exposes a public internet endpoint. It does not support PrivateLink. Reserved concurrency caps simultaneous function executions through the URL; excess requests receive HTTP 429.
 
 | Invocation path | Result delivery | Function-error retry owner |
 |---|---|---|
@@ -223,8 +224,10 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 
 ### Exam cues
 
+- If the question says a Lambda endpoint must be private, think a different invocation path, because function URLs require public internet access.
 - If the question says a synchronous Lambda call failed, think caller retry logic, because Lambda does not automatically retry that function error.
 - If the question says CPU-bound Lambda processing is slow, think increasing memory, because CPU capacity scales with memory.
+- If the question says a Lambda workflow must wait for a human decision for days and resume after interruption, think a durable function, because it checkpoints progress and supports long waits.
 
 ### Remember
 
@@ -233,7 +236,8 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 - Timeout: 3 seconds by default, normally 1 through 1,800 seconds (900 until November 2026). Lambda Managed Instances permit up to 5,400 seconds for asynchronous and event source mapping invocations except Amazon MQ and Amazon DocumentDB.
 - Memory: 128 MB by default, 128 through 10,240 MB in 1-MB steps. At 1,769 MB, CPU capacity equals one virtual CPU (vCPU).
 - Temporary storage: 512 through 10,240 MB in 1-MB steps, per environment.
-- In November 2026 the default running durable-execution quota rose from one million to five million per account, with twice that new quota in N. Virginia, Oregon, and Ireland.
+- Durable executions can last up to one year. In November 2026 the default running-execution quota rose from one million to five million per account, with twice that new quota in N. Virginia, Oregon, and Ireland.
 - Lambda pricing: requests plus duration (GB-seconds); free tier 1 million requests and 400,000 GB-seconds a month.
+- Lambda Managed Instances: EC2 capacity from a capacity provider, EC2 pricing options, several invocations per environment.
 
 > **Trap:** Disabling asynchronous function-error retries does not prevent duplicate events.

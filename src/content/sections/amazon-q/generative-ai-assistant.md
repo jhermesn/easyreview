@@ -45,22 +45,28 @@ revised:
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: []
 ---
-Amazon Q Developer is a generative AI conversational assistant for understanding, building, extending and operating AWS applications. It answers questions about architecture, resources, best practices and documentation.
+Amazon Q is AWS's family of generative AI assistants. Amazon Q Developer helps people build and run applications on AWS. Amazon Q Business answers employees' questions from company data. Both have changed recently, so exam questions may use older names.
 
 ### How it works
 
-1. Ask Amazon Q Developer about AWS architecture, resources, best practices or documentation.
-2. In an IDE, use it to chat about code, complete code inline, generate code, scan for security vulnerabilities, or upgrade, debug and optimize code.
-3. Use its chat in the AWS Management Console and Console Mobile Application under the name AWS assistant; in IDEs and on the command line, it keeps the Amazon Q Developer name.
+| Assistant | Helps with | Status (November 2026) |
+|---|---|---|
+| Amazon Q Developer | Understanding, building and operating AWS applications | Console chat renamed AWS assistant; IDE plugins end April 30, 2027 |
+| Amazon Q Business | Answers and tasks from enterprise data, with citations | Closed to new customers on July 31, 2026; AWS points to Amazon Quick Suite |
+
+1. Ask a question in plain language.
+2. The assistant answers from AWS knowledge and your resources (Q Developer) or from connected enterprise data (Q Business).
+3. Answers respect the user's permissions.
 
 ### Exam cues
 
-- If the question says generative AI assistant for understanding or operating AWS applications, think Amazon Q Developer, because it answers questions about AWS architecture and resources.
-- If the question says code chat, inline completion, code generation or code security scans in an IDE, think Amazon Q Developer, because those are IDE capabilities.
-- If the question says Amazon Q Developer chat in the AWS console, think AWS assistant, because that is its current console name.
+- If the question says AI assistant for AWS development or for questions about AWS resources, think Amazon Q Developer.
+- If the question says generative AI assistant over company documents, think Amazon Q Business.
+- If the question says employees need one AI workspace for company knowledge, research, dashboards and automations, think AWS Quick (Amazon Q Business closed to new customers).
 
 ### Remember
 
-- Amazon Q Developer IDE plugin support ends April 30, 2027.
+- Built on Amazon Bedrock.
+- Q Developer IDE plugins end April 30, 2027.
 
-> **Trap:** The console chat is called AWS assistant, but Amazon Q Developer keeps its name in IDEs and on the command line.
+> **Trap:** Amazon Q answers questions; it doesn't replace AWS Support cases or guarantee response times.

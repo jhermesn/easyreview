@@ -131,13 +131,18 @@ For IAM database authentication, grant the application role `rds-db:connect` on 
 - If the question says can Amazon RDS directly restore an unencrypted snapshot to an encrypted DB instance, think no. Make an encrypted snapshot copy first, then restore it, because rDS cannot restore an unencrypted backup or snapshot directly to an encrypted DB instance.
 
 - If the question says authorize an application role to connect as an RDS database user through IAM authentication, think `rds-db:connect` on that database-user ARN, because the grant identifies both the DB instance and the user.
+- If the question says reduce downtime for an RDS MySQL major upgrade, think an upgraded read replica and a controlled promotion, because writes must stop at cutover.
 - If the question says encrypt an existing unencrypted RDS database, think encrypted snapshot copy and restore.
 - If the question says share an encrypted snapshot across accounts, think a customer managed key.
+- If the question says share an automated RDS snapshot or restore a shared encrypted snapshot, think copy automated to manual first, then copy the shared snapshot in the receiving account with a destination KMS key before restoring.
 - If the question says encrypt connections to an RDS database, think SSL/TLS.
+- If the question says enforce TLS on Aurora MySQL or Aurora PostgreSQL, think `require_secure_transport` set to `ON` for Aurora MySQL and `rds.force_ssl` set to `1` for Aurora PostgreSQL in the DB cluster parameter group.
 
 ### Remember
 
 - Encryption at rest is set at creation; the KMS key can't change later.
 - Default-key snapshots can't be shared; encrypted snapshots can't be public.
+- Automated snapshots cannot be shared directly; copy to a manual snapshot first.
+- Aurora TLS enforcement uses the DB cluster parameter group: `require_secure_transport = ON` (Aurora MySQL), `rds.force_ssl = 1` (Aurora PostgreSQL).
 
 > **Trap:** Multi-AZ protects against OS patching and instance failure, not engine upgrades. An engine version upgrade still causes downtime.

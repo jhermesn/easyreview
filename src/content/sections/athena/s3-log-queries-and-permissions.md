@@ -6,9 +6,6 @@ revised:
   - date: 2026-12-03
     note: DuckDB preview workgroups use compute-based pricing and GetQueryResultStream, while engine version 3 retains scan or capacity pricing and GetQueryResultsStream.
     cards: [athena-002]
-  - date: 2026-12-16
-    note: "The QuickSight access card now tests querying AWS logs in S3 with Athena."
-    cards: [athena-026]
 facts:
   - id: sql
     text: Athena SQL queries data directly in S3 without requiring users to manage query servers.
@@ -259,9 +256,9 @@ cards:
     trap: true
     facts: [ctas]
   - id: athena-026
-    q: "A security team needs to investigate Application Load Balancer access logs stored in S3. Which service can query them with SQL without managing query servers?"
-    a: "Use Amazon Athena. Define a table for the log data in S3, then query it with SQL."
-    facts: [logs, sql]
+    q: "Amazon QuickSight cannot read a KMS-encrypted Amazon Athena dataset in S3. Which access should the team check?"
+    a: "S3 bucket access and KMS Decrypt permission for the QuickSight IAM role. The encrypted files require key authorization as well as data access."
+    facts: [quicksight-encrypted-data]
 ---
 Athena runs SQL, the language used to select and aggregate table data, directly over logs stored in S3. It is serverless: you do not manage the query servers. A table supplies the schema, meaning field names and types, while the log objects stay in S3.
 

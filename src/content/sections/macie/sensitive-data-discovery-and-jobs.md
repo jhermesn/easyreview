@@ -53,27 +53,44 @@ cards:
     facts: [managed-identifiers]
 ---
 
-Amazon Macie inventories S3 general purpose buckets, evaluates their security and access settings, and discovers sensitive data in objects. Managed data identifiers are built-in criteria for detecting credentials, financial information, and personal information, including personally identifiable information (PII).
+Amazon Macie discovers sensitive content in S3 general purpose buckets and monitors bucket security settings. Personally identifiable information (PII) means data that can identify a person. Macie separates risks in access settings from sensitive content found inside objects.
 
 ### How it works
 
-1. Macie inventories buckets and evaluates their security and access settings while discovering sensitive data in S3 objects.
-2. Sensitive data findings report detected content. Policy findings report security or privacy reductions caused by changes after Macie is enabled, not unchanged pre-existing conditions.
-3. Managed data identifiers provide built-in criteria for credentials, financial information, and personal information. Sensitive data finding types distinguish these categories, custom identifier matches, and combinations of categories.
-4. Allow lists specify text or patterns to ignore, even when they match a managed or custom data identifier.
-5. After its initial run, a periodic discovery job analyzes only objects created or changed since the previous run. The Include existing objects setting controls the initial scope.
+1. Inventory buckets and evaluate their security and access settings. Policy findings report security-reducing changes made after Macie was enabled; an unchanged pre-existing condition does not generate that change finding.
+2. Choose automated discovery for broad sampling or a discovery job for a defined scope. Automated discovery evaluates inventory daily and analyzes representative eligible objects.
+3. Select managed data identifiers, the built-in detection criteria, or custom identifiers for proprietary patterns. Jobs can use all managed identifiers, an inclusion or exclusion list, or none when using custom criteria. A regular expression is a text pattern; optional nearby keywords refine a custom match.
+4. Add allow lists for text or patterns that should be ignored. Review sensitive data findings and discovery results, including analysis errors and objects with no detection. Store discovery results in an S3 repository encrypted with an AWS KMS key for long-term retention and Athena queries.
+
+Sensitive data findings distinguish credentials, financial information, personal information and custom identifier matches. A Multiple finding covers combinations of these categories.
+
+| Policy finding | Change reported |
+|---|---|
+| S3BlockPublicAccessDisabled | All bucket-level Block Public Access settings disabled; other access controls still apply |
+| S3BucketEncryptionDisabled | Default encryption reset to baseline SSE-S3; new objects remain encrypted |
+
+| Detection choice | Purpose | Scope |
+|---|---|---|
+| Automated discovery | Broad visibility | Representative eligible objects |
+| One-time job | Targeted analysis | Selected buckets or runtime criteria |
+| Periodic job | Recurring analysis | Daily, weekly, or monthly increments |
 
 ### Exam cues
 
-- If the question says find sensitive data in S3 and report bucket security issues, think Amazon Macie, because it inventories buckets, evaluates settings, and discovers sensitive data in objects.
-- If the question distinguishes detected object content from bucket security changes, think sensitive data findings for content and policy findings for security or privacy reductions caused by changes after Macie was enabled.
-- If the question says detect credentials, financial information, or personal information, think managed data identifiers, because they provide built-in detection criteria for those categories.
+- If the question says locate sensitive data broadly across S3, think automated discovery, because it distributes sampling across eligible data.
+- If the question says inspect selected buckets monthly, think a scheduled discovery job, because the job has its own scope and schedule.
+- If the question says detect a proprietary identifier format, think a custom data identifier, because its regular expression can match that format.
+- If the question says audit every attempted object analysis, think discovery results in S3 and Athena, because findings alone omit analyses without sensitive data.
+- If the question says Macie did not inspect plain text or archived S3 objects, think filename extensions and storage classes, because Macie skips objects with unsupported formats, missing extensions, or unsupported storage classes such as S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive.
 
 ### Remember
 
+- Automated discovery evaluates inventory daily and samples objects.
+- Jobs run once, daily, weekly, or monthly.
+- After the initial run, periodic jobs examine newly created or changed objects.
 - Allow lists suppress matching text even when a data identifier matches it.
-- After the initial run, a periodic job analyzes objects created or changed since its previous run.
-- A sensitivity score of -1 means classification errors prevented successful analysis of any object in the bucket.
-- An administrator or standalone account can manually set a score to 100; Macie does not calculate 100 automatically.
+- Automated discovery assigns scores of -1 or 1 through 99. A score of -1 means classification errors prevented successful object analysis; only a manual override assigns 100.
+- S3BucketEncryptionDisabled means a reset to SSE-S3, not unencrypted new uploads.
+- Macie skips objects with unsupported storage classes (such as S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive) or unsupported file formats and missing filename extensions.
 
-> **Trap:** Do not treat an unchanged pre-existing bucket condition as a Macie policy finding. Policy findings report security or privacy reductions caused by changes after Macie is enabled.
+> **Trap:** No sensitive data finding is not proof of a complete, error-free scan. Review the scope and discovery results; some analyses may have failed or examined only a sample.
