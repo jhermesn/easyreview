@@ -730,7 +730,7 @@
               "text": "Use AWS AI tools to analyze errors and to generate troubleshooting suggestions.",
               "sections": [
                 "amazon-q/generative-ai-assistant",
-                "devops-agent/incident-investigations"
+                "devops-agent/basics"
               ]
             }
           ]
