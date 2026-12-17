@@ -31,7 +31,7 @@ cards:
     a: Amazon SageMaker Canvas, which builds ML predictions without code.
     facts: [canvas]
   - id: sagemaker-ai-012
-    q: What is the difference between Amazon Bedrock and SageMaker JumpStart for foundation models?
+    q: How does Amazon Bedrock differ from SageMaker JumpStart for foundation models?
     a: "Bedrock serves FMs serverlessly through an API.\nJumpStart deploys pre-trained models to SageMaker AI endpoints you manage and can fine-tune."
     facts: [jumpstart]
   - id: sagemaker-ai-013

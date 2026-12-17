@@ -146,7 +146,7 @@ cards:
     a: "Move session state to a shared store such as **ElastiCache** (or DynamoDB), so any instance can serve any user."
     facts: [shared-store]
   - id: reference-architectures-068
-    q: "A web application behind CloudFront receives SQL injection attempts and bursts of requests from a few IP addresses. What should block them before they reach the origin?"
+    q: "Which AWS service filters SQL injection attempts and excessive request rates at a CloudFront distribution?"
     a: "An **AWS WAF web ACL** on the CloudFront distribution, with rules for SQL injection and request rates."
     facts: [waf]
   - id: reference-architectures-069

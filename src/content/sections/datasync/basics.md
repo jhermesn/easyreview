@@ -11,7 +11,7 @@ facts:
     source: https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html#how-task-scheduling-works
 cards:
   - id: datasync-007
-    q: "A company must copy terabytes of files from an on-premises file server to Amazon S3 over the network. Which service fits?"
+    q: "Which AWS service transfers file data online to Amazon S3?"
     a: "AWS DataSync."
     facts: [online-transfer]
   - id: datasync-008

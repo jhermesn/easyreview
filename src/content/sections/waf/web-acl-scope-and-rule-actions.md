@@ -97,7 +97,7 @@ cards:
       - allow-block
       - count
   - id: waf-023
-    q: A CloudFront distribution must accept requests only from the company's office IP ranges. How with AWS WAF?
+    q: "How can an AWS WAF web ACL allow requests only from approved CIDR ranges?"
     a: An IP set of the CIDR ranges, an Allow rule on that IP set, and Block as the web ACL default action.
     facts: [ip-set]
   - id: waf-024

@@ -92,7 +92,7 @@ cards:
     a: "WRITE_ACP permits changing the bucket ACL. FULL_CONTROL also includes READ, WRITE and READ_ACP."
     facts: [acl-bucket-control]
   - id: s3-287
-    q: "With S3 ACLs enabled and Object writer ownership, how can an authorized object owner grant the bucket owner access?"
+    q: "With S3 ACLs enabled and Object writer ownership, how can an object owner grant the bucket owner access?"
     a: "Use PutObjectAcl to grant the bucket owner the needed object permission."
     facts: [acl-owner-grant, ownership-writer]
   - id: s3-288

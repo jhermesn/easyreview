@@ -126,7 +126,7 @@ cards:
     a: "No. Inside the VPC the public DNS name resolves to the private IP address, so traffic stays private."
     facts: [split-horizon-dns]
   - id: ec2-117
-    q: "An EC2 instance has a public IPv4 address, but its operating system shows its private IPv4 address. Which VPC component handles translation for internet traffic?"
+    q: "Which VPC component translates between an EC2 instance's private IPv4 address and its public IPv4 address for internet traffic?"
     a: "The internet gateway. The instance uses its private address internally; public IPv4 translation happens at the gateway."
     facts: [public-ip-nat]
   - id: ec2-122

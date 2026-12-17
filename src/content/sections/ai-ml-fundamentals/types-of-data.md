@@ -20,7 +20,7 @@ facts:
     source: https://docs.aws.amazon.com/timestream/latest/developerguide/concepts.html
 cards:
   - id: ai-ml-fundamentals-014
-    q: A company wants to forecast hourly electricity demand from three years of meter readings. What type of data is this?
+    q: What type of data is a sequence of measurements recorded over time?
     a: Time series data, measurements ordered by time.
     facts: [time-series]
   - id: ai-ml-fundamentals-015

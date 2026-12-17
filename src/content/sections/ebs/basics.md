@@ -99,7 +99,7 @@ cards:
       - hdd-boot
       - ssd-boot
   - id: ebs-041
-    q: Can an EC2 instance in us-east-1a attach an EBS volume created in us-east-1b?
+    q: Can an EBS volume attach to an EC2 instance in a different Availability Zone?
     a: No. An EBS volume attaches only to instances in its own Availability Zone. Use a snapshot to create a volume in the other AZ.
     trap: true
     facts: [same-az]

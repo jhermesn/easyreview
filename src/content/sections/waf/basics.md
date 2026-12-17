@@ -26,7 +26,7 @@ facts:
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
 cards:
   - id: waf-025
-    q: "A web application behind CloudFront must block SQL injection attempts and requests from certain IP addresses. Which service fits?"
+    q: "Which AWS service filters HTTP(S) requests to protect an application from web attacks?"
     a: "AWS WAF."
     facts: [web-firewall]
   - id: waf-020

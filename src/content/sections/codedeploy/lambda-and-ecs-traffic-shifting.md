@@ -117,8 +117,8 @@ cards:
       - ecs-shift
       - ecs-termination
   - id: codedeploy-032
-    q: An ECS service uses CodeDeploy and a Network Load Balancer but needs gradual traffic shifting.
-      What should change?
+    q: Which load balancer supports canary or linear traffic shifting for an ECS service deployed
+      with CodeDeploy?
     a: Use an Application Load Balancer. CodeDeploy supports only CodeDeployDefault.ECSAllAtOnce with a
       Network Load Balancer.
     trap: true

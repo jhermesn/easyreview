@@ -258,7 +258,7 @@ An AWS Config **rule** compares resource settings with desired conditions and re
 - If the question says detect that no CloudTrail trail is enabled, think `cloudtrail-enabled`, because it checks that condition periodically. Evaluation alone does not configure a fix.
 - If the question says check recorded properties without writing a Lambda function, think a Guard custom policy rule, because the policy expresses the check.
 - If the question says reject noncompliant proposed infrastructure before deployment, think proactive evaluation plus a pipeline decision, because Config supplies a result without blocking deployment.
-- If the question says verify S3 buckets use KMS default encryption, think `s3-default-encryption-kms`, because it flags buckets without KMS default encryption.
+- If the question says check S3 buckets for default KMS encryption, think `s3-default-encryption-kms`, because it flags general-purpose buckets without an AWS KMS key for default encryption.
 
 ### Remember
 

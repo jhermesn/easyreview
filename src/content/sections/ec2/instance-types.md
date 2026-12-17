@@ -116,7 +116,7 @@ cards:
     a: Memory optimized.
     facts: [memory]
   - id: ec2-033
-    q: A data warehouse needs very high sequential read and write throughput on local disks. Which EC2 instance category fits?
+    q: Which EC2 instance category fits workloads needing high sequential read and write access to very large local data sets?
     a: Storage optimized.
     facts: [storage]
   - id: ec2-034
@@ -169,7 +169,7 @@ cards:
     a: The volume persists and continues to incur charges.
     facts: [ebs-console-data-termination]
   - id: ec2-140
-    q: How can a team use a customized EC2 instance to prepare a replacement instance?
+    q: How can you launch an EC2 instance with the same customizations as an existing instance?
     a: Create an AMI from the customized instance and launch a replacement from that AMI.
     facts: [ami-instance-recovery]
 revised:

@@ -191,7 +191,7 @@ Agent questions describe an assistant that must take actions, such as looking up
 - If the question says reason, plan and call tools, think an AI agent.
 - If the question says a standard way to connect models to tools, think MCP.
 - If the question says deploy and run agents securely at scale, think Amazon Bedrock AgentCore.
-- If the question says ignore previous instructions, think prompt injection and Guardrails.
+- If the question says user input tries to override developer instructions or extract a system prompt, think the Bedrock Guardrails prompt attack filter, because it detects prompt injection and prompt leakage.
 - If the question says a person must approve, think human-in-the-loop.
 
 ### Remember

@@ -78,7 +78,7 @@ Customization runs from cheap to expensive: better prompts, richer context, retr
 
 ### Exam cues
 
-- If the question says least effort or cost, think prompt engineering.
+- If the question says improve a model's answer with the least resource-intensive approach, think prompt engineering, because it is the first option to try before more advanced customization.
 - If the question says private, changing documents and cited sources, think RAG.
 - If the question says style or task performance with labeled data, think fine-tuning.
 - If the question says domain vocabulary from unlabeled text, think continued pre-training.

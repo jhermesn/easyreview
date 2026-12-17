@@ -30,7 +30,7 @@ cards:
     a: Data lineage tracking.
     facts: [lineage]
   - id: ai-security-governance-012
-    q: A company wants certification that its AI management practices meet an international standard. Which standard fits?
+    q: What does ISO/IEC 42001 certification indicate about an organization's AI management practices?
     a: ISO/IEC 42001, for Artificial Intelligence Management Systems.
     facts: [iso42001]
   - id: ai-security-governance-015

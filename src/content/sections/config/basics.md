@@ -64,7 +64,7 @@ AWS Config keeps an inventory of AWS resources with their configuration history,
 
 - If the question says record resource configurations and notify on configuration or compliance changes, think AWS Config with SNS, because Config can publish both kinds of changes.
 - If the question says retain resource configuration history in S3 for compliance, think AWS Config, because its delivery channel writes that history to a bucket.
-- If the question says retain patch compliance history, think recording Systems Manager patch compliance in AWS Config, because it keeps configuration history.
+- If the question says keep a record of patch compliance, think AWS Config recording Systems Manager patch compliance resources, because Config retains their compliance history.
 - If the question says configuration history, or continuously check that resources follow a rule, think AWS Config.
 
 ### Remember

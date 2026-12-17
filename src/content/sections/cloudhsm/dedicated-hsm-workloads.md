@@ -95,7 +95,7 @@ cards:
     trap: true
     facts: [dedicated, user-control]
   - id: cloudhsm-002
-    q: A team needs KMS integration while controlling the hardware that stores its KMS key material. What can it use?
+    q: Which AWS KMS feature stores key material in a customer-owned CloudHSM cluster?
     a: A KMS CloudHSM key store backed by its own CloudHSM cluster.
     facts: [custom-store]
   - id: cloudhsm-003

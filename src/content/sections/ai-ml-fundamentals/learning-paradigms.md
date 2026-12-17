@@ -61,7 +61,7 @@ cards:
     a: Unsupervised anomaly detection, which finds rare items that differ from the rest of the data.
     facts: [unsupervised-tasks]
   - id: ai-ml-fundamentals-027
-    q: "A team has a few labeled medical images and many unlabeled ones. Which learning approach uses both?"
+    q: What learning approach combines a small labeled dataset with a large unlabeled dataset?
     a: "Semi-supervised learning. The model trains on the labeled examples, labels the unlabeled data (pseudo-labeling), and keeps training on both."
     facts: [semi-supervised]
 ---

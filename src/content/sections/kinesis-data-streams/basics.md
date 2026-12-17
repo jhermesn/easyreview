@@ -15,7 +15,7 @@ cards:
     a: It can write the results to Amazon S3 or Amazon Redshift.
     facts: [consumer-destinations]
   - id: kinesis-data-streams-026
-    q: "Clickstream events must be collected and processed by several applications in real time. Which service fits?"
+    q: Which service collects and processes data records in real time for consumer applications?
     a: "Amazon Kinesis Data Streams."
     facts: [streams]
 ---

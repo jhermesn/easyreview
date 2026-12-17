@@ -32,8 +32,8 @@ facts:
     source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html
 cards:
   - id: cognito-001
-    q: A mobile app needs user sign-up and sign-in, including "Sign in with Google". Which AWS service fits?
-    a: Amazon Cognito, with a user pool that supports its own users and social identity providers.
+    q: Which Amazon Cognito feature supports app user sign-up and sign-in with social and SAML 2.0 identity providers?
+    a: Amazon Cognito user pools authenticate app users and support social and SAML 2.0 identity providers.
     facts: [purpose, user-pools]
   - id: cognito-002
     q: What is the difference between an Amazon Cognito user pool and an identity pool?

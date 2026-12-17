@@ -27,7 +27,7 @@ cards:
     a: Amazon Neptune, a managed graph database for highly connected data.
     facts: [purpose, engine]
   - id: neptune-002
-    q: A bank wants to detect fraud rings by following links between accounts, devices and transactions. Which AWS database fits?
+    q: Which AWS database supports fraud detection as a graph use case?
     a: Amazon Neptune; fraud detection is a typical graph use case.
     facts: [use-cases]
   - id: neptune-003

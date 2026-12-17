@@ -153,7 +153,7 @@ cards:
     a: "An organization instance, enabled in the Organizations management account. Account instances cannot manage access to multiple AWS accounts."
     facts: [instance-types]
   - id: iam-identity-center-011
-    q: Why does an IAM Identity Center permission set using a customer managed policy fail in a target account?
+    q: What must be true of a customer managed policy referenced by an IAM Identity Center permission set?
     a: Create the customer managed policy in that account with the name and path specified in the permission set. Identity Center does not create it.
     facts: [customer-policy-match]
   - id: iam-identity-center-012

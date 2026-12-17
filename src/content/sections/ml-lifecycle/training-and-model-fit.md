@@ -32,7 +32,7 @@ facts:
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/incremental-training.html#incremental-training
 cards:
   - id: ml-lifecycle-008
-    q: A model reaches 99% accuracy on its training data but 70% on new data. What is happening?
+    q: What does a large gap between training and test performance indicate?
     a: Overfitting. The model memorized the training data (high variance) and doesn't generalize.
     facts: [overfitting, detect]
   - id: ml-lifecycle-009

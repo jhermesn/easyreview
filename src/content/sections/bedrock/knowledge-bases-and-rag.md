@@ -51,7 +51,7 @@ cards:
     a: Retrieval augmented generation with Amazon Bedrock Knowledge Bases, which retrieves relevant document chunks and adds them to the prompt.
     facts: [rag, kb]
   - id: bedrock-021
-    q: Put the RAG ingestion steps in order - store embeddings in a vector index, split documents into chunks, parse documents to text, create embeddings for each chunk.
+    q: What is the order of the document ingestion steps for an Amazon Bedrock Knowledge Base?
     a: Parse documents to text, split into chunks, create embeddings, store them in a vector index.
     facts: [ingestion]
   - id: bedrock-022

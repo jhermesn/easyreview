@@ -45,7 +45,7 @@ AWS Site-to-Site VPN links a whole remote network to a VPC with an encrypted con
 
 - If the question says encrypted tunnels over the internet between a data center and AWS, think Site-to-Site VPN, because a public VPN connection uses internet transport.
 - If the question says incoming data transfer is free, think connection-hour charges still apply, because an available Site-to-Site VPN connection is billed separately.
-- If the question says connect an on-premises network to a VPC quickly, think Site-to-Site VPN.
+- If the question says connect an on-premises network to a VPC with encryption over the existing internet link, think Site-to-Site VPN, because it carries encrypted traffic over the internet instead of a dedicated line.
 
 ### Remember
 

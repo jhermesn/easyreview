@@ -43,8 +43,7 @@ facts:
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/event-detail-stack-status-change.html
 cards:
   - id: cloudformation-039
-    q: A CloudFormation update rollback fails and the stack is UPDATE_ROLLBACK_FAILED. How should the
-      team recover?
+    q: What should be done when a CloudFormation stack enters UPDATE_ROLLBACK_FAILED?
     a: Read the failure reason, fix its cause, and continue update rollback. The stack must reach
       UPDATE_ROLLBACK_COMPLETE before another update can proceed.
     facts:
@@ -100,7 +99,7 @@ Update rollback tries to return a CloudFormation stack to its previous working s
 
 ### Exam cues
 
-- If the question says an update rollback is stuck, think fix the cause and continue update rollback, because `UPDATE_ROLLBACK_FAILED` blocks further updates.
+- If the question says a CloudFormation stack is in `UPDATE_ROLLBACK_FAILED`, think fix the cause and continue update rollback, because this status blocks further updates.
 - If the question says only one nested resource cannot roll back, think a targeted `ResourcesToSkip` entry, because the list can identify that child resource.
 - If the question says run automation after a successful update, think an EventBridge rule on the stack status event, because its status field identifies completion.
 

@@ -156,7 +156,7 @@ cards:
     a: "Import the OpenAPI 2.0 or 3.0 definition into API Gateway, which builds or updates the REST API from it."
     facts: [openapi-import]
   - id: api-gateway-049
-    q: "A REST API with Lambda proxy integration returns 502 Bad Gateway although the function runs without errors. What is the likely cause?"
+    q: What response issue can cause API Gateway to return 502 for a Lambda proxy integration?
     a: "The function returns a response **not in the proxy integration format** (statusCode, headers, body). API Gateway answers 502 when it cannot use the output."
     facts: [proxy-502]
   - id: api-gateway-052

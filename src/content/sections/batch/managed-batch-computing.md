@@ -55,7 +55,7 @@ cards:
     a: "AWS Batch. Lambda stops at 30 minutes; Batch runs any container image as long as needed on EC2, Spot or Fargate capacity."
     facts: [capacity-types, lambda-timeout]
   - id: batch-005
-    q: "Which AWS service manages infrastructure for batch computing workloads?"
+    q: Which AWS service runs batch jobs and manages the infrastructure they use?
     a: "AWS Batch runs batch jobs and manages the underlying infrastructure."
     facts: [purpose]
   - id: batch-006

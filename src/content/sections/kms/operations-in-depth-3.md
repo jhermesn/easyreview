@@ -33,7 +33,7 @@ cards:
       - principal-org-id
       - principal-is-aws-service
   - id: kms-057
-    q: "How do you allow an IAM role to let EC2 and EBS create grants on a KMS key for encrypted volumes without letting the role create arbitrary grants directly?"
+    q: "How can a KMS key policy limit grant operations to requests made by an integrated AWS service on a principal's behalf?"
     a: "Add `kms:GrantIsForAWSResource` set to `true` on the key policy statement for `kms:CreateGrant`, `kms:ListGrants`, and `kms:RevokeGrant`."
     facts:
       - grant-services

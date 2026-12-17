@@ -189,8 +189,7 @@ cards:
     facts:
       - context-logs
   - id: kms-020
-    q: An application stored a large encrypted file and its encrypted data key. How should it decrypt the file
-      with AWS KMS?
+    q: What steps decrypt application data protected with AWS KMS envelope encryption?
     a: Send the encrypted data key to KMS `Decrypt`, using the original context if one was supplied. Use the
       returned plaintext data key locally, then erase it.
     facts:

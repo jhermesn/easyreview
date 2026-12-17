@@ -48,8 +48,8 @@ cards:
     a: Prompt caching, which reuses the cached manual instead of reprocessing it for each request.
     facts: [caching]
   - id: bedrock-011
-    q: An EU company must keep inference processing inside the EU but needs more throughput. Which Amazon Bedrock feature fits?
-    a: Geographic cross-Region inference with an EU inference profile.
+    q: Which Amazon Bedrock inference profile type can increase throughput while keeping processing within a defined geography?
+    a: Geographic cross-Region inference with a profile for the required geography.
     facts: [cross-region]
   - id: bedrock-012
     q: Which Amazon Bedrock feature sends each prompt to the model in a family that should answer it best, to balance quality and cost?
@@ -85,7 +85,7 @@ Bedrock pricing follows tokens. On-demand bills each input and output token; bat
 - If the question says large volume, not time-sensitive, think batch inference.
 - If the question says run a custom (fine-tuned) model in Bedrock, think Provisioned Throughput for dedicated capacity or a custom model deployment for on-demand use.
 - If the question says repeated long system prompt or document, think prompt caching.
-- If the question says data residency plus more throughput, think geographic cross-Region inference.
+- If the question says inference needs more throughput within a data-residency boundary, think geographic cross-Region inference, because its profile keeps processing within the configured geography.
 
 ### Remember
 

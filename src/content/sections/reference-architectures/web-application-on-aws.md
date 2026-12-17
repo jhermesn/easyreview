@@ -167,7 +167,7 @@ cards:
     a: "It spreads incoming requests across **healthy targets in several Availability Zones**, so no single instance takes all the traffic."
     facts: [elb]
   - id: reference-architectures-181
-    q: "Why are the EC2 instances and the database in private subnets, while the load balancer is in public subnets?"
+    q: "In a VPC, what makes a subnet public rather than private, and which component needs internet reachability for inbound application traffic?"
     a: "A **public subnet** has a route to the **internet gateway**; a private one does not. Only the load balancer needs to be reachable from the internet."
     facts: [public-private, igw, subnet, vpc]
   - id: reference-architectures-182

@@ -96,7 +96,7 @@ cards:
     trap: true
     facts: [part-numbers]
   - id: s3-149
-    q: "A 3 GB upload with Transfer Acceleration turns out no faster than a normal upload. What does the uploader pay for the transfer into S3?"
+    q: "An S3 Transfer Acceleration upload is no faster than a standard upload. What acceleration fee applies?"
     a: "Nothing for the transfer. Data coming in from the internet has no S3 transfer charge, and the acceleration fee is not charged when the transfer was not accelerated."
     trap: true
     facts: [ta-not-accelerated]

@@ -17,7 +17,7 @@ facts:
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html#security-privacy
 cards:
   - id: ai-security-governance-009
-    q: A health insurer wants to fine-tune a model on claims without exposing member names and IDs. Which techniques fit?
+    q: How can direct identifiers in sensitive data be protected before model training?
     a: De-identify the data by masking or tokenizing direct identifiers (or removing them) before training.
     facts: [privacy-techniques]
   - id: ai-security-governance-010

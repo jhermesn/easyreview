@@ -28,7 +28,7 @@ cards:
     a: AWS Budgets, with a utilization or coverage budget notifying by email or Amazon SNS.
     facts: [purpose, notifications]
   - id: billing-and-cost-management-038
-    q: "A team must be told when too much EC2, Fargate and Lambda usage runs outside its Compute Savings Plans. What fits?"
+    q: "Which AWS Budgets feature can alert when Compute Savings Plans coverage falls below a threshold?"
     a: "An AWS Budgets Savings Plans coverage budget with a coverage threshold and notifications. A utilization budget tracks the opposite problem, unused commitment."
     facts: [coverage-budgets]
   - id: billing-and-cost-management-040

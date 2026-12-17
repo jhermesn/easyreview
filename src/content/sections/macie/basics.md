@@ -11,7 +11,7 @@ facts:
     source: https://docs.aws.amazon.com/macie/latest/user/findings-monitor.html
 cards:
   - id: macie-013
-    q: "A company must find personal data such as credit card numbers stored across its S3 buckets. Which service fits?"
+    q: Which AWS service can identify sensitive data in Amazon S3 objects?
     a: "Amazon Macie."
     facts: [sensitive-data]
   - id: macie-014

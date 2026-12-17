@@ -97,7 +97,7 @@ cards:
       - emf
       - emf-cardinality
   - id: cloudwatch-121
-    q: "EC2 instances fail for lack of swap space. How do you monitor available swap on each instance?"
+    q: "Which CloudWatch feature collects swap metrics from Linux EC2 instances?"
     a: "Install the CloudWatch agent and collect its swap metrics (for example swap_used_percent); EC2 does not report swap by default."
     facts: [agent-swap]
   - id: cloudwatch-123

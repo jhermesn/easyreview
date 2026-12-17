@@ -11,7 +11,7 @@ facts:
     source: https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html#what-is-service
 cards:
   - id: transform-001
-    q: A company wants AI agents to help port its .NET Framework applications to cross-platform .NET on Linux. Which AWS service fits?
+    q: Which AWS service uses agentic AI for application and code modernization?
     a: AWS Transform.
     facts: [what, uses]
   - id: transform-002

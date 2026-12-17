@@ -137,8 +137,8 @@ diagrams:
       - A matching EventBridge rule invokes the response target.
 cards:
   - id: guardduty-002
-    q: Does a GuardDuty finding automatically isolate a potentially compromised EC2 instance?
-    a: No. Use a response workflow, such as an EventBridge rule invoking Lambda, and configure its isolation action.
+    q: What should a response workflow do to isolate an EC2 instance after a GuardDuty finding?
+    a: Use a response workflow, such as an EventBridge rule invoking Lambda, and configure its isolation action. A finding does not isolate the instance automatically.
     trap: true
     facts: [event-publication, event-target, isolation]
   - id: guardduty-003

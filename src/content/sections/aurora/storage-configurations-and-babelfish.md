@@ -24,8 +24,7 @@ cards:
     a: "Switch the cluster to **Aurora I/O-Optimized**: no per-I/O charges, best when I/O is 25% or more of spend."
     facts: [io-optimized, standard]
   - id: aurora-033
-    q: A SQL Server application needs to move to Aurora PostgreSQL with few code changes. Which
-      Aurora feature supports this migration?
+    q: Which Aurora PostgreSQL feature supports SQL Server client connections with few application code changes?
     a: "Babelfish for Aurora PostgreSQL accepts SQL Server client connections without changing database drivers."
     facts: [babelfish]
   - id: aurora-034

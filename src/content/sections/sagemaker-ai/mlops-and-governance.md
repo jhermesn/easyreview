@@ -83,7 +83,7 @@ MLOps applies DevOps habits to ML: automated, repeatable pipelines, versioned mo
 
 ### Exam cues
 
-- If the question says repeatable, automated ML workflow, think SageMaker Pipelines.
+- If the question says a workflow must automate repeated ML steps, think SageMaker Pipelines, because it connects workflow steps in a directed acyclic graph.
 - If the question says document intended use and risk for governance, think SageMaker Model Cards.
 - If the question says performance degrades as data changes, think drift; monitor and retrain.
 
