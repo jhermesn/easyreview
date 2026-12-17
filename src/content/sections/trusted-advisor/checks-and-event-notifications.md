@@ -73,10 +73,10 @@ facts:
     text: "The Trusted Advisor Kinesis shards per Region check looks for usage above 80 percent of the quota."
     source: https://docs.aws.amazon.com/awssupport/latest/user/service-limits.html
   - id: quota-monitor
-    text: "Quota Monitor for AWS tracks quota usage and can notify an existing Slack channel or email recipients."
+    text: "Quota Monitor for AWS, an AWS Solution that tracked quota usage and notified Slack or email recipients, is no longer available."
     source: https://docs.aws.amazon.com/solutions/quota-monitor/
   - id: quota-monitor-retirement
-    text: "AWS says Quota Monitor for AWS will retire in December 2026, after which customers maintain existing deployments."
+    text: "AWS discontinued Quota Monitor for AWS in December 2026 and points to Service Quotas Automatic Management, which alerts at AWS-defined 80% and 95% thresholds for resource quotas in a subset of services."
     source: https://docs.aws.amazon.com/solutions/quota-monitor/
 cards:
   - id: trusted-advisor-002
@@ -141,6 +141,9 @@ diagrams:
       - A matching rule sends the event to an SNS topic.
 
 revised:
+  - date: 2026-12-17
+    note: "Quota Monitor for AWS is discontinued; Service Quotas Automatic Management replaces it."
+    cards: []
   - date: 2026-11-23
     note: The card now covers automatic check updates under Basic Support.
     cards: [trusted-advisor-002]
@@ -164,7 +167,7 @@ Trusted Advisor check results identify recommendations across six categories. Re
 
 ### Exam cues
 
-- If the question says send quota usage notifications to Slack, think Quota Monitor for AWS, because it supports an existing Slack channel. AWS says the solution will retire in December 2026.
+- If the question says alert before a resource quota is reached without running your own monitoring stack, think Service Quotas Automatic Management, because AWS discontinued Quota Monitor for AWS in December 2026.
 
 - If the question says monitor Kinesis shard quota usage, think the Trusted Advisor Kinesis shards per Region check, because it checks for usage above 80 percent.
 
