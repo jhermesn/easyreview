@@ -75,7 +75,8 @@
               "text": "Develop code that interacts with AWS services by using APIs and AWS SDKs.",
               "sections": [
                 "sdks/basics",
-                "sdks/credential-providers-pagination-and-retries"
+                "sdks/credential-providers-pagination-and-retries",
+                "s3/performance-and-large-uploads"
               ]
             },
             {
@@ -327,7 +328,8 @@
                 "iam/permissions-boundaries-and-session-policies",
                 "iam/access-analyzer",
                 "iam/more-essentials",
-                "s3/public-access-and-object-ownership"
+                "s3/public-access-and-object-ownership",
+                "s3/access-points-and-cors"
               ]
             },
             {
