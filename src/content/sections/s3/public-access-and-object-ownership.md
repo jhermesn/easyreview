@@ -155,7 +155,7 @@ cards:
     a: "No. Combine the rules as statements in the bucket policy. A matching explicit Deny overrides an Allow."
     facts: [bucket-policy-statements]
 ---
-S3 separates public-access safeguards from object ownership. Block Public Access limits public grants; Object Ownership decides who owns uploaded objects and whether access control lists (ACLs), lists of grants attached to resources, are used.
+S3 separates public-access safeguards from object ownership. Block Public Access limits public grants; Object Ownership decides who owns uploaded objects and whether access control lists (ACLs) control access.
 
 ### How it works
 

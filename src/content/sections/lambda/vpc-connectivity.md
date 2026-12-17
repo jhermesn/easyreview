@@ -148,32 +148,23 @@ revised:
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [lambda-084]
 ---
-A Lambda VPC attachment lets function code reach resources in your private network. Lambda still runs in its own managed VPC and uses Hyperplane elastic network interfaces (ENIs), managed network connections into your selected subnets and security groups.
+A Lambda VPC attachment lets function code reach resources in your private network. Lambda runs in a Lambda-managed VPC; attaching it to a customer VPC provides access to resources there.
 
 ### How it works
 
-1. Select the customer VPC subnets and security groups, rules that control allowed network traffic. Give the execution role the interface-management permissions supplied by `AWSLambdaVPCAccessExecutionRole` to establish the attachment.
-2. Lambda uses a Hyperplane ENI for the attachment. Interface-management permissions establish connectivity; they do not authorize each function invocation.
-3. For IPv4 internet access, route private-subnet traffic through a NAT gateway in a public subnet, then through an internet gateway. A NAT gateway translates the private source address so replies can return. Selecting a public subnet alone gives the function neither a public IP nor internet access.
-4. For S3 access, an S3 gateway endpoint provides a VPC path to the service. For IPv6 internet access, enable outbound IPv6, use dual-stack subnets that support both IPv4 and IPv6, and configure the IPv6 route through an egress-only internet gateway.
-5. For shared persistent files, mount EFS through an access point, a configured entry path into the file system, under `/mnt/`. Make a mount target, the network endpoint for the file system, available in each function Availability Zone. Allow Network File System (NFS) traffic on port 2049 between the function and mount-target security groups.
-6. Give the function EFS permissions, including `ClientMount` and `ClientWrite` when writing under a user-configured EFS IAM policy. Cross-account EFS also needs VPC routing or peering, a private connection between VPCs, so the function can reach the mount targets.
+1. Attach the function to the customer VPC to provide access to its resources. Give the execution role the interface-management permissions supplied by `AWSLambdaVPCAccessExecutionRole` to establish the attachment.
+2. Network-interface management permissions are needed to create the VPC attachment, not for each subsequent function invocation.
+3. For IPv4 internet access, route private-subnet traffic through a NAT gateway in a public subnet with internet-gateway routing. Selecting a public subnet alone gives the function neither a public IP nor internet access.
+4. For S3 access, an S3 gateway endpoint provides a VPC path to the service.
 
 ### Exam cues
 
-- If the question says how can a VPC-connected AWS Lambda function access a resource in a peered VPC, think configure VPC peering, routes and permissions for the resource, because a VPC-connected Lambda function can access a resource in a peered VPC when routing and resource permissions allow it.
-
 - If the question says EC2ThrottledException during Lambda initialization, think EC2 throttling, because subnet address and network interface limits use separate exceptions.
 - If the question says Lambda lost IPv4 internet access after VPC attachment, think private-subnet NAT routing, because attachment does not assign a public IP.
-- If the question says the VPC attachment fails with network interface errors, think available subnet IP addresses and the VPC interface quota, because either can limit connectivity.
-- If the question says files must be shared across Lambda environments, think EFS access points, because they expose shared files through a local mount.
-- If the question says cross-account EFS has IAM permissions but times out, think routing and NFS rules, because authorization does not provide network connectivity.
 
 ### Remember
 
 - Public subnet placement alone does not provide Lambda internet access.
-- Outbound IPv6 is off by default; every selected subnet must be dual stack when enabling it.
-- EFS NFS traffic: port 2049. Lambda mount path: begins with `/mnt/`.
 - An EFS access point can restrict the accessible file-system path.
 
-> **Trap:** A NAT gateway is the IPv4 internet solution described here. IPv6 can use its own egress-only internet gateway path; an S3 endpoint provides a service path rather than general internet access.
+> **Trap:** Selecting a public subnet alone does not give a VPC-connected Lambda function a public IP address or internet access.

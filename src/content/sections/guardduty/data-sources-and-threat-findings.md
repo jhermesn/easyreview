@@ -137,7 +137,7 @@ GuardDuty findings report potential security issues in accounts, workloads, or d
 1. Enable GuardDuty in a Region. It starts analyzing CloudTrail management events and EC2 VPC flow logs.
 2. GuardDuty receives independent streams. It does not need a customer-configured trail or VPC flow log. It extracts fields for analysis and discards the source logs, so configure your own logging when you need retention.
 3. GuardDuty creates findings for potential security issues. Extended Threat Detection is enabled by default and correlates signals across data sources, resources, and time into findings for multi-stage attack sequences.
-4. Choose protection plans for other signals. An audit log records actions.
+4. Choose protection plans for additional signals, such as S3 data events, EKS audit logs, and malware.
 5. Configure the same delegated administrator and members in each desired Region. GuardDuty processes
    relevant global service events in each enabled Region.
 6. Route active findings through EventBridge or configure S3 export for longer retention. S3 export

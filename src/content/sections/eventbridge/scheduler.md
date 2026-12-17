@@ -159,8 +159,6 @@ Legacy scheduled rules use the default event bus, UTC, and at least one-minute p
 - Types: `rate`, `cron`, and `at`.
 - Retry configuration: 60 to 86400 seconds of event age and 0 to 185 retries; the first exhausted limit stops retries.
 - A rate day is 24 hours, including daylight saving transitions.
-- A nonexistent spring cron time is skipped. A repeated autumn time runs once, at its second occurrence after the shift.
-- Without a flexible time window, Scheduler invokes with 60-second precision.
 - A schedule can pass an input payload to its target.
 
 > **Trap:** A rate day is always 24 hours, so it can shift relative to local wall-clock time when daylight saving time changes.

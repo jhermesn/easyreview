@@ -215,4 +215,4 @@ Amazon Data Firehose delivers streaming records to storage and analytics destina
 - OpenSearch expects UTF-8 single-line JSON objects.
 - WAF request logs can use CloudWatch Logs, S3, or Firehose.
 
-> **Trap:** The buffering range belongs to the selected destination. Do not apply the S3 destination range to HTTP delivery or to S3 backup.
+> **Trap:** The buffering range belongs to the selected destination. Do not apply the S3 destination range to HTTP delivery.

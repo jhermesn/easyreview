@@ -95,13 +95,10 @@ CloudWatch alarm actions turn a detected condition into a notification or respon
 - If the question says several related alarms cause duplicate paging, think a composite condition, because it combines child states before notifying.
 - If the question says one combined alert and EC2 recovery, think separate composite and metric actions, because a composite cannot recover EC2.
 - If the question says the EC2 host has a system status failure, think recovery with `StatusCheckFailed_System`, because recovery addresses underlying host impairment.
-- If the question says alert when estimated charges pass a threshold, think a CloudWatch billing alarm in US East (N. Virginia) or AWS Budgets, because both alert on spend.
 
 ### Remember
 
-- Successful EC2 recovery retains the instance ID and public, private, and Elastic IP addresses.
 - Composite rules use AND, OR, NOT and state tests ALARM, OK, INSUFFICIENT_DATA.
-- Reboot suits an instance status failure; recovery suits a system status failure.
 - Cross-account composite alarm creation is unsupported.
 
 > **Trap:** A composite alarm that invokes Lambda does not gain a native EC2 recovery action. Put the native recovery action on the metric alarm.

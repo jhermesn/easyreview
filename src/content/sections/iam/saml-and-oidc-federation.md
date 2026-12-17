@@ -144,7 +144,7 @@ revised:
     cards: [iam-024]
 ---
 
-Federation lets an identity provider, the system that authenticates a person or workload, supply evidence that AWS exchanges for temporary credentials. SAML uses an assertion, a signed statement about authentication. OpenID Connect (OIDC) uses a token describing the authenticated subject.
+Federation lets externally authenticated identities access AWS through roles without creating an IAM user for each identity. OpenID Connect (OIDC) trust can check token claims such as the audience and subject.
 
 ### How it works
 
@@ -158,7 +158,7 @@ Federation lets an identity provider, the system that authenticates a person or 
 - If the question says a federated session needs its own S3 home prefix, think the aws:userid policy variable, because it scopes the resource path to that session identity.
 - If the question says federate an Active Directory Federation Services sign-in to AWS, think SAML federation, because AD FS can act as the identity provider.
 - If the question says external CI needs access without stored AWS keys, think OIDC role federation, because its token can be exchanged for temporary credentials.
-- If the question says workforce authentication already produces SAML assertions, think SAML role federation, because AWS can use that identity evidence without a separate IAM user for each person.
+- If the question says externally authenticated identities need AWS access without individual IAM users, think federation, because roles let those identities access AWS.
 - If the question says mobile or web users include guests who need limited AWS access, think Cognito identity pool, because it supplies role-controlled temporary AWS credentials.
 
 ### Remember

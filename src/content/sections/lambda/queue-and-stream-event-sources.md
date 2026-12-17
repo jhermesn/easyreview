@@ -202,8 +202,6 @@ An event source mapping is a Lambda resource that reads a queue or stream and in
 
 ### Exam cues
 
-- If the question says compare streaming costs, think request count, execution duration and data volume, because Lambda and Firehose meter different usage.
-
 - If the question says reduce Lambda Kinesis consumer latency, think enhanced fan-out, because a dedicated connection pushes records from each shard.
 - If the question says an SQS batch contains fewer records than configured, think the 6 MB payload limit, because message metadata also uses space.
 - If the question says one Kinesis record stalls a shard, think bisection and bounded retries or age, because more capacity alone does not repair the bad record.

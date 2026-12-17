@@ -120,7 +120,7 @@ KMS rotation changes key material, the secret cryptographic value behind a key, 
    | Asymmetric, HMAC, or custom-key-store key | Unsupported | Unsupported | Required to replace material |
 
    An asymmetric key has a public and private key pair. An HMAC key generates and verifies a keyed authentication code, a value used to detect changed or unauthentic messages.
-2. Enable automatic rotation for an eligible customer managed key. It is off by default. Once enabled, the default period is 365 days, configurable from 90 to 2560 days.
+2. Enable automatic rotation for an eligible customer managed key. It is off by default. Once enabled, the default period is 365 days.
 3. For eligible keys needing immediate rotation, use on-demand rotation. A key supports at most 25 on-demand rotations.
 4. Keep the key ID and ARN unchanged during automatic or on-demand rotation. For KMS-generated material, KMS retains older material and selects it when decrypting older ciphertext. Stored data and generated data keys are not re-encrypted or rotated.
 5. For manual replacement, create a new key and redirect the application or alias, a name pointing to a KMS key. Keep track of the original key for operations on earlier data. An asymmetric decrypt or HMAC verification cannot use an alias that now points to a different key.
@@ -131,12 +131,12 @@ An alias is an independent Regional resource associated with one KMS key in the 
 
 ### Exam cues
 
-- If the question says rotate every 180 days, think a custom automatic period on an eligible symmetric key, because the allowed range is 90 to 2560 days.
+- If the question says automatic rotation is needed for a customer managed key, think opt in on an eligible symmetric key, because automatic rotation is disabled by default.
 - If the question says rotation should rewrite all stored ciphertext, think a separate data re-encryption process, because KMS rotation does not rewrite data or data keys.
 
 ### Remember
 
-- Automatic: customer opt-in, 365-day default, 90 to 2560 days configurable.
+- Automatic: customer opt-in, 365-day default.
 - On-demand: supported symmetric keys, at most 25 rotations per key.
 - Manual: new key resource and redirected future use.
 - AWS managed keys: annual rotation controlled by AWS.

@@ -168,8 +168,9 @@ A lifecycle hook pauses an EC2 Auto Scaling instance while custom work finishes.
 
 1. A launch hook holds the instance in Pending:Wait. Auto Scaling emits a lifecycle event to EventBridge.
 2. A script or event-triggered action finishes setup. EventBridge can route notifications to Lambda; a Run Command target can install software on a Systems Manager managed node, meaning an instance managed by Systems Manager.
-3. Complete the action with CONTINUE to allow registration and service entry. Send heartbeats if work needs more time, within the global timeout.
-4. A termination hook holds an instance in Terminating:Wait while automation collects logs. Completing the action permits termination.
+3. Complete the action with CONTINUE to allow registration and service entry. Send heartbeats if work needs more time.
+4. A termination hook holds an instance in Terminating:Wait while automation collects logs.
+
 ### Exam cues
 
 - If the question says a worker must finish a job before scale-in, think instance scale-in protection, because the worker can enable it while processing.

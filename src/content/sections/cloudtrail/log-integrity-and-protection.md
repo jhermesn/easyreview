@@ -70,6 +70,5 @@ CloudTrail log file integrity validation helps auditors detect changes or deleti
 ### Remember
 
 - Enabling digest delivery and running validation are separate actions.
-- MFA Delete adds protection for digest files.
 
 > **Trap:** Integrity validation detects changes or deletion; it does not prevent deletion. Use storage protection as well.

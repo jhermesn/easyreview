@@ -81,10 +81,10 @@ An AppSpec file is CodeDeploy's deployment instruction file. It tells the servic
 
 ### How it works
 
-1. Package EC2/On-Premises content with a file in YAML, a text format for configuration, named `appspec.yml` at the revision root. Lambda and ECS also accept the JSON data format and direct console input.
+1. Package EC2/On-Premises content with a YAML file named `appspec.yml` at the revision root. Lambda and ECS also accept JSON and direct console input.
 2. Describe what changes. EC2 uses `files` mappings and optional file permissions; Lambda names the function, alias, and versions; ECS names the task definition, container, and port. A task definition is the configuration used to run containers. Its ARN is its AWS resource identifier.
 3. During EC2 `Install`, resolve each source relative to AppSpec and copy it to the fully qualified destination on the instance.
-4. Apply `file_exists_behavior` to conflicting files outside the previous successful deployment. The AppSpec setting overrides the command line interface (CLI) or programmatic interface (API) setting.
+4. Apply `file_exists_behavior` to conflicting files outside the previous successful deployment.
 5. On redeployment, remove files recorded in CodeDeploy's cleanup file. Hook scripts must handle the files they created themselves.
 
 | AppSpec value | Conflicting file behavior |
@@ -96,8 +96,7 @@ An AppSpec file is CodeDeploy's deployment instruction file. It tells the servic
 ### Exam cues
 
 - If the question says files already exist on a server being adopted into CodeDeploy, think file conflict behavior, because unmanaged files cause the default deployment to fail.
-- If the question says a rollback lost locally maintained files, think the failed deployment's overwrite behavior, because rollback cannot retain deleted content.
-- If the question says CLI and AppSpec conflict handling disagree, think AppSpec precedence, because that setting controls the listed files.
+- If the question says a rollback left files created by a hook script, think the cleanup file, because CodeDeploy leaves hook-created files in place.
 
 ### Remember
 
@@ -105,4 +104,4 @@ An AppSpec file is CodeDeploy's deployment instruction file. It tells the servic
 - Lambda and ECS: YAML or JSON.
 - File mappings apply to EC2/On-Premises, with `DISALLOW` as the default conflict policy.
 
-> **Trap:** Rollback redeploys application content. It does not undo arbitrary file changes made by scripts or recover local files already overwritten.
+> **Trap:** CodeDeploy's cleanup file does not remove files created by hook scripts.

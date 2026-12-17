@@ -218,8 +218,6 @@ An Amazon Machine Image (AMI) is a software template for setting up and booting 
 | Instances must run in another Region | Copy the AMI into that Region | Launch from the destination image |
 | Instance must run in another zone | Launch a replacement from an AMI in the destination subnet | New instance and changed addresses |
 
-Restrict launch-time image choices with resource-level permissions on `ec2:RunInstances`. To detect running instances outside an approved image list, use AWS Config's `approved-amis-by-id` rule with explicit AMI IDs.
-
 The AMI's block-device mapping describes its root and additional launch volumes. Treat EC2 device names as mapping entries; the guest operating system can present a different volume name.
 
 Each launch from an EBS-backed AMI creates a new root EBS volume from the image's snapshot. The image is a reusable launch template, not a shared writable root disk.

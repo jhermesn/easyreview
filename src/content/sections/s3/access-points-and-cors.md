@@ -218,7 +218,7 @@ S3 access points give a shared bucket separate named entry points and permission
 - If the question says restrict S3 bucket access to a VPC, think a bucket policy using aws:SourceVpc, because an access point restriction alone applies to that access point.
 - If the question says different teams need different S3 policies for a shared dataset, think access points, because each endpoint has its own access controls.
 - If the question says an object uploaded without a public ACL is still public, think a tag-based bucket policy, because a bucket policy can grant public access by object tag.
-- If the question says authorized browser code cannot read S3 from another origin, think CORS matching, because browser permission and object authorization are separate checks.
+- If the question says authorized browser code cannot read S3 from another origin, think S3 CORS configuration, because browser cross-origin access and object authorization are separate checks.
 - If the question says temporary S3 uploads must work without handing out credentials, think a presigned PUT URL, because it delegates one permitted operation.
 
 ### Remember

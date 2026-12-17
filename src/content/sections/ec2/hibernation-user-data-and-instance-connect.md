@@ -204,15 +204,7 @@ Three EC2 features help manage instance state and access: hibernation keeps memo
 8. Import the public key when using a key pair generated outside EC2. Deleting its registered EC2 key pair leaves the key on existing instances, so their SSH access remains possible.
 9. For boot or network configuration failures, use the EC2 Serial Console to reach the serial port without working instance networking. Enable account access and grant users IAM access before relying on this recovery path.
 
-| Action | Memory | Instance ID | Instance charges |
-|---|---|---|---|
-| Stop | Lost | Kept | None while stopped |
-| Hibernate | Saved to EBS root | Kept | None while stopped |
-| Terminate | Lost | Gone | None |
-
 Before termination, inspect `DeleteOnTermination` on each EBS volume. The block-device mapping defaults to deleting the root volume and retaining additional volumes; the configured setting controls the outcome.
-
-Check the supported AMI, instance family and memory size before choosing the instance configuration.
 
 Hibernation memory limits differ by operating system: Linux requires less than 150 GiB of RAM, while Windows allows at most 16 GiB.
 
@@ -226,7 +218,7 @@ Hibernation memory limits differ by operating system: Linux requires less than 1
 - If the question says an EC2 application needs its own addresses, think instance metadata, because it exposes local and assigned public IPv4 addresses.
 - If the question says long warm-up time and instances stopped on a schedule, think hibernation.
 - If the question says change user data on an EBS-backed EC2 instance, think stop the instance, because its user data can be edited while it is stopped.
-- If the question says SSH with IAM control and no shared keys, think EC2 Instance Connect (or Session Manager with no open port).
+- If the question says SSH with IAM control and no shared keys, think EC2 Instance Connect, because it authorizes access with IAM and pushes a temporary key.
 
 ### Remember
 

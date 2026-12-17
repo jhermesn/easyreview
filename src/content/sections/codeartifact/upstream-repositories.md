@@ -134,14 +134,12 @@ Upstream repositories let a package manager fetch dependencies from several Code
 1. Point the package manager, a tool that installs software packages and their dependencies, at the downstream repository endpoint.
 2. CodeArtifact returns a version held locally. For a missing version, it searches upstream repositories in configured priority order and stops at the first match.
 3. If an upstream owns an external connection, it can import a missing version from the public registry when origin controls permit it.
-4. The requesting downstream retains a reference to the fetched version. A public import is also retained by the repository with the external connection. Intermediate repositories are not populated by that request.
-5. The retained downstream version survives upstream deletion, disconnection, or edits. If no version is found, the request returns HTTP 404, meaning not found.
+4. The retained downstream version is not altered if the upstream version or repository is deleted, disconnected, or modified. If no version is found, the request returns HTTP 404, meaning not found.
 
 | Relationship | Source | Per-repository limit |
 |---|---|---|
 | Direct upstream | CodeArtifact repository | 10 |
 | External connection | Public registry | 1 |
-| Transitive lookup | Repositories reached through upstreams | 25 searched |
 
 ### Exam cues
 
@@ -155,4 +153,4 @@ Upstream repositories let a package manager fetch dependencies from several Code
 - The console adds the relevant `-store` repository as an upstream for public connections.
 - Origin controls can block public ingestion or internal upstream retention.
 
-> **Trap:** A lookup through an intermediate repository does not automatically retain the fetched version there. Retention occurs in the requesting downstream and, for public imports, the external-connection repository.
+> **Trap:** An upstream search stops at the first repository that has the version, so priority order decides which copy the client gets.

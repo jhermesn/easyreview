@@ -220,10 +220,10 @@ A bias expands or shrinks the geographic area served by a geoproximity resource.
 
 ### Remember
 
-- A simple record returns all its values; multivalue records can check each resource.
+- Simple records return all their values; multivalue answers return up to eight healthy records.
 - The smallest matching geolocation wins.
 - An unchecked record counts as healthy.
-- Weighted with health checks: zero-weight records answer only when every nonzero record is unhealthy. If every record is unhealthy, Route 53 treats all as healthy.
+- With weighted health checks, Route 53 can exclude unhealthy records while healthy records remain.
 - Multivalue answers are not a substitute for a load balancer.
 - Geolocation can localize content or enforce distribution rights.
 

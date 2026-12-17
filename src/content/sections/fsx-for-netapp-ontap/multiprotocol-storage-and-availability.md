@@ -122,7 +122,7 @@ Amazon FSx for NetApp ONTAP provides managed shared storage for applications tha
 ### How it works
 
 1. Choose Single-AZ or Multi-AZ. Both use active and standby file servers. Single-AZ keeps them in one Availability Zone; Multi-AZ places them in different zones and synchronously replicates writes.
-2. Create volumes for the data. A client in the same VPC and account mounts a volume using the storage virtual machine DNS name and the NFS volume junction or SMB share.
+2. Create volumes for the data. A volume is an isolated container for files, directories or iSCSI storage units.
 3. Use Network File System (NFS) or Server Message Block (SMB) for file access; both can access the same volume at once. Internet Small Computer Systems Interface (iSCSI) and NVMe over TCP provide block access, where clients see storage devices rather than shared files.
 4. When a server fails, FSx automatically promotes the standby. NFS and SMB clients retain the endpoint IP; iSCSI and NVMe clients need multipathing, meaning multiple client paths to the servers, for transparent failover.
 5. For a separate disaster recovery copy, schedule NetApp SnapMirror volume replication to another file system, including in another Region.

@@ -144,18 +144,18 @@ cards:
       - apprunner-date
 ---
 
-AWS App2Container packages a supported application that is already running on a server into a container image without requiring source code. A container image is the packaged application and dependencies used to start a container. The App2Container guide describes discovery, packaging, and generation of AWS deployment artifacts, meaning files used to build or deploy the application.
+AWS App2Container is a command-line tool that packages supported applications already running on servers into container images without requiring source code. It can generate AWS deployment artifacts for the packaged application.
 
 ### How it works
 
 1. Check support and eligibility. Java on Linux and ASP.NET on Windows or Linux are supported application types. App2Container closed to new customers on November 7, 2025. Existing customers can finish ongoing projects; AWS recommends Transform for new modernization projects.
-2. Discover the running application and analyze its runtime dependencies, meaning the files and processes it relies on.
+2. Discover the running application and analyze it to identify its runtime dependencies.
 3. Package the application into an image and generate deployment artifacts for Amazon ECS, Amazon EKS, or AWS App Runner. Amazon ECR stores the image.
 4. Configure database connectivity separately: App2Container does not package the database layer.
 
 ### Exam cues
 
-- If the question says an existing customer must containerize a supported running application without source code, think App2Container, because it discovers the running application's files and dependencies.
+- If the question says an existing customer must containerize a supported running application without source code, think App2Container, because it analyzes the application's runtime dependencies.
 - If the question asks where a packaged application can run, think Amazon ECS, Amazon EKS, or AWS App Runner, because App2Container generates deployment artifacts for these targets. App Runner supports Linux applications only.
 - If the question asks about the application database, think separate database access, because App2Container does not package the database layer.
 - If the question says a new customer wants to adopt App2Container after November 2025, think the availability restriction, because AWS closed new access on November 7, 2025.
@@ -165,7 +165,7 @@ AWS App2Container packages a supported application that is already running on a 
 | Documented deployment target | Output and restriction |
 |---|---|
 | Amazon ECS | Container image in ECR and ECS deployment artifacts |
-| Amazon EKS | Container image in ECR and Kubernetes deployment artifacts |
+| Amazon EKS | Container image in ECR and EKS deployment artifacts |
 | AWS App Runner | Linux applications only; closed to new customers in March 2026 |
 
 - App2Container's availability notice permits existing projects to continue with security and availability maintenance, without new features.

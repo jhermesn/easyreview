@@ -176,7 +176,7 @@ cards:
     a: "Instrument the application with the X-Ray SDK."
     facts: [s3-sdk-tracing]
 ---
-Instrumentation records application work so X-Ray can connect and analyze it. It includes tracing libraries and configuration for incoming requests and outgoing calls. A collector or agent receives those records and forwards them to the tracing service.
+Instrumentation adds tracing code or configuration that records application work for collection. AWS recommends OpenTelemetry for application instrumentation and supports sending its traces to X-Ray.
 
 ### How it works
 
@@ -190,7 +190,7 @@ Instrumentation records application work so X-Ray can connect and analyze it. It
 | Lambda | Active tracing; execution-role upload permissions; managed daemon |
 | API Gateway REST API | Stage tracing and redeployment |
 | ECS with existing X-Ray SDK | Daemon sidecar, UDP 2000, task-role write access |
-| EC2 or on-premises | Instrumentation plus authorized collector, agent, or daemon |
+| EC2 or on-premises | CloudWatch agent can collect OpenTelemetry or X-Ray SDK traces |
 | Elastic Beanstalk | XRayEnabled runs the daemon |
 
 A sidecar is a supporting container alongside the application.

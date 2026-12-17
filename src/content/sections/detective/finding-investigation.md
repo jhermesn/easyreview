@@ -86,7 +86,7 @@ Amazon Detective uses a behavior graph to connect activity and resources over ti
 
 ### How it works
 
-1. Detective collects core data from CloudTrail logs, VPC Flow Logs, which describe network flows, and GuardDuty findings. It uses independent event streams without using existing logging configurations.
+1. Detective uses independent CloudTrail and VPC Flow Logs event streams without using existing logging configurations.
 2. Detective analyzes the data and builds a behavior graph, a linked view of resource activity and interactions.
 3. Investigators explore the timeline and resource relationships to understand a finding. Finding groups bring related findings and entities together.
 4. A graph administrator can invite other AWS accounts to contribute data. Investigators can move from a GuardDuty finding in GuardDuty or Security Hub CSPM into Detective.
@@ -101,7 +101,6 @@ Amazon Detective uses a behavior graph to connect activity and resources over ti
 
 - The organization behavior graph can include invited accounts outside the organization.
 
-- Core sources include CloudTrail, VPC Flow Logs and GuardDuty findings for accounts enrolled in GuardDuty.
 - Detective uses independent CloudTrail and VPC flow log streams without using existing logging configurations.
 
 > **Trap:** Detective investigates findings; GuardDuty identifies potentially malicious activity. They are complementary, not interchangeable.

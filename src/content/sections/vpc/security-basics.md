@@ -99,4 +99,4 @@ A VPC has two built-in network filters: security groups around instances and net
 - Security group: instance level, stateful.
 - Network ACL: subnet level, allow and deny.
 
-> **Trap:** Security groups cannot deny a specific address; use a network ACL for an explicit deny.
+> **Trap:** A network ACL is not the instance-level filter. Security groups control traffic for associated resources, while network ACLs filter at the subnet level.

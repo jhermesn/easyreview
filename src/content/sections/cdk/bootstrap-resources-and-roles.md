@@ -83,7 +83,7 @@ cards:
       - protect
       - termination
 ---
-Bootstrapping prepares an AWS account and Region for CDK deployments. It creates the storage and IAM roles that deployment tools need before they can publish application assets and submit templates. An IAM role is an identity that a tool or service assumes to obtain permissions.
+Bootstrapping prepares an AWS account and Region for CDK deployments. It creates storage and IAM roles for deployments. An IAM role is an identity that a tool or service assumes to obtain permissions.
 
 ### How it works
 

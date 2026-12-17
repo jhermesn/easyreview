@@ -65,38 +65,26 @@ cards:
     a: "TCP, HTTP and HTTPS; TCP is the default. For UDP or QUIC services, make the checked endpoint reflect the actual service availability."
     facts: [nlb-udp-check]
 ---
-An ALB health check evaluates a target's response. Health thresholds decide when to avoid a target or change routing when too little healthy capacity remains.
+An ALB health check evaluates a target's response against configured success codes. If every registered target is unhealthy across enabled zones, ALB fails open and routes to all of them regardless of health.
 
 ### How it works
 
-1. Configure the health check protocol, port, path, and thresholds for the target group. The defaults are HTTP GET on the traffic port and path `/` for HTTP target groups.
+1. Configure the health check protocol, port, and path for the target group. ALB supports HTTP and HTTPS. The default is HTTP GET on the traffic port and path `/` for HTTP target groups.
 2. The response code must match the configured success codes, which default to 200.
-3. Set minimum healthy counts or percentages for the actions below.
-
-   | Action or measurement | Meaning |
-   |---|---|
-   | DNS failover | Stop advertising the affected zone node as healthy in DNS, the system that maps names to addresses |
-   | Routing failover | Try all targets available to the node, including unhealthy ones |
-
-4. If all registered targets are unhealthy across enabled zones, ALB fails open: it continues sending requests to them regardless of health.
-5. NLB active checks for instance and IP targets support TCP, HTTP and HTTPS; TCP is the default. For UDP and QUIC services, make the check endpoint reflect the actual service's health.
-6. Register NLB targets in a peered VPC by IP address. Check that security groups and network ACLs allow listener traffic and health checks.
+3. If all registered targets are unhealthy across enabled zones, ALB fails open: it continues sending requests to them regardless of health.
+4. NLB active checks for instance and IP targets support TCP, HTTP and HTTPS; TCP is the default. For UDP and QUIC services, make the check endpoint reflect the actual service's health.
 
 ### Exam cues
 
 - If the question says compare EC2 instance status with ALB target health, think instance checks and target group metrics, because they cover different scopes.
-- If the question says an NLB cannot reach a target in a peered VPC, think IP target registration and network rules, because instance ID registration does not cover that VPC.
 - If the question says every registered target failed health checks, think fail open, because ALB still tries the targets.
-- If the question says remove a zone from DNS before capacity is exhausted, think DNS failover thresholds, because they control the health of the zone node in DNS.
-- If the question says lower the healthy target threshold for trying all targets, think routing failover, because it broadens target selection below that threshold.
 - If an NLB UDP service fails while its health endpoint still succeeds, make that endpoint report the UDP service state.
 
 ### Remember
 
 - Application Load Balancer health checks support HTTP and HTTPS.
 - NLB instance and IP target health checks support TCP, HTTP and HTTPS; TCP is the default.
-- Default healthy count threshold: 1 for both failover actions; percentage thresholds default to off.
-- DNS failover thresholds must be greater than or equal to routing failover thresholds.
-- When count and percentage thresholds are both set, either breach triggers that action.
+- Minimum healthy target count defaults to 1 for DNS failover and unhealthy-state routing; percentage thresholds default to off.
+- DNS failover thresholds must be at least as high as routing failover thresholds. If count and percentage thresholds are set, either breach triggers the action.
 
 > **Trap:** Health checks are not a security boundary that blocks all access to unhealthy targets. ALB can fail open.

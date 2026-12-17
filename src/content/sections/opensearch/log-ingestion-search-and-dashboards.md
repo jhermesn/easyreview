@@ -158,4 +158,4 @@ Amazon OpenSearch Service manages search and analytics clusters for workloads su
 - Subscriptions require the Standard log class.
 - Public or VPC domain access cannot be changed after domain creation.
 
-> **Trap:** Firehose supports OpenSearch destinations, but not delivery of CloudWatch Logs to those destinations. CloudWatch combines multiple log events in a single Firehose record.
+> **Trap:** Firehose does not support delivering CloudWatch Logs to an OpenSearch Service destination because CloudWatch combines multiple log events in one Firehose record.

@@ -134,32 +134,31 @@ revised:
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [s3-266]
 ---
-S3 Inventory answers what objects exist and which metadata they have. Access logging and CloudTrail data events answer what requests were made; they serve different audit needs.
+S3 Inventory reports can include object versions and metadata such as encryption and replication status. Access logging and CloudTrail data events answer what requests were made; they serve different audit needs.
 
 ### How it works
 
-1. Configure Inventory for a daily or weekly report for the entire bucket or a selected key prefix. Choose current versions or all versions and metadata such as encryption and replication status.
-2. Choose an output format and destination bucket for the report. Query reports with Athena when needed. To encrypt older unencrypted objects, select them from Inventory encryption metadata and supply a manifest to a Batch Operations Copy job that writes encrypted copies.
+1. Configure Inventory to include current versions or all versions and metadata such as encryption and replication status.
+2. Choose an output format: CSV, ORC, or Parquet. Query reports with Athena when needed. To encrypt older unencrypted objects, select them from Inventory encryption metadata and supply a manifest to a Batch Operations Copy job that writes encrypted copies.
 3. Enable server access logging for request records with requester, time, operation, and response-status fields. A separate destination without access logging avoids a recursive stream of logs.
 4. Enable CloudTrail S3 data events on a trail for object-level API auditing. Select the required buckets; these events are not included in Event history.
 
 | Requirement | Feature |
 |---|---|
-| Scheduled object and metadata list | S3 Inventory |
+| Object-version and metadata report | S3 Inventory |
 | Best-effort request traffic records | Server access logging |
 | Object API activity for auditing | CloudTrail data events |
 
 ### Exam cues
 
 
-- If the question says an S3 audit needs a scheduled object catalog, think Inventory, because it lists objects and selected metadata.
+- If the question says an S3 audit needs object versions with encryption or replication metadata, think Inventory, because reports can include those details.
 - If the question says an S3 audit needs object read and write calls, think CloudTrail data events, because Inventory is not a request log.
 - If the question says watching only upload ACLs misses public S3 objects, think bucket policies and separate ACL updates, because public access has multiple paths.
 - If the question says an S3 server access log is delayed or absent, think best-effort delivery, because completeness and timeliness are not guaranteed.
 
 ### Remember
 
-- Inventory can select a key prefix.
 - Server access logging is off by default and can also deliver structured records to CloudWatch Logs.
 - A direct S3 access-log destination cannot use Object Lock or Requester Pays.
 - CloudTrail data events are off by default, incur charges, and do not appear in Event history.

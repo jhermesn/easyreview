@@ -91,17 +91,16 @@ cards:
     facts:
       - home-region
 ---
-AWS Control Tower sets up and governs a multi-account landing zone. A landing zone is the environment containing the accounts, identities, and resources that follow your governance rules. An organizational unit (OU) groups accounts under the organization hierarchy.
+A landing zone contains the organizational units, accounts, identities, and resources subject to governance. An organizational unit (OU) groups accounts within the organization hierarchy.
 
 ### How it works
 
 1. Use the management account to launch and administer Control Tower.
-2. Choose service integrations and the accounts that host their central resources. Service integration accounts share a parent OU; this placement rule excludes the management account.
-3. Apply controls to landing zone accounts. Controls can be preventive, detective, or proactive rules.
+2. Choose optional service integrations. Accounts configured for service integrations must share a parent OU, except the management account.
 
 ### Exam cues
 
-- If the question says apply governance controls across accounts, think Control Tower landing zone, because its controls apply to landing zone accounts.
+- If the question says administer Control Tower, think the management account, because it launches and administers the service.
 - If the question says keep an existing organizational structure and choose integrations, think landing zone 4.0, because integrations are optional and a Security OU is no longer required.
 - If the question says change the home Region after setup, think choose it during setup, because it cannot be changed later.
 
@@ -115,4 +114,4 @@ AWS Control Tower sets up and governs a multi-account landing zone. A landing zo
 - Landing zone 4.0 was released in November 2025. It makes service integrations optional and removes the mandatory Security OU structure.
 - Account names can be customized. The home Region cannot change after setup.
 
-> **Trap:** Do not assume every landing zone always creates the same shared-account structure. The version and enabled service integrations determine the configuration.
+> **Trap:** Service integrations are optional in landing zone 4.0, so do not assume every integration is enabled.

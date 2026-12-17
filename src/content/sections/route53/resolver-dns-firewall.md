@@ -161,7 +161,7 @@ Route 53 Resolver DNS Firewall controls which domain names clients can resolve t
 
 1. Create a domain list, a collection of names to match, or select an AWS-managed list. Foundational rules can also select a query type. DNS Firewall Advanced detects DNS tunneling, which carries data through DNS, and DGA threats, which generate domain names for malicious use.
 2. Add rules to a rule group, a reusable rule collection, and associate the group with a VPC. Filtering also covers on-premises queries entering that protected VPC through Resolver endpoints.
-3. Choose an action for each rule. `ALLOW` permits the query and stops inspection; `BLOCK` stops inspection and returns the configured block response; `ALERT` stops inspection, permits the query and logs an alert in VPC Resolver query logs so you can test a rule before blocking. Queries with no match resolve normally.
+3. Choose an action for each rule. `ALLOW` permits the query and stops inspection; `BLOCK` stops inspection and returns the configured block response. Queries with no match resolve normally.
 
 For an allow-only policy, allow approved domains before a rule blocking the rest. Actions · Policy examples
 
@@ -172,7 +172,6 @@ By default, domain-list rules inspect all names in a DNS redirection chain, wher
 - If the question says block malicious domain lookups through Amazon-provided DNS, think DNS Firewall, because security groups and network ACLs cannot block that resolver path.
 - If the question says an allow list must deny everything else, think a later catch-all block rule, because unmatched queries resolve normally.
 - If the question says deploy common DNS controls across accounts, think RAM sharing or Firewall Manager policies, because rule groups can be reused across VPCs. Sharing · Organization policies
-- If the question says test a DNS Firewall rule before blocking traffic, think `ALERT` with VPC Resolver query logging, because `ALERT` permits matching queries while recording matches.
 
 ### Remember
 

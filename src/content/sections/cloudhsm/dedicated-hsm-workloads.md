@@ -171,7 +171,7 @@ AWS CloudHSM provides dedicated hardware security modules (HSMs), devices that s
 
 | Need | Choice |
 |---|---|
-| Dedicated HSMs and direct cryptographic interfaces | CloudHSM |
+| Dedicated HSMs with customer-managed users | CloudHSM |
 | Managed keys without operating HSMs | KMS |
 | KMS integration with a customer-managed HSM cluster | KMS CloudHSM key store |
 

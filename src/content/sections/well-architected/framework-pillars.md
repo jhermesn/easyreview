@@ -78,18 +78,18 @@ The AWS Well-Architected Framework is AWS's set of best practices for cloud arch
 
 The other pillars are operational excellence, performance efficiency, cost optimization and sustainability.
 
-Since November 16, 2026, the framework is one document in two parts. Cloud Foundations covers what an organization sets up once for all workloads (accounts, identity, observability, inventory, security, cost, networking), and Cloud Workloads holds the six pillars.
+Since November 16, 2026, the framework is one document in two parts. Cloud Foundations covers seven organization-wide capabilities to set up before production workloads: a multi-account environment, identity and access management, central observability, resource and inventory management, security and compliance, cloud financial management, and networking and connectivity. Cloud Workloads holds the six pillars.
 
 ### Exam cues
 
-- If the question says recover from failure or work consistently, think reliability.
+- If the question says perform the intended function correctly and consistently, think reliability.
 - If the question says protect data, systems and assets, think security.
 - If the question says organization-wide setup before the first workload, such as a landing zone, think Well-Architected Cloud Foundations.
 
 ### Remember
 
-- Six pillars; sustainability is the sixth.
+- Six pillars: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability.
 - November 16, 2026: one framework document, split into Cloud Foundations (seven capabilities) and Cloud Workloads (the pillars).
 - A workload is a set of components that deliver business value.
 
-> **Trap:** Reliability is more than uptime. It covers performing the intended function correctly and consistently, including operating and testing the workload through its lifecycle.
+> **Trap:** Reliability includes operating and testing a workload through its total lifecycle, as well as performing its intended function correctly and consistently.

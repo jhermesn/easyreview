@@ -62,13 +62,13 @@ revised:
     note: Two cards now cover the account alias and server certificate storage.
     cards: [iam-106]
 ---
-IAM controls who can do what in an AWS account. Users are identities for people, groups collect users, and policies hold the permissions. The principle of least privilege decides how much those policies allow.
+IAM controls access to AWS resources. User groups collect IAM users and pass group policy permissions to them. Least privilege limits permissions to what a task requires.
 
 ### How it works
 
 1. Create identities. AWS prefers roles with temporary credentials; an IAM user has long-term credentials.
-2. Collect users with the same job into a group.
-3. Attach policies to the group, user or role. A policy lists allowed or denied actions on resources.
+2. Collect users in a group when they need the same group permissions.
+3. Attach a policy to the group to give its permissions to every user in it.
 4. Start from AWS managed policies, then narrow them into customer managed policies that give only what each job needs.
 
 ### Exam cues
@@ -81,6 +81,5 @@ IAM controls who can do what in an AWS account. Users are identities for people,
 
 - Prefer temporary credentials (roles) over long-term IAM user keys.
 - For IAM users with long-term credentials, require MFA, update access keys and remove unused users and credentials.
-- An account alias replaces the numeric account ID in the IAM user sign-in URL with an easier name.
 
 > **Trap:** AWS managed policies do not always grant least privilege. They cover common use cases and can grant more than a specific task needs.

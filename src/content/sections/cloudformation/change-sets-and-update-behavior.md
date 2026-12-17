@@ -176,8 +176,8 @@ A CloudFormation change set is a preview of a proposed stack operation. It separ
 ### How it works
 
 1. Submit a template or parameter changes to create a change set. Creation checks common errors such as invalid properties, name conflicts, and quota constraints.
-2. Review resource changes, `Scope`, and replacement risk. For nested stacks, set `IncludeNestedStacks` to `true` and inspect the whole hierarchy.
-3. Execute the selected change set from the root. CloudFormation applies changes in dependency order and removes the stack's other change sets.
+2. Review resource changes and replacement risk.
+3. Execute the selected change set. CloudFormation applies changes in dependency order and removes the stack's other change sets.
 4. On replacement, CloudFormation usually creates a new resource, redirects dependents, and removes the old physical resource. A physical ID identifies the actual provisioned resource.
 
 | Update behavior | Resource effect |
@@ -186,19 +186,16 @@ A CloudFormation change set is a preview of a proposed stack operation. It separ
 | Some interruption | Update can disrupt resource operation |
 | Replacement | Create a resource with a new physical ID |
 
-The direct-update console workflow shows a change set preview. A stack policy's `Principal` is `*`.
+The direct-update console workflow shows a change set preview.
 
 ### Exam cues
 
-- If the question says roll out an Auto Scaling group in batches, think AutoScalingRollingUpdate, because it can maintain capacity and wait for readiness signals.
-- If the question says a database might be replaced, think `Replacement` and `RequiresRecreation`, because the preview exposes resource and property replacement requirements.
-- If the question says all child-stack changes need review, think `IncludeNestedStacks`, because it previews the hierarchy before root execution.
-- If the question says an RDS DB instance needs a major upgrade, think `EngineVersion` plus `AllowMajorVersionUpgrade: true`, because one selects the version and the other permits that major change.
+- If the question says review proposed stack changes before applying them, think change set, because it previews changes without executing them.
+- If the question says a property update may interrupt or replace a resource, think CloudFormation update behavior, because properties can require no interruption, some interruption, or replacement.
 
 ### Remember
 
 - `Replacement`: `True`, `False`, or `Conditional`.
-- `RequiresRecreation`: `Never`, `Conditionally`, or `Always`.
 - A `CREATE` change set leaves the stack in `REVIEW_IN_PROGRESS` with no provisioned resources until execution.
 
 > **Trap:** Passing change set creation checks does not guarantee successful execution. Runtime conditions can still fail.

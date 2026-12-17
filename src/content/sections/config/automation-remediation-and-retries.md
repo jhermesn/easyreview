@@ -287,7 +287,7 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 2. Supply the runbook's parameters. A **static parameter** stays fixed; a **dynamic parameter** receives the noncompliant resource ID at runtime.
 3. Choose manual or automatic remediation. Manual waits for an operator to select resources and start the action. Automatic starts for reported noncompliance and requires `AutomationAssumeRole`, the IAM role whose permissions Automation uses.
 4. Configure retries for failed automatic actions within a time window.
-5. For notifications, match `aws.config` events of type `Config Rules Compliance Change` in EventBridge and target an SNS topic, a channel for publishing messages to subscribers. `ComplianceChangeNotification` identifies a changed compliance result. This notification path is separate from automatic remediation.
+5. For notifications, match `aws.config` events of type `Config Rules Compliance Change` in EventBridge and target an SNS topic, a channel for publishing messages to subscribers. This notification path is separate from automatic remediation.
 
 ### Exam cues
 
@@ -295,7 +295,6 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 - If the question says automatically correct noncompliant resources, think Config remediation plus an Automation runbook, because the evaluation and corrective action have separate responsibilities.
 - If the question says alert on unrestricted incoming SSH but let a person decide the fix, think `restricted-ssh`, EventBridge, SNS, and manual remediation, because automatic correction is not required for notification.
 - If the question says detect old active IAM user access keys, think periodic `access-keys-rotated` with `maxAccessKeyAge`, because it compares key age with the configured threshold.
-- If the question says find old inactive IAM user access keys too, think IAM `ListAccessKeys`, because it returns each key's status and creation date while `access-keys-rotated` checks only active keys.
 - If the question says deploy checks and fixes across member accounts, think an organization conformance pack, because it packages both in the deployment template.
 - If the question says enable S3 server access logging for buckets without it, think `s3-bucket-logging-enabled` and `AWS-ConfigureS3BucketLogging`, because the rule detects missing logging and the runbook can remediate it automatically.
 
@@ -304,7 +303,7 @@ AWS Config **remediation** corrects a resource that a rule reports as noncomplia
 - Recording covers selected supported resource types. Continuous recording captures changes as they happen; daily recording retains only the latest changed state over 24 hours.
 - `access-keys-rotated` defaults to 90 days and excludes root user keys.
 - `restricted-ssh` checks unrestricted SSH from `0.0.0.0/0` or `::/0`, meaning any IPv4 or IPv6 address. It has both change and periodic triggers.
-- Automatic remediation requires `AutomationAssumeRole` even when a runbook can otherwise run without an explicit role.
+- Automatic remediation requires `AutomationAssumeRole`.
 - Config event delivery to EventBridge is best effort.
 
 > **Trap:** An EventBridge notification does not automatically fix the resource. Automatic remediation is configured separately.

@@ -57,7 +57,7 @@ AWS Budgets tracks costs against a spending target and can alert on actual or fo
 
 ### How it works
 
-1. Create a cost budget with a spending target and period, such as a monthly budget.
+1. Create a cost budget with a spending target and a period.
 2. Add a threshold for actual or forecasted spending.
 3. Send the alert by email or to an Amazon SNS topic.
 

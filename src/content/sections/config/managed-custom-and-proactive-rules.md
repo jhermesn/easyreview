@@ -262,7 +262,6 @@ An AWS Config **rule** compares resource settings with desired conditions and re
 
 ### Remember
 
-- The required-tags rule checks up to six tags on a resource.
 - Trigger type and evaluation mode answer different questions: when to run and which resource state to assess.
 - Proactive evaluation does not remediate or prevent deployment.
 

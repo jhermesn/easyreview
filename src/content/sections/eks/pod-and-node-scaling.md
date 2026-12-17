@@ -155,7 +155,6 @@ EKS scaling has separate workload and compute decisions. The Horizontal Pod Auto
 
 - If the question says install HPA on EKS, think the built-in Kubernetes API resource, because HPA needs a metrics source but no separate HPA installation. Configure kubectl to reach the cluster for the AWS walkthrough.
 - If the question says adjust Pod CPU and memory reservations, think Vertical Pod Autoscaler, because HPA changes replica counts.
-- If the question says HPA cannot read CPU utilization, think Metrics Server, because HPA needs a source for resource metrics.
 - If the question says HPA increased replicas but they cannot be scheduled, think node capacity and placement constraints, because HPA changes replicas without provisioning nodes.
 
 ### Remember

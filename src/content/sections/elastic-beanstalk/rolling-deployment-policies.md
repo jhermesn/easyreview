@@ -120,7 +120,7 @@ cards:
       - batch-options
       - batch-type
 ---
-Elastic Beanstalk rolling application deployments update code in batches to limit how much serving capacity is unavailable. Configuration updates that replace instances are a separate mechanism, with separate capacity and rollback settings. A batch is the group of instances processed together.
+Elastic Beanstalk rolling application deployments update code in batches to limit how much serving capacity is unavailable. Configuration updates that replace instances use a separate mechanism. A batch is the group of instances processed together.
 
 ### How it works
 
@@ -139,18 +139,18 @@ Elastic Beanstalk rolling application deployments update code in batches to limi
 | Traffic splitting | Launch a new fleet and evaluate a share of traffic | Original fleet remains available |
 | Blue/green | Deploy to a separate environment | Old environment remains available |
 
-Configuration updates use `MaxBatchSize` for replacement batch size and `MinInstancesInService` for minimum serving capacity. `RollingUpdateType` selects `Health`, `Time`, or `Immutable`. Time-based updates use `PauseTime`; health-based updates use `Timeout`. A failed rolling configuration update attempts another rolling update to restore the previous configuration. If that rollback fails, fix the underlying problem and update again.
+Configuration updates use a separate update policy from application deployments. Time-based updates use `PauseTime`; health-based updates use `Timeout`.
 
 ### Exam cues
 
 - If the question says update existing application instances without losing capacity, think Rolling with additional batch, because new capacity starts first.
 - If the question says a code deployment failed with mixed versions, think redeploy a known-good version, because application rolling deployments do not automatically restore every batch.
-- If the question says an instance type change needs controlled replacement capacity, think the configuration update policy, because application `BatchSize` does not control that mechanism.
+- If the question says an instance type change triggers instance replacement, think the configuration update policy, because this change uses a separate mechanism from application code deployment.
 
 ### Remember
 
 - Application settings: `DeploymentPolicy`, `BatchSize`, `BatchSizeType`.
-- Replacement settings: `MaxBatchSize`, `MinInstancesInService`, `RollingUpdateType`.
+- Instance-replacing configuration updates use a separate update policy.
 - Health-based configuration update timeout defaults to 30 minutes.
 
 > **Trap:** An instance type change is not just a rolling code deployment. It replaces instances and uses the configuration update policy.

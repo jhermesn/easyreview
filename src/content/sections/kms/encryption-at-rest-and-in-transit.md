@@ -71,7 +71,7 @@ Encryption protects data in two states. Data at rest sits in storage; data in tr
 | State | Protects | AWS tools |
 |---|---|---|
 | At rest | Data in storage | AWS KMS keys, server-side encryption in S3, EBS, RDS |
-| In transit | Data moving between systems | TLS with ACM certificates, AWS PrivateLink, VPN |
+| In transit | Data moving between systems | TLS with ACM certificates, AWS PrivateLink |
 
 ### Exam cues
 

@@ -76,6 +76,5 @@ An integration connects an API method to its backend. The integration type decid
 ### Remember
 
 - Integration timeout: 50 ms to 29 seconds; raise it only for Regional or private APIs.
-- A Lambda proxy response in the wrong format returns 502 Bad Gateway.
 
 > **Trap:** Regional and private APIs can request a higher integration timeout quota, but edge-optimized APIs cannot.

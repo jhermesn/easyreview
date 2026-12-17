@@ -182,8 +182,7 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 ### How it works
 
 1. Identify the workload's bottleneck: CPU, memory, local disk, or specialized math such as graphics.
-2. Pick the matching category, then the family and size inside it.
-3. Measure and resize as usage changes (right-sizing).
+2. Pick the matching category, then an instance family suited to the workload.
 
 | Category | Strength | Example workloads |
 |---|---|---|
@@ -214,4 +213,4 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 
 - Six categories: general purpose, compute, memory, storage, accelerated computing, HPC.
 
-> **Trap:** "Storage optimized" is about fast local instance storage, not about the most EBS capacity. Large EBS volumes attach to any category.
+> **Trap:** Storage optimized instances suit workloads that need high, sequential access to large data sets on local storage.

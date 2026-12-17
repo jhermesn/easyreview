@@ -212,8 +212,6 @@ S3 Versioning keeps earlier copies when an object is overwritten or deleted. An 
 
 - If the question says read an S3 object after a successful write or delete, think strong consistency, because later reads reflect that operation.
 
-- If the question says delete a versioned S3 bucket, think remove every version and delete marker, because CLI force does not remove versioned objects.
-- If the question says PUT or DELETE requests return 503 in a versioned bucket, think millions of versions of one object, because S3 can throttle the bucket.
 - If the question says verify the bucket account before a request, think expected bucket owner, because S3 rejects a mismatch.
 
 - If the question says an overwritten S3 file must be recovered, think versioning and retrieval of the earlier version, because each write retains a separate copy.

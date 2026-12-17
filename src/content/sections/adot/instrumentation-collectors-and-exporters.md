@@ -252,7 +252,6 @@ A metric is a measurement. A trace follows one request through an application, a
 
 ### Remember
 
-- Collector sequence: receivers, processors, exporters.
 - AMP signing service: `aps`; use the workspace Region and remote write permissions.
 - The documented collectorless Java path requires ADOT Java Agent 2.11.2 or later. It uses `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`, `OTEL_TRACES_EXPORTER=otlp`, and `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuf`.
 

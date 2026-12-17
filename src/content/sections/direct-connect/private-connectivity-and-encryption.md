@@ -104,13 +104,12 @@ revised:
     note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [direct-connect-008]
 ---
-Direct Connect encryption builds on its private network connection. A private path is not automatically an encrypted path.
+Traffic over Direct Connect is not encrypted in transit by default.
 
 ### How it works
 
-1. Create a virtual interface, a logical connection to an AWS destination.
-2. If encryption is required, use Site-to-Site VPN tunnels, encrypted links using IPsec, over a public interface, or MACsec, link-level encryption, on a supported connection. IPsec encrypts between VPN endpoints; MACsec encrypts the link between the customer device and the Direct Connect device.
-3. To encrypt traffic without public IP addresses, use private IP Site-to-Site VPN over Direct Connect. For active and passive private virtual interfaces, use local preference Border Gateway Protocol (BGP) communities to influence route selection. Private IP VPN and routing
+1. If encryption is required, use Site-to-Site VPN tunnels, encrypted links using IPsec, over a public virtual interface, or MACsec, link-level encryption, on a supported connection. IPsec encrypts between VPN endpoints; MACsec encrypts the link between the customer device and the Direct Connect device.
+2. To encrypt traffic without public IP addresses, use private IP Site-to-Site VPN over Direct Connect. For active and passive private virtual interfaces, use local preference Border Gateway Protocol (BGP) communities to influence route selection.
 
 ### Exam cues
 

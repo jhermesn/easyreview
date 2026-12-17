@@ -94,7 +94,7 @@ revised:
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [appsync-008]
 ---
-An AWS AppSync GraphQL API gives clients a way to request selected data from several sources. A schema describes the available data, while resolvers handle the fields in a request.
+An AWS AppSync GraphQL API gives clients a way to request selected data. A schema describes the available data, while resolvers handle the fields in a request.
 
 ### How it works
 
@@ -107,7 +107,7 @@ An AWS AppSync GraphQL API gives clients a way to request selected data from sev
 
 ### Exam cues
 
-- If the question says a mobile app needs data from multiple sources through one GraphQL endpoint, think AWS AppSync, because it can connect those sources to one API.
+- If the question says a mobile app needs only selected fields from a data source, think GraphQL with AWS AppSync, because clients specify the data they need.
 - If the question says a web app needs live updates after GraphQL mutations, think AppSync subscriptions, because mutations trigger them over managed WebSocket connections.
 - If the question says a GraphQL API needs to read and write DynamoDB items, think AppSync resolvers, because they can use GetItem and PutItem.
 - If the question says an AppSync custom domain needs HTTPS, think an ACM certificate in us-east-1 and DNS to CloudFront, because AppSync uses a CloudFront distribution for the domain.

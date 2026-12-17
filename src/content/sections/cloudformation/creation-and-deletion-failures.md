@@ -133,7 +133,6 @@ CloudFormation events explain which resource operation failed and why. Recovery 
 2. For EC2 bootstrap, inspect the relevant logs. Bootstrap means the software installation and configuration performed as an instance starts.
 3. If failed creation ends in `ROLLBACK_COMPLETE`, delete and recreate the stack. For investigation and resumption, choose `Preserve successfully provisioned resources` before the operation, then troubleshoot and retry or update.
 4. For `DELETE_FAILED`, fix the blocking resource and retry, retain selected failed resources, or force-delete the stack while leaving undeletable resources and their dependencies.
-5. For `UPDATE_ROLLBACK_FAILED`, fix the rollback blocker (such as permissions, quotas, or out-of-band changes) and run `Continue update rollback`. If a resource cannot be fixed, skip only rollback-failing resources with `ResourcesToSkip` and reconcile them with the template before the next update.
 
 | Linux log | Diagnose |
 |---|---|
@@ -148,15 +147,12 @@ CloudFormation events explain which resource operation failed and why. Recovery 
 - If the question says a non-empty S3 bucket blocks stack deletion, think empty and retry or retain the bucket, because the bucket contents prevent deletion.
 - If the question says a failed initial deployment must be inspected and resumed, think preserve successfully provisioned resources, because automatic rollback would remove the successful creations.
 - If the question says `ROLLBACK_COMPLETE` after the first create, think delete and recreate, because that state allows only deletion.
-- If the question says a stack is stuck in `UPDATE_ROLLBACK_FAILED`, think fix the cause and run `Continue update rollback` (with `ResourcesToSkip` only for unfixable rollback blockers), because further updates are blocked until `UPDATE_ROLLBACK_COMPLETE`.
 - If the question says a stack operation fails on permissions or quotas, think underlying service permissions and resource quotas, because CloudFormation needs both to provision resources.
-- If the question says `InsufficientFreeAddressesInSubnet`, think available private IP addresses in `DescribeSubnets`, because the request needs more unused addresses than the subnet has.
 
 ### Remember
 
 - Missing delete permission or an in-use security group can also prevent deletion.
 - `FORCE_DELETE_STACK` is a recovery option for `DELETE_FAILED`; resources can remain afterward.
-- Termination protection defaults to off, applies through the root stack to nested stacks, and rejects deletion without changing stack status.
-- `ResourcesToSkip` accepts only resources that failed during rollback and marks them `UPDATE_COMPLETE` without aligning them to the template.
+- Termination protection is disabled by default and rejects deletion without changing stack status.
 
-> **Trap:** Termination protection does not prevent an update from removing a nested stack. A blocked deletion request does not itself put the stack in DELETE_FAILED.
+> **Trap:** A blocked deletion request does not itself put the stack in `DELETE_FAILED`.

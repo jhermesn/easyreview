@@ -248,6 +248,6 @@ For event notifications, configure an Aurora event subscription with resources, 
 
 - Switchover RPO: 0. Failover can lose unreplicated writes; --allow-data-loss accepts this.
 - Parameter groups, alarms and service integrations need regional alignment.
-- Unplanned failover RPO: typically seconds. Aurora PostgreSQL `rds.global_db_rpo` pauses primary commits when every secondary lags past it.
+- Unplanned failover RPO: typically seconds.
 
 > **Trap:** Global replication is asynchronous. An unchanged endpoint name does not remove replication loss or DNS propagation concerns during failover.

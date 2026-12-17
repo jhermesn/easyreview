@@ -24,16 +24,16 @@ revised:
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: []
 ---
-ECS Anywhere extends an ECS cluster to servers you own: the same task definitions and console, with the containers running on premises.
+ECS Anywhere registers external instances, such as on-premises servers or virtual machines, with an ECS cluster.
 
 ### How it works
 
-1. Register an on-premises server or VM with Systems Manager and the ECS cluster (the install script adds the SSM and ECS agents).
-2. ECS schedules tasks on it with the `EXTERNAL` launch type.
+1. Register an external server, such as an on-premises server or VM, with an ECS cluster.
+2. Service load balancing is not supported for external instances.
 
 ### Exam cues
 
-- If the question says run ECS tasks on premises with one control plane, think ECS Anywhere.
+- If the question says run containers on on-premises servers in an ECS cluster, think ECS Anywhere, because it registers external instances with the cluster.
 - If the question says on-premises tasks must receive load-balanced inbound traffic, ECS Anywhere is a poor fit.
 
 ### Remember
@@ -41,4 +41,4 @@ ECS Anywhere extends an ECS cluster to servers you own: the same task definition
 - External instances join an existing ECS cluster.
 - No service load balancing; best for outbound or processing work.
 
-> **Trap:** ECS Anywhere and EKS Anywhere differ: ECS Anywhere keeps the AWS-managed ECS control plane, while EKS Anywhere puts the Kubernetes control plane on your hardware.
+> **Trap:** ECS Anywhere external instances are not suitable for services that require service load balancing.

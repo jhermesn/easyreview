@@ -212,8 +212,6 @@ Origin access control (OAC) lets CloudFront authenticate to an S3 bucket so the 
 
 For `no-override`, add `Authorization` to the cache policy on relevant S3 behaviors so CloudFront forwards the viewer's header.
 
-For supported ALBs, NLBs and EC2 instances in private subnets, choose a CloudFront VPC origin to keep the origin private. This is a separate origin access mechanism from S3 OAC.
-
 ### Exam cues
 
 - If the question says an ALB origin must reject requests missing a CloudFront header, think a listener rule checking the header, because CloudFront adds it to origin requests.
