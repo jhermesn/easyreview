@@ -57,7 +57,7 @@ Load balancer designs can combine load balancers, target registration methods, a
 - If traffic from a consumer VPC must reach appliances in another VPC, think Gateway Load Balancer endpoint and consumer route tables, because the routes direct traffic to that endpoint.
 - If an NLB target is registered by instance ID, think the primary private IP on the primary network interface, because that is where the NLB sends traffic.
 - If an ALB must reach on-premises servers over Direct Connect or Site-to-Site VPN, think the `ip` target type, because it can register those servers.
-- If a Classic Load Balancer must serve multiple HTTPS sites, think one certificate with a SAN for each site, because Classic Load Balancers do not support SNI.
+- If a Classic Load Balancer must serve multiple HTTPS sites, think one certificate with a SAN for each site, because SNI is unavailable on that load balancer type.
 
 ### Remember
 
