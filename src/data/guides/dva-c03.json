@@ -45,7 +45,8 @@
                 "event-processing-patterns/backpressure-and-idempotency",
                 "eventbridge/target-retries-and-dead-letter-queues",
                 "step-functions/retry-and-catch",
-                "sdks/credential-providers-pagination-and-retries"
+                "sdks/credential-providers-pagination-and-retries",
+                "step-functions/activities-and-heartbeats"
               ]
             },
             {
@@ -122,7 +123,8 @@
                 "rekognition/image-and-video-analysis",
                 "quicksight/basics",
                 "reference-architectures/rag-generative-ai-application",
-                "rekognition/video-jobs-and-face-collections"
+                "rekognition/video-jobs-and-face-collections",
+                "bedrock/invocation-permissions"
               ]
             }
           ]
@@ -204,7 +206,8 @@
                 "s3/buckets-objects-and-durability",
                 "aurora/basics",
                 "ebs/volume-types-basics",
-                "efs/basics"
+                "efs/basics",
+                "elasticache/engines-replicas-and-multi-az"
               ]
             },
             {
@@ -213,7 +216,8 @@
               "text": "Determine the appropriate caching solution based on data store selection.",
               "sections": [
                 "elasticache/use-cases-and-engine-choice",
-                "dynamodb/dax-read-caching"
+                "dynamodb/dax-read-caching",
+                "elasticache/engines-replicas-and-multi-az"
               ]
             },
             {
@@ -383,7 +387,8 @@
               "sections": [
                 "secrets-manager/basics",
                 "secrets-manager/secret-versions-and-runtime-access",
-                "systems-manager/securestring-encryption"
+                "systems-manager/securestring-encryption",
+                "secrets-manager/managed-and-lambda-rotation"
               ]
             }
           ]
@@ -399,7 +404,8 @@
               "sections": [
                 "bedrock/security-and-monitoring",
                 "bedrock/foundation-models-on-bedrock",
-                "reference-architectures/rag-generative-ai-application"
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock/invocation-permissions"
               ]
             },
             {
@@ -497,7 +503,8 @@
                 "secrets-manager/secret-versions-and-runtime-access",
                 "appconfig/configuration-validation",
                 "api-gateway/deployments-and-stages",
-                "appconfig/deployment-strategies-and-alarm-rollback"
+                "appconfig/deployment-strategies-and-alarm-rollback",
+                "secrets-manager/managed-and-lambda-rotation"
               ]
             },
             {
@@ -834,7 +841,8 @@
               "sections": [
                 "dynamodb/dax-read-caching",
                 "elasticache/use-cases-and-engine-choice",
-                "cloudfront/cache-behaviors-and-policies"
+                "cloudfront/cache-behaviors-and-policies",
+                "elasticache/engines-replicas-and-multi-az"
               ]
             },
             {

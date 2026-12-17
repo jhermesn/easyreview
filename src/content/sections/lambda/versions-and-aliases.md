@@ -87,6 +87,9 @@ facts:
   - id: code-signing-deployment-only
     text: "Adding a Lambda code signing configuration to a function with unsigned code leaves that code running until a new package is deployed."
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-codesigning.html
+  - id: alias-in-mapping
+    text: "When an event source mapping or a resource-based policy names an alias ARN instead of a version, publishing a new version only requires moving the alias, not editing the mapping or policy."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/using-aliases.html
 diagrams:
   - id: lambda-weighted-alias-routing
     title: Only alias invocations participate in a weighted release
@@ -220,6 +223,10 @@ cards:
     a: "No. The existing code keeps running until a new package is deployed; the configuration governs new deployments."
     trap: true
     facts: [code-signing-deployment-only]
+  - id: lambda-122
+    q: "Every new Lambda version forces the team to update all event source mappings with the new version ARN. How can they stop doing that?"
+    a: "Point the mappings at an alias ARN, then move the alias to each new version."
+    facts: [alias-in-mapping]
 revised:
   - date: 2026-11-23
     note: The card now covers the total size limit for environment variables.

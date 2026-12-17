@@ -27,6 +27,12 @@ facts:
   - id: cold-start
     text: "A cold start happens when Lambda prepares a new execution environment by downloading code, starting the environment and running initialization code; Lambda may reuse an environment for later invocations, but reuse is not guaranteed."
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html#cold-start-latency
+  - id: init-outside-handler
+    text: "AWS recommends creating SDK clients and database connections outside the function handler so later invocations in the same execution environment reuse them."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html#function-code
+  - id: no-user-state
+    text: "Because execution environments are reused, AWS advises against keeping user data or other sensitive information in them between invocations."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html#function-code
 cards:
   - id: lambda-060
     q: A CPU-bound Lambda function at 512 MB runs slowly, and its memory use is low. Which setting speeds it up?
@@ -55,6 +61,15 @@ cards:
     a: "No. A reused execution environment keeps it, but a cold start creates a new environment without it."
     trap: true
     facts: [cold-start]
+  - id: lambda-123
+    q: "A frequently called Lambda function opens a JDBC connection on every invocation and pays the setup latency each time. Where should the connection be created?"
+    a: "In the function code outside the handler, so later invocations in the same execution environment reuse it."
+    facts: [init-outside-handler]
+  - id: lambda-124
+    q: "Should a function cache one user's data in global variables for the next invocation?"
+    a: "No. Environments are reused across invocations, so AWS advises against keeping user data or sensitive state there."
+    trap: true
+    facts: [no-user-state]
 revised:
   - date: 2026-12-13
     note: The 30-minute timeout limit applies to on-demand Event Functions; some Managed Instances invocations allow longer.
