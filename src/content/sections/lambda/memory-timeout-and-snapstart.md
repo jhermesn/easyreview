@@ -62,7 +62,7 @@ cards:
     trap: true
     facts: [cold-start]
   - id: lambda-123
-    q: "A frequently called Lambda function opens a JDBC connection on every invocation and pays the setup latency each time. Where should the connection be created?"
+    q: "Where should Lambda function code create database connections and SDK clients so later invocations can reuse them?"
     a: "In the function code outside the handler, so later invocations in the same execution environment reuse it."
     facts: [init-outside-handler]
   - id: lambda-124

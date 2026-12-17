@@ -20,8 +20,8 @@ facts:
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference
 cards:
   - id: bedrock-067
-    q: A Lambda function gets AccessDeniedException when it calls a Bedrock foundation model. Its role has no Bedrock permissions. What is the least-privilege fix?
-    a: Add a policy to the execution role that allows bedrock:InvokeModel on that model's foundation-model ARN.
+    q: "What permission should code have to call one specific Amazon Bedrock foundation model with least privilege?"
+    a: "Allow bedrock:InvokeModel on that model's foundation-model ARN, not a broad managed policy."
     facts: [invoke-actions, model-arn, least-privilege]
   - id: bedrock-068
     q: Is attaching AmazonBedrockFullAccess the least-privilege way to let an app invoke one model?

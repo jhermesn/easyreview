@@ -137,8 +137,8 @@ cards:
     a: Previous-generation Magnetic volumes. Cold HDD is another option for infrequently accessed sequential data.
     facts: [magnetic-previous, sc1]
   - id: ebs-062
-    q: How can a transaction-intensive EBS workload maintain high IOPS while limiting latency?
-    a: Keep queue length low and provide enough IOPS for the volume.
+    q: "What keeps latency low for an EBS volume that serves many small, random I/O requests?"
+    a: "Keep the queue length low while giving the volume enough IOPS."
     facts: [transaction-queue]
   - id: ebs-010
     q: When should an EC2 workload choose EBS gp3 rather than io2 Block Express?

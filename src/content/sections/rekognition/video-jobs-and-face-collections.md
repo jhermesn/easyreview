@@ -41,8 +41,8 @@ cards:
     trap: true
     facts: [video-consumers]
   - id: rekognition-014
-    q: Security footage lands in S3. The team must find where known people appear, using photos of them taken earlier. Which Rekognition steps fit?
-    a: Index the known faces into a collection with IndexFaces, then run StartFaceSearch on the video and read GetFaceSearch after the SNS notification.
+    q: "How does Rekognition Video find people from a face collection in a video stored in S3?"
+    a: "Index their faces with IndexFaces first, then start StartFaceSearch on the video and call GetFaceSearch after the SNS completion message."
     facts: [index-faces, face-search-video, video-sns]
   - id: rekognition-015
     q: After indexing employee photos into a Rekognition collection, can the team retrieve the original images from the collection?

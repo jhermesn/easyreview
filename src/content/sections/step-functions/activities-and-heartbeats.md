@@ -26,12 +26,12 @@ facts:
     source: https://docs.aws.amazon.com/step-functions/latest/dg/state-task.html#task-state-fields
 cards:
   - id: step-functions-027
-    q: Activity workers on tablets sometimes die mid-task (for example, a dead battery). The workflow must hand the task to another worker quickly and fail after three tries. What should the Task state set?
-    a: A short HeartbeatSeconds so a silent worker fails the state with States.Timeout, plus a Retry with MaxAttempts 3.
+    q: "How does a Step Functions Task state notice that an activity worker went silent well before the task's overall timeout?"
+    a: "Set HeartbeatSeconds lower than TimeoutSeconds; a missed heartbeat fails the state with States.Timeout right away."
     facts: [heartbeat-seconds]
   - id: step-functions-028
-    q: An app on employee devices acts as a Step Functions activity worker. Which API calls does it make?
-    a: GetActivityTask to receive work, SendTaskHeartbeat while working, and SendTaskSuccess or SendTaskFailure when done (after the activity exists, created with CreateActivity).
+    q: "Which API calls does a Step Functions activity worker make to get work, show progress and report the outcome?"
+    a: "GetActivityTask to receive work, SendTaskHeartbeat while working, and SendTaskSuccess or SendTaskFailure when done; the activity itself is created first with CreateActivity."
     facts: [get-task, report, create-activity]
   - id: step-functions-029
     q: Without HeartbeatSeconds or TimeoutSeconds, how long does an activity task wait for a worker's result?

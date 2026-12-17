@@ -224,7 +224,7 @@ cards:
     trap: true
     facts: [code-signing-deployment-only]
   - id: lambda-122
-    q: "Every new Lambda version forces the team to update all event source mappings with the new version ARN. How can they stop doing that?"
+    q: "How can event source mappings keep invoking the right code when new Lambda versions are published, without being edited?"
     a: "Point the mappings at an alias ARN, then move the alias to each new version."
     facts: [alias-in-mapping]
 revised:

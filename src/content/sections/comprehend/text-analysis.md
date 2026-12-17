@@ -40,7 +40,7 @@ cards:
     trap: true
     facts: [nlp]
   - id: comprehend-006
-    q: "Which AWS service extracts medical entities from physician notes, discharge summaries and test results?"
+    q: "Which AWS service detects medical entities such as conditions and medications in unstructured clinical text?"
     a: "Amazon Comprehend Medical, the clinical-text version of Comprehend."
     facts: [comprehend-medical]
   - id: comprehend-009

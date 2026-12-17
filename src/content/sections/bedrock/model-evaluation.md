@@ -29,8 +29,8 @@ facts:
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-prompt-datasets.html#model-evaluation-prompt-datasets-builtin
 cards:
   - id: bedrock-035
-    q: A bank wants its own compliance experts to rate several foundation models on its customer questions. Which Amazon Bedrock feature fits?
-    a: A model evaluation job that uses human workers (the bank's own work team).
+    q: "Which Amazon Bedrock model evaluation option lets an organization's own subject experts score model responses?"
+    a: "A model evaluation job that uses human workers from the organization's own work team."
     facts: [human, types]
   - id: bedrock-036
     q: A team wants to quickly compare candidate models on accuracy, robustness and toxicity with standard datasets. Which Amazon Bedrock option fits?

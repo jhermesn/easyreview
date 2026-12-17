@@ -11,7 +11,7 @@ facts:
     source: https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html
 cards:
   - id: cloudhsm-013
-    q: "A regulation requires encryption keys in a single-tenant hardware security module that only the company controls. Which AWS service fits?"
+    q: "Which AWS service gives a customer dedicated, single-tenant hardware security modules under the customer's sole control?"
     a: "AWS CloudHSM."
     facts: [dedicated-hsm]
   - id: cloudhsm-014
