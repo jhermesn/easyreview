@@ -445,6 +445,7 @@
                 "fsx-for-openzfs/nfs-snapshots-and-clones",
                 "s3/replication",
                 "s3/design-details-5",
+                "s3/design-details-6",
                 "reference-architectures/backup-and-cross-region-restore"
               ]
             },
@@ -658,6 +659,7 @@
                 "s3/access-points-and-cors",
                 "s3/public-access-and-object-ownership",
                 "s3/design-details-5",
+                "s3/design-details-6",
                 "eks/pod-identity",
                 "iam/passrole-and-service-linked-roles",
                 "iam/users-groups-and-policies",

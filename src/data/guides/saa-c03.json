@@ -1352,7 +1352,6 @@
                 "ec2/placement-groups-and-efa",
                 "ec2/accelerated-computing-for-ai",
                 "ec2/hibernation-user-data-and-instance-connect",
-                "ec2/design-details-6",
                 "ec2/ip-addresses-and-network-interfaces",
                 "workspaces/virtual-desktops-and-secure-browser"
               ]
@@ -2264,8 +2263,7 @@
               "sections": [
                 "ec2-auto-scaling/scaling-policy-selection",
                 "ec2-auto-scaling/warm-pools",
-                "ec2/hibernation-user-data-and-instance-connect",
-                "ec2/design-details-6"
+                "ec2/hibernation-user-data-and-instance-connect"
               ]
             },
             {
@@ -2286,7 +2284,6 @@
               "sections": [
                 "scalable-architectures/scaling-state-and-coupling",
                 "ec2/hibernation-user-data-and-instance-connect",
-                "ec2/design-details-6",
                 "ec2-auto-scaling/scaling-policy-selection",
                 "ec2-auto-scaling/warm-pools"
               ]
