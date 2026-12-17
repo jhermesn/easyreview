@@ -115,13 +115,13 @@ facts:
     text: By default, lifecycle deletion leaves the source bundle in S3; the policy can also delete it.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/applications-lifecycle.html
   - id: ecs-cluster
-    text: Elastic Beanstalk creates the ECS cluster and manages its tasks for an ECS managed Docker environment.
+    text: "On the ECS-based Docker platform, Elastic Beanstalk creates the ECS cluster and manages its tasks."
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_ecs.html#create_deploy_docker_ecs_platform
   - id: environment-stack
     text: Elastic Beanstalk uses a CloudFormation stack to launch environment resources and apply configuration changes.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/GettingStarted.html
   - id: environment-monitoring
-    text: Elastic Beanstalk uses CloudWatch for environment monitoring and alarms; resource metrics support basic health monitoring.
+    text: "Elastic Beanstalk uses Amazon CloudWatch to monitor environment resources, and CloudWatch alarms can watch those metrics."
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.cloudwatch.html
 cards:
   - id: elastic-beanstalk-069
@@ -268,13 +268,13 @@ Elastic Beanstalk Standard deploys application code on managed EC2 environments.
 
 For the Standard Docker platform without Compose, use a `Dockerfile` to build an image locally or `Dockerrun.aws.json v1` to identify an image in a hosted repository. An image is the packaged container software. If both files are provided, put both at the archive root; the Dockerfile determines the image.
 
-For multiple containers, use Docker Compose or ECS managed Docker. The ECS managed branch uses `Dockerrun.aws.json v2`; Elastic Beanstalk creates the ECS cluster and manages its tasks.
+For multiple containers, use Docker Compose or the ECS-based Docker platform. That platform uses `Dockerrun.aws.json v2`; Elastic Beanstalk creates the ECS cluster and manages its tasks.
 
 ### Exam cues
 
 - If the question says encrypt the load balancer connection to instances, think HTTPS forwarding and instance TLS termination, because the backend connection needs encryption too.
 - If the question says version creation fails at the quota, think manual deletion, because the lifecycle policy runs after successful creation.
-- If the question says deploy several containers, think Docker Compose or ECS managed Docker, because both support multiple containers.
+- If the question says deploy several containers, think Docker Compose or the ECS-based Docker platform, because both support multiple containers.
 - If the question says redirect HTTP at the load balancer, think an Application Load Balancer redirect, because instances do not need redirect rules.
 - If the question says set environment creation options in the bundle, think `env.yaml`, because it can define the name, solution stack and links.
 - If the question says deploy application code, think `eb deploy`, because `update-application` changes application properties.

@@ -75,7 +75,7 @@ facts:
     text: "An HTTP API Lambda authorizer evaluates the caller's identity source and returns an allow or deny decision before API Gateway invokes the backend integration."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html
   - id: sts-sign
-    text: "Clients can sign requests to IAM-protected REST API methods with temporary AWS STS credentials, including the session token."
+    text: "A request signed with temporary AWS STS credentials must also carry the session token returned with them, which AWS uses to validate those credentials."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html
   - id: authorizer-policy
     text: "A REST API Lambda authorizer returns an IAM policy and principal identifier for API Gateway to evaluate."

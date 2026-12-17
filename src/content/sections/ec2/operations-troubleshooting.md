@@ -55,7 +55,7 @@ facts:
     text: "EC2 Instance Savings Plans save up to 72% for one family in one Region while allowing changes of size, operating system and tenancy; Compute Savings Plans save up to 66% across families and Regions and also cover Fargate and Lambda."
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
   - id: instance-id-not-found
-    text: "EC2 InvalidInstanceID.NotFound can mean the instance is in another Region or that a recently created ID has not propagated."
+    text: "EC2 InvalidInstanceID.NotFound can occur because a recently created instance ID has not yet propagated through the system."
     source: https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html
   - id: cli-region
     text: "The AWS CLI uses its configured default Region unless another Region is selected for the request."
@@ -63,7 +63,7 @@ facts:
 cards:
   - id: ec2-238
     q: "An EC2 API request cannot find a recently launched instance ID. What should be checked?"
-    a: "Check the request Region and allow for propagation of the new ID."
+    a: "Allow time for the new ID to propagate through EC2, then retry the request."
     facts: [instance-id-not-found, cli-region]
   - id: ec2-177
     q: "How does NoReboot affect EC2 AMI creation from a running instance?"
@@ -131,6 +131,9 @@ cards:
     a: "Yes. The plan allows size, operating-system and tenancy changes within its committed family and Region."
     facts: [sp-rates]
 revised:
+  - date: 2026-12-17
+    note: "A not-found error for a new instance ID is explained by ID propagation."
+    cards: [ec2-238]
   - date: 2026-12-14
     note: "Clarified why image creation reboots the instance by default."
     cards: []

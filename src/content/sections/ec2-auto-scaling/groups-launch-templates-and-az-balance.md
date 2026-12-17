@@ -13,8 +13,8 @@ facts:
     text: Creating a group from an existing instance can copy its AMI ID into the launch configuration.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-from-instance.html
   - id: group-vpc-subnets
-    text: An Auto Scaling group launches instances into the VPC subnets specified on the group.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-launch-template.html
+    text: "Auto Scaling instances launch into the subnets the Auto Scaling group specifies; subnets in the launch template are ignored."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-in-vpc.html#as-vpc-network-interfaces
   - id: template
     text: A launch template is a versioned set of instance launch settings, including the machine image, instance type and security groups.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html#launch-templates

@@ -69,9 +69,6 @@ facts:
   - id: lambda-console-schedule
     text: "The Lambda console Add trigger flow can create an EventBridge Scheduler schedule for a function."
     source: https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.html
-  - id: lambda-rds-client
-    text: "A Lambda function can use the AWS SDK for Python to call RDS APIs."
-    source: https://docs.aws.amazon.com/lambda/latest/dg/services-rds.html
   - id: rds-snapshot-api
     text: "The RDS CreateDBSnapshot API creates a DB instance snapshot."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBSnapshot.html

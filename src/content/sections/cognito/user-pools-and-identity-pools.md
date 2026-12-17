@@ -31,7 +31,7 @@ facts:
     text: "Amazon Cognito user pools provide managed login pages whose logos, backgrounds and styles can be customized for an application."
     source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html
   - id: sync-data
-    text: "Amazon Cognito Sync synchronizes identity-associated application data across devices."
+    text: "Amazon Cognito Sync, which synchronizes identity-associated data across devices, is closed to new customers; AWS points new applications to AWS AppSync or DynamoDB."
     source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync.html
   - id: sync-closed
     text: "Amazon Cognito Sync is closed to new customers; AWS identifies AWS AppSync and DynamoDB as alternatives."

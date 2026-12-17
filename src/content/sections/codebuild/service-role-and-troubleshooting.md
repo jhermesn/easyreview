@@ -38,13 +38,13 @@ facts:
     text: An S3 bucket policy can restrict requests to a particular VPC endpoint using aws:sourceVpce.
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html#bucket-policies-s3
   - id: artifact-write
-    text: "The CodeBuild service role needs S3 write permission to upload build output to an S3 bucket."
-    source: https://docs.aws.amazon.com/codebuild/latest/userguide/setting-up-service-role.html
+    text: "For CodeBuild to put build output objects in an S3 bucket, its service role needs s3:PutObject on that bucket."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-serverlessrepo-auto-publish.html
   - id: ecr-pull-role
     text: "For a cross-account ECR build image, CodeBuild must use its service role as image pull credentials."
     source: https://docs.aws.amazon.com/codebuild/latest/userguide/sample-ecr.html
   - id: ecr-pull-access
-    text: "The ECR repository must allow the identity pulling the CodeBuild build image to access it."
+    text: "The ECR repository needs added permissions when a CodeBuild project pulls its image with CODEBUILD credentials or uses an image from another account through its service role."
     source: https://docs.aws.amazon.com/codebuild/latest/userguide/sample-ecr.html
   - id: debug-breakpoint
     text: "With session connections enabled, codebuild-breakpoint pauses a build for inspection through Systems Manager Session Manager."

@@ -7,7 +7,7 @@ revised:
     note: The AWS Encryption SDK generates a new data key for each encryption operation unless data key caching is enabled.
 facts:
   - id: key-types
-    text: AWS KMS provides symmetric encryption keys and asymmetric keys for supported cryptographic operations.
+    text: "AWS KMS supports asymmetric KMS keys alongside its symmetric encryption KMS keys."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html
   - id: random-bytes
     text: The KMS GenerateRandom operation returns a cryptographically secure random byte string.

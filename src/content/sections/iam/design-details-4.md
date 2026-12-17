@@ -2,6 +2,10 @@
 title: "Role profiles and policy validation"
 level: associate
 order: 220
+revised:
+  - date: 2026-12-17
+    note: "The policy syntax card now asks about single-value lists, as the policy grammar states."
+    cards: [iam-178]
 facts:
   - id: cli-role-profile
     text: "An AWS CLI named profile can specify role_arn and a credential source, and --profile selects that profile."
@@ -10,7 +14,7 @@ facts:
     text: "EC2 DescribeInstances DryRun checks authorization and returns DryRunOperation when authorized or UnauthorizedOperation otherwise."
     source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeInstances.html
   - id: policy-json-syntax
-    text: "IAM JSON policy syntax uses commas between members and does not allow a trailing comma after the last member."
+    text: "In IAM policy grammar, a list that holds a single value is written without a trailing comma."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html
 cards:
   - id: iam-187
@@ -22,8 +26,8 @@ cards:
     a: "DryRunOperation means the permission check succeeded; UnauthorizedOperation means it did not."
     facts: [describe-instances-dryrun]
   - id: iam-178
-    q: "What JSON punctuation should be checked when an IAM policy fails syntax validation?"
-    a: "Separate members with commas and omit the trailing comma after the last member."
+    q: "How is an IAM policy list that holds a single value written?"
+    a: "Without a trailing comma after that value."
     facts: [policy-json-syntax]
 ---
 An AWS CLI named profile can select a configured role. EC2 DryRun results and IAM policy JSON syntax help interpret authorization checks and policy validation.

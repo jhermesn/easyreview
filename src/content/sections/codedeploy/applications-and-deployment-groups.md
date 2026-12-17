@@ -5,7 +5,7 @@ order: 10
 facts:
   - id: agent-user-data
     text: EC2 user data can install the CodeDeploy agent on instances in an Auto Scaling group.
-    source: https://docs.aws.amazon.com/cdk/api/v2/python/aws_cdk.aws_codedeploy/ServerDeploymentGroupProps.html#aws_cdk.aws_codedeploy.ServerDeploymentGroupProps.install_agent
+    source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_codedeploy.ServerDeploymentGroupProps.html#installagent
   - id: launch-template-user-data
     text: An EC2 launch template can supply user data to an instance.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-ec2-launchtemplate-launchtemplatedata.html#cfn-ec2-launchtemplate-launchtemplatedata-userdata

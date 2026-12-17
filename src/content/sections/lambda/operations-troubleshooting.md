@@ -19,7 +19,7 @@ facts:
     text: "Lambda function error rate is the Errors metric divided by Invocations."
     source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html
   - id: create-role-error
-    text: "A newly created execution role may temporarily be unavailable for Lambda to assume when CreateFunction is called."
+    text: "A newly created IAM role can take a few seconds to become available, so creating a Lambda function with it right away can fail until the role propagates."
     source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-walkthrough.html
   - id: create-errors
     text: "CreateFunction reports distinct errors for invalid parameters, exhausted code storage, resource conflicts, and service failures."

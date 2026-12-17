@@ -2,6 +2,10 @@
 title: Policy evaluation
 level: associate
 order: 20
+revised:
+  - date: 2026-12-17
+    note: "The statement card now asks which request parts IAM compares with each statement."
+    cards: [iam-180]
 facts:
   - id: unsupported-resource-wildcard
     text: "For an IAM action that applies to all resources in a service, the Resource element uses a wildcard."
@@ -112,7 +116,7 @@ facts:
     text: "An S3 object ARN with a wildcard after a key prefix matches keys that begin with that prefix."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html#reference_policies_elements_resource_wildcards
   - id: statement-combinations
-    text: "An IAM resource policy statement applies to each matching principal, action and resource combination when its conditions and other applicable policy rules permit it."
+    text: "IAM evaluates a request by comparing its principal, action, resource and condition context with the elements of each policy statement."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html
 cards:
   - id: iam-137
@@ -219,8 +223,8 @@ cards:
     a: "Use an S3 object ARN containing the prefix followed by a wildcard."
     facts: [s3-prefix-wildcard]
   - id: iam-180
-    q: "How does an IAM resource policy statement with multiple principals, actions and resources apply?"
-    a: "It covers each matching combination, subject to conditions, action support and other applicable policy rules."
+    q: "Which parts of a request does IAM compare with a policy statement?"
+    a: "Its principal, action, resource and condition context."
     facts: [statement-combinations]
 ---
 

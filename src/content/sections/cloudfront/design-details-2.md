@@ -10,7 +10,7 @@ facts:
     text: A viewer-request CloudFront Function executes before the cache lookup.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/function-code-choose-purpose.html#function-code-modify-request
   - id: edge-country-function
-    text: "A viewer-request CloudFront Function can use the CloudFront viewer country header for a redirect when a cache or origin request policy includes that header."
+    text: "CloudFront Functions can read the viewer country from the CloudFront-Viewer-Country header once a cache or origin request policy adds that header."
     source: https://docs.aws.amazon.com/solutions/latest/secure-media-delivery-at-the-edge-on-aws/access-tokens-management-guide.html
   - id: edge-country-origin
     text: "An origin-request Lambda@Edge function can select an origin using the CloudFront viewer country header when the distribution caches by that header."

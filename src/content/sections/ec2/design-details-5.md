@@ -4,7 +4,7 @@ level: associate
 order: 200
 facts:
   - id: instance-size
-    text: "Within an EC2 instance family, larger sizes provide more virtual CPUs (vCPUs) and memory."
+    text: "Each size in an EC2 instance family has its own vCPU count and memory, which grow as the size increases in the per-size specifications."
     source: https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html#gp_hardware
   - id: processor-architecture
     text: "EC2 instance families offer Intel or AMD processors using x86_64, or AWS Graviton processors using the Arm architecture (arm64)."

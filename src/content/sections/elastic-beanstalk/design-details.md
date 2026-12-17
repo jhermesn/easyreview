@@ -7,7 +7,7 @@ facts:
     text: When the application version quota is already full, delete versions manually before creating another because lifecycle cleanup follows successful creation.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/applications-lifecycle.html
   - id: ecs-docker
-    text: ECS managed Docker uses Dockerrun.aws.json v2 to define multiple containers on each instance.
+    text: "The ECS-based Docker platform uses Dockerrun.aws.json v2 to define multiple containers on each instance."
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_ecs.html#create_deploy_docker_ecs_platform
   - id: compose-docker
     text: The Docker platform can run a multi-container application defined with Docker Compose.
@@ -31,7 +31,7 @@ cards:
     facts: [lifecycle-quota]
   - id: elastic-beanstalk-071
     q: Which files define multi-container applications on Elastic Beanstalk Docker platforms?
-    a: Use Docker Compose on the Docker platform or Dockerrun.aws.json v2 on ECS managed Docker.
+    a: Use Docker Compose on the Docker platform or Dockerrun.aws.json v2 on the ECS-based Docker platform.
     facts: [ecs-docker, compose-docker]
   - id: elastic-beanstalk-072
     q: Which Elastic Beanstalk file can set the environment name and links when creating an environment?
@@ -51,21 +51,21 @@ Elastic Beanstalk supports environment manifests, deployment commands, multi-con
 ### How it works
 
 1. Put `env.yaml` at the source bundle root to specify the environment name, solution stack, and environment links for creation.
-2. For a multi-container application, use Docker Compose on the Docker platform or ECS managed Docker with `Dockerrun.aws.json v2`.
+2. For a multi-container application, use Docker Compose on the Docker platform or the ECS-based Docker platform with `Dockerrun.aws.json v2`.
 3. Use the EB CLI `eb deploy` command to deploy application code. The AWS CLI `update-application` command changes an application's description.
 4. Configure a version lifecycle policy to remove eligible versions by age or count after a new version is created. If the version quota is already full, delete a version manually before creating another.
 
 ### Exam cues
 
 - If the question says set the environment name and links in the source bundle, think `env.yaml` at the bundle root, because it defines those creation options.
-- If the question says run multiple containers, think Docker Compose or ECS managed Docker with `Dockerrun.aws.json v2`, because both support multi-container applications.
+- If the question says run multiple containers, think Docker Compose or the ECS-based Docker platform with `Dockerrun.aws.json v2`, because both support multi-container applications.
 - If the question says deploy application code, think `eb deploy`, because `update-application` changes the application's description.
 - If the version quota is full before creation, think manual deletion, because lifecycle cleanup follows successful version creation.
 
 ### Remember
 
 - `env.yaml` defines selected environment creation options from the source bundle root.
-- Use Docker Compose or ECS managed Docker for multi-container applications.
+- Use Docker Compose or the ECS-based Docker platform for multi-container applications.
 - Version lifecycle policies remove eligible versions by age or count after a new version is created.
 
 > **Trap:** A lifecycle policy does not free version quota before a new version is created. Delete a version manually first when the quota is full.
