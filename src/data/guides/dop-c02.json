@@ -266,7 +266,8 @@
                 "deployment-strategies/traffic-shifting-and-health-gates",
                 "app-runner/web-application-deployment-and-availability",
                 "rds/blue-green-deployments",
-                "reference-architectures/container-delivery-pipeline"
+                "reference-architectures/container-delivery-pipeline",
+                "elastic-beanstalk/applications-environments-and-roles"
               ]
             },
             {
@@ -1438,7 +1439,8 @@
                 "lambda/design-details",
                 "lambda/operations-in-depth-2",
                 "lambda/basics",
-                "lambda/operations-in-depth"
+                "lambda/operations-in-depth",
+                "rekognition/video-jobs-and-face-collections"
               ]
             },
             {

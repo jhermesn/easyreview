@@ -121,7 +121,8 @@
                 "comprehend/text-analysis",
                 "rekognition/image-and-video-analysis",
                 "quicksight/basics",
-                "reference-architectures/rag-generative-ai-application"
+                "reference-architectures/rag-generative-ai-application",
+                "rekognition/video-jobs-and-face-collections"
               ]
             }
           ]

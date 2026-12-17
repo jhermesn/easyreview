@@ -237,6 +237,7 @@
         "sns",
         "sqs",
         "event-processing-patterns",
+        "rekognition",
         "trusted-advisor",
         "compute-optimizer"
       ]
