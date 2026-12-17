@@ -51,11 +51,11 @@ cards:
       - acu
       - nondisruptive
   - id: aurora-029
-    q: Can Aurora Serverless v2 mix with provisioned instances, and what keeps a high-priority Serverless reader ready for a provisioned writer?
-    a: Yes. Mixed clusters are supported; a tier 0 or 1 Serverless reader uses the ACU equivalent of the writer memory as its capacity floor.
+    q: A team wants Aurora Serverless v2 capacity for some instances while keeping provisioned instances in the same cluster. Is this supported?
+    a: Yes. An Aurora cluster can combine provisioned and Serverless v2 instances.
+    trap: true
     facts:
       - mixed
-      - provisioned-writer
   - id: aurora-030
     q: Does auto-pausing an Aurora Serverless v2 instance stop every cluster charge and allow immediate connections?
     a: No. Instance-capacity charges pause, but storage and other charges continue. New connections wait for resume.
@@ -112,6 +112,10 @@ diagrams:
         label: capacity floor
     steps:
       - A tier 0 or 1 reader keeps its minimum tied to writer capacity within the configured maximum.
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [aurora-029]
 ---
 Aurora Serverless v2 changes database compute capacity as load varies. Each writer or reader uses Aurora capacity units (ACUs), which combine about 2 GiB of memory with corresponding CPU and networking resources. The cluster's stored data stays separate from compute scaling.
 

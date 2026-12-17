@@ -47,9 +47,13 @@ cards:
     a: "Quotas set maximum values for AWS resources and actions. The company can request increases if the defaults do not meet its needs."
     facts: [definition, increase]
   - id: service-quotas-006
-    q: Where can a team configure notification delivery for Service Quotas Automatic Management?
-    a: In AWS User Notifications.
-    facts: [notification-configuration]
+    q: "Which Service Quotas feature monitors quota usage and can notify you or automatically request increases as usage approaches a limit?"
+    a: "Service Quotas Automatic Management, which watches quota usage and alerts or requests increases based on its mode."
+    facts: [automatic-management]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [service-quotas-006]
 ---
 Every AWS account has quotas, also called limits, on how many resources and actions it can use. Defaults protect accounts and AWS capacity; Service Quotas shows them and asks for more.
 

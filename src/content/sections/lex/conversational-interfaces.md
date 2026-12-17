@@ -40,9 +40,13 @@ cards:
     a: "Amazon Lex builds conversational interfaces using speech recognition and natural language understanding."
     facts: [purpose]
   - id: lex-005
-    q: "How can an Amazon Lex V2 bot search documents indexed by Amazon Kendra?"
-    a: "Use AMAZON.KendraSearchIntent."
-    facts: [kendra-search]
+    q: "Where can a team deploy a chatbot built with Amazon Lex?"
+    a: "To mobile devices, web applications and chat platforms."
+    facts: [channels]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [lex-005]
 ---
 Amazon Lex builds chatbots and voice bots. It understands what a user means, manages the conversation, and plugs into web, mobile and chat channels.
 

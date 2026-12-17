@@ -42,6 +42,12 @@ facts:
   - id: active-tracing
     text: Lambda Active tracing automatically sends segments for sampled requests.
     source: https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html
+  - id: mediaconvert-transcoding
+    text: "AWS Elemental MediaConvert converts file-based video inputs into outputs for distribution."
+    source: https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
+  - id: video-input-output
+    text: "An AWS video workflow can use separate S3 input and output prefixes for source videos and transcoded files."
+    source: https://aws.amazon.com/blogs/networking-and-content-delivery/serverless-video-on-demand-vod-workflow/
 diagrams:
   - id: serverless-event-driven-application
     title: Serverless web front end, API and asynchronous event processing
@@ -116,9 +122,9 @@ cards:
     a: "**AWS Step Functions**. A workflow (state machine) runs each step and shows where every execution is."
     facts: [step-functions]
   - id: reference-architectures-013
-    q: A new serverless application on DynamoDB has unpredictable traffic and no capacity estimate. Which throughput mode fits?
-    a: "**On-demand**, the default and recommended mode for most workloads. There is no capacity to plan."
-    facts: [ddb-on-demand]
+    q: A serverless application must route events to multiple consumers without coupling them to the producer. Which AWS service fits?
+    a: Use Amazon EventBridge. Its event bus receives events and delivers them to targets.
+    facts: [eventbridge]
   - id: reference-architectures-073
     q: "A serverless API in API Gateway (REST) receives SQL injection attempts. Can AWS WAF protect it directly, without CloudFront in front?"
     a: "Yes. A **regional AWS WAF web ACL** can be associated with an API Gateway REST API."
@@ -136,6 +142,10 @@ cards:
     a: "Report **partial batch failures** from the function, returning only the failed message IDs, so successful messages are not processed again."
     trap: true
     facts: [sqs-lambda]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [reference-architectures-013]
 ---
 A serverless design answers questions that ask for no servers to manage, cost that follows usage and components that scale on their own. The pieces fit in two halves: a synchronous path that serves the user, and an asynchronous path that does slower work after the response.
 
@@ -162,6 +172,8 @@ A serverless design answers questions that ask for no servers to manage, cost th
 
 ### Exam cues
 
+- If the question says retain a source video for another MediaConvert job, think separate input and output prefixes, because the source object remains available.
+- If the question says convert video files for distribution, think AWS Elemental MediaConvert, because it runs file-based transcoding jobs.
 - If the question says the API must not wait for slow downstream work, think publish an event or message and return, because the asynchronous path scales on its own.
 - If the question says many services must react to one event and more will come, think EventBridge rules, because consumers are added without touching the producer.
 - If the question says a downstream system cannot take bursts, think SQS between them with maximum concurrency on the event source mapping, because messages wait instead.

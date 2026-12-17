@@ -18,9 +18,6 @@ facts:
   - id: linear-growth
     text: LINEAR deployments add the configured growth-factor percentage of targets at evenly spaced intervals.
     source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy.html
-  - id: exponential-growth
-    text: EXPONENTIAL deployments grow according to G*(2^N), where G is the growth factor and N is the step number starting at zero.
-    source: https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_CreateDeploymentStrategy.html#appconfig-CreateDeploymentStrategy-request-GrowthType
   - id: growth-factor
     text: Growth factor, also called step percentage, specifies the percentage of callers targeted at a deployment step.
     source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy.html
@@ -30,9 +27,6 @@ facts:
   - id: final-bake
     text: Final bake time monitors configured CloudWatch alarms after configuration reaches 100% of targets and before deployment completes; an alarm can cause rollback during this period.
     source: https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_CreateDeploymentStrategy.html#appconfig-CreateDeploymentStrategy-request-FinalBakeTimeInMinutes
-  - id: predefined-linear-twenty
-    text: AppConfig.Linear20PercentEvery6Minutes releases 20% every six minutes over 30 minutes, followed by 30 minutes of alarm monitoring.
-    source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy-predefined.html
   - id: predefined-canary
     text: AppConfig.Canary10Percent20Minutes uses exponential growth with a 10% growth factor over 20 minutes, followed by 10 minutes of alarm monitoring.
     source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy-predefined.html
@@ -45,21 +39,12 @@ facts:
   - id: alarm-rollback-states
     text: A configured CloudWatch alarm entering ALARM or INSUFFICIENT_DATA during deployment causes automatic rollback to the previous configuration version.
     source: https://docs.aws.amazon.com/appconfig/latest/userguide/monitoring-deployments.html
-  - id: alarm-actions-required
-    text: Disabling actions on an associated CloudWatch alarm prevents automatic AppConfig rollback for that alarm.
-    source: https://docs.aws.amazon.com/appconfig/latest/userguide/monitoring-deployments.html
   - id: monitor-role-permissions
     text: The alarm-monitoring IAM role must allow cloudwatch:DescribeAlarms and trust appconfig.amazonaws.com.
-    source: https://docs.aws.amazon.com/appconfig/latest/userguide/setting-up-appconfig.html#getting-started-with-appconfig-cloudwatch-alarms-permissions
-  - id: monitor-account
-    text: The alarm-monitoring role must be in the current account, and AppConfig monitors only alarms in that account by default.
     source: https://docs.aws.amazon.com/appconfig/latest/userguide/setting-up-appconfig.html#getting-started-with-appconfig-cloudwatch-alarms-permissions
   - id: stop-in-progress
     text: StopDeployment can manually roll back an in-progress AppConfig deployment.
     source: https://docs.aws.amazon.com/appconfig/latest/userguide/monitoring-deployments.html
-  - id: revert-completed
-    text: StopDeployment with AllowRevert can revert a completed deployment within 72 hours of completion and sets its status to REVERTED.
-    source: https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_StopDeployment.html
   - id: agent-cache-poll
     text: AWS recommends AppConfig Agent for retrieval; it caches configuration locally and polls the data plane asynchronously for updates.
     source: https://docs.aws.amazon.com/appconfig/latest/userguide/about-data-plane.html
@@ -135,10 +120,6 @@ cards:
     q: Which AWS service gradually releases changed settings without redeploying code and restores the previous configuration if health alarms trigger?
     a: AWS AppConfig. Choose a deployment strategy, associate environment alarms, and grant monitoring permissions. Alarm monitoring continues through final bake time.
     facts: [configuration-without-code-release, environment-targets, monitor-role-permissions, alarm-rollback-states, final-bake]
-  - id: appconfig-013
-    q: How do AWS AppConfig LINEAR and EXPONENTIAL deployment strategies differ?
-    a: LINEAR adds equal growth-factor increments at evenly spaced intervals. EXPONENTIAL grows according to G*(2^N), starting with N equal to zero.
-    facts: [linear-growth, exponential-growth]
   - id: appconfig-014
     q: An AWS AppConfig deployment has reached every target. Why can an alarm still roll it back before completion?
     a: Final bake time continues alarm monitoring after 100% of targets have configuration. Reaching every target does not end deployment monitoring.
@@ -148,28 +129,11 @@ cards:
     q: Which CloudWatch alarm states cause automatic rollback during an AWS AppConfig deployment when monitoring is configured?
     a: ALARM or INSUFFICIENT_DATA. AppConfig restores the previous configuration version.
     facts: [alarm-rollback-states]
-  - id: appconfig-016
-    q: An AWS AppConfig environment has a configured alarm and monitoring permissions, but someone disabled the alarm's actions. Will that alarm trigger automatic rollback?
-    a: No. Automatic rollback does not occur for an associated alarm with disabled actions.
-    trap: true
-    facts: [alarm-actions-required]
-  - id: appconfig-017
-    q: What IAM setup does AWS AppConfig require to monitor CloudWatch alarms for rollback?
-    a: An environment monitoring role with cloudwatch:DescribeAlarms that trusts appconfig.amazonaws.com. The role must belong to the current account.
-    facts: [environment-targets, monitor-role-permissions, monitor-account]
-  - id: appconfig-018
-    q: What rollout and bake times does AppConfig.Linear20PercentEvery6Minutes use in AWS AppConfig?
-    a: Release 20% every six minutes over 30 minutes, then monitor alarms for another 30 minutes.
-    facts: [predefined-linear-twenty]
   - id: appconfig-019
     q: Does AWS AppConfig's AppConfig.AllAtOnce strategy finish immediately after releasing configuration to every target?
     a: No. It releases immediately but continues monitoring alarms for 10 minutes before completion.
     trap: true
     facts: [predefined-all-at-once]
-  - id: appconfig-020
-    q: An AWS AppConfig deployment completed an hour ago and the team must restore its previous configuration. Which API option supports this?
-    a: StopDeployment with AllowRevert. Completed deployments can be reverted within 72 hours, changing their status to REVERTED.
-    facts: [revert-completed]
   - id: appconfig-021
     q: How should an application retrieve AWS AppConfig settings while avoiding a remote request for every local configuration read?
     a: Use AppConfig Agent. It caches configuration locally and polls asynchronously for updates.
@@ -198,14 +162,13 @@ AWS AppConfig releases configuration changes separately from application code. A
 
 1. Define an environment, a group of application targets receiving configuration. Associate CloudWatch health alarms, checks that compare a measured value with a threshold over time. Supply a monitoring role that trusts `appconfig.amazonaws.com` and allows `cloudwatch:DescribeAlarms`.
 2. Start deployment with the application, environment, profile, configuration version, and strategy. Deployment time is the rollout window, not a timeout.
-3. The strategy releases configuration in stages. Its growth factor is the percentage of callers targeted per step. `LINEAR` uses equal increments; `EXPONENTIAL` uses `G*(2^N)`, with growth factor `G` and step number `N` starting at zero.
+3. The strategy releases configuration in stages. Its growth factor is the percentage of callers targeted per step. `LINEAR` uses equal increments.
 4. Applications retrieve the available configuration. AWS recommends AppConfig Agent, which keeps a local copy and polls, meaning it repeatedly checks the service for changes. A direct client starts a session once and then calls `GetLatestConfiguration` periodically.
-5. Monitor environment alarms during rollout. `ALARM` or `INSUFFICIENT_DATA` triggers rollback to the previous configuration when monitoring permissions and alarm actions are enabled.
+5. Monitor environment alarms during rollout. `ALARM` or `INSUFFICIENT_DATA` triggers rollback to the previous configuration when alarm monitoring is configured.
 6. After configuration reaches **100%** of targets, continue monitoring for final bake time, the observation period before completion. An alarm can still trigger rollback here.
 
 | Predefined strategy | Rollout | Final alarm monitoring |
 |---|---|---|
-| `AppConfig.Linear20PercentEvery6Minutes` | 20% every six minutes over 30 minutes | 30 minutes |
 | `AppConfig.Canary10Percent20Minutes` | Exponential, 10% growth factor over 20 minutes | 10 minutes |
 | `AppConfig.AllAtOnce` | Immediately to every target | 10 minutes |
 | `AppConfig.Linear50PercentEvery30Seconds` | Half every 30 seconds over one minute | One minute; AWS recommends this strategy only for tests or demonstrations |
@@ -219,19 +182,16 @@ For direct retrieval, `StartConfigurationSession` returns an initial token, a va
 - If the question says failure occurs after every target has received the change, think final bake time, because monitoring continues before completion.
 - If the question says applications need configuration updates with local reads, think AppConfig Agent, because it caches settings and polls for changes.
 - If the question says stop a bad release while it is progressing, think `StopDeployment`, because it supports manual rollback.
-- If the question says a completed release must be undone within 72 hours, think `StopDeployment` with `AllowRevert`, because it can revert a completed deployment.
 
 ### Remember
 
 - Deployment time and final bake time are separate periods.
-- Automatic rollback responds to **ALARM** and **INSUFFICIENT_DATA**. Disabled alarm actions prevent it.
-- The monitoring role belongs to the current account. Alarms are in that account by default.
+- Automatic rollback responds to **ALARM** and **INSUFFICIENT_DATA**.
 - Retrieval tokens are **single use**, even though each is valid for up to **24 hours**.
 - The direct polling interval defaults to **60 seconds** unless a desired interval is supplied through `RequiredMinimumPollIntervalInSeconds`. Follow the returned interval.
-- A completed deployment can be reverted within **72 hours** and receives status `REVERTED`.
 
 > **Trap:** A deployment at 100% can still roll back during final bake time. `AppConfig.AllAtOnce` also has an observation period.
 
-> **Trap:** Creating alarms alone does not configure rollback. Associate them with the environment, grant monitoring permissions, and keep alarm actions enabled.
+> **Trap:** Creating alarms alone does not configure rollback. Associate them with the environment and grant monitoring permissions.
 
 > **Trap:** Deploying configuration does not remove the need for application retrieval. Poll with the agent or a direct API client; do not create a new session for every poll.

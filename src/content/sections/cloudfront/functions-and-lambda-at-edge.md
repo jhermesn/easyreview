@@ -119,6 +119,15 @@ facts:
     text: Mutual TLS extends TLS authentication so both client and server prove their identities using
       certificates.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/mtls-authentication.html#mtls-authentication
+  - id: edge-cognito-jwt
+    text: "A Lambda@Edge viewer-request function can authorize access to CloudFront content by checking the signature and user pool of a JSON web token issued by Amazon Cognito."
+    source: https://aws.amazon.com/blogs/networking-and-content-delivery/authorizationedge-how-to-use-lambdaedge-and-json-web-tokens-to-enhance-web-application-security/
+  - id: edge-personalization
+    text: "Lambda@Edge can tailor CloudFront responses using country or device headers; CloudFront adds its country header after viewer request, so country-based logic uses an origin-request trigger."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-examples.html#lambda-examples-redirecting-examples
+  - id: edge-unsupported-features
+    text: "Lambda@Edge does not support attaching a function to a VPC or using Lambda layers."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-edge-function-restrictions.html#lambda-at-edge-restrictions-features
 diagrams:
   - id: cloudfront-edge-event-order
     title: Normal Lambda@Edge events around the cache
@@ -316,6 +325,18 @@ cards:
     facts:
       - edge-origin-request
       - edge-viewer-request
+  - id: cloudfront-072
+    q: "A CloudFront site uses Amazon Cognito user pools and must authorize requests before returning cached private files. Where should token validation run?"
+    a: "In a Lambda@Edge viewer-request function. Validate the Cognito token signature and user pool before CloudFront serves the content."
+    facts: [edge-cognito-jwt, edge-viewer-request]
+  - id: cloudfront-073
+    q: "A CloudFront Lambda@Edge function needs the CloudFront-Viewer-Country header to choose a country-specific response. Which request event can use it?"
+    a: "Origin request. CloudFront adds the country header after viewer request; include the country in the cache key when responses vary by country."
+    facts: [edge-personalization]
+  - id: cloudfront-074
+    q: "A team plans to move a Lambda function with VPC configuration and Lambda layers to CloudFront Lambda@Edge. Can it keep those settings?"
+    a: "No. Lambda@Edge supports neither VPC attachment nor Lambda layers; redesign those dependencies before deploying at the edge."
+    facts: [edge-unsupported-features]
 revised:
   - date: 2026-11-21
     note: CloudFront Functions can now make one network call per invocation to an origin configured on the same distribution; before, they had no network access.
@@ -342,6 +363,8 @@ The following table compares HTTP request and response functions.
 | File system, request body | No access | Access supported |
 
 To expose the request body, the data sent with a request, to Lambda@Edge, select `Include Body`. CloudFront exposes it as base64, a text encoding for binary data, and truncates it at 40 KB for viewer request or 1 MB for origin request. Reading without replacement still forwards the full original body to the origin.
+
+For Amazon Cognito user pools, a viewer-request function can check a JSON web token (JWT), a signed token carrying identity claims, before protected content is served. Check its signature and user pool. For country-based response selection, use origin request: CloudFront adds its country header after viewer request. Keep country variants separate in the cache key. Lambda@Edge cannot use VPC attachment or Lambda layers.
 
 ### Exam cues
 

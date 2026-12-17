@@ -43,10 +43,6 @@ facts:
     text: Fetching the repository endpoint requires codeartifact:GetRepositoryEndpoint, and downloading
       packages requires codeartifact:ReadFromRepository.
     source: https://docs.aws.amazon.com/codeartifact/latest/ug/auth-and-access-control-permissions-reference.html#auth-and-access-control-permissions-reference
-  - id: publish-permissions
-    text: Publishing needs codeartifact:PublishPackageVersion on the package; Maven also needs
-      codeartifact:PutPackageMetadata, and NuGet also needs codeartifact:ReadFromRepository.
-    source: https://docs.aws.amazon.com/codeartifact/latest/ug/packages-overview.html#package-publishing-permissions
   - id: token-refresh
     text: After a CodeArtifact authorization token expires, the client must fetch another token.
     source: https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.html#tokens-authentication
@@ -148,26 +144,12 @@ cards:
     facts:
       - token-permissions
       - read-permissions
-  - id: codeartifact-022
-    q: A CodeArtifact domain policy allows sts:GetServiceBearerToken, but a build still cannot request
-      its token. Where must that STS permission be granted?
-    a: In the caller identity permissions. A domain resource policy cannot grant the STS action.
-    trap: true
-    facts:
-      - sts-identity
   - id: codeartifact-023
     q: What CodeArtifact token lifetime can be requested without the assumed-role zero-duration option?
     a: 900 to 43200 seconds, or 15 minutes to 12 hours. The default is 12 hours.
     facts:
       - token-range
       - token-default
-  - id: codeartifact-024
-    q: Does codeartifact:PublishPackageVersion alone cover every CodeArtifact package format?
-    a: No. Maven also requires codeartifact:PutPackageMetadata; NuGet also requires
-      codeartifact:ReadFromRepository.
-    trap: true
-    facts:
-      - publish-permissions
 ---
 
 CodeArtifact authorization tokens let package managers authenticate to repositories. AWS credentials obtain the token; the package tool then uses that token to publish or download packages.
@@ -176,7 +158,7 @@ CodeArtifact authorization tokens let package managers authenticate to repositor
 
 1. Give the build IAM role, an identity with assigned permissions, `codeartifact:GetAuthorizationToken` and `sts:GetServiceBearerToken`. The STS permission must be granted to the caller, not through a domain resource policy.
 2. Use `aws codeartifact login` for a supported tool. It requests a token and sets the repository endpoint and authentication settings. For other tools, obtain a token with `get-authorization-token` and configure the tool manually.
-3. Allow `codeartifact:GetRepositoryEndpoint` to discover the endpoint and `codeartifact:ReadFromRepository` to download packages. Publishing requires additional permissions for the package format.
+3. Allow `codeartifact:GetRepositoryEndpoint` to discover the endpoint and `codeartifact:ReadFromRepository` to download packages.
 4. Choose token duration. When assuming a role, use `--duration-seconds 0` if the token must expire with the remaining session. An assumed-role session is the temporary period in which the role's credentials are valid.
 5. Fetch another token when it expires. For manual configuration, pass it through an environment variable, a value supplied to a process, to avoid storing it in a file.
 
@@ -185,13 +167,11 @@ CodeArtifact authorization tokens let package managers authenticate to repositor
 | Request token | `codeartifact:GetAuthorizationToken` and `sts:GetServiceBearerToken` |
 | Discover endpoint | `codeartifact:GetRepositoryEndpoint` |
 | Download packages | `codeartifact:ReadFromRepository` |
-| Publish package | `codeartifact:PublishPackageVersion`; Maven adds `codeartifact:PutPackageMetadata`, NuGet adds `codeartifact:ReadFromRepository` |
 
 ### Exam cues
 
 - If the question says valid AWS credentials but an unauthorized package request, think token and package-manager configuration, because the tool authenticates with a CodeArtifact token.
 - If the question says a token must expire with its role session, think `--duration-seconds 0`, because normal token duration is independent of that session.
-- If the question says Maven publishing fails despite PublishPackageVersion, think PutPackageMetadata, because Maven requires both permissions.
 
 ### Remember
 

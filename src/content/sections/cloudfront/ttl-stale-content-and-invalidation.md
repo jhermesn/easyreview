@@ -76,6 +76,12 @@ facts:
   - id: cache-size-limit
     text: "CloudFront caches response bodies up to 50 GB."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorS3Origin.html#ResponseS3MaxFileSize
+  - id: logs-standard-realtime
+    text: "CloudFront real-time access logs deliver request records to Kinesis Data Streams within seconds."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/real-time-logs.html
+  - id: logs-edge-result-type
+    text: "CloudFront x-edge-result-type response classifications include Hit, Miss, RefreshHit, Error, Redirect, LimitExceeded, CapacityExceeded and LambdaExecutionError."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
 cards:
   - id: cloudfront-004
     q: How long does CloudFront cache an object with neither Cache-Control nor Expires in the origin response?
@@ -141,6 +147,14 @@ cards:
     q: "How can CloudFront cache an S3 object larger than 50 GB?"
     a: "Request it in ranges no larger than 50 GB; CloudFront can cache each part."
     facts: [cache-size-limit, cache-range-large]
+  - id: cloudfront-079
+    q: "An operations team needs CloudFront request logs within seconds to troubleshoot a live caching issue rather than waiting for standard log delivery. Which CloudFront logging option fits?"
+    a: "Enable CloudFront real-time logs, which deliver request records to Kinesis Data Streams within seconds, and inspect `x-edge-result-type` for values such as Hit, Miss, RefreshHit or Error."
+    facts: [logs-standard-realtime, logs-edge-result-type]
+revised:
+  - date: 2026-12-11
+    note: "CloudFront result classifications include redirects, quota and capacity failures, and Lambda execution failures alongside cache and error results."
+    cards: [cloudfront-079]
 ---
 CloudFront expiration settings control when a stored response needs another origin check. Time to live (TTL) is its freshness duration. A stale object has passed that duration but may still be usable during a refresh or an origin failure.
 
@@ -151,6 +165,7 @@ CloudFront expiration settings control when a stored response needs another orig
 3. After expiry, CloudFront can check with the origin. `304 Not Modified` means the cached version is still current; `200 OK` supplies a new version. CloudFront can also evict, or remove, an infrequently used object before expiry to free space.
 4. Origin stale directives allow continued delivery from an expired copy. Background refresh uses `stale-while-revalidate`; origin failure uses `stale-if-error`. Each has a duration limit and remains bounded by maximum TTL.
 5. To replace a file before expiry, invalidate its CloudFront path or publish a versioned file name, a new name for a new revision. Invalidation removes edge copies; versioned names also avoid selecting old browser or proxy copies.
+6. For request records within seconds, use real-time logs delivered to Kinesis Data Streams. The `x-edge-result-type` field includes cache and error classifications.
 
 | Origin instruction | CloudFront effect |
 |---|---|
@@ -161,11 +176,13 @@ CloudFront expiration settings control when a stored response needs another orig
 
 ### Exam cues
 
+
 - If the question says cache an S3 object larger than 50 GB, think range requests, because CloudFront can cache smaller parts.
 - If the question says improve CloudFront cache hits for content that changes infrequently, think a longer practical cache duration, because cached objects can serve more requests.
 - If the question says users see old assets after an invalidation, think versioned file names, because browser and proxy caches are outside that invalidation.
 - If the question says serve content during origin failure, think `stale-if-error`, because an expired cached copy can satisfy the request within its limits.
 - If the question says different browser and CloudFront freshness durations, think `max-age` plus `s-maxage`, because the origin can set them separately.
+- If the question says inspect CloudFront request logs within seconds, think real-time logs, because they deliver records to Kinesis Data Streams within that time.
 
 ### Remember
 
@@ -173,5 +190,6 @@ CloudFront expiration settings control when a stored response needs another orig
 - Without a cache policy, the initial default TTL is 24 hours; it is configurable.
 - Minimum, default and maximum TTLs all set to 0 disable caching.
 - Invalidation paths support `*`. Versioned names avoid invalidation charges.
+- CloudFront `x-edge-result-type` values include `Hit`, `Miss`, `RefreshHit`, `Error`, `Redirect`, `LimitExceeded`, `CapacityExceeded` and `LambdaExecutionError`.
 
 > **Trap:** A minimum TTL above 0 overrides origin `private`, `no-cache` and `no-store` for that minimum. Set minimum TTL to 0 to respect those directives.

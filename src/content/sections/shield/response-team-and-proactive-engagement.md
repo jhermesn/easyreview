@@ -44,6 +44,9 @@ facts:
     text: Events detected only by the Anti-DDoS managed rule group do not trigger SRT proactive
       engagement; use its events and metrics for notification.
     source: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-proactive-engagement.html
+  - id: srt-around-clock
+    text: "Shield Advanced provides access to the Shield Response Team around the clock for customers with eligible support."
+    source: https://aws.amazon.com/shield/features/
 diagrams:
   - id: shield-proactive-response
     title: Health-based proactive engagement
@@ -142,6 +145,7 @@ The Shield Response Team (SRT) provides specialist help during DDoS events for S
 
 ### Exam cues
 
+- If the question says DDoS specialists are needed outside business hours, think the Shield Response Team, because eligible Shield Advanced customers can reach it around the clock.
 - If the question says experts must call operations during a DDoS event affecting health, think proactive engagement, because Shield combines its event detection with the associated health check.
 - If the question says Advanced is subscribed but SRT access is unavailable, think support plan requirements, because Business or Enterprise Support is also required.
 - If the question says only an Anti-DDoS managed rule group detected an event, think separate metric or event notifications, because that detection alone cannot trigger proactive engagement.

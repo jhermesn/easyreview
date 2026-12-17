@@ -47,10 +47,6 @@ facts:
   - id: remove
     text: Remove the stage canary settings to disable it.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/promote-canary-deployment.html
-  - id: restriction
-    text: While canary is enabled, a stage cannot be associated with another non-canary deployment until
-      the canary settings are removed.
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html#api-gateway-canary-release-deployment-overview
 diagrams:
   - id: api-canary-split
     title: Random request split on one REST API stage
@@ -136,21 +132,16 @@ cards:
       - promote-traffic
       - disable
       - remove
-  - id: api-gateway-010
-    q: Will enabling useStageCache alone activate caching for an API Gateway canary release?
-    a: No. The stage cache must also be enabled. Different deployments cache separately; the same
-      deployment shares a cache key for equivalent requests.
-    trap: true
-    facts:
-      - cache
-      - cache-versions
-      - cache-same
   - id: api-gateway-011
-    q: Where can a team distinguish API Gateway canary execution logs from base-stage execution logs?
-    a: In the canary-specific execution log group, whose name ends in /Canary, when logging is enabled.
+    q: When testing a new API Gateway REST API deployment with a canary release, how can a team monitor the canary separately from the base deployment?
+    a: Enable logging on the stage to get separate logs and metrics for canary requests, so you can
+      evaluate the canary before promoting it.
     facts:
       - logs
-      - log-suffix
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [api-gateway-011]
 ---
 A canary release tests a new REST API deployment with a share of real requests on an existing stage. API Gateway selects requests randomly, while the base deployment handles the remaining traffic.
 
@@ -173,6 +164,5 @@ A canary release tests a new REST API deployment with a share of real requests o
 - `percentTraffic` accepts 0.0 through 100.0 inclusive.
 - Canary caching requires both `useStageCache` and an enabled stage cache.
 - Different deployments cache separately; equivalent requests to the same deployment share a cache key.
-- Remove canary settings before associating the stage with another non-canary deployment.
 
 > **Trap:** Setting canary traffic to 100% sends all requests to it but does not perform the documented promotion steps. Promotion also updates the stage's deployment and variables.

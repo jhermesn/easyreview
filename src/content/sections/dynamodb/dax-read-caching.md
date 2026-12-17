@@ -66,13 +66,19 @@
       "q": "An application updates a DynamoDB item through DAX but an identical Query still returns an old result. Why?",
       "a": "The query cache is separate. Item writes do not invalidate Query or Scan results; the cached query must expire.",
       "trap": true,
-      "facts": ["query", "freshness"]
+      "facts": [
+        "query",
+        "freshness"
+      ]
     },
     {
       "id": "dynamodb-039",
-      "q": "What keys and default expiration does the DAX item cache use?",
-      "a": "Primary keys for GetItem and BatchGetItem results, with a five-minute default item-cache TTL.",
-      "facts": ["item"]
+      "q": "A write-intensive DynamoDB application needs microsecond latency for strongly consistent reads. Should the team add DAX?",
+      "a": "No. DAX is not a fit for write-intensive workloads or applications that require strongly consistent reads.",
+      "trap": true,
+      "facts": [
+        "dax-not-ideal"
+      ]
     },
     {
       "id": "dynamodb-038",
@@ -162,6 +168,15 @@
       "steps": [
         "The client asks DAX for an item; a cache hit can return it directly.",
         "On a miss, DAX reads DynamoDB and caches the result."
+      ]
+    }
+  ],
+  "revised": [
+    {
+      "date": "2026-12-11",
+      "note": "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth.",
+      "cards": [
+        "dynamodb-039"
       ]
     }
   ]

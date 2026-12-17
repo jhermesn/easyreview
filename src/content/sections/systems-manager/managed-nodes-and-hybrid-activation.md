@@ -28,8 +28,8 @@ facts:
     text: Private Systems Manager access uses ssm and ssmmessages endpoints.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html#create-vpc-endpoints
   - id: node-endpoint-services-s3
-    text: Private S3 access supports agent updates, S3 scripts, output and patch operation buckets.
-    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html#create-vpc-endpoints
+    text: "Private Systems Manager operations require S3 access for agent updates, scripts, output and patching; endpoint policies must allow the AWS managed S3 buckets needed by the agent, and nodes must reach patch-operation buckets."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html#vpc-requirements-and-limitations
   - id: node-endpoint-services-logs
     text: Private CloudWatch logging requires the logs endpoint.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html#create-vpc-endpoints
@@ -110,6 +110,24 @@ facts:
   - id: fleet-manager
     text: "Systems Manager Fleet Manager is a console view for remotely managing nodes on AWS or on premises, showing fleet health and running common troubleshooting tasks."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager.html#fleet-manager
+  - id: agent-required
+    text: "A node is managed by Systems Manager when SSM Agent is installed on it and can reach the service."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html#what-is-systems-manager
+  - id: run-command-history
+    text: The Run Command console shows only the start of a command's output; to keep all of it, send the output to an Amazon S3 bucket or to CloudWatch Logs.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-rc-setting-up-cwlogs.html#sysman-rc-setting-up-cwlogs
+  - id: dhmc-org-quick-setup
+    text: "Quick Setup can activate Default Host Management Configuration across accounts and Regions in an AWS organization."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/quick-setup-default-host-management-configuration.html
+  - id: vss-ec2-endpoint
+    text: "Private Systems Manager VSS-enabled snapshot operations need an EC2 endpoint to enumerate attached EBS volumes."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html#create-vpc-endpoints
+  - id: message-fallback
+    text: "In Regions launched before 2024, SSM Agent can fall back to ec2messages when ssmmessages permissions are removed."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-setting-up-messageAPIs.html#message-services
+  - id: inventory-central
+    text: "Systems Manager Inventory collects metadata from managed nodes and can store it in a central S3 bucket for queries."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html#systems-manager-inventory
 diagrams:
   - id: ssm-node-connectivity
     title: Agent connections originate on the managed node
@@ -206,14 +224,11 @@ cards:
     facts:
       - node-greengrass
   - id: systems-manager-039
-    q: What are the default expiration and registration limit for a Systems Manager hybrid activation?
-    a: 24 hours and one registration. Expiration can be up to 30 days ahead, with a registration limit
-      up to 1000 per activation.
+    q: A company wants to manage on-premises servers with AWS Systems Manager. How are the servers registered?
+    a: Create a hybrid activation and use its activation ID and code to register the servers running SSM Agent.
     facts:
-      - node-activation-expiry
-      - node-activation-expiry-maximum
-      - node-activation-count
-      - node-activation-count-maximum
+      - node-activation
+      - node-agent
   - id: systems-manager-086
     q: An operator is preparing IAM roles for EC2 and hybrid Systems Manager nodes. Which service does
       each role trust?
@@ -226,10 +241,43 @@ cards:
     q: A company must find EC2 instances that Systems Manager is not managing. What fits?
     a: Use the AWS Config rule ec2-instance-managed-by-systems-manager for running instances whose SSM Agent is stopped or terminated. Service-managed appliances that intentionally omit the agent can also be flagged and cannot be remediated by the customer.
     facts: [managed-check]
+  - id: systems-manager-131
+    q: "Private EC2 nodes can reach AWS Systems Manager endpoints but patching fails behind a restrictive S3 endpoint policy. What access must the design include?"
+    a: "Allow required AWS managed S3 buckets through the endpoint policy and make patch-operation buckets reachable. Systems Manager service endpoints alone do not provide the required S3 access."
+    facts: [node-endpoint-services-s3]
+  - id: systems-manager-124
+    q: "What does a server need to become a managed node in AWS Systems Manager?"
+    a: "SSM Agent must be installed on the server and able to reach Systems Manager."
+    facts: [agent-required]
+  - id: systems-manager-129
+    q: "The AWS Systems Manager Run Command console shows only the start of a long command output. How can a team keep the full output?"
+    a: "Send the command output to an Amazon S3 bucket or to Amazon CloudWatch Logs. The console keeps only the beginning of the output."
+    facts: [run-command-history]
+  - id: systems-manager-142
+    q: "How can an organization enable Systems Manager Default Host Management Configuration across accounts and Regions?"
+    a: "Use Quick Setup to configure the organization."
+    facts: [dhmc-org-quick-setup]
+  - id: systems-manager-143
+    q: "A private Systems Manager managed node creates VSS-enabled EBS snapshots. Which additional service endpoint does it need?"
+    a: "An EC2 endpoint to enumerate attached EBS volumes."
+    facts: [vss-ec2-endpoint]
+  - id: systems-manager-148
+    q: "Which AWS Systems Manager feature collects managed-node software metadata for centralized queries?"
+    a: "Inventory collects the metadata and can store it centrally in S3 for querying."
+    facts: [inventory-central]
 revised:
   - date: 2026-12-03
     note: The Config rule checks running instances for a stopped or terminated SSM Agent and can flag service-managed appliances that customers cannot remediate.
     cards: [systems-manager-110]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [systems-manager-124]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [systems-manager-129]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [systems-manager-039]
 ---
 A Systems Manager managed node is a machine configured to receive management actions through SSM Agent. The agent is the software on the machine that connects it to Systems Manager.
 
@@ -240,8 +288,14 @@ A Systems Manager managed node is a machine configured to receive management act
 3. For non-EC2 servers, call `CreateActivation`, choose a service role that trusts `ssm.amazonaws.com`, and register SSM Agent with the returned activation ID and code. The resulting node ID starts with `mi-`.
 4. For Greengrass core devices, configure the registration service role and token exchange role, which supplies temporary AWS permissions to device components. Deploy the SSM Agent component; Greengrass performs registration.
 
+A restrictive S3 endpoint policy must allow the AWS managed buckets used by SSM Agent. Also ensure patch-operation buckets are reachable; the `ssm` and `ssmmessages` endpoints do not supply S3 access.
+
 ### Exam cues
 
+- If the question says query installed software across managed nodes, think Systems Manager Inventory, because it collects node metadata for centralized queries.
+- If the question says enable DHMC across organization accounts and Regions, think Quick Setup, because it can configure the organization centrally.
+- If the question says a private VSS snapshot operation cannot enumerate EBS volumes, think the EC2 endpoint, because that operation calls EC2.
+- If the question says an older Region needs a messaging fallback, think `ec2messages`, because SSM Agent can switch to it when `ssmmessages` permissions are removed.
 - If the question says an EC2 fleet needs node permissions without per-instance profiles, think DHMC, because it supplies permissions within the enabled account and Region.
 - If the question says a private node is missing, think agent, IAM and endpoint checks, because the agent needs all three to connect.
 - If the question says Greengrass core devices need management, think the Greengrass SSM Agent component, because its registration flow includes the token exchange role.

@@ -138,8 +138,8 @@ cards:
     a: "An Aurora cluster with an **Aurora Replica in another AZ**. The replica serves reads and is the failover target, and the cluster volume already keeps copies in three AZs."
     facts: [aurora-replicas, aurora-storage]
   - id: reference-architectures-006
-    q: The domain example.com must point at a CloudFront distribution. Why does the team use a Route 53 alias record instead of a CNAME?
-    a: "A CNAME is not allowed at the **zone apex**. An alias record can point example.com at the distribution."
+    q: "Which Route 53 record type can point a zone apex at a CloudFront distribution?"
+    a: "An alias record. A CNAME cannot be used at the zone apex."
     facts: [alias-apex]
   - id: reference-architectures-007
     q: Users of an Auto Scaling web tier are logged out whenever an instance is terminated. Which change fits a highly available three-tier design?
@@ -158,14 +158,17 @@ cards:
     a: "**AWS Certificate Manager (ACM)**: it issues and renews certificates and deploys them to integrated services such as CloudFront and Elastic Load Balancing."
     facts: [acm, acm-integrated]
   - id: reference-architectures-071
-    q: "An Amazon RDS DB instance was created without encryption, and compliance now requires encryption at rest. Can the team turn it on in place?"
-    a: "No. Copy a manual snapshot with **encryption enabled** and restore it (or use a blue/green deployment with an encrypted green environment). The KMS key is chosen at creation."
-    trap: true
+    q: "How can a team encrypt an existing unencrypted Amazon RDS DB instance with a customer managed AWS KMS key?"
+    a: "Copy a manual snapshot with encryption enabled and the chosen key, then restore it; or use a blue/green deployment with an encrypted green environment."
     facts: [rds-kms, rds-encrypt-existing]
   - id: reference-architectures-072
     q: "An Auto Scaling group behind an ALB should keep average CPU near 50 percent as traffic changes, without hand-built alarms. Which scaling policy fits?"
     a: "A **target tracking** policy on average CPU with a target of 50. It adjusts capacity and manages its own CloudWatch alarms."
     facts: [target-tracking]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [reference-architectures-006, reference-architectures-071]
 ---
 The classic architecture question describes a web application that must stay up through an Availability Zone failure, scale with traffic, resist attacks and keep its data private. The answer combines a protected edge layer, a load-balanced stateless tier and an encrypted managed database, each placed in at least two zones.
 

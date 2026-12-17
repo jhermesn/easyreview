@@ -37,6 +37,12 @@ facts:
   - id: vpa-requests
     text: "The Kubernetes Vertical Pod Autoscaler adjusts CPU and memory reservations for Pods."
     source: https://docs.aws.amazon.com/eks/latest/userguide/vertical-pod-autoscaler.html
+  - id: hpa-built-in
+    text: "Horizontal Pod Autoscaler is a standard Kubernetes API resource and does not require separate installation on Amazon EKS."
+    source: https://docs.aws.amazon.com/eks/latest/userguide/horizontal-pod-autoscaler.html
+  - id: hpa-kubectl
+    text: "The Amazon EKS Horizontal Pod Autoscaler walkthrough requires a kubectl client configured to communicate with the cluster."
+    source: https://docs.aws.amazon.com/eks/latest/userguide/horizontal-pod-autoscaler.html#hpa-sample-app
 diagrams:
   - id: eks-scaling-layers
     title: Replica demand and node capacity are separate
@@ -124,6 +130,10 @@ cards:
     q: "Which Amazon EKS autoscaler adjusts Pod CPU and memory reservations rather than the replica count?"
     a: "Vertical Pod Autoscaler. HPA adjusts the replica count."
     facts: [vpa-requests ,hpa]
+  - id: eks-067
+    q: "Does an Amazon EKS cluster need a separate Horizontal Pod Autoscaler installation to scale Pods?"
+    a: "No. HPA is a Kubernetes API resource. It still needs a metrics source."
+    facts: [hpa-built-in, hpa-metrics]
 ---
 EKS scaling has separate workload and compute decisions. The Horizontal Pod Autoscaler (HPA) changes the number of Pod replicas. A node autoscaler supplies machines where those Pods can run. More requested replicas need somewhere to fit.
 
@@ -143,8 +153,8 @@ EKS scaling has separate workload and compute decisions. The Horizontal Pod Auto
 
 ### Exam cues
 
+- If the question says install HPA on EKS, think the built-in Kubernetes API resource, because HPA needs a metrics source but no separate HPA installation. Configure kubectl to reach the cluster for the AWS walkthrough.
 - If the question says adjust Pod CPU and memory reservations, think Vertical Pod Autoscaler, because HPA changes replica counts.
-- If the question says HPA cannot read CPU utilization, think Metrics Server, because HPA needs a source for resource metrics.
 - If the question says HPA increased replicas but they cannot be scheduled, think node capacity and placement constraints, because HPA changes replicas without provisioning nodes.
 
 ### Remember

@@ -4,7 +4,7 @@ level: foundational
 order: 30
 facts:
   - id: purpose
-    text: AWS Cost and Usage Reports (AWS CUR) contain the most comprehensive set of AWS cost and usage data available and are published to an Amazon S3 bucket you own.
+    text: AWS Cost and Usage Reports (AWS CUR) hold the most detailed cost and usage data AWS offers and are published to an Amazon S3 bucket you own.
     source: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html#what-is-cur
   - id: granularity
     text: CUR breaks costs down by the hour, day or month, by product or resource, and by tags you define, with a line item for each combination of product, usage type and operation.
@@ -30,6 +30,9 @@ facts:
   - id: reservation-effective-cost
     text: "The reservation effective cost column in AWS Cost and Usage Reports includes the amortized upfront and recurring reservation fees for discounted usage."
     source: https://docs.aws.amazon.com/cur/latest/userguide/reservation-columns.html
+  - id: report-integration-setting
+    text: A Billing Conductor Cost and Usage Report can be configured for integration with Athena, Redshift or Amazon Quick.
+    source: https://docs.aws.amazon.com/cur/latest/userguide/cur-data-view.html
 cards:
   - id: billing-and-cost-management-010
     q: A finance team needs the most detailed AWS billing data, line by line and hour by hour, delivered to Amazon S3. Which AWS feature provides it?
@@ -44,10 +47,14 @@ cards:
     a: Activate cost allocation tags; CUR then breaks costs down by those tags.
     facts: [granularity]
   - id: billing-and-cost-management-055
-    q: "How can AWS Billing Conductor report pro forma costs for each billing group?"
-    a: "Create a pro forma AWS Cost and Usage Report for each billing group."
-    facts: [billing-group-report]
+    q: "A finance team stores AWS Cost and Usage Reports in Amazon S3 and wants to query them and build dashboards. Which AWS services can analyze the reports?"
+    a: "Amazon Athena, Amazon Redshift and Amazon QuickSight."
+    facts: [analytics-integrations]
 
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [billing-and-cost-management-055]
 ---
 AWS Cost and Usage Reports (CUR) are the most detailed billing data AWS provides: line items by hour, resource and tag, delivered to Amazon S3 for your own analysis.
 
@@ -59,6 +66,8 @@ AWS Cost and Usage Reports (CUR) are the most detailed billing data AWS provides
 4. Analyze the files with spreadsheets, Amazon Athena or other tools. Today AWS recommends CUR 2.0 through AWS Data Exports.
 
 ### Exam cues
+
+- If the question says configure a Billing Conductor Cost and Usage Report for analysis, think report data integration, because it offers Athena, Redshift and Amazon Quick options.
 
 - If the question says find the effective reservation cost of discounted usage, think the reservation effective cost column, because it combines the applicable reservation fees.
 - If the question says create a Cost and Usage Report with custom billing group prices, think a pro forma report, because Billing Conductor can create one for each group.

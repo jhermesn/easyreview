@@ -35,6 +35,9 @@ facts:
   - id: refresh-complete
     text: "S3 File Gateway RefreshCache starts an asynchronous refresh; a completion notification indicates when it finishes."
     source: https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_RefreshCache.html
+  - id: tape-limits
+    text: "Virtual tapes range from 100 GiB to 15 TiB, and one Tape Gateway holds at most 1,500 of them, up to 1 PiB altogether."
+    source: https://docs.aws.amazon.com/storagegateway/latest/tgw/resource-gateway-limits.html
 cards:
   - id: storage-gateway-005
     q: A workflow must run only after an AWS S3 File Gateway working file set reaches S3. What should it
@@ -78,6 +81,17 @@ cards:
     q: "Does a successful AWS Storage Gateway RefreshCache response mean the S3 File Gateway refresh has completed?"
     a: "No. The call starts the refresh. Use the completion notification to tell when it finishes."
     facts: [refresh-complete]
+  - id: storage-gateway-013
+    q: "For Tape Gateway in AWS Storage Gateway, what is the size range per virtual tape and the maximum tape count and total tape capacity per gateway?"
+    a: "One gateway holds at most 1,500 virtual tapes and 1 PiB in total, so a larger archive needs more gateways. Each tape is 100 GiB to 15 TiB."
+    facts: [tape-limits]
+revised:
+  - date: 2026-11-23
+    note: The card now covers virtual tape limits.
+    cards: [storage-gateway-013]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [storage-gateway-013]
 ---
 S3 File Gateway upload notifications and cache refreshes help coordinate file workflows with S3. Volume Gateway limits determine the size and number of volumes available in each mode.
 

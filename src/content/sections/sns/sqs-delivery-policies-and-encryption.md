@@ -194,7 +194,7 @@ SNS-to-SQS delivery needs both a subscription and destination permission. Encryp
 
 1. Subscribe the SQS queue using its Amazon Resource Name (ARN), the identifier of the destination resource.
 2. In the queue policy, allow the SNS service principal, `sns.amazonaws.com`, to perform `sqs:SendMessage`. Restrict `aws:SourceArn` to the publishing topic.
-3. For a queue encrypted with a customer managed KMS key, allow SNS `kms:GenerateDataKey` and `kms:Decrypt` on that key. If the SNS topic is also encrypted, publishers need their own topic-key permissions too. SNS requires symmetric keys, which use the same key to encrypt and decrypt data.
+3. For a queue encrypted with a customer managed KMS key, allow SNS `kms:GenerateDataKey` and `kms:Decrypt` on that key. If the SNS topic is also encrypted, publishers need their own topic-key permissions too. SNS requires symmetric keys: one key both encrypts and decrypts the data.
 4. Choose the payload format. Ordinary delivery includes an SNS JSON envelope, a wrapper containing the message and SNS metadata. `RawMessageDelivery: true` sends the original body to SQS without that wrapper.
 5. Handle failure according to its cause.
 

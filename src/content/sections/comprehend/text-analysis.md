@@ -44,15 +44,19 @@ cards:
     a: "Amazon Comprehend Medical, the clinical-text version of Comprehend."
     facts: [comprehend-medical]
   - id: comprehend-009
-    q: "Which Amazon Comprehend Medical operation detects protected health information in clinical text?"
-    a: "DetectPHI."
-    facts: [medical-detect-phi]
+    q: "Which AWS service can detect and redact personally identifiable information (PII) in text?"
+    a: "Amazon Comprehend, which detects PII entities in English or Spanish text and can locate or redact them."
+    facts: [pii-detection]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [comprehend-009]
 ---
-Amazon Comprehend reads text and tells you what's in it: the people, places and organizations mentioned, key phrases, the language and the sentiment. It needs no machine learning expertise.
+Amazon Comprehend uses natural language processing to extract insights from documents, such as entities, key phrases, language and sentiment.
 
 ### How it works
 
-1. Send text to the API, or start a job over documents in Amazon S3.
+1. Send text for real-time analysis or submit a large document set for an asynchronous job.
 2. Comprehend returns entities, key phrases, language and sentiment.
 3. For clinical text, use Amazon Comprehend Medical to detect medical information such as conditions and medications.
 
@@ -66,4 +70,4 @@ Amazon Comprehend reads text and tells you what's in it: the people, places and 
 
 - Real-time for small workloads, asynchronous jobs for large sets.
 
-> **Trap:** Comprehend analyzes text; it doesn't transcribe speech (Amazon Transcribe) or extract text from images (Amazon Textract).
+> **Trap:** Do not confuse general PII detection with DetectPHI. Amazon Comprehend Medical DetectPHI identifies protected health information in clinical text.

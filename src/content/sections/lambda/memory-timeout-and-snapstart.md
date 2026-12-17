@@ -10,11 +10,11 @@ facts:
     text: Lambda allocates CPU power in proportion to configured memory, so memory is the main lever for function performance.
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
   - id: timeout
-    text: A Lambda function's timeout defaults to 3 seconds and can be set in 1-second steps up to 1,800 seconds (30 minutes).
+    text: An on-demand Lambda Event Function timeout defaults to 3 seconds and can be set in 1-second steps up to 1,800 seconds (30 minutes).
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html
   - id: timeout-change
-    text: In November 2026 the Lambda documentation raised the maximum function timeout from 900 seconds (15 minutes) to 1,800 seconds (30 minutes).
-    source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html
+    text: In November 2026 AWS raised the on-demand Lambda Event Function timeout limit from 900 seconds (15 minutes) to 1,800 seconds (30 minutes).
+    source: https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/
   - id: snapstart
     text: Lambda SnapStart cuts cold start latency, often to under a second, by initializing the function when you publish a version and resuming later invocations from a cached snapshot.
     source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html#snapstart
@@ -34,8 +34,8 @@ cards:
     trap: true
     facts: [memory-cpu, memory-range]
   - id: lambda-061
-    q: A batch job takes about 45 minutes per run. Can it run as one AWS Lambda invocation?
-    a: "No. The Lambda timeout maximum is 1,800 seconds (30 minutes); use AWS Batch, ECS or Fargate, or split the work with Step Functions. Questions written before November 2026 use the old 15-minute limit."
+    q: A batch job takes about 45 minutes per run. Can it run as one on-demand AWS Lambda Event Function invocation?
+    a: "No. One on-demand Lambda Event Function invocation is limited to 1,800 seconds (30 minutes), so it cannot run a 45-minute job."
     trap: true
     facts: [timeout, timeout-change]
   - id: lambda-062
@@ -43,7 +43,7 @@ cards:
     a: "**Lambda SnapStart**, which resumes from a snapshot taken when the version is published (provisioned concurrency also works, at a cost)."
     facts: [snapstart, snapstart-runtimes]
   - id: lambda-063
-    q: What are the default and maximum timeout for an AWS Lambda function?
+    q: What are the default and maximum timeout for an on-demand AWS Lambda Event Function?
     a: "Default 3 seconds; maximum 1,800 seconds (30 minutes), raised from 900 seconds in November 2026."
     facts: [timeout, timeout-change]
   - id: lambda-066
@@ -56,6 +56,9 @@ cards:
     trap: true
     facts: [cold-start]
 revised:
+  - date: 2026-12-13
+    note: The 30-minute timeout limit applies to on-demand Event Functions; some Managed Instances invocations allow longer.
+    cards: [lambda-061, lambda-063]
   - date: 2026-11-19
     note: The maximum Lambda function timeout is now 1,800 seconds (30 minutes), up from 900 seconds (15 minutes).
     cards: [lambda-061, lambda-063]
@@ -65,19 +68,19 @@ Lambda sizing has one main dial: memory, which also sets CPU. Timeout caps how l
 ### How it works
 
 1. Set memory between 128 MB and 10,240 MB; CPU grows with it.
-2. Set a timeout up to 30 minutes; a run that exceeds it is stopped.
+2. Set an on-demand Event Function timeout up to 30 minutes; a run that exceeds it is stopped.
 3. For Java, Python or .NET, enable SnapStart on published versions: Lambda initializes once and resumes later cold starts from a snapshot.
 
 ### Exam cues
 
 - If the question says a Lambda function is slow or CPU-bound, think more memory.
-- If the question says a task runs longer than the Lambda maximum, think Batch, ECS or Fargate, or Step Functions instead of one Lambda invocation. The maximum is 30 minutes since November 2026; earlier questions use 15 minutes.
+- If the question says a task runs longer than the on-demand Lambda Event Function maximum, think Batch, ECS or Fargate, or Step Functions instead of one Lambda invocation. The on-demand maximum is 30 minutes since November 2026; earlier questions use 15 minutes.
 - If the question says cold starts for Java functions, think SnapStart (or provisioned concurrency).
 
 ### Remember
 
 - Memory 128 MB to 10,240 MB; CPU proportional.
-- Timeout default 3 seconds, maximum 1,800 seconds (was 900 seconds until November 2026).
+- On-demand Event Function timeout default 3 seconds, maximum 1,800 seconds (was 900 seconds until November 2026).
 - SnapStart: Java 11+, Python 3.12+, .NET 8+.
 - Cold start: new environment, code download, initialization. Environment reuse is possible, never guaranteed.
 

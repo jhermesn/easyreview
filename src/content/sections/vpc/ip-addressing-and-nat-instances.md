@@ -31,7 +31,7 @@ facts:
     text: Regional NAT gateways don't offer private connectivity; for private NAT use cases AWS recommends zonal NAT gateways.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html#when-to-use-regional-nat-gateways
   - id: regional-nat-ips
-    text: A regional NAT gateway supports up to 32 IP addresses per Availability Zone, compared with 8 for a zonal NAT gateway, and each address adds about 55,000 concurrent connections to one destination.
+    text: A regional NAT gateway supports up to 32 IP addresses per Availability Zone, compared with 8 for a zonal NAT gateway, and each address adds about 55,000 concurrent connections per destination IP address, port, and protocol combination.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html#benefits
   - id: ipam
     text: "Amazon VPC IP Address Manager (IPAM) plans, tracks and monitors address usage and can automatically assign VPC CIDRs according to business rules."
@@ -48,9 +48,6 @@ facts:
   - id: ipv6-sizes
     text: "A VPC supports IPv6 CIDRs from /44 to /60 in steps of four prefix bits, at creation or later. An IPv6 subnet must use a range from an associated VPC IPv6 CIDR."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html#vpc-sizing-ipv6
-  - id: secondary-cidr
-    text: "An additional IPv4 CIDR must not overlap an existing VPC CIDR. A VPC with a CIDR from 10.0.0.0/8 cannot add a CIDR from 172.16.0.0/12 or 192.168.0.0/16."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html#add-cidr-block-restrictions
   - id: nat64
     text: "A NAT gateway translates IPv6 traffic to IPv4 with NAT64. For the subnet with the IPv6-only workloads, enable DNS64 and direct traffic for synthesized destinations in 64:ff9b::/96 to the NAT gateway."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-nat64-dns64.html#nat-gateway-nat64-dns64-walkthrough-internet
@@ -70,14 +67,11 @@ facts:
     text: "A DHCP option set supplies settings such as DNS servers, domain names, NTP time servers and NetBIOS name servers to VPC clients."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html#CreatingaDHCPOptionSet
   - id: dhcp-association
-    text: "A VPC can use one DHCP option set at a time or none; choosing no option set disables domain name resolution in that VPC."
+    text: "One DHCP option set can serve multiple VPCs, but each VPC can use only one set at a time or none; choosing no option set disables domain name resolution in that VPC."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html#ChangingDHCPOptionsofaVPC
   - id: subnet-auto-addresses
     text: "Public IPv4 auto-assignment is enabled in default subnets and normally disabled in nondefault subnets; nondefault subnets created by the EC2 launch wizard start with it enabled. IPv6 auto-assignment is a separate setting, disabled by default, that can be changed to assign addresses from the subnet IPv6 CIDR to new network interfaces."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-public-ip.html
-  - id: default-vpc-recreate
-    text: "After deleting a default VPC you can create a new default VPC, provided the Region has none; an existing nondefault VPC cannot be designated as the default."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/work-with-default-vpc.html#create-default-vpc
   - id: secondary-subnets
     text: "A subnet IPv4 CIDR can come from the primary VPC CIDR or an associated secondary IPv4 CIDR."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html#vpc-resize
@@ -90,6 +84,21 @@ facts:
   - id: private-nat-overlap
     text: "Private NAT can connect workloads in overlapping VPC ranges by translating traffic into a separate routable address range. The AWS design routes translated traffic through Transit Gateway to a load balancer in the destination VPC routable range."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-scenarios.html#private-nat-overlapping-networks
+  - id: dhcp-amazon-dns
+    text: "Set the DHCP option set's domain name servers to AmazonProvidedDNS when VPC instances should use the Amazon-provided DNS resolver."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html#CreatingaDHCPOptionSet
+  - id: subnet-cidr-advertisement
+    text: "AWS does not advertise subnet IPv4 address ranges to the internet, including ranges outside private IPv4 space."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html
+  - id: vpc-ipv4-required
+    text: "Every VPC requires an IPv4 address range, even when a subnet is IPv6-only."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html
+  - id: ipv6-after-launch
+    text: "After IPv6 CIDRs are associated with a VPC and subnet, an IPv6 address from the subnet can be assigned to an existing compatible EC2 instance."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/working-with-ipv6-addresses.html
+  - id: ipv6-subnet-prefix
+    text: "An IPv6 subnet prefix can range from /44 to /64 in four-bit increments and must fit within an associated VPC IPv6 CIDR."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html
 cards:
   - id: vpc-036
     q: "How many usable IPv4 addresses does a standard Amazon VPC /24 subnet have?"
@@ -109,9 +118,9 @@ cards:
     trap: true
     facts: [src-dst]
   - id: vpc-040
-    q: A team must pick between a NAT gateway and a NAT instance for production egress with the least operations work. Which fits and why?
-    a: "A NAT gateway: AWS-managed, redundant in its AZ, scales to 100 Gbps; deploy one per AZ."
-    facts: [nat-compare]
+    q: An Amazon VPC needs production egress with the least operations work. Should the team choose a NAT gateway or a NAT instance, and why?
+    a: "A NAT gateway. A regional NAT gateway in automatic mode simplifies multi-AZ internet egress; zonal NAT gateways are another option when deployed per AZ."
+    facts: [nat-compare, regional-nat]
   - id: vpc-041
     q: A VPC spans three Availability Zones and needs highly available outbound internet access from private subnets with the least setup, and no public subnets. Which NAT option fits (2025 onward)?
     a: "A regional NAT gateway in automatic mode. AWS manages addresses and AZ expansion; private subnets use the same NAT ID across zones."
@@ -161,10 +170,6 @@ cards:
     q: "An Amazon VPC has a /20 subnet. How many IPv4 addresses can resources normally use?"
     a: "4,091. A /20 contains 4,096 addresses, with five reserved in a standard subnet."
     facts: [reserved]
-  - id: vpc-074
-    q: "An Amazon VPC uses 10.20.0.0/16. Can it expand with a secondary CIDR from 172.16.0.0/12?"
-    a: "No. A VPC with a CIDR from 10.0.0.0/8 cannot add a CIDR from either of the other RFC 1918 ranges."
-    facts: [secondary-cidr]
   - id: vpc-075
     q: "An Amazon VPC design uses one regional NAT gateway across three Availability Zones. Does that incur only one hourly gateway charge?"
     a: "No. Regional NAT usage is billed per configured AZ-hour, plus per-GB processing and applicable data transfer charges."
@@ -181,10 +186,6 @@ cards:
     q: "Does an Amazon VPC default subnet automatically assign both public IPv4 and IPv6 addresses?"
     a: "No. Public IPv4 auto-assignment starts enabled in default subnets; IPv6 auto-assignment is separate and starts disabled."
     facts: [subnet-auto-addresses]
-  - id: vpc-082
-    q: "A team deleted its default Amazon VPC. Can it mark an existing custom VPC as the default?"
-    a: "No. Create a new default VPC if the Region has none; an existing custom VPC cannot become the default."
-    facts: [default-vpc-recreate]
   - id: vpc-085
     q: "An Amazon VPC primary IPv4 CIDR has no room for another subnet. How can the team add subnet capacity?"
     a: "Associate a suitable secondary IPv4 CIDR and create the subnet from that range."
@@ -205,10 +206,37 @@ cards:
     q: "Two Amazon VPCs contain overlapping workload CIDRs. How can private NAT enable one workload to call a service in the other VPC?"
     a: "Translate the source through a private NAT gateway in a separate routable range, then route through Transit Gateway to a load balancer in the destination VPC routable range."
     facts: [private-nat-overlap]
+  - id: vpc-157
+    q: "An Amazon VPC DHCP option set must direct instances to the Amazon-provided DNS resolver. What domain name server value should it use?"
+    a: "`AmazonProvidedDNS` in the DHCP option set."
+    facts: [dhcp-amazon-dns]
+  - id: vpc-160
+    q: "An Amazon VPC NAT gateway reaches its connection capacity for one destination IP address, port, and protocol. Which address change increases capacity for that destination?"
+    a: "Add gateway IP addresses. Each address contributes about 55,000 concurrent connections to that destination combination."
+    facts: [regional-nat-ips]
+  - id: vpc-169
+    q: "Does AWS advertise a subnet IPv4 CIDR to the internet if it uses publicly routable addresses?"
+    a: "No. AWS does not advertise subnet IPv4 address ranges to the internet."
+    facts: [subnet-cidr-advertisement]
+  - id: vpc-170
+    q: "Does an Amazon VPC with IPv6-only subnets still require an IPv4 CIDR?"
+    a: "Yes. A VPC must have an IPv4 address range."
+    facts: [vpc-ipv4-required]
+  - id: vpc-172
+    q: "Can an existing Amazon EC2 instance receive an IPv6 address after its VPC and subnet get IPv6 CIDRs?"
+    a: "Yes, assign an address from the subnet IPv6 range to the compatible instance."
+    facts: [ipv6-after-launch]
+  - id: vpc-178
+    q: "What IPv6 subnet prefix lengths can Amazon VPC use?"
+    a: "From /44 through /64 in four-bit increments, within an associated VPC IPv6 CIDR."
+    facts: [ipv6-subnet-prefix]
 revised:
   - date: 2026-11-23
     note: The regional NAT card now tests private connectivity support.
     cards: [vpc-042]
+  - date: 2026-12-10
+    note: "NAT gateway selection now includes regional NAT for managed multi-AZ internet egress."
+    cards: [vpc-040]
 ---
 VPC addressing mistakes are hard to fix later, and NAT choices trade operations work for flexibility.
 
@@ -228,7 +256,7 @@ VPC addressing mistakes are hard to fix later, and NAT choices trade operations 
 | Security groups | No | No | Yes |
 | Port forwarding, bastion | No | No | Yes |
 
-Use DHCP option sets for custom DNS or time servers; a VPC can have one associated set or none. Public IPv4 and IPv6 auto-assignment are separate subnet settings. Default subnets start with public IPv4 auto-assignment enabled and IPv6 auto-assignment disabled.
+Use DHCP option sets for custom DNS or time servers. One set can serve multiple VPCs; each VPC can have one associated set or none. Set the domain name servers to `AmazonProvidedDNS` to use the Amazon-provided resolver. Public IPv4 and IPv6 auto-assignment are separate subnet settings. Default subnets start with public IPv4 auto-assignment enabled and IPv6 auto-assignment disabled.
 
 Expand IPv4 capacity with secondary VPC CIDRs and create subnets from either primary or secondary ranges. IPv6 CIDRs can be added after VPC creation; subnet ranges must come from a VPC IPv6 block. IPAM can assign VPC CIDRs according to business rules.
 
@@ -238,16 +266,22 @@ Private NAT can connect overlapping workload networks when you introduce separat
 
 NAT costs include provisioned hours, processed GB and applicable data transfer. Regional NAT hourly charges accrue per configured AZ. For an address that stays allocated to the account, choose an Elastic IP instead of an automatically assigned public IPv4 address.
 
-Default VPCs can be extended with additional CIDRs and subnets. A deleted default VPC can be replaced by a new default VPC if the Region has none.
+Default VPCs can be extended with additional CIDRs and subnets.
 
 ### Exam cues
 
+- If the question says choose an IPv6 subnet size, think /44 through /64 in four-bit increments, because the subnet range must fit an associated VPC IPv6 CIDR.
+- If the question says add IPv6 to an existing instance, think assign an address after associating VPC and subnet IPv6 CIDRs, because the address comes from the subnet range.
+- If the question says a VPC contains IPv6-only subnets, think the VPC still needs IPv4, because a VPC requires an IPv4 range.
+- If the question says a subnet uses publicly routable IPv4 space, think no subnet CIDR advertisement, because AWS does not advertise subnet ranges to the internet.
 - If the question says count usable IPv4 addresses in a standard subnet, subtract five, because AWS reserves them; IPv4 BYOIP is an exception.
 - If the question says least operational overhead for outbound internet from private subnets across AZs, think a regional NAT gateway (older answers: a NAT gateway per AZ).
 - If the question says NAT with security groups, port forwarding or a bastion on the same box, think NAT instance.
 
 ### Remember
 
+- A DHCP option set can serve multiple VPCs; each VPC uses at most one set.
+- NAT connection capacity is per IP address and destination IP, port, and protocol combination; more gateway addresses increase that capacity.
 - VPC CIDR /16 to /28; add more blocks later.
 - Standard IPv4 subnets reserve the first four addresses and the last. IPv4 BYOIP permits all addresses. A standard /20 has 4,091 usable addresses.
 - Regional NAT gateway since November 2025: no public subnet, one NAT ID across AZs; zonal for private NAT. Automatic mode manages addresses and AZ expansion; manual mode leaves both to you.

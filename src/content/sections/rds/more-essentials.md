@@ -45,6 +45,12 @@ facts:
   - id: storage-autoscaling
     text: "RDS storage autoscaling increases allocated storage when its configured conditions are met."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html#USER_PIOPS.Autoscaling
+  - id: rds-encryption-at-rest
+    text: Amazon RDS can encrypt database instance storage at rest using an AWS KMS key.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Overview
+  - id: client-side-encryption
+    text: The AWS Database Encryption SDK adds client-side encryption to a database design, so records are encrypted by the application before they are stored.
+    source: https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/encryption-tools.html
 cards:
   - id: rds-041
     q: What does Amazon RDS manage that a database on Amazon EC2 leaves to the customer?
@@ -72,9 +78,9 @@ cards:
     a: Buy RDS reserved DB instances for a three-year term with Partial Upfront or All Upfront payment, subject to instance-class offerings. No Upfront is limited to one-year reservations.
     facts: [reserved-db]
   - id: rds-057
-    q: "What billing increment and minimum apply to Amazon RDS instance usage?"
-    a: "Per second, with a minimum charge of 10 minutes."
-    facts: [per-second-billing]
+    q: "A company runs Amazon RDS for Oracle under License Included and now wants to use Oracle licenses it already owns. What should it do?"
+    a: "Modify the DB instance to switch it to the Bring Your Own License (BYOL) model. RDS for Oracle supports both licensing models and lets you switch between them."
+    facts: [oracle-byol]
   - id: rds-058
     q: "Which RDS engine lets a company bring its own existing database licenses?"
     a: "RDS for Oracle, which offers Bring Your Own License as well as License Included."
@@ -84,9 +90,9 @@ cards:
     a: "Amazon RDS supports PostgreSQL and manages tasks such as backups and software patching."
     facts: [engines, rds-manages]
   - id: rds-106
-    q: "How can a company use eligible existing SQL Server licenses with Amazon RDS?"
-    a: "Use Bring Your Own Media with the required active Software Assurance and License Mobility."
-    facts: [sql-server-byom]
+    q: "Why does AWS recommend Amazon RDS over self-managing a relational database on Amazon EC2 for most workloads?"
+    a: "Running a database on EC2 requires more time managing software and increases the risk of user error, such as during manual patching."
+    facts: [default-choice]
   - id: rds-107
     q: "What charges remain when a supported Amazon RDS DB instance is stopped?"
     a: "Provisioned storage and backup storage remain chargeable; DB instance-hour charges stop."
@@ -107,6 +113,10 @@ cards:
     q: "What does Amazon RDS storage autoscaling increase?"
     a: "Allocated storage, when the autoscaling conditions are met."
     facts: [storage-autoscaling]
+  - id: rds-131
+    q: A team uses Amazon RDS encryption at rest and also needs sensitive field values to reach RDS as ciphertext that only its application can decrypt. What additional approach should it use?
+    a: Client-side (application-side) encryption of those fields before they are sent to RDS. The application manages decryption.
+    facts: [rds-encryption-at-rest, client-side-encryption]
 revised:
   - date: 2026-12-03
     note: No Upfront RDS reservations are limited to one year, and payment options depend on the instance class.
@@ -114,6 +124,9 @@ revised:
   - date: 2026-11-23
     note: The instance cost card now tests billing increments and the minimum charge.
     cards: [rds-057]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [rds-057, rds-106]
 ---
 Amazon RDS manages common database tasks, so teams can run relational databases with less administration. Choosing between RDS and a database on Amazon EC2 depends on how much control the application needs.
 
@@ -124,6 +137,8 @@ Amazon RDS manages common database tasks, so teams can run relational databases 
 3. For a long-running RDS database, consider a reserved DB instance for a discount. For RDS for Oracle, choose License Included or Bring Your Own License (BYOL). Reserved DB instances, Oracle licensing
 
 ### Exam cues
+
+- If the question says encrypt data before sending it to Amazon RDS, think client-side encryption, because RDS encryption at rest protects stored data.
 
 - If the question says automatically increase RDS disk space, think storage autoscaling, because it grows allocated storage when conditions are met.
 - If the question says an RDS instance is available but idle, think instance charges, because billing begins when the instance is available.

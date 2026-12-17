@@ -33,6 +33,9 @@ facts:
     text: An application can access a secret in another Region without replication by calling the
       endpoint of the Region that stores it.
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html
+  - id: replica-aws-key
+    text: A Secrets Manager replica can be encrypted with the AWS managed aws/secretsmanager key in its Region.
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html#replicate-secrets_CLI
 cards:
   - id: secrets-manager-006
     q: How can a multi-Region application read local copies of a Secrets Manager secret?
@@ -70,6 +73,11 @@ cards:
     facts:
       - remote
       - replication
+    trap: true
+  - id: secrets-manager-036
+    q: Does a Secrets Manager regional replica require a customer managed KMS key?
+    a: No. It can use the AWS managed aws/secretsmanager key in the replica Region.
+    facts: [replica-aws-key, key]
     trap: true
 diagrams:
   - id: secret-regional-value-flow
@@ -141,6 +149,7 @@ Secrets Manager regional replication gives applications copies of a secret in se
 
 ### Exam cues
 
+- If the question says a same-account Secrets Manager replica needs encryption without a customer managed key, think the regional AWS managed aws/secretsmanager key, because a replica can use it.
 - If the question says applications need local secret access in multiple Regions, think replication, because it creates regional copies.
 - If the question says rotation must reach every regional copy, think rotate the primary, because its updated value propagates to replicas.
 - If the question says the recovery Region must manage its secret independently, think standalone promotion, because it stops replication from the primary.

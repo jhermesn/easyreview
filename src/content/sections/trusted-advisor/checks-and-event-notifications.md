@@ -51,27 +51,34 @@ facts:
   - id: sns-publish
     text: Messages published to an SNS topic are delivered on an attempted basis to its subscribed endpoints.
     source: https://docs.aws.amazon.com/sns/latest/dg/sns-publishing.html
-  - id: rds-public-snapshots
-    text: "The Trusted Advisor Amazon RDS Public Snapshots security check alerts when an RDS DB snapshot is marked as public."
-    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html
   - id: limit-80
     text: "Trusted Advisor service limit checks turn yellow when usage reaches 80% of a quota."
     source: https://docs.aws.amazon.com/awssupport/latest/user/service-limits.html
-  - id: sg-ipv6-skip
-    text: "The Trusted Advisor security group specific ports check does not evaluate security group rules for IPv6 traffic."
-    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html
-  - id: describe-checks
-    text: "DescribeTrustedAdvisorChecks lists available Trusted Advisor checks and their metadata."
-    source: https://docs.aws.amazon.com/awssupport/latest/APIReference/API_DescribeTrustedAdvisorChecks.html
+  - id: check-severity
+    text: "Trusted Advisor uses green for no problems detected, yellow for investigation recommended, and red for action recommended."
+    source: https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html#view-check-categories
+  - id: check-categories
+    text: "Trusted Advisor sorts its recommendations into six categories: security, fault tolerance, cost optimization, performance, operational excellence and service limits."
+    source: https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html#view-check-categories
+  - id: security-restrict-ports
+    text: Trusted Advisor recommends replacing overly broad inbound rules with access limited to required addresses.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#security-groups-specific-ports-unrestricted
+  - id: security-exposed-keys
+    text: Delete exposed keys promptly and investigate unauthorized account activity.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#exposed-access-keys
+  - id: security-bucket-access
+    text: Restrict unnecessary S3 public permissions and enable Block Public Access.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#amazon-s3-bucket-permissions
+  - id: kinesis-shards-quota
+    text: "The Trusted Advisor Kinesis shards per Region check looks for usage above 80 percent of the quota."
+    source: https://docs.aws.amazon.com/awssupport/latest/user/service-limits.html
+  - id: quota-monitor
+    text: "Quota Monitor for AWS tracks quota usage and can notify an existing Slack channel or email recipients."
+    source: https://docs.aws.amazon.com/solutions/quota-monitor/
+  - id: quota-monitor-retirement
+    text: "AWS says Quota Monitor for AWS will retire in December 2026, after which customers maintain existing deployments."
+    source: https://docs.aws.amazon.com/solutions/quota-monitor/
 cards:
-  - id: trusted-advisor-010
-    q: Which endpoint must an application use for Trusted Advisor operations in the AWS Support API?
-    a: "The US East (N. Virginia) endpoint."
-    facts: [api-endpoint]
-  - id: trusted-advisor-004
-    q: A team wants immediate custom notifications for Trusted Advisor status changes. Where should it create the EventBridge rule?
-    a: "US East (N. Virginia), or us-east-1. Trusted Advisor emits events there; delivery is best effort."
-    facts: [event-region, eventbridge]
   - id: trusted-advisor-002
     q: "Are automatic AWS Trusted Advisor check updates available with Basic Support?"
     a: "No. Basic Support does not include automatic check updates."
@@ -101,14 +108,22 @@ cards:
     q: How can automation select tagged low-utilization EC2 instances from Trusted Advisor events?
     a: "Route check events to Lambda, retrieve EC2 tags for the resource and apply the team's selection policy before acting."
     facts: [low-utilization, eventbridge, ec2-tags-api]
-  - id: trusted-advisor-018
-    q: "Which AWS Trusted Advisor check alerts when an Amazon RDS DB snapshot is public?"
-    a: "The Amazon RDS Public Snapshots security check."
-    facts: [rds-public-snapshots]
-  - id: trusted-advisor-019
-    q: "Which AWS Support API operation lists available Trusted Advisor checks, and how are results retrieved?"
-    a: "DescribeTrustedAdvisorChecks lists checks. DescribeTrustedAdvisorCheckResult retrieves a check result."
-    facts: [describe-checks, result]
+  - id: trusted-advisor-020
+    q: "A security team is triaging AWS Trusted Advisor results. What do green, yellow and red check statuses mean?"
+    a: "Green means no problems detected; yellow recommends investigation; red recommends action."
+    facts: [check-severity]
+  - id: trusted-advisor-022
+    q: "A team reviews AWS Trusted Advisor recommendations and assumes its categories end with cost, performance, security, fault tolerance and service limits. Which category is missing?"
+    a: "Operational Excellence. Trusted Advisor also recommends improvements to operating the AWS environment."
+    facts: [check-categories]
+  - id: trusted-advisor-023
+    q: Trusted Advisor flags exposed credentials. What response follows?
+    a: Delete the keys and investigate unauthorized activity.
+    facts: [security-exposed-keys]
+  - id: trusted-advisor-025
+    q: Trusted Advisor flags public S3 access and open inbound ports. What changes fit?
+    a: Restrict bucket permissions, enable Block Public Access, and narrow inbound source addresses.
+    facts: [security-bucket-access, security-restrict-ports]
 diagrams:
   - id: trusted-advisor-events
     title: Check status notification
@@ -131,30 +146,41 @@ revised:
     cards: [trusted-advisor-002]
   - date: 2026-11-23
     note: The card now covers the RDS public snapshots check.
-    cards: [trusted-advisor-018]
+    cards: []
 ---
-This section builds on Trusted Advisor basics and covers check access and notifications.
+Trusted Advisor check results identify recommendations across six categories. Review their status and configure weekly email, check-status events, or CloudWatch alarms to notify the people or automation that will act on them.
 
 ### How it works
 
-1. Review check results and recommended actions. The low-utilization EC2 check identifies instances for cost review; the console can filter results by resource tag.
+1. Review recommendations in all six categories: security, fault tolerance, cost optimization, performance, operational excellence and service limits. Check results use green for no problems detected, yellow for investigation recommended, and red for action recommended. The low-utilization EC2 check identifies instances for cost review; the console can filter results by resource tag.
 2. Configure notifications: a weekly summary email, an EventBridge rule for check status events, or a CloudWatch metric alarm that sends to an SNS topic.
 3. For scheduled custom notifications, EventBridge Scheduler can invoke Lambda to query check results through the Support API and publish to SNS.
 
+| Security finding | Response |
+|---|---|
+| Open ports | Narrow sources |
+| Exposed keys | Delete; investigate usage |
+| Public bucket | Restrict permissions; block public access |
+
 ### Exam cues
 
-- If the question says list available Trusted Advisor checks, think DescribeTrustedAdvisorChecks, because check results require a separate operation.
+- If the question says send quota usage notifications to Slack, think Quota Monitor for AWS, because it supports an existing Slack channel. AWS says the solution will retire in December 2026.
+
+- If the question says monitor Kinesis shard quota usage, think the Trusted Advisor Kinesis shards per Region check, because it checks for usage above 80 percent.
+
 - If the question says a team needs custom check status notifications, think EventBridge in US East (N. Virginia), because Trusted Advisor emits events there. Delivery is best effort.
+- If the question says automate security responses, think EventBridge invoking Lambda, because check events can trigger remediation code.
 - If the question says alert on a check-result metric, think a CloudWatch alarm and SNS, because Trusted Advisor publishes metrics when checks refresh.
 - If the question says notify on a schedule, think EventBridge Scheduler invoking Lambda to query results and publish to SNS, because the Support API exposes check results.
-- If the question says automate selection of low-usage EC2 instances by tag, think check events routed to Lambda, because the function can retrieve resource tags and apply the team's policy before acting. A recommendation alone does not establish that deletion is safe.
+- If the question says automate selection of low-usage EC2 instances by tag, think check events routed to Lambda, because the function can retrieve resource tags and apply the team's policy before acting.
 
 ### Remember
 
+- Green: no problems detected. Yellow: investigation recommended. Red: action recommended.
 | Access | Checks and tools |
 | --- | --- |
 | Basic Support | No automatic check updates |
-| Business Support+, Enterprise Support, Unified Operations | All checks in the console and Trusted Advisor API; eligible for EventBridge rules |
+| Business Support+, Enterprise Support, Unified Operations | All checks in the console and Trusted Advisor API |
 
 - Business Support and Enterprise On-Ramp are discontinued in January 2027, but remain available in AWS GovCloud (US). Legacy Support API eligibility also applies before transition or in Regions without a current eligible plan.
 - Weekly email is a summary, not an immediate event. EventBridge events are best effort.

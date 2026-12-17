@@ -34,6 +34,10 @@ facts:
     text: BLOCK stops inspection and blocks the intended DNS destination, using the configured DNS block
       response.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall-rule-actions.html#resolver-dns-firewall-rule-actions
+  - id: firewall-alert
+    text: ALERT stops inspection, lets the query resolve, and logs an alert in VPC Resolver query logs so
+      you can test a rule before blocking.
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall-rule-actions.html#resolver-dns-firewall-rule-actions
   - id: firewall-walled-garden
     text: An allow-only design evaluates approved domains before a rule blocking the remaining domains.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall-getting-started.html#resolver-dns-firewall-getting-started
@@ -90,6 +94,13 @@ cards:
     trap: true
     facts:
       - firewall-not-packets
+  - id: route53-093
+    q: A team wants to test a new Route 53 Resolver DNS Firewall rule in one account and see matching
+      queries without blocking traffic. Which rule action and log should it use?
+    a: Set the rule action to ALERT and enable VPC Resolver query logging. ALERT lets matching queries
+      resolve while recording alerts in the query logs.
+    facts:
+      - firewall-alert
 diagrams:
   - id: route53-dns-firewall-evaluation
     title: VPC Resolver submits DNS queries to the associated rule groups

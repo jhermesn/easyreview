@@ -129,13 +129,10 @@ cards:
       - command-doc
       - command-version
   - id: systems-manager-041
-    q: A custom Systems Manager command document must run another SSM document from GitHub. Which
-      plugins belong in sequence?
-    a: Use aws:downloadContent with sourceType GitHub and repository sourceInfo, then aws:runDocument
-      with documentType LocalPath and the downloaded document path.
-    facts:
-      - command-download
-      - command-execute
+    q: "A team created a tag-based resource group in us-east-1 to target AWS Systems Manager Run Command. Can commands in eu-west-1 use the same group?"
+    a: "No. Resource groups are maintained separately in each AWS Region, so the team needs a group in eu-west-1."
+    trap: true
+    facts: [command-regional]
   - id: systems-manager-042
     q: A Systems Manager command produces more output than its default response shows. How can a team
       retain all output and receive failure alerts?
@@ -167,6 +164,13 @@ cards:
     facts:
       - send-command
       - command-target
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [systems-manager-041]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [systems-manager-041]
 ---
 Run Command executes a document on managed nodes so an operator can apply the same action across a fleet. A document is a reusable recipe of steps with inputs supplied when it runs.
 

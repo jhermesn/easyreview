@@ -33,6 +33,9 @@ facts:
     text: For a cross-Region Lambda action, send PutJobSuccessResult or PutJobFailureResult to the
       Lambda function Region.
     source: https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-create-cross-region.html#actions-create-cross-region
+  - id: console-default-buckets
+    text: "A pipeline created in the CodePipeline console gets default artifact buckets in the Regions that have actions; with the CLI, CloudFormation or an SDK you supply an artifact bucket for each of those Regions."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-create-cross-region.html
 diagrams:
   - id: pipeline-regional-artifacts
     title: CodePipeline copies inputs to the action Region
@@ -99,6 +102,10 @@ cards:
     a: Source, third-party, and custom actions.
     facts:
       - regional-restrictions
+  - id: codepipeline-059
+    q: "A team defines a CodePipeline pipeline with a cross-Region action in AWS CloudFormation. What must it provide that the console would have created for it?"
+    a: "An artifact bucket in each Region where the pipeline has actions."
+    facts: [console-default-buckets]
 ---
 A cross-Region action lets a pipeline deploy or run other supported AWS actions outside its home Region. CodePipeline moves the required input files to a regional artifact store, the S3 location holding action files.
 
@@ -112,6 +119,7 @@ A cross-Region action lets a pipeline deploy or run other supported AWS actions 
 
 ### Exam cues
 
+- If the question says a pipeline with cross-Region actions is defined in CloudFormation or the CLI, think an artifact bucket per action Region, because only the console creates them for you.
 - If the question says deploy to multiple Regions from one pipeline, think regional artifact buckets and keys, because each action needs its inputs in its own Region.
 - If the question says a cross-Region Lambda result never completes the job, think the function's Region, because its result must go to that Region's CodePipeline endpoint.
 

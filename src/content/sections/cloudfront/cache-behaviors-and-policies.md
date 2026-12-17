@@ -52,7 +52,7 @@ facts:
     text: Cache-Control added by a response headers policy affects viewer caching, not CloudFront object caching.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/modifying-response-headers.html#modifying-response-headers
   - id: cache-geo
-    text: CloudFront geographic restrictions use a country allowlist or denylist for the entire distribution.
+    text: "CloudFront geographic restrictions map viewer IP addresses to countries and enforce a distribution-wide country allowlist or denylist; blocked requests receive HTTP 403."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html#georestrictions-cloudfront
   - id: cache-geo-unknown
     text: CloudFront serves the requested content if it cannot determine the viewer country.
@@ -75,7 +75,7 @@ facts:
     text: A URL query string carries named request values that a cache policy can include in the cache key.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-key-understand-cache-policy.html#cache-key-understand-cache-policy-settings
   - id: custom-origin-anywhere
-    text: "A CloudFront custom origin is any HTTP or HTTPS server with a publicly resolvable DNS name, hosted on AWS or elsewhere, such as an on-premises web server."
+    text: "A public CloudFront custom origin can be an HTTP or HTTPS server hosted on AWS or elsewhere, including an on-premises server, with a publicly resolvable DNS name."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistS3AndCustomOrigins.html#concept_CustomOrigin
   - id: flat-rate-plans
     text: "CloudFront flat-rate pricing plans (Free, Pro, Business and Premium) bundle the CDN with AWS WAF, DDoS protection, a TLS certificate and S3 storage credits for one monthly price per distribution, with usage allowances and no overage charges."
@@ -98,6 +98,18 @@ facts:
   - id: response-policy-headers
     text: "A CloudFront response headers policy adds or removes HTTP headers in responses to viewers."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/modifying-response-headers.html
+  - id: forward-authorization
+    text: "CloudFront can forward the Authorization header using an origin request policy, but when the origin uses it for access control, either include Authorization in the cache key or disable caching so unauthorized viewers cannot receive cached responses."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html
+  - id: origin-policy-cookies
+    text: "A CloudFront origin request policy can forward selected viewer cookies to the origin."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-request-understand-origin-request-policy.html
+  - id: device-header-cache
+    text: "CloudFront can cache by User-Agent, but AWS recommends device-type headers to avoid the many User-Agent variants."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/header-caching.html
+  - id: query-cache-variants
+    text: "Caching on only query parameters that change the origin response can reduce duplicate variants and improve the CloudFront cache hit ratio."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.html
 cards:
   - id: cloudfront-001
     q: What decides which CloudFront origin and settings handle a request?
@@ -167,6 +179,27 @@ cards:
     q: "What does a CloudFront response headers policy change?"
     a: "It adds or removes HTTP response headers sent to viewers."
     facts: [response-policy-headers]
+  - id: cloudfront-071
+    q: "A CloudFront distribution forwards the Authorization header with an origin request policy while caching is enabled and Authorization is omitted from the cache key. What security risk does this create?"
+    a: "Unauthorized viewers can receive cached responses populated by an authorized user.\nInclude `Authorization` in the cache key or disable caching when the origin uses it for access control."
+    trap: true
+    facts: [cache-origin-policy, forward-authorization]
+  - id: cloudfront-075
+    q: "A CloudFront distribution denies access from selected countries. How does it determine the country, and what response does a blocked viewer receive?"
+    a: "It maps the viewer IP address to a country and returns HTTP 403 for a blocked request. Use a geolocation service for rules finer than country level."
+    facts: [cache-geo, cache-geo-custom]
+  - id: cloudfront-085
+    q: "A CloudFront origin needs selected viewer cookies without adding them to the cache key. What should the team configure?"
+    a: "Use an origin request policy that selects those cookies."
+    facts: [origin-policy-cookies, cache-origin-policy]
+  - id: cloudfront-086
+    q: "A CloudFront origin serves different pages for mobile and desktop clients. How can it avoid many User-Agent cache variants?"
+    a: "Use CloudFront device-type headers in the cache key."
+    facts: [device-header-cache]
+  - id: cloudfront-088
+    q: "How can CloudFront improve cache hits when only one query parameter changes the origin response?"
+    a: "Include only the response-changing parameter in the cache key."
+    facts: [query-cache-variants]
 ---
 CloudFront delivers web content through edge locations, which are servers that keep copies near viewers, the clients requesting content. An origin holds the original content. A distribution is the configuration that connects those origins to viewers; its cache behaviors are ordered rules for different URL paths.
 
@@ -185,10 +218,17 @@ A cookie is a value stored by the client and sent with later requests. A query s
 
 For selected files or city-level rules, an application can check a geolocation service and issue a signed URL, a link carrying proof of permission. Use origin access control (OAC) with an S3 origin to prevent direct access around that check. Built-in geographic restrictions apply to the entire distribution at country level.
 
+CloudFront maps viewer IP addresses to countries for its distribution-wide geographic restriction. A request blocked by that restriction receives HTTP `403`.
+
 ### Exam cues
+
+- If the question says forward selected cookies without varying the cache key, think an origin request policy, because it can forward cookies separately.
+- If the question says cache by device type with fewer variants, think CloudFront device headers, because User-Agent has many values.
+- If the question says query parameters create identical cached copies, think cache only by parameters that change the response, because fewer variants can improve cache hits.
 
 - If the question says choose an origin from a request header, think Lambda@Edge, because cache behaviors match paths.
 - If the question says a tracing header must reach the origin without creating extra cached copies, think origin request policy, because forwarding and cache identity are separate.
+- If the question says forward `Authorization` to an origin that enforces access control, think including `Authorization` in the cache key or disabling caching, because forwarding it only in an origin request policy lets cached responses leak to unauthorized viewers.
 - If the question says authorize selected downloads by city, think application geolocation plus signed URLs and an S3 origin protected by OAC, because built-in geographic restrictions cover a whole distribution at country level.
 
 ### Remember
@@ -198,3 +238,4 @@ For selected files or city-level rules, an application can check a geolocation s
 - Standard logs (v2) go to S3, CloudWatch Logs or Data Firehose.
 
 > **Trap:** Adding `Cache-Control` with a response headers policy changes viewer caching. It does not set CloudFront's object TTL.
+> **Trap:** Forwarding `Authorization` only through an origin request policy while caching is enabled can serve an authorized user's cached response to unauthorized viewers. Include `Authorization` in the cache key or disable caching.

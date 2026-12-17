@@ -87,11 +87,9 @@ cards:
       - recover-lambda-retry
       - recover-lambda-error
   - id: firehose-019
-    q: What retry duration range can a Firehose OpenSearch destination use?
-    a: 0 to 7200 seconds. After the duration expires, skipped documents are written to S3 for manual
-      backfill.
+    q: A team sends logs through Amazon Data Firehose to OpenSearch. Where can it find documents that Firehose could not deliver after retries?
+    a: Firehose writes skipped documents to S3 for manual backfill after the retry period expires.
     facts:
-      - recover-search
       - recover-search-backfill
   - id: firehose-020
     q: A Firehose DirectPut stream has been unable to write to S3 for more than a day. Can its internal
@@ -102,6 +100,10 @@ cards:
     facts:
       - recover-directput
       - recover-stream
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [firehose-019]
 ---
 
 Firehose recovery depends on the destination and source. Direct PUT means applications send records through Firehose ingestion APIs. S3 backup preserves failed records for investigation and manual backfill, meaning loading records that earlier delivery skipped. It must remain writable for that recovery path to work.

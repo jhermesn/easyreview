@@ -49,8 +49,14 @@ facts:
     text: Home Region is the current name for aggregation Region; some API operations retain the older term.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/finding-aggregation.html#finding-aggregation
   - id: insight-definition
-    text: An insight is a grouped collection of related findings.
-    source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-concepts.html#securityhub-concepts
+    text: "A Security Hub CSPM insight groups related findings by one attribute and optional filters; managed insights are built in, while custom insights address an organization's own security concerns."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-insights.html
+  - id: cis-regions
+    text: "Full CIS AWS Foundations Benchmark security checks require Security Hub CSPM to be enabled in every supported AWS Region."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html#securityhub-get-started
+  - id: get-findings-hub-resource
+    text: The securityhub:GetFindings IAM action supports Security Hub hub and hubv2 resource types.
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html#list_securityhub-actions-as-permissions
 cards:
   - id: security-hub-003
     q: How can an AWS Security Hub CSPM administrator see member findings across accounts and Regions in one place?
@@ -99,6 +105,18 @@ cards:
     a: Findings and their updates, insights, control compliance statuses, and security scores from linked Regions into a home Region.
     facts:
       - home-region
+  - id: security-hub-039
+    q: "An AWS Security Hub CSPM analyst wants to rank resources with findings that match organization-specific filters. Which feature fits?"
+    a: "A custom insight. Choose a grouping attribute and optional finding filters; managed insights provide predefined groupings."
+    facts: [insight-definition]
+  - id: security-hub-040
+    q: "A company uses AWS Security Hub CSPM cross-Region aggregation and needs full CIS AWS Foundations Benchmark checks. Is enabling CSPM only in the home Region enough?"
+    a: "No. Enable CSPM in all supported AWS Regions. Aggregation alone does not enable CSPM in linked Regions."
+    facts: [cis-regions, link-not-enable]
+  - id: security-hub-042
+    q: "Can an IAM policy scope the securityhub:GetFindings action to a Security Hub hub resource?"
+    a: "Yes. GetFindings supports hub and hubv2 resource types."
+    facts: [get-findings-hub-resource]
 diagrams:
   - id: security-hub-account-region-aggregation
     title: Member findings collected in the administrator home Region
@@ -155,11 +173,14 @@ Security Hub CSPM combines two scopes: member account relationships let an admin
 4. Members inherit the administrator's aggregation settings. Sign in to the administrator account in the home Region to view the combined member findings. Members can view their own aggregated data but cannot see other members' findings.
 5. Changes to findings replicate between home and source linked Region. If updates conflict, the most recent one wins. For manual membership, establish invitations and CSPM enablement in the home Region and every linked Region.
 
+Insights group findings by a chosen attribute, with optional filters. Use a custom insight for organization-specific analysis. For full CIS AWS Foundations Benchmark checks, enable CSPM in all supported Regions; choosing a home Region does not create that coverage.
+
 ### Exam cues
 
 - If the question says one findings view across accounts and Regions, think member account administration plus cross-Region aggregation, because the two mechanisms cover different scopes.
 - If the question says a linked Region has no data because CSPM is off, think enable CSPM there, because aggregation cannot produce or collect findings from a disabled service.
 - If the question says apply identical controls across Regions, think central configuration, because aggregation only collects results.
+- If the question says scope Security Hub GetFindings permission to a hub, think a hub resource ARN, because the action supports hub resources.
 
 ### Remember
 

@@ -76,6 +76,9 @@ facts:
   - id: archive-retrieval-pricing
     text: "Charges for restoring S3 Glacier Flexible Retrieval and Deep Archive objects vary with the selected retrieval tier."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/archival-storage.html#before-deciding-to-archive-objects
+  - id: vault-service-availability
+    text: The standalone Amazon Glacier vault service no longer accepts new customers.
+    source: https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html
 diagrams:
   - id: s3-archive-restore-copy
     title: Making an archive permanently readable
@@ -117,6 +120,11 @@ diagrams:
       - RestoreObject makes a temporary readable copy of a Flexible Retrieval or Deep Archive object.
       - Copy the restored data with S3 Standard as the storage class to keep it permanently readable.
 cards:
+  - id: s3-301
+    q: An operator must read an Amazon S3 Glacier Flexible Retrieval object. What must happen before the read?
+    a: Restore the object first. Glacier Flexible Retrieval requires RestoreObject before reading.
+    facts:
+    - glacier-restore
   - id: s3-022
     q: What are the normal S3 Glacier retrieval options and times?
     a: "Instant Retrieval: GET immediately. Flexible Retrieval: Expedited typically 1 to 5 minutes below
@@ -190,6 +198,8 @@ S3 Glacier storage classes trade access speed for archive storage costs. Instant
 | Glacier Deep Archive | Unavailable | Typically within 12 hours | Typically within 48 hours |
 
 ### Exam cues
+
+- If the question says a new customer needs standalone Glacier vaults, think unavailable, because the vault service no longer accepts new customers.
 
 - If the question says an S3 archive must be immediately readable, think Glacier Instant Retrieval, because it needs no restore.
 - If the question says S3 Flexible Retrieval needs reserved urgent retrieval capacity, think provisioned capacity, because on-demand Expedited requests can be rejected.

@@ -43,9 +43,14 @@ cards:
     a: "AWS Elastic Beanstalk.\nIt has no additional charge; you pay for the EC2 instances and other resources it creates."
     facts: [upload-code, no-charge]
   - id: elastic-beanstalk-061
-    q: What does Elastic Beanstalk basic health reporting check, and does it publish metrics to CloudWatch?
-    a: Load balancer health checks (or EC2 status checks for a single instance) and that the Auto Scaling group has at least one instance. It publishes no CloudWatch metrics; enhanced health adds an agent and more data.
-    facts: [basic-health]
+    q: Does AWS Elastic Beanstalk remove customer control over the AWS resources it creates?
+    a: No. Elastic Beanstalk provisions and runs resources such as EC2 instances and load balancers, while you keep control of them.
+    trap: true
+    facts: [upload-code]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [elastic-beanstalk-061]
 ---
 AWS Elastic Beanstalk takes your application and builds the environment that runs it.
 

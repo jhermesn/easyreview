@@ -15,9 +15,13 @@ cards:
     a: "Amazon Macie."
     facts: [sensitive-data]
   - id: macie-014
-    q: "How can another AWS service process Amazon Macie findings automatically?"
-    a: "Use an EventBridge rule to route the findings that Macie publishes."
-    facts: [findings-eventbridge]
+    q: "Besides discovering sensitive data in Amazon S3, what else does Amazon Macie evaluate?"
+    a: "It evaluates S3 buckets for security and access risks, using machine learning and pattern matching to find sensitive data."
+    facts: [sensitive-data]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [macie-014]
 ---
 Amazon Macie finds sensitive data, such as personal information, in Amazon S3 and flags bucket security risks.
 

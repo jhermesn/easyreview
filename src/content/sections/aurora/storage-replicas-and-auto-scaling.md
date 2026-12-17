@@ -66,6 +66,15 @@ facts:
   - id: dynamic-resizing
     text: "On supported versions, an Aurora cluster volume shrinks automatically when data is removed, such as by dropping or truncating a table, which lowers storage charges."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html
+  - id: restore-endpoint
+    text: "Point-in-time recovery creates a new Aurora DB cluster."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-pitr.html
+  - id: cluster-endpoint
+    text: "Each Aurora DB cluster has its own cluster endpoint, which connects to the cluster's current primary DB instance."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Cluster.html
+  - id: insert-latency
+    text: "InsertLatency measures the average duration of insert operations in Aurora MySQL."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html
 cards:
   - id: aurora-001
     q: What separates Aurora storage durability from database instance availability?
@@ -218,6 +227,7 @@ An Aurora cluster separates database instances from a shared storage volume. The
 
 ### Exam cues
 
+- If the question says measure Aurora MySQL insert duration, think `InsertLatency`, because it measures the average duration of insert operations.
 - If the question says durable storage but only one database instance, think add a reader in another zone, because storage copies alone are not spare compute.
 - If the question says automatically adjust reader count, think Aurora Auto Scaling, because it uses target tracking within configured limits.
 - If the question says a single read session overloads one reader, think connection balancing, because the reader endpoint does not balance each query.

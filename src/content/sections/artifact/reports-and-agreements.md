@@ -30,6 +30,9 @@ facts:
   - id: isv
     text: AWS Artifact also offers security and compliance documents for independent software vendors that sell on AWS Marketplace.
     source: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html#what-is-aws-artifact
+  - id: pci-responsibility
+    text: "AWS Artifact provides the PCI DSS Attestation of Compliance and Responsibility Summary on demand."
+    source: https://aws.amazon.com/compliance/pci-faqs/
 cards:
   - id: artifact-001
     q: An auditor asks for AWS's SOC 2 report. Where does the customer get it?
@@ -52,6 +55,10 @@ cards:
     a: No. It covers the AWS infrastructure and services. The customer must demonstrate the compliance of its own systems.
     trap: true
     facts: [auditors, own-documents]
+  - id: artifact-015
+    q: "Where can a customer find the AWS PCI DSS Responsibility Summary?"
+    a: "Download it from AWS Artifact."
+    facts: [pci-responsibility]
 ---
 AWS Artifact is a free portal in the AWS console for compliance documents. It provides reports and certifications about AWS's own controls, which customers hand to auditors. It also manages legal agreements with AWS.
 
@@ -62,6 +69,8 @@ AWS Artifact is a free portal in the AWS console for compliance documents. It pr
 3. **Artifact Agreements:** review, accept and track agreements with AWS, such as the HIPAA Business Associate Addendum. Accept them for one account or for a whole organization.
 
 ### Exam cues
+
+- If the question says obtain the PCI DSS Responsibility Summary, think AWS Artifact, because it provides the compliance package on demand.
 
 - If the question says download a SOC, ISO or PCI report about AWS, think AWS Artifact.
 - If the question says sign or accept a BAA or another agreement with AWS, think AWS Artifact.

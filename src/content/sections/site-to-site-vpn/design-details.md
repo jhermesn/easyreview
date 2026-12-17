@@ -30,6 +30,12 @@ facts:
   - id: second-cgw
     text: "A second Site-to-Site VPN connection with a second customer gateway device protects against losing connectivity when one customer device fails and allows maintenance on a device."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-redundant-connection.html
+  - id: tunnel-sa-pair
+    text: "A Site-to-Site VPN tunnel allows one security association pair: one inbound association and one outbound association."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/CGRequirements.html
+  - id: route-based-interface
+    text: "A customer gateway device using dynamically routed Site-to-Site VPN must bind its IPsec tunnel to a logical interface used for BGP peering."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/CGRequirements.html
 cards:
   - id: site-to-site-vpn-002
     q: A company needs its Site-to-Site VPN to survive an AWS tunnel outage. What should it configure?
@@ -70,6 +76,19 @@ cards:
     a: "Add a **second VPN connection to a second customer gateway device**. The two tunnels protect the AWS side; the customer device stays a single point of failure."
     trap: true
     facts: [second-cgw]
+  - id: site-to-site-vpn-025
+    q: "A company wants to reuse an on-premises firewall that opens a separate security association for each traffic policy. Can it connect to AWS Site-to-Site VPN as it is?"
+    a: "Not as it is. Each tunnel allows only one inbound and one outbound security association, so the device must fit all traffic into that single pair. Check this before choosing the device."
+    trap: true
+    facts: [tunnel-sa-pair]
+  - id: site-to-site-vpn-026
+    q: "A company wants dynamic BGP routing over AWS Site-to-Site VPN. What must its on-premises customer gateway device support?"
+    a: "Route-based VPN. The device must bind the IPsec tunnel to a logical interface used for BGP peering."
+    facts: [route-based-interface]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [site-to-site-vpn-025, site-to-site-vpn-026]
 ---
 AWS Site-to-Site VPN design choices affect tunnel redundancy, routing and bandwidth. A customer gateway is the AWS resource that describes the physical or software customer gateway device.
 
@@ -77,11 +96,12 @@ AWS Site-to-Site VPN design choices affect tunnel redundancy, routing and bandwi
 
 1. Configure both tunnels so traffic can use the available tunnel if one becomes unavailable.
 2. For protection against a customer device failure, add a second VPN connection with a second customer gateway device. This also lets you maintain one device while using the other.
-3. Choose static routing or dynamic routing with Border Gateway Protocol (BGP), which exchanges routes. Cloud WAN VPN connections require BGP.
+3. Choose static routing or dynamic routing with Border Gateway Protocol (BGP), which exchanges routes. A dynamically routed customer device must bind its IPsec tunnel to a logical interface for BGP peering. Cloud WAN VPN connections require BGP.
 4. To increase aggregate bandwidth beyond one tunnel, use Equal Cost Multi Path (ECMP) routing across multiple VPN connections. Transit Gateway can use ECMP on VPN attachments to spread traffic across tunnels. VPN scaling and Transit Gateway ECMP
 
 ### Exam cues
 
+- If the question says a policy-based customer device creates a security association pair for every traffic policy, think consolidate to one pair per tunnel, because AWS allows only one inbound and one outbound association on each tunnel.
 - If the question says an AWS tunnel may fail, think configure both tunnels, because traffic can use the available tunnel.
 - If the question says the customer router may fail, think a second VPN connection and customer gateway device, because two tunnels alone do not protect against that device failing.
 - If the question says a Direct Connect circuit needs backup, think a Large Bandwidth Tunnel, because it can provide backup or overlay connectivity.
@@ -89,6 +109,7 @@ AWS Site-to-Site VPN design choices affect tunnel redundancy, routing and bandwi
 
 ### Remember
 
+- A security association defines parameters for protected traffic in one direction. Each tunnel supports one inbound and one outbound association.
 - Outside tunnel addresses can be public IPv4, private IPv4 or IPv6. Public IPv4 is the default.
 - A single connection cannot carry IPv4 and IPv6 traffic simultaneously. A virtual private gateway VPN does not support IPv6 traffic.
 - Large Bandwidth Tunnels require Transit Gateway or Cloud WAN. Both tunnels must use the same bandwidth, and accelerated VPN is not supported.

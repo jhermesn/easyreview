@@ -46,6 +46,18 @@ facts:
     text: SecretTargetAttachment supplies connection information required by database rotation; a
       rotation configuration is still needed to enable rotation.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-secretsmanager-secrettargetattachment.html#aws-resource-secretsmanager-secrettargetattachment
+  - id: trailing-backslash
+    text: CloudFormation cannot resolve a dynamic reference that ends with a backslash character.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html#dynamic-references-considerations
+  - id: ssm-plaintext
+    text: "CloudFormation uses the ssm dynamic reference to retrieve Parameter Store String or StringList values."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm.html#dynamic-references-ssm-pattern
+  - id: generate-secret
+    text: "AWS::SecretsManager::Secret can generate a value through GenerateSecretString."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-secretsmanager-secret.html#cfn-secretsmanager-secret-generatesecretstring
+  - id: rotation-schedule
+    text: "AWS::SecretsManager::RotationSchedule configures rotation for a secret, including a rotation Lambda function."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-secretsmanager-rotationschedule.html
 cards:
   - id: cloudformation-033
     q: Does NoEcho prevent a CloudFormation parameter from appearing in Outputs or Metadata?
@@ -96,6 +108,23 @@ cards:
     trap: true
     facts:
       - secret-refresh
+  - id: cloudformation-166
+    q: A CloudFormation template needs an encrypted password from Parameter Store. How can it avoid storing the password in the template?
+    a: Use a secure dynamic reference for a supported resource property. CloudFormation stores the reference and retrieves the SecureString.
+    facts:
+      - ssm-secure
+  - id: cloudformation-167
+    q: "A CloudFormation template needs a plaintext configuration value stored as a Systems Manager Parameter Store String. Which dynamic reference type should it use?"
+    a: "Use `ssm`. The `ssm-secure` reference is for encrypted SecureString values."
+    facts: [ssm-plaintext, ssm-secure]
+  - id: cloudformation-192
+    q: "A CloudFormation template only attaches a Secrets Manager database secret with SecretTargetAttachment. Which resource must be added to configure automatic rotation?"
+    a: "AWS::SecretsManager::RotationSchedule; the attachment only adds connection information."
+    facts: [attachment-not-rotation, rotation-schedule]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [cloudformation-166]
 ---
 A dynamic reference tells CloudFormation where to retrieve a value from external storage. This keeps a password out of the template while letting a supported resource receive it during provisioning.
 
@@ -107,6 +136,7 @@ A dynamic reference tells CloudFormation where to retrieve a value from external
 
 | Reference or resource | Use |
 |---|---|
+| `ssm` | Retrieve a plaintext Parameter Store String or StringList |
 | `ssm-secure` | Retrieve an encrypted Parameter Store SecureString for a supported property |
 | `secretsmanager` | Retrieve a secret or a JSON field; a versionless reference uses `AWSCURRENT`, the current version label |
 | `ManageMasterUserPassword` on an RDS DBCluster | Let RDS manage its master password with Secrets Manager; omit `MasterUserPassword` |
@@ -114,14 +144,17 @@ A dynamic reference tells CloudFormation where to retrieve a value from external
 
 ### Exam cues
 
+- If the question says generate and rotate a secret in a template, think Secret with GenerateSecretString and RotationSchedule, because they configure the value and its rotation.
 - If the question says an encrypted Parameter Store password must reach a template resource, think `ssm-secure`, because the reference resolves a SecureString for supported properties.
 - If the question says an RDS cluster should manage its own password in Secrets Manager, think `ManageMasterUserPassword`, because RDS manages that credential.
 - If the question says database secret rotation lacks connection details, think `SecretTargetAttachment`, because it adds that information to the secret.
 
 ### Remember
 
+- Use `ssm` for plaintext Parameter Store values and `ssm-secure` for supported SecureString properties.
 - A template supports up to 60 dynamic references.
 - Secure dynamic references do not work in custom resources. Dynamic references do not work in `AWS::CloudFormation::Init` or EC2 `UserData`.
+- A dynamic reference ending with a backslash (`\`) cannot be resolved.
 - Keep secrets out of primary resource identifiers, where resolved plaintext can appear.
 
 > **Trap:** NoEcho does not redact Outputs or Metadata. A SecretTargetAttachment supplies connection details but does not enable rotation by itself.

@@ -10,13 +10,6 @@ facts:
     text: Federation lets externally authenticated identities access AWS through roles without creating an IAM
       user for each identity.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html#id_roles_providers_saml
-  - id: saml-flow
-    text: A SAML identity provider authenticates a user and issues an assertion; AssumeRoleWithSAML exchanges it
-      for temporary role credentials.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html#CreatingSAML-configuring
-  - id: saml-no-aws-keys
-    text: AssumeRoleWithSAML does not require AWS credentials to authenticate the call.
-    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html#API_AssumeRoleWithSAML
   - id: oidc-flow
     text: OIDC federation exchanges an identity-provider token for temporary role credentials using
       AssumeRoleWithWebIdentity.
@@ -32,13 +25,6 @@ facts:
     text: IAM rejects creation or update of a GitHub trust policy if token.actions.githubusercontent.com:sub is
       absent, null, or solely a wildcard.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html#idp_oidc_Create_GitHub
-  - id: federation-broker
-    text: GetFederationToken supports a custom broker using an IAM user long-term credentials.
-    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetFederationToken.html#API_GetFederationToken
-  - id: sessiontoken-user
-    text: GetSessionToken returns credentials based on the calling user permissions and can include MFA
-      authentication information.
-    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html#API_GetSessionToken
   - id: cognito-credentials
     text: Cognito identity pools issue temporary AWS credentials for authenticated or guest application users with
       access defined by IAM roles.
@@ -60,27 +46,14 @@ facts:
   - id: saml-duration
     text: "AssumeRoleWithSAML defaults to a one-hour session; a requested duration starts at 15 minutes and is bounded by the role maximum and the assertion session limit."
     source: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html#API_AssumeRoleWithSAML_RequestParameters
-  - id: saml-console-entry
-    text: "For SAML console federation, the browser posts the identity provider assertion to the AWS sign-in endpoint, which obtains temporary role credentials and redirects the browser through a console sign-in URL."
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html#enable-console-saml-overview
+  - id: federated-prefix
+    text: "An S3 identity-based policy can use ${aws:userid}, which resolves to role-id:RoleSessionName for the federated role principal, to scope access to that principal's home prefix."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_federated-home-directory-console.html
 cards:
   - id: iam-134
     q: "How can Microsoft Active Directory Federation Services provide federated AWS access?"
     a: "Use AD FS as a SAML 2.0 identity provider."
     facts: [adfs-saml]
-  - id: iam-015
-    q: Which STS operation fits a SAML assertion, an OIDC token, a custom IAM-user broker, or an IAM user needing
-      MFA credentials?
-    a: "SAML: AssumeRoleWithSAML. OIDC: AssumeRoleWithWebIdentity. Custom IAM-user broker: GetFederationToken.
-      User MFA credentials: GetSessionToken. The SAML and OIDC calls authenticate with provider evidence
-      without AWS access keys."
-    facts:
-      - saml-flow
-      - saml-no-aws-keys
-      - oidc-flow
-      - oidc-no-aws-keys
-      - federation-broker
-      - sessiontoken-user
   - id: iam-016
     q: A GitHub Actions job needs AWS access without stored access keys and only from an approved repository
       branch. What should the team configure?
@@ -106,10 +79,6 @@ cards:
     q: "An on-premises LDAP directory does not support SAML, and users must still get access to AWS without IAM users. What pattern fits?"
     a: "A custom identity broker that authenticates users against LDAP and requests short-lived credentials from AWS STS for them."
     facts: [identity-broker]
-  - id: iam-122
-    q: "Employees authenticate through a SAML identity provider and need the AWS Management Console. Which endpoint receives the assertion and opens their role session?"
-    a: "The AWS sign-in endpoint. It requests temporary role credentials for the user and redirects the browser to the console using a sign-in URL."
-    facts: [saml-console-entry]
 diagrams:
   - id: iam-federation-exchange
     title: Provider evidence becomes AWS role credentials
@@ -175,34 +144,26 @@ revised:
     cards: [iam-024]
 ---
 
-Federation lets an identity provider, the system that authenticates a person or workload, supply evidence that AWS exchanges for temporary credentials. SAML uses an assertion, a signed statement about authentication. OpenID Connect (OIDC) uses a token describing the authenticated subject.
+Federation lets externally authenticated identities access AWS through roles without creating an IAM user for each identity. OpenID Connect (OIDC) trust can check token claims such as the audience and subject.
 
 ### How it works
 
 1. Configure the provider and a role trust policy. For direct IAM SAML federation, upload the provider metadata into IAM and create the trusted role with its permissions.
-2. Authenticate with the provider. Exchange the SAML assertion through `AssumeRoleWithSAML`, or an OIDC token through `AssumeRoleWithWebIdentity`. These calls do not require AWS access keys for authentication.
-3. For SAML console access, post the assertion to the AWS sign-in endpoint. It requests temporary credentials on the user's behalf and redirects the browser to the console.
-4. Restrict OIDC trust to the provider and appropriate claims, the fields in the token. `aud` is its intended audience; `sub` is its subject. For GitHub Actions, restrict `aud` to `sts.amazonaws.com` and `sub` to approved repositories or branches.
-5. Use the returned temporary role credentials for AWS requests. For application users, including guests, a Cognito identity pool can provide credentials controlled by IAM roles.
-
-| Input or need | STS operation |
-|---|---|
-| SAML assertion | `AssumeRoleWithSAML` |
-| OIDC token | `AssumeRoleWithWebIdentity` |
-| Custom broker holding IAM user credentials | `GetFederationToken` |
-| IAM user needs MFA temporary credentials | `GetSessionToken` |
+2. Exchange an OIDC provider token for temporary role credentials through `AssumeRoleWithWebIdentity`. The caller does not need AWS security credentials.
+3. Restrict OIDC trust to the provider and appropriate claims, the fields in the token. `aud` is its intended audience; `sub` is its subject. For GitHub Actions, restrict `aud` to `sts.amazonaws.com` and `sub` to approved repositories or branches.
+4. For application users, including guests, a Cognito identity pool can provide credentials controlled by IAM roles. If an identity store does not support SAML, a custom identity broker can authenticate users and request temporary credentials from AWS STS.
 
 ### Exam cues
 
+- If the question says a federated session needs its own S3 home prefix, think the aws:userid policy variable, because it scopes the resource path to that session identity.
 - If the question says federate an Active Directory Federation Services sign-in to AWS, think SAML federation, because AD FS can act as the identity provider.
 - If the question says external CI needs access without stored AWS keys, think OIDC role federation, because its token can be exchanged for temporary credentials.
-- If the question says workforce authentication already produces SAML assertions, think SAML role federation, because AWS can use that identity evidence without a separate IAM user for each person.
+- If the question says externally authenticated identities need AWS access without individual IAM users, think federation, because roles let those identities access AWS.
 - If the question says mobile or web users include guests who need limited AWS access, think Cognito identity pool, because it supplies role-controlled temporary AWS credentials.
 
 ### Remember
 
 - For centrally managed workforce access to multiple accounts, consider IAM Identity Center.
-- SAML console federation uses the AWS sign-in endpoint.
 - IAM rejects GitHub trust policies whose `token.actions.githubusercontent.com:sub` is absent, null or solely a wildcard.
 
 > **Trap:** A shared OIDC provider alone does not restrict access to your repository. Scope the audience and subject.

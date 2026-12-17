@@ -2,6 +2,9 @@
 title: Envelope encryption and context
 level: associate
 order: 20
+revised:
+  - date: 2026-12-10
+    note: The AWS Encryption SDK generates a new data key for each encryption operation unless data key caching is enabled.
 facts:
   - id: data-key
     text: A data key is a symmetric key used outside KMS to encrypt application data.
@@ -50,6 +53,12 @@ facts:
   - id: asymmetric-outside
     text: "With an asymmetric KMS key, the private key never leaves KMS, while the public key can be downloaded so users who cannot call KMS encrypt data outside AWS."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html#symmetric-asymmetric
+  - id: service-encryption-key
+    text: "For data encryption through an AWS service integrated with KMS, select a symmetric encryption KMS key; those integrations do not support asymmetric KMS keys."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html#symmetric-asymmetric
+  - id: shared-request-quota
+    text: "The symmetric cryptographic request quota covers applicable operations across keys within one AWS account and Region; adding keys there does not create separate request quotas."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/requests-per-second.html#rps-shared-limit
 diagrams:
   - id: kms-envelope-encryption
     title: Encrypt locally and retain only the encrypted data key
@@ -191,6 +200,15 @@ cards:
     q: "Partners without AWS credentials must encrypt files that only your application can decrypt. Which KMS key type fits?"
     a: "An asymmetric KMS key. Partners encrypt with the downloaded public key; decryption happens in KMS with the private key, which never leaves it."
     facts: [asymmetric-outside]
+  - id: kms-063
+    q: "An application stores data in an AWS service integrated with AWS KMS for encryption at rest. Should it choose a symmetric or asymmetric KMS key?"
+    a: "A symmetric encryption KMS key. AWS service integrations for data encryption do not support asymmetric KMS keys."
+    facts: [service-encryption-key]
+  - id: kms-071
+    q: "An application hits an AWS KMS symmetric cryptographic request quota. Will distributing its calls across more symmetric KMS keys in the same account and Region remove the bottleneck?"
+    a: "No. Applicable symmetric cryptographic operations share the account-and-Region quota across keys. Reduce request volume or request a quota increase."
+    trap: true
+    facts: [shared-request-quota]
 ---
 Envelope encryption protects data with a data key and protects that data key with a KMS key. A data key is a symmetric key, one secret used for both encryption and decryption. The file stays in the application; KMS protects the smaller key.
 
@@ -203,6 +221,10 @@ Envelope encryption protects data with a data key and protects that data key wit
 5. Use the returned plaintext data key to decrypt the application data locally, then erase the key from memory again.
 
 Encryption context is optional non-secret key-value information authenticated with symmetric-key ciphertext. It binds meaning to the encrypted value: changing or omitting the original context prevents decryption. Context can also limit access in policies and grants. It appears in plaintext in CloudTrail, so keep secrets out of it.
+
+Choose a symmetric KMS key for data encryption through integrated AWS services, because those integrations do not support asymmetric KMS keys.
+
+Applicable symmetric cryptographic operations share a request quota across keys in each account and Region. Creating more keys in the same account and Region does not provide separate quotas; reduce calls or request a quota increase.
 
 ### Exam cues
 

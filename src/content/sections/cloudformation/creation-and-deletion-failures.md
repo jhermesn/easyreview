@@ -40,13 +40,24 @@ facts:
     text: Termination protection blocks stack deletion and is disabled by default; a blocked delete
       leaves the stack status unchanged.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-protect-stacks.html#using-cfn-protect-stacks
-  - id: nested-protection
-    text: Termination protection is controlled on the root stack and passed to its nested stacks, but
-      does not prevent an update from removing a nested stack.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-protect-stacks.html#using-cfn-protect-stacks
   - id: events-by-operation
     text: Every stack operation gets an operation ID; stack events are grouped by it, and describe-events can filter one operation to failed events only (FailedEvents=true) to find the failing resource.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/view-stack-events-by-operation.html
+  - id: common-create-update-failures
+    text: CloudFormation operations require IAM permissions for the underlying services used by the stack.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html
+  - id: resource-quota-failures
+    text: CloudFormation resource creation or replacement can fail when it exceeds a service resource quota.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html
+  - id: create-onfailure
+    text: "CreateStack OnFailure accepts DO_NOTHING, ROLLBACK and DELETE; the default is ROLLBACK, except failed StackSet stack instance creation uses DELETE."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateStack.html#API_CreateStack_RequestParameters
+  - id: do-nothing
+    text: "DO_NOTHING disables rollback after stack creation fails, leaving provisioned resources in place."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html
+  - id: missing-signal
+    text: "When a required success signal does not arrive, CloudFormation waits until the creation policy timeout and fails creation."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-creationpolicy.html#aws-attribute-creationpolicy
 cards:
   - id: cloudformation-041
     q: A CloudFormation stack reaches ROLLBACK_COMPLETE after its first creation failed. How can the
@@ -76,14 +87,6 @@ cards:
       - delete-failures
       - delete-retry
       - force-delete
-  - id: cloudformation-049
-    q: Does CloudFormation termination protection block an update that removes a nested stack?
-    a: No. It blocks stack deletion requests. Protection is disabled by default and is controlled
-      through the root stack for nested stacks. A blocked deletion leaves the status unchanged.
-    trap: true
-    facts:
-      - termination
-      - nested-protection
   - id: cloudformation-055
     q: A populated S3 bucket causes CloudFormation stack deletion to fail. How can the team complete
       deletion?
@@ -109,6 +112,18 @@ cards:
     q: A CloudFormation update with nested stacks failed. How does an engineer list only the failed events of that update?
     a: Use describe-events with the update's operation ID and the FailedEvents=true filter.
     facts: [events-by-operation]
+  - id: cloudformation-184
+    q: "Which CloudFormation CreateStack OnFailure value leaves successfully created resources in place after failure?"
+    a: "DO_NOTHING. The usual default is ROLLBACK; DELETE removes the stack."
+    facts: [create-onfailure, do-nothing]
+  - id: cloudformation-185
+    q: "A CloudFormation bootstrap script exits before cfn-signal runs. What happens to a required creation signal?"
+    a: "The signal is missing, so CloudFormation waits until the timeout and fails creation."
+    facts: [missing-signal]
+revised:
+  - date: 2026-12-11
+    note: "An insufficient subnet address error means the request needs more unused addresses than are available; stopped instances keep their addresses."
+    cards: []
 ---
 CloudFormation events explain which resource operation failed and why. Recovery depends on whether creation failed, rollback finished, or deletion left resources behind.
 
@@ -127,14 +142,17 @@ CloudFormation events explain which resource operation failed and why. Recovery 
 
 ### Exam cues
 
+- If the question says a bootstrap script exits before sending a required creation signal, think missing signal and timeout, because CloudFormation waits until the creation policy timeout and fails creation.
+- If the question says keep resources after a failed CreateStack operation, think OnFailure DO_NOTHING, because rollback is disabled. StackSet stack instance creation uses DELETE on failure.
 - If the question says a non-empty S3 bucket blocks stack deletion, think empty and retry or retain the bucket, because the bucket contents prevent deletion.
 - If the question says a failed initial deployment must be inspected and resumed, think preserve successfully provisioned resources, because automatic rollback would remove the successful creations.
 - If the question says `ROLLBACK_COMPLETE` after the first create, think delete and recreate, because that state allows only deletion.
+- If the question says a stack operation fails on permissions or quotas, think underlying service permissions and resource quotas, because CloudFormation needs both to provision resources.
 
 ### Remember
 
 - Missing delete permission or an in-use security group can also prevent deletion.
 - `FORCE_DELETE_STACK` is a recovery option for `DELETE_FAILED`; resources can remain afterward.
-- Termination protection defaults to off, applies through the root stack to nested stacks, and rejects deletion without changing stack status.
+- Termination protection is disabled by default and rejects deletion without changing stack status.
 
-> **Trap:** Termination protection does not prevent an update from removing a nested stack. A blocked deletion request does not itself put the stack in DELETE_FAILED.
+> **Trap:** A blocked deletion request does not itself put the stack in `DELETE_FAILED`.

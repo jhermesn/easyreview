@@ -10,14 +10,6 @@ facts:
     text: If every registered target in an ALB target group is unhealthy across enabled zones, ALB
       routes to all of them regardless of health.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
-  - id: dns-failover
-    text: ALB DNS failover marks a zone node unhealthy in DNS when its healthy target count or
-      percentage falls below the configured threshold.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-health
-  - id: routing-failover
-    text: ALB routing failover sends traffic to all targets available to a node, including unhealthy
-      ones, when the healthy target threshold is breached.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-health
   - id: health-defaults
     text: The default minimum healthy target count is 1 for both DNS failover and unhealthy-state
       routing; percentage thresholds are off by default.
@@ -27,16 +19,25 @@ facts:
       count and percentage are configured, either breach triggers the action.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-health
   - id: nlb-udp-check
-    text: NLB health checks for UDP and QUIC services use TCP, HTTP, or HTTPS; the checked service
-      should reflect the UDP or QUIC application's availability.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html#target-group-health-checks
+    text: NLB active health checks for instance and IP targets support TCP, HTTP and HTTPS, with TCP as the default; for UDP and QUIC services, the checked endpoint should reflect the application's availability.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html#health-check-settings
   - id: success-codes
     text: An ALB target passes its health check only if the response code is in the target group's success codes, 200 by default.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
   - id: alb-check-protocols
     text: "Application Load Balancer target health checks support HTTP and HTTPS."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+  - id: target-health-counts
+    text: ALB HealthyHostCount and UnHealthyHostCount count healthy and unhealthy targets for a load balancer and target group.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html#target-metric-table
+  - id: instance-status-checks
+    text: EC2 status checks report problems affecting individual instances and their underlying systems.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
 cards:
+  - id: elastic-load-balancing-111
+    q: Which metrics should a team use to check an ALB target group's health instead of the status of an individual EC2 instance?
+    a: Use HealthyHostCount and UnHealthyHostCount for the ALB and target group. EC2 status checks assess individual instances and their systems.
+    facts: [target-health-counts, instance-status-checks]
   - id: elastic-load-balancing-005
     q: Every registered target in an ALB target group fails health checks across all enabled zones.
       Where does traffic go?
@@ -45,19 +46,6 @@ cards:
     facts:
       - fail-open
     trap: true
-  - id: elastic-load-balancing-019
-    q: An ALB should stop advertising a zone when too few targets are healthy. Which setting fits?
-    a: Target group DNS failover thresholds. They mark the zone node unhealthy in DNS when the healthy
-      count or percentage is too low.
-    facts:
-      - dns-failover
-  - id: elastic-load-balancing-020
-    q: An ALB needs to try unhealthy targets before the remaining healthy fleet is overloaded. Which
-      setting fits?
-    a: Routing failover thresholds. Below the threshold, the node can send traffic to every available
-      target, including unhealthy ones.
-    facts:
-      - routing-failover
   - id: elastic-load-balancing-039
     q: An NLB routes UDP traffic to a service. How should the team make its health check detect UDP service failure?
     a: Use a TCP, HTTP or HTTPS health check endpoint that reports the UDP service's availability.
@@ -72,35 +60,31 @@ cards:
     q: "Which protocols can an Application Load Balancer use for target health checks?"
     a: "HTTP and HTTPS."
     facts: [alb-check-protocols]
+  - id: elastic-load-balancing-098
+    q: "Which active health check protocols can a Network Load Balancer use for instance or IP targets, and which is the default?"
+    a: "TCP, HTTP and HTTPS; TCP is the default. For UDP or QUIC services, make the checked endpoint reflect the actual service availability."
+    facts: [nlb-udp-check]
 ---
-An ALB health check evaluates a target's response. Health thresholds decide when to avoid a target or change routing when too little healthy capacity remains.
+An ALB health check evaluates a target's response against configured success codes. If every registered target is unhealthy across enabled zones, ALB fails open and routes to all of them regardless of health.
 
 ### How it works
 
-1. Configure the health check protocol, port, path, and thresholds for the target group. The defaults are HTTP GET on the traffic port and path `/` for HTTP target groups.
+1. Configure the health check protocol, port, and path for the target group. ALB supports HTTP and HTTPS. The default is HTTP GET on the traffic port and path `/` for HTTP target groups.
 2. The response code must match the configured success codes, which default to 200.
-3. Set minimum healthy counts or percentages for the actions below.
-
-   | Action or measurement | Meaning |
-   |---|---|
-   | DNS failover | Stop advertising the affected zone node as healthy in DNS, the system that maps names to addresses |
-   | Routing failover | Try all targets available to the node, including unhealthy ones |
-
-4. If all registered targets are unhealthy across enabled zones, ALB fails open: it continues sending requests to them regardless of health.
-5. NLB checks UDP and QUIC services using TCP, HTTP or HTTPS checks. Make the check endpoint reflect the actual service's health.
+3. If all registered targets are unhealthy across enabled zones, ALB fails open: it continues sending requests to them regardless of health.
+4. NLB active checks for instance and IP targets support TCP, HTTP and HTTPS; TCP is the default. For UDP and QUIC services, make the check endpoint reflect the actual service's health.
 
 ### Exam cues
 
+- If the question says compare EC2 instance status with ALB target health, think instance checks and target group metrics, because they cover different scopes.
 - If the question says every registered target failed health checks, think fail open, because ALB still tries the targets.
-- If the question says remove a zone from DNS before capacity is exhausted, think DNS failover thresholds, because they control the health of the zone node in DNS.
-- If the question says lower the healthy target threshold for trying all targets, think routing failover, because it broadens target selection below that threshold.
 - If an NLB UDP service fails while its health endpoint still succeeds, make that endpoint report the UDP service state.
 
 ### Remember
 
 - Application Load Balancer health checks support HTTP and HTTPS.
-- Default healthy count threshold: 1 for both failover actions; percentage thresholds default to off.
-- DNS failover thresholds must be greater than or equal to routing failover thresholds.
-- When count and percentage thresholds are both set, either breach triggers that action.
+- NLB instance and IP target health checks support TCP, HTTP and HTTPS; TCP is the default.
+- Minimum healthy target count defaults to 1 for DNS failover and unhealthy-state routing; percentage thresholds default to off.
+- DNS failover thresholds must be at least as high as routing failover thresholds. If count and percentage thresholds are set, either breach triggers the action.
 
 > **Trap:** Health checks are not a security boundary that blocks all access to unhealthy targets. ALB can fail open.

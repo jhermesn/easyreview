@@ -30,6 +30,9 @@ facts:
   - id: ebs-underutilized
     text: The Underutilized Amazon EBS volumes check flags volumes that are unattached or have had very low write activity.
     source: https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html#underutilized-amazon-ebs-volumes
+  - id: idle-load-balancers
+    text: Trusted Advisor identifies idle Classic Load Balancers as a potential cost optimization opportunity.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html#idle-load-balancers
 cards:
   - id: trusted-advisor-016
     q: "Which AWS service recommends cost savings, security fixes and service limit warnings based on AWS best practices?"
@@ -45,19 +48,26 @@ cards:
     a: "Trusted Advisor recommends improvements in security, performance, cost, service limits, fault tolerance and operational excellence. EventBridge rules in us-east-1 can invoke targets such as Lambda or SNS; eligible support is required."
     facts: [categories, eventbridge, event-region, event-support]
   - id: trusted-advisor-013
-    q: Which security checks can a Basic Support customer use in Trusted Advisor?
-    a: "Examples include S3 bucket permissions, MFA on the root account and security groups with specific unrestricted ports."
-    facts: [basic-security-examples]
+    q: "A company wants to identify idle Classic Load Balancers that may add unnecessary cost. Which AWS Trusted Advisor check helps?"
+    a: "The Idle Load Balancers check identifies idle Classic Load Balancers for cost optimization."
+    facts: [idle-load-balancers]
   - id: trusted-advisor-015
-    q: Which AWS Trusted Advisor category checks whether AWS CloudTrail is logging management events?
-    a: Security, through the AWS CloudTrail Management Event Logging check.
-    facts: [cloudtrail-check]
+    q: "AWS Trusted Advisor flags unattached Amazon EBS volumes and idle Classic Load Balancers. Which check category do these findings belong to?"
+    a: "Cost optimization. Those checks point to resources that may cost money without doing useful work."
+    facts: [categories, ebs-underutilized, idle-load-balancers]
   - id: trusted-advisor-014
     q: Which AWS Trusted Advisor check finds EBS volumes that are unattached or barely used?
     a: Underutilized Amazon EBS volumes, a cost optimization check.
     facts: [ebs-underutilized]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [trusted-advisor-013, trusted-advisor-015]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [trusted-advisor-013, trusted-advisor-015]
 ---
-AWS Trusted Advisor checks an account against AWS best practices and recommends improvements for cost, performance, security, fault tolerance and service limits.
+AWS Trusted Advisor checks an account against AWS best practices and recommends improvements in six areas: security, fault tolerance, cost, performance, operational excellence and service limits.
 
 ### How it works
 

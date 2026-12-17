@@ -177,14 +177,6 @@ cards:
     facts:
       - rollback-traffic
       - terminate
-  - id: codedeploy-051
-    q: A CodeDeploy EC2 blue/green deployment installed successfully but became Stopped without moving
-      users. Which setting explains this?
-    a: The manual traffic-rerouting wait expired. Choose whether to reroute traffic before that wait
-      runs out.
-    trap: true
-    facts:
-      - choose
   - id: codedeploy-052
     q: A team wants CodeDeploy to provision an EC2 blue/green replacement fleet from its current Auto
       Scaling group. Which option fits?
@@ -199,7 +191,7 @@ EC2 blue/green deploys to replacement servers while the original servers remain 
 
 1. Create the replacement environment by copying an Auto Scaling group or manually provisioning instances before deployment. An Auto Scaling group manages a set of EC2 instances together.
 2. Agents install and validate the revision on replacement instances. The original environment continues serving requests.
-3. Reroute immediately after installation, or wait while you test and manually choose to reroute. An expired manual wait stops the deployment.
+3. Reroute immediately after installation, or choose manual rerouting and wait before moving traffic. An expired manual wait stops the deployment.
 4. Register replacements at the rate set by the deployment configuration. After traffic successfully moves, deregister the originals all at once.
 5. Keep original instances running or terminate them after the configured wait. While originals remain, a blue/green rollback can route traffic back to them.
 

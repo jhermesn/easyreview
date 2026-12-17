@@ -131,21 +131,21 @@ cards:
     trap: true
     facts: [rpo-seconds]
   - id: aurora-048
-    q: "An Aurora PostgreSQL global database must never lose more than a set amount of recent data in a Region failover. Which setting enforces that, and what is the trade-off?"
-    a: "`rds.global_db_rpo`. When every secondary lags beyond it, the primary pauses commits until one catches up."
-    facts: [managed-rpo]
+    q: "A team plans an Aurora Global Database recovery strategy. What do RPO and RTO measure?"
+    a: "RPO measures acceptable data loss in time. RTO measures the time needed to resume service after an outage."
+    facts: [rpo, rto]
   - id: aurora-054
     q: "Does Aurora Global Database guarantee cross-Region replication lag below one second?"
     a: "No. Storage-based replication typically takes less than one second, but the figure is not a guarantee."
     facts: [storage-latency]
   - id: aurora-055
-    q: "What affects cross-Region Aurora binlog replication lag?"
-    a: "Change and apply rates and network delays; lag can grow without bound."
-    facts: [logical-lag]
+    q: "An Aurora Global Database primary Region fails. How should the team choose a secondary Region to minimize data loss?"
+    a: "Choose the secondary with the least replication lag. Unreplicated writes can be lost during failover."
+    facts: [lag, failover]
   - id: aurora-056
-    q: "Can Aurora MySQL 5.7 use Parallel Query with Aurora Global Database?"
-    a: "Yes. AWS supports using the features together."
-    facts: [parallel-global]
+    q: "After an Aurora Global Database completes a managed failover to a secondary Region, what happens to the other secondaries and the recovered old primary?"
+    a: "Managed failover rebuilds the other secondary clusters and adds the recovered old primary back as a secondary.\nYou can later use switchover to return the primary role to the original Region."
+    facts: [rebuild]
 diagrams:
   - id: aurora-global-switchover
     title: Planned switchover synchronizes before changing the writer
@@ -202,6 +202,13 @@ diagrams:
       - Aurora synchronizes the selected secondary before a planned switchover.
       - The old primary becomes read-only and the target assumes the primary role.
       - The global writer endpoint points to the new primary; observe its DNS change before resuming writes.
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [aurora-056]
+  - date: 2026-12-13
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [aurora-048, aurora-055]
 ---
 Aurora Global Database keeps copies of a database in multiple Regions using asynchronous replication, meaning a write can commit before a secondary receives it. Switchover moves the primary role during a planned operation; failover recovers from an outage that prevents normal synchronization.
 
@@ -241,6 +248,6 @@ For event notifications, configure an Aurora event subscription with resources, 
 
 - Switchover RPO: 0. Failover can lose unreplicated writes; --allow-data-loss accepts this.
 - Parameter groups, alarms and service integrations need regional alignment.
-- Unplanned failover RPO: typically seconds. Aurora PostgreSQL `rds.global_db_rpo` pauses primary commits when every secondary lags past it.
+- Unplanned failover RPO: typically seconds.
 
 > **Trap:** Global replication is asynchronous. An unchanged endpoint name does not remove replication loss or DNS propagation concerns during failover.

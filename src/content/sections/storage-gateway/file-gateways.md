@@ -40,6 +40,9 @@ facts:
   - id: cache-eviction
     text: "S3 File Gateway evicts cached data using a least recently used algorithm."
     source: https://docs.aws.amazon.com/filegateway/latest/files3/decide-local-disks-and-sizes.html
+  - id: glacier-restore
+    text: "An S3 File Gateway client can read an object in S3 Glacier Flexible Retrieval after the object is restored."
+    source: https://docs.aws.amazon.com/filegateway/latest/files3/troubleshooting-file-gateway-issues.html
 cards:
   - id: storage-gateway-004
     q: An on-premises application must keep using SMB while AWS applications read its files as S3
@@ -64,17 +67,21 @@ cards:
     a: "Private VPC endpoints configured for the gateway's AWS connections and data transfers."
     facts: [private-endpoints]
   - id: storage-gateway-019
-    q: "Can a customer buy a new AWS Storage Gateway Hardware Appliance, and how long are existing appliances supported?"
-    a: "AWS stopped offering it on May 12, 2025. Existing appliances receive support until May 2028."
-    facts: [hardware-end]
+    q: "An on-premises application needs NFS or SMB file access to data stored in Amazon S3. Which AWS Storage Gateway option fits?"
+    a: "Use S3 File Gateway. It exposes S3 objects through NFS or SMB file shares and can run as an on-premises virtual appliance."
+    facts: [file-protocols, deployment]
   - id: storage-gateway-020
-    q: "Should an administrator install arbitrary software inside an AWS Storage Gateway appliance?"
-    a: "No. Treat it as a managed virtual machine and use the AWS gateway update mechanism."
+    q: "A team runs an AWS Storage Gateway as an on-premises virtual machine and wants to customize it with extra software. What does AWS advise?"
+    a: "Do not change the appliance software. Treat it as a managed virtual machine that updates through the gateway's own update mechanism."
     facts: [managed-appliance]
   - id: storage-gateway-021
     q: "Does the size of an S3 File Gateway cache guarantee that files stay cached for a fixed time?"
     a: "No. The gateway evicts cached data using a least recently used algorithm."
     facts: [cache-eviction]
+  - id: storage-gateway-031
+    q: "How can an S3 File Gateway client read an object moved to S3 Glacier Flexible Retrieval?"
+    a: "Restore the object first, then read it through the file share."
+    facts: [glacier-restore]
 diagrams:
   - id: storage-file-upload
     title: Files become asynchronously uploaded S3 objects
@@ -120,6 +127,12 @@ revised:
   - date: 2026-11-23
     note: The card now covers file path to object key mapping.
     cards: [storage-gateway-009]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [storage-gateway-020]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [storage-gateway-019]
 ---
 S3 File Gateway lets existing applications use shared files while storing their data as S3 objects. Network File System (NFS) and Server Message Block (SMB) are protocols for accessing files over a network. Think of the gateway as a file interface backed by an S3 bucket.
 
@@ -131,6 +144,8 @@ S3 File Gateway lets existing applications use shared files while storing their 
 4. For an SMB share, join the gateway to the domain to authenticate users with Microsoft Active Directory, or use guest access.
 
 ### Exam cues
+
+- If the question says a file share cannot read an archived object, think restore the object, because Glacier Flexible Retrieval objects require restoration.
 
 - If the question says install software inside a Storage Gateway appliance, think the managed update mechanism, because other changes can cause malfunction.
 - If the question says cache size guarantees a fixed retention period, think least recently used eviction, because cached data can be removed as the workload changes.

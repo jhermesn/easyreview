@@ -57,6 +57,9 @@ facts:
   - id: throughput-iops
     text: "FSx for Windows File Server network performance depends on throughput capacity, while disk IOPS depends on throughput capacity and storage configuration."
     source: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/performance.html
+  - id: ntfs-permissions
+    text: "FSx for Windows File Server uses Windows NTFS access control lists for file and folder permissions."
+    source: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/limit-access-file-folder.html
 cards:
   - id: fsx-for-windows-002
     q: Windows servers need a shared drive with domain accounts and failover across Availability Zones. Which service and deployment fit?
@@ -100,6 +103,10 @@ cards:
     q: "A company chooses Amazon FSx for Windows File Server and requires encryption of stored files. How is encryption at rest provided?"
     a: "Automatically through AWS KMS keys. FSx encrypts file system data and metadata at rest without application changes."
     facts: [kms-at-rest]
+  - id: fsx-for-windows-014
+    q: "Which mechanism provides file- and folder-level access control in Amazon FSx for Windows File Server?"
+    a: "Windows NTFS access control lists."
+    facts: [ntfs-permissions]
 diagrams:
   - id: fsx-windows-multi-az
     title: Multi-AZ failover
@@ -129,6 +136,7 @@ FSx for Windows File Server adds directory integration, access controls and avai
 
 ### Exam cues
 
+- If the question says Windows file permissions over SMB, think NTFS access control lists, because they control file and folder access.
 - If the question says size FSx for Windows File Server for throughput and IOPS, think throughput capacity and storage configuration, because they determine performance limits.
 - If the question says survive an Availability Zone disruption, think Multi-AZ, because it replicates to and fails over to a standby in another zone.
 - If the question says users need earlier file versions, think shadow copies, because users can restore files from them once enabled.

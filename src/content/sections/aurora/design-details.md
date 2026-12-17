@@ -36,6 +36,12 @@ facts:
   - id: free-backup-allowance
     text: "Aurora provides automated backup storage equal to the latest cluster volume size at no charge; only usage beyond that allowance is billed."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-storage-backup.html
+  - id: lambda-row-trigger
+    text: An Aurora MySQL trigger can invoke Lambda for each modified row using a native Lambda function.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Integrating.NativeLambda.html
+  - id: lambda-row-input
+    text: An Aurora MySQL trigger can pass values from a new row as input to Lambda.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Integrating.ProcLambda.html
 cards:
   - id: aurora-002
     q: Which predefined metrics can Aurora Auto Scaling use for reader target tracking?
@@ -66,6 +72,10 @@ cards:
     q: "How much Amazon Aurora automated backup storage is included at no extra charge?"
     a: "An amount equal to the latest cluster volume size. Only backup usage beyond it is billed."
     facts: [free-backup-allowance]
+  - id: aurora-060
+    q: How can Aurora MySQL invoke AWS Lambda when a table row changes?
+    a: Use a row trigger that calls a native Lambda function such as lambda_async and builds the input from row values.
+    facts: [lambda-row-trigger, lambda-row-input, lambda-native]
 revised:
   - date: 2026-11-23
     note: The Aurora Auto Scaling card now tests its predefined reader metrics.
@@ -81,6 +91,8 @@ Aurora offers separate controls for reader capacity and database connections, pl
 4. Give an Aurora MySQL cluster access to Lambda, then call a function from SQL using `lambda_sync` or `lambda_async`.
 
 ### Exam cues
+
+- If the question says invoke Lambda when an Aurora MySQL row changes, think a row trigger calling `lambda_async`, because the trigger runs for each modified row and can pass row values.
 
 - If the question says many clients need a cap on database connections, think RDS Proxy and MaxConnectionsPercent, because the proxy reuses database connections.
 - If the question says create a fast, space-efficient test cluster from production data, think Aurora cloning, because the clone initially shares data pages.

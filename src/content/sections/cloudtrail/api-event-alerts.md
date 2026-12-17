@@ -70,6 +70,12 @@ facts:
   - id: root-identity
     text: The root user has unrestricted access to services and resources in its AWS account.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html#cloudwatch-1
+  - id: failed-console-login
+    text: "A failed console sign-in is a ConsoleLogin event whose responseElements.ConsoleLogin value is Failure; errorMessage gives the reason, such as Failed authentication."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html#cloudtrail-integration-signin-failure
+  - id: start-instances-batch
+    text: "A single Amazon EC2 StartInstances call recorded by CloudTrail can request that multiple instances start."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-examples.html#cloudtrail-log-file-examples-ec2
 diagrams:
   - id: cloudtrail-api-response
     title: React to a CloudTrail API event
@@ -157,14 +163,11 @@ cards:
       - config-remediation
       - resume-trail
   - id: cloudtrail-038
-    q: A team forwards CloudTrail read-only management events to another EventBridge bus. Which rules
-      need the special management-event state?
-    a: Both the forwarding rule on the default bus and the matching rule on the destination bus need
-      ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS.
-    trap: true
+    q: A team needs an alert when a security group configuration changes. How can it use CloudTrail and CloudWatch?
+    a: Use a CloudWatch Logs metric filter to match the CloudTrail events, then configure an alarm and SNS notification.
     facts:
-      - eventbridge-bus
-      - read-rule
+      - metric-filter
+      - security-alert
   - id: cloudtrail-039
     q: A team wants new CloudWatch log groups subscribed to Firehose automatically. How can it react to
       their creation using CloudTrail?
@@ -185,6 +188,21 @@ cards:
     facts:
       - organizations-alert-region
       - eventbridge-trail
+  - id: cloudtrail-062
+    q: Which CloudTrail event fields identify a failed AWS Management Console sign-in attempt for a
+      metric filter or log query?
+    a: "Match `eventName` equal to `ConsoleLogin` and `responseElements.ConsoleLogin` equal to `Failure`. `errorMessage` then shows the reason, such as `Failed authentication`."
+    facts:
+      - failed-console-login
+      - metric-filter
+  - id: cloudtrail-070
+    q: "A security team monitors AWS CloudTrail for a threshold number of Amazon EC2 StartInstances API calls in a time window. What alerting path fits, and does that count equal the number of instances started?"
+    a: "Use a CloudWatch Logs metric filter for StartInstances, a CloudWatch alarm for the time window, and SNS notifications. A call can start multiple instances, so API-call count is not an instance count."
+    facts: [metric-filter, security-alert, start-instances-batch]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [cloudtrail-038]
 ---
 CloudTrail events can drive notifications or automated responses. A metric filter counts log records matching a pattern; an alarm evaluates that metric. EventBridge uses rules to match events on an event bus, the place events enter its routing system, and sends matches to targets. CloudWatch alert examples · EventBridge integration
 
@@ -210,8 +228,11 @@ For AWS Organizations API activity, configure CloudTrail and EventBridge monitor
 - If the question says send email for security group changes, think metric filter, alarm and SNS, because CloudWatch converts matching audit records into an alarm signal.
 - If the question says automate a reaction to an API request, think an EventBridge rule and Lambda target, because the rule can route the matching CloudTrail event.
 - If the question says detect a stopped trail and restore it, think periodic `cloudtrail-enabled` evaluation plus separately configured remediation, because compliance evaluation alone does not restart logging. `StartLogging` resumes an existing trail. Config rule · Remediation
+- If the question says count or alert on failed console sign-ins in CloudTrail, think `eventName` `ConsoleLogin` with `responseElements.ConsoleLogin` `Failure`, because every failed sign-in carries that value whatever its error message.
 
 ### Remember
+
+- A `StartInstances` event can request several instances; counting API calls does not count individual instances.
 
 - CloudTrail-derived EventBridge events require an active trail and enter the default bus.
 - Forwarded read-only management events need the special state on both the forwarding and destination rules.

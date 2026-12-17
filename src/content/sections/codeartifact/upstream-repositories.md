@@ -13,10 +13,6 @@ facts:
   - id: external-limit
     text: A CodeArtifact repository can have one external connection to a public repository.
     source: https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.html#repos-upstream
-  - id: search-limit
-    text: CodeArtifact can search at most 25 repositories when resolving a package version through
-      upstream relationships.
-    source: https://docs.aws.amazon.com/codeartifact/latest/ug/repo-upstream-behavior.html#repo-upstream-behavior
   - id: local-first
     text: A requested version already in the repository is returned locally; otherwise CodeArtifact
       searches its upstream repositories.
@@ -29,22 +25,10 @@ facts:
     text: If the requested version is absent from the repository and its upstreams, the client receives
       HTTP 404 Not Found.
     source: https://docs.aws.amazon.com/codeartifact/latest/ug/repo-upstream-behavior.html#repo-upstream-behavior
-  - id: downstream-retention
-    text: A version fetched through upstreams is retained by reference in the requesting downstream
-      repository.
-    source: https://docs.aws.amazon.com/codeartifact/latest/ug/repo-upstream-behavior.html#package-retention-upstream-repos
   - id: retention-isolation
     text: Deleting, disconnecting, or modifying the upstream version or repository does not alter the
       retained downstream version.
     source: https://docs.aws.amazon.com/codeartifact/latest/ug/repo-upstream-behavior.html#package-retention-upstream-repos
-  - id: intermediate-retention
-    text: A downstream request does not retain its fetched version in intermediate repositories in the
-      upstream chain.
-    source: https://docs.aws.amazon.com/codeartifact/latest/ug/repo-upstream-behavior.html#package-retention-intermediate-repositories
-  - id: external-retention
-    text: A version imported from a public registry is also retained in the repository that owns the
-      external connection.
-    source: https://docs.aws.amazon.com/codeartifact/latest/ug/repo-upstream-behavior.html#package-retention-intermediate-repositories
   - id: upstream-permission
     text: Associating an upstream repository requires codeartifact:AssociateWithDownstreamRepository
       permission on that upstream.
@@ -129,15 +113,6 @@ cards:
       - single-endpoint
       - direct-upstream-limit
       - external-limit
-  - id: codeartifact-005
-    q: A CodeArtifact client requests a public package through downstream A, intermediate B, and C with
-      the external connection. Which repositories retain the fetched version?
-    a: A and C. The request retains a reference in the requesting downstream and the repository with the
-      external connection, but does not populate intermediate B.
-    facts:
-      - downstream-retention
-      - intermediate-retention
-      - external-retention
   - id: codeartifact-016
     q: A CodeArtifact upstream package is deleted after a team repository has already fetched it. Can
       the team repository still serve its retained version?
@@ -150,15 +125,6 @@ cards:
     a: The first match in configured upstream priority order. Searching stops when the version is found.
     facts:
       - priority-stop
-  - id: codeartifact-018
-    q: Does the 10-upstream limit mean CodeArtifact can search only 10 repositories for a package
-      version?
-    a: No. It permits 10 direct upstreams and searches at most 25 repositories through the upstream
-      graph.
-    trap: true
-    facts:
-      - direct-upstream-limit
-      - search-limit
 ---
 
 Upstream repositories let a package manager fetch dependencies from several CodeArtifact repositories through one endpoint. An external connection adds a public package registry to that lookup path.
@@ -168,14 +134,12 @@ Upstream repositories let a package manager fetch dependencies from several Code
 1. Point the package manager, a tool that installs software packages and their dependencies, at the downstream repository endpoint.
 2. CodeArtifact returns a version held locally. For a missing version, it searches upstream repositories in configured priority order and stops at the first match.
 3. If an upstream owns an external connection, it can import a missing version from the public registry when origin controls permit it.
-4. The requesting downstream retains a reference to the fetched version. A public import is also retained by the repository with the external connection. Intermediate repositories are not populated by that request.
-5. The retained downstream version survives upstream deletion, disconnection, or edits. If no version is found, the request returns HTTP 404, meaning not found.
+4. The retained downstream version is not altered if the upstream version or repository is deleted, disconnected, or modified. If no version is found, the request returns HTTP 404, meaning not found.
 
 | Relationship | Source | Per-repository limit |
 |---|---|---|
 | Direct upstream | CodeArtifact repository | 10 |
 | External connection | Public registry | 1 |
-| Transitive lookup | Repositories reached through upstreams | 25 searched |
 
 ### Exam cues
 
@@ -189,4 +153,4 @@ Upstream repositories let a package manager fetch dependencies from several Code
 - The console adds the relevant `-store` repository as an upstream for public connections.
 - Origin controls can block public ingestion or internal upstream retention.
 
-> **Trap:** A lookup through an intermediate repository does not automatically retain the fetched version there. Retention occurs in the requesting downstream and, for public imports, the external-connection repository.
+> **Trap:** An upstream search stops at the first repository that has the version, so priority order decides which copy the client gets.

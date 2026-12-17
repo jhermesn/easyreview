@@ -87,6 +87,9 @@ facts:
   - id: tier-exception
     text: After five unsuccessful Aurora failover attempts, promotion tiers are no longer considered.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html#Aurora.Managing.FaultTolerance
+  - id: postgres-json
+    text: "Aurora PostgreSQL supports the JSON and JSONB data types for JSON documents."
+    source: https://docs.aws.amazon.com/dms/latest/oracle-to-aurora-postgresql-migration-playbook/chap-oracle-aurora-pg.special.json.html
 cards:
   - id: aurora-005
     q: How can an Aurora PostgreSQL global database enforce a recovery point threshold, and what availability tradeoff follows?
@@ -180,10 +183,18 @@ cards:
       - tier
       - tier-tie
       - tier-exception
+  - id: aurora-053
+    q: "An application on Amazon Aurora PostgreSQL must store JSON documents in table columns. Which data types support them?"
+    a: "JSON and JSONB. Aurora PostgreSQL supports both data types for JSON documents."
+    trap: true
+    facts: [postgres-json]
 revised:
   - date: 2026-11-21
     note: Aurora MySQL Serverless v2 now reaches 384 ACUs on the newest versions, like PostgreSQL; before, MySQL stopped at 256.
     cards: [aurora-007]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [aurora-053]
 ---
 Aurora operations involve recovery choices, Serverless v2 capacity settings and reader promotion priorities. These controls affect recovery point objectives, instance capacity and failover readiness.
 

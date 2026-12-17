@@ -128,17 +128,18 @@ cards:
       - ram-enable
       - ram-org-requirements
   - id: multi-account-strategy-028
-    q: A team shares a resource using AWS RAM to avoid the resource owner's quota. Does sharing increase that
-      quota?
-    a: No. Sharing does not change the quotas that apply to the resource in its owning account.
-    trap: true
+    q: In an AWS multi-account architecture, where should shared networking infrastructure and services used by multiple application teams live?
+    a: "In dedicated network infrastructure and shared services accounts, separate from application workload accounts.\nThis keeps security, access, and blast-radius boundaries isolated."
     facts:
-      - ram-owner-quota
+      - account-roles
+      - shared-services
+      - isolation
   - id: multi-account-strategy-032
-    q: "Every new account in an AWS organization needs higher quotas for some services from day one. What avoids manual requests per account?"
-    a: "A Service Quotas quota request template with trusted access enabled in Organizations. It requests the increases automatically when accounts are created."
+    q: "Why does the AWS Security Reference Architecture place security tooling and log archives in dedicated accounts separate from application workloads?"
+    a: "AWS accounts provide security and access boundaries with no cross-account access by default.\nSeparating security tooling and log archives limits blast radius and protects audit data if a workload account is compromised."
     facts:
-      - quota-request-template
+      - account-roles
+      - isolation
 diagrams:
   - id: account-shared-resource
     title: Share a supported resource across accounts
@@ -182,6 +183,10 @@ diagrams:
     steps:
       - The resource owner creates the share in RAM.
       - An authorized consumer gains access to the shared resource.
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [multi-account-strategy-028, multi-account-strategy-032]
 ---
 An AWS account is an isolation boundary for resources, access, and billing. Separate accounts let teams apply different controls and limit how far an operational or security mistake can spread.
 

@@ -45,9 +45,9 @@ cards:
     a: Glue Spark jobs have a minimum billed duration that depends on the Glue version.
     facts: [job-minimum]
   - id: glue-013
-    q: Does EMRFS start an AWS Glue workflow when an S3 object arrives?
-    a: "No. EMRFS only gives Amazon EMR access to files in S3.\nTo start the workflow, route the S3 event through Amazon EventBridge to a Glue event trigger."
-    facts: [workflow-event, emrfs-s3]
+    q: "An AWS Glue crawler scans files in Amazon S3 and infers their schema. Where does it store the resulting table definitions?"
+    a: "In the AWS Glue Data Catalog, as metadata tables."
+    facts: [crawler]
   - id: glue-001
     q: A company needs serverless ETL jobs to clean data from several sources and load it into an S3 data lake. Which AWS service fits?
     a: AWS Glue, a serverless data integration and ETL service.
@@ -82,9 +82,16 @@ cards:
     a: An AWS Glue ETL job.
     facts: [format-conversion]
   - id: glue-011
-    q: How can an S3 object arrival start an AWS Glue ETL workflow?
-    a: Route the event through Amazon EventBridge to a Glue workflow with an event trigger that starts the job.
-    facts: [workflow-event]
+    q: "A company needs to continuously clean streaming data from Amazon Kinesis Data Streams and load it into Amazon S3. Can AWS Glue handle this?"
+    a: "Yes. AWS Glue streaming ETL jobs run continuously, read from Kinesis Data Streams, and load cleaned data into Amazon S3."
+    facts: [streaming-etl]
+revised:
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [glue-013, glue-011]
+  - date: 2026-12-11
+    note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
+    cards: [glue-013]
 ---
 AWS Glue prepares data for analytics. It discovers data in many sources, keeps a central catalog of it, and runs ETL jobs that clean and move data into a data lake, without servers to manage.
 

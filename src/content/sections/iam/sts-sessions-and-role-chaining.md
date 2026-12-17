@@ -31,14 +31,12 @@ facts:
     text: STS has Regional endpoints; a client can choose another Regional endpoint if it cannot reach the
       original.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html#using_sts_regions
-  - id: transitive-tags
-    text: Session tags marked transitive persist through role chaining; ordinary session tags do not pass
-      automatically.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html#id_session-tags_role-chaining
-  - id: source-identity
-    text: A source identity set on a role session persists through chaining and appears in CloudTrail activity; it
-      cannot be changed after it is set.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourceidentity
+  - id: sts-regional-design
+    text: "AWS recommends STS Regional endpoints to shorten request latency and align endpoint dependencies with the workload's Region for better failure isolation."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html
+  - id: issued-session-permissions
+    text: "Changing an IAM role permissions policy affects temporary credentials that the role issued earlier; an explicit deny can block their access before expiration."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html#deny-access-to-all-sessions
 cards:
   - id: iam-014
     q: A pipeline uses role A credentials to assume role B and requests a four-hour STS session. What happens?
@@ -59,19 +57,14 @@ cards:
     q: "What can an AWS STS client do if it cannot reach its original Regional endpoint?"
     a: "Choose another Regional endpoint."
     facts: [regional-endpoints]
-  - id: iam-046
-    q: A pipeline needs project session tags to survive when role A assumes role B. What should it configure?
-    a: Mark the session tags as transitive. Ordinary session tags do not automatically pass to the next role
-      session.
-    facts:
-      - transitive-tags
-  - id: iam-047
-    q: An audit team needs the originating identity recorded across a chain of IAM role sessions. Which STS
-      feature helps?
-    a: Source identity. Once set, it persists through role chaining, cannot be changed, and appears in CloudTrail
-      activity.
-    facts:
-      - source-identity
+  - id: iam-172
+    q: "An application requests AWS STS credentials for a workload in one Region. Which endpoint design reduces latency and limits dependencies across Regions?"
+    a: "Use the workload's Regional STS endpoint. AWS recommends Regional endpoints for lower latency and Regional failure isolation."
+    facts: [sts-regional-design]
+  - id: iam-173
+    q: "An AWS STS role session has not expired when an administrator adds a deny-all permissions policy to the IAM role. Can the previously issued credentials keep using the old permissions?"
+    a: "No. Policy updates affect existing role sessions too. The deny blocks their access once the policy update takes effect."
+    facts: [issued-session-permissions]
 revised:
   - date: 2026-11-23
     note: The temporary credential card now tests Regional endpoint selection.
@@ -85,15 +78,16 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 1. Call `AssumeRole` with the target role and optional `DurationSeconds`. STS returns an access key ID, secret access key, session token and expiration time.
 2. Use that credential set for requests during the session. Retrieve replacement credentials before they expire to keep working.
 3. If those role credentials call `AssumeRole` again, the new session is chained and has a one-hour maximum.
-4. Mark session tags, temporary key-value labels, as transitive if they must survive the chain. A source identity, an origin identifier recorded in CloudTrail, also persists and cannot be changed after it is set.
+4. Request credentials through a Regional STS endpoint to reduce latency and align endpoint dependencies with the workload's Region.
 
 ### Exam cues
 
 - If the question says a chained role requests four hours, think failed assumption, because a chained API session cannot exceed one hour.
 - If the question says a role has a twelve-hour maximum but no duration was requested, think one-hour session, because the default is separate from the ceiling.
-- If the question says project attributes disappear on the next role, think transitive session tags, because ordinary tags do not pass automatically.
 
 ### Remember
+
+- Existing role sessions are subject to updated permissions policies; their permissions are not frozen when credentials are issued.
 
 - `AssumeRole` defaults to 3,600 seconds; its minimum request is 900 seconds.
 - The role maximum setting can range from one to twelve hours.

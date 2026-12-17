@@ -26,10 +26,6 @@ facts:
   - id: ecs-diagnose-config
     text: Fargate container logs require logConfiguration in the task definition to enable awslogs.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html
-  - id: ecs-diagnose-driver
-    text: Custom EC2 AMIs must advertise awslogs through ECS_AVAILABLE_LOGGING_DRIVERS when starting the
-      ECS agent.
-    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html
   - id: ecs-diagnose-options
     text: awslogs-region selects the destination Region, awslogs-group selects a log group, and
       awslogs-stream-prefix is required on Fargate.
@@ -104,16 +100,6 @@ facts:
     text: ECS Exec commands run as root and require a writable container file system for the Systems
       Manager agent; readonlyRootFilesystem is not supported.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html#ecs-exec-considerations
-  - id: ecs-diagnose-exec-endpoint
-    text: ECS Exec using interface VPC endpoints requires the Systems Manager ssmmessages endpoint; a
-      KMS interface endpoint is also required when using a KMS key for encryption.
-    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html#ecs-exec-considerations
-  - id: ecs-diagnose-exec-timeout
-    text: ECS Exec has a fixed 20-minute idle timeout and does not support IPv6-only tasks.
-    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html#ecs-exec-considerations
-  - id: ecs-image-pull-behavior
-    text: "On EC2 and external instances, the ECS agent pulls the task image from the registry and caches it. With ECS_IMAGE_PULL_BEHAVIOR set to default, a failed pull falls back to the cached image; with always, the task fails instead."
-    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/pull-behavior.html#pull-behavior
 diagrams:
   - id: ecs-stopped-task-alert
     title: Stopped tasks trigger notifications
@@ -175,14 +161,6 @@ cards:
       - ecs-diagnose-awslogs
       - ecs-diagnose-config
       - ecs-diagnose-options
-      - ecs-diagnose-log-permissions
-  - id: ecs-049
-    q: An ECS service uses a custom EC2 AMI and cannot place tasks using awslogs. What host
-      configuration should be checked?
-    a: Advertise awslogs in ECS_AVAILABLE_LOGGING_DRIVERS when starting the ECS agent. Also check log
-      delivery permissions.
-    facts:
-      - ecs-diagnose-driver
       - ecs-diagnose-log-permissions
   - id: ecs-050
     q: "An Amazon ECS container stopped unexpectedly. Which task details help diagnose the failure?"
@@ -258,18 +236,6 @@ cards:
       root, and readonlyRootFilesystem is unsupported.
     facts:
       - ecs-diagnose-exec-root
-  - id: ecs-068
-    q: A private ECS task uses VPC endpoints and cannot establish an ECS Exec session. Which endpoint
-      is required, and what is the session idle timeout?
-    a: Provide the ssmmessages interface endpoint. Add a KMS endpoint when using a KMS encryption key.
-      ECS Exec has a fixed 20-minute idle timeout.
-    facts:
-      - ecs-diagnose-exec-endpoint
-      - ecs-diagnose-exec-timeout
-  - id: ecs-075
-    q: "After a force new deployment that reuses the same image tag, some ECS tasks on EC2 container instances still run the previous image. What explains it?"
-    a: "The default pull behavior: when the remote pull fails, the agent starts the task from the cached local image. Setting ECS_IMAGE_PULL_BEHAVIOR to always makes the task fail instead, and a new tag per release avoids the ambiguity."
-    facts: [ecs-image-pull-behavior]
 ---
 
 ECS task troubleshooting connects scheduler messages, stop reasons, and application logs. Each explains a different part of a failure: placement, task termination, or application behavior.
@@ -279,9 +245,9 @@ ECS task troubleshooting connects scheduler messages, stop reasons, and applicat
 1. For a service problem, read the service event log first. It reports scheduling and instance-health issues.
 2. Inspect the stopped task with `DescribeTasks`. Read `stopCode`, `stoppedReason`, and container `reason` and `exitCode`. On EC2, inspect agent and container runtime logs as well.
 3. Configure each application's `logConfiguration` with `awslogs`. Standard output (STDOUT) and standard error (STDERR) are the process's normal and error output streams; the driver forwards them directly to CloudWatch Logs without a separate CloudWatch Logs agent for those streams.
-4. Set the log group and Region, plus a stream prefix on Fargate. A log group holds related streams; a stream holds one source's log events. Grant `logs:CreateLogStream` and `logs:PutLogEvents`. On a custom EC2 image, advertise `awslogs` through `ECS_AVAILABLE_LOGGING_DRIVERS`.
+4. Set the log group and Region, plus a stream prefix on Fargate. A log group holds related streams; a stream holds one source's log events. Grant `logs:CreateLogStream` and `logs:PutLogEvents`.
 5. Capture `ECS Task State Change` events in EventBridge. Filter for stopped tasks and forward to SNS, a notification destination. Events include `stoppedReason` and `stopCode`; retrieve health separately through `DescribeTasks`.
-6. For interactive diagnosis without inbound SSH, enable ECS Exec on new tasks. It uses Systems Manager Session Manager and requires task-role `ssmmessages` channel permissions. For private endpoint access, add the `ssmmessages` interface endpoint and, when using a KMS key, a KMS endpoint.
+6. For interactive diagnosis without inbound SSH, enable ECS Exec on new tasks. It uses Systems Manager Session Manager and requires task-role `ssmmessages` channel permissions.
 
 | Application output | Collection approach |
 | --- | --- |
@@ -310,6 +276,6 @@ Match the stop message to the failing operation:
 - Stopped tasks appear in the console for one hour.
 - `awslogs-create-group` defaults to false; automatic creation needs `logs:CreateLogGroup`.
 - FireLens starts before dependent application containers and stops after them by default.
-- ECS Exec needs a writable container file system, runs commands as root, and has a fixed 20-minute idle timeout. IPv6-only tasks are not supported.
+- ECS Exec needs a writable container file system and runs commands as root.
 
 > **Trap:** A task-state event does not include task health. Call `DescribeTasks` for that information.

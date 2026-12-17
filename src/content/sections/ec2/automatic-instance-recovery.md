@@ -7,7 +7,7 @@ facts:
     text: EC2 system status checks detect problems in the AWS infrastructure hosting an instance.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html#system-status-checks
   - id: instance-check
-    text: EC2 instance status checks monitor the individual instance's software and network connectivity.
+    text: "EC2 instance status checks monitor guest software and network connectivity; failures can reflect incorrect startup or network configuration, exhausted memory or file system corruption."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html#instance-status-checks
   - id: system-metric
     text: StatusCheckFailed_System is 0 for a passed system check and 1 for a failed system check.
@@ -49,7 +49,7 @@ facts:
     text: Simplified automatic recovery does not support instances with instance store volumes.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-configuration-recovery.html#requirements-for-simplified-automatic-recovery
   - id: cloudwatch-config
-    text: CloudWatch action based recovery requires configuring an alarm recovery action and works with StatusCheckFailed_System.
+    text: "CloudWatch action based EC2 recovery requires a configured recover action on StatusCheckFailed_System; an isolated instance or attached-EBS check failure does not trigger that system-metric alarm."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cloudwatch-recovery.html#ec2-instance-recover-cloudwatch-configure
   - id: instance-reboot
     text: An alarm on StatusCheckFailed_Instance can reboot an instance but cannot use the recover action.
@@ -76,8 +76,8 @@ facts:
     text: If recovery fails and an instance remains unreachable or keeps failing system checks, AWS recommends manually stopping and starting it.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-instance-recover
   - id: restart-address
-    text: Unlike automatic recovery, a manual stop and start assigns a new public IPv4 address unless the instance has an Elastic IP address.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-instance-recover
+    text: A manual stop releases an automatically assigned public IPv4 address; restart assigns a new one only when configured and eligible.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html
   - id: metric-alarm
     text: A CloudWatch metric records measurements over time.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html#Metric
@@ -96,9 +96,12 @@ facts:
   - id: secondary-interface
     text: Move a secondary network interface to another EC2 instance in the same Availability Zone, and it keeps its attributes, including private IP addresses.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#using-eni
-  - id: stop-start-host
-    text: "Starting a stopped EBS-backed instance typically migrates it to a new underlying host and assigns a new public IPv4 address."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html
+  - id: startup-readiness
+    text: "On Linux instances using systemd-networkd, network-based EC2 instance status checks can pass before other startup tasks finish."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html#instance-status-checks
+  - id: keep-placement-group
+    text: "Automatic EC2 instance recovery retains the instance's placement group."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-automatic-instance-recovery-key-concepts
 cards:
   - id: ec2-002
     q: Which CloudWatch alarm action attempts to move an impaired EC2 instance to another host while preserving its ID and IP addresses?
@@ -115,13 +118,13 @@ cards:
     a: No. Simplified automatic recovery is enabled by default at launch. CloudWatch action based recovery requires an explicitly configured alarm action.
     facts: [simplified-default, cloudwatch-config]
   - id: ec2-020
-    q: How do simplified and CloudWatch action based EC2 recovery differ for instances with instance store volumes?
-    a: Simplified recovery excludes them. CloudWatch recovery supports selected instance types with instance store attached at launch, but loses that data during recovery.
-    facts: [simplified-store, cloudwatch-store-types, cloudwatch-store-loss]
+    q: Can EC2 automatic instance recovery move an impaired instance to another Availability Zone?
+    a: No. Recovery attempts to move the instance to another host while retaining its Availability Zone.
+    facts: [recovery-attempt, keep-zone]
     trap: true
   - id: ec2-021
     q: An operator compares automatic EC2 recovery with manually stopping and starting an impaired instance. Which preserves an automatically assigned public IPv4 address?
-    a: Automatic recovery. Manual stop and start changes the public IPv4 address unless the instance has an Elastic IP address.
+    a: Automatic recovery. A manual stop releases the automatically assigned public IPv4 address; restart may assign a new one.
     facts: [keep-addresses, restart-address]
   - id: ec2-022
     q: An unhealthy EC2 instance belongs to an Auto Scaling group. Which mechanism should replace it?
@@ -145,10 +148,22 @@ cards:
     q: An EC2 secondary network interface moves between instances in the same Availability Zone. What happens to its private IP addresses?
     a: They stay with the network interface when it is moved.
     facts: [secondary-interface]
-  - id: ec2-125
-    q: "An EBS-backed EC2 instance has a scheduled retirement event for its degraded host. What simple action moves it to healthy hardware, and what changes?"
-    a: "Stop and start it. It typically starts on a new host and receives a new public IPv4 address."
-    facts: [stop-start-host]
+  - id: ec2-195
+    q: "A Linux Amazon EC2 instance using systemd-networkd passes its instance status check while startup configuration is still running. Does that check prove startup tasks are complete?"
+    a: "No. Network-based health can pass before the remaining startup tasks finish."
+    facts: [startup-readiness]
+  - id: ec2-208
+    q: "An Amazon EC2 instance belongs to a placement group before automatic recovery from a host failure. Does successful recovery retain that group?"
+    a: "Yes. Automatic instance recovery retains the placement group."
+    facts: [keep-placement-group]
+  - id: ec2-211
+    q: "An Amazon EC2 instance status check fails while the system status check passes. Which guest-side problems should the operator investigate?"
+    a: "Startup or network misconfiguration, exhausted memory and file system corruption."
+    facts: [instance-check]
+  - id: ec2-221
+    q: "An Amazon EC2 instance fails only its attached EBS status check while StatusCheckFailed_System stays healthy. Will a recover-action alarm on the system metric handle that failure?"
+    a: "No. That alarm watches StatusCheckFailed_System; investigate the EBS failure and its own failover response."
+    facts: [cloudwatch-config]
 diagrams:
   - id: ec2-cloudwatch-recovery-flow
     title: CloudWatch recovery attempts to restore the same instance
@@ -164,6 +179,16 @@ diagrams:
     steps:
       - A configured alarm evaluates StatusCheckFailed_System and triggers its recovery action.
       - AWS attempts recovery on another host; success preserves identity and EBS volumes but loses RAM and instance store data.
+revised:
+  - date: 2026-12-13
+    note: A stop releases an automatic public IPv4 address, and restart replaces it only when the instance is eligible.
+    cards: [ec2-021]
+  - date: 2026-12-13
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [ec2-020]
+  - date: 2026-12-14
+    note: "Expanded recovery boundaries, startup readiness and attached EBS health guidance."
+    cards: []
 ---
 EC2 automatic instance recovery attempts to restore an instance after a problem in its underlying host, the computer running it. The successful operation looks like an unplanned reboot while retaining the instance's identity. It also retains the Availability Zone, an isolated location within an AWS Region, which is a separate geographic area.
 
@@ -185,6 +210,14 @@ EC2 automatic instance recovery attempts to restore an instance after a problem 
 
 For a separate failover approach, a network interface is a virtual network card. A primary interface cannot be detached, but a secondary interface and its private IP addresses can move between EC2 instances within one Availability Zone.
 
+A passing instance check is not proof that startup configuration has finished. With `systemd-networkd`, networking can become healthy before other startup tasks complete.
+
+Successful automatic recovery also retains the instance's placement group.
+
+For guest-side check failures, investigate startup and network configuration, memory exhaustion and file system corruption.
+
+A recover-action alarm evaluates `StatusCheckFailed_System`. A guest or attached-EBS failure alone does not make that system-metric alarm trigger.
+
 ### Exam cues
 
 - If the question says host failure while preserving instance ID and addresses, think recover, because it attempts to restore the same instance on other hardware.
@@ -198,7 +231,6 @@ For a separate failover approach, a network interface is a virtual network card.
 - `StatusCheckFailed_System`: 0 means passed; 1 means failed.
 - Simplified recovery is enabled by default only on supported instances. CloudWatch recovery needs an alarm action.
 - With instance store volumes attached at launch, CloudWatch recovery supports M3, C3, R3, X1, X1e, X2idn and X2iedn. It loses their local data.
-- Stop and start an EBS-backed instance to move it to a new host; its public IPv4 address changes.
 
 > **Trap:** Recovery preserves instance identity, addresses and EBS volumes, but not RAM or instance store contents. It is not a guarantee of recovery when capacity is unavailable.
 

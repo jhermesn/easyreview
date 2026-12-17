@@ -39,27 +39,9 @@ facts:
   - id: validator-profile-support
     text: Lambda validators support feature flags and freeform configurations; custom JSON Schema validators support freeform configurations, while AppConfig automatically checks feature flags against a JSON Schema.
     source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.html
-  - id: inline-schema-version
-    text: Inline JSON Schema supports version 4.X; use a Lambda validator for another schema version.
-    source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.html#appconfig-creating-configuration-and-profile-validators-json-schema
-  - id: lambda-validation-calls
-    text: StartDeployment and ValidateConfigurationActivity invoke a configured validation Lambda.
-    source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.html#appconfig-creating-configuration-and-profile-validators-lambda
-  - id: lambda-invoke-permission
-    text: The validation Lambda must allow appconfig.amazonaws.com to invoke it.
-    source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.html#appconfig-creating-configuration-and-profile-validators-lambda
-  - id: lambda-validation-time
-    text: A validation Lambda has 15 seconds, including startup latency.
-    source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.html#appconfig-creating-configuration-and-profile-validators-lambda
   - id: lambda-rejects-data
     text: A validation Lambda rejects configuration by throwing an exception, which sets the X-Amz-Function-Error response header.
     source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.html#appconfig-creating-configuration-and-profile-validators-lambda
-  - id: ssm-document-schema
-    text: Configuration stored in an SSM document must pass an associated JSON Schema before it can be added.
-    source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.html#appconfig-creating-configuration-and-profile-validators-json-schema
-  - id: ssm-parameter-validation
-    text: SSM parameters do not require a validation method, but AWS recommends a Lambda validation check for new or updated parameter configurations.
-    source: https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.html#appconfig-creating-configuration-and-profile-validators-json-schema
 cards:
   - id: appconfig-003
     q: What does an AWS AppConfig configuration profile identify?
@@ -77,28 +59,10 @@ cards:
     q: A team needs AWS AppConfig to reject settings that violate an application business rule. Which validator fits?
     a: A Lambda validator. It can check the meaning of values with custom logic and reject invalid data by throwing an exception.
     facts: [validator-types, lambda-rejects-data]
-  - id: appconfig-007
-    q: An AWS AppConfig freeform configuration requires a newer JSON Schema version than 4.X. How should the team validate it?
-    a: Use a Lambda validator. Inline JSON Schema supports version 4.X.
-    trap: true
-    facts: [inline-schema-version]
-  - id: appconfig-008
-    q: What permission and runtime constraint apply to an AWS AppConfig validation Lambda?
-    a: Allow appconfig.amazonaws.com to invoke the function. Validation has 15 seconds including startup.
-    facts: [lambda-invoke-permission, lambda-validation-time]
-  - id: appconfig-009
-    q: Which AWS AppConfig operations invoke a configured validation Lambda?
-    a: StartDeployment and ValidateConfigurationActivity.
-    facts: [lambda-validation-calls]
   - id: appconfig-010
     q: Where does AWS AppConfig store feature flags, and how are they validated?
     a: In the hosted configuration store, using the URI hosted. AppConfig applies a JSON Schema automatically; a Lambda validator can add custom checks.
     facts: [flag-storage, validator-profile-support]
-  - id: appconfig-011
-    q: Does AWS AppConfig require the same validation setup for SSM documents and Parameter Store parameters?
-    a: No. An SSM document requires its associated JSON Schema. Parameter validation is optional, although AWS recommends a Lambda check.
-    trap: true
-    facts: [ssm-document-schema, ssm-parameter-validation]
   - id: appconfig-012
     q: Which freeform configuration sources can an AWS AppConfig profile use?
     a: AppConfig hosted store, S3, CodePipeline, Secrets Manager, Systems Manager Parameter Store, and Systems Manager document store.
@@ -113,7 +77,7 @@ AWS AppConfig validation checks application settings before they reach running a
 2. Create a configuration profile with the data's URI, its storage address. Feature flags use `hosted`. For existing external data, point the profile to its store.
 3. Give AppConfig an IAM retrieval role, a permission identity that can read that source. The hosted store and CodePipeline do not require this role.
 4. Attach optional validators. `JSON_SCHEMA` checks allowed properties; `LAMBDA` runs custom logic. AppConfig already applies a schema to feature flags.
-5. Start a deployment. AppConfig runs the configured checks and stops on validation errors before changing targets, the applications receiving configuration. `ValidateConfigurationActivity` also invokes a configured validation Lambda.
+5. Start a deployment. AppConfig runs the configured checks and stops on validation errors before changing targets, the applications receiving configuration.
 
 | Freeform source | Profile setup |
 |---|---|
@@ -122,7 +86,7 @@ AWS AppConfig validation checks application settings before they reach running a
 | CodePipeline | Use the pipeline as the source; no retrieval role required. |
 | Secrets Manager | Create the secret first; supply a retrieval role. |
 | Systems Manager Parameter Store | Create the parameter first; supply a retrieval role. |
-| Systems Manager document store | Supply a retrieval role; the configuration requires an associated JSON Schema. |
+| Systems Manager document store | Supply a retrieval role. |
 
 ### Exam cues
 
@@ -133,10 +97,7 @@ AWS AppConfig validation checks application settings before they reach running a
 ### Remember
 
 - Profiles allow **zero to two** validators.
-- Inline schemas support **JSON Schema 4.X**. Use Lambda for another version.
-- A validation Lambda has **15 seconds including startup** and must permit `appconfig.amazonaws.com` to invoke it.
 - Reject invalid data by throwing an exception in the validation Lambda.
-- SSM document configurations require a schema; Parameter Store validation is optional.
 
 > **Trap:** A syntactically valid configuration can still contain values that violate application rules. Use a Lambda check for those rules.
 

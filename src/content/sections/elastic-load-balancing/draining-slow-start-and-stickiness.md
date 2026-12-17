@@ -106,7 +106,7 @@ ALB target group attributes control how targets enter service, leave service, an
 
 ### How it works
 
-1. A newly healthy target normally receives its full share of requests. Enable slow start to raise that share linearly over a configured duration. A newly registered target needs another healthy target outside slow start.
+1. Enable slow start to raise a newly healthy target's request share linearly over a configured duration. A newly registered target needs another healthy target outside slow start.
 2. Select a routing algorithm.
 
    Slow start cannot be combined with least outstanding requests or weighted random. Weighted random also cannot be combined with sticky sessions.

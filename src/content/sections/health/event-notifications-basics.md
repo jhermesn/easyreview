@@ -33,7 +33,14 @@ facts:
   - id: source
     text: The source value aws.health matches both public and account-specific Health events; aws.health* does not.
     source: https://docs.aws.amazon.com/health/latest/ug/about-public-events.html#about-public-events
+  - id: organization-feed
+    text: AWS Health organizational view sends a consolidated EventBridge feed to the management account or a delegated administrator.
+    source: https://docs.aws.amazon.com/health/latest/ug/aggregating-health-events.html
 cards:
+  - id: health-024
+    q: How can an organization receive a central EventBridge feed of AWS Health events?
+    a: Enable organizational view for the management account or a delegated administrator.
+    facts: [organization-feed]
   - id: health-021
     q: A team wants an automatic response to an AWS Health event affecting its resources. Which services can route and run the response?
     a: Amazon EventBridge can invoke AWS Systems Manager Automation or AWS Lambda as a target for a matching event.
@@ -59,6 +66,7 @@ AWS Health reports service issues and scheduled changes that affect resources. I
 
 ### Exam cues
 
+- If the question says centralize AWS Health events across an organization, think organizational view, because it provides a consolidated EventBridge feed.
 - If the question says notify a team about a scheduled change affecting its resources, think AWS Health, EventBridge and Amazon SNS, because a matching rule can invoke an SNS topic.
 - If the question says respond automatically to an AWS Health event, think an EventBridge rule with a Lambda or Systems Manager Automation target, because the rule can invoke automation.
 

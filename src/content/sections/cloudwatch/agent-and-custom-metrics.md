@@ -18,10 +18,6 @@ facts:
     text: The agent setup consists of granting permissions, installing the package, configuring
       collection, and starting the agent.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html#Install-CloudWatch-Agent
-  - id: agent-ssm
-    text: Systems Manager can install and manage the CloudWatch agent; its configuration can be stored
-      in Parameter Store.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#Upload-CloudWatch-Agent-Configuration-To-Parameter-Store
   - id: agent-server-policy
     text: CloudWatchAgentServerPolicy grants metric and log publishing permissions and GetParameter
       access to AmazonCloudWatch-* parameters.
@@ -48,18 +44,27 @@ facts:
   - id: lambda-insights
     text: "CloudWatch Lambda Insights adds a Lambda extension layer that reports system metrics such as CPU, memory, disk and network, plus diagnostics such as cold starts."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights.html#Lambda-Insights
-  - id: ec2-host-metrics
-    text: "EC2 publishes CPUUtilization, NetworkPacketsOut and instance store disk read metrics to CloudWatch without a guest agent."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html
-  - id: disk-no-instance-store
-    text: "Without instance store volumes, EC2 instance store disk read metrics can be zero or unreported."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html
-  - id: memory-asg
-    text: "The CloudWatch agent can aggregate memory utilization by AutoScalingGroupName for an EC2 Auto Scaling policy."
-    source: https://aws.amazon.com/blogs/mt/create-amazon-ec2-auto-scaling-policy-memory-utilization-metric-linux/
-  - id: old-agent
-    text: "The deprecated CloudWatch Logs agent can send log files to CloudWatch Logs but does not support IMDSv2; use the unified CloudWatch agent for IMDSv2."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/QuickStartEC2Instance.html
+  - id: agent-network-access
+    text: The CloudWatch agent needs HTTPS access to the AWS endpoints for the data it publishes.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/prerequisites.html#CloudWatch-Agent-network-requirements
+  - id: agent-cpu-and-io
+    text: "On Linux, the CloudWatch agent can report CPU measurements for each core and disk I/O measurements for selected devices."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Linux-section
+  - id: agent-log-destination-check
+    text: "When CloudWatch agent data is missing, compare the configured Region and log group with the destination being viewed in the console."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/troubleshooting-CloudWatch-Agent.html#troubleshooting-CloudWatch-Agent-data-not-appearing
+  - id: agent-file-destinations
+    text: "The CloudWatch agent accepts a list of log file collection entries, each with a destination log group and stream; an entry can also set retention for its entire log group."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Configuration-File-Logssection
+  - id: agent-procstat
+    text: "The CloudWatch agent procstat plugin monitors individual processes on Linux and supported Windows Server versions, selecting them by PID file, process name, or command line."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-procstat-process-metrics.html#CloudWatch-Agent-procstat-configuration
+  - id: direct-custom-metrics
+    text: "Applications can send custom measurements to CloudWatch through PutMetricData without using the CloudWatch agent."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#publishingDataPoints
+  - id: agent-ami
+    text: "An AMI can include the CloudWatch agent so instances launched from it already have the agent installed."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-application-telemetry.html#omni-send-application-telemetry-amazon-ec2-install-the-agent-and-enable-otlp
 cards:
   - id: cloudwatch-005
     q: An EC2 application needs memory use, disk space use, and application log files in CloudWatch.
@@ -83,14 +88,6 @@ cards:
       - emf
       - emf-permissions
       - emf-cardinality
-  - id: cloudwatch-048
-    q: A team wants centrally managed CloudWatch agent configuration across many servers. Where can it
-      store the configuration?
-    a: Systems Manager Parameter Store. Use Systems Manager to install and manage the agent, with
-      permissions to read its configuration.
-    facts:
-      - agent-ssm
-      - agent-server-policy
   - id: cloudwatch-049
     q: A Lambda team needs request IDs for investigations but wants to avoid a separate CloudWatch
       metric for each request. How should it use embedded metric format?
@@ -107,39 +104,55 @@ cards:
     q: "A team needs memory and CPU usage plus cold-start data for its Lambda functions in CloudWatch. What should it enable?"
     a: "Lambda Insights, the CloudWatch extension delivered as a Lambda layer."
     facts: [lambda-insights]
-  - id: cloudwatch-133
-    q: "Which EC2 metrics reach CloudWatch without a guest agent, and what happens to instance store disk reads without instance store volumes?"
-    a: "CPU utilization, outgoing network packets and instance store disk read metrics are published by EC2. Disk reads can be zero or absent without instance store volumes."
-    facts: [ec2-host-metrics, disk-no-instance-store]
-  - id: cloudwatch-134
-    q: "How can an EC2 Auto Scaling group scale on aggregate memory utilization using CloudWatch?"
-    a: "Configure the CloudWatch agent to collect memory and aggregate by AutoScalingGroupName, then use that metric in a scaling policy."
-    facts: [memory-asg]
-  - id: cloudwatch-135
-    q: "An EC2 instance requires IMDSv2 and forwards log files to CloudWatch Logs. Which CloudWatch agent should it use?"
-    a: "Use the unified CloudWatch agent. The older CloudWatch Logs agent is deprecated and does not support IMDSv2."
-    facts: [old-agent]
+  - id: cloudwatch-140
+    q: "A Linux server needs per-core CPU measurements and device disk I/O in Amazon CloudWatch. Which collector can provide them?"
+    a: "The CloudWatch agent. Configure CPU collection per core and disk I/O collection for the required devices."
+    facts: [agent-cpu-and-io]
+  - id: cloudwatch-141
+    q: "A running CloudWatch agent appears to publish no logs. Which destination settings should be checked alongside permissions and network access?"
+    a: "Compare the agent's configured Region and log group with the console view. Also check publishing permissions and HTTPS connectivity to the required endpoints."
+    facts: [agent-log-destination-check, agent-server-policy, agent-network-access]
+  - id: cloudwatch-142
+    q: "An EC2 server must send application and security log files to different CloudWatch Logs destinations. How should the CloudWatch agent be configured?"
+    a: "Create separate file collection entries with the required log groups and streams. Retention configured on an entry applies to the whole destination log group."
+    facts: [agent-file-destinations]
+  - id: cloudwatch-143
+    q: "An application process needs separate CPU and memory monitoring in Amazon CloudWatch on a Linux or Windows server. Which CloudWatch agent plugin fits?"
+    a: "The procstat plugin. Select the process by its PID file, process name, or command line."
+    facts: [agent-procstat]
+  - id: cloudwatch-144
+    q: "An application already measures memory use on its server. Must it install the CloudWatch agent to publish those measurements to Amazon CloudWatch?"
+    a: "No. It can publish custom metrics through PutMetricData. The CloudWatch agent is another way to collect guest measurements."
+    trap: true
+    facts: [direct-custom-metrics, guest-metrics]
+  - id: cloudwatch-173
+    q: "How can a team make the CloudWatch agent available on EC2 instances as soon as they launch?"
+    a: "Include the agent in the AMI used to launch the instances."
+    facts: [agent-ami]
 ---
 The CloudWatch agent collects measurements and log files from inside a server. It fills the gap between EC2 host monitoring and what the operating system or application knows, such as memory use and free disk space.
 
 ### How it works
 
 1. Grant the server permission to publish telemetry, meaning operational measurements and events.
-2. Install the agent and configure which guest metrics and file paths to collect. Start the agent to send the data.
-3. Use Systems Manager for fleet management and Parameter Store to hold the configuration.
-4. For application metrics carried in logs, emit embedded metric format (EMF), structured log data containing metric definitions. CloudWatch extracts those metrics asynchronously without a separate PutMetricData call.
+2. Install the agent and configure which guest metrics and file paths to collect. On Linux, it can collect per-core CPU and device disk I/O measurements. Use procstat for measurements from selected processes on Linux or supported Windows servers.
+3. Give each log file collection entry its destination group and stream. An entry's retention setting applies to the entire destination log group. Start the agent to send the data.
+4. For application metrics carried in logs, emit embedded metric format (EMF), structured log data containing metric definitions. CloudWatch extracts those metrics asynchronously without a separate PutMetricData call. Applications can also publish custom measurements directly through PutMetricData.
+5. If data is missing, compare the configured Region and log group with the console view, then check publishing permissions and endpoint access.
 
 ### Exam cues
 
-- If the question says scale an Auto Scaling group on memory, think CloudWatch agent aggregation by AutoScalingGroupName, because the group needs a shared memory metric.
-- If the question says IMDSv2 and log collection, think the unified CloudWatch agent, because the deprecated Logs agent does not support IMDSv2.
-- If the question says instance store disk reads are missing, think the instance storage configuration, because the metric can be absent or zero without instance store volumes.
+- If the question says launch instances with the CloudWatch agent already installed, think a custom AMI containing the agent, because each new instance starts with that software.
+- If the question says monitor one application process, think procstat, because it collects process measurements using a PID file, process name, or command line to select the workload.
+- If the question says the agent runs but logs are missing, think destination settings as well as permissions and connectivity, because the configured Region or log group may differ from the console view.
+- If the question says the CloudWatch agent cannot send data, think HTTPS access to AWS service endpoints, because the agent needs that access to publish data.
 - If the question says EC2 memory and disk space are missing, think CloudWatch agent, because it collects guest measurements.
 - If the question says Lambda should emit metrics without PutMetricData, think EMF, because extraction happens from log events.
-- If the question says configure many agents consistently, think Systems Manager and Parameter Store, because they manage installation and shared configuration.
 
 ### Remember
 
+- File collection entries can use different log groups and streams; retention applies to the whole group.
+- PutMetricData lets an application publish its own measurements without installing the agent.
 - Traditional agent metrics use `CWAgent` by default and incur custom metric charges.
 - EMF publishing needs `logs:PutLogEvents`, without `cloudwatch:PutMetricData`.
 - Cardinality means the number of distinct dimension combinations. Each EMF combination creates a custom metric.

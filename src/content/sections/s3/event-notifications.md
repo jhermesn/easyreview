@@ -6,6 +6,9 @@ revised:
   - date: 2026-12-03
     note: S3 emits ObjectAcl:Put only when the request changes the object's ACL; a request that leaves it unchanged produces no event.
     cards: [s3-128]
+  - date: 2026-12-11
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [s3-128]
 facts:
   - id: events-purpose
     text: S3 event notifications send messages when configured bucket events occur.
@@ -83,6 +86,9 @@ facts:
   - id: delete-event-version
     text: "The S3 ObjectRemoved:Delete event reports permanent deletion of a version, while ObjectRemoved:DeleteMarkerCreated reports creation of a delete marker."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html
+  - id: delivery-latency
+    text: "S3 event notifications usually arrive within seconds, but delivery can take a minute or longer."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html#EventNotifications
 diagrams:
   - id: s3-eventbridge-fifo
     title: Routing S3 events to a FIFO queue
@@ -189,9 +195,9 @@ cards:
     facts:
       - events-lifecycle-delete
   - id: s3-128
-    q: A security team wants a Lambda function to run whenever someone changes an object's ACL in an S3 bucket. Which S3 event type does it subscribe to?
-    a: s3:ObjectAcl:Put, which reports a new or changed object ACL. A request that leaves the ACL unchanged produces no event.
-    facts: [acl-event]
+    q: An application must process new files uploaded to an Amazon S3 bucket with AWS Lambda. How can it start the processing automatically?
+    a: Configure an S3 event notification for object creation that invokes the Lambda function. Grant S3 permission to invoke it.
+    facts: [events-created, events-targets, events-policy]
   - id: s3-166
     q: "An app must start processing as soon as a Glacier Deep Archive restore finishes. Which S3 event type fits?"
     a: "s3:ObjectRestore:Completed, sent to SNS, SQS, Lambda or EventBridge."
@@ -204,6 +210,10 @@ cards:
     q: "Which Amazon S3 event distinguishes creation of a delete marker from permanent deletion of a version?"
     a: "ObjectRemoved:DeleteMarkerCreated reports a marker; ObjectRemoved:Delete reports permanent version deletion."
     facts: [delete-event-version]
+  - id: s3-305
+    q: "An application treats Amazon S3 event notifications as instant and fails when one arrives a minute after the upload. Is that delay expected?"
+    a: "Yes. Notifications usually arrive within seconds but can take a minute or longer, so consumers must not assume immediate delivery."
+    facts: [delivery-latency]
 ---
 S3 event notifications start work when selected bucket events occur. They let a file arrival trigger processing without an application repeatedly listing the bucket.
 
@@ -226,6 +236,7 @@ S3 event notifications start work when selected bucket events occur. They let a 
 - If the question says an S3-triggered Lambda repeatedly processes its own output, think input-prefix isolation or separate buckets, because output uploads can trigger the same notification.
 - If the question says an `s3:ObjectRemoved:Delete` notification arrived, think an object deletion, not an empty bucket, because the event describes the removed object.
 - If a notification must report S3 Lifecycle deletions, select lifecycle expiration events, because ObjectRemoved excludes automatic lifecycle deletions.
+- If the question says an S3 notification arrived a minute late, think expected behavior, because delivery usually takes seconds but can take a minute or longer.
 
 ### Remember
 

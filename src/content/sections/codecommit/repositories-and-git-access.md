@@ -30,24 +30,9 @@ facts:
   - id: temporary-credentials
     text: Temporary credentials grant access for a limited lifetime and cannot be used after they expire.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html
-  - id: cross-account-role
-    text: Users can access a CodeCommit repository in another AWS account by assuming a role for repository access and using git-remote-codecommit.
-    source: https://docs.aws.amazon.com/codecommit/latest/userguide/cross-account.html
   - id: regional-endpoint
     text: A CodeCommit repository belongs to an AWS Region, and Git connections must use that Region's endpoint.
     source: https://docs.aws.amazon.com/codecommit/latest/userguide/regions.html#regions-git
-  - id: repository-encryption
-    text: CodeCommit encrypts stored repository data and transmits it over encrypted HTTPS or SSH connections.
-    source: https://docs.aws.amazon.com/codecommit/latest/userguide/encryption.html
-  - id: default-encryption-key
-    text: CodeCommit uses an AWS managed KMS key named aws/codecommit unless a customer managed key is specified.
-    source: https://docs.aws.amazon.com/codecommit/latest/userguide/encryption.html
-  - id: unsuitable-workloads
-    text: Git performance can degrade with frequently changing large files, database data, audit trails, and filesystem or database backups.
-    source: https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html#welcome-alternate-services
-  - id: alternative-storage
-    text: AWS suggests S3 for versioning large files or storing audit trails and DynamoDB for database workloads rather than using CodeCommit for those tasks.
-    source: https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html#welcome-alternate-services
 diagrams:
   - id: codecommit-role-access
     title: Access a repository in another account
@@ -77,25 +62,6 @@ cards:
       Use HTTPS Git credentials for an IAM user, SSH with an IAM user's associated public key, or git-remote-codecommit / the AWS CLI credential helper for temporary or federated access.
       A federated identity receives its IAM role's permissions.
     facts: [git-credentials, ssh-authentication, temporary-authentication, role-permissions]
-  - id: codecommit-008
-    q: How is CodeCommit data protected, and what is it a poor fit for?
-    a: |-
-      CodeCommit encrypts repository data at rest and uses HTTPS or SSH in transit.
-      Git performance can degrade with frequently changing large files, databases, audit trails, and filesystem or database backups. AWS suggests S3 for large-file versioning and audit trails, and DynamoDB for databases.
-    facts: [repository-encryption, unsuitable-workloads, alternative-storage]
-  - id: codecommit-011
-    q: A federated developer uses temporary credentials to access CodeCommit. Which Git connection method should the team choose?
-    a: Use git-remote-codecommit, the AWS recommendation, or the AWS CLI credential helper. Static HTTPS Git credentials and SSH cannot use temporary credentials.
-    facts: [temporary-authentication]
-    trap: true
-  - id: codecommit-012
-    q: Developers must clone a CodeCommit repository owned by another AWS account. How can they obtain Git access?
-    a: Configure role-based repository access in the repository account. Developers assume that role and use git-remote-codecommit with its credentials.
-    facts: [cross-account-role, role-permissions]
-  - id: codecommit-013
-    q: Which encryption key does CodeCommit use if a team does not specify its own repository key?
-    a: The AWS managed KMS key aws/codecommit. A customer managed key can be specified instead.
-    facts: [default-encryption-key]
 ---
 CodeCommit hosts private Git repositories so a team can track file history without running a source control server. Git is the version control system; a repository is the collection of files and their history.
 
@@ -104,7 +70,6 @@ CodeCommit hosts private Git repositories so a team can track file history witho
 1. Create the repository in an AWS Region and use its regional Git endpoint.
 2. Choose an authentication method, which proves the caller's identity. An IAM role is an identity with permissions that a caller can assume; federation lets an external sign-in use that role. Temporary credentials authorize access for a limited lifetime.
 3. Clone the repository to make a local copy. Record local changes as commits, then push those commits to CodeCommit.
-4. CodeCommit encrypts stored data with AWS KMS, which manages encryption keys. HTTPS and SSH encrypt the network connection.
 
 | Git access method | Identity and credentials | Use when |
 |---|---|---|
@@ -116,14 +81,10 @@ CodeCommit hosts private Git repositories so a team can track file history witho
 ### Exam cues
 
 - If the question says a federated developer needs CodeCommit access, think git-remote-codecommit or the AWS CLI credential helper, because both support temporary credentials.
-- If the question says the repository belongs to another account, think assume a repository-access role in that account, because its permissions authorize access.
-- If the question says large files change frequently or audit records accumulate continuously, think S3, because Git history can make those workloads slower over time.
 
 ### Remember
 
 - New customer sign-ups reopened on November 24, 2025, following the July 2024 de-emphasis.
-- The default repository encryption key is `aws/codecommit`; a customer managed key is optional.
 - Use the Git endpoint for the repository's Region.
-- CodeCommit encrypts data at rest and in transit.
 
 > **Trap:** An SSH key or static Git password does not make temporary credentials usable. Use git-remote-codecommit or the AWS CLI credential helper for temporary or federated access.
