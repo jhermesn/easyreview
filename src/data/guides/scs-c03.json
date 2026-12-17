@@ -27,9 +27,11 @@
               "sections": [
                 "route53/endpoint-and-calculated-health-checks",
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-3",
                 "elastic-load-balancing/design-details-2",
                 "cloudwatch/synthetics-and-release-diagnostics",
-                "cloudwatch/alarm-actions-and-composite-alarms"
+                "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/design-details"
               ]
             },
             {
@@ -58,6 +60,7 @@
                 "security-hub/automation-rules-and-custom-actions",
                 "macie/basics",
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
                 "macie/operations-in-depth",
                 "cloudwatch/metric-filters-and-patterns",
                 "cloudwatch/anomaly-detection",
@@ -120,6 +123,7 @@
                 "cloudtrail/design-details",
                 "cloudtrail/operations-in-depth-2",
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/log-groups-and-retention",
                 "cloudwatch/operations-in-depth-2",
                 "cloudwatch/subscription-filters-and-central-log-delivery",
@@ -211,6 +215,7 @@
               "text": "Remediate misconfiguration of resources (for example, by troubleshooting CloudWatch Agent configurations, troubleshooting missing logs).",
               "sections": [
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/operations-in-depth-2",
                 "cloudtrail/log-delivery-and-encryption",
                 "cloudtrail/design-details",
@@ -350,6 +355,7 @@
               "text": "Respond to affected resources by containing and eradicating threats, and recover resources (for example, by implementing network containment controls, restoring backups).",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "vpc/operations-in-depth-4",
                 "vpc/design-details",
                 "vpc/operations-in-depth-2",
@@ -410,6 +416,7 @@
                 "cloudfront/signed-urls-and-cookies",
                 "cloudfront/tls-and-field-level-encryption",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/design-details",
                 "waf/operations-in-depth-2",
                 "waf/managed-and-rate-based-rules",
                 "s3/access-points-and-cors",
@@ -428,6 +435,7 @@
               "sections": [
                 "waf/managed-and-rate-based-rules",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/design-details",
                 "waf/operations-in-depth-2",
                 "cloudfront/cache-behaviors-and-policies",
                 "cloudfront/functions-and-lambda-at-edge",
@@ -473,6 +481,7 @@
               "text": "Apply instance profiles, service roles, and execution roles appropriately to authorize compute workloads.",
               "sections": [
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/passrole-and-service-linked-roles",
                 "lambda/execution-roles-and-resource-policies",
@@ -530,6 +539,7 @@
               "sections": [
                 "codeguru/reviewer-profiler-and-availability",
                 "amazon-q/generative-ai-assistant",
+                "amazon-q/more-essentials",
                 "ecr/image-scanning",
                 "inspector/ec2-ecr-and-lambda-scanning",
                 "codepipeline/security-scan-actions",
@@ -562,6 +572,7 @@
               "text": "Design and troubleshoot appropriate network controls to permit or prevent network traffic as required (for example, security groups, network ACLs, AWS Network Firewall).",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "vpc/operations-in-depth-4",
                 "vpc/design-details",
                 "vpc/operations-in-depth-2",
@@ -610,6 +621,7 @@
               "sections": [
                 "vpc/subnets-and-gateways",
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "vpc/operations-in-depth-4",
                 "vpc/operations-in-depth-2",
                 "vpc/route-tables-and-peering",
@@ -669,6 +681,7 @@
               "text": "Configure mechanisms to issue temporary credentials (for example, AWS STS, Amazon S3 presigned URLs).",
               "sections": [
                 "iam/sts-sessions-and-role-chaining",
+                "iam/operations-in-depth-3",
                 "iam/roles-basics",
                 "iam/more-essentials-2",
                 "iam/roles-anywhere",
@@ -706,6 +719,7 @@
                 "iam/cross-account-roles-and-resource-policies",
                 "iam/external-id-and-mfa-conditions",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/resource-policy-principal-edge-cases",
                 "reference-architectures/secure-multi-account-access",
@@ -716,6 +730,7 @@
                 "efs/operations-in-depth",
                 "api-gateway/authentication-and-api-keys",
                 "lambda/invocation-and-retries",
+                "lambda/design-details-2",
                 "lambda/design-details",
                 "lambda/operations-in-depth-2"
               ]
@@ -736,6 +751,7 @@
               "sections": [
                 "iam/permissions-boundaries-and-session-policies",
                 "iam/policy-evaluation",
+                "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/users-groups-and-policies",
                 "iam/design-details",
@@ -752,6 +768,7 @@
               "text": "Analyze authorization failures to determine causes or effects (for example, IAM Policy Simulator, IAM Access Analyzer).",
               "sections": [
                 "iam/policy-evaluation",
+                "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/more-essentials",
                 "iam/operations-in-depth-2",
@@ -844,6 +861,7 @@
                 "ebs/encryption-and-regional-copies",
                 "ebs/operations-in-depth-2",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-4",
                 "emr/distributed-processing-workloads",
                 "dynamodb/encryption-and-private-access",
                 "ec2/nitro-enclaves"

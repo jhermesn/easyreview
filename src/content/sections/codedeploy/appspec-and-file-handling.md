@@ -41,18 +41,10 @@ facts:
   - id: retain
     text: RETAIN keeps the conflicting instance file and uses it in the deployment.
     source: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-files.html#reference-appspec-file-structure-files
-  - id: precedence
-    text: AppSpec file_exists_behavior applies to all files and takes precedence over the CLI or API
-      file-exists setting.
-    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-files.html#reference-appspec-file-structure-files
   - id: cleanup
     text: Before redeployment, CodeDeploy uses its cleanup file to remove files it installed, but leaves
       files created by hook scripts.
     source: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html#deployments-rollback-and-redeploy-workflow
-  - id: rollback-content
-    text: A rollback uses the last successful deployment content-handling option, but cannot retain
-      files already removed by the failed deployment.
-    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html#deployments-rollback-and-redeploy-content-options
   - id: task-definition
     text: An ECS task definition describes how the application containers run.
     source: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-steps-ecs.html#deployment-steps-prerequisites-ecs
@@ -77,30 +69,6 @@ cards:
     facts:
       - server-format
       - managed-format
-  - id: codedeploy-023
-    q: A CodeDeploy rollback uses RETAIN but a local file removed by the failed release is still
-      missing. Why?
-    a: RETAIN can only keep a file that still exists. A failed deployment using OVERWRITE may already
-      have removed it.
-    trap: true
-    facts:
-      - rollback-content
-  - id: codedeploy-028
-    q: A CodeDeploy EC2 release overwrites a manually installed configuration file and then fails. Can
-      rollback recover that original local file?
-    a: Do not expect it to. CodeDeploy can redeploy revision files, but the overwritten local content is
-      no longer available for RETAIN.
-    trap: true
-    facts:
-      - overwrite
-      - rollback-content
-  - id: codedeploy-040
-    q: A CodeDeploy EC2 deployment uses RETAIN in AppSpec but OVERWRITE in its CLI request. Which
-      setting wins?
-    a: AppSpec `file_exists_behavior` wins and applies to all files listed in `files`.
-    trap: true
-    facts:
-      - precedence
   - id: codedeploy-041
     q: Does a CodeDeploy EC2 rollback delete files that a hook script created outside the installed
       revision files?

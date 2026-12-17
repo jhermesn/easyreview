@@ -43,10 +43,6 @@ facts:
     text: Fetching the repository endpoint requires codeartifact:GetRepositoryEndpoint, and downloading
       packages requires codeartifact:ReadFromRepository.
     source: https://docs.aws.amazon.com/codeartifact/latest/ug/auth-and-access-control-permissions-reference.html#auth-and-access-control-permissions-reference
-  - id: publish-permissions
-    text: Publishing needs codeartifact:PublishPackageVersion on the package; Maven also needs
-      codeartifact:PutPackageMetadata, and NuGet also needs codeartifact:ReadFromRepository.
-    source: https://docs.aws.amazon.com/codeartifact/latest/ug/packages-overview.html#package-publishing-permissions
   - id: token-refresh
     text: After a CodeArtifact authorization token expires, the client must fetch another token.
     source: https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.html#tokens-authentication
@@ -148,26 +144,12 @@ cards:
     facts:
       - token-permissions
       - read-permissions
-  - id: codeartifact-022
-    q: A CodeArtifact domain policy allows sts:GetServiceBearerToken, but a build still cannot request
-      its token. Where must that STS permission be granted?
-    a: In the caller identity permissions. A domain resource policy cannot grant the STS action.
-    trap: true
-    facts:
-      - sts-identity
   - id: codeartifact-023
     q: What CodeArtifact token lifetime can be requested without the assumed-role zero-duration option?
     a: 900 to 43200 seconds, or 15 minutes to 12 hours. The default is 12 hours.
     facts:
       - token-range
       - token-default
-  - id: codeartifact-024
-    q: Does codeartifact:PublishPackageVersion alone cover every CodeArtifact package format?
-    a: No. Maven also requires codeartifact:PutPackageMetadata; NuGet also requires
-      codeartifact:ReadFromRepository.
-    trap: true
-    facts:
-      - publish-permissions
 ---
 
 CodeArtifact authorization tokens let package managers authenticate to repositories. AWS credentials obtain the token; the package tool then uses that token to publish or download packages.

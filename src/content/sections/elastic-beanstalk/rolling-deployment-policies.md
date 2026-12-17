@@ -48,20 +48,11 @@ facts:
   - id: config-replacement
     text: A rolling configuration update terminates and replaces each batch; changing instance type or key-pair settings can trigger replacement, including during application deployment.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rollingupdates.html#environments-cfg-rollingupdates-deployments
-  - id: config-batch-options
-    text: Configuration updates use MaxBatchSize and MinInstancesInService to control replacement capacity.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rollingupdates.html#rollingupdate-namespace
-  - id: config-update-type
-    text: RollingUpdateType selects Health, Time, or Immutable configuration updates.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rollingupdates.html#rollingupdate-namespace
   - id: config-time-options
     text: Time-based configuration updates use PauseTime; health-based configuration updates use Timeout.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rollingupdates.html#using-features.rollingupdates
   - id: config-timeout-default
     text: The health-based rolling configuration update timeout defaults to 30 minutes.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rollingupdates.html#using-features.rollingupdates
-  - id: config-rollback
-    text: A failed rolling configuration update starts another rolling update to restore the prior configuration; a failed rollback can leave mixed configurations.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rollingupdates.html#using-features.rollingupdates
   - id: fresh-instances
     text: Immutable and Traffic splitting launch new instances; blue/green deploys to a separate environment.
@@ -122,28 +113,12 @@ cards:
       - failed-instance-replacement
       - mixed-deployment
       - deployment-recovery
-  - id: elastic-beanstalk-041
-    q: An Elastic Beanstalk team configured application BatchSize but must control replacement during an instance type change. Which options apply?
-    a: MaxBatchSize and MinInstancesInService in aws:autoscaling:updatepolicy:rollingupdate. Instance replacement has a separate policy from application deployment.
-    trap: true
-    facts:
-      - separate-update-policy
-      - config-batch-options
-      - config-update-type
   - id: elastic-beanstalk-042
     q: How can an Elastic Beanstalk rolling application deployment size each batch?
     a: "Use BatchSize and BatchSizeType: Fixed for an instance count or Percentage for a share of the fleet."
     facts:
       - batch-options
       - batch-type
-  - id: elastic-beanstalk-043
-    q: An Elastic Beanstalk rolling configuration update fails its health checks. Does it use the application deployment recovery procedure?
-    a: It starts another rolling configuration update to restore the previous configuration. A failed application deployment requires a fixed or known-good application deployment.
-    trap: true
-    facts:
-      - config-rollback
-      - mixed-deployment
-      - deployment-recovery
 ---
 Elastic Beanstalk rolling application deployments update code in batches to limit how much serving capacity is unavailable. Configuration updates that replace instances are a separate mechanism, with separate capacity and rollback settings. A batch is the group of instances processed together.
 

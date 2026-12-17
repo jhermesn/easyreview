@@ -20,6 +20,7 @@
                 "organizations/basics",
                 "organizations/resource-control-policies",
                 "iam/cross-account-roles-and-resource-policies",
+                "iam/design-details-3",
                 "resource-access-manager/resource-sharing-and-invitations",
                 "resource-access-manager/basics",
                 "multi-account-strategy/account-boundaries-and-shared-services",
@@ -34,6 +35,7 @@
                 "iam/saml-and-oidc-federation",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/roles-basics",
                 "iam/more-essentials-2",
@@ -62,6 +64,7 @@
                 "iam/more-essentials-2",
                 "iam/more-essentials",
                 "iam/policy-evaluation",
+                "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/access-analyzer",
                 "iam/root-user"
@@ -94,6 +97,7 @@
                 "iam/design-details",
                 "iam/more-essentials",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-3",
                 "iam/roles-basics",
                 "iam/more-essentials-2",
                 "iam/rbac-and-abac",
@@ -109,6 +113,7 @@
               "text": "Designing a role-based access control strategy (for example, AWS STS, role switching, cross-account access)",
               "sections": [
                 "iam/cross-account-roles-and-resource-policies",
+                "iam/design-details-3",
                 "iam/rbac-and-abac",
                 "iam/design-details-2",
                 "iam/external-id-and-mfa-conditions",
@@ -138,6 +143,7 @@
               "text": "Determining the appropriate use of resource policies for AWS services",
               "sections": [
                 "iam/cross-account-roles-and-resource-policies",
+                "iam/design-details-3",
                 "kms/key-policies-and-grants",
                 "kms/design-details",
                 "s3/public-access-and-object-ownership",
@@ -173,6 +179,7 @@
                 "secrets-manager/managed-and-lambda-rotation",
                 "systems-manager/parameter-store-tiers-and-policies",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/roles-basics",
                 "iam/more-essentials-2",
@@ -197,6 +204,7 @@
               "text": "Control ports, protocols, and network traffic on AWS",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "network-firewall/firewall-endpoints-and-routing",
                 "vpc/flow-logs",
                 "vpc/design-details",
@@ -230,6 +238,7 @@
                 "guardduty/data-sources-and-threat-findings",
                 "guardduty/basics",
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
                 "inspector/ec2-ecr-and-lambda-scanning",
                 "detective/finding-investigation",
                 "security-hub/findings-standards-and-config-dependency"
@@ -252,6 +261,7 @@
               "text": "Designing VPC architectures with security components (for example, security groups, route tables, network ACLs, NAT gateways)",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "vpc/security-basics",
                 "vpc/more-essentials",
                 "vpc/route-tables-and-peering",
@@ -269,6 +279,7 @@
               "sections": [
                 "vpc/subnets-and-gateways",
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "vpc/design-details",
                 "vpc/security-basics",
                 "vpc/more-essentials",
@@ -286,6 +297,7 @@
                 "shield/basics",
                 "waf/managed-and-rate-based-rules",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/design-details",
                 "waf/basics",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "elastic-load-balancing/alb-authentication-and-certificates",
@@ -321,8 +333,10 @@
                 "s3/public-access-and-object-ownership",
                 "s3/design-details",
                 "iam/policy-evaluation",
+                "iam/design-details-3",
                 "iam/design-details-2",
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
                 "cloudtrail/trails-and-event-selectors",
                 "cloudfront/origin-access-control",
                 "cloudfront/basics",
@@ -358,6 +372,7 @@
                 "s3/design-details",
                 "s3/lifecycle-and-retention",
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
                 "cloudwatch/log-groups-and-retention"
               ]
             },
@@ -405,6 +420,7 @@
                 "s3/design-details-3",
                 "ebs/encryption-and-regional-copies",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-4",
                 "rds/design-details",
                 "rds/design-details-3",
                 "reference-architectures/three-tier-web-application",
@@ -420,6 +436,7 @@
                 "cloudfront/tls-and-field-level-encryption",
                 "elastic-load-balancing/alb-authentication-and-certificates",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-4",
                 "rds/design-details",
                 "rds/design-details-3",
                 "reference-architectures/three-tier-web-application"
@@ -544,6 +561,7 @@
                 "s3/event-notifications",
                 "sns/topics-subscriptions-and-fan-out",
                 "lambda/queue-and-stream-event-sources",
+                "lambda/design-details-3",
                 "event-processing-patterns/durable-fan-out",
                 "eventbridge/scheduler",
                 "reference-architectures/serverless-event-driven-application"
@@ -629,9 +647,11 @@
               "text": "Serverless technologies and patterns (for example, AWS Fargate, AWS Lambda)",
               "sections": [
                 "lambda/invocation-and-retries",
+                "lambda/design-details-2",
                 "lambda/design-details",
                 "lambda/basics",
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "step-functions/standard-and-express",
@@ -754,6 +774,7 @@
               "text": "Determining when to use serverless technologies and patterns",
               "sections": [
                 "lambda/invocation-and-retries",
+                "lambda/design-details-2",
                 "lambda/design-details",
                 "lambda/basics",
                 "fargate/compute-and-isolation",
@@ -905,6 +926,7 @@
                 "elastic-load-balancing/load-balancer-types",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-3",
                 "elastic-load-balancing/draining-slow-start-and-stickiness"
               ]
             },
@@ -925,7 +947,8 @@
               "sections": [
                 "service-quotas/quotas-and-increases",
                 "api-gateway/endpoint-types-and-throttling",
-                "lambda/concurrency-controls"
+                "lambda/concurrency-controls",
+                "lambda/design-details-3"
               ]
             },
             {
@@ -999,6 +1022,7 @@
                 "health/account-events-and-affected-resources",
                 "health/basics",
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/metric-filters-and-patterns",
                 "cloudwatch/logs-insights",
                 "elastic-load-balancing/error-metrics-and-access-logs",
@@ -1189,6 +1213,7 @@
                 "ec2/design-details-2",
                 "ec2/design-details",
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "elastic-beanstalk/applications-environments-and-roles",
                 "elastic-beanstalk/basics",
                 "reference-architectures/cost-optimized-batch-processing",
@@ -1242,12 +1267,14 @@
               "text": "Serverless technologies and patterns (for example, AWS Lambda, Fargate)",
               "sections": [
                 "lambda/invocation-and-retries",
+                "lambda/design-details-2",
                 "lambda/design-details",
                 "lambda/basics",
                 "lambda/vpc-connectivity",
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "lambda/queue-and-stream-event-sources",
+                "lambda/design-details-3",
                 "lambda/memory-timeout-and-snapstart"
               ]
             },
@@ -1287,6 +1314,7 @@
                 "cloudwatch/alarm-evaluation-and-missing-data",
                 "ecs/service-auto-scaling",
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/basics",
                 "reference-architectures/container-microservices"
@@ -1314,6 +1342,7 @@
               "text": "Selecting the appropriate resource type and size (for example, the amount of Lambda memory) to meet business requirements",
               "sections": [
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "compute-optimizer/resource-rightsizing",
                 "ec2/instance-types",
                 "ec2/design-details-3",
@@ -1471,6 +1500,7 @@
                 "rds/more-essentials",
                 "aurora/storage-configurations-and-babelfish",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-4",
                 "rds/design-details",
                 "rds/design-details-3"
               ]
@@ -2184,6 +2214,7 @@
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "ecs/capacity-providers"
               ]
             },
@@ -2224,6 +2255,7 @@
               "text": "Determining cost-effective AWS compute services with appropriate use cases (for example, AWS Lambda, Amazon EC2, AWS Fargate)",
               "sections": [
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "ec2/purchasing-options",
@@ -2417,6 +2449,7 @@
                 "rds/more-essentials",
                 "aurora/storage-configurations-and-babelfish",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-4",
                 "rds/design-details",
                 "rds/design-details-3"
               ]
@@ -2498,6 +2531,7 @@
                 "elastic-load-balancing/load-balancer-types",
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-3",
                 "elastic-load-balancing/draining-slow-start-and-stickiness"
               ]
             },
@@ -2623,7 +2657,8 @@
                 "api-gateway/endpoint-types-and-throttling",
                 "api-gateway/authentication-and-api-keys",
                 "waf/managed-and-rate-based-rules",
-                "lambda/concurrency-controls"
+                "lambda/concurrency-controls",
+                "lambda/design-details-3"
               ]
             },
             {

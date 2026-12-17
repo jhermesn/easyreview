@@ -46,6 +46,7 @@
                 "s3/artifact-and-log-bucket-management",
                 "s3/operations-in-depth-4",
                 "codeartifact/upstream-repositories",
+                "codeartifact/operations-in-depth",
                 "codecommit/repository-migration",
                 "reference-architectures/container-delivery-pipeline"
               ]
@@ -149,7 +150,8 @@
               "text": "Measuring application health based on application exit codes",
               "sections": [
                 "testing-in-pipelines/quality-gates-and-evidence",
-                "codedeploy/lifecycle-hooks"
+                "codedeploy/lifecycle-hooks",
+                "codedeploy/operations-in-depth-2"
               ]
             },
             {
@@ -186,6 +188,7 @@
                 "artifact-management/source-packages-images-and-build-outputs",
                 "codeartifact/package-origin-controls",
                 "codeartifact/authentication-tokens",
+                "codeartifact/operations-in-depth",
                 "s3/artifact-and-log-bucket-management",
                 "s3/operations-in-depth-4",
                 "codepipeline/artifacts-and-variables"
@@ -336,6 +339,7 @@
               "text": "Configuring security permissions to allow access to artifact repositories (for example, IAM, CodeArtifact)",
               "sections": [
                 "codeartifact/authentication-tokens",
+                "codeartifact/operations-in-depth",
                 "codeartifact/cross-account-access",
                 "ecr/cross-account-access",
                 "codebuild/service-role-and-troubleshooting",
@@ -360,8 +364,10 @@
                 "codebuild/service-role-and-troubleshooting",
                 "codebuild/operations-in-depth",
                 "elastic-beanstalk/health-and-deployment-troubleshooting",
+                "elastic-beanstalk/operations-in-depth",
                 "elastic-beanstalk/basics",
                 "cloudformation/creation-and-deletion-failures",
+                "cloudformation/design-details",
                 "cloudformation/update-rollback-recovery"
               ]
             },
@@ -373,6 +379,7 @@
                 "deployment-strategies/basics",
                 "deployment-strategies/traffic-shifting-and-health-gates",
                 "codedeploy/appspec-and-file-handling",
+                "codedeploy/operations-in-depth-2",
                 "codedeploy/ec2-blue-green",
                 "codedeploy/lambda-and-ecs-traffic-shifting",
                 "api-gateway/canary-releases",
@@ -389,6 +396,7 @@
                 "elastic-beanstalk/rolling-deployment-policies",
                 "elastic-beanstalk/immutable-and-traffic-splitting",
                 "elastic-beanstalk/blue-green-environments",
+                "elastic-beanstalk/operations-in-depth",
                 "elastic-beanstalk/configuration-files-and-hooks",
                 "elastic-beanstalk/worker-environments",
                 "elastic-beanstalk/database-lifecycle",
@@ -425,6 +433,7 @@
               "text": "Change management processes for IaC-based platforms",
               "sections": [
                 "cloudformation/change-sets-and-update-behavior",
+                "cloudformation/design-details",
                 "cloudformation/operations-in-depth-3",
                 "cloudformation/deletion-and-replacement-policies",
                 "cloudformation/operations-in-depth-2",
@@ -482,7 +491,8 @@
               "sections": [
                 "configuration-management/desired-state-flags-and-compliance",
                 "opsworks/retirement-and-migration",
-                "appconfig/deployment-strategies-and-alarm-rollback"
+                "appconfig/deployment-strategies-and-alarm-rollback",
+                "appconfig/operations-in-depth"
               ]
             },
             {
@@ -567,6 +577,7 @@
                 "organizations/basics",
                 "organizations/operations-in-depth",
                 "iam/cross-account-roles-and-resource-policies",
+                "iam/design-details-3",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "reference-architectures/governed-multi-account-landing-zone"
               ]
@@ -878,6 +889,7 @@
               "sections": [
                 "event-processing-patterns/routing-queuing-and-streaming",
                 "lambda/invocation-and-retries",
+                "lambda/design-details-2",
                 "lambda/design-details",
                 "lambda/operations-in-depth-2",
                 "lambda/basics",
@@ -923,6 +935,7 @@
                 "ec2-auto-scaling/warm-pools",
                 "ec2-auto-scaling/operations-in-depth",
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "rds/proxy-connection-pooling",
                 "rds/operations-in-depth",
                 "lambda/memory-timeout-and-snapstart"
@@ -1004,6 +1017,7 @@
                 "ecs/task-definitions-tasks-and-services",
                 "fargate/private-subnet-connectivity",
                 "lambda/vpc-connectivity",
+                "lambda/design-details-3",
                 "lambda/operations-in-depth",
                 "lambda/memory-timeout-and-snapstart",
                 "api-gateway/integrations-and-monitoring",
@@ -1105,6 +1119,7 @@
               "text": "Configuring a load balancer to recover from backend failure",
               "sections": [
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-3",
                 "elastic-load-balancing/design-details-2",
                 "elastic-load-balancing/operations-in-depth",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
@@ -1134,6 +1149,7 @@
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/basics",
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/operations-in-depth-2",
                 "cloudwatch/operations-in-depth",
                 "xray/service-instrumentation",
@@ -1183,6 +1199,7 @@
               "text": "Security configurations (for example, IAM roles and permissions to allow for log collection)",
               "sections": [
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/operations-in-depth-2",
                 "cloudwatch/operations-in-depth",
                 "cloudwatch/subscription-filters-and-central-log-delivery",
@@ -1232,6 +1249,7 @@
               "text": "Collecting custom metrics (for example, using the CloudWatch agent)",
               "sections": [
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/operations-in-depth-2",
                 "cloudwatch/operations-in-depth"
               ]
@@ -1416,6 +1434,7 @@
                 "eventbridge/event-buses-and-patterns",
                 "eventbridge/operations-in-depth",
                 "lambda/invocation-and-retries",
+                "lambda/design-details-2",
                 "lambda/design-details",
                 "lambda/operations-in-depth-2",
                 "lambda/basics",
@@ -1447,6 +1466,7 @@
               "text": "Alert notification and action capabilities (for example, CloudWatch alarms to Amazon SNS, Lambda, EC2 automatic recovery)",
               "sections": [
                 "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/design-details",
                 "cloudwatch/basics",
                 "cloudwatch/operations-in-depth",
                 "ec2/automatic-instance-recovery",
@@ -1462,6 +1482,7 @@
               "text": "Health check capabilities in AWS services (for example, ALB target groups, Amazon Route 53)",
               "sections": [
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-3",
                 "elastic-load-balancing/design-details-2",
                 "elastic-load-balancing/operations-in-depth",
                 "route53/endpoint-and-calculated-health-checks",
@@ -1497,6 +1518,7 @@
                 "cloudwatch/metric-filters-and-patterns",
                 "cloudwatch/alarm-evaluation-and-missing-data",
                 "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/design-details",
                 "cloudwatch/basics",
                 "cloudwatch/operations-in-depth"
               ]
@@ -1531,6 +1553,7 @@
                 "systems-manager/managed-nodes-and-hybrid-activation",
                 "systems-manager/basics",
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/operations-in-depth-2",
                 "cloudwatch/operations-in-depth"
               ]
@@ -1558,6 +1581,7 @@
                 "route53/alias-records-and-target-health",
                 "route53/operations-in-depth",
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-3",
                 "elastic-load-balancing/design-details-2",
                 "elastic-load-balancing/operations-in-depth"
               ]
@@ -1626,6 +1650,7 @@
                 "sqs/visibility-retention-and-polling",
                 "sqs/dead-letter-queues-and-redrive",
                 "lambda/queue-and-stream-event-sources",
+                "lambda/design-details-3",
                 "kinesis-data-streams/shards-partition-keys-and-capacity",
                 "kinesis-data-streams/operations-in-depth",
                 "step-functions/retry-and-catch",
@@ -1685,7 +1710,8 @@
                 "systems-manager/run-command-and-remote-scripts",
                 "systems-manager/rate-controls-and-error-thresholds",
                 "systems-manager/state-manager-associations",
-                "appconfig/configuration-validation"
+                "appconfig/configuration-validation",
+                "appconfig/operations-in-depth"
               ]
             },
             {
@@ -1765,6 +1791,7 @@
                 "codebuild/operations-in-depth",
                 "codedeploy/deployment-troubleshooting",
                 "cloudformation/creation-and-deletion-failures",
+                "cloudformation/design-details",
                 "cloudformation/update-rollback-recovery",
                 "cloudwatch/synthetics-and-release-diagnostics",
                 "reference-architectures/canary-release-with-automatic-rollback"
@@ -1777,6 +1804,7 @@
               "sections": [
                 "observability-strategy/incident-correlation-and-bottlenecks",
                 "ecs/task-troubleshooting",
+                "ecs/design-details",
                 "ec2-auto-scaling/launch-failure-troubleshooting",
                 "eks/pod-troubleshooting",
                 "ec2/ip-addresses-and-network-interfaces",
@@ -1803,6 +1831,7 @@
                 "iam/identities-roles-and-instance-profiles",
                 "iam/roles-basics",
                 "iam/policy-evaluation",
+                "iam/design-details-3",
                 "iam/permissions-boundaries-and-session-policies",
                 "iam/saml-and-oidc-federation",
                 "iam/design-details-2",
@@ -1855,6 +1884,7 @@
               "text": "Designing policies to enforce least privilege access",
               "sections": [
                 "iam/policy-evaluation",
+                "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/access-analyzer",
                 "iam/operations-in-depth",
@@ -1894,10 +1924,12 @@
               "text": "Managing permissions to control access to human and machine identities (for example, enabling multi-factor authentication [MFA], AWS STS, IAM profiles)",
               "sections": [
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/roles-basics",
                 "iam/more-essentials-2",
                 "iam/sts-sessions-and-role-chaining",
+                "iam/operations-in-depth-3",
                 "iam/external-id-and-mfa-conditions",
                 "iam/operations-in-depth",
                 "ecs/task-and-execution-roles",
@@ -1924,12 +1956,14 @@
               "text": "Network security components (for example, security groups, network ACLs, routing, AWS Network Firewall, AWS WAF, AWS Shield)",
               "sections": [
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "vpc/operations-in-depth-4",
                 "vpc/operations-in-depth-2",
                 "vpc/security-basics",
                 "vpc/more-essentials",
                 "network-firewall/firewall-endpoints-and-routing",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/design-details",
                 "waf/operations-in-depth-2",
                 "waf/basics",
                 "waf/operations-in-depth",
@@ -1969,6 +2003,7 @@
               "text": "Data management (for example, data classification, encryption, key management, access controls)",
               "sections": [
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
                 "macie/operations-in-depth",
                 "kms/key-policies-and-grants",
                 "kms/operations-in-depth-2",
@@ -2019,6 +2054,7 @@
               "text": "Automating the discovery of sensitive data at scale (for example, Amazon Macie)",
               "sections": [
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
                 "macie/operations-in-depth",
                 "macie/organization-administration"
               ]
@@ -2048,6 +2084,7 @@
                 "kms/encryption-at-rest-and-in-transit",
                 "kms/more-essentials",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-4",
                 "rds/design-details-2",
                 "elastic-load-balancing/alb-authentication-and-certificates",
                 "elastic-load-balancing/operations-in-depth-2"
@@ -2163,6 +2200,7 @@
                 "cloudtrail/design-details",
                 "cloudtrail/operations-in-depth-2",
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/log-groups-and-retention",
                 "cloudwatch/operations-in-depth-2",
                 "cloudwatch/operations-in-depth"

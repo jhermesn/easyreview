@@ -971,6 +971,7 @@
               "sections": [
                 "sagemaker-ai/build-train-and-deploy-models",
                 "amazon-q/generative-ai-assistant",
+                "amazon-q/more-essentials",
                 "comprehend/text-analysis",
                 "polly/text-to-speech",
                 "rekognition/image-and-video-analysis",

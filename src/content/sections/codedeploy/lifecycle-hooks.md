@@ -35,10 +35,6 @@ facts:
   - id: sequential
     text: Scripts listed for an EC2 lifecycle event run sequentially in AppSpec order.
     source: https://docs.aws.amazon.com/codedeploy/latest/userguide/application-specification-files.html#application-specification-files-agent-usage
-  - id: timeout
-    text: A hook script timeout defaults to 3600 seconds; all script timeout values within one lifecycle
-      event must total no more than 3600 seconds.
-    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html#reference-appspec-file-structure-hooks-section-structure
   - id: env
     text: EC2 hook scripts receive APPLICATION_NAME, DEPLOYMENT_ID, DEPLOYMENT_GROUP_NAME,
       DEPLOYMENT_GROUP_ID, and LIFECYCLE_EVENT environment variables.
@@ -46,10 +42,6 @@ facts:
   - id: env-use
     text: A hook can use DEPLOYMENT_GROUP_NAME to select settings for the deployment environment.
     source: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html#reference-appspec-file-structure-environment-variable-availability
-  - id: skip-broken-stop
-    text: The ignore-application-stop-failures option lets deployment continue despite failures in
-      ApplicationStop, BeforeBlockTraffic, or AfterBlockTraffic.
-    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments.html#troubleshooting-deployments-lifecycle-event-failures
   - id: load-balancer
     text: A load balancer routes requests to instances that are registered with it.
     source: https://docs.aws.amazon.com/codedeploy/latest/userguide/integrations-aws-elastic-load-balancing.html#integrations-aws-elastic-load-balancing
@@ -70,12 +62,6 @@ cards:
     trap: true
     facts:
       - old-stop
-  - id: codedeploy-008
-    q: What are the timeout default and event limit for EC2/On-Premises CodeDeploy hook scripts?
-    a: A script timeout defaults to 3600 seconds. The total of all script timeout values for one
-      lifecycle event must not exceed 3600 seconds.
-    facts:
-      - timeout
   - id: codedeploy-030
     q: The same CodeDeploy revision goes to staging and production but needs different settings. How can
       an EC2 hook select them?
@@ -84,15 +70,6 @@ cards:
     facts:
       - env
       - env-use
-  - id: codedeploy-044
-    q: A CodeDeploy EC2 deployment keeps failing in ApplicationStop even though the new revision fixes
-      the script. How can the fixed revision be installed?
-    a: Use the ignore-application-stop-failures deployment option. The failing stop hook comes from the
-      previous successful revision, so the new script is not used yet.
-    trap: true
-    facts:
-      - old-stop
-      - skip-broken-stop
   - id: codedeploy-045
     q: A CodeDeploy EC2 in-place deployment uses a load balancer. When are instances removed from
       traffic and restored?

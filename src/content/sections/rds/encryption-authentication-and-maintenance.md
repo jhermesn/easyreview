@@ -27,9 +27,6 @@ facts:
   - id: maz-engine
     text: A database engine upgrade on a Multi-AZ RDS instance modifies the primary and standby at the same time, so the database is unavailable until the upgrade finishes.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html#USER_UpgradeDBInstance.Maintenance.Multi-AZ
-  - id: force-ssl
-    text: "To require encrypted connections, set rds.force_ssl to 1 for RDS for SQL Server (a static parameter, so reboot) or require_secure_transport to ON for RDS for MySQL (no reboot needed) in the DB parameter group."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.SSL.Using.html#SQLServer.Concepts.General.SSL.Forcing
   - id: replica-encryption
     text: "A read replica matches its source in encryption state. Replicas of unencrypted instances cannot be encrypted; replicas of encrypted instances cannot be unencrypted."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Limitations
@@ -39,30 +36,12 @@ facts:
   - id: auto-minor-upgrade
     text: "RDS major version upgrades are always started manually; minor version upgrades can be applied manually or automatically by turning on Auto minor version upgrade."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html
-  - id: tde
-    text: "RDS for Oracle and RDS for SQL Server also support Transparent Data Encryption (TDE), an engine feature with its own keys that can run alongside RDS encryption at rest."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
   - id: cross-region-key
     text: "KMS keys belong to one Region, so copying an encrypted DB snapshot or creating an encrypted read replica in another Region requires a KMS key in the destination Region."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
   - id: encryption-scope
     text: "RDS encryption at rest covers the DB instance storage plus its logs, automated backups, read replicas and snapshots."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
-  - id: mysql-replica-upgrade
-    text: "For a reduced-downtime RDS MySQL upgrade, upgrade a read replica, suspend source writes, promote the replica and redirect writes."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.MySQL.ReducedDowntime.html
-  - id: aurora-mysql-tls
-    text: "To require TLS connections for Aurora MySQL, set require_secure_transport to ON in the DB cluster parameter group."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Security.html
-  - id: aurora-pg-tls
-    text: "To require TLS connections for Aurora PostgreSQL, set rds.force_ssl to 1 in the DB cluster parameter group."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Security.html
-  - id: share-manual-only
-    text: "Automated RDS snapshots cannot be shared directly; copy an automated snapshot to a manual snapshot before sharing it."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ShareSnapshot.html
-  - id: copy-shared-encrypted
-    text: "In the receiving account, copy a shared encrypted RDS snapshot before restoring it; re-encrypting the copy with a destination-account KMS key removes dependence on the source account's key."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/share-encrypted-snapshot.html
   - id: iam-connect-resource
     text: "An IAM policy authorizes RDS IAM database authentication with rds-db:connect on a resource ARN identifying the DB instance resource ID and database user name."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html
@@ -99,10 +78,6 @@ cards:
     q: Which mechanism encrypts data in transit between an application and an Amazon RDS database?
     a: "SSL/TLS connections to the DB instance."
     facts: [tls]
-  - id: rds-065
-    q: "All connections to an RDS for SQL Server instance must use SSL. Which setting enforces it?"
-    a: "Set rds.force_ssl to 1 in its DB parameter group and reboot, because the parameter is static. (For RDS for MySQL the parameter is require_secure_transport.)"
-    facts: [force-ssl]
   - id: rds-070
     q: "Can you create an encrypted read replica to get an encrypted copy of an unencrypted RDS instance?"
     a: "No. A replica follows the source encryption state. Encrypt a snapshot copy and restore it, or use a blue/green deployment."
@@ -112,10 +87,6 @@ cards:
     q: "Auditors need RDS for MySQL audit logs searchable and retained for a year. What do you configure?"
     a: "Publish the audit log to CloudWatch Logs and set the log group retention to a year."
     facts: [log-export]
-  - id: rds-077
-    q: "A company runs RDS for SQL Server and its auditors require the database engine itself to encrypt data files. Which feature fits?"
-    a: "**Transparent Data Encryption (TDE)**, available on RDS for Oracle and RDS for SQL Server.\nIt uses its own keys and can run alongside RDS encryption at rest."
-    facts: [tde]
   - id: rds-078
     q: "Copying an encrypted RDS snapshot from us-east-1 to eu-west-1 fails when the team selects the source KMS key. What is required?"
     a: "A **KMS key in the destination Region** (eu-west-1). KMS keys are Regional, so a cross-Region copy or encrypted read replica must use a key from the target Region."
@@ -124,18 +95,6 @@ cards:
     q: "An RDS DB instance is encrypted at rest with KMS. Which related data is also encrypted?"
     a: "Its **logs, automated backups, read replicas and snapshots**, along with the instance storage."
     facts: [encryption-scope]
-  - id: rds-112
-    q: "How can a team reduce downtime during an RDS for MySQL major version upgrade?"
-    a: "Upgrade a read replica, suspend source writes at cutover, promote it and redirect writes."
-    facts: [mysql-replica-upgrade]
-  - id: rds-123
-    q: "Which cluster parameter group settings enforce TLS connections for Aurora MySQL and Aurora PostgreSQL?"
-    a: "Set `require_secure_transport` to `ON` for Aurora MySQL, and set `rds.force_ssl` to `1` for Aurora PostgreSQL, in the DB cluster parameter group."
-    facts: [aurora-mysql-tls, aurora-pg-tls]
-  - id: rds-124
-    q: "A team needs to share an encrypted automated RDS snapshot with another AWS account so the target account can restore it without relying on the source KMS key. What steps are required?"
-    a: "Copy the automated snapshot to a manual snapshot encrypted with a shared customer managed KMS key, share it with the target account, then copy it in the target account using a destination KMS key before restoring."
-    facts: [share-manual-only, share-cmk, copy-shared-encrypted]
   - id: rds-126
     q: "An application role must connect as a configured database user through Amazon RDS IAM database authentication. Which IAM permission and resource scope authorize that connection?"
     a: "Allow `rds-db:connect` on the database-user ARN containing the DB instance resource ID and that database user name."

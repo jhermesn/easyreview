@@ -29,17 +29,10 @@ facts:
     text: For EC2 system status failures, use a recovery alarm on StatusCheckFailed_System;
       StatusCheckFailed_Instance is not a recovery trigger.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/UsingAlarmActions.html#AddingRecoverActions
-  - id: ec2-reboot
-    text: A reboot action suits instance status check failures and restarts the operating system on the
-      same host.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/UsingAlarmActions.html#AddingRebootActions
   - id: alarm-eventbridge
     text: CloudWatch sends alarm state-change events to EventBridge, where rules can route them to
       targets.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-eventbridge.html#cloudwatch-and-eventbridge
-  - id: recovery-identity
-    text: "Successful automatic EC2 instance recovery retains the instance ID and its public, private, and Elastic IP addresses."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html#ec2-automatic-instance-recovery-key-concepts
   - id: ec2-stop-root
     text: "EC2 stop and start applies to EBS-backed instances."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html#lifecycle-differences
@@ -80,18 +73,6 @@ cards:
       - metric-actions
       - alarm-eventbridge
       - ec2-recover
-  - id: cloudwatch-053
-    q: An EC2 guest operating system fails its instance status check. Should a CloudWatch alarm use
-      reboot or system recovery?
-    a: Reboot is the appropriate instance-check action. System recovery addresses underlying host
-      failures monitored by StatusCheckFailed_System.
-    facts:
-      - ec2-reboot
-      - ec2-recover
-  - id: cloudwatch-147
-    q: "An EC2 instance is recovered after a host failure using a CloudWatch recovery alarm. What happens to its instance ID and IP addresses?"
-    a: "They are retained. Recovery preserves the instance ID and the public, private, and Elastic IP addresses."
-    facts: [recovery-identity]
 ---
 CloudWatch alarm actions turn a detected condition into a notification or response. A composite alarm combines other alarms so related symptoms can produce a single notification.
 

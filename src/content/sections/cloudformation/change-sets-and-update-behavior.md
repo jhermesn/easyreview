@@ -25,30 +25,13 @@ facts:
   - id: replacement-values
     text: ResourceChange.Replacement can be True, False, or Conditional.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ResourceChange.html#API_ResourceChange_Contents
-  - id: property-recreation
-    text: ResourceTargetDefinition.RequiresRecreation can be Never, Conditionally, or Always.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ResourceTargetDefinition.html#API_ResourceTargetDefinition_Contents
-  - id: scope
-    text: ResourceChange.Scope identifies the changed resource attributes, including Properties and Tags.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ResourceChange.html#API_ResourceChange_Contents
   - id: custom-name
     text: A resource with a custom name cannot be replaced unless a new name is supplied.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-name.html
-  - id: nested-preview
-    text: IncludeNestedStacks true creates change sets for the full nested hierarchy; execute or delete
-      them through the root change set.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/change-sets-for-nested-stacks.html#change-sets-for-nested-stacks
   - id: create-review
     text: A CREATE change set creates a stack record with no resources and leaves it in
       REVIEW_IN_PROGRESS until execution.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateChangeSet.html#API_CreateChangeSet_RequestParameters
-  - id: rds-version
-    text: EngineVersion on AWS::RDS::DBInstance specifies the requested database engine version.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-rds-dbinstance.html#cfn-rds-dbinstance-engineversion
-  - id: rds-major
-    text: AllowMajorVersionUpgrade must be true when EngineVersion requests a different major RDS DB
-      instance engine version.
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-rds-dbinstance.html#cfn-rds-dbinstance-allowmajorversionupgrade
   - id: alarm-guard
     text: A configured rollback-trigger alarm entering ALARM during an operation or its monitoring
       window rolls back the entire stack operation.
@@ -59,15 +42,9 @@ facts:
   - id: lambda-s3-code
     text: A Lambda function whose code is in S3 is updated by CloudFormation only when S3Bucket, S3Key or S3ObjectVersion changes; uploading new code to the same key leaves the stack with nothing to update.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-code.html
-  - id: policy-principal
-    text: "A stack policy requires Principal to be the wildcard, so the statement applies to all principals."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html#stack-policy-reference
   - id: direct-preview
     text: "The CloudFormation console direct-update workflow creates a change set to preview changes before submission."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-direct.html
-  - id: rolling-update
-    text: "AutoScalingRollingUpdate replaces instances in batches and can wait for resource signals while maintaining a minimum in-service capacity."
-    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-updatepolicy.html#cfn-attributes-updatepolicy-rollingupdate
 diagrams:
   - id: cfn-change-flow
     title: Preview and execute a stack update
@@ -164,16 +141,6 @@ cards:
     facts:
       - behaviors
       - replacement
-  - id: cloudformation-036
-    q: How does a CloudFormation change set identify replacement risk for a modified resource?
-    a: Inspect Replacement (True, False, Conditional), property RequiresRecreation (Never,
-      Conditionally, Always), and Scope. Check the resource property reference for interruption
-      behavior.
-    facts:
-      - replacement-values
-      - property-recreation
-      - scope
-      - behaviors
   - id: cloudformation-037
     q: A CloudFormation change set passes creation checks. Can execution still fail, and what happens to
       the other previews?
@@ -191,13 +158,6 @@ cards:
     trap: true
     facts:
       - custom-name
-  - id: cloudformation-077
-    q: A CloudFormation root stack contains several nested stacks. How can a reviewer preview the entire
-      update hierarchy?
-    a: Create the change set with IncludeNestedStacks true and inspect the nested changes. Execute or
-      delete the hierarchy through its root change set.
-    facts:
-      - nested-preview
   - id: cloudformation-078
     q: A new CloudFormation stack has REVIEW_IN_PROGRESS after a CREATE change set. Has provisioning
       started?
@@ -205,28 +165,11 @@ cards:
     trap: true
     facts:
       - create-review
-  - id: cloudformation-079
-    q: An RDS DB instance managed by CloudFormation needs a major engine upgrade. Which properties
-      express the request?
-    a: Set EngineVersion to the target version and AllowMajorVersionUpgrade to true. The Boolean permits
-      the major upgrade; it does not choose the version.
-    trap: true
-    facts:
-      - rds-version
-      - rds-major
   - id: cloudformation-154
     q: A pipeline uploads new Lambda code to the same S3 key and updates the stack, but the function keeps the old code. Why, and what fixes it?
     a: CloudFormation sees no change in S3Bucket, S3Key or S3ObjectVersion. Use a new key or pass the new S3ObjectVersion.
     trap: true
     facts: [lambda-s3-code]
-  - id: cloudformation-182
-    q: "An operator retries a blocked CloudFormation stack update with a different IAM identity. Why does the same stack policy statement still apply?"
-    a: "A stack policy statement applies to all principals, so changing the caller does not avoid it."
-    facts: [policy-principal]
-  - id: cloudformation-195
-    q: "How can CloudFormation roll out an Auto Scaling group change in batches while waiting for readiness?"
-    a: "Use AutoScalingRollingUpdate with capacity limits and resource signals."
-    facts: [rolling-update]
 ---
 A CloudFormation change set is a preview of a proposed stack operation. It separates reviewing changes from executing them, so replacements and removals can be examined before resources change.
 

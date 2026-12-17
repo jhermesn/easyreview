@@ -21,24 +21,6 @@ facts:
   - id: immutable-log-retention
     text: Failed immutable update logs remain in S3 for one hour, compared with the standard 15 minutes for bundle and tail logs.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environmentmgmt-updates-immutable.html#environmentmgmt-updates-immutable
-  - id: web-checks
-    text: With enhanced health during rolling deployments, web instances need 12 consecutive OK checks within two minutes.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html#environments-cfg-rollingdeployments-method
-  - id: worker-checks
-    text: With enhanced health during rolling deployments, worker instances need 18 consecutive OK checks within three minutes.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html#environments-cfg-rollingdeployments-method
-  - id: threshold
-    text: HealthCheckSuccessThreshold allows a lower accepted health status such as Warning.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html#environments-cfg-rollingdeployments-namespace
-  - id: command-timeout
-    text: Command timeout in aws:elasticbeanstalk:command defaults to 10 minutes and controls the time allowed for instance deployment health.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced.html#health-enhanced-factors-timeout
-  - id: ignore-health
-    text: Ignore health check prevents rollback when a batch does not become healthy within Command timeout; it does not repair the application.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html#environments-cfg-rollingdeployments-console
-  - id: health-url
-    text: An application health check URL must return HTTP 200 to an HTTP GET before the load balancer sends traffic; without a URL, accepting a TCP connection can satisfy the check before application readiness.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html#environments-cfg-rollingdeployments-method
   - id: event-types
     text: Beanstalk sends environment health transitions, operation state changes, resource state changes, and managed update events to EventBridge.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.eventbridge.html#AWSHowTo.eventbridge
@@ -58,13 +40,6 @@ facts:
     text: "Elastic Beanstalk can configure a retention period for instance logs streamed to CloudWatch Logs."
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.cloudwatchlogs.html
 cards:
-  - id: elastic-beanstalk-006
-    q: An Elastic Beanstalk deployment stays at Warning even though the team has confirmed it operates correctly. Which health settings can change acceptance?
-    a: Lower Healthy threshold with HealthCheckSuccessThreshold, or increase Command timeout if startup needs more time. Ignore health check forces continuation when a batch cannot become healthy; it does not fix the cause.
-    facts:
-      - threshold
-      - command-timeout
-      - ignore-health
   - id: elastic-beanstalk-029
     q: How does Elastic Beanstalk enhanced health help troubleshoot a failed release?
     a: It combines request and operating system data with environment state. Inspect Health or eb health causes, compare instance deployment IDs, and retrieve logs.
@@ -74,12 +49,6 @@ cards:
       - deployment-id
       - health-log
       - instance-logs
-  - id: elastic-beanstalk-030
-    q: An Elastic Beanstalk batch fails before a slow application becomes ready. Which checks and setting should be reviewed?
-    a: Review the application health check URL and Command timeout. The URL must return 200 when ready; allow sufficient startup time before changing health acceptance.
-    facts:
-      - health-url
-      - command-timeout
   - id: elastic-beanstalk-056
     q: An Elastic Beanstalk environment should notify operators when health degrades. Which integration fits?
     a: Use an EventBridge rule matching environment health transitions and target SNS or Lambda. Delivery is best effort.
@@ -93,12 +62,6 @@ cards:
     facts:
       - health-log
       - immutable-log-retention
-  - id: elastic-beanstalk-058
-    q: How many consecutive enhanced health checks must an Elastic Beanstalk rolling deployment batch pass?
-    a: Web instances need 12 OK checks within two minutes; worker instances need 18 within three minutes.
-    facts:
-      - web-checks
-      - worker-checks
   - id: elastic-beanstalk-059
     q: A team wants Elastic Beanstalk environment instance logs sent to CloudWatch Logs for troubleshooting. What should it enable?
     a: Enable instance log streaming to CloudWatch Logs.

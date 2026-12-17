@@ -15,29 +15,14 @@ facts:
   - id: external-db
     text: Blue/green requires an environment independent of its production database; use an external database or retain and decouple a coupled database.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.html#using-features.CNAMESwap
-  - id: clone-data
-    text: Cloning does not copy RDS database contents.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.clone.html#using-features.managing.clone
-  - id: clone-unmanaged
-    text: Cloning does not reproduce unmanaged resource changes.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.clone.html#using-features.managing.clone
-  - id: clone-managed
-    text: Cloning reproduces Beanstalk-managed environment settings and resources.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.clone.html#using-features.managing.clone
   - id: clone-branch
     text: Cloning can change platform versions only within the same platform branch.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.clone.html#using-features.managing.clone
   - id: new-branch
     text: A different platform branch requires manually creating a new environment and adapting application code and settings as needed.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.clone.html#using-features.managing.clone
-  - id: clone-ingress
-    text: Cloned environments do not carry over ingress security groups; reestablish the intended ingress rules.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.clone.html#using-features.managing.clone
   - id: termination-dependency
     text: References from another environment's security group to the retiring environment's group can prevent termination.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.terminating.html#using-features.terminating
-  - id: dangling-dns
-    text: Delete custom DNS records pointing to a terminated environment because its released CNAME can be reused.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.terminating.html#using-features.terminating
 diagrams:
   - id: beanstalk-blue-green
@@ -119,20 +104,6 @@ cards:
     trap: true
     facts:
       - dns-cache
-  - id: elastic-beanstalk-046
-    q: An Elastic Beanstalk clone lacks database data and manual resource changes. Is this unexpected?
-    a: No. Cloning omits RDS contents and unmanaged changes. Reestablish the intended ingress security groups too.
-    trap: true
-    facts:
-      - clone-data
-      - clone-unmanaged
-      - clone-managed
-      - clone-ingress
-  - id: elastic-beanstalk-047
-    q: A retired Elastic Beanstalk environment still has a custom DNS alias. What must the team remove?
-    a: Remove DNS records pointing to the terminated environment. Its released CNAME can be reused by another customer.
-    facts:
-      - dangling-dns
 ---
 Elastic Beanstalk blue/green deployment tests a release in a separate environment before switching its public name. A CNAME is a DNS alias: swapping environment URLs changes where the environment names direct requests.
 

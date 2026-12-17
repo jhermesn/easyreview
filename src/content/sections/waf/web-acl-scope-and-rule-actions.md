@@ -7,27 +7,6 @@ facts:
     text: A WAF web access control list (web ACL), also called a protection pack, associates request
       inspection rules with protected resources.
     source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
-  - id: global
-    text: CloudFront web ACLs and their WAF resources are created in us-east-1; a CloudFront-associated
-      ACL cannot protect another resource type.
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
-  - id: regional
-    text: Regional WAF resources include ALB, Elastic Load Balancing for Envoy proxy, API Gateway REST
-      API, AppSync GraphQL API, Cognito user pool, App Runner service, Bedrock AgentCore Gateway and
-      Verified Access instance; Amplify apps require the Global CloudFront Region.
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
-  - id: amplify
-    text: Amplify apps require a web ACL in the Global CloudFront Region rather than an existing
-      Regional ACL.
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
-  - id: same-region
-    text: A Regional web ACL and its WAF resources must be in the same Region as the protected regional
-      resource.
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
-  - id: unsupported
-    text: WAF does not list Network Load Balancers or EC2 instances as directly supported protected
-      resource types.
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
   - id: association
     text: Each protected resource can have only one web ACL; a web ACL can protect multiple compatible
       resources.
@@ -54,18 +33,6 @@ facts:
     text: AWS recommends testing and tuning WAF in staging, then using Count on production traffic
       before enabling enforcement.
     source: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html
-  - id: log-destinations
-    text: WAF request logs can be sent to CloudWatch Logs, an S3 bucket or a Data Firehose delivery
-      stream.
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging.html
-  - id: origin-header
-    text: CloudFront can add a secret origin header that an ALB WAF rule checks to block requests
-      bypassing CloudFront.
-    source: https://aws.amazon.com/blogs/security/how-to-enhance-amazon-cloudfront-origin-security-with-aws-waf-and-aws-secrets-manager/
-  - id: origin-rotation
-    text: A Secrets Manager rotation workflow can update both the CloudFront custom origin header and
-      the ALB WAF rule configuration.
-    source: https://aws.amazon.com/blogs/security/how-to-enhance-amazon-cloudfront-origin-security-with-aws-waf-and-aws-secrets-manager/
   - id: ip-set
     text: An IP set match statement checks the request IP against a list of CIDR ranges; an Allow rule on it with a Block default action restricts access to those ranges.
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-ipset-match.html
@@ -84,12 +51,6 @@ facts:
   - id: logical-statements
     text: "Logical rule statements combine or negate nested statements with AND, OR and NOT."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statements-logical.html
-  - id: log-best-effort
-    text: "AWS WAF delivers request logs on a best-effort basis and may drop records under traffic throttling, so logs might not include every request."
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-management.html
-  - id: waf-cloudwatch-metrics
-    text: "AWS WAF sends web ACL and rule request metrics to Amazon CloudWatch under the AWS/WAFV2 namespace, rather than CloudTrail."
-    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-metrics.html
   - id: body-inspection-limits
     text: "AWS WAF body inspection covers the first 8 KB for Application Load Balancer and AppSync. CloudFront, API Gateway, Cognito, App Runner, Verified Access and Bedrock AgentCore Gateway default to 16 KB and support a higher configured limit."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html
@@ -103,24 +64,6 @@ facts:
     text: "Every AWS WAF web ACL has a default action, Allow or Block, that applies to requests no rule terminated."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-default-action.html
 cards:
-  - id: waf-001
-    q: Which resource types can AWS WAF protect with a web ACL?
-    a: CloudFront, ALB, Elastic Load Balancing for Envoy proxy, API Gateway REST API, AppSync GraphQL
-      API, Cognito user pool, App Runner, Bedrock AgentCore Gateway, Verified Access and Amplify.
-      Amplify requires the Global CloudFront Region.
-    facts:
-      - global
-      - regional
-      - amplify
-  - id: waf-003
-    q: Can AWS WAF attach directly to an EC2 instance or Network Load Balancer?
-    a: No. Put HTTP request inspection on a supported resource, such as an Application Load Balancer or
-      CloudFront distribution.
-    trap: true
-    facts:
-      - unsupported
-      - regional
-      - global
   - id: waf-004
     q: How does AWS WAF evaluate web ACL rules and choose the final action?
     a: Lowest numeric priority first. Allow and Block terminate; Count continues. CAPTCHA and Challenge
@@ -153,26 +96,6 @@ cards:
       - priority
       - allow-block
       - count
-  - id: waf-009
-    q: A team needs an AWS WAF web ACL for a CloudFront distribution. Which Region must it use?
-    a: us-east-1, also shown as Global (CloudFront). Regional application resources normally need a web
-      ACL in their own Region.
-    facts:
-      - global
-      - same-region
-  - id: waf-010
-    q: Where can a team send AWS WAF web request logs?
-    a: CloudWatch Logs, an S3 bucket or a Data Firehose delivery stream.
-    facts:
-      - log-destinations
-  - id: waf-012
-    q: A CloudFront distribution sends a secret origin header checked by an ALB WAF rule. What must
-      secret rotation update?
-    a: Both the CloudFront custom origin header and the ALB WAF rule configuration, so the value
-      CloudFront sends is accepted at the origin.
-    facts:
-      - origin-header
-      - origin-rotation
   - id: waf-023
     q: A CloudFront distribution must accept requests only from the company's office IP ranges. How with AWS WAF?
     a: An IP set of the CIDR ranges, an Allow rule on that IP set, and Block as the web ACL default action.
@@ -185,15 +108,6 @@ cards:
     q: "An AWS WAF rule must block requests that have a particular header value AND come from outside one country. How is that built?"
     a: "Nest a header match statement and a negated geo match statement under a logical AND statement."
     facts: [request-components, logical-statements]
-  - id: waf-031
-    q: "A compliance team expects AWS WAF request logs to guarantee 100% delivery of every HTTP request. Is that guaranteed?"
-    a: "No. AWS WAF log delivery is best effort and may drop records during traffic throttling, because WAF prioritizes application traffic handling."
-    trap: true
-    facts: [log-best-effort]
-  - id: waf-033
-    q: "Where does AWS WAF publish request count metrics for allowed, blocked, and counted traffic?"
-    a: "Amazon CloudWatch under the `AWS/WAFV2` namespace, rather than AWS CloudTrail."
-    facts: [waf-cloudwatch-metrics]
   - id: waf-036
     q: "An application team wants to test an AWS WAF rule against production traffic before blocking requests. Which rule action should it use?"
     a: "Use Count. It records matching requests and continues evaluating later rules."
@@ -258,7 +172,7 @@ revised:
     note: The 1,500 WCUs included in a web ACL's price apply through January 31, 2027; from February 1, 2027, up to 2,500 WCUs are included with no WCU surcharge.
   - date: 2026-12-03
     note: WAF can also protect Elastic Load Balancing for Envoy proxies.
-    cards: [waf-001]
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [waf-036, waf-039]

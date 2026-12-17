@@ -6,9 +6,6 @@ facts:
   - id: unsupported-resource-wildcard
     text: "For an IAM action that applies to all resources in a service, the Resource element uses a wildcard."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html#reference_policies_elements_resource
-  - id: sid-identifier
-    text: "In an IAM policy, Sid is an optional identifier for a statement."
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_sid.html
   - id: policy-definition
     text: "An IAM identity-based policy is a JSON document with at least one permission statement; when a principal makes a request, AWS evaluates the applicable policies."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies-introduction
@@ -63,10 +60,6 @@ facts:
     text: A Deny using aws:RequestedRegion can restrict endpoint Regions; NotAction exempts listed global-service
       actions from that deny.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html#reference_policies_examples_aws_deny-requested-region
-  - id: launch-ami
-    text: ec2:RunInstances supports resource permissions on image ARNs and conditions such as ec2:Owner to
-      restrict AMI selection.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-ec2-console.html#ex-launch-wizard
   - id: ami-definition
     text: An AMI supplies the software required to set up and boot an EC2 instance.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html#AMIs
@@ -120,10 +113,6 @@ cards:
     q: "What Resource value is used for an IAM action that cannot be scoped to a specific resource?"
     a: "Use the wildcard *."
     facts: [unsupported-resource-wildcard]
-  - id: iam-136
-    q: "What does Sid identify in an IAM policy statement?"
-    a: "It is an optional identifier for the statement."
-    facts: [sid-identifier]
   - id: iam-001
     q: What wins when IAM finds both an Allow and an applicable explicit Deny for a request?
     a: The explicit Deny wins. Otherwise the applicable policy types must grant access within their limits; an
@@ -169,13 +158,6 @@ cards:
     a: DateGreaterThan and DateLessThan on aws:CurrentTime.
     facts:
       - date-window
-  - id: iam-036
-    q: A team permits EC2 launches but wants to restrict the machine images developers use. What IAM mechanism
-      applies?
-    a: Scope ec2:RunInstances permissions to approved image ARNs, or use supported conditions such as ec2:Owner.
-      An AMI is the image used to launch an instance.
-    facts:
-      - launch-ami
   - id: iam-094
     q: "Which element of an IAM identity-based policy statement is optional: Effect, Action, Resource or Condition?"
     a: Condition. Effect, Action and Resource define the statement; Principal appears in resource-based policies.

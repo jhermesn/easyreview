@@ -13,10 +13,6 @@ facts:
   - id: profile-limit
     text: An instance profile can contain only one role; a role can appear in multiple profiles.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html#id_roles_use_switch-role-ec2_instance-profiles
-  - id: profile-creation
-    text: The console creates an instance profile with the same name for an EC2 role; CLI and API users create the
-      profile separately.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html#id_roles_use_switch-role-ec2_instance-profiles
   - id: group-members
     text: IAM groups contain users, and users receive permissions from policies attached to their groups.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html#id_groups
@@ -71,9 +67,6 @@ facts:
   - id: cli-precedence
     text: The AWS CLI checks credential sources in precedence order, selecting shared credentials files before EC2 instance-profile metadata credentials when both exist.
     source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html#configure-precedence
-  - id: profile-remove-delay
-    text: Removing a role from an instance profile can take up to an hour to apply, so AWS recommends replacing the instance's profile to change its permissions.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html#instance-profiles-manage-console
   - id: sqs-queue-actions
     text: "IAM policies can grant SQS SendMessage, ReceiveMessage and DeleteMessage on specified queue resources."
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-api-permissions-reference.html
@@ -141,21 +134,11 @@ cards:
     q: "A script uses the AWS CLI on Amazon EC2 and needs AWS permissions without storing long-term access keys. How can it obtain credentials?"
     a: "Use the instance's attached IAM role. The AWS CLI can retrieve its temporary credentials from instance metadata."
     facts: [cli-instance-credentials]
-  - id: iam-125
-    q: "How is an IAM instance profile created when an EC2 role is configured in the console versus the CLI or API?"
-    a: "The console creates a profile with the same name; CLI and API users create it separately."
-    facts: [profile-creation]
   - id: iam-146
     q: An EC2 instance has an attached IAM role, yet an AWS CLI command on that instance uses an old IAM user key. Why?
     a: The AWS CLI checks shared credentials files before EC2 instance-profile metadata. Remove or override the higher-priority credentials so it uses the instance role.
     trap: true
     facts: [cli-precedence]
-  - id: iam-147
-    q: An administrator removed a role from an EC2 instance profile, but the instance still retains the old permissions. Why, and what does AWS recommend instead?
-    a: Removing a role from an instance profile can take up to an hour to apply. To change an instance's permissions, replace its instance profile.
-    trap: true
-    facts: [profile-remove-delay]
-
   - id: iam-158
     q: "An application uses an active IAM role session when an administrator changes the role permissions policy. Must the session expire before its requests can be affected?"
     a: "No. AWS evaluates applicable policies on requests, so permission changes can affect an active role session."
@@ -209,7 +192,7 @@ diagrams:
 revised:
   - date: 2026-11-23
     note: The role chaining card now tests instance profile creation.
-    cards: [iam-125]
+    cards: []
   - date: 2026-11-23
     note: The role policy card now tests instance profile limits.
     cards: [iam-025]

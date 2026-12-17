@@ -459,7 +459,6 @@
               "kind": "skill",
               "text": "Manage dependencies for code modules (for example, environment variables, configuration files, container images) within packages.",
               "sections": [
-                "elastic-beanstalk/configuration-files-and-hooks",
                 "codeartifact/domains-and-repositories",
                 "codeartifact/authentication-tokens",
                 "codeartifact/upstream-repositories",
@@ -597,8 +596,7 @@
               "sections": [
                 "cloudformation/template-structure-and-dependencies",
                 "sam/templates-and-globals",
-                "sam/build-package-and-deploy",
-                "cdk/synthesis-and-deployment"
+                "sam/build-package-and-deploy"
               ]
             },
             {
@@ -710,7 +708,6 @@
               "kind": "skill",
               "text": "Query logs to find relevant data.",
               "sections": [
-                "cloudwatch/logs-insights",
                 "athena/s3-log-queries-and-permissions",
                 "opensearch/basics"
               ]
@@ -747,8 +744,7 @@
               "kind": "skill",
               "text": "Implement effective logging strategies to record application behavior and state (for example, by using structured logging for application events and user actions).",
               "sections": [
-                "lambda/test-events-and-structured-logs",
-                "cloudwatch/logs-insights"
+                "lambda/test-events-and-structured-logs"
               ]
             },
             {

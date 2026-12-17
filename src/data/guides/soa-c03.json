@@ -17,6 +17,7 @@
               "text": "Use AWS services (for example, Amazon CloudWatch, AWS CloudTrail, Amazon Managed Service for Prometheus) to configure monitoring and logging for workloads (for example, serverless, compute, AI).",
               "sections": [
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/log-groups-and-retention",
                 "cloudtrail/trails-and-event-selectors",
                 "managed-prometheus/workspaces-ingestion-and-promql",
@@ -44,6 +45,7 @@
               "text": "Configure and manage the CloudWatch agent to collect metrics and logs from EC2 instances, Amazon ECS clusters, or Amazon EKS clusters.",
               "sections": [
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/container-insights",
                 "reference-architectures/monitoring-and-automated-remediation",
                 "cloudwatch/operations-troubleshooting"
@@ -56,6 +58,7 @@
               "sections": [
                 "cloudwatch/alarm-evaluation-and-missing-data",
                 "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/design-details",
                 "eventbridge/event-buses-and-patterns",
                 "eventbridge/target-retries-and-dead-letter-queues",
                 "reference-architectures/monitoring-and-automated-remediation",
@@ -80,6 +83,7 @@
               "sections": [
                 "sns/topics-subscriptions-and-fan-out",
                 "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/design-details",
                 "cloudwatch/metric-filters-and-patterns",
                 "cloudtrail/api-event-alerts",
                 "health/event-notifications-basics",
@@ -104,6 +108,7 @@
                 "cloudwatch/logs-insights",
                 "cloudwatch/application-signals-and-slos",
                 "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/design-details",
                 "cloudtrail/api-event-alerts",
                 "eventbridge/event-buses-and-patterns",
                 "systems-manager/automation-runbooks-and-approvals",
@@ -115,6 +120,7 @@
                 "kiro/operations-with-mcp",
                 "reference-architectures/monitoring-and-automated-remediation",
                 "ecs/task-troubleshooting",
+                "ecs/design-details",
                 "s3/operations-troubleshooting",
                 "cloudwatch/operations-troubleshooting"
               ]
@@ -154,6 +160,7 @@
               "sections": [
                 "compute-optimizer/resource-rightsizing",
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/dashboards",
                 "ec2/instance-types",
@@ -244,6 +251,7 @@
                 "ebs/volume-types",
                 "ebs/design-details",
                 "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/design-details",
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "compute-optimizer/resource-rightsizing",
                 "ec2/instance-store-lifecycle",
@@ -278,6 +286,7 @@
                 "ecs/capacity-providers",
                 "eks/pod-and-node-scaling",
                 "lambda/concurrency-controls",
+                "lambda/design-details-3",
                 "reference-architectures/three-tier-web-application",
                 "reference-architectures/container-microservices",
                 "ec2-auto-scaling/lifecycle-hooks",
@@ -331,6 +340,7 @@
               "text": "Configure and troubleshoot Elastic Load Balancing (ELB) and Amazon Route 53 health checks.",
               "sections": [
                 "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/design-details-3",
                 "elastic-load-balancing/error-metrics-and-access-logs",
                 "elastic-load-balancing/design-details-2",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
@@ -482,6 +492,7 @@
                 "cloudformation/template-structure-and-dependencies",
                 "cloudformation/parameters-mappings-and-conditions",
                 "cloudformation/change-sets-and-update-behavior",
+                "cloudformation/design-details",
                 "cloudformation/deletion-and-replacement-policies",
                 "cloudformation/service-roles-and-capabilities",
                 "cdk/apps-stacks-and-constructs",
@@ -501,8 +512,10 @@
                 "cloudformation/bootstrap-helpers-and-signals",
                 "cloudformation/service-roles-and-capabilities",
                 "cloudformation/change-sets-and-update-behavior",
+                "cloudformation/design-details",
                 "vpc/ip-addressing-and-nat-instances",
                 "iam/policy-evaluation",
+                "iam/design-details-3",
                 "cdk/bootstrap-resources-and-roles",
                 "reference-architectures/container-microservices",
                 "ec2-auto-scaling/launch-failure-troubleshooting",
@@ -586,6 +599,7 @@
                 "eventbridge/target-retries-and-dead-letter-queues",
                 "s3/event-notifications",
                 "lambda/invocation-and-retries",
+                "lambda/design-details-2",
                 "lambda/execution-roles-and-resource-policies",
                 "systems-manager/run-command-and-remote-scripts",
                 "sqs/dead-letter-queues-and-redrive",
@@ -594,6 +608,7 @@
                 "devops-agent/incident-investigations",
                 "reference-architectures/serverless-event-driven-application",
                 "lambda/queue-and-stream-event-sources",
+                "lambda/design-details-3",
                 "lambda/async-destinations-and-dead-letter-queues",
                 "lambda/basics",
                 "sqs/standard-and-fifo-queues",
@@ -627,6 +642,7 @@
                 "iam/external-id-and-mfa-conditions",
                 "iam/saml-and-oidc-federation",
                 "iam/policy-evaluation",
+                "iam/design-details-3",
                 "reference-architectures/secure-multi-account-access",
                 "s3/access-points-and-cors",
                 "s3/public-access-and-object-ownership",
@@ -649,6 +665,7 @@
                 "iam/access-analyzer",
                 "iam/more-essentials",
                 "iam/policy-evaluation",
+                "iam/design-details-3",
                 "cloudtrail/operations-troubleshooting",
                 "iam/operations-troubleshooting"
               ]
@@ -662,6 +679,7 @@
                 "organizations/service-control-policies",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "iam/cross-account-roles-and-resource-policies",
+                "iam/design-details-3",
                 "control-tower/landing-zone-and-shared-accounts",
                 "control-tower/account-factory-basics",
                 "reference-architectures/secure-multi-account-access",
@@ -709,6 +727,7 @@
               "text": "Implement and enforce a data classification scheme.",
               "sections": [
                 "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
                 "iam/rbac-and-abac",
                 "cloudwatch/log-encryption-and-data-protection"
               ]
@@ -725,6 +744,7 @@
                 "s3/encryption-and-bucket-keys",
                 "ebs/encryption-and-regional-copies",
                 "rds/encryption-authentication-and-maintenance",
+                "rds/design-details-4",
                 "rds/design-details-2",
                 "reference-architectures/backup-and-cross-region-restore",
                 "kms/imported-key-material",
@@ -800,9 +820,11 @@
                 "vpc/ip-addressing-and-nat-instances",
                 "vpc/route-tables-and-peering",
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "reference-architectures/three-tier-web-application",
                 "vpc/more-essentials",
                 "lambda/vpc-connectivity",
+                "lambda/design-details-3",
                 "rds/design-details",
                 "vpc/operations-troubleshooting"
               ]
@@ -825,6 +847,7 @@
               "sections": [
                 "route53/resolver-dns-firewall",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/design-details",
                 "waf/web-acl-logs",
                 "waf/managed-and-rate-based-rules",
                 "shield/standard-and-advanced-protection",
@@ -909,6 +932,7 @@
                 "vpc/ip-addressing-and-nat-instances",
                 "vpc/route-tables-and-peering",
                 "vpc/security-groups-and-network-acls",
+                "vpc/design-details-2",
                 "vpc/network-access-and-reachability-analyzers",
                 "vpc/flow-logs",
                 "transit-gateway/attachments-route-tables-and-sharing",
@@ -929,6 +953,7 @@
                 "athena/s3-log-queries-and-permissions",
                 "cloudfront/ttl-stale-content-and-invalidation",
                 "waf/web-acl-scope-and-rule-actions",
+                "waf/design-details",
                 "waf/web-acl-logs",
                 "cloudfront/logs-for-troubleshooting",
                 "redshift/operations-troubleshooting",

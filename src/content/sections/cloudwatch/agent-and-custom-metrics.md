@@ -18,10 +18,6 @@ facts:
     text: The agent setup consists of granting permissions, installing the package, configuring
       collection, and starting the agent.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html#Install-CloudWatch-Agent
-  - id: agent-ssm
-    text: Systems Manager can install and manage the CloudWatch agent; its configuration can be stored
-      in Parameter Store.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#Upload-CloudWatch-Agent-Configuration-To-Parameter-Store
   - id: agent-server-policy
     text: CloudWatchAgentServerPolicy grants metric and log publishing permissions and GetParameter
       access to AmazonCloudWatch-* parameters.
@@ -48,23 +44,8 @@ facts:
   - id: lambda-insights
     text: "CloudWatch Lambda Insights adds a Lambda extension layer that reports system metrics such as CPU, memory, disk and network, plus diagnostics such as cold starts."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights.html#Lambda-Insights
-  - id: ec2-host-metrics
-    text: "EC2 publishes CPUUtilization, NetworkPacketsOut and instance store disk read metrics to CloudWatch without a guest agent."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html
-  - id: disk-no-instance-store
-    text: "Without instance store volumes, EC2 instance store disk read metrics can be zero or unreported."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html
-  - id: memory-asg
-    text: "The CloudWatch agent can aggregate memory utilization by AutoScalingGroupName for an EC2 Auto Scaling policy."
-    source: https://aws.amazon.com/blogs/mt/create-amazon-ec2-auto-scaling-policy-memory-utilization-metric-linux/
-  - id: old-agent
-    text: "The deprecated CloudWatch Logs agent can send log files to CloudWatch Logs but does not support IMDSv2; use the unified CloudWatch agent for IMDSv2."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/QuickStartEC2Instance.html
   - id: agent-network-access
     text: The CloudWatch agent needs HTTPS access to the AWS endpoints for the data it publishes.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/prerequisites.html#CloudWatch-Agent-network-requirements
-  - id: agent-network-routes
-    text: The CloudWatch agent can reach service endpoints through an internet gateway, NAT gateway, interface VPC endpoint, or proxy.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/prerequisites.html#CloudWatch-Agent-network-requirements
   - id: agent-cpu-and-io
     text: "On Linux, the CloudWatch agent can report CPU measurements for each core and disk I/O measurements for selected devices."
@@ -85,10 +66,6 @@ facts:
     text: "An AMI can include the CloudWatch agent so instances launched from it already have the agent installed."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-application-telemetry.html#omni-send-application-telemetry-amazon-ec2-install-the-agent-and-enable-otlp
 cards:
-  - id: cloudwatch-137
-    q: A CloudWatch agent has publishing permissions but cannot reach its service endpoints. What else does it need?
-    a: HTTPS connectivity to the endpoints used for its data, through a suitable gateway, VPC endpoint, or proxy.
-    facts: [agent-network-access, agent-network-routes]
   - id: cloudwatch-005
     q: An EC2 application needs memory use, disk space use, and application log files in CloudWatch.
       What should operators install?
@@ -111,14 +88,6 @@ cards:
       - emf
       - emf-permissions
       - emf-cardinality
-  - id: cloudwatch-048
-    q: A team wants centrally managed CloudWatch agent configuration across many servers. Where can it
-      store the configuration?
-    a: Systems Manager Parameter Store. Use Systems Manager to install and manage the agent, with
-      permissions to read its configuration.
-    facts:
-      - agent-ssm
-      - agent-server-policy
   - id: cloudwatch-049
     q: A Lambda team needs request IDs for investigations but wants to avoid a separate CloudWatch
       metric for each request. How should it use embedded metric format?
@@ -135,18 +104,6 @@ cards:
     q: "A team needs memory and CPU usage plus cold-start data for its Lambda functions in CloudWatch. What should it enable?"
     a: "Lambda Insights, the CloudWatch extension delivered as a Lambda layer."
     facts: [lambda-insights]
-  - id: cloudwatch-133
-    q: "Which EC2 metrics reach CloudWatch without a guest agent, and what happens to instance store disk reads without instance store volumes?"
-    a: "CPU utilization, outgoing network packets and instance store disk read metrics are published by EC2. Disk reads can be zero or absent without instance store volumes."
-    facts: [ec2-host-metrics, disk-no-instance-store]
-  - id: cloudwatch-134
-    q: "How can an EC2 Auto Scaling group scale on aggregate memory utilization using CloudWatch?"
-    a: "Configure the CloudWatch agent to collect memory and aggregate by AutoScalingGroupName, then use that metric in a scaling policy."
-    facts: [memory-asg]
-  - id: cloudwatch-135
-    q: "An EC2 instance requires IMDSv2 and forwards log files to CloudWatch Logs. Which CloudWatch agent should it use?"
-    a: "Use the unified CloudWatch agent. The older CloudWatch Logs agent is deprecated and does not support IMDSv2."
-    facts: [old-agent]
   - id: cloudwatch-140
     q: "A Linux server needs per-core CPU measurements and device disk I/O in Amazon CloudWatch. Which collector can provide them?"
     a: "The CloudWatch agent. Configure CPU collection per core and disk I/O collection for the required devices."

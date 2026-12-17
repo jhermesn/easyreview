@@ -12,15 +12,6 @@ facts:
   - id: ide-end
     text: AWS discontinues support for the Amazon Q Developer IDE plugins on April 30, 2027.
     source: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html#what-is
-  - id: business
-    text: Amazon Q Business is a fully managed generative AI assistant that answers questions, summarizes, generates content and completes tasks based on enterprise data, with permissions-aware responses and citations.
-    source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html#what-is
-  - id: business-closed
-    text: Amazon Q Business stopped accepting new customers on July 31, 2026; AWS points to Amazon Quick Suite for similar capabilities, and existing customers can keep using it.
-    source: https://docs.aws.amazon.com/decision-guides/latest/generative-ai-on-aws-how-to-choose/guide.html#understand
-  - id: bedrock
-    text: Amazon Q Developer and Amazon Q Business are built on Amazon Bedrock and use its automated abuse detection.
-    source: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html#what-is
   - id: qdev-ide
     text: "In an IDE such as Visual Studio Code, JetBrains or Visual Studio, Amazon Q Developer chats about code, completes code inline, generates new code, scans code for security vulnerabilities and helps upgrade, debug and optimize it."
     source: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html#what-is
@@ -30,9 +21,6 @@ facts:
   - id: qdev-chat-apps
     text: "Amazon Q Developer in chat applications brings the assistant to Microsoft Teams and Slack channels, using the AmazonQDeveloperAccess managed policy and channel guardrails."
     source: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html#quick-start
-  - id: qdev-tiers
-    text: "Amazon Q Developer has a Free tier and a paid Amazon Q Developer Pro subscription."
-    source: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html#pricing
   - id: quick-features
     text: "AWS Quick is an AI-powered workplace service with Quick Sight for BI dashboards, Quick Flows and Quick Automate for AI-driven automations, Quick Index to ground answers in company documents, Quick Research for cited research reports, and apps built from natural language."
     source: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html#what-is
@@ -44,23 +32,6 @@ cards:
     q: A developer wants an AI assistant that answers questions about AWS architecture and their own AWS resources. Which AWS service fits?
     a: Amazon Q Developer; in the console its chat is now called the AWS assistant.
     facts: [developer, assistant]
-  - id: amazon-q-002
-    q: Employees want a generative AI assistant that answers HR and IT questions from company documents, respecting their permissions. Which AWS service was built for this?
-    a: Amazon Q Business. It closed to new customers on July 31, 2026, and AWS points to Amazon Quick Suite.
-    facts: [business, business-closed]
-  - id: amazon-q-003
-    q: Which AWS service are the Amazon Q assistants built on?
-    a: Amazon Bedrock.
-    facts: [bedrock]
-  - id: amazon-q-004
-    q: Is Amazon Q a service for training custom machine learning models?
-    a: No. Amazon Q is a set of ready-to-use generative AI assistants; custom model training is Amazon SageMaker AI.
-    trap: true
-    facts: [developer, business]
-  - id: amazon-q-005
-    q: "What pricing options are available for Amazon Q Developer?"
-    a: "Amazon Q Developer has a Free tier and a paid Amazon Q Developer Pro subscription."
-    facts: [qdev-tiers]
   - id: amazon-q-006
     q: "Which Amazon Q Developer capabilities help a developer inside the IDE?"
     a: "Code chat, inline code completion, new code generation, security vulnerability scans, and code upgrades, debugging and optimization."
@@ -72,7 +43,7 @@ cards:
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [amazon-q-005]
+    cards: []
 ---
 Amazon Q is AWS's family of generative AI assistants. Amazon Q Developer helps people build and run applications on AWS. Amazon Q Business answers employees' questions from company data. Both have changed recently, so exam questions may use older names.
 

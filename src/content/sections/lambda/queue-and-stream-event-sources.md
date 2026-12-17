@@ -54,12 +54,6 @@ facts:
   - id: kinesis-fanout
     text: An enhanced fan-out Kinesis consumer has a dedicated connection to each shard and pushes records to Lambda to reduce latency.
     source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#kinesis-polling-and-batching
-  - id: event-function-pricing
-    text: On-demand Lambda Event Function charges depend on request count and execution duration measured using configured memory.
-    source: https://aws.amazon.com/lambda/pricing/
-  - id: firehose-volume-pricing
-    text: Amazon Data Firehose charges for ingested data volume, with additional charges for certain optional features.
-    source: https://aws.amazon.com/firehose/pricing/
 diagrams:
   - id: lambda-sqs-batch-routing
     title: An SQS source queue owns failed-message redrive
@@ -194,10 +188,6 @@ cards:
     q: "A team wants AWS Lambda to process messages from an Amazon MQ broker without writing a poller. Is that supported?"
     a: "Yes. An event source mapping can poll Amazon MQ, as it does SQS, Kinesis, DynamoDB Streams, MSK and DocumentDB change streams."
     facts: [esm-sources]
-  - id: lambda-101
-    q: What usage should a team compare when estimating the cost of on-demand AWS Lambda Event Functions and Amazon Data Firehose for a streaming workload?
-    a: Compare Lambda requests, duration and configured memory with Firehose data volume and any optional feature usage.
-    facts: [event-function-pricing, firehose-volume-pricing]
 ---
 An event source mapping is a Lambda resource that reads a queue or stream and invokes a function with batches of records. Its retries belong to that source path. At-least-once processing means the same record can be processed again.
 
