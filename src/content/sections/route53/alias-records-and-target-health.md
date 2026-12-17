@@ -30,12 +30,6 @@ facts:
   - id: both-health
     text: If an alias has its own health check and Evaluate Target Health, both health conditions must pass.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-complex-configs.html#dns-failover-complex-configs-hc-alias
-  - id: accelerator-alias
-    text: A Route 53 alias can route an application hostname to a Global Accelerator.
-    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-global-accelerator.html#routing-to-global-accelerator
-  - id: accelerator-network
-    text: A standard Global Accelerator routes through fixed entry-point IP addresses to healthy regional endpoints using location, health and routing settings.
-    source: https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html
   - id: accelerator-tcp
     text: Global Accelerator terminates client TCP connections at an AWS edge location and establishes TCP connections to application endpoints.
     source: https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html#how-it-works-summary
@@ -60,12 +54,6 @@ cards:
       - alias-ttl
       - alias-price
     trap: true
-  - id: route53-040
-    q: A team needs a custom hostname and fixed network entry IPs for healthy application endpoints across Regions. What AWS combination fits?
-    a: A Route 53 alias to a standard Global Accelerator. The accelerator routes traffic through its fixed IP entry points to healthy regional endpoints.
-    facts:
-      - accelerator-alias
-      - accelerator-network
   - id: route53-069
     q: "Can a Route 53 alias record point at an EC2 instance public DNS name?"
     a: "No. EC2 instances are not alias targets; use an A record with the instance Elastic IP."
@@ -81,13 +69,10 @@ A Route 53 alias points a DNS name at a supported AWS resource or a same-type re
 3. Enable Evaluate Target Health when inherited target health fits the requirement. For an Application Load Balancer (ALB) or Network Load Balancer (NLB), it uses target groups, the collections of destinations behind the load balancer.
 4. If you also attach a separate check to the alias, both health conditions must pass.
 
-For fixed network entry addresses across Regions, a Route 53 alias can point to a standard Global Accelerator. The accelerator selects healthy regional endpoints using its routing settings. It terminates client TCP connections at AWS edge locations and opens connections to the endpoints. TCP is a protocol for reliable network connections.
-
 ### Exam cues
 
 - If the question says the root domain must point to an ALB, think an alias, because a CNAME cannot exist at the zone apex.
 - If the question says an ALB alias needs a health signal, think Evaluate Target Health, because it uses the load balancer target groups.
-- If the question says fixed entry IPs and healthy endpoints across Regions, think an alias to Global Accelerator, because the accelerator handles network routing behind those addresses.
 
 ### Remember
 

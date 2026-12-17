@@ -3,6 +3,18 @@ title: GraphQL APIs and real-time data
 level: associate
 order: 10
 facts:
+  - id: versioned-sync
+    text: AppSync conflict detection, conflict resolution, and sync operations require a versioned DynamoDB data source.
+    source: https://docs.aws.amazon.com/appsync/latest/devguide/versioned-data-sources.html
+  - id: datastore-sync
+    text: Amplify DataStore works offline and uses AppSync to synchronize shared data with the cloud when connected.
+    source: https://docs.aws.amazon.com/pdfs/whitepapers/latest/amplify-datastore-implementation/amplify-datastore-implementation.pdf#page=5
+  - id: cognito-sync-scope
+    text: Amazon Cognito Sync synchronizes user data across devices, while AppSync also supports real-time collaboration on shared data.
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync.html
+  - id: cognito-sync-closed
+    text: Amazon Cognito Sync is closed to new customers.
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync.html
   - id: schema
     text: A GraphQL schema defines the shape of the data available to clients.
     source: https://docs.aws.amazon.com/appsync/latest/devguide/data-source-components.html
@@ -61,6 +73,14 @@ facts:
     text: "An AppSync custom domain needs an ACM certificate covering the name in us-east-1 and a DNS record pointing to its CloudFront distribution."
     source: https://docs.aws.amazon.com/appsync/latest/devguide/custom-domain-name.html
 cards:
+  - id: appsync-011
+    q: How can AWS AppSync support a client that edits shared data offline and synchronizes later?
+    a: Use Amplify DataStore with AppSync and a versioned DynamoDB data source for sync and conflict handling.
+    facts: [versioned-sync, datastore-sync]
+  - id: appsync-012
+    q: Can a new customer adopt Amazon Cognito Sync for an application?
+    a: No. Cognito Sync is closed to new customers. Consider AWS AppSync.
+    facts: [cognito-sync-closed, cognito-sync-scope]
   - id: appsync-006
     q: What do a schema and a resolver do in an AWS AppSync GraphQL API?
     a: The schema defines the data shape. A resolver handles how a field is resolved.
@@ -107,6 +127,9 @@ An AWS AppSync GraphQL API gives clients a way to request selected data. A schem
 
 ### Exam cues
 
+- If the question says multiple users need shared real-time data, think AppSync, because it supports collaboration as well as synchronization across devices.
+- If the question says offline changes must synchronize and handle conflicts, think Amplify DataStore with AppSync and a versioned DynamoDB source, because sync and conflict handling require versioning.
+- If the question says a new customer needs shared data synchronization, think AppSync, because Amazon Cognito Sync is closed to new customers.
 - If the question says a mobile app needs only selected fields from a data source, think GraphQL with AWS AppSync, because clients specify the data they need.
 - If the question says a web app needs live updates after GraphQL mutations, think AppSync subscriptions, because mutations trigger them over managed WebSocket connections.
 - If the question says a GraphQL API needs to read and write DynamoDB items, think AppSync resolvers, because they can use GetItem and PutItem.

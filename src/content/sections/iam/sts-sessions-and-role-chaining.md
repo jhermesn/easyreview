@@ -48,6 +48,15 @@ facts:
     text: aws:MultiFactorAuthAge measures seconds since MFA authentication and is available only for temporary
       credentials created with MFA.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-multifactorauthage
+  - id: decode-authorization
+    text: "STS DecodeAuthorizationMessage decodes supported encoded authorization failure details when the caller has sts:DecodeAuthorizationMessage permission."
+    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_DecodeAuthorizationMessage.html
+  - id: federation-mfa
+    text: "STS GetFederationToken issues federated credentials but does not support MFA-protected API access."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html
+  - id: session-token-identity
+    text: "STS GetSessionToken issues temporary credentials for an IAM user or root user without assuming a role."
+    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html
 cards:
   - id: iam-014
     q: A pipeline uses role A credentials to assume role B and requests a four-hour STS session. What happens?
@@ -87,6 +96,18 @@ cards:
     a: Seconds since MFA authentication for temporary credentials created with MFA.
     facts:
       - mfa-age
+  - id: iam-184
+    q: "How can a caller inspect a supported encoded AWS authorization failure?"
+    a: "Call STS DecodeAuthorizationMessage with sts:DecodeAuthorizationMessage permission."
+    facts: [decode-authorization]
+  - id: iam-185
+    q: "Can STS GetFederationToken credentials satisfy MFA-protected API access?"
+    a: "No. GetFederationToken does not support MFA-protected API access."
+    facts: [federation-mfa]
+  - id: iam-186
+    q: "Which identity receives STS GetSessionToken credentials?"
+    a: "The calling IAM user or root user; the operation does not assume a role."
+    facts: [session-token-identity]
 ---
 
 AWS Security Token Service (STS) issues temporary credentials for a session. Role chaining is the use of an existing role session to assume another role. Each session acts with its selected role permissions.
@@ -101,6 +122,9 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 
 ### Exam cues
 
+- If the question says inspect an encoded authorization failure, think STS `DecodeAuthorizationMessage`, because callers with the required permission can decode supported messages.
+- If the question says federated credentials need MFA-protected API access, think a different credential flow, because `GetFederationToken` does not support MFA for that access.
+- If the question says an IAM or root user needs temporary credentials without a role, think `GetSessionToken`, because it issues credentials for the calling user.
 - If the question says a chained role requests four hours, think failed assumption, because a chained API session cannot exceed one hour.
 - If the question says a role has a twelve-hour maximum but no duration was requested, think one-hour session, because the default is separate from the ceiling.
 - If the question says an IAM user needs temporary credentials that prove MFA, think `GetSessionToken` with the MFA code, because it returns user credentials carrying MFA information.
@@ -108,7 +132,6 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 ### Remember
 
 - Existing role sessions are subject to updated permissions policies; their permissions are not frozen when credentials are issued.
-
 - `AssumeRole` defaults to 3,600 seconds; its minimum request is 900 seconds.
 - The role maximum setting can range from one to twelve hours.
 - A chained request above 3,600 seconds fails.

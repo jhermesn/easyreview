@@ -85,6 +85,12 @@ facts:
   - id: replication-filter
     text: "An S3 replication rule can cover all objects or filter them by a key prefix, tags, or both; combined prefix and tag filters must all match."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html#replication-config-optional-filter
+  - id: replication-metadata
+    text: "S3 Replication copies source object metadata to replicas."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-what-is-isnot-replicated.html#replication-what-is-replicated
+  - id: replication-tags-permission
+    text: "S3 Replication needs s3:GetObjectVersionTagging to read source tags; without it the object can replicate without its tags."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html#setting-repl-config-same-acctowner
 diagrams:
   - id: s3-cross-region-replication
     title: Cross-account replication for recovery
@@ -229,6 +235,10 @@ cards:
     q: "An Amazon S3 replication rule must copy only keys under reports/ tagged approved=yes. How should it select the objects?"
     a: "Combine the reports/ key-prefix filter and approved=yes tag filter. The object must match both."
     facts: [replication-filter]
+  - id: s3-322
+    q: "An S3 replica is present but its source tags are missing. Which replication role permission should be checked?"
+    a: "Check s3:GetObjectVersionTagging on the source object."
+    facts: [replication-tags-permission]
 ---
 S3 Replication creates copies in other buckets without making the application upload each copy. It is asynchronous: the original write can finish before its replica is available.
 
@@ -243,6 +253,7 @@ S3 Replication creates copies in other buckets without making the application up
 
 ### Exam cues
 
+- If the question says replicas lack source tags, think the replication role permissions, because S3 needs permission to read the source tags.
 - If the question says new S3 writes need copies in another Region, think CRR, because it copies matching versions asynchronously across Regions.
 - If the question says S3 replicas must survive version-specific deletes in the source, think replication, because these deletes are not propagated.
 - If the question says a replication time target and CloudWatch visibility are required, think S3 Replication Time Control, because it enables replication metrics and replicates within 15 minutes for 99.9 percent of uploaded objects.

@@ -51,6 +51,12 @@ facts:
   - id: no-disable-encryption
     text: "Encryption cannot be turned off on an existing encrypted RDS DB instance."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Limitations
+  - id: rds-transparent-decryption
+    text: "Amazon RDS transparently decrypts data when it is read from encrypted storage."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+  - id: sqlserver-tde
+    text: "SQL Server Transparent Data Encryption encrypts database files at rest and decrypts data when read."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-sqlserver-features.smk.html
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
@@ -107,6 +113,10 @@ cards:
     q: "Can encryption be disabled on an existing encrypted Amazon RDS DB instance?"
     a: "No. The encrypted instance cannot be changed to unencrypted."
     facts: [no-disable-encryption]
+  - id: rds-160
+    q: "What does SQL Server Transparent Data Encryption protect on Amazon RDS?"
+    a: "It encrypts database files at rest and decrypts data on read."
+    facts: [sqlserver-tde]
 ---
 RDS security includes encryption at rest and SSL/TLS encryption for connections. Maintenance behavior on Multi-AZ is another common exam topic.
 
@@ -126,10 +136,9 @@ For IAM database authentication, grant the application role `rds-db:connect` on 
 
 ### Exam cues
 
+- If the question says encrypt SQL Server database files, think Transparent Data Encryption, because SQL Server encrypts data at rest and decrypts it on read.
 - If the question says can encryption be disabled on an existing encrypted Amazon RDS DB instance, think no. The encrypted instance cannot be changed to unencrypted, because encryption cannot be turned off on an existing encrypted RDS DB instance.
-
 - If the question says can Amazon RDS directly restore an unencrypted snapshot to an encrypted DB instance, think no. Make an encrypted snapshot copy first, then restore it, because rDS cannot restore an unencrypted backup or snapshot directly to an encrypted DB instance.
-
 - If the question says authorize an application role to connect as an RDS database user through IAM authentication, think `rds-db:connect` on that database-user ARN, because the grant identifies both the DB instance and the user.
 - If the question says encrypt an existing unencrypted RDS database, think encrypted snapshot copy and restore.
 - If the question says share an encrypted snapshot across accounts, think a customer managed key.

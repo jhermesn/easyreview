@@ -30,6 +30,24 @@ facts:
   - id: managed-login
     text: "Amazon Cognito user pools provide managed login pages whose logos, backgrounds and styles can be customized for an application."
     source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html
+  - id: sync-data
+    text: "Amazon Cognito Sync synchronizes identity-associated application data across devices."
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync.html
+  - id: sync-closed
+    text: "Amazon Cognito Sync is closed to new customers; AWS identifies AWS AppSync and DynamoDB as alternatives."
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync.html
+  - id: sync-push
+    text: "Cognito Sync push synchronization notifies subscribed devices when a dataset changes."
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/push-sync.html
+  - id: identity-id
+    text: "An identity pool provides an identity ID that the credentials provider uses to obtain temporary AWS credentials."
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/getting-credentials.html
+  - id: adaptive-risk
+    text: "Cognito adaptive authentication can require MFA for a selected sign-in risk level when the user pool has an available factor."
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html
+  - id: workforce-identity-center
+    text: "IAM Identity Center provides workforce access to AWS accounts and applications."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
 cards:
   - id: cognito-001
     q: Which Amazon Cognito feature supports app user sign-up and sign-in with social and SAML 2.0 identity providers?
@@ -72,6 +90,26 @@ cards:
     q: "A team wants Amazon Cognito to supply its application's sign-in pages with the team's branding. Which user pool feature fits?"
     a: "Managed login. Customize the pages' logos, backgrounds and styles."
     facts: [managed-login]
+  - id: cognito-022
+    q: "What should a new application use to synchronize data across devices when considering Amazon Cognito Sync?"
+    a: "Consider AWS AppSync or DynamoDB. Cognito Sync is closed to new customers."
+    facts: [sync-data, sync-closed]
+  - id: cognito-026
+    q: "Is an Amazon Cognito identity ID an AWS credential?"
+    a: "No. The credentials provider uses the identity ID to obtain temporary AWS credentials."
+    facts: [identity-id]
+  - id: cognito-029
+    q: "How can an existing Amazon Cognito Sync application notify other devices about a changed dataset?"
+    a: "Enable push synchronization so subscribed devices receive update notifications."
+    facts: [sync-push]
+  - id: cognito-030
+    q: "How can an Amazon Cognito user pool challenge a risky sign-in with another factor?"
+    a: "Configure adaptive authentication to require MFA for the risk level and make an MFA factor available."
+    facts: [adaptive-risk]
+  - id: cognito-031
+    q: "Which AWS service centrally manages workforce access to AWS accounts and applications?"
+    a: "IAM Identity Center."
+    facts: [workforce-identity-center]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -85,8 +123,15 @@ Amazon Cognito handles identity for the users of your web and mobile apps: sign-
 2. The app or API verifies the user pool's JSON web tokens (JWTs). Managed login supplies sign-in pages that can use the application's branding. User pools can verify email addresses or phone numbers and add multi-factor authentication (MFA) for local users.
 3. An **identity pool** supplies temporary AWS credentials, so the app can reach AWS resources directly. Configure trusted providers such as a user pool, a social provider, or a SAML or OIDC provider; a user pool is not required.
 
+An identity ID identifies an identity pool user. The credentials provider uses it to obtain temporary credentials.
+
+For existing customers, Cognito Sync can synchronize identity-associated data and notify subscribed devices when a dataset changes. It is closed to new customers; AWS lists AppSync and DynamoDB as alternatives.
+
 ### Exam cues
 
+- If the question says employees need access to AWS accounts and applications, think IAM Identity Center, because it manages workforce access.
+- If the question says an existing identity needs data synchronized across devices, think Cognito Sync, because it stores identity-associated datasets and can notify subscribed devices.
+- If the question says challenge risky sign-ins, think adaptive authentication with an available MFA factor, because risk responses can require MFA.
 - If the question says add a second factor for local application users, think user pool MFA, because it can be optional or required.
 - If the question says an app already has a SAML provider but needs AWS credentials, think an identity pool, because it can accept external identities directly.
 - If the question says branded sign-in pages without building them, think managed login, because Cognito supplies customizable pages.

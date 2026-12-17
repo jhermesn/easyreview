@@ -43,6 +43,24 @@ facts:
   - id: lifecycle-maximum
     text: "EFS IA and Archive transition policies can use an interval of up to 365 days since files were last accessed in Standard storage."
     source: https://docs.aws.amazon.com/efs/latest/APIReference/API_LifecyclePolicy.html#API_LifecyclePolicy_Contents
+  - id: ia-infrequent
+    text: "EFS Infrequent Access is a cost-optimized storage class for rarely accessed data."
+    source: https://docs.aws.amazon.com/efs/latest/ug/features.html#storage-classes
+  - id: ia-direct-access
+    text: "Files in EFS Infrequent Access remain accessible through normal file operations without a separate restore."
+    source: https://aws.amazon.com/blogs/aws/new-infrequent-access-storage-class-for-amazon-elastic-file-system-efs/
+  - id: ia-lower-cost
+    text: "EFS Infrequent Access has lower storage costs than EFS Standard for infrequently accessed data."
+    source: https://aws.amazon.com/efs/faq/
+  - id: ia-read-charge
+    text: "EFS charges for data access when files in Infrequent Access are read."
+    source: https://docs.aws.amazon.com/efs/latest/ug/features.html#billing
+  - id: ia-latency
+    text: "EFS Infrequent Access has first-byte read latency measured in tens of milliseconds."
+    source: https://docs.aws.amazon.com/efs/latest/ug/features.html#sc-compare
+  - id: standard-latency
+    text: "EFS Standard is intended for active data and has sub-millisecond first-byte read latency."
+    source: https://docs.aws.amazon.com/efs/latest/ug/features.html#sc-compare
 cards:
   - id: efs-025
     q: "Many Linux EC2 instances must read and write the same files at the same time. Which AWS storage service fits?"
@@ -77,6 +95,14 @@ cards:
     q: "What happens to a Regional Amazon EFS file system if one Availability Zone becomes unavailable?"
     a: "It remains available because Regional EFS stores data redundantly across multiple Availability Zones in the Region."
     facts: [regional-placement]
+  - id: efs-034
+    q: "Which EFS storage class fits infrequently accessed files, and what cost applies to reading them?"
+    a: "EFS Infrequent Access. Files remain accessible through normal file operations, and reads incur data access charges."
+    facts: [ia-infrequent, ia-lower-cost, ia-direct-access, ia-read-charge]
+  - id: efs-035
+    q: "Which EFS storage class offers lower first-byte read latency for active data?"
+    a: "EFS Standard. Its first-byte read latency is below one millisecond; Infrequent Access is measured in tens of milliseconds."
+    facts: [standard-latency, ia-latency]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -95,6 +121,8 @@ Amazon Elastic File System (Amazon EFS) is a shared file system that grows and s
 
 ### Exam cues
 
+- If the question says store rarely accessed EFS files at lower cost, think Infrequent Access, because files remain available through normal file operations and reads incur data access charges.
+- If the question says active EFS data needs lower first-byte latency, think Standard, because its first-byte read latency is lower than Infrequent Access.
 - If the question says move inactive EFS files to IA or Archive, think lifecycle policies, because the transition uses time since last access in Standard.
 - If the question says on-premises Linux servers need shared EFS files, think Direct Connect or Site-to-Site VPN, because either can connect the servers to the VPC.
 - If the question says shared file storage for many Linux instances, think EFS.

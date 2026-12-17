@@ -12,12 +12,6 @@ facts:
   - id: sam-template
     text: Publishers define applications with an AWS SAM template and can publish using the console, SAM CLI or an AWS SDK.
     source: https://docs.aws.amazon.com/serverlessrepo/latest/devguide/serverlessrepo-publishing-applications.html#serverlessrepo-publishing-applications
-  - id: sharing
-    text: Applications are private by default and can be shared with specific accounts, an AWS organization or everyone.
-    source: https://docs.aws.amazon.com/serverlessrepo/latest/devguide/serverlessrepo-how-to-publish.html#share-application
-  - id: regions
-    text: Private and privately shared applications are available only in their creation Region; public applications are available in all AWS Regions.
-    source: https://docs.aws.amazon.com/serverlessrepo/latest/devguide/serverlessrepo-publishing-applications.html#serverlessrepo-publishing-applications
   - id: public-copy
     text: When a public application is deployed in another Region, the repository copies deployment artifacts to an S3 bucket in that Region and updates template references.
     source: https://docs.aws.amazon.com/serverlessrepo/latest/devguide/serverlessrepo-publishing-applications.html#serverlessrepo-publishing-applications
@@ -62,45 +56,20 @@ cards:
     q: Where can a team find, publish and deploy reusable serverless applications?
     a: AWS Serverless Application Repository. Publishers define applications using AWS SAM templates.
     facts: [purpose, sam-template]
-  - id: serverless-application-repository-002
-    q: A team publishes an application to AWS Serverless Application Repository but has not configured sharing. Who can deploy it?
-    a: The publishing account. Applications are private by default.
-    facts: [sharing]
-  - id: serverless-application-repository-003
-    q: A company wants to share an AWS Serverless Application Repository application only with its organization. What should the publisher configure?
-    a: Privately share the application with the AWS organization.
-    facts: [sharing]
-  - id: serverless-application-repository-004
-    q: Can a privately shared AWS Serverless Application Repository application be deployed in a different Region from its creation Region?
-    a: No. Private and privately shared applications are available only in their creation Region.
-    facts: [regions]
-    trap: true
 ---
 AWS Serverless Application Repository helps teams find, publish and deploy serverless applications, which use services that run code without managing servers. A publisher provides an AWS Serverless Application Model (SAM) template, a file defining the application's AWS resources, so others can reuse the application.
 
 ### How it works
 
 1. Define the application in a SAM template and publish it with the console, SAM CLI or an AWS SDK.
-2. Choose who can deploy it. New applications start private. A publisher can share with specific accounts, an AWS organization or everyone.
-3. Check Region availability. Private and privately shared applications are available in their creation Region; public applications are available in all AWS Regions.
-
-| Sharing setting | Who can deploy | Region availability |
-| --- | --- | --- |
-| Private | Publishing account | Creation Region |
-| Privately shared | Specified accounts or organization | Creation Region |
-| Public | Everyone | All AWS Regions |
-
-When a public application is deployed in another Region, the repository copies its deployment artifacts, such as code, to an S3 bucket there and updates the template references.
+2. When a public application is deployed in another Region, the repository copies its deployment artifacts, such as code, to an S3 bucket there and updates the template references.
 
 ### Exam cues
 
 - If the question says find and deploy a reusable serverless application, think AWS Serverless Application Repository, because it lets developers find, deploy and publish applications.
-- If the question says reuse a serverless application across accounts in one organization, think private sharing, because the publisher can grant the organization access.
-- If the question says deploy a privately shared application in another Region, think creation Region, because privately shared applications are only available there.
 
 ### Remember
 
-- Applications are private by default.
-- Private application policies grant or deny access at the account level, not to individual users in an account.
+- For privately shared applications, application policies grant or deny access to AWS accounts, not to individual users in an account.
 
-> **Trap:** Sharing an application privately does not make it available in another Region.
+> **Trap:** Deploying a public application in another Region does not read the publisher's artifacts in place. The repository copies them to an S3 bucket in the deploying Region and rewrites the template references.

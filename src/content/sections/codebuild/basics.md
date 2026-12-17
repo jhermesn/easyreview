@@ -6,11 +6,21 @@ facts:
   - id: build
     text: "AWS CodeBuild is a fully managed build service that compiles source code, runs unit tests and produces deployable artifacts, with no build servers to manage."
     source: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html#welcome
+  - id: auto-scale
+    text: "CodeBuild automatically scales to meet build demand."
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+  - id: parallel-builds
+    text: "CodeBuild runs builds concurrently when possible, subject to concurrency limits."
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/builds-working.html
 cards:
   - id: codebuild-062
     q: "A team wants to compile code and run unit tests on each commit without managing build servers. Which service fits?"
     a: "AWS CodeBuild."
     facts: [build]
+  - id: codebuild-069
+    q: "Can AWS CodeBuild run multiple builds at the same time?"
+    a: "Yes. Builds run concurrently when possible, subject to concurrency limits."
+    facts: [parallel-builds]
 ---
 AWS CodeBuild compiles and tests code on demand.
 
@@ -22,6 +32,7 @@ AWS CodeBuild compiles and tests code on demand.
 
 ### Exam cues
 
+- If the question says several CodeBuild jobs should run at once, think concurrent builds, because CodeBuild scales automatically and runs builds in parallel within its limits.
 - If the question says compile and test code without build servers, think CodeBuild.
 
 ### Remember

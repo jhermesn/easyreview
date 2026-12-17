@@ -45,6 +45,9 @@ facts:
   - id: function-url-auth-modes
     text: "Choosing NONE authentication for a Lambda function URL allows anonymous callers only after the function resource policy grants public invocation."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html#urls-auth-none
+  - id: insights-policy-scope
+    text: "CloudWatchLambdaInsightsExecutionRolePolicy grants stream creation and log writes for the Lambda Insights log group, while log group creation uses all resources."
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchLambdaInsightsExecutionRolePolicy.html
 diagrams:
   - id: lambda-permission-directions
     title: Invocation permission and execution permission have different owners
@@ -128,6 +131,10 @@ cards:
     q: "An AWS Lambda function URL uses NONE authentication, but unauthenticated requests receive HTTP 403. What access control should the team inspect?"
     a: "The function resource-based policy. NONE skips authentication, but public access still needs permission for both required invocation actions."
     facts: [function-url-auth-modes, function-url-required-actions]
+  - id: lambda-143
+    q: "What log resources can CloudWatchLambdaInsightsExecutionRolePolicy write to?"
+    a: "Stream creation and log writes target the Lambda Insights log group. Log group creation is allowed on all resources."
+    facts: [insights-policy-scope]
 revised:
   - date: 2026-12-10
     note: Added function URL authorization requirements, exact logging permissions, and execution-environment log stream reuse.
@@ -146,7 +153,7 @@ A Lambda execution role is an AWS Identity and Access Management (IAM) role that
 
 
 ### Exam cues
-
+- If the question says inspect Lambda Insights logging permissions, think the managed policy resource scopes, because stream writes are limited to its log group.
 - If the question says a Lambda URL with `NONE` returns HTTP 403, think resource-policy permissions, because skipping authentication does not grant public access.
 - If the question says a new Lambda URL allows only `lambda:InvokeFunctionUrl`, think the additional `lambda:InvokeFunction` grant, because URLs created from October 2025 require both actions.
 - If the question says a Lambda function cannot create a log stream, think `logs:CreateLogStream` on its execution role, because that permission allows stream creation.

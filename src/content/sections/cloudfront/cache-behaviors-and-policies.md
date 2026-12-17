@@ -110,6 +110,9 @@ facts:
   - id: query-cache-variants
     text: "Caching on only query parameters that change the origin response can reduce duplicate variants and improve the CloudFront cache hit ratio."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.html
+  - id: cache-api-origin
+    text: "CloudFront can cache responses from an API Gateway origin when a cache policy permits caching."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/template-preconfigured-origin-settings.html#api-gateway-origin-preconfiguration
 cards:
   - id: cloudfront-001
     q: What decides which CloudFront origin and settings handle a request?
@@ -200,6 +203,10 @@ cards:
     q: "How can CloudFront improve cache hits when only one query parameter changes the origin response?"
     a: "Include only the response-changing parameter in the cache key."
     facts: [query-cache-variants]
+  - id: cloudfront-097
+    q: "How can Amazon CloudFront reduce repeat requests to an Amazon API Gateway origin?"
+    a: "Use a cache behavior with a cache policy that permits caching of API responses."
+    facts: [cache-api-origin]
 ---
 CloudFront delivers web content through edge locations, which are servers that keep copies near viewers, the clients requesting content. An origin holds the original content. A distribution is the configuration that connects those origins to viewers; its cache behaviors are ordered rules for different URL paths.
 
@@ -222,10 +229,10 @@ CloudFront maps viewer IP addresses to countries for its distribution-wide geogr
 
 ### Exam cues
 
+- If the question says repeated API Gateway responses should be served near viewers, think a CloudFront cache policy, because it can cache origin responses.
 - If the question says forward selected cookies without varying the cache key, think an origin request policy, because it can forward cookies separately.
 - If the question says cache by device type with fewer variants, think CloudFront device headers, because User-Agent has many values.
 - If the question says query parameters create identical cached copies, think cache only by parameters that change the response, because fewer variants can improve cache hits.
-
 - If the question says choose an origin from a request header, think Lambda@Edge, because cache behaviors match paths.
 - If the question says a tracing header must reach the origin without creating extra cached copies, think origin request policy, because forwarding and cache identity are separate.
 - If the question says forward `Authorization` to an origin that enforces access control, think including `Authorization` in the cache key or disabling caching, because forwarding it only in an origin request policy lets cached responses leak to unauthorized viewers.

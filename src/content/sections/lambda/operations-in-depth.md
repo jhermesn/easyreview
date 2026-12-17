@@ -42,9 +42,6 @@ facts:
   - id: sqs-throw
     text: Throwing an exception from a Lambda SQS handler makes the entire batch fail even when partial responses are enabled.
     source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-batchfailurereporting
-  - id: parallel-factor
-    text: ParallelizationFactor can increase concurrent batches per Kinesis shard from the default 1 to 10, while preserving partition-key ordering.
-    source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#with-kinesis
   - id: sqs-partial-scaling
     text: With ReportBatchItemFailures enabled, Lambda does not back off SQS polling when the function returns a response, even one listing failed messages; an exception or timeout still triggers the backoff.
     source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-batchfailurereporting
@@ -96,11 +93,6 @@ cards:
     facts:
       - sqs-throw
       - sqs-partial
-  - id: lambda-039
-    q: A Lambda Kinesis consumer needs more parallel work per shard while retaining partition-key order. What setting applies?
-    a: ParallelizationFactor, from 1 by default through 10 concurrent batches per shard.
-    facts:
-      - parallel-factor
   - id: lambda-053
     q: An SQS queue feeds Lambda and some messages routinely fail. How can the team avoid retrying successful messages without reducing polling on failures?
     a: Enable `ReportBatchItemFailures` and return failed message IDs. Lambda does not back off polling when the function returns the failed IDs in a response. An exception or timeout still causes backoff.

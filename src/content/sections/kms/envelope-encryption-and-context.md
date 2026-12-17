@@ -6,6 +6,12 @@ revised:
   - date: 2026-12-10
     note: The AWS Encryption SDK generates a new data key for each encryption operation unless data key caching is enabled.
 facts:
+  - id: key-types
+    text: AWS KMS provides symmetric encryption keys and asymmetric keys for supported cryptographic operations.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html
+  - id: random-bytes
+    text: The KMS GenerateRandom operation returns a cryptographically secure random byte string.
+    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_GenerateRandom.html
   - id: data-key
     text: A data key is a symmetric key used outside KMS to encrypt application data.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.html
@@ -162,6 +168,14 @@ diagrams:
       - The application sends the encrypted data key and original encryption context to KMS Decrypt.
       - KMS returns the plaintext data key for local decryption; the application erases it after use.
 cards:
+  - id: kms-094
+    q: Which key types does AWS KMS provide for supported cryptographic operations?
+    a: Symmetric encryption KMS keys and asymmetric KMS keys.
+    facts: [key-types]
+  - id: kms-091
+    q: What does the AWS KMS GenerateRandom operation return?
+    a: A cryptographically secure string of random bytes.
+    facts: [random-bytes]
   - id: kms-005
     q: An application must encrypt a large file that exceeds AWS KMS Encrypt capacity. What design fits?
     a: "Use envelope encryption: call `GenerateDataKey`, encrypt locally with its plaintext data key, erase that
@@ -227,6 +241,8 @@ Applicable symmetric cryptographic operations share a request quota across keys 
 
 ### Exam cues
 
+- If the question says choose a KMS key type, think symmetric or asymmetric, because KMS supports both for suitable operations.
+- If the question says obtain random bytes from KMS, think GenerateRandom, because it returns a cryptographically secure byte string.
 - If the question says encrypt a large file, think envelope encryption, because symmetric KMS `Encrypt` accepts only 4096 plaintext bytes.
 - If the question says decrypt is authorized but fails after context changes, think an exact context mismatch, because context is authenticated with the ciphertext.
 - If the question says partners lack AWS credentials but need to encrypt, think an asymmetric public key, because they can encrypt outside AWS while the private key stays in KMS.

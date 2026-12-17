@@ -44,6 +44,9 @@ facts:
   - id: billing-console-gate
     text: "For Billing console pages governed by Activate IAM Access, the root user enables that account setting when needed and the caller must have suitable IAM permissions; accounts created as AWS Organizations members have the setting enabled by default."
     source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html#ControllingAccessWebsite-Activate
+  - id: server-certs
+    text: "ACM is the preferred place for SSL/TLS server certificates; IAM can also store server certificates, and must be used in Regions that ACM does not support."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html#id_credentials_server-certs
 cards:
   - id: iam-131
     q: "Which IAM feature can generate a policy template from a user or role CloudTrail activity?"
@@ -95,6 +98,14 @@ cards:
     q: "An IAM role has billing permissions but cannot open Billing console pages governed by Activate IAM Access. What account setting should the administrator check?"
     a: "Activate IAM Access. The root user enables the setting when needed; the role also needs appropriate IAM permissions. Organizations-created member accounts enable the setting by default."
     facts: [billing-console-gate]
+  - id: iam-107
+    q: "Where should a team store a server certificate in an AWS Region that ACM does not support?"
+    a: "Use IAM to store the server certificate in that Region. ACM is preferred where supported."
+    facts: [server-certs]
+revised:
+  - date: 2026-11-23
+    note: Two cards now cover the account alias and server certificate storage.
+    cards: [iam-107]
 ---
 IAM offers different policy types and tools to manage and review permissions. User groups help administrators organize users as their jobs change.
 
@@ -128,5 +139,6 @@ IAM offers different policy types and tools to manage and review permissions. Us
 - There is no default group containing all users.
 - The policy simulator can test identity-based policies, permissions boundaries, service control policies and resource-based policies.
 - Billing console pages behind Activate IAM Access need the account setting plus IAM permissions.
+- IAM stores server certificates in Regions where ACM is not available; ACM is preferred elsewhere.
 
 > **Trap:** An AWS managed policy cannot be edited by customers. For an editable policy shared by multiple identities, use a customer managed policy.

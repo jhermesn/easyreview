@@ -205,6 +205,7 @@
                 "lambda/design-details",
                 "lambda/operations-in-depth-2",
                 "api-gateway/integrations-and-monitoring",
+                "api-gateway/design-details",
                 "cloudfront/cache-behaviors-and-policies",
                 "elastic-load-balancing/error-metrics-and-access-logs",
                 "elastic-load-balancing/design-details-2",
@@ -429,6 +430,7 @@
                 "iot-core/device-connectivity",
                 "shield/response-team-and-proactive-engagement",
                 "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/design-details-2",
                 "reference-architectures/edge-protection"
               ]
             },
@@ -443,6 +445,7 @@
                 "waf/operations-in-depth-2",
                 "cloudfront/cache-behaviors-and-policies",
                 "cloudfront/functions-and-lambda-at-edge",
+                "cloudfront/design-details-2",
                 "reference-architectures/edge-protection"
               ]
             },
@@ -485,6 +488,7 @@
               "text": "Apply instance profiles, service roles, and execution roles appropriately to authorize compute workloads.",
               "sections": [
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-4",
                 "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/passrole-and-service-linked-roles",
@@ -625,6 +629,7 @@
               "text": "Design network segmentation based on security requirements (for example, north/south and east/west traffic protections, isolated subnets).",
               "sections": [
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "vpc/security-groups-and-network-acls",
                 "vpc/design-details-2",
                 "vpc/operations-in-depth-4",
@@ -670,6 +675,7 @@
                 "iam-identity-center/basics",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "cognito/user-pools-and-identity-pools",
+                "cognito/design-details",
                 "iam/credentials-and-mfa",
                 "iam/design-details",
                 "iam/saml-and-oidc-federation",
@@ -705,6 +711,7 @@
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
                 "directory-service/managed-ad-ad-connector-and-simple-ad",
                 "cognito/user-pools-and-identity-pools",
+                "cognito/design-details",
                 "sdks/credential-providers-pagination-and-retries"
               ]
             }
@@ -724,6 +731,7 @@
                 "iam/cross-account-roles-and-resource-policies",
                 "iam/external-id-and-mfa-conditions",
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-4",
                 "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/resource-policy-principal-edge-cases",
@@ -736,6 +744,7 @@
                 "s3/operations-in-depth-2",
                 "efs/operations-in-depth",
                 "api-gateway/authentication-and-api-keys",
+                "api-gateway/design-details",
                 "lambda/invocation-and-retries",
                 "lambda/design-details-2",
                 "lambda/design-details",
@@ -758,6 +767,7 @@
               "sections": [
                 "iam/permissions-boundaries-and-session-policies",
                 "iam/policy-evaluation",
+                "iam/design-details-4",
                 "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/users-groups-and-policies",
@@ -775,6 +785,7 @@
               "text": "Analyze authorization failures to determine causes or effects (for example, IAM Policy Simulator, IAM Access Analyzer).",
               "sections": [
                 "iam/policy-evaluation",
+                "iam/design-details-4",
                 "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/more-essentials",
@@ -829,6 +840,7 @@
                 "privatelink/basics",
                 "privatelink/interface-endpoints-and-private-access",
                 "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/design-details-4",
                 "client-vpn/basics",
                 "verified-access/zero-trust-app-access",
                 "dynamodb/encryption-and-private-access"
@@ -857,6 +869,7 @@
                 "kms/more-essentials",
                 "kms/envelope-encryption-and-context",
                 "kms/key-policies-and-grants",
+                "kms/design-details-2",
                 "kms/design-details",
                 "kms/operations-in-depth-3",
                 "kms/custom-key-stores",
@@ -868,6 +881,7 @@
                 "s3/operations-in-depth-4",
                 "s3/design-details-3",
                 "ebs/encryption-and-regional-copies",
+                "ebs/design-details-3",
                 "ebs/operations-in-depth-2",
                 "rds/encryption-authentication-and-maintenance",
                 "rds/design-details-4",
@@ -932,6 +946,7 @@
                 "dynamodb/global-tables",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details-5",
+                "rds/design-details-6",
                 "backup/operations-in-depth",
                 "reference-architectures/backup-and-cross-region-restore"
               ]
@@ -995,6 +1010,7 @@
               "text": "Create and manage encryption keys and certificates across a single AWS Region or multiple Regions (for example, AWS KMS customer managed AWS KMS keys, AWS Private Certificate Authority).",
               "sections": [
                 "kms/key-policies-and-grants",
+                "kms/design-details-2",
                 "kms/operations-in-depth-2",
                 "kms/multi-region-keys",
                 "kms/key-rotation",
@@ -1073,6 +1089,7 @@
               "text": "Manage AWS account root user credentials (for example, by centralizing root access for member accounts, managing MFA, designing break-glass procedures).",
               "sections": [
                 "iam/root-user",
+                "iam/more-essentials-3",
                 "iam/credentials-and-mfa",
                 "iam/design-details"
               ]

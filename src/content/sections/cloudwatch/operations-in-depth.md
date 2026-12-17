@@ -3,18 +3,6 @@ title: CloudWatch operational controls
 level: professional
 order: 190
 facts:
-  - id: agent-server-policy
-    text: CloudWatchAgentServerPolicy grants metric and log publishing permissions and GetParameter
-      access to AmazonCloudWatch-* parameters.
-    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchAgentServerPolicy.html#CloudWatchAgentServerPolicy-json
-  - id: agent-admin-policy
-    text: CloudWatchAgentAdminPolicy also grants PutParameter access to AmazonCloudWatch-* parameters
-      for configuration management.
-    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchAgentAdminPolicy.html#CloudWatchAgentAdminPolicy-json
-  - id: agent-credentials
-    text: The agent supports EC2 instance profile credentials and shared AWS credential profiles,
-      including for on-premises installations.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Credentials-Preference.html#CloudWatch-Agent-Credentials-Preference
   - id: agent-logs-store
     text: "Logs collected by the CloudWatch agent are stored in CloudWatch Logs, like logs from the older CloudWatch Logs agent."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html#Install-CloudWatch-Agent
@@ -99,16 +87,6 @@ facts:
     text: "PutMetricData accepts data point timestamps from as far back as two weeks and as far ahead as two hours."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricData.html#API_PutMetricData
 cards:
-  - id: cloudwatch-035
-    q: How do CloudWatchAgentServerPolicy and CloudWatchAgentAdminPolicy differ for agent configuration
-      in Parameter Store?
-    a: ServerPolicy can read AmazonCloudWatch-* parameters and publish telemetry. AdminPolicy also
-      writes those parameters. EC2 can use instance profile credentials; on-premises agents can use
-      a shared credential profile.
-    facts:
-      - agent-server-policy
-      - agent-admin-policy
-      - agent-credentials
   - id: cloudwatch-112
     q: "An application on EC2 writes log files that must end up in Amazon Data Firehose. Can the CloudWatch agent deliver them straight to Firehose?"
     a: "No. The agent stores the logs it collects in CloudWatch Logs. Deliver them onward with a subscription filter on the log group."

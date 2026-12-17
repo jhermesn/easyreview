@@ -15,9 +15,6 @@ facts:
   - id: public-private
     text: A public subnet routes directly to an internet gateway. A private subnet does not, so resources in it require a NAT device for internet access.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html#configure-subnets
-  - id: vpn-only
-    text: A VPN-only subnet has a route to a Site-to-Site VPN connection through a virtual private gateway and no route to an internet gateway.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html#configure-subnets
   - id: private-recommended
     text: AWS recommends private subnets to protect AWS resources.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html#configure-subnets
@@ -30,12 +27,6 @@ facts:
   - id: endpoints
     text: A VPC endpoint connects a VPC to AWS services privately, without an internet gateway or NAT device.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html#amazon-vpc-features
-  - id: peering-tgw
-    text: A VPC peering connection routes traffic between two VPCs, and a transit gateway acts as a central hub routing traffic between VPCs, VPN connections and AWS Direct Connect connections.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html#amazon-vpc-features
-  - id: nat-gateway-managed
-    text: A NAT gateway is managed by AWS with no maintenance; a NAT instance is an EC2 instance the customer manages, including patching.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html
   - id: vpc-region
     text: A VPC belongs to one Region and can have subnets in each of its Availability Zones; each subnet stays in one Availability Zone.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html
@@ -101,23 +92,11 @@ cards:
     q: Which VPC component directs traffic from a subnet to a gateway or another network?
     a: A route table.
     facts: [route-tables]
-  - id: vpc-033
-    q: "Who maintains and patches an Amazon VPC NAT instance?"
-    a: "The customer maintains and patches the EC2 instance. AWS manages NAT gateways."
-    facts: [nat-gateway-managed]
   - id: vpc-035
     q: Can one Amazon VPC span several AWS Regions or several Availability Zones?
     a: Only several Availability Zones. A VPC is in one Region and can have subnets in each of its AZs; each subnet is in one AZ.
     trap: true
     facts: [vpc-region]
-  - id: vpc-049
-    q: "A company wants a central hub to route traffic between multiple Amazon VPCs, VPN connections, and AWS Direct Connect. Which component should it use?"
-    a: "A transit gateway. It acts as a central hub that routes traffic across VPCs, VPN connections, and Direct Connect."
-    facts: [peering-tgw]
-  - id: vpc-050
-    q: "What route distinguishes a VPN-only Amazon VPC subnet?"
-    a: "It routes to a Site-to-Site VPN connection through a virtual private gateway and has no route to an internet gateway."
-    facts: [vpn-only]
   - id: vpc-005
     q: How does a VPC gateway endpoint provide private S3 or DynamoDB access?
     a: It adds an AWS-managed service prefix-list route to associated route tables. No internet gateway
@@ -135,10 +114,6 @@ cards:
     q: "How can two Amazon VPCs communicate over private IP addresses without a VPN connection?"
     a: "Use a VPC peering connection."
     facts: [peer-private-path]
-  - id: vpc-156
-    q: "Does an Amazon VPC internet gateway require separate deployments per Availability Zone to achieve high availability?"
-    a: "No. The internet gateway is horizontally scaled, redundant, and highly available across the VPC."
-    facts: [igw]
   - id: vpc-167
     q: Does creating an Amazon VPC mean every component used in it is free?
     a: No. The VPC itself has no additional charge, but components such as NAT gateways can incur charges.
@@ -147,18 +122,18 @@ cards:
 revised:
   - date: 2026-11-23
     note: The NAT card now tests maintenance responsibility.
-    cards: [vpc-033]
+    cards: []
   - date: 2026-11-23
     note: The internet gateway card now tests the attachment limit.
-    cards: [vpc-049]
+    cards: []
   - date: 2026-11-23
     note: The subnet card now tests VPN-only routing.
-    cards: [vpc-050]
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [vpc-049, vpc-109]
+    cards: [vpc-109]
 ---
-Amazon VPC is your own isolated network in AWS. Inside it, subnets split the address range by Availability Zone, route tables steer traffic, and gateways connect the VPC to the internet, other networks or AWS services.
+Amazon VPC is your own isolated network in AWS. Inside it, subnets split the address range by Availability Zone, route tables steer traffic, and gateways connect the VPC to the internet or AWS services.
 
 ### How it works
 
@@ -166,7 +141,7 @@ Amazon VPC is your own isolated network in AWS. Inside it, subnets split the add
 2. Add subnets, each in one Availability Zone. Use at least two AZs for high availability.
 3. Attach an internet gateway and route public subnets to it.
 4. Keep most resources in private subnets; give them outbound internet access through a NAT gateway.
-5. Reach AWS services privately with VPC endpoints, other VPCs with peering or a transit gateway, and on-premises networks with a VPN or Direct Connect.
+5. Reach AWS services privately with VPC endpoints, and connect two VPCs over private IP addresses with peering.
 
 | Component | Purpose |
 |---|---|
@@ -174,9 +149,8 @@ Amazon VPC is your own isolated network in AWS. Inside it, subnets split the add
 | Route table | Where traffic from a subnet goes |
 | Internet gateway | Two-way internet access for public subnets |
 | NAT gateway | Outbound-only internet access for private subnets |
-| Virtual private gateway | VPN connection to an on-premises network |
 | VPC endpoint | Private access to AWS services |
-| Peering, transit gateway | Connect VPCs to each other |
+| Peering | Connect two VPCs over private IP addresses |
 
 The internet gateway scales horizontally across the VPC and is redundant and highly available.
 
@@ -193,9 +167,7 @@ The internet gateway scales horizontally across the VPC and is redundant and hig
 ### Remember
 
 - Internet gateways scale horizontally and are highly available across the VPC.
-
 - A subnet lives in exactly one AZ.
 - AWS recommends private subnets to protect resources.
-- NAT gateway: managed by AWS. NAT instance: you manage it.
 
 > **Trap:** An internet gateway alone doesn't make an instance reachable. The subnet needs a route to it, the instance needs a public IPv4 or public IPv6 address, and security controls must permit the traffic.

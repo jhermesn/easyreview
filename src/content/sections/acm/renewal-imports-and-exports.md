@@ -84,6 +84,12 @@ facts:
   - id: expiration-event-timing
     text: "By default ACM sends the Approaching Expiration event daily, starting 45 days before expiry for imported and private certificates and 30 days before for public ones; PutAccountConfiguration changes the warning lead time."
     source: https://docs.aws.amazon.com/acm/latest/userguide/supported-events.html#expiration-approaching-event
+  - id: iam-server-store
+    text: IAM can store server certificates obtained from an external provider; AWS recommends ACM in Regions it supports.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html
+  - id: cloudfront-external-store
+    text: CloudFront uses third-party viewer certificates stored in ACM or the IAM certificate store.
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-limits.html
 diagrams:
   - id: acm-private-export-renewal
     title: Renewed private certificate export and installation
@@ -137,6 +143,10 @@ diagrams:
       - The private renewal example invokes Lambda to export the replacement.
       - Install the renewed certificate and key on the target; export alone does not install it.
 cards:
+  - id: acm-029
+    q: Where can a third-party viewer certificate for CloudFront be stored?
+    a: Import it into ACM or upload it to the IAM certificate store. AWS recommends ACM in supported Regions.
+    facts: [iam-server-store, cloudfront-external-store]
   - id: acm-002
     q: An ACM certificate on an ALB did not renew. Which validation and issuance conditions should the
       team inspect?
@@ -218,6 +228,7 @@ ACM managed renewal replaces eligible certificates before expiration. Renewal an
 
 ### Exam cues
 
+- If the question says CloudFront needs a third-party viewer certificate, think ACM import or IAM certificate storage, because CloudFront can use either store.
 - If the question says an imported certificate is expiring, think renew with the issuer and reimport, because imports are outside ACM managed renewal.
 - If the question says a renewed export still serves an old certificate, think export and install the replacement, because renewal alone does not update the host.
 - If the question says direct Private CA issuance should renew through ACM, think requesting through ACM and then exporting or associating it, because direct `IssueCertificate` is ineligible.

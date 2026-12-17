@@ -45,6 +45,15 @@ facts:
   - id: log-level-code
     text: A log level set in the function code, such as Python's setLevel(), overrides the level configured on the function.
     source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.html#monitoring-cloudwatchlogs-log-level-setting
+  - id: report-memory
+    text: "In Lambda REPORT logs, Memory Size is allocated memory; Max Memory Used is the highest usage reported across invocations sharing an environment."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.html
+  - id: report-error
+    text: "Lambda REPORT logs can include an error status and error type after a runtime crash."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  - id: python-context
+    text: "The Python Lambda context exposes log_group_name, log_stream_name, and aws_request_id."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/python-context.html
 cards:
   - id: lambda-106
     q: Several developers in one account want to reuse the same saved Lambda test event in the console. What should they create, and where does Lambda store it?
@@ -79,6 +88,18 @@ cards:
     q: A function on a runtime without native JSON application logs must still write structured logs. What can it use?
     a: A logging library that writes JSON, such as Powertools for AWS Lambda.
     facts: [log-other-runtimes]
+  - id: lambda-139
+    q: "What do Memory Size and Max Memory Used mean in a Lambda REPORT line?"
+    a: "Memory Size is allocated memory. Max Memory Used is the peak across invocations in the same execution environment."
+    facts: [report-memory]
+  - id: lambda-140
+    q: "How should a developer investigate a suspected AWS Lambda memory failure?"
+    a: "Inspect the invocation status and runtime error logs alongside memory usage. Memory fields alone do not establish a failure."
+    facts: [report-error]
+  - id: lambda-141
+    q: "Where can a Python Lambda handler find its log stream and invocation request ID?"
+    a: "Use context.log_stream_name and context.aws_request_id. The context also provides log_group_name."
+    facts: [python-context]
 ---
 Lambda's console tests and logging settings cover two daily developer tasks: running a function with sample input, and writing logs that tools can filter by field.
 
@@ -91,7 +112,9 @@ Lambda's console tests and logging settings cover two daily developer tasks: run
 5. Set `ApplicationLogLevel` and `SystemLogLevel`. Lambda sends only entries at that level or less detailed ones to CloudWatch Logs.
 
 ### Exam cues
-
+- If the question says a Lambda REPORT line lists memory values, think allocation and environment peak, because those fields measure different things.
+- If the question says a Lambda REPORT line contains memory fields, think to inspect status and runtime logs, because the fields also appear for successful invocations.
+- If the question says Python Lambda code needs its current request ID and log stream, think the context object, because it exposes both values.
 - If the question says share Lambda console test events with teammates, think shareable test events, because Lambda keeps them in a schema registry everyone in the account can use.
 - If the question says filter logs by field without parsing text, think JSON log format, because each entry becomes key-value pairs.
 - If the question says stop sending debug logs without a code change, think application log-level filtering, because Lambda drops entries below the chosen level.

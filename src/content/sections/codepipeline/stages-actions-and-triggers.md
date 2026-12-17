@@ -55,6 +55,15 @@ facts:
   - id: execution-meaning
     text: A pipeline execution is one identified run of a set of changes through a pipeline.
     source: https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-executions
+  - id: s3-versioned-source
+    text: "An S3 source action uses a versioned bucket and a configured object key."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-S3.html
+  - id: s3-source-event
+    text: "An EventBridge rule can start a pipeline when its S3 source changes."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-S3.html
+  - id: execution-history
+    text: "CodePipeline execution history displays each execution status and source revisions."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/executions-view.html
 cards:
   - id: codepipeline-058
     q: "A team wants CodePipeline to run build and test actions only after earlier actions in the stage succeed. How can it order the actions?"
@@ -94,6 +103,10 @@ cards:
     a: Use an AWS CodeConnections source action. Provider webhook events start the pipeline when repository changes occur.
     facts:
       - connection-source
+  - id: codepipeline-060
+    q: "How can a CodePipeline S3 source start a pipeline after an object changes?"
+    a: "Enable versioning on the source bucket, configure the object key and use an EventBridge rule."
+    facts: [s3-versioned-source, s3-source-event]
 diagrams:
   - id: pipeline-release-order
     title: A source revision moves through release actions
@@ -153,6 +166,8 @@ CodePipeline coordinates a software release through stages, which group related 
 
 ### Exam cues
 
+- If the question says start a pipeline when a source object changes, think a versioned S3 bucket and an EventBridge rule, because the source action identifies the bucket and object key.
+- If the question says inspect the source revision and status of a pipeline run, think execution history, because it records both for each execution.
 - If the question says pause movement between pipeline stages, think disable the CodePipeline transition, because executions cannot enter the next stage.
 - If the question says GitHub events should start releases, think CodeConnections, because its source action receives provider webhooks.
 - If the question says CodeCommit pushes start duplicate executions, think disable polling, because EventBridge and polling can both start the pipeline.

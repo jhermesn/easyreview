@@ -63,6 +63,18 @@ facts:
   - id: legacy-rate
     text: EventBridge scheduled rules support rate expressions for recurring invocations with a minimum interval of one minute.
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-rule-schedule.html
+  - id: scheduler-lambda-recurring
+    text: "EventBridge Scheduler can invoke a Lambda function on a recurring rate or cron schedule."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.html
+  - id: lambda-console-schedule
+    text: "The Lambda console Add trigger flow can create an EventBridge Scheduler schedule for a function."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.html
+  - id: lambda-rds-client
+    text: "A Lambda function can use the AWS SDK for Python to call RDS APIs."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/services-rds.html
+  - id: rds-snapshot-api
+    text: "The RDS CreateDBSnapshot API creates a DB instance snapshot."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBSnapshot.html
 cards:
   - id: eventbridge-058
     q: What is the shortest recurring rate supported by an Amazon EventBridge scheduled rule?
@@ -124,6 +136,10 @@ cards:
     q: How can an EventBridge scheduled rule run a Lambda metric query, and what evaluates a metric threshold directly?
     a: Set the Lambda function as the scheduled target and query CloudWatch with GetMetricData. A CloudWatch metric alarm evaluates a threshold.
     facts: [legacy-rules, scheduled-lambda, metric-query, metric-alarm-threshold]
+  - id: eventbridge-061
+    q: "How can an EventBridge Scheduler schedule invoke a Lambda function repeatedly?"
+    a: "Set the function as the target and choose a recurring cron or rate expression."
+    facts: [scheduler-lambda-recurring]
 ---
 EventBridge Scheduler invokes a target at a chosen time or on a recurring schedule. It supports local time zones and flexible delivery windows, so a job can follow a calendar or run within an acceptable interval.
 
@@ -146,9 +162,11 @@ Legacy scheduled rules use the default event bus, UTC, and at least one-minute p
 
 ### Exam cues
 
+- If the question says run an RDS API operation on a schedule, think a Scheduler target that invokes a Lambda function using an AWS SDK, because the function can call the RDS API.
+- If the question says repeatedly invoke a Lambda function on a timetable, think EventBridge Scheduler with a cron or rate expression, because it supports recurring Lambda targets.
+- If the question says create a schedule while configuring a Lambda function, think Add trigger in the Lambda console, because it can create an EventBridge Scheduler schedule.
 - If the question says run an existing EventBridge scheduled rule every minute, think a rate expression, because one minute is its minimum interval.
 - If the question says evaluate a metric threshold, think a CloudWatch alarm, because a scheduled rule invokes its target on a schedule and does not evaluate the threshold itself.
-
 - If the question says run once in a named time zone, think Scheduler with `at`, because one-time scheduling and time zones are supported.
 - If the question says keep the same local daily time, think cron with the local time zone, because a rate day is always 24 hours.
 - If the question says distribute jobs within an acceptable interval, think a flexible time window, because Scheduler can spread invocations within it.

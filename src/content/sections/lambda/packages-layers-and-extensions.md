@@ -2,6 +2,10 @@
 title: Packages, layers and extensions
 level: associate
 order: 15
+revised:
+  - date: 2026-12-17
+    note: The console code editor works for .zip functions under 50 MB unzipped, not 3 MB.
+    cards: []
 facts:
   - id: package-types
     text: A Lambda function's code ships either as a .zip file archive or as a container image, and the package type of an existing function can't be changed; a new function is needed.
@@ -16,8 +20,8 @@ facts:
     text: A container image function can be up to 10 GB uncompressed, counting all image layers, and the images are stored in Amazon ECR.
     source: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#function-configuration-deployment-and-execution
   - id: editor-limit
-    text: The console code editor handles Node.js, Python and Ruby code; code over 3 MB, added libraries or other languages need a .zip upload.
-    source: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html#configuration-function-update
+    text: The Lambda console editor supports ZIP functions using Python, Node.js, or Ruby when the unzipped package is smaller than 50 MB.
+    source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.html
   - id: cfn-code
     text: In CloudFormation, a .zip function points its Code property at an S3 bucket and key; Node.js and Python functions can also use inline code.
     source: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html#configuration-function-cloudformation
@@ -48,6 +52,27 @@ facts:
   - id: ext-impact
     text: Extensions count toward the 250 MB unzipped limit, share the function's CPU, memory and permissions, are billed for their run time, and a slow extension init adds invocation latency.
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html#using-extensions-reg
+  - id: node-dependencies
+    text: "Node.js dependencies absent from the runtime can be packaged with the handler or supplied in a Lambda layer."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.html
+  - id: rust-runtime
+    text: "Rust Lambda functions can use an OS-only runtime with the Rust runtime client."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-rust.html
+  - id: custom-runtime-loop
+    text: "A Lambda custom runtime initializes, gets events through the Runtime API, calls the handler, and posts the result or error."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html
+  - id: custom-bootstrap
+    text: "For an OS-only Lambda runtime, an executable named bootstrap starts the custom runtime from the deployment package or a layer."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html
+  - id: ruby-runtime
+    text: "Lambda offers managed runtimes for Ruby functions."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-ruby.html
+  - id: minimal-package
+    text: "AWS recommends keeping a Lambda deployment package to runtime necessities to reduce download and unpacking time."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.html
+  - id: cfn-zipfile-inline
+    text: "CloudFormation Code.ZipFile holds inline Node.js or Python source code; S3Bucket and S3Key identify an S3 deployment package."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-code.html
 cards:
   - id: lambda-114
     q: A Python function's .zip archive is 120 MB because of its libraries. How can the developer deploy it?
@@ -83,6 +108,34 @@ cards:
     q: After adding an extension, invocations got slower and duration rose. Why?
     a: Extensions share the function's resources and are billed for their run time, and Lambda waits for each extension to finish init.
     facts: [ext-impact]
+  - id: lambda-125
+    q: "How can a Node.js Lambda ZIP deployment supply a library missing from the runtime?"
+    a: "Include the installed library with the handler in the ZIP, or provide it in a layer."
+    facts: [node-dependencies]
+  - id: lambda-126
+    q: "How can AWS Lambda run a Rust function?"
+    a: "Use an OS-only runtime and the Rust runtime client."
+    facts: [rust-runtime]
+  - id: lambda-127
+    q: "What does a Lambda custom runtime do with an event?"
+    a: "It retrieves the event through the Runtime API, invokes the handler, and posts the result or error."
+    facts: [custom-runtime-loop]
+  - id: lambda-128
+    q: "What executable starts a custom runtime on a Lambda OS-only runtime?"
+    a: "An executable named bootstrap in the package or a layer."
+    facts: [custom-bootstrap]
+  - id: lambda-129
+    q: "Can an AWS Lambda function use a managed Ruby runtime?"
+    a: "Yes. Lambda provides managed Ruby runtimes."
+    facts: [ruby-runtime]
+  - id: lambda-130
+    q: "How can a Node.js Lambda deployment package reduce initialization work?"
+    a: "Keep only the runtime necessities in the package, reducing download and unpacking."
+    facts: [minimal-package]
+  - id: lambda-131
+    q: "What does Code.ZipFile contain in an AWS CloudFormation Lambda function?"
+    a: "Inline Node.js or Python source. Use S3Bucket and S3Key for a package in S3."
+    facts: [cfn-zipfile-inline]
 ---
 Lambda code ships as a .zip archive or as a container image. Layers and extensions add shared libraries and tools to .zip functions without copying them into every package.
 
@@ -99,7 +152,13 @@ Lambda code ships as a .zip archive or as a container image. Layers and extensio
 4. For an extension, add it (usually as a layer). During Init, Lambda starts every executable in `/opt/extensions/` before the function runs.
 
 ### Exam cues
-
+- If the question says a Node.js Lambda ZIP cannot import a library, think installed dependencies in the package or a layer, because the runtime may not include the library.
+- If the question says a Rust function needs a Lambda runtime, think an OS-only runtime and the Rust runtime client, because the client handles the runtime interface.
+- If the question says a Lambda language needs its own runtime, think a custom runtime, because it exchanges events and results through the Runtime API.
+- If the question says an OS-only Lambda runtime cannot start, think the bootstrap executable, because Lambda looks for it in the package and layers.
+- If the question says a Ruby Lambda function needs a runtime, think a managed Ruby runtime, because Lambda provides one.
+- If the question says Lambda initialization includes unnecessary package downloads, think removing unused dependencies, because smaller packages take less time to download and unpack.
+- If the question says a CloudFormation Lambda template uses inline source, think Code.ZipFile, because S3 package locations use separate properties.
 - If the question says the package is too big for direct upload, think upload from S3, because direct uploads stop at 50 MB.
 - If the question says the same dependencies in many functions, think layers, because one layer version can be shared and updated apart from the code.
 - If the question says dependencies over 250 MB, think container image, because images go up to 10 GB.

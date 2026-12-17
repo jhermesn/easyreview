@@ -33,6 +33,16 @@
       "id": "kinesis",
       "text": "Kinesis Data Streams for DynamoDB is a separate change-capture option with retention up to one year and enhanced fan-out.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streamsmain.html"
+    },
+    {
+      "id": "cloudtrail-events",
+      "text": "CloudTrail delivers DynamoDB API events to EventBridge on a best-effort basis.",
+      "source": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-dynamodb.html"
+    },
+    {
+      "id": "kcl-adapter",
+      "text": "The DynamoDB Streams Kinesis Adapter lets Kinesis Client Library applications process DynamoDB Streams records.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.KCLAdapter.html"
     }
   ],
   "cards": [
@@ -140,6 +150,8 @@ DynamoDB Streams is a log of item changes for reacting to inserts, updates, and 
 | `NEW_AND_OLD_IMAGES` | Both images |
 
 ### Exam cues
+
+- If the question says route DynamoDB API events through EventBridge, think CloudTrail, because service events reach CloudTrail on a best-effort basis.
 
 - If the question says react to each table modification, think Streams and Lambda, because the log captures item changes.
 - If the question says compare old and new values, think NEW_AND_OLD_IMAGES, because keys alone lack those values.

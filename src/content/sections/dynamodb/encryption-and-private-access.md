@@ -48,6 +48,11 @@
       "id": "dax-key-restriction",
       "text": "Customer managed KMS keys cannot encrypt DynamoDB Accelerator (DAX) clusters at rest.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.html#encryption.usagenotes.encryptiontypes"
+    },
+    {
+      "id": "cross-account-policy",
+      "text": "Cross-account DynamoDB table access requires permission in the table resource policy and in the caller identity policy.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-cross-account-access.html"
     }
   ],
   "cards": [
@@ -119,6 +124,14 @@
       "facts": [
         "dax-key-restriction"
       ]
+    },
+    {
+      "id": "dynamodb-102",
+      "q": "What permissions allow a caller in another account to read a DynamoDB table?",
+      "a": "Grant the read action in both the table resource policy and the caller identity policy.",
+      "facts": [
+        "cross-account-policy"
+      ]
     }
   ],
   "revised": [
@@ -149,6 +162,8 @@ Amazon DynamoDB protects stored data with encryption and provides VPC endpoints 
 5. For a DynamoDB interface endpoint, configure the client with its endpoint-specific URL. Avoid private DNS overrides of DynamoDB endpoint names.
 
 ### Exam cues
+
+- If the question says another account needs table access, think both resource and identity policies, because each side must allow the action.
 
 - If the question says audit key use but AWS manages the key policy, think AWS managed key, because its key and policy are visible and its KMS calls appear in CloudTrail.
 - If the question says control the key policy, think customer managed key, because the customer manages its access policies.

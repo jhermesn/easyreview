@@ -3,6 +3,12 @@ title: Standard and FIFO queues
 level: associate
 order: 10
 facts:
+  - id: queue-tag-case
+    text: SQS queue tag keys are case-sensitive.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_CreateQueue.html#API_CreateQueue_RequestParameters
+  - id: fifo-receive-attempt
+    text: ReceiveRequestAttemptId identifies a retried FIFO ReceiveMessage call for deduplication.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html#API_ReceiveMessage_RequestParameters
   - id: queue-buffer
     text: Standard SQS queues decouple request producers from consumers performing background work.
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html#standard-queues
@@ -45,6 +51,18 @@ facts:
   - id: sse-options
     text: "SQS encrypts messages at rest with SQS-managed keys (SSE-SQS), the default for new queues, or with keys managed in AWS KMS (SSE-KMS)."
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-server-side-encryption
+  - id: fifo-content-hash
+    text: Content-based FIFO deduplication uses a SHA-256 hash of the message body, excluding message attributes.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html#FIFO-queues-exactly-once-processing
+  - id: fifo-dedup-choice
+    text: A FIFO producer must provide a MessageDeduplicationId unless content-based deduplication is enabled.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html#FIFO-queues-exactly-once-processing
+  - id: message-timer
+    text: A standard-queue per-message DelaySeconds timer overrides queue delay; FIFO queues do not support timers on individual messages.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html#sqs-message-timers
+  - id: delay-values
+    text: A queue delay hides newly sent messages before their first receive, defaults to zero, and can be up to fifteen minutes.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html#sqs-delay-queues
 diagrams:
   - id: sqs-fifo-independent-groups
     title: FIFO ordering is local to a message group
@@ -96,6 +114,14 @@ diagrams:
       - Consumer A processes received group A records in order.
       - Consumer B can process group B independently; there is no shared order across these groups.
 cards:
+  - id: sqs-033
+    q: Which SQS FIFO parameter lets a consumer retry a ReceiveMessage call after a network error?
+    a: ReceiveRequestAttemptId. It identifies the receive attempt, rather than deduplicating sends.
+    facts: [fifo-receive-attempt]
+  - id: sqs-034
+    q: Does SQS treat queue tag keys with different capitalization as the same key?
+    a: No. Queue tag keys are case-sensitive.
+    facts: [queue-tag-case]
   - id: sqs-001
     q: How do SQS standard and FIFO queues differ in delivery, ordering, and baseline throughput?
     a: Standard provides at-least-once delivery, best-effort order, and nearly unlimited API calls. FIFO orders within each MessageGroupId and deduplicates sends for five minutes. Non-high-throughput FIFO partitions allow 300 transactions per second per action, or up to 3,000 messages per second with batching.
@@ -142,6 +168,20 @@ cards:
     q: "A queue must use encryption keys whose use the security team can audit and restrict. SSE-SQS or SSE-KMS?"
     a: "SSE-KMS, which uses keys in AWS KMS that the team controls through key policies. SSE-SQS keys are managed by SQS itself."
     facts: [sse-options]
+  - id: sqs-007
+    q: An SQS producer retries messages with identical bodies but different attributes under content-based FIFO deduplication. Are the attributes part of the deduplication hash?
+    a: No. The SHA-256 hash uses the message body only. Use an explicit MessageDeduplicationId when the intended identity must distinguish those messages.
+    trap: true
+    facts:
+      - fifo-content-hash
+      - fifo-dedup-choice
+  - id: sqs-012
+    q: An SQS FIFO producer needs a different initial delay for each message. Can it use per-message DelaySeconds timers?
+    a: No. FIFO does not support individual message timers. It can use a queue-level delay of up to fifteen minutes.
+    trap: true
+    facts:
+      - message-timer
+      - delay-values
 revised:
   - date: 2026-12-14
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -166,9 +206,12 @@ SQS queues buffer work between producers, which send messages, and consumers, wh
 
 ### Exam cues
 
+- If the question says retry an uncertain FIFO receive, think ReceiveRequestAttemptId, because it identifies the receive attempt.
+- If the question says compare SQS queue tag keys, think case-sensitive matching, because capitalization matters.
 - If the question says order per customer with parallel customers, think FIFO with a group per customer, because ordering is per group.
 - If the question says maximum queue throughput and duplicates are acceptable, think standard, because strict ordering is unnecessary for that requirement.
 - If the question says FIFO throughput needs to grow, think independent groups and high-throughput mode, because a single ordered group limits parallel work.
+- If the question says FIFO messages with identical bodies but different attributes are dropped as duplicates, think an explicit `MessageDeduplicationId`, because content-based deduplication hashes only the body.
 
 ### Remember
 
@@ -176,5 +219,6 @@ SQS queues buffer work between producers, which send messages, and consumers, wh
 - Send deduplication interval: 5 minutes.
 - Non-high-throughput FIFO: 300 transactions per second per action per partition, up to 3,000 messages per second with batching.
 - High-throughput quotas vary by Region. Transactions per second count API requests; batching increases messages per request.
+- FIFO queues have no per-message timers; only a queue-level delay of up to 15 minutes.
 
 > **Trap:** FIFO's duplicate-send suppression does not make an external payment or database update occur only once. A consumer can fail after its side effect and receive the message again.

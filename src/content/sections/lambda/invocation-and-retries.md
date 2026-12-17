@@ -75,6 +75,12 @@ facts:
   - id: alb-multivalue
     text: Enabling lambda.multi_value_headers.enabled on the ALB target group preserves repeated headers and query parameters as arrays; responses must then use multiValueHeaders.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html#multi-value-headers
+  - id: invoke-types
+    text: "Lambda Invoke uses RequestResponse by default for synchronous calls; Event requests asynchronous invocation."
+    source: https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html
+  - id: webhook-signature
+    text: "A Lambda webhook can authenticate a request by comparing its signature with an HMAC computed using a shared secret."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/urls-webhook-tutorial.html
 diagrams:
   - id: lambda-async-invocation-flow
     title: Asynchronous invocation separates acceptance from execution
@@ -205,6 +211,14 @@ cards:
     a: Enable lambda.multi_value_headers.enabled on the target group. The request uses arrays for repeated values, and the function must use multiValueHeaders in its response.
     facts:
       - alb-multivalue
+  - id: lambda-144
+    q: "Which Lambda Invoke InvocationType values select synchronous and asynchronous execution?"
+    a: "RequestResponse is synchronous and the default. Event requests asynchronous execution."
+    facts: [invoke-types]
+  - id: lambda-146
+    q: "How can a public Lambda function URL authenticate a signed webhook?"
+    a: "Verify the request signature using the sender shared secret before processing the payload."
+    facts: [webhook-signature]
 revised:
   - date: 2026-11-19
     note: The maximum Lambda function timeout is now 1,800 seconds (30 minutes), up from 900 seconds (15 minutes).
@@ -232,6 +246,11 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 
 ### Exam cues
 
+- If the question says invoke Lambda without waiting for a result, think InvocationType Event, because Lambda queues the event for asynchronous execution.
+- If the question says a Lambda caller uses deprecated InvokeAsync, think Invoke with Event, because that API supports asynchronous requests.
+- If the question says a public Lambda webhook must authenticate its sender, think signature verification in the handler, because NONE authentication does not verify the webhook signature.
+- If the question says repeated query values disappear at an ALB Lambda target, think the multi-value setting, because the default keeps only the last value.
+- If the question says Lambda application logic is difficult to unit test, think separating it from the handler, because the logic can then be tested independently.
 - If the question says a synchronous Lambda call failed, think caller retry logic, because Lambda does not automatically retry that function error.
 - If the question says CPU-bound Lambda processing is slow, think increasing memory, because CPU capacity scales with memory.
 - If the question says an ALB-invoked function loses repeated query parameters, think multi-value headers on the target group, because that setting passes them as arrays.

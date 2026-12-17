@@ -93,6 +93,86 @@
       "id": "lsi-lifecycle",
       "text": "Local secondary indexes are created with the table and are deleted when the table is deleted.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html"
+    },
+    {
+      "id": "read-projection",
+      "text": "A projection expression selects which attributes a DynamoDB read returns, including for Scan.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ProjectionExpressions.html"
+    },
+    {
+      "id": "scan-projection-cost",
+      "text": "A Scan projection does not reduce the capacity charged for the items read.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html#Scan.CapacityUnits"
+    },
+    {
+      "id": "parallel-scan",
+      "text": "Parallel Scan assigns table segments to concurrent workers and can consume substantial read capacity.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-query-scan.html#bp-query-scan-parallel"
+    },
+    {
+      "id": "scan-page-size",
+      "text": "Reducing a Scan page size can reduce capacity used by each request and give other requests time between pages.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-query-scan.html#bp-query-scan-spikes"
+    },
+    {
+      "id": "expression-alias",
+      "text": "Expression attribute names are placeholders for attribute names in DynamoDB expressions.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ExpressionAttributeNames.html"
+    },
+    {
+      "id": "update-expression",
+      "text": "An update expression specifies item changes; a condition expression determines whether an update may proceed.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html"
+    },
+    {
+      "id": "optimistic-version",
+      "text": "Optimistic locking rejects a write when the stored version differs from the version the client read.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBMapper.OptimisticLocking.html"
+    },
+    {
+      "id": "mrec-version-conflict",
+      "text": "MREC global tables reconcile concurrent writes using last-writer-wins, so version locking does not reliably resolve cross-Region conflicts.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBMapper.OptimisticLocking.html"
+    },
+    {
+      "id": "atomic-counter",
+      "text": "UpdateItem can increment or decrement a numeric attribute atomically without a condition, but retrying an uncertain write can count it twice.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.AtomicCounters"
+    },
+    {
+      "id": "transaction-write",
+      "text": "TransactWriteItems groups put, update, delete and condition check actions across items and tables into one all-or-nothing operation.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html"
+    },
+    {
+      "id": "batch-read",
+      "text": "BatchGetItem reads keyed items from one or more tables and can process reads in parallel.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html"
+    },
+    {
+      "id": "batch-efficiency",
+      "text": "DynamoDB batch operations combine individual requests, reducing network round trips while DynamoDB processes them in parallel.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.BatchOperations"
+    },
+    {
+      "id": "batch-write-limits",
+      "text": "BatchWriteItem can return unprocessed writes and does not support updates or conditions on individual writes.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html"
+    },
+    {
+      "id": "upsert",
+      "text": "UpdateItem creates an item if its key does not exist, or changes the existing item.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html"
+    },
+    {
+      "id": "index-capacity",
+      "text": "Local secondary indexes use base table read and write capacity; global secondary index reads use index capacity.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html"
+    },
+    {
+      "id": "delete-table",
+      "text": "DeleteTable removes a table and all of its items.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteTable.html"
     }
   ],
   "cards": [
@@ -199,6 +279,63 @@
         "projection-cost",
         "gsi-projected-only"
       ]
+    },
+    {
+      "id": "dynamodb-094",
+      "q": "What does a DynamoDB projection expression change when scanning a table?",
+      "a": "It selects returned attributes. Scan still charges for the items read.",
+      "facts": [
+        "read-projection",
+        "scan-projection-cost"
+      ]
+    },
+    {
+      "id": "dynamodb-095",
+      "q": "A DynamoDB table scan competes with interactive reads. How can the client reduce each scan request's impact?",
+      "a": "Use smaller scan pages and pace requests. Each page can consume less capacity.",
+      "facts": [
+        "scan-page-size"
+      ]
+    },
+    {
+      "id": "dynamodb-096",
+      "q": "How can a DynamoDB client detect that another writer changed an item after it was read?",
+      "a": "Use optimistic locking with a version condition. A stale version causes the write to fail.",
+      "facts": [
+        "optimistic-version"
+      ]
+    },
+    {
+      "id": "dynamodb-097",
+      "q": "Can an unconditional DynamoDB atomic counter safely be retried after an uncertain write when exact counts matter?",
+      "a": "No. A retry can apply the change twice.",
+      "facts": [
+        "atomic-counter"
+      ]
+    },
+    {
+      "id": "dynamodb-098",
+      "q": "Why can DynamoDB MREC global tables undermine version-based locking across Regions?",
+      "a": "Concurrent writes use last-writer-wins reconciliation across replicas.",
+      "facts": [
+        "mrec-version-conflict"
+      ]
+    },
+    {
+      "id": "dynamodb-104",
+      "q": "Which DynamoDB API groups conditional changes to multiple items into an all-or-nothing write?",
+      "a": "TransactWriteItems. It supports put, update, delete and condition checks.",
+      "facts": [
+        "transaction-write"
+      ]
+    },
+    {
+      "id": "dynamodb-107",
+      "q": "Where do DynamoDB local secondary index reads consume capacity?",
+      "a": "From the base table. Global secondary index reads consume index capacity.",
+      "facts": [
+        "index-capacity"
+      ]
     }
   ],
   "revised": [
@@ -220,9 +357,15 @@ DynamoDB stores items, or records, in tables. Each item contains attributes, or 
 2. Use `Query` with one partition-key value and an optional sort-key comparison, `BETWEEN` range, or `begins_with` prefix. Results are ascending unless `ScanIndexForward=false`.
 3. Choose a local secondary index (LSI) for another sort key under the same partition key. Choose a global secondary index (GSI) when different keys and eventual reads fit.
 4. Choose an LSI projection: `KEYS_ONLY` copies table and index keys, `INCLUDE` adds selected attributes, and `ALL` copies all attributes. An LSI query can fetch unprojected attributes from the table at extra latency and read capacity cost.
-5. For competing allocation claims, use a conditional write, a write that succeeds only if the current item meets a condition. Reading an allocation alone does not reserve it.
 
 ### Exam cues
+
+- If the question says several item changes must succeed together, think TransactWriteItems, because the write actions are atomic as a group.
+
+- If the question says return only selected attributes from a Scan, think projection expression, because it changes the response but not the read capacity charge.
+- If the question says speed up a large scan, think parallel segments, because workers read concurrently and can compete for read capacity.
+- If the question says detect a stale item update, think optimistic locking, because the saved version must match the client version.
+- If the question says retry an uncertain counter update, think duplicate increments, because an atomic counter is not idempotent.
 
 - If the question says alternate sort key and strong reads on a new table, think LSI, because it supports strong reads and must exist at table creation.
 - If the question says add an alternate key later, think GSI, because it can be added to an existing table if eventual reads suffice.

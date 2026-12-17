@@ -51,7 +51,14 @@ facts:
   - id: spot-max-price
     text: "EC2 interrupts a Spot Instance if its Spot price exceeds a configured maximum; with no custom maximum, the price is capped at the On-Demand price."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html
+  - id: spot-auto-scaling
+    text: "Application Auto Scaling policies can increase or decrease a Spot Fleet target capacity."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet-automatic-scaling.html
 cards:
+  - id: ec2-239
+    q: "How can an EC2 Spot Fleet change its target capacity as demand changes?"
+    a: "Use Application Auto Scaling policies for the Spot Fleet."
+    facts: [spot-auto-scaling]
   - id: ec2-073
     q: A batch workload must keep 200 vCPUs of cheap capacity running across several instance types and AZs, replacing Spot Instances when they are interrupted. Which feature fits?
     a: "An **EC2 Fleet or Spot Fleet** with diversified instance types and AZs and a target capacity."
@@ -138,6 +145,7 @@ A custom maximum price introduces another interruption condition: EC2 interrupts
 
 ### Exam cues
 
+- If the question says adjust Spot Fleet capacity as demand changes, think Application Auto Scaling policies, because they change its target capacity.
 - If the question says keep a target capacity with Spot across many instance types, think EC2 Fleet or Spot Fleet (or an Auto Scaling group with mixed instances).
 - If the question says relaunch after each Spot interruption for one request, think a persistent Spot request.
 - If the question says instances keep running after canceling a request, remember canceling doesn't terminate.

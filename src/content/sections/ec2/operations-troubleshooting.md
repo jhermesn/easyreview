@@ -54,7 +54,17 @@ facts:
   - id: sp-rates
     text: "EC2 Instance Savings Plans save up to 72% for one family in one Region while allowing changes of size, operating system and tenancy; Compute Savings Plans save up to 66% across families and Regions and also cover Fargate and Lambda."
     source: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+  - id: instance-id-not-found
+    text: "EC2 InvalidInstanceID.NotFound can mean the instance is in another Region or that a recently created ID has not propagated."
+    source: https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html
+  - id: cli-region
+    text: "The AWS CLI uses its configured default Region unless another Region is selected for the request."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones-setup.html
 cards:
+  - id: ec2-238
+    q: "An EC2 API request cannot find a recently launched instance ID. What should be checked?"
+    a: "Check the request Region and allow for propagation of the new ID."
+    facts: [instance-id-not-found, cli-region]
   - id: ec2-177
     q: "How does NoReboot affect EC2 AMI creation from a running instance?"
     a: "False is the default and reboots the instance. True skips the reboot, so file system integrity is not guaranteed."
@@ -141,9 +151,9 @@ The default reboot gives image creation a consistent, at-rest disk state. Skip i
 
 ### Exam cues
 
+- If the question says an EC2 instance ID is not found, think the request Region and eventual consistency, because the instance may be elsewhere or its new ID may not have propagated.
 - If the question says a running instance rebooted during AMI creation, think NoReboot=false, because that is the default behavior.
 - If the question says an AMI must be created without rebooting, think NoReboot=true, because it skips the reboot but gives no file system integrity guarantee.
-
 - If the question says stop selected EC2 instances on a schedule, think Instance Scheduler tags, because the solution uses tags to identify instances.
 - If the question says an AMI is incompatible with the required EC2 instance type, think select a compatible AMI, because launch requires compatibility.
 - If the question says use a Capacity Reservation with a Dedicated Host, think unsupported, because Capacity Reservations cannot be used with Dedicated Hosts.

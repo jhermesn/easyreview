@@ -57,6 +57,9 @@ facts:
   - id: route53-alias
     text: "Route 53 points a domain at a CloudFront distribution with an alias record, an A record plus an AAAA record when IPv6 is enabled."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html#routing-to-cloudfront-distribution-config
+  - id: failover-media-score
+    text: "CloudFront can select between two MediaPackage v2 origins using their media quality scores; equal scores select the primary."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/media-quality-score.html
 diagrams:
   - id: cloudfront-origin-failover
     title: Cache miss and origin failover
@@ -181,6 +184,10 @@ cards:
     facts:
       - route53-alias
       - failover-group
+  - id: cloudfront-100
+    q: "How can a CloudFront origin group choose between MediaPackage v2 origins based on stream quality?"
+    a: "Enable media quality score selection. CloudFront chooses the higher-scoring origin and uses the primary when scores match."
+    facts: [failover-media-score]
 ---
 CloudFront origin failover retries eligible requests on a secondary origin when the primary fails. An origin group is the pair of origins attached to a cache behavior. This gives cached content a second place to be retrieved from during an origin outage.
 
@@ -200,6 +207,7 @@ CloudFront origin failover retries eligible requests on a secondary origin when 
 
 ### Exam cues
 
+- If the question says choose a MediaPackage v2 origin by stream quality, think media quality score selection, because CloudFront compares the scores of both origins.
 - If the question says an S3 site needs read availability across Regions, think replicated buckets plus an origin group, because the secondary must have the objects that CloudFront requests.
 - If the question says shorten connection failure recovery, think fewer attempts or a shorter connection timeout, because default connection attempts can take up to 30 seconds.
 - If the question says CloudFront origin failover already covers two Regions, think a plain Route 53 alias to the distribution, because the origin group handles failover.

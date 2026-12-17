@@ -52,7 +52,9 @@
         "eventbridge",
         "kinesis-data-streams",
         "firehose",
-        "event-processing-patterns"
+        "event-processing-patterns",
+        "msk",
+        "resource-access-manager"
       ]
     },
     {
@@ -74,7 +76,9 @@
         "ebs",
         "efs",
         "athena",
-        "opensearch"
+        "opensearch",
+        "memorydb",
+        "redshift"
       ]
     },
     {
@@ -101,7 +105,8 @@
         "route53",
         "cloudfront",
         "ec2-auto-scaling",
-        "scalable-architectures"
+        "scalable-architectures",
+        "global-accelerator"
       ]
     },
     {
@@ -122,7 +127,8 @@
         "systems-manager",
         "macie",
         "waf",
-        "cloudhsm"
+        "cloudhsm",
+        "inspector"
       ]
     },
     {
@@ -170,7 +176,10 @@
         "reference-architectures",
         "codestar",
         "configuration-management",
-        "testing-in-pipelines"
+        "testing-in-pipelines",
+        "device-farm",
+        "fis",
+        "serverless-application-repository"
       ]
     },
     {

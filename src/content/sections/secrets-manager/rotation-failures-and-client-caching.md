@@ -30,18 +30,6 @@ facts:
     text: If a Lambda rotation step fails, Secrets Manager retries the entire rotation process multiple
       times during the open rotation window.
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda.html
-  - id: cache
-    text: AWS recommends client-side caching of secret values to improve retrieval speed and reduce API
-      costs.
-    source: https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_GetSecretValue.html
-  - id: cache-hour
-    text: The Secrets Manager Python caching component refreshes secrets every hour by default and
-      allows configuring the refresh interval.
-    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_cache-python.html
-  - id: cache-invalidation
-    text: The Secrets Manager Python caching component does not implement cache invalidation and is not
-      security hardened.
-    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_cache-python.html
   - id: single-gap
     text: Single-user rotation can briefly reject new authentication between the database password
       update and the secret update; applications can mitigate this with retries.
@@ -65,23 +53,6 @@ cards:
     facts:
       - pending
     trap: true
-  - id: secrets-manager-022
-    q: What is the default refresh interval of the Secrets Manager Python caching component?
-    a: One hour. The refresh interval is configurable; the component does not implement cache
-      invalidation.
-    facts:
-      - cache-hour
-      - cache-invalidation
-  - id: secrets-manager-023
-    q: An application uses the Secrets Manager Python cache and begins rejecting new database
-      connections after rotation. What should the team inspect?
-    a: Compare the cached credential with the current version and inspect the refresh configuration.
-      Also check rotation logs and target connectivity before concluding that caching is the cause.
-    facts:
-      - cache
-      - cache-hour
-      - logs
-      - network
   - id: secrets-manager-024
     q: Does an AWSPENDING label remaining after Secrets Manager rotation always mean failure?
     a: No. Successful rotation can leave AWSPENDING on the same version as AWSCURRENT. A separate

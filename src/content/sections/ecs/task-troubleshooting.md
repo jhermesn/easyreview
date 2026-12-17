@@ -100,6 +100,15 @@ facts:
     text: ECS Exec commands run as root and require a writable container file system for the Systems
       Manager agent; readonlyRootFilesystem is not supported.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html#ecs-exec-considerations
+  - id: instance-logs-policy
+    text: "The example CloudWatch Logs policy for an ECS container instance role includes logs:DescribeLogStreams."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/instance_IAM_role.html
+  - id: instance-deregistration
+    text: "An ECS container instance normally deregisters on termination when its agent is connected; a stopped instance or one with a disconnected agent must be deregistered manually."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deregister_container_instance.html
+  - id: bootstrap-cluster
+    text: "Set ECS_CLUSTER in /etc/ecs/ecs.config during EC2 bootstrap to register the ECS agent with the intended cluster."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/bootstrap_container_instance.html
 diagrams:
   - id: ecs-stopped-task-alert
     title: Stopped tasks trigger notifications
@@ -236,6 +245,14 @@ cards:
       root, and readonlyRootFilesystem is unsupported.
     facts:
       - ecs-diagnose-exec-root
+  - id: ecs-093
+    q: "An ECS container instance remains registered after termination with a disconnected agent. What should an operator do?"
+    a: "Deregister the container instance manually in ECS."
+    facts: [instance-deregistration]
+  - id: ecs-094
+    q: "How can an EC2 container instance join a named ECS cluster during bootstrap?"
+    a: "Set ECS_CLUSTER in /etc/ecs/ecs.config before the ECS agent registers."
+    facts: [bootstrap-cluster]
 ---
 
 ECS task troubleshooting connects scheduler messages, stop reasons, and application logs. Each explains a different part of a failure: placement, task termination, or application behavior.
@@ -266,6 +283,9 @@ Match the stop message to the failing operation:
 
 ### Exam cues
 
+- If the question says a terminated ECS instance remains registered, think manual deregistration, because a stopped instance or disconnected agent cannot deregister automatically.
+- If the question says an EC2 instance joins the wrong ECS cluster, think ECS_CLUSTER in /etc/ecs/ecs.config, because the agent reads the cluster setting at startup.
+- If the question says inspect the example ECS instance monitoring policy, think logs:DescribeLogStreams, because the documented policy includes that action.
 - If the question says an ECS service cannot place tasks, think service events, because the scheduler reports placement failures there.
 - If the question says the application only writes files, think shared-volume sidecar, because `awslogs` forwards output streams.
 - If the question says alert when ECS tasks stop, think EventBridge task-state events and SNS, because the events include stop reasons.

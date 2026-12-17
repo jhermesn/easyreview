@@ -103,6 +103,30 @@ facts:
   - id: shared-kernel
     text: "Containers use the host operating system kernel directly, while each virtual machine runs its own guest operating system."
     source: https://aws.amazon.com/compare/the-difference-between-docker-vm/
+  - id: cli-create-service
+    text: "The ECS create-service command accepts a task definition and desired count and assumes the default cluster when no cluster is specified."
+    source: https://docs.aws.amazon.com/cli/latest/reference/ecs/create-service.html
+  - id: cli-run-task
+    text: "The ECS run-task command starts a task from a task definition."
+    source: https://docs.aws.amazon.com/cli/latest/reference/ecs/run-task.html
+  - id: fargate-shared-resources
+    text: "Containers in one ECS Fargate task share its compute resources and ephemeral storage."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-security-considerations.html
+  - id: placement-order
+    text: "For EC2 tasks ECS checks resource requirements and placement constraints before applying placement strategies."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement.html
+  - id: placement-best-effort
+    text: "ECS EC2 placement strategies are best effort; placement constraints are binding."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement.html
+  - id: placement-distinct
+    text: "The ECS distinctInstance placement constraint places tasks on different container instances."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement-constraints.html
+  - id: placement-api
+    text: "ECS placement strategies can be set when running a task or creating or updating a service."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/strategy-examples.html
+  - id: ecs-service-linked-role
+    text: "The ECS service-linked role lets Amazon ECS manage AWS resources on the customer's behalf."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html
 diagrams:
   - id: ecs-service-replacement
     title: A service replaces a stopped task
@@ -240,6 +264,22 @@ cards:
     q: Which Amazon ECS task definition field assigns an IAM role to application containers?
     a: Set taskRoleArn to the task IAM role.
     facts: [ecs-model-task-role-arn]
+  - id: ecs-086
+    q: "How do ECS create-service and run-task differ for maintaining tasks?"
+    a: "Create-service creates a service that maintains its desired count. Run-task starts standalone tasks."
+    facts: [cli-create-service, cli-run-task, ecs-model-service]
+  - id: ecs-088
+    q: "What resources do containers in the same ECS Fargate task share?"
+    a: "They share task compute resources and ephemeral storage."
+    facts: [fargate-shared-resources]
+  - id: ecs-090
+    q: "How do ECS EC2 placement constraints differ from placement strategies?"
+    a: "Constraints are binding and filter instances before best-effort strategies. distinctInstance is a constraint."
+    facts: [placement-order, placement-best-effort, placement-distinct]
+  - id: ecs-096
+    q: "Which ECS role lets the service manage AWS resources on a customer's behalf?"
+    a: "The ECS service-linked role."
+    facts: [ecs-service-linked-role]
 ---
 
 An ECS task definition describes how to run an application in containers, which package code and its dependencies. A task is a running copy; a service keeps the requested number of copies available.
@@ -267,6 +307,12 @@ A Fargate service can use an Application Load Balancer for HTTP/HTTPS, a Network
 
 ### Exam cues
 
+- If the question says choose a task definition and desired count with the ECS CLI, think create-service, because it creates a service and uses the default cluster when no cluster is specified.
+- If the question says containers in one Fargate task need temporary shared resources, think task compute and ephemeral storage, because those resources are shared within the task.
+- If the question says configure ECS EC2 placement, think run-task or create-service and update-service, because these operations accept placement strategies.
+- If the question says ECS must manage AWS resources for a service, think the service-linked role, because ECS uses it for service operations.
+- If the question says start finite ECS work without maintaining a count, think run-task, because an ECS service maintains the desired count.
+- If the question says ECS placement must obey an instance rule, think a constraint, because strategies are best effort after constraints are checked.
 - If the question says a nightly ECS job must exit when done, think scheduled standalone task, because a service maintains continuous task availability.
 - If the question says stopping an ECS service task creates another, think desired count, because the service replaces stopped tasks.
 - If the question says replacement Linux tasks need the same shared files, think EFS, because container writable layers do not persist.

@@ -3,6 +3,9 @@ title: Frontend and mobile apps
 level: foundational
 order: 10
 facts:
+  - id: cypress-tests
+    text: Amplify Hosting can run Cypress end-to-end tests in the test phase of an amplify.yml build specification.
+    source: https://docs.aws.amazon.com/amplify/hosting/userguide/running-tests.html
   - id: hosting
     text: AWS Amplify Hosting provides a Git-based workflow for hosting full-stack serverless web applications with continuous deployment.
     source: https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html#welcome
@@ -16,6 +19,10 @@ facts:
     text: AWS Amplify supports building an iOS app with a serverless cloud backend.
     source: https://docs.aws.amazon.com/hands-on/latest/build-ios-app-amplify/build-ios-app-amplify.html
 cards:
+  - id: amplify-005
+    q: How can AWS Amplify Hosting run browser end-to-end tests during a build?
+    a: Configure Cypress commands in the test phase of the build specification.
+    facts: [cypress-tests]
   - id: amplify-001
     q: A frontend team wants to deploy a React web app from Git with continuous deployment and global delivery, without managing servers. Which AWS service fits?
     a: AWS Amplify (Amplify Hosting).
@@ -46,6 +53,7 @@ Amplify also supports iOS apps with serverless cloud backends.
 
 ### Exam cues
 
+- If the question says run browser tests during an Amplify Hosting build, think Cypress in the test phase, because the build specification supports it.
 - If the question says build and deploy frontend web or mobile apps quickly, think AWS Amplify.
 
 ### Remember

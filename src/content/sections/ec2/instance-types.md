@@ -102,7 +102,17 @@ facts:
   - id: source-dest-check
     text: Source and destination checks are enabled by default and prevent an EC2 instance from receiving traffic not addressed to it.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html#EIP_Disable_SrcDestCheck
+  - id: describe-all
+    text: "EC2 DescribeInstances can list instances without a list of instance IDs."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeInstances.html
+  - id: web-app
+    text: "An EC2 instance can run an Apache and PHP web application that connects to an Aurora MySQL database."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Tutorials.WebServerDB.CreateWebServer.html
 cards:
+  - id: ec2-236
+    q: "Must an EC2 DescribeInstances request supply instance IDs?"
+    a: "No. It can describe instances without supplying IDs."
+    facts: [describe-all]
   - id: ec2-030
     q: A company runs a web server that uses CPU, memory and network in roughly equal amounts. Which EC2 instance category fits?
     a: General purpose.
@@ -204,6 +214,8 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 
 ### Exam cues
 
+- If the question says list EC2 instances without known IDs, think DescribeInstances, because instance IDs are optional.
+- If the question says host an Apache and PHP application with a MySQL-compatible database, think EC2 with Aurora MySQL, because the application can connect to that database.
 - If the question says an S3-backed EC2 AMI, think instance store root on supported Linux instance types, because that image uses a local root volume.
 - If the question says select an EC2 instance for network throughput, think instance type and size, because bandwidth varies across them.
 - If the question says an EC2 instance must forward traffic for another host, think disable source and destination checks, because they are enabled by default.

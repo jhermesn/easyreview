@@ -47,6 +47,15 @@ facts:
     text: AWS CLI v2 uses a client-side display pager by default; --no-cli-pager disables that display
       pager without disabling API pagination.
     source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html#cli-usage-pagination-clientside
+  - id: s3api-list-options
+    text: "AWS CLI s3api list-objects supports --page-size, --max-items and --starting-token for pagination."
+    source: https://docs.aws.amazon.com/cli/latest/reference/s3api/list-objects.html#options
+  - id: s3-transfer-filters
+    text: "AWS CLI s3 cp, mv, sync and rm support --include and --exclude filters for file and object selection."
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html
+  - id: s3-list-summary
+    text: "The AWS CLI s3 ls --summarize option prints object count and total size for a listing."
+    source: https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html#options
 diagrams:
   - id: cli-pagination
     title: The CLI follows service pages
@@ -102,6 +111,10 @@ cards:
     trap: true
     facts:
       - pager
+  - id: cli-014
+    q: "Which AWS CLI options control pagination of s3api list-objects results?"
+    a: "Use --page-size for service requests and --max-items with --starting-token for CLI output pages. The s3 ls --summarize option reports totals instead."
+    facts: [s3api-list-options, s3-list-summary]
 ---
 The AWS Command Line Interface (CLI) reports errors that help identify why a command failed. For an access denied error, check the caller's identity and permissions.
 
@@ -113,6 +126,7 @@ The AWS Command Line Interface (CLI) reports errors that help identify why a com
 
 ### Exam cues
 
+- If the question says paginate an S3 API listing, think `--page-size` or `--max-items`, because S3 transfer filters select files rather than control pagination.
 - If a deployment command returns access denied, think check the caller's identity and permissions, because the error points to an access problem.
 - If a command has invalid parameters, think correct the syntax or values, because the request needs correction.
 

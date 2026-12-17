@@ -3,6 +3,15 @@ title: Parameter Store tiers and policies
 level: associate
 order: 130
 facts:
+  - id: parameter-resource-policy
+    text: PutResourcePolicy can share an advanced Parameter Store parameter with another account.
+    source: https://docs.aws.amazon.com/cli/latest/reference/ssm/put-resource-policy.html
+  - id: parameter-shared-key
+    text: A shared SecureString requires a customer managed KMS key shared separately with the recipient.
+    source: https://docs.aws.amazon.com/cli/latest/reference/ssm/put-resource-policy.html
+  - id: parameter-runtime-read
+    text: A Parameter Store update is returned on the next read, so an application that reads it at runtime can use the new value without redeployment.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
   - id: parameter-types
     text: Parameter Store supports String, comma-separated StringList and encrypted SecureString values.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/param-create-cli.html#param-create-cli
@@ -74,6 +83,14 @@ facts:
     text: GetParametersByPath supports recursive retrieval of parameters below a path.
     source: https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_GetParametersByPath.html#systemsmanager-GetParametersByPath-request-Recursive
 cards:
+  - id: systems-manager-152
+    q: What permissions does a cross-account Systems Manager SecureString share require?
+    a: Share an advanced parameter and separately grant access to its customer managed KMS key.
+    facts: [parameter-resource-policy, parameter-shared-key]
+  - id: systems-manager-151
+    q: How can an application use an updated Systems Manager Parameter Store value without redeployment?
+    a: Read the parameter at runtime. The next read returns the updated value.
+    facts: [parameter-runtime-read]
   - id: systems-manager-005
     q: How do Systems Manager Parameter Store standard and advanced parameters differ?
     a: "Standard: 4 KB values, 10000 parameters per account and Region, no additional storage charge and
@@ -156,6 +173,8 @@ Parameter Store keeps application configuration as named values. The tier determ
 
 ### Exam cues
 
+- If the question says another account must decrypt a shared SecureString, think separate KMS key access, because sharing the advanced parameter does not grant access to its key.
+- If the question says application configuration must change without a deployment, think a runtime Parameter Store read, because the next read returns the updated value.
 - If the question says compare secret storage costs, think Secrets Manager secret and retrieval charges plus applicable KMS key and usage charges.
 - If the question says configuration needs parameter policies, think the advanced tier, because standard parameters do not support policies.
 - If the question says credentials require automatic rotation, think Secrets Manager, because AWS recommends it for that requirement.

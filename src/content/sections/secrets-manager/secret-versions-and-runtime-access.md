@@ -50,6 +50,45 @@ facts:
   - id: deletion-recovery-window
     text: "Secrets Manager does not delete a secret at once: it makes the secret inaccessible and schedules deletion after a recovery window of at least seven days, during which restore-secret can bring it back."
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_delete-secret.html
+  - id: beanstalk-refresh
+    text: "Elastic Beanstalk environment variables that reference a Secrets Manager secret do not automatically refresh after rotation."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.secrets.env-vars.html
+  - id: secret-policy
+    text: A cross-account Secrets Manager read requires a secret resource policy allowing the consumer
+      principal and an identity policy allowing that principal to read the secret.
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html
+  - id: key-type
+    text: Cross-account secret access cannot use aws/secretsmanager; encrypt with a customer managed KMS
+      key.
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html
+  - id: key-policy
+    text: A cross-account reader needs kms:Decrypt allowed by both the owning key policy and its own
+      identity policy.
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html
+  - id: arn
+    text: GetSecretValue requires an ARN for another account secret; AWS recommends a complete ARN
+      rather than a partial ARN.
+    source: https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_GetSecretValue.html#API_GetSecretValue_RequestParameters
+  - id: cache-hour
+    text: The Secrets Manager Python caching component refreshes secrets every hour by default and
+      allows configuring the refresh interval.
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_cache-python.html
+  - id: cache-invalidation
+    text: The Secrets Manager Python caching component does not implement cache invalidation and is not
+      security hardened.
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_cache-python.html
+  - id: cache
+    text: AWS recommends client-side caching of secret values to improve retrieval speed and reduce API
+      costs.
+    source: https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_GetSecretValue.html
+  - id: logs
+    text: For Lambda rotation failures, AWS recommends starting with CloudWatch logs and checking that
+      every rotation step was attempted.
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/troubleshoot_rotation.html
+  - id: network
+    text: A Lambda rotation function needs network access to both Secrets Manager and the target
+      database or service; check endpoint access and security group rules.
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/troubleshoot_rotation.html
 cards:
   - id: secrets-manager-011
     q: What does Secrets Manager return when GetSecretValue has no VersionId or VersionStage?
@@ -87,6 +126,39 @@ cards:
     q: "An operator deleted an AWS Secrets Manager secret yesterday, and an application now fails without it. Can the secret be recovered?"
     a: "Yes, while its recovery window lasts (at least seven days): restore the secret before the deletion date."
     facts: [deletion-recovery-window]
+  - id: secrets-manager-042
+    q: "Does AWS Elastic Beanstalk automatically refresh environment variables after a Secrets Manager secret rotates?"
+    a: "No. Refresh the environment to retrieve the updated value."
+    facts: [beanstalk-refresh]
+  - id: secrets-manager-008
+    q: An application must read a Secrets Manager secret in another account. What permissions and
+      encryption are required?
+    a: Allow the consumer principal in the secret resource policy and its identity policy. Use a
+      customer managed KMS key, with kms:Decrypt allowed by its key policy and the consumer identity
+      policy. Retrieve using the secret ARN.
+    facts:
+      - secret-policy
+      - key-type
+      - key-policy
+      - arn
+    trap: true
+  - id: secrets-manager-022
+    q: What is the default refresh interval of the Secrets Manager Python caching component?
+    a: One hour. The refresh interval is configurable; the component does not implement cache
+      invalidation.
+    facts:
+      - cache-hour
+      - cache-invalidation
+  - id: secrets-manager-023
+    q: An application uses the Secrets Manager Python cache and begins rejecting new database
+      connections after rotation. What should the team inspect?
+    a: Compare the cached credential with the current version and inspect the refresh configuration.
+      Also check rotation logs and target connectivity before concluding that caching is the cause.
+    facts:
+      - cache
+      - cache-hour
+      - logs
+      - network
 ---
 Secrets Manager stores encrypted credentials separately from application code. A secret has metadata and versions of its value; applications retrieve the required version at runtime, meaning while the application is running.
 
@@ -107,11 +179,13 @@ Secrets Manager stores encrypted credentials separately from application code. A
 
 ### Exam cues
 
+- If the question says an Elastic Beanstalk environment still has a rotated secret, think refresh the environment, because secret-backed environment variables do not update automatically.
 - If the question says avoid embedding database passwords in Lambda configuration, think runtime retrieval from Secrets Manager, because the function can retrieve the stored secret.
 - If the question says a Lambda function needs database credentials, think Secrets Manager, because AWS recommends it over environment variables for sensitive values.
 - If the question says read the current password without pinning a version, think GetSecretValue without version selectors, because AWSCURRENT is the default.
 - If the question says ECS kept the old password after rotation, think new tasks, because startup injection does not refresh a running container.
 - If the question says a secret was deleted by mistake, think restore during the recovery window, because deletion waits at least seven days.
+- If the question says an application reads a secret often and must cut latency and API calls, think a client-side caching component, because it serves the secret from memory and refreshes it on an interval (one hour by default).
 
 ### Remember
 
@@ -119,5 +193,6 @@ Secrets Manager stores encrypted credentials separately from application code. A
 - Retrieval requires secretsmanager:GetSecretValue and, for a customer managed key, kms:Decrypt.
 - GetSecretValue defaults to AWSCURRENT.
 - AWSPREVIOUS is a version label, not a command that changes the database password.
+- Cross-account reads need the secret's resource policy, the caller's identity policy and a customer managed KMS key that allows decryption.
 
 > **Trap:** Updating a Secrets Manager version does not refresh an environment variable already injected into a running ECS container.

@@ -77,6 +77,15 @@ facts:
   - id: openapi-import
     text: "API Gateway can create or update a REST API by importing an OpenAPI 2.0 or 3.0 definition file, and can export an API as an OpenAPI definition."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api.html#api-gateway-import-api
+  - id: invoke-url
+    text: "The default REST API invoke URL uses HTTPS and includes the API identifier, Region and stage name."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-call-api.html
+  - id: custom-domain-mapping
+    text: "A REST API mapping associates a custom domain path with an API stage."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-mappings.html
+  - id: stage-variable-template
+    text: "A REST API mapping template can pass a stage variable to a Lambda integration."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html
 diagrams:
   - id: api-deployment-stage
     title: Publishing a REST API configuration
@@ -195,6 +204,14 @@ cards:
     q: "A team keeps its REST API definition in an OpenAPI file in Git. How does it create the API in API Gateway from that file?"
     a: "Import the OpenAPI 2.0 or 3.0 definition into API Gateway, which builds or updates the REST API from it."
     facts: [openapi-import]
+  - id: api-gateway-078
+    q: "How do API Gateway REST API stages give clients distinct default invocation URLs?"
+    a: "The default HTTPS invoke URL includes the stage name, along with the API identifier and Region."
+    facts: [invoke-url]
+  - id: api-gateway-079
+    q: "How can a custom hostname and path route requests to an API Gateway REST API stage?"
+    a: "Create a custom domain and an API mapping from the path to the stage."
+    facts: [custom-domain-mapping]
 ---
 A REST API deployment is a fixed snapshot of the API configuration. A stage is the named reference clients use to reach a deployment, allowing a release to be attached to a new or existing stage.
 
@@ -213,6 +230,8 @@ A REST API deployment is a fixed snapshot of the API configuration. A stage is t
 
 ### Exam cues
 
+- If the question says route a custom domain path to a REST API stage, think an API mapping, because it associates the path with the stage.
+- If the question says pass stage-specific configuration to a Lambda integration, think a mapping template using a stage variable, because its value is set per stage.
 - If the question says a REST API integration edit is invisible to callers, think create and associate a new deployment, because the stage still references an earlier snapshot.
 - If the question says test and production should call different Lambda aliases, think stage variables plus explicit invoke permissions, because selecting a function does not grant permission to call it.
 - If the question says HTTP API changes publish automatically, think automatic deployments on that HTTP API stage, because that option releases changes without a manual deployment.

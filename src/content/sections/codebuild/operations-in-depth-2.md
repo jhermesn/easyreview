@@ -25,9 +25,6 @@ facts:
   - id: secondary-files-required
     text: The top-level artifacts.files sequence is required even if the buildspec defines only secondary artifacts.
     source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec.artifacts.secondary-artifacts
-  - id: upload-after-failure
-    text: CodeBuild always attempts the UPLOAD_ARTIFACTS phase even if the BUILD phase fails.
-    source: https://docs.aws.amazon.com/codebuild/latest/userguide/view-build-details-phases.html
 cards:
   - id: codebuild-020
     q: A CodePipeline build needs a compiled package and a separate test bundle from one CodeBuild
@@ -57,11 +54,6 @@ cards:
     a: No. The top-level `artifacts.files` sequence is still required.
     trap: true
     facts: [secondary-files-required]
-  - id: codebuild-055
-    q: A CodeBuild BUILD phase fails. Is the artifact upload phase skipped?
-    a: No. CodeBuild still attempts `UPLOAD_ARTIFACTS`.
-    trap: true
-    facts: [upload-after-failure]
 ---
 CodeBuild artifacts carry build files into later CodePipeline actions or to S3. The settings differ between pipeline-managed outputs and standalone S3 output, so match the artifact configuration to how the build is used.
 

@@ -269,7 +269,8 @@
                 "app-runner/web-application-deployment-and-availability",
                 "rds/blue-green-deployments",
                 "reference-architectures/container-delivery-pipeline",
-                "elastic-beanstalk/applications-environments-and-roles"
+                "elastic-beanstalk/applications-environments-and-roles",
+                "elastic-beanstalk/design-details"
               ]
             },
             {
@@ -407,6 +408,7 @@
                 "elastic-beanstalk/database-lifecycle",
                 "elastic-beanstalk/operations-in-depth-2",
                 "lambda/versions-and-aliases",
+                "lambda/design-details-4",
                 "sam/gradual-deployments",
                 "reference-architectures/canary-release-with-automatic-rollback"
               ]
@@ -467,6 +469,7 @@
               "text": "Composing and deploying IaC templates (for example, AWS SAM, AWS CloudFormation, AWS CDK)",
               "sections": [
                 "cloudformation/template-structure-and-dependencies",
+                "cloudformation/design-details-3",
                 "cloudformation/parameters-mappings-and-conditions",
                 "cloudformation/design-details-2",
                 "cloudformation/operations-in-depth-3",
@@ -525,6 +528,7 @@
                 "cloudformation/cross-account-and-region-outputs",
                 "cloudformation/macros-and-transforms",
                 "serverless-application-repository/application-sharing-and-deployment",
+                "serverless-application-repository/design-details",
                 "serverless-application-repository/operations-in-depth",
                 "service-catalog/notification-and-tag-update-constraints",
                 "cloudformation/reusable-modules"
@@ -627,6 +631,7 @@
                 "event-processing-patterns/routing-queuing-and-streaming",
                 "systems-manager/automation-runbooks-and-approvals",
                 "step-functions/service-integration-patterns",
+                "step-functions/design-details-2",
                 "step-functions/operations-in-depth",
                 "eventbridge/scheduler",
                 "eventbridge/operations-in-depth"
@@ -640,6 +645,7 @@
                 "sdks/credential-providers-pagination-and-retries",
                 "sdks/operations-in-depth",
                 "cloudformation/template-structure-and-dependencies",
+                "cloudformation/design-details-3",
                 "cloudformation/operations-in-depth-3",
                 "cli/pagination-and-error-handling",
                 "cli/design-details",
@@ -670,7 +676,9 @@
               "sections": [
                 "lambda/idempotent-automation",
                 "step-functions/retry-and-catch",
+                "step-functions/design-details",
                 "step-functions/service-integration-patterns",
+                "step-functions/design-details-2",
                 "step-functions/operations-in-depth",
                 "sdks/credential-providers-pagination-and-retries",
                 "sdks/operations-in-depth",
@@ -748,6 +756,7 @@
               "sections": [
                 "disaster-recovery/availability-replication-and-backup",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-7",
                 "rds/design-details-2",
                 "rds/operations-in-depth",
                 "aurora/global-database-switchover-and-failover",
@@ -822,10 +831,13 @@
                 "efs/operations-in-depth",
                 "efs/basics",
                 "cloudfront/functions-and-lambda-at-edge",
+                "cloudfront/design-details-2",
                 "route53/cross-account-dns-sharing",
                 "dynamodb/indexes-and-read-consistency",
+                "dynamodb/design-details-2",
                 "dynamodb/operations-in-depth",
                 "route53/public-zone-delegation",
+                "route53/design-details",
                 "reference-architectures/multi-region-automated-failover"
               ]
             },
@@ -850,11 +862,13 @@
                 "ec2-auto-scaling/design-details-2",
                 "ec2-auto-scaling/operations-in-depth",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-7",
                 "rds/design-details-2",
                 "rds/operations-in-depth",
                 "aurora/global-database-switchover-and-failover",
                 "aurora/operations-in-depth",
                 "route53/routing-policies",
+                "route53/design-details",
                 "route53/basics",
                 "route53/dns-failover-and-testing",
                 "route53/operations-in-depth",
@@ -902,6 +916,8 @@
               "sections": [
                 "event-processing-patterns/routing-queuing-and-streaming",
                 "lambda/invocation-and-retries",
+                "lambda/design-details-5",
+                "lambda/design-details-4",
                 "lambda/design-details-2",
                 "lambda/design-details",
                 "lambda/operations-in-depth-2",
@@ -924,6 +940,7 @@
                 "eks/cluster-compute-options",
                 "eks/operations-in-depth",
                 "ecs/task-definitions-tasks-and-services",
+                "ecs/design-details-2",
                 "eks-distro/self-managed-kubernetes",
                 "rosa/managed-openshift",
                 "ecs/ecs-anywhere",
@@ -942,6 +959,7 @@
                 "eks/pod-and-node-scaling",
                 "eks/operations-in-depth",
                 "dynamodb/capacity-scaling-and-throttling",
+                "dynamodb/design-details-2",
                 "dynamodb/operations-in-depth",
                 "compute-optimizer/resource-rightsizing",
                 "compute-optimizer/operations-in-depth",
@@ -950,8 +968,11 @@
                 "lambda/concurrency-controls",
                 "lambda/design-details-3",
                 "rds/proxy-connection-pooling",
+                "rds/design-details-7",
                 "rds/operations-in-depth",
-                "lambda/memory-timeout-and-snapstart"
+                "lambda/memory-timeout-and-snapstart",
+                "lambda/design-details-5",
+                "lambda/design-details-4"
               ]
             },
             {
@@ -991,6 +1012,7 @@
               "text": "Deploying container-based applications (for example, Amazon ECS, Amazon EKS)",
               "sections": [
                 "ecs/task-definitions-tasks-and-services",
+                "ecs/design-details-2",
                 "ecs/rolling-deployments",
                 "eks/deployments-and-readiness",
                 "app2container/application-containerization-and-availability",
@@ -1007,6 +1029,7 @@
               "text": "Deploying workloads in multiple Regions for global scalability",
               "sections": [
                 "route53/routing-policies",
+                "route53/design-details",
                 "route53/basics",
                 "route53/operations-in-depth",
                 "codepipeline/cross-region-actions",
@@ -1030,14 +1053,19 @@
                 "fargate/compute-and-isolation",
                 "fargate/basics",
                 "ecs/task-definitions-tasks-and-services",
+                "ecs/design-details-2",
                 "fargate/private-subnet-connectivity",
                 "lambda/vpc-connectivity",
                 "lambda/design-details-3",
                 "lambda/operations-in-depth",
                 "lambda/memory-timeout-and-snapstart",
+                "lambda/design-details-5",
+                "lambda/design-details-4",
                 "api-gateway/integrations-and-monitoring",
+                "api-gateway/design-details",
                 "api-gateway/operations-in-depth",
                 "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/design-details-2",
                 "reference-architectures/serverless-event-driven-application",
                 "appsync/basics",
                 "appsync/graphql-apis-and-real-time-data"
@@ -1085,10 +1113,12 @@
                 "application-recovery-controller/zonal-shift",
                 "disaster-recovery/data-plane-and-control-plane-failover",
                 "dynamodb/backups-and-point-in-time-recovery",
+                "dynamodb/design-details-2",
                 "ebs/snapshots-and-cross-az-recovery",
                 "ebs/basics",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details-5",
+                "rds/design-details-6",
                 "rds/operations-in-depth",
                 "s3/versioning-and-delete-markers",
                 "s3/design-details-5",
@@ -1173,6 +1203,8 @@
                 "cloudwatch/operations-in-depth-2",
                 "cloudwatch/operations-in-depth",
                 "xray/service-instrumentation",
+                "xray/design-details",
+                "xray/operations-in-depth-3",
                 "xray/operations-in-depth-2",
                 "cloudwatch/cross-account-observability",
                 "cloudwatch/real-user-monitoring",
@@ -1180,6 +1212,7 @@
                 "managed-prometheus/workspaces-ingestion-and-promql",
                 "managed-prometheus/managed-collectors-and-remote-write",
                 "api-gateway/integrations-and-monitoring",
+                "api-gateway/design-details",
                 "api-gateway/operations-in-depth",
                 "reference-architectures/centralized-observability"
               ]
@@ -1402,10 +1435,12 @@
               "text": "Configuring AWS X-Ray for different services (for example, containers, Amazon API Gateway, Lambda)",
               "sections": [
                 "xray/service-instrumentation",
+                "xray/design-details",
                 "xray/operations-in-depth-2",
                 "adot/instrumentation-collectors-and-exporters",
                 "adot/operations-in-depth",
-                "xray/sampling-rules"
+                "xray/sampling-rules",
+                "xray/operations-in-depth-3"
               ]
             },
             {
@@ -1414,6 +1449,7 @@
               "text": "Analyzing real-time log streams (for example, using Amazon Kinesis Data Streams)",
               "sections": [
                 "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "kinesis-data-streams/design-details",
                 "kinesis-data-streams/operations-in-depth-2",
                 "kinesis-data-streams/operations-in-depth",
                 "managed-service-for-apache-flink/stream-processing-workloads",
@@ -1454,6 +1490,8 @@
                 "eventbridge/event-buses-and-patterns",
                 "eventbridge/operations-in-depth",
                 "lambda/invocation-and-retries",
+                "lambda/design-details-5",
+                "lambda/design-details-4",
                 "lambda/design-details-2",
                 "lambda/design-details",
                 "lambda/operations-in-depth-2",
@@ -1471,6 +1509,7 @@
                 "ec2-auto-scaling/scaling-policy-selection",
                 "ec2-auto-scaling/operations-in-depth",
                 "dynamodb/capacity-scaling-and-throttling",
+                "dynamodb/design-details-2",
                 "dynamodb/operations-in-depth",
                 "rds/storage-autoscaling-and-metrics",
                 "rds/design-details-2",
@@ -1509,6 +1548,7 @@
                 "route53/endpoint-and-calculated-health-checks",
                 "route53/alarm-based-health-checks",
                 "route53/alias-records-and-target-health",
+                "route53/design-details",
                 "route53/operations-in-depth"
               ]
             },
@@ -1520,6 +1560,7 @@
                 "ec2-auto-scaling/scaling-policy-selection",
                 "ec2-auto-scaling/operations-in-depth",
                 "dynamodb/capacity-scaling-and-throttling",
+                "dynamodb/design-details-2",
                 "dynamodb/operations-in-depth",
                 "rds/storage-autoscaling-and-metrics",
                 "rds/design-details-2",
@@ -1600,6 +1641,7 @@
                 "route53/endpoint-and-calculated-health-checks",
                 "route53/alarm-based-health-checks",
                 "route53/alias-records-and-target-health",
+                "route53/design-details",
                 "route53/operations-in-depth",
                 "elastic-load-balancing/target-health-and-fail-open",
                 "elastic-load-balancing/design-details-3",
@@ -1671,13 +1713,18 @@
                 "sqs/visibility-retention-and-polling",
                 "sqs/dead-letter-queues-and-redrive",
                 "lambda/queue-and-stream-event-sources",
+                "lambda/design-details-4",
                 "lambda/design-details-3",
                 "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "kinesis-data-streams/design-details",
                 "kinesis-data-streams/operations-in-depth",
                 "step-functions/retry-and-catch",
+                "step-functions/design-details",
                 "step-functions/service-integration-patterns",
+                "step-functions/design-details-2",
                 "step-functions/operations-in-depth",
                 "dynamodb/streams-and-consumer-limits",
+                "dynamodb/design-details-2",
                 "eventbridge/target-retries-and-dead-letter-queues",
                 "eventbridge/archive-and-replay",
                 "eventbridge/pipes-filtering-and-enrichment",
@@ -1685,6 +1732,7 @@
                 "kinesis-data-streams/enhanced-fan-out-and-checkpoints",
                 "kinesis-data-streams/operations-in-depth-2",
                 "lambda/async-destinations-and-dead-letter-queues",
+                "lambda/design-details-5",
                 "lambda/operations-in-depth",
                 "sns/subscription-filters",
                 "sns/operations-in-depth",
@@ -1775,6 +1823,7 @@
               "sections": [
                 "observability-strategy/signal-and-tool-selection",
                 "xray/traces-segments-and-propagation",
+                "xray/design-details",
                 "xray/operations-in-depth"
               ]
             },
@@ -1798,6 +1847,8 @@
               "sections": [
                 "observability-strategy/incident-correlation-and-bottlenecks",
                 "xray/trace-analysis-and-retention",
+                "xray/design-details",
+                "xray/operations-in-depth-3",
                 "xray/operations-in-depth-2",
                 "xray/annotations-metadata-and-groups"
               ]
@@ -1829,6 +1880,7 @@
                 "ec2-auto-scaling/launch-failure-troubleshooting",
                 "eks/pod-troubleshooting",
                 "ec2/ip-addresses-and-network-interfaces",
+                "ec2/design-details-7",
                 "ec2/operations-in-depth-3"
               ]
             }
@@ -1852,13 +1904,16 @@
                 "iam/identities-roles-and-instance-profiles",
                 "iam/roles-basics",
                 "iam/policy-evaluation",
+                "iam/design-details-4",
                 "iam/design-details-3",
                 "iam/permissions-boundaries-and-session-policies",
                 "iam/saml-and-oidc-federation",
                 "iam/design-details-2",
                 "iam/operations-in-depth",
                 "api-gateway/authentication-and-api-keys",
+                "api-gateway/design-details",
                 "iam/root-user",
+                "iam/more-essentials-3",
                 "iam/users-groups-and-policies",
                 "iam/design-details",
                 "iam/more-essentials-2",
@@ -1905,6 +1960,7 @@
               "text": "Designing policies to enforce least privilege access",
               "sections": [
                 "iam/policy-evaluation",
+                "iam/design-details-4",
                 "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/access-analyzer",
@@ -1945,6 +2001,7 @@
               "text": "Managing permissions to control access to human and machine identities (for example, enabling multi-factor authentication [MFA], AWS STS, IAM profiles)",
               "sections": [
                 "iam/identities-roles-and-instance-profiles",
+                "iam/design-details-4",
                 "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/roles-basics",
@@ -1999,10 +2056,12 @@
                 "shield/response-team-and-proactive-engagement",
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/design-details-4",
                 "vpc/operations-in-depth",
                 "vpc/route-tables-and-peering",
                 "vpc/design-details",
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "network-firewall/operations-in-depth",
                 "waf/web-acl-logs"
               ]
@@ -2027,6 +2086,7 @@
                 "macie/design-details",
                 "macie/operations-in-depth",
                 "kms/key-policies-and-grants",
+                "kms/design-details-2",
                 "kms/operations-in-depth-2",
                 "kms/key-rotation",
                 "kms/design-details",
@@ -2089,6 +2149,7 @@
               "text": "Encrypting data in transit and data at rest (for example, AWS KMS, AWS CloudHSM, ACM)",
               "sections": [
                 "kms/envelope-encryption-and-context",
+                "kms/design-details-2",
                 "kms/design-details",
                 "kms/operations-in-depth-3",
                 "cloudhsm/dedicated-hsm-workloads",
@@ -2100,6 +2161,7 @@
                 "site-to-site-vpn/tunnels-connectivity-and-bandwidth",
                 "direct-connect/private-connectivity-and-encryption",
                 "ebs/encryption-and-regional-copies",
+                "ebs/design-details-3",
                 "ebs/operations-in-depth-2",
                 "kms/multi-region-keys",
                 "kms/operations-in-depth",

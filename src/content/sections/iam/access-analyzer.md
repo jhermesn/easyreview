@@ -54,6 +54,12 @@ facts:
   - id: finding-details
     text: "An IAM Access Analyzer external access finding identifies the resource, external principal and granted actions."
     source: https://docs.aws.amazon.com/access-analyzer/latest/APIReference/API_Finding.html
+  - id: unused-role-window
+    text: "An IAM Access Analyzer unused role finding identifies a role with no access activity during the selected usage window."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings.html
+  - id: external-s3-buckets
+    text: "IAM Access Analyzer identifies supported S3 buckets that can be accessed publicly or from another AWS account."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-analyzer.html
 cards:
   - id: iam-022
     q: Which IAM Access Analyzer capabilities help review and reduce permissions?
@@ -88,6 +94,14 @@ cards:
     q: "How can IAM Access Analyzer check a proposed resource policy before deployment?"
     a: "Create an access preview to inspect potential public and cross-account access."
     facts: [access-preview]
+  - id: iam-181
+    q: "What does an IAM Access Analyzer unused role finding indicate?"
+    a: "The role had no access activity during the selected usage window."
+    facts: [unused-role-window]
+  - id: iam-182
+    q: "Which IAM Access Analyzer finding helps identify S3 buckets shared outside an account?"
+    a: "An external access finding identifies supported buckets accessible publicly or from another account."
+    facts: [external-s3-buckets]
 ---
 
 IAM Access Analyzer helps identify who can access resources, which access is unused, and how a policy changes permissions. Its findings guide a permission review; external findings describe what policy permits, not proof that anyone used that permission.
@@ -107,6 +121,8 @@ IAM Access Analyzer helps identify who can access resources, which access is unu
 
 ### Exam cues
 
+- If the question says find IAM roles with no recent access activity, think an unused access analyzer, because it evaluates the selected usage window.
+- If the question says identify S3 buckets shared outside the account, think IAM Access Analyzer external findings, because they identify public and cross-account access.
 - If the question says inspect a proposed resource policy before deployment, think Access Analyzer access preview, because it identifies possible public and cross-account access. Findings identify the resource, principal and permitted actions.
 - If the question says find resources shared outside an organization, think external analyzer with an organization zone of trust, because its findings describe external policy grants.
 - If the question says build a narrower policy from application activity, think policy generation from CloudTrail, because the template uses observed services and actions.

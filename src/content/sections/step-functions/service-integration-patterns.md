@@ -65,7 +65,14 @@ facts:
     text: AWS Health emits AWS_RISK_CREDENTIALS_EXPOSED when AWS detects an exposed IAM access key; AWS
       documents routing that event to a Step Functions remediation workflow.
     source: https://aws.amazon.com/blogs/compute/automate-your-it-operations-using-aws-step-functions-and-amazon-cloudwatch-events/
+  - id: batch-scheduler
+    text: "The AWS Batch scheduler decides when and where queued batch jobs run."
+    source: https://docs.aws.amazon.com/batch/latest/userguide/job_scheduling.html
 cards:
+  - id: step-functions-037
+    q: "What role does AWS Batch play in a Step Functions workflow that submits batch work?"
+    a: "AWS Batch schedules queued computing jobs; Step Functions can coordinate the workflow around them."
+    facts: [batch-scheduler, sync-job]
   - id: step-functions-007
     q: How do Step Functions request-response, .sync, and .waitForTaskToken integrations differ?
     a: Request-response waits for the API response. .sync waits for a supported job to finish.
@@ -175,6 +182,7 @@ Step Functions service integrations call work from a state machine, the definiti
 
 ### Exam cues
 
+- If the question says schedule queued batch work within a Step Functions workflow, think AWS Batch, because its scheduler decides when and where jobs run.
 - If the question says a Batch job must finish before the next step, think `.sync` on Standard, because submission success only means the API accepted the job.
 - If the question says repeat steps for each record, think Map; if it says run different checks together, think Parallel, because their units of concurrency differ.
 - If the question says wait until a future time, think Wait, because it delays workflow progress without invoking a worker.

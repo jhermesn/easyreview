@@ -127,7 +127,7 @@ facts:
     text: "A Lambda@Edge viewer-request function can authorize access to CloudFront content by checking the signature and user pool of a JSON web token issued by Amazon Cognito."
     source: https://aws.amazon.com/blogs/networking-and-content-delivery/authorizationedge-how-to-use-lambdaedge-and-json-web-tokens-to-enhance-web-application-security/
   - id: edge-personalization
-    text: "Lambda@Edge can tailor CloudFront responses using country or device headers; CloudFront adds its country header after viewer request, so country-based logic uses an origin-request trigger."
+    text: "Lambda@Edge can tailor CloudFront responses using country or device headers; for Lambda@Edge, CloudFront adds its country header after viewer request, so country-based logic uses an origin-request trigger."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-examples.html#lambda-examples-redirecting-examples
   - id: edge-unsupported-features
     text: "Lambda@Edge does not support attaching a function to a VPC or using Lambda layers."
@@ -364,10 +364,12 @@ The following table compares HTTP request and response functions.
 
 To expose the request body, the data sent with a request, to Lambda@Edge, select `Include Body`. CloudFront exposes it as base64, a text encoding for binary data, and truncates it at 40 KB for viewer request or 1 MB for origin request. Reading without replacement still forwards the full original body to the origin.
 
-For Amazon Cognito user pools, a viewer-request function can check a JSON web token (JWT), a signed token carrying identity claims, before protected content is served. Check its signature and user pool. For country-based response selection, use origin request: CloudFront adds its country header after viewer request. Keep country variants separate in the cache key. Lambda@Edge cannot use VPC attachment or Lambda layers.
+For Amazon Cognito user pools, a viewer-request function can check a JSON web token (JWT), a signed token carrying identity claims, before protected content is served. Check its signature and user pool. For country-based response selection with Lambda@Edge, use origin request: CloudFront adds its country header after viewer request. Lambda@Edge cannot use VPC attachment or Lambda layers.
 
 ### Exam cues
 
+- If the question says route CloudFront origin requests by country, think an origin-request Lambda@Edge function, because CloudFront adds its country header after viewer request.
+- If the question says validate a JWT before CloudFront serves cached content, think a viewer-request CloudFront Function, because it runs before cache lookup.
 - If the question says lightweight redirects or consistent cache keys, think CloudFront Functions at viewer request, because these are supported uses before cache lookup.
 - If the question says call an external service only before origin forwarding, think Lambda@Edge origin request, because CloudFront Functions can call only an origin of the same distribution, once per invocation, and origin request skips hits.
 - If the question says consult an identity service before serving cached private content, think Lambda@Edge viewer request, because origin-request authorization never sees cache hits.

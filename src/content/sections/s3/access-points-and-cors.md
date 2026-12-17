@@ -92,6 +92,15 @@ facts:
   - id: endpoint-console-deny
     text: "A bucket policy that denies requests not using a specified aws:SourceVpce also blocks S3 console access because console requests do not use that endpoint."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html#example-bucket-policies-restrict-accesss-vpc-endpoint
+  - id: cors-rule-match
+    text: "An S3 bucket CORS rule specifies allowed origins and methods, and allowed request headers for preflight checks."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html
+  - id: cors-exposed-headers
+    text: "S3 CORS ExposeHeaders identifies response headers that browser applications may read."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html#cors-expose-headers
+  - id: cors-preflight-age
+    text: "S3 CORS MaxAgeSeconds sets how long a browser may cache a preflight response."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html#cors-max-age
 diagrams:
   - id: s3-object-lambda-response
     title: Transforming an Object Lambda response
@@ -202,6 +211,14 @@ cards:
     q: "An Amazon S3 bucket becomes inaccessible from the console after its policy denies requests outside one VPC endpoint. Why?"
     a: "Console requests do not originate from that VPC endpoint. The aws:SourceVpce deny therefore blocks console access too."
     facts: [endpoint-console-deny]
+  - id: s3-332
+    q: "Where should a team configure the origins and methods permitted for browser access to an S3 bucket?"
+    a: "In the resource bucket CORS configuration. Access policies must still allow the request."
+    facts: [cors-rule-match, cors-browser]
+  - id: s3-321
+    q: "Which S3 CORS settings control browser access to response headers and preflight caching?"
+    a: "ExposeHeaders selects readable response headers. MaxAgeSeconds controls preflight response cache time."
+    facts: [cors-exposed-headers, cors-preflight-age]
 ---
 S3 access points give a shared bucket separate named entry points and permission controls. CORS, or cross-origin resource sharing, lets browser code use permitted resources from another origin; an origin combines protocol, host, and port.
 
@@ -214,6 +231,8 @@ S3 access points give a shared bucket separate named entry points and permission
 
 ### Exam cues
 
+- If the question says a browser request needs a permitted origin, method or request header, think the resource bucket CORS rules, because S3 matches those fields.
+- If the question says browser code cannot read a response header, think ExposeHeaders, because it selects headers available to the application. MaxAgeSeconds controls preflight caching.
 - If the question says an S3 access point is VPC-only, think restrict direct bucket access separately, because access point network controls apply to requests through that access point.
 - If the question says restrict S3 bucket access to a VPC, think a bucket policy using aws:SourceVpc, because an access point restriction alone applies to that access point.
 - If the question says different teams need different S3 policies for a shared dataset, think access points, because each endpoint has its own access controls.

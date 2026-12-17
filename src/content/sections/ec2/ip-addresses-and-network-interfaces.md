@@ -3,12 +3,6 @@ title: IP addresses and network interfaces
 level: associate
 order: 80
 facts:
-  - id: private-ip
-    text: Instances launched into an IPv6-only subnet get IPv6 addresses only, with no IPv4 address at all.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-vpc.html#ec2-ipv6-only-subnets
-  - id: private-ipv4
-    text: "An EC2 interface in an IPv4-only or dual-stack subnet has a primary private IPv4 address and can have secondary private IPv4 addresses from that subnet."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#eni-basics
   - id: eip
     text: An Elastic IP address is a static public IPv4 address allocated to your account until you release it; remapping it to another instance masks an instance failure.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#elastic-ip-addresses-eip
@@ -24,9 +18,6 @@ facts:
   - id: ebs-optimized
     text: An EBS-optimized instance provides dedicated bandwidth for Amazon EBS I/O to minimize contention with other traffic from the instance.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-optimization.html#ebs-optimization
-  - id: eip-quota
-    text: "Each AWS account has a default quota of five Elastic IP addresses per Region; addresses from a BYOIP pool do not count toward it."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-limit
   - id: eni-termination
     text: "Each network interface attached to an instance has a delete-on-termination setting that decides whether the interface is deleted or kept when the instance terminates."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#using-eni
@@ -39,15 +30,6 @@ facts:
   - id: stop-protection
     text: "Stop protection blocks accidental stop and termination through EC2, but not a shutdown run inside the operating system or Auto Scaling terminations."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-stop-protection.html#ec2-stop-protection
-  - id: split-horizon-dns
-    text: "EC2 private hostnames resolve only within the VPC; public hostnames resolve to private addresses for queries inside the VPC and public addresses for queries from the internet."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hostname-types.html
-  - id: public-ip-nat
-    text: "For EC2 internet access over IPv4, the instance uses its private address internally and the internet gateway translates traffic for its public IPv4 address."
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html#ip-addresses-and-nat
-  - id: enhanced-networking-free
-    text: "Enhanced networking uses SR-IOV for higher bandwidth, higher packets per second and lower latency between instances, at no additional charge."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/enhanced-networking.html
   - id: termination-protection-asg
     text: EC2 termination protection does not stop Auto Scaling from terminating unhealthy instances or terminating instances during scale-in.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingDisableAPITermination.html
@@ -75,9 +57,6 @@ facts:
   - id: interface-capacity
     text: "The EC2 instance type limits how many network interfaces can attach to an instance."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#eni-basics
-  - id: ipv6-reachability
-    text: "EC2 network interfaces can have multiple IPv6 addresses, and AWS supports both public and private IPv6 addressing; routing and security rules control reachability."
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html#ipv6-addressing
   - id: ssh-source-range
     text: "For EC2 SSH access, AWS recommends allowing port 22 only from specific trusted IP ranges; an IPv4 source of 0.0.0.0/0 permits traffic from any IPv4 address."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html#security-group-basics
@@ -105,10 +84,6 @@ cards:
     q: Which EC2 feature uses SR-IOV for higher packets per second and lower network latency?
     a: "Enhanced networking."
     facts: [ena]
-  - id: ec2-094
-    q: "How many Elastic IP addresses can an account allocate per Region by default?"
-    a: "Five. The quota can be raised, and addresses brought with BYOIP do not count."
-    facts: [eip-quota]
   - id: ec2-095
     q: "SSH to a new instance fails with Connection timed out. Where do you look first?"
     a: "At the network path: the security group and network ACL rules for port 22 (and NACL return ports), and the subnet route to the internet gateway."
@@ -121,18 +96,6 @@ cards:
     q: "An EC2 workload needs to minimize contention between EBS I/O and other instance network traffic. Which compute feature fits?"
     a: "Use an EBS-optimized instance. Its dedicated EBS bandwidth minimizes contention with other instance traffic."
     facts: [ebs-optimized]
-  - id: ec2-103
-    q: "Two instances in the same VPC talk using each other public DNS names. Does the traffic leave the VPC?"
-    a: "No. Inside the VPC the public DNS name resolves to the private IP address, so traffic stays private."
-    facts: [split-horizon-dns]
-  - id: ec2-117
-    q: "Which VPC component translates between an EC2 instance's private IPv4 address and its public IPv4 address for internet traffic?"
-    a: "The internet gateway. The instance uses its private address internally; public IPv4 translation happens at the gateway."
-    facts: [public-ip-nat]
-  - id: ec2-122
-    q: "Is there an extra charge for enabling EC2 enhanced networking for higher bandwidth and lower latency?"
-    a: "No. Enhanced networking has no additional charge on supported instance types."
-    facts: [enhanced-networking-free]
   - id: ec2-134
     q: Does EC2 termination protection prevent Auto Scaling from replacing an unhealthy instance or terminating it during scale-in?
     a: No. Termination protection does not stop those Auto Scaling actions.
@@ -142,26 +105,10 @@ cards:
     q: Which enhanced networking interface does an EC2 T3a instance use?
     a: Elastic Network Adapter (ENA). T3a is Nitro-based, and Nitro-based instances use ENA.
     facts: [t3a-nitro, nitro-ena]
-  - id: ec2-174
-    q: "Can an EC2 instance in an IPv6-only subnet have no IPv4 address?"
-    a: "Yes. An instance in an IPv6-only subnet receives IPv6 but no IPv4 address."
-    facts: [private-ip]
   - id: ec2-193
     q: "An Amazon EC2 instance cannot attach another secondary network interface. Which instance property should the operator check?"
     a: "The instance type's supported network interface count."
     facts: [interface-capacity]
-  - id: ec2-200
-    q: "An Amazon EC2 network interface has several IPv6 addresses. Does assigning IPv6 alone mean every address is reachable from the internet?"
-    a: "No. AWS supports public and private IPv6 addressing, and reachability depends on routing and security rules."
-    facts: [ipv6-reachability]
-  - id: ec2-202
-    q: "An Amazon EC2 private hostname cannot be resolved by an internet client. Where is that hostname intended to resolve?"
-    a: "Within the VPC. Public hostnames provide the public-facing name and use split-horizon resolution."
-    facts: [split-horizon-dns]
-  - id: ec2-203
-    q: "An application needs extra private IPv4 addresses on an existing Amazon EC2 network interface. What kind of addresses can the operator assign?"
-    a: "Secondary private IPv4 addresses from the interface's subnet."
-    facts: [private-ipv4]
   - id: ec2-224
     q: "An Amazon EC2 security group allows SSH on port 22 from 0.0.0.0/0. Which source restriction should the operator apply for administrator access?"
     a: "Limit the source to trusted administrator IP ranges."
@@ -178,14 +125,16 @@ revised:
     note: "Expanded interface addressing and SSH troubleshooting guidance."
     cards: []
 ---
-An EC2 instance's network identity is its network interfaces and their addresses. Knowing which addresses stay and which can move answers most failover and licensing questions.
+Network interfaces and Elastic IP addresses can preserve an EC2 workload's network identity when instances change. A network interface can move only within the same Availability Zone, while an Elastic IP address can be remapped to another instance.
 
 ### How it works
 
-1. Each instance has a primary network interface. IPv4-only and dual-stack subnets provide a private IPv4 address; IPv6-only subnets do not.
-2. It can also get a public IPv4 address, or an Elastic IP address you own and can move. The operating system uses the private address; the internet gateway translates IPv4 traffic for the public address.
-3. Extra network interfaces can be attached in the same AZ and moved between instances with their addresses.
-4. Enhanced networking and EBS optimization raise network and storage performance.
+1. Each instance has a primary network interface, and its instance type limits how many network interfaces it can attach.
+2. A secondary network interface can attach to an instance in the same Availability Zone and move to another instance there with its attributes.
+3. An Elastic IP address is a static public IPv4 address allocated to your account until you release it. Remapping it to another instance can mask an instance failure.
+4. Enhanced networking uses SR-IOV for higher network performance and lower CPU use on supported instance types. An EBS-optimized instance provides dedicated bandwidth for EBS I/O to minimize contention with other instance traffic.
+5. Termination protection blocks termination through the EC2 API or console, but an OS shutdown can still terminate the instance when its shutdown behavior is set to terminate.
+6. For SSH access, limit port 22 to trusted IP ranges; `0.0.0.0/0` allows traffic from any IPv4 address.
 
 | Need | Feature |
 |---|---|
@@ -197,24 +146,17 @@ An EC2 instance's network identity is its network interfaces and their addresses
 
 Check the instance type's network interface limit before adding secondary interfaces.
 
-An interface can carry multiple IPv6 addresses. Check whether the address space is public or private and inspect routing and security rules before assuming internet reachability.
-
-Private hostnames serve internal VPC resolution. Public hostnames use split-horizon DNS: private addresses inside the VPC and public addresses outside it.
-
-In IPv4-only or dual-stack subnets, an interface has a primary private IPv4 address and can also hold secondary private IPv4 addresses from its subnet.
-
 Limit SSH ingress on port 22 to trusted administrator address ranges. A source of `0.0.0.0/0` allows traffic from every IPv4 address.
 
-Associating an Elastic IP replaces the instance's automatic public IPv4 address and releases the old address to the Amazon pool.
+Associating an Elastic IP with an instance or its primary interface releases its automatic public IPv4 address to the Amazon pool.
 
 ### Exam cues
 
 - If the question says public IPv4 cost, think in-use and idle Amazon-provided addresses, because both can be charged.
 - If the question says EC2 public IPv4 assignment, think subnet defaults and launch settings, because the launch setting can override the subnet.
 - If the question says stop and start an EC2 instance, think retained private and Elastic IP addresses, because they persist with its network interfaces.
-- If the question says an IPv6-only subnet, think no IPv4 address, because the instance receives IPv6 only.
 - If the question says enhanced networking on a T3a instance, think ENA, because T3a uses the Nitro System.
-- If the question says move an EC2 network interface to a replacement, think a secondary interface, because the primary interface cannot be detached.
+- If the question says move an EC2 network interface to a replacement, think a secondary interface in the same Availability Zone, because its attributes move with it.
 - If the question says keep the same public IP across instance replacement, think Elastic IP.
 - If the question says MAC-bound license or a management network, think a secondary network interface.
 - If the question says prevent accidental termination, think termination protection (and check shutdown behavior).
@@ -222,9 +164,8 @@ Associating an Elastic IP replaces the instance's automatic public IPv4 address 
 ### Remember
 
 - Intel 82599 VF enhanced networking applies to older instance families, including C3, C4, D2, I2, most M4 and R3.
-- IPv6-only instances have no IPv4 address. Public IPv4 translation takes place at the internet gateway.
 - Network interfaces stay within one AZ.
 - Termination protection doesn't stop an OS-initiated terminate.
-- Enhanced networking: no additional charge.
+- Enhanced networking uses SR-IOV for higher network performance and lower CPU use on supported instance types.
 
-> **Trap:** A network interface can't move to an instance in another AZ, so it's not a cross-AZ failover tool. Use an Elastic IP, a load balancer or DNS for that.
+> **Trap:** A network interface cannot move to an instance in another Availability Zone, so it is not a cross-AZ failover tool.

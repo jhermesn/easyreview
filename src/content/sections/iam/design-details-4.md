@@ -1,0 +1,49 @@
+---
+title: "Role profiles and policy validation"
+level: associate
+order: 220
+facts:
+  - id: cli-role-profile
+    text: "An AWS CLI named profile can specify role_arn and a credential source, and --profile selects that profile."
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html#cli-role-overview
+  - id: describe-instances-dryrun
+    text: "EC2 DescribeInstances DryRun checks authorization and returns DryRunOperation when authorized or UnauthorizedOperation otherwise."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeInstances.html
+  - id: policy-json-syntax
+    text: "IAM JSON policy syntax uses commas between members and does not allow a trailing comma after the last member."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html
+cards:
+  - id: iam-187
+    q: "How can the AWS CLI select a configured IAM role for a command?"
+    a: "Create a named profile with role_arn and a credential source, then select it with --profile."
+    facts: [cli-role-profile]
+  - id: iam-188
+    q: "What do EC2 DescribeInstances DryRunOperation and UnauthorizedOperation mean?"
+    a: "DryRunOperation means the permission check succeeded; UnauthorizedOperation means it did not."
+    facts: [describe-instances-dryrun]
+  - id: iam-178
+    q: "What JSON punctuation should be checked when an IAM policy fails syntax validation?"
+    a: "Separate members with commas and omit the trailing comma after the last member."
+    facts: [policy-json-syntax]
+---
+An AWS CLI named profile can select a configured role. EC2 DryRun results and IAM policy JSON syntax help interpret authorization checks and policy validation.
+
+### How it works
+
+1. Put `role_arn` and a credential source in a named AWS CLI profile, then select that profile with `--profile`.
+2. EC2 `DescribeInstances` DryRun checks authorization. `DryRunOperation` means the check succeeded; `UnauthorizedOperation` means it did not.
+3. IAM policy JSON uses commas between members and has no trailing comma after the last member.
+
+### Exam cues
+
+- If the question says select a configured IAM role for an AWS CLI command, think a named profile with `role_arn` and a credential source, because `--profile` selects it.
+- If the question says interpret an EC2 `DescribeInstances` DryRun response, think `DryRunOperation` for an authorized check and `UnauthorizedOperation` for an unauthorized check, because the response reports whether authorization succeeded.
+- If the question says an IAM policy fails JSON syntax validation, think commas between members and no trailing comma after the last member.
+
+### Remember
+
+- `--profile` selects a configured named profile.
+- `DryRunOperation` means the authorization check succeeded; `UnauthorizedOperation` means it failed.
+- Separate JSON policy members with commas, but do not add a comma after the last member.
+
+> **Trap:** `UnauthorizedOperation` does not mean the authorization check succeeded; it means the check failed.

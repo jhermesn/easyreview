@@ -125,6 +125,9 @@ facts:
   - id: redshift-spectrum
     text: Amazon Redshift Spectrum runs Redshift SQL queries on external data in S3.
     source: https://docs.aws.amazon.com/redshift/latest/dg/c-spectrum-external-tables.html
+  - id: redshift-serverless-lake
+    text: Amazon Redshift Serverless can query data in an S3 data lake without a provisioned Redshift cluster.
+    source: https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-whatis.html
 diagrams:
   - id: athena-s3-query-results
     title: S3 log query with a customer-owned results bucket
@@ -259,6 +262,10 @@ cards:
     q: "Amazon QuickSight cannot read a KMS-encrypted Amazon Athena dataset in S3. Which access should the team check?"
     a: "S3 bucket access and KMS Decrypt permission for the QuickSight IAM role. The encrypted files require key authorization as well as data access."
     facts: [quicksight-encrypted-data]
+  - id: athena-028
+    q: Can Amazon Redshift Serverless query an Amazon S3 data lake without a provisioned cluster?
+    a: Yes. Redshift Serverless can query S3 data lake data without a provisioned cluster.
+    facts: [redshift-serverless-lake]
 ---
 Athena runs SQL, the language used to select and aggregate table data, directly over logs stored in S3. It is serverless: you do not manage the query servers. A table supplies the schema, meaning field names and types, while the log objects stay in S3.
 
@@ -287,8 +294,8 @@ Federated queries use connectors to read supported sources outside S3 in place. 
 
 ### Exam cues
 
+- If the question says query an S3 data lake with Amazon Redshift without provisioning a cluster, think Redshift Serverless, because it provides serverless warehouse capacity.
 - If the question says query S3 data from Amazon Redshift, think Redshift Spectrum, because Redshift SQL can query external tables.
-
 - If the question says occasional SQL over S3 service logs without servers, think Athena, because it queries those objects through table definitions.
 - If the question says access denied despite Athena permissions, think source data, catalog, results, and KMS permissions, because query permission alone does not grant those other accesses.
 - If the question says query supported databases outside S3 in place, think Federated Query, because its connectors access external sources.

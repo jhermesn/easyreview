@@ -30,15 +30,6 @@ facts:
   - id: appsync
     text: "AWS AppSync provides serverless GraphQL and Pub/Sub APIs that read from one or more data sources, such as DynamoDB, through a single GraphQL endpoint; pipeline resolvers run several functions in sequence to resolve one field."
     source: https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html#what-is-appsync
-  - id: private-dns-public-api
-    text: "When private DNS is enabled on an execute-api interface VPC endpoint, default public API hostnames in that VPC resolve to the private endpoint; a public custom domain name avoids this."
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-api-create.html
-  - id: private-sg-443
-    text: "The security group on an API Gateway interface VPC endpoint must allow inbound TCP port 443 from the VPC client CIDR or security group."
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-api-create.html
-  - id: cloudfront-forward-headers
-    text: "When CloudFront sits in front of a Regional API Gateway endpoint for dynamic content without caching, configure its cache behavior to forward all request headers."
-    source: https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/protecting-api-endpoints-bp4.html
   - id: cross-account-endpoint
     text: "An API Gateway private REST API resource policy can authorize a VPC endpoint owned by another AWS account and restrict access with aws:SourceVpce."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-api-create.html#apigateway-private-api-set-up-resource-policy
@@ -76,23 +67,6 @@ cards:
     q: "A read-heavy REST API behind Lambda and Aurora serves data that changes rarely. What cuts backend load with the least change?"
     a: "Turn on API Gateway stage caching. Responses are served from the cache for the TTL, which defaults to 300 seconds and goes up to 3,600 seconds."
     facts: [stage-cache]
-  - id: api-gateway-047
-    q: "An Amazon CloudFront distribution sits in front of a Regional API Gateway endpoint for dynamic content without caching. How should you configure the cache behavior?"
-    a: "Configure CloudFront to forward all request headers to the Regional API Gateway origin."
-    facts: [cloudfront-forward-headers, regional]
-  - id: api-gateway-056
-    q: "A VPC has an execute-api interface endpoint with private DNS enabled, and workloads inside it can no longer reach a public API Gateway API's default URL. Why, and what is one workaround?"
-    a: "Private DNS overrides `*.execute-api.<region>.amazonaws.com` in the VPC to point at the interface endpoint.\nPut a public custom domain name in front of the public API, or disable private DNS on the endpoint."
-    trap: true
-    facts: [private, private-dns-public-api]
-  - id: api-gateway-057
-    q: "EC2 instances in a VPC time out when calling a private API Gateway REST API through an interface VPC endpoint. What security group rule is required on the endpoint?"
-    a: "Allow inbound TCP port 443 from the requesting client CIDR range or security group."
-    facts: [private, private-sg-443]
-  - id: api-gateway-060
-    q: "An on-premises application must call a private Amazon API Gateway REST API over an existing Direct Connect connection to a VPC. Which access path fits?"
-    a: "Use the API Gateway interface VPC endpoint in the connected VPC. Private API access can extend to the on-premises network through Direct Connect."
-    facts: [private]
   - id: api-gateway-061
     q: "An application uses an interface VPC endpoint in one AWS account to invoke a private Amazon API Gateway REST API in another account. What must the API owner configure?"
     a: "An API resource policy authorizing that endpoint. Use `aws:SourceVpce` to restrict access to the intended VPC endpoint."
@@ -100,13 +74,13 @@ cards:
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
-    cards: [api-gateway-047]
+    cards: []
 ---
 API Gateway endpoint type decides where requests enter AWS, and throttling decides how many get through.
 
 ### How it works
 
-1. Choose an endpoint type per REST API: edge-optimized, Regional or private. Private APIs use an interface VPC endpoint, which can also serve an on-premises network connected to the VPC by Direct Connect. The API resource policy can authorize an endpoint in another account and restrict it with `aws:SourceVpce`.
+1. Choose an endpoint type per REST API: edge-optimized, Regional or private. A private API uses an interface VPC endpoint. Its resource policy can authorize an endpoint in another account and restrict it with `aws:SourceVpce`.
 2. Every request takes a token from a bucket that refills at the allowed rate.
 3. Limits apply from narrowest to widest: usage plan per client or method, stage method limits, account per Region, then AWS Regional limits.
 4. When the bucket is empty, API Gateway answers 429 Too Many Requests.
@@ -120,8 +94,7 @@ API Gateway endpoint type decides where requests enter AWS, and throttling decid
 ### Exam cues
 
 - If the question says global clients, think edge-optimized; same-Region or multi-Region with latency routing, think Regional.
-- If the question says private API access from a VPC or an on-premises network connected by Direct Connect, think an interface VPC endpoint, because it supplies the private entry point. Allow inbound TCP 443 from the clients on its security group.
-- If the question says dynamic API behind your own CloudFront distribution with no caching, think Regional endpoint with CloudFront forwarding all request headers.
+- If the question says private API access, think an interface VPC endpoint, because it supplies the private entry point.
 - If the question says 429 errors or protect the backend from bursts, think throttling settings, usage plans and caching.
 
 ### Remember
@@ -130,7 +103,5 @@ API Gateway endpoint type decides where requests enter AWS, and throttling decid
 - Default account quota: 10,000 requests per second, burst 5,000, per Region, shared by all APIs.
 - Throttle order: usage plan, stage method, account, AWS Regional.
 - 429 means throttled; retry with backoff.
-- Interface VPC endpoint security group for a private API: allow inbound TCP 443.
 
 > **Trap:** The account quota is shared by every API in the Region. Without stage or usage plan limits, one busy API can throttle all the others.
-> **Trap:** Enabling private DNS on an `execute-api` interface VPC endpoint makes default public API hostnames in that VPC resolve to the private endpoint; use a public custom domain name to reach public APIs.

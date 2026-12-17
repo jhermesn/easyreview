@@ -62,6 +62,18 @@ facts:
   - id: log-region
     text: An ALB access log S3 bucket must be in the same Region as the load balancer.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html#access-log-create-bucket
+  - id: clb-proxy-protocol
+    text: Classic Load Balancer can add a Proxy Protocol header with client IP and port information to TCP backend traffic when enabled.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-proxy-protocol.html#proxy-protocol
+  - id: clb-proxy-parser
+    text: A Classic Load Balancer backend must support Proxy Protocol before the feature is enabled.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-proxy-protocol.html#proxy-protocol-prerequisites
+  - id: x-forwarded-proto
+    text: ALB forwards X-Forwarded-Proto to identify the protocol used between the client and the load balancer.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/x-forwarded-headers.html#x-forwarded-proto
+  - id: waf-forbidden
+    text: An AWS WAF web ACL can block an Application Load Balancer request and cause an HTTP 403 response.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html#http-403-issues
 cards:
   - id: elastic-load-balancing-104
     q: Where must the S3 bucket for an Application Load Balancer's access logs be located?
@@ -101,6 +113,18 @@ cards:
     q: "An Application Load Balancer has a healthy target but returns HTTP 504 for some requests. Which target-side timeouts should the team investigate?"
     a: "Check connection establishment and target response time. A connection timeout or a response exceeding the idle timeout can cause an ALB-generated 504."
     facts: [gateway-timeout]
+  - id: elastic-load-balancing-117
+    q: How can a Classic Load Balancer TCP backend obtain the client IP address and port?
+    a: Enable Proxy Protocol and ensure the backend can parse its header.
+    facts: [clb-proxy-protocol, clb-proxy-parser]
+  - id: elastic-load-balancing-118
+    q: Which Application Load Balancer header tells a target whether the client used HTTP or HTTPS?
+    a: X-Forwarded-Proto identifies the client-to-load-balancer protocol.
+    facts: [x-forwarded-proto]
+  - id: elastic-load-balancing-119
+    q: An Application Load Balancer returns HTTP 403 for a request. Which associated security service can cause this response?
+    a: AWS WAF can block the request through a web ACL.
+    facts: [waf-forbidden]
 ---
 ALB metrics show trends in errors, connections, and response time. Access logs record individual requests so an operator can investigate which clients and targets were involved. Connection metadata carries the original client information through a load balancer.
 
@@ -120,6 +144,9 @@ ALB metrics show trends in errors, connections, and response time. Access logs r
 
 ### Exam cues
 
+- If the question says recover the client protocol at an ALB target, think X-Forwarded-Proto, because it records the client connection protocol.
+- If the question says an ALB returns HTTP 403, think an AWS WAF web ACL, because a rule can block the request.
+- If the question says a Classic Load Balancer TCP backend needs client connection details, think Proxy Protocol, because its header carries the client address and port.
 - If the question says trace an ALB request, think `X-Amzn-Trace-Id`, because ALB adds or updates that header.
 - If the question says choose an S3 bucket for ALB access logs, think the load balancer's Region, because the bucket must be in that Region.
 - If the question says an ALB returns HTTP 504 despite healthy targets, think connection and response timeouts, because health checks do not guarantee timely handling of every request.

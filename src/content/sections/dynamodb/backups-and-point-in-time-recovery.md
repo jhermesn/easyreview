@@ -109,6 +109,21 @@
       "id": "cross-account-export",
       "text": "A DynamoDB export to a bucket in another account requires bucket write permissions and the bucket owner account ID in the export request.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html#S3DataExport_Requesting_Permissions"
+    },
+    {
+      "id": "pipeline-export",
+      "text": "Existing AWS Data Pipeline customers can export DynamoDB data to S3; the service is unavailable to new customers.",
+      "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-full-table-copy-options/pipeline.html"
+    },
+    {
+      "id": "emr-export",
+      "text": "Amazon EMR Hive can export DynamoDB table data to Amazon S3.",
+      "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/EMR_Hive_Commands.html#EMR_Hive_Commands_exporting"
+    },
+    {
+      "id": "glue-export",
+      "text": "AWS Glue can copy DynamoDB table data to Amazon S3.",
+      "source": "https://aws.amazon.com/blogs/big-data/how-to-export-an-amazon-dynamodb-table-to-amazon-s3-using-aws-step-functions-and-aws-glue/"
     }
   ],
   "cards": [

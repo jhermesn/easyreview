@@ -55,7 +55,28 @@ facts:
   - id: swf
     text: "Amazon SWF coordinates tasks done by workers that run on EC2 or on premises; for most new workflows AWS recommends Step Functions instead."
     source: https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-welcome.html#welcome
+  - id: express-event-rate
+    text: "Express workflows suit high-volume event processing and can run for up to five minutes."
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html
+  - id: polling-transitions
+    text: "Standard workflow polling loops add state transitions, which affect transition-based charges."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/step-functions-workflows.html
+  - id: pass-state
+    text: "A Pass state forwards its input without performing work and can add a result to its output."
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/state-pass.html
 cards:
+  - id: step-functions-040
+    q: "Which Step Functions state passes data without performing external work?"
+    a: "A Pass state forwards input and can add a result."
+    facts: [pass-state]
+  - id: step-functions-036
+    q: "How can polling loops affect the cost of a Step Functions Standard workflow?"
+    a: "Repeated transitions add to transition-based charges. A supported callback can avoid the loop."
+    facts: [polling-transitions]
+  - id: step-functions-031
+    q: "Which Step Functions workflow type suits high-volume events with short processing time?"
+    a: "Express workflows suit high-volume event processing and run for up to five minutes."
+    facts: [express-event-rate]
   - id: step-functions-001
     q: How do Step Functions Standard and Express differ in duration, history, billing, and
       integrations?
@@ -134,6 +155,9 @@ Step Functions runs a workflow, a sequence of steps with rules for moving betwee
 
 ### Exam cues
 
+- If the question says pass data through a Step Functions state without external work, think Pass, because it forwards input and can add a result.
+- If the question says a Standard workflow repeatedly polls for completion, think extra transitions, because Standard billing counts state transitions.
+- If the question says high-volume events need short workflows, think Express, because it is suited to high-volume event processing.
 - If the question says a payment process waits for hours, think Standard, because it supports long runs without implicit task repetition.
 - If the question says a short transformation must return results to its caller, think synchronous Express, because its start call waits for completion.
 - If the question says Express failures need investigation, think enabled CloudWatch Logs, because Express does not retain execution history within Step Functions.

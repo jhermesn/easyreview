@@ -53,6 +53,30 @@ facts:
   - id: runtime-definition
     text: A runtime is the language-specific execution environment used by a Lambda function.
     source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-build.html
+  - id: s3-read-policy
+    text: "The SAM S3ReadPolicy grants read access to objects in an S3 bucket."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-templates.html
+  - id: s3-crud-policy
+    text: "The SAM S3CrudPolicy grants create, read, update and delete access to objects in an S3 bucket."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-templates.html
+  - id: sqs-poller-policy
+    text: "The SAM SQSPollerPolicy grants permission to poll an SQS queue."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-templates.html
+  - id: lambda-invoke-policy
+    text: "The SAM LambdaInvokePolicy grants permission to invoke a Lambda function, alias or version."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-templates.html
+  - id: nested-application
+    text: "AWS::Serverless::Application embeds a nested application from S3 or the AWS Serverless Application Repository."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-application.html
+  - id: independent-lambda
+    text: "A Lambda function can be created in the Lambda console without a CloudFormation stack."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/lambda-custom-termination-policy.html
+  - id: independent-asg
+    text: "An EC2 Auto Scaling group can be created in the console without a CloudFormation stack."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-your-first-auto-scaling-group.html
+  - id: independent-codebuild
+    text: "A CodeBuild project can be created in the console without a CloudFormation stack."
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/create-project.html
 cards:
   - id: sam-006
     q: A team has several event-driven Lambda functions with the same runtime. How should it define the
@@ -100,6 +124,18 @@ cards:
     facts:
       - implicit-api
       - api
+  - id: sam-023
+    q: "Which AWS SAM policy template grants read access to S3 objects without granting object updates?"
+    a: "S3ReadPolicy. S3CrudPolicy also grants create, update and delete permissions."
+    facts: [s3-read-policy, s3-crud-policy]
+  - id: sam-024
+    q: "Which AWS SAM policy templates grant permission to poll an SQS queue and invoke a Lambda function?"
+    a: "Use SQSPollerPolicy for polling and LambdaInvokePolicy for invocation."
+    facts: [sqs-poller-policy, lambda-invoke-policy]
+  - id: sam-025
+    q: "How can an AWS SAM template embed a published serverless application?"
+    a: "Use AWS::Serverless::Application with a location in S3 or the AWS Serverless Application Repository."
+    facts: [nested-application]
 ---
 AWS Serverless Application Model (SAM) describes a serverless application using a CloudFormation template with shorter resource declarations. A transform is the instruction that expands those declarations into the CloudFormation resources deployed to AWS.
 
@@ -126,6 +162,10 @@ AWS Serverless Application Model (SAM) describes a serverless application using 
 
 ### Exam cues
 
+- If the question says create Lambda, EC2 Auto Scaling or CodeBuild resources outside a stack, think the service console, because each service supports creating its own resources.
+- If the question says grant a function read-only access to S3 objects, think S3ReadPolicy, because S3CrudPolicy also permits changes and deletion.
+- If the question says poll SQS or invoke Lambda, think SQSPollerPolicy or LambdaInvokePolicy respectively, because each grants a different operation.
+- If the question says embed an existing serverless application, think AWS::Serverless::Application, because it defines a nested application.
 - If the question says many functions share a runtime and timeout, think `Globals.Function`, because supported properties can be inherited.
 - If the question says an API event has no explicit API resource, think implicit API, because SAM builds it from the function events.
 - If the question says a basic table needs a single key, think `SimpleTable`, because advanced DynamoDB configuration can use the ordinary CloudFormation table resource.

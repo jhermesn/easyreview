@@ -35,18 +35,6 @@ facts:
       including GetSecretValue.
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html
 cards:
-  - id: secrets-manager-008
-    q: An application must read a Secrets Manager secret in another account. What permissions and
-      encryption are required?
-    a: Allow the consumer principal in the secret resource policy and its identity policy. Use a
-      customer managed KMS key, with kms:Decrypt allowed by its key policy and the consumer identity
-      policy. Retrieve using the secret ARN.
-    facts:
-      - secret-policy
-      - key-type
-      - key-policy
-      - arn
-    trap: true
   - id: secrets-manager-009
     q: How can a team prevent a Secrets Manager resource policy from granting public access?
     a: Set BlockPublicPolicy on PutResourcePolicy. Use IAM Access Analyzer to review external access,

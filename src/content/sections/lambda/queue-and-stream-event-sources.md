@@ -54,6 +54,12 @@ facts:
   - id: kinesis-fanout
     text: An enhanced fan-out Kinesis consumer has a dedicated connection to each shard and pushes records to Lambda to reduce latency.
     source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#kinesis-polling-and-batching
+  - id: api-gateway-push
+    text: "API Gateway invokes Lambda directly; event source mappings instead poll supported sources for records."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html
+  - id: parallel-factor
+    text: ParallelizationFactor can increase concurrent batches per Kinesis shard from the default 1 to 10, while preserving partition-key ordering.
+    source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#with-kinesis
 diagrams:
   - id: lambda-sqs-batch-routing
     title: An SQS source queue owns failed-message redrive
@@ -188,6 +194,15 @@ cards:
     q: "A team wants AWS Lambda to process messages from an Amazon MQ broker without writing a poller. Is that supported?"
     a: "Yes. An event source mapping can poll Amazon MQ, as it does SQS, Kinesis, DynamoDB Streams, MSK and DocumentDB change streams."
     facts: [esm-sources]
+  - id: lambda-151
+    q: "Does API Gateway use an event source mapping to invoke a Lambda function?"
+    a: "No. API Gateway invokes the function directly. Event source mappings poll supported event sources."
+    facts: [api-gateway-push]
+  - id: lambda-039
+    q: A Lambda Kinesis consumer needs more parallel work per shard while retaining partition-key order. What setting applies?
+    a: ParallelizationFactor, from 1 by default through 10 concurrent batches per shard.
+    facts:
+      - parallel-factor
 ---
 An event source mapping is a Lambda resource that reads a queue or stream and invokes a function with batches of records. Its retries belong to that source path. At-least-once processing means the same record can be processed again.
 
@@ -201,11 +216,12 @@ An event source mapping is a Lambda resource that reads a queue or stream and in
 6. A batch can be smaller than its configured maximum when messages and their metadata reach the 6 MB synchronous payload limit.
 
 ### Exam cues
-
+- If the question says an API Gateway request invokes Lambda, think direct invocation, because event source mappings poll queues or streams.
 - If the question says reduce Lambda Kinesis consumer latency, think enhanced fan-out, because a dedicated connection pushes records from each shard.
 - If the question says an SQS batch contains fewer records than configured, think the 6 MB payload limit, because message metadata also uses space.
 - If the question says one Kinesis record stalls a shard, think bisection and bounded retries or age, because more capacity alone does not repair the bad record.
 - If the question says a stream consumer stops advancing, think `IteratorAge`, because it helps detect a stalled consumer.
+- If the question says a Kinesis consumer needs more parallel work per shard while keeping per-key order, think `ParallelizationFactor`, because it allows up to 10 concurrent batches per shard.
 
 ### Remember
 

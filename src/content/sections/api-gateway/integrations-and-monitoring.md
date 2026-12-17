@@ -30,6 +30,12 @@ facts:
   - id: cache-metrics
     text: With API caching on, CacheHitCount counts requests served from the cache and CacheMissCount counts requests served by the backend; their Average statistic gives the hit and miss rates.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html#api-gateway-metrics
+  - id: request-count
+    text: "The API Gateway Count metric measures the total requests in a period."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html#api-gateway-metrics
+  - id: error-counts
+    text: "API Gateway 4XXError and 5XXError metrics count client and server errors, respectively."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html#api-gateway-metrics
 cards:
   - id: api-gateway-040
     q: Which REST API integration type should you use to call a Lambda function with the least setup?
@@ -72,7 +78,7 @@ An integration connects an API method to its backend. The integration type decid
 1. A client calls a method. If request validation is on, API Gateway rejects an invalid request with 400 before going further.
 2. The integration request sends the call to the backend: as is for proxy types, or through mapping templates for AWS and HTTP custom types.
 3. The backend has up to the integration timeout to answer (29 seconds by default).
-4. API Gateway returns the response. With HTTP API CORS configured, it also answers preflight OPTIONS requests automatically.
+4. API Gateway returns the response. With HTTP API CORS configured, API Gateway also answers preflight OPTIONS requests automatically.
 5. Monitor `Latency`, the full time from request to response, beside `IntegrationLatency`, the backend's share of it. With caching on, the `Average` of `CacheHitCount` and `CacheMissCount` gives the hit and miss rates.
 
 | Integration type | Backend | Mappings |
@@ -84,6 +90,7 @@ An integration connects an API method to its backend. The integration type decid
 
 ### Exam cues
 
+- If the question says compare request volume and errors, think `Count`, `4XXError` and `5XXError`, because they measure requests and client or server errors.
 - If the question says call Lambda with the least configuration, think Lambda proxy integration.
 - If the question says reject bad input before it reaches the backend, think request validation.
 - If a browser fails an HTTP API preflight request, configure CORS so API Gateway answers OPTIONS requests automatically.

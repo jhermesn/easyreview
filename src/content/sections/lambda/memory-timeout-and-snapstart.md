@@ -83,13 +83,11 @@ Lambda sizing has one main dial: memory, which also sets CPU. Timeout caps how l
 ### How it works
 
 1. Set memory between 128 MB and 10,240 MB; CPU grows with it.
-2. Set an on-demand Event Function timeout up to 30 minutes; a run that exceeds it is stopped.
+2. Set an on-demand Event Function timeout up to 30 minutes.
 3. For Java, Python or .NET, enable SnapStart on published versions: Lambda initializes once and resumes later cold starts from a snapshot.
 
 ### Exam cues
-
 - If the question says a Lambda function is slow or CPU-bound, think more memory.
-- If the question says a task runs longer than the on-demand Lambda Event Function maximum, think Batch, ECS or Fargate, or Step Functions instead of one Lambda invocation. The on-demand maximum is 30 minutes since November 2026; earlier questions use 15 minutes.
 - If the question says cold starts for Java functions, think SnapStart (or provisioned concurrency).
 
 ### Remember

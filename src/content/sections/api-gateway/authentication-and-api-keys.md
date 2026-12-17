@@ -74,6 +74,21 @@ facts:
   - id: http-lambda-authorizer
     text: "An HTTP API Lambda authorizer evaluates the caller's identity source and returns an allow or deny decision before API Gateway invokes the backend integration."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html
+  - id: sts-sign
+    text: "Clients can sign requests to IAM-protected REST API methods with temporary AWS STS credentials, including the session token."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html
+  - id: authorizer-policy
+    text: "A REST API Lambda authorizer returns an IAM policy and principal identifier for API Gateway to evaluate."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html
+  - id: authorizer-database
+    text: "A Lambda authorizer can retrieve credentials from a database when making its decision."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html
+  - id: authorizer-cross-account
+    text: "A REST API Lambda authorizer can invoke a function in another AWS account when the function grants API Gateway permission."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-lambda-authorizer-cross-account-lambda-authorizer.html
+  - id: usage-key-operation
+    text: "CreateUsagePlanKey adds an existing API key to a REST API usage plan."
+    source: https://docs.aws.amazon.com/apigateway/latest/api/API_CreateUsagePlanKey.html
 cards:
   - id: api-gateway-003
     q: Which API Gateway features authenticate or authorize callers, and what do API keys do?
@@ -143,14 +158,22 @@ cards:
     facts:
       - http
       - http-lambda-authorizer
+  - id: api-gateway-069
+    q: "How can an API Gateway REST API caller use temporary role credentials with IAM authorization?"
+    a: "Sign the request with the temporary credentials and include the session token. The caller also needs permission to invoke the method."
+    facts: [sts-sign, iam, invoke]
+  - id: api-gateway-071
+    q: "Can an API Gateway REST API use a Lambda authorizer function in another AWS account?"
+    a: "Yes. Grant API Gateway permission to invoke the function in that account."
+    facts: [authorizer-cross-account]
 ---
 API Gateway access controls decide who may invoke an API. Authentication checks a caller's identity; authorization checks which calls that identity may make. API keys identify clients for usage measurement and throttling targets.
 
 ### How it works
 
 1. Choose an access mechanism for the API type and its callers.
-2. For a REST API using IAM, set `AWS_IAM` on the method. Give the caller `execute-api:Invoke` and require a signed request.
-3. Use a Lambda authorizer for custom access decisions or a Cognito user pool authorizer for REST API users. On HTTP APIs, a Lambda authorizer evaluates the request's identity source and returns an authorization decision before API Gateway invokes the integration; HTTP APIs also support JWT authorizers, which validate a JSON Web Token, a signed token containing identity claims.
+2. For a REST API using IAM, set `AWS_IAM` on the method. Give the caller `execute-api:Invoke` and require a signed request. Temporary STS credentials can sign it when the session token is included.
+3. Use a Lambda authorizer for custom access decisions or a Cognito user pool authorizer for REST API users. A REST Lambda authorizer returns a policy and can retrieve credentials from a database. On HTTP APIs, a Lambda authorizer evaluates the request's identity source and returns an authorization decision before API Gateway invokes the integration; HTTP APIs also support JWT authorizers, which validate a JSON Web Token, a signed token containing identity claims.
 4. Separately associate client API keys and deployed stages with a usage plan when you need per-client request targets and quotas. For REST API IP filtering in a resource policy, use `aws:SourceIp` for public endpoints and `aws:VpcSourceIp` for private APIs called through a VPC endpoint.
 
 | Control | API type | Purpose |
@@ -163,6 +186,8 @@ API Gateway access controls decide who may invoke an API. Authentication checks 
 
 ### Exam cues
 
+- If the question says use a Lambda authorizer in another account, think a cross-account function permission, because API Gateway must be allowed to invoke it.
+- If the question says add an existing API key to a usage plan, think `CreateUsagePlanKey`, because it creates the association.
 - If the question says an AWS workload should invoke an API with its role credentials, think IAM authorization and signed requests, because invocation permission belongs to the caller's AWS identity.
 - If the question says an HTTP API must accept identity-provider tokens and require a permission scope, think a JWT authorizer with route scopes, because token validation and scope checks happen before integration.
 - If the question says measure usage per customer, think API keys and usage plans, because a key identifies the client's traffic across stages in that plan.

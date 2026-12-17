@@ -3,6 +3,9 @@ title: Destinations and buffering
 level: associate
 order: 10
 facts:
+  - id: dynamodb-kinesis-source
+    text: DynamoDB table changes can reach Firehose through a Kinesis data stream configured as the streaming destination.
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/kds.html
   - id: deliver-managed
     text: Firehose delivers streaming records to a configured destination without a custom delivery
       consumer.
@@ -78,6 +81,10 @@ facts:
     text: "Amazon Kinesis Agent can continuously monitor local files on a host and send new records to a Firehose delivery stream."
     source: https://docs.aws.amazon.com/firehose/latest/dev/writing-with-agents.html
 cards:
+  - id: firehose-025
+    q: How can Amazon Data Firehose receive changes from a DynamoDB table?
+    a: Stream the table changes to Kinesis Data Streams and configure that stream as the Firehose source.
+    facts: [dynamodb-kinesis-source, deliver-latest]
   - id: firehose-002
     q: Does a Firehose S3 destination deliver every input record immediately?
     a: No. Firehose buffers records until its size or interval hint is met. S3 defaults are 5 MB and 300
@@ -200,6 +207,7 @@ Amazon Data Firehose delivers streaming records to storage and analytics destina
 
 ### Exam cues
 
+- If the question says deliver DynamoDB changes through Firehose, think Kinesis Data Streams between the table and Firehose, because Firehose can read that stream.
 - If the question says estimate Firehose ingestion costs, think data volume, because ingestion is charged by volume.
 - If the question says stream local log files from a host to Firehose without custom code, think Amazon Kinesis Agent, because it monitors local files and sends records to Firehose.
 - If the question says ship CloudWatch Logs to S3 without a custom delivery consumer, think subscription filter to Firehose, because Firehose handles buffered delivery.

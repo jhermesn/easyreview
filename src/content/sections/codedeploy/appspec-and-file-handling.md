@@ -3,6 +3,9 @@ title: AppSpec and file handling
 level: associate
 order: 20
 facts:
+  - id: ecs-network-optional
+    text: An ECS AppSpec NetworkConfiguration is optional; when omitted, CodeDeploy uses the current ECS network settings.
+    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-resources.html#reference-appspec-file-structure-resources-ecs
   - id: appspec
     text: An AppSpec file describes deployment resources or file installation and optional lifecycle
       hooks.
@@ -52,6 +55,10 @@ facts:
     text: An ARN uniquely identifies an AWS resource.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html#reference-arns
 cards:
+  - id: codedeploy-077
+    q: What network settings does CodeDeploy use when an ECS AppSpec omits NetworkConfiguration?
+    a: CodeDeploy uses the current ECS service network settings.
+    facts: [ecs-network-optional]
   - id: codedeploy-012
     q: A CodeDeploy EC2 deployment finds a conflicting file that was not installed by the previous
       successful deployment. Which AppSpec setting controls the result?
@@ -95,6 +102,7 @@ An AppSpec file is CodeDeploy's deployment instruction file. It tells the servic
 
 ### Exam cues
 
+- If the question says an ECS AppSpec omits network settings, think current ECS settings, because NetworkConfiguration is optional.
 - If the question says files already exist on a server being adopted into CodeDeploy, think file conflict behavior, because unmanaged files cause the default deployment to fail.
 - If the question says a rollback left files created by a hook script, think the cleanup file, because CodeDeploy leaves hook-created files in place.
 

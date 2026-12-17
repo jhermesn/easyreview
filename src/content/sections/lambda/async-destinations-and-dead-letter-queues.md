@@ -123,7 +123,6 @@ Asynchronous destinations retain invocation records so another service can act o
 | S3 bucket | Failure only | Unsupported |
 
 ### Exam cues
-
 - If the question says retain the response and error details, think on-failure destination, because it includes an invocation record.
 - If the question says start work after a successful asynchronous execution, think on-success destination, because a DLQ only retains discarded events.
 - If the question says SQS-triggered messages need a failure queue, think source-queue redrive policy, because the function's asynchronous settings do not control SQS polling.

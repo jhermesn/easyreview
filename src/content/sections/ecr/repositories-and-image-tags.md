@@ -42,6 +42,12 @@ facts:
   - id: repository-encryption-fixed
     text: "An Amazon ECR repository keeps the encryption configuration chosen at creation; it cannot be changed in place."
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html#encryption-at-rest-considerations
+  - id: cli-login-version
+    text: "AWS CLI version 2 replaces ecr get-login with get-login-password, whose output can be piped to docker login; get-login remains available in version 1."
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html
+  - id: docker-pull-private
+    text: "After authenticating to a private Amazon ECR registry, Docker can pull an image using its repository URI and tag or digest."
+    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-pull-ecr-image.html
 cards:
   - id: ecr-002
     q: A team must prevent release tags in an ECR repository from being overwritten. Which setting
@@ -69,6 +75,14 @@ cards:
     q: "An Amazon ECR repository uses Amazon S3-managed encryption keys, but a new requirement calls for AWS KMS. Can its encryption configuration be updated in place?"
     a: "No. Create a repository with the required encryption configuration and move the images to it."
     facts: [repository-encryption-fixed]
+  - id: ecr-031
+    q: "Which AWS CLI command supplies Docker login with a password for Amazon ECR in CLI version 2?"
+    a: "Pipe aws ecr get-login-password to docker login using --password-stdin."
+    facts: [cli-login-version]
+  - id: ecr-032
+    q: "How does Docker retrieve an image from a private Amazon ECR repository after registry authentication?"
+    a: "Run docker pull with the image URI and its tag or digest."
+    facts: [docker-pull-private]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -89,6 +103,8 @@ Amazon ECR stores container images in repositories. A registry is the collection
 
 ### Exam cues
 
+- If the question says retrieve a private Amazon ECR image with Docker, think `docker pull` after registry authentication, because the image URI identifies the repository and tag or digest.
+- If the question says authenticate Docker to Amazon ECR with AWS CLI version 2, think `get-login-password` piped to `docker login`, because the older `get-login` command is available in version 1.
 - If the question says release tags must never move, think `IMMUTABLE`, because it rejects overwriting an existing tag.
 - If the question says pull a specific image manifest, think image digest, because it identifies the manifest by its SHA-256 digest.
 
@@ -96,9 +112,7 @@ Amazon ECR stores container images in repositories. A registry is the collection
 
 - Repository encryption is fixed at creation. A different encryption configuration requires a new repository.
 - Images are encrypted at rest by default; AWS KMS is an alternative.
-
 - With basic scanning, configure scan-on-push filters for automatic scans. Unmatched repositories require manual scans.
-
 - CreateRepository defaults to `MUTABLE`.
 - Reusing an immutable tag returns `ImageTagAlreadyExistsException`.
 

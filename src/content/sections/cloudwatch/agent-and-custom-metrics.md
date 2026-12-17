@@ -65,6 +65,21 @@ facts:
   - id: agent-ami
     text: "An AMI can include the CloudWatch agent so instances launched from it already have the agent installed."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-application-telemetry.html#omni-send-application-telemetry-amazon-ec2-install-the-agent-and-enable-otlp
+  - id: agent-process-states
+    text: "The CloudWatch agent can collect processes_running and processes_sleeping counts; processes_idle is available only on FreeBSD."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-collected-by-CloudWatch-agent.html#linux-metrics-enabled-by-CloudWatch-agent
+  - id: agent-admin-policy
+    text: CloudWatchAgentAdminPolicy also grants PutParameter access to AmazonCloudWatch-* parameters
+      for configuration management.
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchAgentAdminPolicy.html#CloudWatchAgentAdminPolicy-json
+  - id: agent-credentials
+    text: The agent supports EC2 instance profile credentials and shared AWS credential profiles,
+      including for on-premises installations.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Credentials-Preference.html#CloudWatch-Agent-Credentials-Preference
+  - id: agent-server-policy-2
+    text: CloudWatchAgentServerPolicy grants metric and log publishing permissions and GetParameter
+      access to AmazonCloudWatch-* parameters.
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchAgentServerPolicy.html#CloudWatchAgentServerPolicy-json
 cards:
   - id: cloudwatch-005
     q: An EC2 application needs memory use, disk space use, and application log files in CloudWatch.
@@ -129,6 +144,17 @@ cards:
     q: "How can a team make the CloudWatch agent available on EC2 instances as soon as they launch?"
     a: "Include the agent in the AMI used to launch the instances."
     facts: [agent-ami]
+  - id: cloudwatch-177
+    q: "Which CloudWatch agent process count is documented only for FreeBSD?"
+    a: "processes_idle. Running and sleeping process counts are also available."
+    facts: [agent-process-states]
+  - id: cloudwatch-035
+    q: How do CloudWatchAgentServerPolicy and CloudWatchAgentAdminPolicy differ for agent configuration
+      in Parameter Store?
+    a: ServerPolicy can read AmazonCloudWatch-* parameters and publish telemetry. AdminPolicy also
+      writes those parameters. EC2 can use instance profile credentials; on-premises agents can use
+      a shared credential profile.
+    facts: [agent-server-policy-2, agent-admin-policy, agent-credentials]
 ---
 The CloudWatch agent collects measurements and log files from inside a server. It fills the gap between EC2 host monitoring and what the operating system or application knows, such as memory use and free disk space.
 
@@ -142,6 +168,7 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 
 ### Exam cues
 
+- If the question says inspect process states with the CloudWatch agent, think running and sleeping counts, because `processes_idle` is available only on FreeBSD.
 - If the question says launch instances with the CloudWatch agent already installed, think a custom AMI containing the agent, because each new instance starts with that software.
 - If the question says monitor one application process, think procstat, because it collects process measurements using a PID file, process name, or command line to select the workload.
 - If the question says the agent runs but logs are missing, think destination settings as well as permissions and connectivity, because the configured Region or log group may differ from the console view.
@@ -157,5 +184,6 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 - EMF publishing needs `logs:PutLogEvents`, without `cloudwatch:PutMetricData`.
 - Cardinality means the number of distinct dimension combinations. Each EMF combination creates a custom metric.
 - AWS recommends OpenTelemetry metrics for most new workloads; EMF keeps measurements with their originating log details.
+- CloudWatchAgentServerPolicy reads agent configuration and publishes telemetry; CloudWatchAgentAdminPolicy can also write the configuration to Parameter Store.
 
 > **Trap:** A request ID is useful in a log but costly as an EMF dimension when every request creates another metric.

@@ -56,6 +56,12 @@ facts:
   - id: sha256-zip
     text: A CodeBuild build's artifacts expose a SHA-256 hash for integrity checks only when the project's artifact packaging is ZIP.
     source: https://docs.aws.amazon.com/codebuild/latest/APIReference/API_BuildArtifacts.html
+  - id: proxy-logs
+    text: "A CodeBuild build using an explicit proxy can set proxy.logs to yes to create CloudWatch logs through the proxy."
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec.proxy.logs
+  - id: upload-after-failure
+    text: CodeBuild always attempts the UPLOAD_ARTIFACTS phase even if the BUILD phase fails.
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/view-build-details-phases.html
 diagrams:
   - id: codebuild-output-flow
     title: Files and values for later pipeline actions
@@ -162,6 +168,15 @@ cards:
     a: Artifact packaging set to ZIP; the sha256sum value is only available then.
     trap: true
     facts: [sha256-zip]
+  - id: codebuild-066
+    q: "A CodeBuild build using an explicit proxy needs CloudWatch logs and artifact uploads through it. Which buildspec settings apply?"
+    a: "Set proxy.logs and proxy.upload-artifacts to yes."
+    facts: [proxy-logs, proxy-upload]
+  - id: codebuild-055
+    q: A CodeBuild BUILD phase fails. Is the artifact upload phase skipped?
+    a: No. CodeBuild still attempts `UPLOAD_ARTIFACTS`.
+    trap: true
+    facts: [upload-after-failure]
 ---
 CodeBuild artifacts are output files selected for later use. Exported variables pass named values between CodePipeline actions. Use artifacts for the files and variables for values such as a version identifier.
 
@@ -176,6 +191,7 @@ CodeBuild artifacts are output files selected for later use. Exported variables 
 
 ### Exam cues
 
+- If the question says an explicit proxy must carry build logs and artifacts, think proxy.logs and proxy.upload-artifacts set to yes, because those options enable the operations.
 - If the question says a later action needs a build version, think an exported variable and namespace, because CodePipeline can resolve the value during execution.
 - If the question says an S3 upload fails on encryption, think KMS key access, because writing an object and using its encryption key require separate authorization.
 - If an explicit proxy blocks artifact upload, set `proxy.upload-artifacts` to `yes`, because the default is `no`.
@@ -190,5 +206,6 @@ CodeBuild artifacts are output files selected for later use. Exported variables 
 - Project-configured Parameter Store and Secrets Manager secrets cannot be exported. Variables starting `AWS_` cannot be exported.
 - Default artifact encryption key: the account's AWS managed key for S3.
 - Standalone S3 artifacts default to an uncompressed folder.
+- A failed BUILD phase does not skip `UPLOAD_ARTIFACTS`; CodeBuild still attempts the upload.
 
 > **Trap:** S3 write access alone does not authorize use of a customer managed KMS key.

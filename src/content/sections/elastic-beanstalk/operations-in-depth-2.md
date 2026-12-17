@@ -3,9 +3,6 @@ title: Database and worker operations
 level: professional
 order: 110
 facts:
-  - id: separate-update
-    text: Changes submitted with the decouple operation, including a new deletion policy, are ignored; apply them in a separate earlier update.
-    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.db.html#using-features.decoupling.db
   - id: retiring-group
     text: An external reference to a retiring environment's security group can prevent termination; preserve replacement environment access before removing the old dependency.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.terminating.html#using-features.terminating
@@ -22,12 +19,6 @@ facts:
     text: The worker daemon reads SQS messages and POSTs their bodies to the local application; the default path is / and port 80 is fixed.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features-managing-env-tiers.html#using-features-managing-env-tiers
 cards:
-  - id: elastic-beanstalk-020
-    q: An Elastic Beanstalk team selects Retain and Decouple database in one update. Which policy applies?
-    a: The previously active policy. The pending deletion policy is ignored. Apply Retain first, then decouple in a separate update.
-    trap: true
-    facts:
-      - separate-update
   - id: elastic-beanstalk-052
     q: An old Elastic Beanstalk environment cannot terminate because another security group references its group. What should be checked?
     a: Preserve database access from the replacement environment, then remove the reference to the retiring environment group that blocks termination.

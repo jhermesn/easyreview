@@ -45,6 +45,12 @@ facts:
   - id: concurrent-executions-alarm
     text: "Lambda sends metrics such as ConcurrentExecutions, the number of function instances processing events, to CloudWatch every minute, where alarms can respond to changes in utilization."
     source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics.html
+  - id: throttle-backoff
+    text: "AWS SDK standard retry mode uses exponential backoff with jitter for throttling errors."
+    source: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+  - id: recursive-calls
+    text: "Recursive Lambda invocation can produce unintended invocation volume and increased cost."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
 cards:
   - id: lambda-010
     q: How do reserved concurrency and provisioned concurrency differ for Lambda?
@@ -90,6 +96,14 @@ cards:
     q: "An AWS Lambda function can scale out quickly and overwhelm a downstream database. How can the team be warned before concurrency gets too high?"
     a: "Create an Amazon CloudWatch alarm on the Lambda `ConcurrentExecutions` metric (or `Invocations`) with the expected threshold.\nLambda publishes these metrics to CloudWatch every minute."
     facts: [concurrent-executions-alarm]
+  - id: lambda-134
+    q: "How can a synchronous AWS Lambda caller handle transient throttling?"
+    a: "Retry with exponential backoff and jitter to spread requests over time."
+    facts: [throttle-backoff]
+  - id: lambda-135
+    q: "What risk comes from a Lambda function that triggers itself?"
+    a: "It can create unintended invocation volume and increased cost."
+    facts: [recursive-calls]
 ---
 Lambda concurrency is the number of requests a function handles at the same time. Reserved concurrency protects and limits capacity; provisioned concurrency prepares execution environments so requests avoid initialization delays called cold starts.
 
@@ -102,7 +116,8 @@ Lambda concurrency is the number of requests a function handles at the same time
 5. To stop new processing during a runaway automation, set reserved concurrency to 0. New asynchronous events go to a configured DLQ or on-failure destination without retries.
 
 ### Exam cues
-
+- If the question says Lambda calls receive temporary throttling, think retries with exponential backoff and jitter, because spreading retries helps reduce repeated throttling.
+- If the question says a Lambda function repeatedly triggers itself, think a recursive invocation loop, because the invocation volume and cost can grow.
 - If the question says protect a database from too many simultaneous Lambda calls, think reserved concurrency, because it caps executions.
 - If the question says remove initialization delay for an interactive API, think provisioned concurrency, because it prepares environments before invocation.
 - If the question says prepared capacity must follow office hours, think scheduled scaling, because Application Auto Scaling can change provisioned concurrency on a schedule.

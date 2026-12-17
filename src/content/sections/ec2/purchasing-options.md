@@ -54,7 +54,14 @@ facts:
   - id: on-demand-interruption-control
     text: "On-Demand EC2 customers choose when to stop, hibernate or terminate their instances; Spot Instances can also be interrupted when EC2 reclaims capacity."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html#key-differences-spot-on-demand
+  - id: free-tier-eligibility
+    text: "EC2 Free Tier lists eligible instance types and provides usage credits for eligible accounts."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html
 cards:
+  - id: ec2-237
+    q: "How should a new AWS account check whether an EC2 instance qualifies for Free Tier usage?"
+    a: "Check the current eligible instance types and the account credits."
+    facts: [free-tier-eligibility]
   - id: ec2-037
     q: A batch job can stop and restart at any time. Which EC2 purchasing option is cheapest?
     a: Spot Instances, which use spare capacity at steep discounts and can be interrupted.
@@ -134,6 +141,7 @@ On-Demand gives the customer control of interruption timing. Spot also permits E
 
 ### Exam cues
 
+- If the question says choose an EC2 instance for Free Tier usage, think eligible instance types and available credits, because both affect the benefit.
 - If the question compares On-Demand Dedicated Host and Dedicated Instance costs, think per host versus per instance, because the allocated host is billed regardless of its instance count.
 - If the question says buy a new Scheduled Instance, think unavailable, because EC2 no longer sells Scheduled Instances.
 - If the question says commit to a set amount of compute usage per hour for one or three years, think Savings Plans.

@@ -54,6 +54,9 @@ facts:
   - id: nlb-source-ip-stickiness
     text: "Network Load Balancer sticky sessions follow the client source IP address, so all clients behind one NAT device reach the same target."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html#sticky-sessions
+  - id: stickiness-imbalance
+    text: Network Load Balancer sticky sessions can distribute connections unevenly across targets.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html#sticky-sessions
 cards:
   - id: elastic-load-balancing-006
     q: How can an ALB target finish active requests before it is removed during scale-in?
@@ -101,6 +104,10 @@ cards:
     a: "NLB stickiness follows the source IP address, and all those users share the NAT address. ALB stickiness uses cookies instead."
     trap: true
     facts: [nlb-source-ip-stickiness]
+  - id: elastic-load-balancing-121
+    q: Why can Network Load Balancer sticky sessions lead to uneven target traffic?
+    a: Stickiness repeatedly sends connections from a client source IP to the same target.
+    facts: [stickiness-imbalance, nlb-source-ip-stickiness]
 ---
 ALB target group attributes control how targets enter service, leave service, and keep a client's requests together. Draining means finishing active work after new requests stop. Slow start spreads a new target's warm-up over time. Stickiness, also called session affinity, uses cookies to keep a session on one target.
 
@@ -119,6 +126,7 @@ Session state is the application data retained between a user's requests. A shar
 
 ### Exam cues
 
+- If the question says sticky Network Load Balancer sessions overload a target, think uneven distribution, because clients sharing a source IP remain bound to one target.
 - If the question says active requests fail during removal, think deregistration delay and target shutdown behavior, because closing connections before draining finishes can cause 500-level errors.
 - If the question says a new target needs warm-up, think slow start with a compatible algorithm, because it raises the target's share gradually.
 - If the question says each request in a session should use one target, think stickiness, because cookies identify the selected target.

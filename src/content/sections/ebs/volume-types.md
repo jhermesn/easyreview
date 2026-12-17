@@ -7,6 +7,12 @@ revised:
     note: EBS durability differs between single-AZ volumes and Multi-AZ gp3 or io2 volumes that replicate to a second AZ.
     cards: []
 facts:
+  - id: running-root-persistence
+    text: "The EC2 modify-instance-attribute command can set DeleteOnTermination to false for the root volume of a running instance."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/preserving-volumes-on-termination.html#delete-on-termination-running-instance
+  - id: stop-before-root-detach
+    text: "An EC2 instance must be stopped before its EBS root volume can be detached."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html#considerations
   - id: block-storage
     text: An EBS volume attaches to an EC2 instance and can be used like a local disk; EBS offers SSD
       and HDD volume types.
@@ -112,6 +118,14 @@ facts:
     text: "Force detachment is a last resort for a stuck EBS volume and requires a file system check and repair."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
 cards:
+  - id: ebs-101
+    q: "How can an operator preserve the root EBS volume of a running EC2 instance when it terminates?"
+    a: "Set DeleteOnTermination to false using modify-instance-attribute."
+    facts: [running-root-persistence]
+  - id: ebs-102
+    q: "What must happen before detaching the root EBS volume from an EC2 instance?"
+    a: "Stop the instance before detaching its root volume."
+    facts: [stop-before-root-detach]
   - id: ebs-010
     q: When should an EC2 workload choose EBS gp3 rather than io2 Block Express?
     a: Use gp3 for general-purpose SSD storage with independently configured performance. Choose io2
@@ -207,6 +221,8 @@ EKS Auto Mode manages block storage without installing the standard EBS CSI cont
 
 ### Exam cues
 
+- If the question says retain a running instance root volume after termination, think modify-instance-attribute with DeleteOnTermination false, because its block device mapping can be changed while running.
+- If the question says detach an EC2 root volume, think stop the instance first, because a running instance cannot detach its root volume.
 - If the question says a stuck volume needs force detachment, think last resort and file system repair, because force detachment can damage data.
 - If the question says separate operating system and durable data, think separate EBS volumes, because the data volume can persist after termination.
 - If the question says a detached volume still costs money, think retained storage charges, because detaching does not delete it.

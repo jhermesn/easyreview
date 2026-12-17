@@ -15,6 +15,15 @@ facts:
   - id: active-tracing
     text: Lambda Active tracing automatically sends segments for sampled requests.
     source: https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html
+  - id: error-rate
+    text: "Lambda function error rate is the Errors metric divided by Invocations."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html
+  - id: create-role-error
+    text: "A newly created execution role may temporarily be unavailable for Lambda to assume when CreateFunction is called."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-walkthrough.html
+  - id: create-errors
+    text: "CreateFunction reports distinct errors for invalid parameters, exhausted code storage, resource conflicts, and service failures."
+    source: https://docs.aws.amazon.com/lambda/latest/api/API_CreateFunction.html
 cards:
   - id: lambda-102
     q: "How can AWS Lambda run Java and Go functions deployed as .zip file archives?"
@@ -32,6 +41,18 @@ cards:
     q: "An operator needs request segments from a Lambda function to diagnose a serverless application with AWS X-Ray. Which function setting should be enabled?"
     a: "Enable Lambda Active tracing. It automatically sends segments for sampled requests."
     facts: [active-tracing]
+  - id: lambda-136
+    q: "How is an AWS Lambda function error rate calculated from CloudWatch metrics?"
+    a: "Divide Errors by Invocations."
+    facts: [error-rate]
+  - id: lambda-137
+    q: "What can cause a Lambda CreateFunction role-assumption error immediately after creating the role?"
+    a: "The new role may not yet be available to Lambda. Wait briefly and retry."
+    facts: [create-role-error]
+  - id: lambda-138
+    q: "How can a developer distinguish a Lambda CreateFunction parameter error from a code storage quota error?"
+    a: "Inspect the exception type. InvalidParameterValueException and CodeStorageExceededException identify different failures."
+    facts: [create-errors]
 ---
 Lambda operations include choosing runtime and packaging options and configuring stream-driven invocation.
 
@@ -42,7 +63,9 @@ Lambda operations include choosing runtime and packaging options and configuring
 3. Enable DynamoDB Streams and configure a Lambda event source mapping. Lambda polls records and invokes the function with batches.
 
 ### Exam cues
-
+- If the question says calculate a Lambda function error rate, think Errors divided by Invocations, because these count function errors and function invocations.
+- If the question says Lambda cannot assume a newly created execution role, think role availability, because a short delay can occur after creation.
+- If the question says a Lambda function cannot be created, think the returned exception type, because parameter, storage, conflict, and service errors are distinct.
 - If the question says obtain Lambda request segments for troubleshooting, think Active tracing, because it automatically sends segments for sampled requests.
 - If the question says choose a Lambda runtime for Go, think OS-only runtime, because Lambda supports Go through that runtime option.
 - If the question says deploy a Go Lambda function as an image, think a compatible container image, because Lambda supports that packaging.

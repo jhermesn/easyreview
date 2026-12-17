@@ -63,6 +63,9 @@ facts:
   - id: general-signin
     text: "IAM users can enter their account ID or alias at the general AWS console sign-in endpoint."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_sign-in.html
+  - id: mfa-age-ifexists
+    text: "In an IAM Deny statement, NumericGreaterThanIfExists on aws:MultiFactorAuthAge matches when the key is absent or its value exceeds the threshold."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_IfExists
 cards:
   - id: iam-127
     q: "Does enabling MFA for the AWS account root user also enable it for IAM users?"
@@ -114,11 +117,14 @@ cards:
     q: An IAM user access key is found in a public repository. What is the immediate step to stop further use while investigating?
     a: Deactivate the access key. An inactive key can't be used in API calls, and unlike a deleted key it can be activated again if the investigation needs it.
     facts: [deactivate-exposed-key]
-
   - id: iam-174
     q: "How should a team give people access to AWS without sharing credentials?"
     a: "Give each person an individual identity and separate credentials."
     facts: [individual-identities]
+  - id: iam-183
+    q: "How does an IAM Deny with NumericGreaterThanIfExists evaluate an absent aws:MultiFactorAuthAge key?"
+    a: "The condition matches when the key is absent, as well as when a present value exceeds the threshold."
+    facts: [mfa-age-ifexists]
 revised:
   - date: 2026-11-23
     note: The MFA card now tests device registration and sign-in limits.
@@ -149,6 +155,7 @@ Credentials prove who is calling AWS. People sign in to the console with passwor
 
 ### Exam cues
 
+- If the question says deny an IAM request when MFA age is too high or absent, think `NumericGreaterThanIfExists`, because the condition matches both cases.
 - If the question says people share AWS credentials, think individual identities, because each person needs separate access. Avoid root access keys.
 - If the question says IAM user sign-in, think account ID or alias at the general console endpoint. An alias is unique within its partition.
 - If the question says require a second factor at sign-in, think MFA.

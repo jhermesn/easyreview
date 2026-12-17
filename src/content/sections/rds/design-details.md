@@ -57,6 +57,9 @@ facts:
   - id: additional-volumes
     text: Supported RDS DB instances can use additional storage volumes for a total capacity of up to 256 TiB.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html
+  - id: mysql-transactions
+    text: "The InnoDB storage engine used by RDS for MySQL supports transactions."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/amazon-rds-monitoring-alerting/database-instance-monitoring.html
 cards:
   - id: rds-055
     q: "Does an Amazon RDS Multi-AZ deployment guarantee no performance impact during automated backups?"
@@ -130,6 +133,10 @@ cards:
     q: For most Amazon RDS DB instance classes, what is the documented primary storage maximum, and can additional volumes raise total capacity?
     a: 64 TiB of primary storage, subject to engine and class limits. Supported engines can add storage volumes to raise total capacity.
     facts: [instance-storage-maximum, additional-volumes]
+  - id: rds-159
+    q: "Can an Amazon RDS for MySQL database use transactions with InnoDB tables?"
+    a: "Yes. InnoDB supports transactions, including commit and rollback."
+    facts: [mysql-transactions]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -150,6 +157,7 @@ RDS design choices affect database access, availability and operations. These de
 
 ### Exam cues
 
+- If the question says group changes into a transaction in RDS for MySQL, think InnoDB, because that storage engine supports transactions.
 - If the question says protect traffic for an RDS IAM database authentication connection, think SSL or TLS, because IAM database authentication encrypts database traffic.
 - If the question says an EC2 application needs IAM database authentication to RDS, think instance profile credentials, because they can be used to access the database.
 - If the question says avoid storing a database password for a PostgreSQL client, think IAM database authentication, because it uses a token.

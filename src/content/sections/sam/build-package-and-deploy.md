@@ -50,6 +50,36 @@ facts:
   - id: cdk-local
     text: The SAM CLI can locally test Lambda functions defined in a synthesized AWS CDK CloudFormation template.
     source: https://docs.aws.amazon.com/cdk/v2/guide/testing-locally-with-sam-cli.html
+  - id: cfn-package
+    text: "The AWS CLI cloudformation package command uploads local template artifacts to S3 and returns a template with S3 locations for deployment."
+    source: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/package.html#description
+  - id: cfn-package-paths
+    text: "The AWS CLI cloudformation package command uploads a local file directly and compresses a local directory before upload."
+    source: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/package.html#description
+  - id: sam-publish
+    text: "sam publish publishes an application from a packaged template to the AWS Serverless Application Repository."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-publish.html
+  - id: sam-init
+    text: "sam init creates a new application from an application template."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-init.html
+  - id: sam-debug
+    text: "The SAM CLI supports local debugging of Lambda functions."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-debugging.html
+  - id: sam-local-profile
+    text: "sam local invoke accepts --profile to select credentials from a named profile."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-invoke.html
+  - id: sam-local-parameters
+    text: "sam local invoke accepts --parameter-overrides to supply CloudFormation parameter values."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-invoke.html
+  - id: cli-named-profile
+    text: "The aws configure command can create a named profile for credentials and settings."
+    source: https://docs.aws.amazon.com/cli/latest/reference/configure/
+  - id: sam-original-template
+    text: "For local testing or deployment, the SAM CLI uses the original application location when no template exists in the .aws-sam directory."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-build.html
+  - id: sam-pipeline
+    text: "AWS CodePipeline can automate SAM application builds and deployments."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/deploying-using-codepipeline.html
 cards:
   - id: sam-007
     q: A pipeline needs a packaged AWS SAM template before a separate deployment stage. What should it run?
@@ -109,6 +139,22 @@ cards:
       local Lambda testing.
     facts:
       - cdk-local
+  - id: sam-026
+    q: "How does AWS CLI cloudformation package prepare local artifacts for deployment?"
+    a: "It uploads files to S3, compressing directories first, and produces a template with S3 locations."
+    facts: [cfn-package, cfn-package-paths]
+  - id: sam-027
+    q: "What does sam publish do with a packaged AWS SAM template?"
+    a: "It publishes the application to the AWS Serverless Application Repository."
+    facts: [sam-publish]
+  - id: sam-028
+    q: "How can sam local invoke select credentials and supply template parameter values?"
+    a: "Use --profile for a named credentials profile and --parameter-overrides for parameter values."
+    facts: [sam-local-profile, sam-local-parameters]
+  - id: sam-029
+    q: "When the built SAM template is absent, which application location does sam deploy use?"
+    a: "It uses the original application template location. Deployment can upload local artifacts."
+    facts: [sam-original-template, implicit-package]
 diagrams:
   - id: sam-build-deploy
     title: SAM artifact preparation and deployment
@@ -178,6 +224,14 @@ The SAM CLI prepares code, uploads deployment artifacts, and asks CloudFormation
 
 ### Exam cues
 
+- If the question says prepare local artifacts for AWS CLI CloudFormation deployment, think cloudformation package, because it uploads them and returns a template with S3 locations.
+- If the question says publish a packaged application for reuse, think sam publish, because it publishes to the AWS Serverless Application Repository.
+- If the question says investigate a function locally, think SAM local debugging, because the SAM CLI supports debugging Lambda functions.
+- If the question says choose credentials or template values for a local invocation, think --profile or --parameter-overrides, because they select a named profile and parameter values.
+- If the question says deploy without a built template, think the original application location, because SAM falls back to it and sam deploy can package local artifacts.
+- If the question says create a new application from a starter template, think sam init, because it initializes a project.
+- If the question says configure a named AWS CLI profile, think `aws configure --profile`, because it saves settings under that profile name.
+- If the question says automate SAM builds and deployments, think CodePipeline, because it can run a deployment pipeline for the application.
 - If the question says a build stage must hand a deployable template to another stage, think `sam build` then `sam package`, because packaging replaces local paths with uploaded artifact locations.
 - If the question says test an API locally before deployment, think `sam local start-api`, because it exposes a local HTTP endpoint for the functions.
 - If the question says fast cloud iteration on a development stack, think `sam sync`, because direct service API updates avoid a full CloudFormation deployment for supported changes.

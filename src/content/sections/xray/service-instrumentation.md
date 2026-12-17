@@ -3,6 +3,9 @@ title: Service instrumentation
 level: associate
 order: 40
 facts:
+  - id: ec2-user-data
+    text: "EC2 user data can install and run the X-Ray daemon at instance launch."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ec2.html
   - id: instrumentation
     text: Instrumentation adds tracing code or configuration that records application work for
       collection.
@@ -125,6 +128,10 @@ diagrams:
       - The instrumented application sends raw segments to the daemon over UDP 2000.
       - The daemon relays the segments to the X-Ray API using the task role.
 cards:
+  - id: xray-045
+    q: "How can an EC2 instance start the X-Ray daemon at launch?"
+    a: "Install and run it using EC2 user data, and grant the instance profile permission to upload."
+    facts: [ec2-user-data, daemon-upload]
   - id: xray-001
     q: An ECS application using the X-Ray SDK needs to upload traces. What should the team deploy and
       authorize?
@@ -217,9 +224,9 @@ Since February 25, 2026, the X-Ray SDKs and daemon are in maintenance with secur
 
 ### Exam cues
 
+- If the question says run the X-Ray daemon when EC2 starts, think user data and an instance profile, because launch scripts can install it and the profile grants upload access.
 - If the question says an Application Load Balancer adds an X-Ray header, think header propagation, because the load balancer does not send trace data or appear as a trace map node.
 - If the question says trace an application AWS SDK call to S3, think X-Ray SDK instrumentation, because the instrumented call carries trace context.
-
 - If the question says API Gateway has traces but Lambda does not, think Lambda Active tracing and role permissions, because default PassThrough forwards context without automatic segments.
 - If the question says an ECS daemon cannot upload, think task-role permissions, because that role authorizes its API calls.
 - If the question says choose new application instrumentation, think OpenTelemetry, because AWS recommends it following SDK and daemon maintenance.

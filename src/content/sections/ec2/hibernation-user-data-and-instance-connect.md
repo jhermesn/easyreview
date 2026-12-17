@@ -66,7 +66,31 @@ facts:
   - id: ebs-termination-setting
     text: "EC2 deletes an EBS volume at instance termination only when its DeleteOnTermination setting is true; the block-device mapping defaults this to true for the root volume and false for additional volumes."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html#parts-of-a-block-device-mapping
+  - id: metadata-categories
+    text: "EC2 instance metadata includes the instance ID and security groups."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html#instancedata-data-categories
+  - id: imdsv2-session
+    text: "IMDSv2 first creates a session token with a PUT request, then sends that token with metadata GET requests."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html#instance-metadata-ex-2
+  - id: metadata-paths
+    text: "The IPv4 instance metadata root is http://169.254.169.254/latest/meta-data/; user data is accessed separately at http://169.254.169.254/latest/user-data."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html
+  - id: key-region
+    text: "An EC2 key pair is available in its Region; an externally generated public key can be imported into another Region."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateKeyPair.html
 cards:
+  - id: ec2-233
+    q: "How does an application on an EC2 instance make IMDSv2 metadata requests?"
+    a: "First obtain a session token with PUT, then include it in metadata GET requests."
+    facts: [imdsv2-session]
+  - id: ec2-234
+    q: "How can an EC2 user reuse an externally generated key pair in another Region?"
+    a: "Import its public key in that Region and keep the private key."
+    facts: [key-region, import-public-key]
+  - id: ec2-235
+    q: "Which paths distinguish EC2 instance metadata from user data over IPv4?"
+    a: "Use /latest/meta-data/ for metadata and /latest/user-data for user data at 169.254.169.254."
+    facts: [metadata-paths]
   - id: ec2-067
     q: A Java application on EC2 takes 20 minutes to load caches after boot. The instances are stopped at night and must resume ready to serve in the morning. Which EC2 feature fits?
     a: "**EC2 hibernation**: RAM is saved to the EBS root volume and restored on start."
@@ -159,6 +183,9 @@ Hibernation memory limits differ by operating system: Linux requires less than 1
 
 ### Exam cues
 
+- If the question says read the instance ID or security groups from EC2, think instance metadata, because these are metadata categories.
+- If the question says read EC2 metadata with IMDSv2, think session token first, because subsequent requests include it.
+- If the question says reuse an EC2 key pair in another Region, think import its public key there, because key pairs are Regional.
 - If the question says Instance Connect Endpoint access fails, think outbound endpoint rules and inbound instance rules, because both security groups must allow management traffic.
 - If the question says code on an EC2 instance lost its role credentials after IMDS was turned off, think instance metadata, because the SDKs and CLI read role credentials from it.
 - If the question says an EC2 application needs its own addresses, think instance metadata, because it exposes local and assigned public IPv4 addresses.

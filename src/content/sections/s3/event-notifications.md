@@ -92,6 +92,9 @@ facts:
   - id: delivery-latency
     text: "S3 event notifications usually arrive within seconds, but delivery can take a minute or longer."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html#EventNotifications
+  - id: events-no-get
+    text: "S3 Event Notifications do not include GetObject among the supported event types for Lambda, SNS or SQS."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html#supported-notification-event-types
 diagrams:
   - id: s3-eventbridge-fifo
     title: Routing S3 events to a FIFO queue
@@ -221,6 +224,10 @@ cards:
     q: "An Amazon S3 application must process objects created by uploads, copies, and multipart completion. Which event notification selection covers all of them?"
     a: "s3:ObjectCreated:*. It includes PUT, POST, COPY, and CompleteMultipartUpload creation events."
     facts: [events-created]
+  - id: s3-323
+    q: "Can a native S3 Event Notification invoke Lambda when an object is read with GetObject?"
+    a: "No. GetObject is not a supported notification event type."
+    facts: [events-no-get]
 ---
 S3 event notifications start work when selected bucket events occur. They let a file arrival trigger processing without an application repeatedly listing the bucket.
 
@@ -235,6 +242,7 @@ S3 event notifications start work when selected bucket events occur. They let a 
 
 ### Exam cues
 
+- If the question says invoke Lambda on an S3 GetObject request, think a different design, because native S3 notifications do not include object reads.
 - If the question says detect an S3 delete marker, think ObjectRemoved:DeleteMarkerCreated, because permanent version deletion uses ObjectRemoved:Delete.
 - If the question says send the same notification to multiple queues, think SNS fanout, because each subscribed SQS queue receives the message.
 - If the question says distribute one S3 event to several consumers, think an SNS topic with subscribers, because each S3 notification specifies one destination.

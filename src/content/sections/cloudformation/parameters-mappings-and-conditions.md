@@ -51,6 +51,36 @@ facts:
   - id: windows-ami-path
     text: "AWS publishes Windows AMI IDs as public parameters under /aws/service/ami-windows-latest."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-ami.html
+  - id: findinmap-keys
+    text: "Fn::FindInMap looks up a value by mapping name, then by its outer and inner keys; an optional DefaultValue supplies a fallback when a key is absent."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-findinmap.html
+  - id: mapping-ami
+    text: "A CloudFormation mapping can associate AWS Regions with AMI IDs for lookup through Fn::FindInMap."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/mappings-section-structure.html#mappings-section-structure-multiple-values-example
+  - id: parameter-list-types
+    text: "CloudFormation supports String and CommaDelimitedList as parameter types."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html#parameters-section-structure-properties
+  - id: parameter-keypair
+    text: "AWS::EC2::KeyPair::KeyName is a CloudFormation AWS-specific parameter type for an EC2 key pair name."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-parameter-types.html#aws-specific-parameter-types-supported
+  - id: pseudo-region
+    text: "AWS::Region returns the Region where CloudFormation creates the stack."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.html#cfn-pseudo-param-region
+  - id: pseudo-account
+    text: "AWS::AccountId returns the ID of the account that owns the CloudFormation stack."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.html#cfn-pseudo-param-accountid
+  - id: pseudo-stack-name
+    text: "AWS::StackName returns the name of the CloudFormation stack."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.html#cfn-pseudo-param-stackname
+  - id: pseudo-predefined
+    text: "CloudFormation defines pseudo parameters, so a template does not declare them as inputs."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.html#pseudo-parameter-reference
+  - id: parameter-invalid-dependent
+    text: "DependentParameter is not a supported CloudFormation parameter type."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html#parameters-section-structure-properties
+  - id: ssm-type-resolution
+    text: "CloudFormation Systems Manager parameter types take a Parameter Store key and resolve its latest value for stack operations."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-parameter-types.html#cloudformation-supplied-parameter-types-overview
 cards:
   - id: cloudformation-029
     q: How do CloudFormation parameters, pseudo parameters, and mappings differ?
@@ -109,6 +139,34 @@ cards:
     q: "How can a CloudFormation stack resolve a newer public Windows AMI ID?"
     a: "Use a Windows public AMI parameter and update the stack so CloudFormation resolves its latest value."
     facts: [windows-ami-path, ssm-type, ssm-existing]
+  - id: cloudformation-206
+    q: "How does CloudFormation Fn::FindInMap select a value, and what can handle a missing key?"
+    a: "Supply the mapping name and its two keys. An optional DefaultValue provides a fallback."
+    facts: [findinmap-keys]
+  - id: cloudformation-207
+    q: "How can a CloudFormation template look up an AMI ID for its deployment Region?"
+    a: "Use Fn::FindInMap with a Region-keyed mapping."
+    facts: [mapping-ami]
+  - id: cloudformation-208
+    q: "Which CloudFormation parameter types accept a string and a comma-separated list?"
+    a: "Use String and CommaDelimitedList, respectively."
+    facts: [parameter-list-types]
+  - id: cloudformation-209
+    q: "Which CloudFormation parameter type accepts the name of an existing EC2 key pair?"
+    a: "AWS::EC2::KeyPair::KeyName."
+    facts: [parameter-keypair]
+  - id: cloudformation-210
+    q: "Which CloudFormation pseudo parameters identify the stack Region, account and name?"
+    a: "AWS::Region, AWS::AccountId and AWS::StackName. CloudFormation supplies them without input declarations."
+    facts: [pseudo-region, pseudo-account, pseudo-stack-name, pseudo-predefined]
+  - id: cloudformation-211
+    q: "Is DependentParameter a valid CloudFormation parameter type?"
+    a: "No. Choose a supported type such as String or AWS::EC2::KeyPair::KeyName."
+    facts: [parameter-invalid-dependent, parameter-list-types, parameter-keypair]
+  - id: cloudformation-212
+    q: "What does a CloudFormation Systems Manager parameter type resolve during a stack operation?"
+    a: "It resolves the current Parameter Store value for the supplied key."
+    facts: [ssm-type-resolution]
 ---
 Parameters, mappings, and conditions let one CloudFormation template serve different environments. Parameters are inputs, mappings are lookup tables, and conditions decide which resources or property values apply.
 
@@ -125,6 +183,11 @@ The public path `/aws/service/ami-windows-latest` contains Windows AMI IDs. A st
 
 ### Exam cues
 
+- If the question says retrieve the stack Region, account ID or name without an input, think pseudo parameters, because CloudFormation supplies these values.
+- If the question says use a current Parameter Store value in a stack, think a Systems Manager parameter type, because CloudFormation resolves the supplied key during the stack operation.
+- If the question says select a value from a mapping with a fallback, think `Fn::FindInMap`, because its mapping name and two keys select the value and `DefaultValue` handles a missing key.
+- If the question says use a Region-specific AMI from a template table, think a Region-keyed mapping and `Fn::FindInMap`, because the lookup selects the AMI for that Region.
+- If the question says accept a list or an existing EC2 key pair as a CloudFormation input, think `CommaDelimitedList` or `AWS::EC2::KeyPair::KeyName`, because both are supported parameter types.
 - If the question says one template must serve test and production, think parameters and conditions, because inputs and conditional resources avoid manual template edits.
 - If the question says a string input must match an approved pattern, think `AllowedPattern`, because the parameter constraint rejects other values.
 - If the question says current AMI IDs must work across Regions, think an SSM parameter type with an AWS public parameter key, because the stack operation resolves the value.

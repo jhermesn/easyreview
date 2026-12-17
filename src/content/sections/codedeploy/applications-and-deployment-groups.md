@@ -3,6 +3,15 @@ title: Applications and deployment groups
 level: associate
 order: 10
 facts:
+  - id: agent-user-data
+    text: EC2 user data can install the CodeDeploy agent on instances in an Auto Scaling group.
+    source: https://docs.aws.amazon.com/cdk/api/v2/python/aws_cdk.aws_codedeploy/ServerDeploymentGroupProps.html#aws_cdk.aws_codedeploy.ServerDeploymentGroupProps.install_agent
+  - id: launch-template-user-data
+    text: An EC2 launch template can supply user data to an instance.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-ec2-launchtemplate-launchtemplatedata.html#cfn-ec2-launchtemplate-launchtemplatedata-userdata
+  - id: revision-version-optional
+    text: A CodeDeploy deployment can identify an S3 revision without specifying an object version ID.
+    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-create-console-s3.html
   - id: application
     text: An application groups the revisions, deployment groups, and deployment configurations used to
       release an application.
@@ -64,6 +73,14 @@ facts:
       installation and hooks.
     source: https://docs.aws.amazon.com/codedeploy/latest/userguide/application-specification-files.html#application-specification-files
 cards:
+  - id: codedeploy-075
+    q: How can new EC2 instances install the CodeDeploy agent at startup?
+    a: Put the agent installation commands in instance user data, such as user data supplied by an Auto Scaling launch template.
+    facts: [agent-user-data, launch-template-user-data]
+  - id: codedeploy-076
+    q: Does CodeDeploy require an S3 object version ID to locate a deployment revision?
+    a: No. A revision location can omit the version ID.
+    facts: [revision-version-optional]
   - id: codedeploy-029
     q: "A team wants CodeDeploy to release a new version by replacing EC2 instances. Which deployment method fits?"
     a: "Use an EC2 blue/green deployment. In-place deployment updates the application on existing instances."
@@ -117,6 +134,8 @@ In-place updates existing servers. Blue/green moves traffic from an original env
 
 ### Exam cues
 
+- If the question says install the CodeDeploy agent on new instances, think launch template user data, because startup commands can install the agent.
+- If the question says locate an S3 revision without a version ID, think an ordinary revision location, because the ID is optional.
 - If the question says instances must match several independent tag conditions, think separate tag groups, because a match is required in every group.
 - If the question says deploy to an Auto Scaling group, think group name, because CodeDeploy identifies that group by name.
 - If the question says update on-premises servers, think in-place, because EC2/On-Premises blue/green supports EC2 instances only.

@@ -168,6 +168,24 @@ facts:
   - id: mutual-tls-passthrough
     text: ALB mutual TLS passthrough sends the client certificate chain in an HTTP header for the target to validate.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/mutual-authentication.html#mtls-http-headers-passthrough
+  - id: alb-ip-target-public
+    text: Application Load Balancer IP target groups cannot register publicly routable IP addresses.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-type
+  - id: alb-instance-target-ip
+    text: An Application Load Balancer instance target receives traffic at the primary private IP on its primary network interface.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-type
+  - id: alb-ip-target-interface
+    text: An Application Load Balancer IP target can use a private IP on an instance network interface.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-type
+  - id: alb-query-config
+    text: An ALB query-string condition uses QueryStringConfig values with a value and an optional key.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html#query-string-conditions
+  - id: alb-redirect-config
+    text: An ALB redirect action uses RedirectConfig to configure the redirect.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html#redirect-actions
+  - id: elb-dns-updates
+    text: Elastic Load Balancing updates its load balancer DNS record as it scales and the record has a 60-second TTL.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#request-routing
 cards:
   - id: elastic-load-balancing-105
     q: How does an Application Load Balancer default listener rule handle conditions?
@@ -347,6 +365,22 @@ cards:
     q: "A Network Load Balancer forwards TCP traffic to targets registered by IP address. Why do those targets see the load balancer address rather than the client address by default?"
     a: "Client IP preservation defaults to disabled for TCP and TLS IP targets. Enable preservation when supported and required; instance target groups default to enabled."
     facts: [nlb-client-ip-defaults]
+  - id: elastic-load-balancing-114
+    q: Can an Application Load Balancer IP target group register a publicly routable address?
+    a: No. IP targets must use supported private addresses.
+    facts: [alb-ip-target-public]
+  - id: elastic-load-balancing-115
+    q: How does Application Load Balancer target registration select an instance network address?
+    a: Instance IDs select the primary private IP on the primary interface. IP targets can select a private IP on an instance interface.
+    facts: [alb-instance-target-ip, alb-ip-target-interface]
+  - id: elastic-load-balancing-116
+    q: Which Application Load Balancer listener rule configuration matches a query string rather than redirecting a request?
+    a: Use QueryStringConfig for a query-string condition. RedirectConfig configures a redirect action.
+    facts: [alb-query-config, alb-redirect-config]
+  - id: elastic-load-balancing-122
+    q: Why should clients of a Classic Load Balancer refresh their DNS resolution?
+    a: Load balancer node addresses can change as Elastic Load Balancing scales and updates DNS.
+    facts: [elb-dns-updates]
 diagrams:
   - id: alb-weighted-request-flow
     title: ALB rules select a weighted target group
@@ -440,6 +474,9 @@ An internet-facing load balancer can front the web tier while an internal load b
 
 ### Exam cues
 
+- If the question says clients keep using old Classic Load Balancer node addresses, think DNS resolution and TTL, because Elastic Load Balancing updates the DNS record as it scales.
+- If the question says register an instance interface address with an Application Load Balancer, think IP target, because instance IDs use the primary private IP on the primary interface.
+- If the question says match a query string in an Application Load Balancer rule, think QueryStringConfig, because RedirectConfig configures an action instead.
 - If the question says an ALB target must validate the client certificate, think mutual TLS passthrough, because ALB forwards the chain in a header.
 - If the question says reuse an ALB target in multiple groups, think target registration, because a target can belong to more than one group.
 - If the question says encrypt both connections through an NLB while terminating client TLS, think a TLS listener and TLS target group, because each connection needs its own TLS configuration.

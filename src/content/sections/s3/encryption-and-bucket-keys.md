@@ -129,6 +129,21 @@ facts:
   - id: kms-object-data-keys
     text: "SSE-KMS uses data keys to encrypt object data; even with S3 Bucket Keys, objects receive unique data keys derived from a temporary bucket-level key."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html#sse-kms-bucket-keys
+  - id: kms-transport-signing
+    text: "SSE-KMS GET and PUT requests require TLS or SSL and signed credentials."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html#aws-signature-version-4-sse-kms
+  - id: kms-multipart-permissions
+    text: "SSE-KMS multipart upload requires kms:GenerateDataKey and kms:Decrypt permissions on the KMS key."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions
+  - id: kms-header-managed
+    text: "An S3 upload specifying aws:kms without a KMS key ID uses the AWS managed aws/s3 key."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html#s3-kms-key-id-api
+  - id: ssec-validation-hmac
+    text: "S3 retains a salted HMAC of an SSE-C key to validate requests; it cannot recover the key or decrypt the object."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-c-encryption.html
+  - id: kms-imported-material
+    text: "A customer can import key material into a KMS key and let AWS KMS use a copy of that material."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html
 cards:
   - id: s3-014
     q: What encryption does S3 apply to a new upload with no encryption settings?
@@ -244,6 +259,26 @@ cards:
     q: "An Amazon S3 application selects an asymmetric KMS key in the bucket Region for SSE-KMS. Is that supported?"
     a: "No. SSE-KMS requires a symmetric encryption KMS key in the same Region as the bucket."
     facts: [kms-same-region]
+  - id: s3-326
+    q: "What transport and authorization does an S3 SSE-KMS object request need?"
+    a: "Use TLS and signed credentials, with the required S3 and KMS permissions."
+    facts: [kms-transport-signing, sse-kms-permissions]
+  - id: s3-327
+    q: "Which KMS permissions does an S3 SSE-KMS multipart upload need?"
+    a: "kms:GenerateDataKey and kms:Decrypt on the key."
+    facts: [kms-multipart-permissions]
+  - id: s3-328
+    q: "Which key protects an S3 upload that specifies aws:kms without a key ID?"
+    a: "The AWS managed aws/s3 KMS key."
+    facts: [kms-header-managed]
+  - id: s3-329
+    q: "Can S3 recover a lost SSE-C key from its stored validation value?"
+    a: "No. The salted HMAC cannot recover the key or decrypt the object."
+    facts: [ssec-validation-hmac]
+  - id: s3-330
+    q: "Can S3 SSE-KMS use customer-provided key material?"
+    a: "Yes. Import the material into a customer managed KMS key; KMS uses a copy."
+    facts: [kms-imported-material, kms-control]
 ---
 S3 server-side encryption protects object data at rest, meaning while stored on disk. S3 encrypts data during storage and decrypts it for authorized reads; the encryption option determines who controls the keys.
 
@@ -265,8 +300,12 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 
 ### Exam cues
 
+- If the question says an SSE-KMS request lacks permissions, think S3 and KMS authorization, because an encryption header does not grant access. Use TLS and signed credentials.
+- If the question says an SSE-KMS multipart upload fails on key access, think both kms:GenerateDataKey and kms:Decrypt, because multipart uploads need both.
+- If the question says an upload specifies aws:kms without a key ID, think the AWS managed aws/s3 key.
+- If the question says SSE-C key recovery, think the retained salted HMAC cannot recover the key or decrypt the object.
+- If the question says use supplied key material with SSE-KMS, think an imported customer managed KMS key, because KMS uses a copy of that material.
 - If the question says enforce a particular KMS key without requiring upload headers, think a matching bucket default and a key-specific policy, because a policy can allow the default to supply the key.
-
 - If the question asks about rotation of AWS managed KMS keys, think annual rotation, because KMS rotates their key material every year.
 - If the question says uploads fail despite default SSE-S3 encryption, think a policy requiring the explicit header, because a request without it is denied.
 - If the question says an S3 request supplies its own encryption key, think SSE-C customer algorithm, key and key MD5 headers.

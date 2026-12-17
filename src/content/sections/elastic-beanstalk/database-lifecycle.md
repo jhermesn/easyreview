@@ -30,6 +30,9 @@ facts:
   - id: external-access
     text: External databases can serve multiple environments and require appropriate security group and connection string configuration.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.db.html#using-features.managing.db
+  - id: separate-update-2
+    text: Changes submitted with the decouple operation, including a new deletion policy, are ignored; apply them in a separate earlier update.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.db.html#using-features.decoupling.db
 diagrams:
   - id: beanstalk-retain-decouple
     title: Retain before decoupling
@@ -97,6 +100,11 @@ cards:
     facts:
       - snapshot
       - retain
+  - id: elastic-beanstalk-020
+    q: An Elastic Beanstalk team selects Retain and Decouple database in one update. Which policy applies?
+    a: The previously active policy. The pending deletion policy is ignored. Apply Retain first, then decouple in a separate update.
+    trap: true
+    facts: [separate-update-2]
 ---
 A database coupled to Elastic Beanstalk shares lifecycle management with its environment. Decoupling removes that management relationship. An external database lets environments be replaced while the same database stays available.
 
@@ -118,6 +126,7 @@ A database coupled to Elastic Beanstalk shares lifecycle management with its env
 - If the question says retain the operational database while replacing an environment, think Retain then decouple, because environment removal must not delete the running database.
 - If the question says Retain was selected in the same update as decoupling, think the previous policy still applies, because other pending database changes are ignored.
 - If the question says only a recoverable backup is needed, think Snapshot, because it saves a backup before deleting the DB instance.
+- If the question says keep the database while removing it from the environment, think apply Retain first and decouple in a separate update, because a pending deletion policy is ignored when both change together.
 
 ### Remember
 

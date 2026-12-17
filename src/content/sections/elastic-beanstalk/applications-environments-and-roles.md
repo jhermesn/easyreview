@@ -102,7 +102,44 @@ facts:
   - id: unique-keys
     text: Use each top-level key once per file; duplicate keys can cause a section to be dropped.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.html#ebextensions
+  - id: https-listener-config
+    text: The Elastic Beanstalk console or a configuration file can set a load balancer HTTPS listener and its certificate.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/configuring-https-elb.html
+  - id: https-backend
+    text: End-to-end encryption needs HTTPS forwarding to instances configured to terminate HTTPS.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/configuring-https-endtoend.html
+  - id: alb-redirect
+    text: An Application Load Balancer can redirect HTTP requests to HTTPS without instance-side redirect configuration.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/configuring-https-httpredirect.html#configuring-https-httpredirect.redirect
+  - id: lifecycle-source
+    text: By default, lifecycle deletion leaves the source bundle in S3; the policy can also delete it.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/applications-lifecycle.html
+  - id: ecs-cluster
+    text: Elastic Beanstalk creates the ECS cluster and manages its tasks for an ECS managed Docker environment.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_ecs.html#create_deploy_docker_ecs_platform
+  - id: environment-stack
+    text: Elastic Beanstalk uses a CloudFormation stack to launch environment resources and apply configuration changes.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/GettingStarted.html
+  - id: environment-monitoring
+    text: Elastic Beanstalk uses CloudWatch for environment monitoring and alarms; resource metrics support basic health monitoring.
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.cloudwatch.html
 cards:
+  - id: elastic-beanstalk-069
+    q: How can Elastic Beanstalk encrypt traffic between a load balancer and its instances?
+    a: Forward over HTTPS and configure the instances to terminate HTTPS.
+    facts: [https-backend]
+  - id: elastic-beanstalk-074
+    q: How can an Elastic Beanstalk Application Load Balancer redirect incoming HTTP requests to HTTPS?
+    a: Configure a redirect on the load balancer. Instance-side redirect rules are unnecessary.
+    facts: [alb-redirect]
+  - id: elastic-beanstalk-075
+    q: How can a team configure a secure listener and certificate for an Elastic Beanstalk load balancer?
+    a: Use the Elastic Beanstalk console or a configuration file.
+    facts: [https-listener-config]
+  - id: elastic-beanstalk-076
+    q: What happens to Elastic Beanstalk source bundles when a version lifecycle policy removes versions?
+    a: The bundles stay in S3 by default. The policy can be configured to delete them.
+    facts: [lifecycle-source]
   - id: elastic-beanstalk-031
     q: Which roles distinguish Elastic Beanstalk service permissions from application instance permissions?
     a: The service role lets Beanstalk manage and monitor resources. The EC2 instance profile supplies the role used by application instances.
@@ -231,8 +268,16 @@ Elastic Beanstalk Standard deploys application code on managed EC2 environments.
 
 For the Standard Docker platform without Compose, use a `Dockerfile` to build an image locally or `Dockerrun.aws.json v1` to identify an image in a hosted repository. An image is the packaged container software. If both files are provided, put both at the archive root; the Dockerfile determines the image.
 
+For multiple containers, use Docker Compose or ECS managed Docker. The ECS managed branch uses `Dockerrun.aws.json v2`; Elastic Beanstalk creates the ECS cluster and manages its tasks.
+
 ### Exam cues
 
+- If the question says encrypt the load balancer connection to instances, think HTTPS forwarding and instance TLS termination, because the backend connection needs encryption too.
+- If the question says version creation fails at the quota, think manual deletion, because the lifecycle policy runs after successful creation.
+- If the question says deploy several containers, think Docker Compose or ECS managed Docker, because both support multiple containers.
+- If the question says redirect HTTP at the load balancer, think an Application Load Balancer redirect, because instances do not need redirect rules.
+- If the question says set environment creation options in the bundle, think `env.yaml`, because it can define the name, solution stack and links.
+- If the question says deploy application code, think `eb deploy`, because `update-application` changes application properties.
 - If the question says retrieve or continuously stream Elastic Beanstalk instance logs, think S3 for requested logs or CloudWatch Logs for streaming, because Beanstalk supports both paths.
 - If the question says an uploaded archive has an extra enclosing directory, think fix the bundle root, because Beanstalk expects the application files there.
 - If the question says a running single-instance environment lost its instance, think Auto Scaling replacement, because single-instance mode still has an Auto Scaling group.
@@ -241,6 +286,8 @@ For the Standard Docker platform without Compose, use a `Dockerfile` to build an
 
 ### Remember
 
+- Version lifecycle settings can remove eligible versions by age or count. The S3 source bundle remains by default.
+- Elastic Beanstalk uses CloudFormation for environment resources and CloudWatch for monitoring and alarms.
 - Source archive: ZIP or WAR, at most 500 MB, no enclosing directory.
 - Single instance: Elastic IP, no load balancer, capacity 1 while running; minimum and maximum 0 to pause.
 - Service role: Beanstalk actions. Instance profile: application instance actions.

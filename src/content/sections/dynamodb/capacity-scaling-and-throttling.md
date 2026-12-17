@@ -113,6 +113,51 @@
       "id": "cli-scaling",
       "text": "The DynamoDB CLI auto scaling tutorial registers a scalable target and creates a scaling policy after creating the table.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.CLI.html"
+    },
+    {
+      "id": "adaptive-hot",
+      "text": "Adaptive capacity raises throughput for hot partitions within the table capacity and partition limits.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html#adaptive-capacity"
+    },
+    {
+      "id": "throttle-reason",
+      "text": "DynamoDB throttling errors identify the affected resource and the type of limit reached.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-diagnosing-workflow.html"
+    },
+    {
+      "id": "backoff",
+      "text": "AWS recommends exponential backoff for retryable DynamoDB throughput errors.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html#Programming.Errors.RetryAndBackoff"
+    },
+    {
+      "id": "unprocessed-keys",
+      "text": "BatchGetItem returns UnprocessedKeys for a partial response caused by limits, throttling or internal failure.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html"
+    },
+    {
+      "id": "batch-retry",
+      "text": "Retry unprocessed batch items with exponential backoff; low-level clients require the application to handle these retries.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html#Programming.Errors.BatchOperations"
+    },
+    {
+      "id": "retry-jitter",
+      "text": "Adding random jitter to retry delays reduces synchronized retry traffic.",
+      "source": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/"
+    },
+    {
+      "id": "capacity-return",
+      "text": "ReturnConsumedCapacity accepts INDEXES, TOTAL or NONE; INDEXES includes the total and subtotals for tables and indexes accessed.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html"
+    },
+    {
+      "id": "write-sharding",
+      "text": "Write sharding distributes writes across derived partition keys; reading all shards requires combining results.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html"
+    },
+    {
+      "id": "gsi-write-sizing",
+      "text": "AWS recommends provisioned GSI write capacity at least equal to the base table write capacity to reduce potential throttling.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html#GSI.ThroughputConsiderations"
     }
   ],
   "cards": [
@@ -210,6 +255,31 @@
       "facts": [
         "cli-scaling"
       ]
+    },
+    {
+      "id": "dynamodb-099",
+      "q": "A DynamoDB BatchGetItem response contains UnprocessedKeys. What should the client do?",
+      "a": "Retry only those keys with exponential backoff. Low-level clients need application retry logic.",
+      "facts": [
+        "unprocessed-keys",
+        "batch-retry"
+      ]
+    },
+    {
+      "id": "dynamodb-100",
+      "q": "How can a DynamoDB application identify whether a throttle affects a table or an index?",
+      "a": "Inspect the throttling reason and affected resource ARN.",
+      "facts": [
+        "throttle-reason"
+      ]
+    },
+    {
+      "id": "dynamodb-108",
+      "q": "How does AWS recommend sizing provisioned DynamoDB GSI write capacity to reduce potential throttling?",
+      "a": "Set it at least as high as the base table write capacity.",
+      "facts": [
+        "gsi-write-sizing"
+      ]
     }
   ],
   "diagrams": [
@@ -289,6 +359,12 @@ DynamoDB capacity controls how much read and write work a table can accept. On-d
 | Transactional write | 1 KB | 2 |
 
 ### Exam cues
+
+- If the question says provision a GSI for table writes, think at least the table write capacity, because insufficient index capacity can throttle base writes.
+
+- If the question says a batch read returns unprocessed keys, think retry those keys with exponential backoff, because the response can be partial.
+- If the question says identify a DynamoDB throttle, think reason and resource ARN, because they identify the limit and affected table or index.
+- If the question says one partition key receives too many writes, think write sharding, because derived keys spread the load and reads must combine shards.
 
 - If the question says configure provisioned DynamoDB auto scaling with the CLI, think register a scalable target and create a policy, because the table creation step alone does not set up that tutorial policy.
 

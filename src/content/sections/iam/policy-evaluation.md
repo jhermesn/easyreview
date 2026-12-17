@@ -108,6 +108,12 @@ facts:
   - id: s3-get-list
     text: "IAM action patterns s3:Get* and s3:List* do not match s3:DeleteObject or s3:PutBucketPolicy."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html
+  - id: s3-prefix-wildcard
+    text: "An S3 object ARN with a wildcard after a key prefix matches keys that begin with that prefix."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html#reference_policies_elements_resource_wildcards
+  - id: statement-combinations
+    text: "An IAM resource policy statement applies to each matching principal, action and resource combination when its conditions and other applicable policy rules permit it."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html
 cards:
   - id: iam-137
     q: "What Resource value is used for an IAM action that cannot be scoped to a specific resource?"
@@ -208,6 +214,14 @@ cards:
     q: "An IAM role has an Allow for an operation, but another applicable policy explicitly denies it. What should the operator investigate to restore access?"
     a: "Find and correct the applicable explicit Deny. Adding another Allow does not override it."
     facts: [explicit-deny]
+  - id: iam-179
+    q: "How can an IAM policy scope s3:GetObject to object keys beginning with a chosen prefix?"
+    a: "Use an S3 object ARN containing the prefix followed by a wildcard."
+    facts: [s3-prefix-wildcard]
+  - id: iam-180
+    q: "How does an IAM resource policy statement with multiple principals, actions and resources apply?"
+    a: "It covers each matching combination, subject to conditions, action support and other applicable policy rules."
+    facts: [statement-combinations]
 ---
 
 IAM policy evaluation decides whether a request has permission to perform an action on a resource. A principal is the identity making the request. Start with the request's action, resource and context, then find every policy that applies.
@@ -238,6 +252,8 @@ For resource matching, use the service's ARN format:
 
 ### Exam cues
 
+- If the question says restrict S3 object access to a key prefix, think a wildcard after the prefix in the object ARN, because it matches keys that start with that prefix.
+- If the question says an IAM resource policy lists several principals, actions and resources, think each matching combination, because the statement applies to each subject to conditions and other policy rules.
 - If the question says an S3 bucket policy locks out the owner root principal, think root policy recovery, because the root principal can manage the bucket policy unless an Organizations or VPC endpoint policy blocks it.
 - If the question says multiple IAM condition operators, think logical AND. DateGreaterThan and DateLessThan exclude their exact boundaries; aws:SourceVpc applies to requests through a VPC endpoint.
 - If the question says temporary inline policy access, think a date condition or removing the policy, because inline policies do not expire on their own. Get and List action patterns do not grant S3 delete or policy changes.

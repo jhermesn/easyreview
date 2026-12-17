@@ -21,7 +21,21 @@ facts:
   - id: encryption-default
     text: "Amazon Redshift encrypts databases at rest by default, including cluster snapshots."
     source: https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-db-encryption.html
+  - id: transaction-block
+    text: "Amazon Redshift can group multiple commands in a transaction opened with BEGIN and ended with COMMIT or ROLLBACK."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/r_BEGIN.html
+  - id: stream-ingestion
+    text: "Amazon Redshift can ingest data from Kinesis Data Streams into a materialized view for analysis."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-streaming-ingestion-getting-started.html
 cards:
+  - id: redshift-018
+    q: "How can Amazon Redshift group SQL operations so their transaction can be committed or rolled back?"
+    a: "Start a transaction with BEGIN and end it with COMMIT or ROLLBACK."
+    facts: [transaction-block]
+  - id: redshift-019
+    q: "How can Amazon Redshift analyze data arriving in Kinesis Data Streams?"
+    a: "Ingest the stream into a Redshift materialized view."
+    facts: [stream-ingestion]
   - id: redshift-012
     q: "Which AWS analytics service provides a managed data warehouse for large datasets?"
     a: "Amazon Redshift is a fully managed data warehouse. Redshift Serverless runs it without managing capacity."
@@ -62,6 +76,8 @@ Redshift ML supports model training and prediction with SQL. Redshift Spectrum q
 
 ### Exam cues
 
+- If the question says apply or undo a group of Redshift statements together, think an explicit transaction, because COMMIT or ROLLBACK ends the block.
+- If the question says analyze a Kinesis stream in Redshift, think streaming ingestion into a materialized view, because Redshift can ingest the stream.
 - If the question says data warehouse or OLAP analytics, think Redshift.
 - If the question says train a model and predict with SQL in Redshift, think Redshift ML, because it supports both operations.
 - If the question says query S3 files from Redshift without loading them, think Redshift Spectrum, because it reads the files directly.

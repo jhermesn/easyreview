@@ -3,6 +3,9 @@ title: Traces, segments, and propagation
 level: associate
 order: 10
 facts:
+  - id: forwarded-ip
+    text: "For forwarded requests X-Ray records the client IP from X-Forwarded-For, which can be forged."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-segments
   - id: trace
     text: An X-Ray trace collects segments associated with one request and shows its path through
       services.
@@ -106,6 +109,10 @@ diagrams:
       - An instrumented SDK client adds a subsegment for the DynamoDB call, which shows its latency
         and errors.
 cards:
+  - id: xray-049
+    q: "Why should an X-Ray client IP from a forwarded request not be treated as authenticated identity?"
+    a: "X-Ray reads it from X-Forwarded-For, and the header can be forged."
+    facts: [forwarded-ip]
   - id: xray-002
     q: What problem does AWS X-Ray solve for a request that crosses several services?
     a: It joins the recorded work into a trace so you can inspect the request path, timing, and
@@ -140,6 +147,7 @@ An inferred node is X-Ray's reconstruction of a dependency from client observati
 
 ### Exam cues
 
+- If the question says identify a forwarded client from an X-Ray trace, think untrusted header, because X-Forwarded-For can be forged.
 - If the question says a request crosses several services, think an X-Ray trace, because it groups the recorded segments for that request.
 - If the question says one service operation needs more detail, think a subsegment, because it records part of the work within a segment.
 - If the question says DynamoDB has an inferred node, think instrumented client subsegments, because X-Ray derives the node from the client record.

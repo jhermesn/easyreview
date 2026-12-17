@@ -14,8 +14,7 @@ facts:
     text: A write in a versioning-enabled bucket creates a version with a unique version ID.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html#versioning-states
   - id: old-null
-    text: Objects present before versioning is enabled keep their null version ID until changed by a
-      later write.
+    text: Objects present before versioning is enabled retain their null version ID; a later write creates a new version.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html#versioning-states
   - id: delete-marker
     text: A DELETE without a version ID in a versioning-enabled bucket adds a delete marker as the
@@ -64,6 +63,18 @@ facts:
   - id: expected-bucket-owner
     text: An S3 request can specify the expected bucket owner account ID and fails if it does not match.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-owner-condition.html
+  - id: bucket-versioning-scope
+    text: "S3 Versioning applies to every object in a bucket, not a selected prefix."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html#versioning-states
+  - id: object-list-delete
+    text: "After a successful S3 object deletion, a subsequent object list reflects that deletion."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel
+  - id: bucket-list-delete
+    text: "A recently deleted S3 bucket can still appear temporarily in a bucket listing."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel
+  - id: legal-hold-status
+    text: "S3 GetObjectLegalHold returns the current legal hold status of an object."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLegalHold.html
 diagrams:
   - id: s3-delete-marker-recovery
     title: Recovering from an ordinary versioned delete
@@ -148,6 +159,18 @@ cards:
     q: "What consistency does S3 provide after a successful object write or delete?"
     a: "Strong read-after-write consistency."
     facts: [strong-consistency]
+  - id: s3-319
+    q: "Can S3 Versioning be enabled for only one prefix in a bucket?"
+    a: "No. Versioning applies to the whole bucket."
+    facts: [bucket-versioning-scope]
+  - id: s3-320
+    q: "How do S3 object listings and bucket listings differ after deletion?"
+    a: "An object listing reflects a successful object deletion. A deleted bucket can still appear temporarily in a bucket listing."
+    facts: [object-list-delete, bucket-list-delete]
+  - id: s3-331
+    q: "What does the S3 GetObjectLegalHold operation return?"
+    a: "The current legal hold status, not the object contents."
+    facts: [legal-hold-status]
 ---
 S3 Versioning keeps earlier copies when an object is overwritten or deleted. An object key is its name within a bucket; a version ID selects one saved copy of that name.
 
@@ -160,24 +183,22 @@ S3 Versioning keeps earlier copies when an object is overwritten or deleted. An 
 
 ### Exam cues
 
+- If the question says inspect a legal hold, think GetObjectLegalHold, because it returns the hold status.
+- If the question says version only a prefix, think a separate bucket, because versioning applies to the whole bucket.
+- If the question says an object was deleted, think a current object list, because object listings reflect successful deletions. A deleted bucket can still appear temporarily in a bucket listing.
 - If the question says check the destination S3 bucket owner, think the expected bucket owner parameter, because S3 rejects an account mismatch.
-
 - If the question says protect S3 object versions from deletion, think Object Lock, because it protects versions in a versioning-enabled bucket.
 - If the question says an Object Lock bucket accepts a delete marker, think version protection, because a marker does not delete the protected version.
 - If the question says prevent even root from deleting a retained version, think compliance mode, because governance mode permits authorized bypass.
 - If the question says retention must last until explicitly lifted, think legal hold, because it has no automatic expiry.
-
 - If the question says read an S3 object after a successful write or delete, think strong consistency, because later reads reflect that operation.
-
 - If the question says verify the bucket account before a request, think expected bucket owner, because S3 rejects a mismatch.
-
 - If the question says an overwritten S3 file must be recovered, think versioning and retrieval of the earlier version, because each write retains a separate copy.
 - If the question says an S3 object vanished after an ordinary delete, think delete-marker removal, because the earlier versions remain.
 
 ### Remember
 
 - A bucket default retention uses days or years. Fixed retention on a version can use a retain-until date.
-
 - Versioning starts disabled.
 - Every version incurs storage charges for a full object.
 

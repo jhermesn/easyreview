@@ -3,6 +3,15 @@ title: Repositories and Git access
 level: associate
 order: 10
 facts:
+  - id: console-password
+    text: "An IAM console sign-in password is separate from the generated Git credentials used for CodeCommit HTTPS access."
+    source: https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control.html#authentication
+  - id: repository-encryption
+    text: "CodeCommit encrypts repository data at rest and uses HTTPS or SSH encryption for data in transit."
+    source: https://docs.aws.amazon.com/codecommit/latest/userguide/encryption.html
+  - id: eb-codesource
+    text: "The EB CLI can select a CodeCommit repository and branch as its deployment source."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb3-codesource.html#eb3-codesourceexample
   - id: private-git
     text: CodeCommit hosts private Git repositories without requiring users to operate source control servers.
     source: https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html#welcome-introducing
@@ -52,6 +61,18 @@ diagrams:
       - The caller assumes the role configured for access in the repository account.
       - git-remote-codecommit uses role credentials to access the repository with that role's permissions.
 cards:
+  - id: codecommit-030
+    q: "Can an IAM console password authenticate a Git client to AWS CodeCommit over HTTPS?"
+    a: "Use IAM-generated Git credentials or another supported Git authentication method. The console password is separate."
+    facts: [console-password, git-credentials]
+  - id: codecommit-031
+    q: "How does AWS CodeCommit protect repository contents during storage and Git transfer?"
+    a: "It encrypts stored data and uses HTTPS or SSH for encrypted transfer."
+    facts: [repository-encryption]
+  - id: codecommit-032
+    q: "How can the EB CLI use an AWS CodeCommit branch for deployments?"
+    a: "Configure the repository and branch with eb codesource codecommit."
+    facts: [eb-codesource]
   - id: codecommit-001
     q: "A team needs a private Git repository without operating its own source control server. How does AWS CodeCommit support its workflow?"
     a: "Use a CodeCommit repository. Developers clone it, commit changes locally, and push them to CodeCommit."
@@ -80,10 +101,13 @@ CodeCommit hosts private Git repositories so a team can track file history witho
 
 ### Exam cues
 
+- If the question says an IAM user signs in to the console but Git authentication fails, think separate Git credentials, because the console password is not the generated Git password.
+- If the question says deploy from a CodeCommit branch with the EB CLI, think eb codesource, because it selects a repository and branch.
 - If the question says a federated developer needs CodeCommit access, think git-remote-codecommit or the AWS CLI credential helper, because both support temporary credentials.
 
 ### Remember
 
+- CodeCommit encrypts stored repository data and uses HTTPS or SSH for encrypted transfer.
 - New customer sign-ups reopened on November 24, 2025, following the July 2024 de-emphasis.
 - Use the Git endpoint for the repository's Region.
 

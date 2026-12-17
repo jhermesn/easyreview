@@ -3,6 +3,30 @@ title: Engines, replicas, and Multi-AZ
 level: associate
 order: 10
 facts:
+  - id: same-region
+    text: All nodes and shards in an ElastiCache cluster reside in the same AWS Region.
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.Components.html
+  - id: manual-promotion
+    text: Manual replica promotion applies to cluster mode disabled replication groups and requires disabling Multi-AZ automatic failover.
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Replication.PromoteReplica.html
+  - id: no-replica-loss
+    text: Without Multi-AZ or replicas, a failed ElastiCache primary is replaced by an empty primary unless a snapshot is restored.
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html
+  - id: write-through
+    text: With write-through caching, the application updates the cache when it writes the database.
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html#Strategies.WriteThrough
+  - id: write-unused
+    text: Write-through can fill cache space with entries that are never read.
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-elasticache-integration/cache-write.html
+  - id: invalidation-race
+    text: A concurrent cache miss can repopulate an invalidated entry with an old value read from a lagging database replica.
+    source: https://aws.amazon.com/blogs/database/implement-a-correctness-safe-bloom-filter-lookup-with-amazon-elasticache-for-valkey-and-amazon-aurora-postgresql/
+  - id: invalidation-failure
+    text: A missed cache invalidation after a database commit can leave an old value available to readers.
+    source: https://aws.amazon.com/blogs/database/implement-a-correctness-safe-bloom-filter-lookup-with-amazon-elasticache-for-valkey-and-amazon-aurora-postgresql/
+  - id: encryption
+    text: ElastiCache for Redis OSS supports encryption in transit and encryption of data on disk at rest.
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/encryption.html
   - id: service
     text: ElastiCache provides managed in-memory caches and data stores using Valkey, Redis OSS, or Memcached.
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
@@ -162,6 +186,26 @@ diagrams:
       - The application sends writes to the primary endpoint.
       - The primary replicates to the read replica; Multi-AZ can promote a replica on failure.
 cards:
+  - id: elasticache-043
+    q: How does write-through caching keep an Amazon ElastiCache entry current when an application changes a database record?
+    a: The application updates the cache as part of the write. Entries that are never read can still consume space.
+    facts: [write-through, write-unused]
+  - id: elasticache-044
+    q: What can happen if an application commits a database update but fails to invalidate its Amazon ElastiCache entry?
+    a: Readers can receive the old cached value until it is corrected or expires.
+    facts: [invalidation-failure, ttl]
+  - id: elasticache-045
+    q: What happens when an Amazon ElastiCache primary without replicas fails and no snapshot is restored?
+    a: The replacement primary starts empty.
+    facts: [no-replica-loss]
+  - id: elasticache-046
+    q: Can a node-based Amazon ElastiCache cluster have shards in different AWS Regions?
+    a: No. Its shards and nodes reside in one Region.
+    facts: [same-region]
+  - id: elasticache-047
+    q: Can Amazon ElastiCache for Redis OSS protect cached data in transit and data stored on disk?
+    a: Yes. It supports encryption in transit and at rest.
+    facts: [encryption]
   - id: elasticache-001
     q: How does a node-based ElastiCache Valkey or Redis OSS deployment survive a primary node or Availability Zone failure?
     a: Use replicas across Zones with Multi-AZ automatic failover. ElastiCache promotes the least-lagging replica and updates primary-endpoint DNS. Without durability, replication lag can cause data loss.
@@ -286,12 +330,17 @@ ElastiCache keeps data in memory to serve application reads without repeatedly q
 
 ### Exam cues
 
+- If the question says a cache miss reads a lagging database replica, think stale repopulation, because the old value can return after invalidation.
+- If the question says write-through stores data nobody reads, think wasted cache space, because writes populate entries before reads.
+- If the question says a primary without replicas fails, think an empty replacement unless a snapshot is restored, because no replica can supply the data.
+- If the question says distribute one cluster across Regions, think separate regional clusters, because its nodes and shards share a Region.
+- If the question says the cache must be updated with database writes, think write-through, because the application updates both stores.
+- If the question says invalidation fails after a database commit, think stale cache entries, because readers may still receive the old value.
+- If the question says protect Redis OSS cache traffic and disk data, think transit and at-rest encryption, because ElastiCache supports both.
+- If the question says manually promote a replica, think cluster mode disabled with automatic failover disabled, because cluster mode enabled requires automatic failover.
 - If the question says reduce Redis OSS node size while serving requests, think online vertical scaling, because supported clusters continue to serve requests.
-
 - If the question says protect both cache and database from a Zone failure, think separate ElastiCache and RDS Multi-AZ configurations, because each protects its own service.
-
 - If the question says enable append-only persistence on Redis OSS 2.8.22 or later in ElastiCache, think unsupported parameters, because appendonly and appendfsync are unavailable.
-
 - If the question says protect commands on a Redis OSS server with AUTH, think a client password, because AUTH can require one before commands run.
 - If the question says renew an IAM-authenticated ElastiCache connection during a transaction, think reauthenticate outside the MULTI/EXEC block, because reauthentication is not supported inside it.
 - If the question says repeat database reads dominate load, think cache-aside, because cache hits avoid those database queries.

@@ -71,6 +71,18 @@ facts:
   - id: drift-comparison
     text: "CloudFormation drift detection compares actual resource settings with the expected stack configuration."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+  - id: template-s3-url
+    text: "CloudFormation can create a stack using the S3 URL of a template file."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html#create-stack
+  - id: lambda-inline-code
+    text: "The Code.ZipFile property of AWS::Lambda::Function accepts inline Python or Node.js code."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-code.html#cfn-lambda-function-code-zipfile
+  - id: lambda-handler
+    text: "The Handler property of AWS::Lambda::Function identifies the function entry point in code."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lambda-function.html#cfn-lambda-function-handler
+  - id: sam-codeuri
+    text: "The AWS SAM AWS::Serverless::Function CodeUri property identifies function code using an S3 URI, a local path, or a FunctionCode object."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html#sam-function-codeuri
 cards:
   - id: cloudformation-164
     q: "How can a team track revisions to CloudFormation infrastructure templates?"
@@ -134,6 +146,18 @@ cards:
     q: "A CloudFormation template creates a VPC, internet gateway and public EC2 instance. What ordering does the instance need?"
     a: "Add DependsOn for the VPC gateway attachment."
     facts: [gateway-dependency, explicit-order]
+  - id: cloudformation-203
+    q: "How can CloudFormation create a stack from a template already stored in S3?"
+    a: "Supply the S3 URL of the template."
+    facts: [template-s3-url]
+  - id: cloudformation-204
+    q: "Where can a CloudFormation AWS::Lambda::Function template put inline Python code, and how is its entry point selected?"
+    a: "Put the source in Code.ZipFile and identify the entry point with Handler."
+    facts: [lambda-inline-code, lambda-handler]
+  - id: cloudformation-205
+    q: "Which AWS SAM function property identifies the location of function code?"
+    a: "CodeUri on AWS::Serverless::Function."
+    facts: [sam-codeuri]
 diagrams:
   - id: cfn-dependency-order
     title: Create dependencies before their consumers
@@ -205,6 +229,8 @@ A public EC2 instance in a template that also creates its VPC and internet gatew
 
 ### Exam cues
 
+- If the question says embed Lambda Python or Node.js source in CloudFormation, think `Code.ZipFile` and `Handler`, because they hold the source and select its entry point.
+- If the question says locate AWS SAM function code, think `CodeUri`, because it identifies a local path or S3 location.
 - If the question says adopt an existing supported resource, think resource import, because it brings the resource under stack management without recreating it. An S3 bucket WebsiteConfiguration can set index and error documents, and describe-stacks returns outputs.
 - If the question says CloudFormation created resources, think their usual service charges, because provisioning does not remove those charges.
 - If the question says track infrastructure template changes, think version control for CloudFormation templates, because it records revisions.

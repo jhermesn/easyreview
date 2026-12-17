@@ -378,7 +378,8 @@
               "kind": "knowledge",
               "text": "Importance of protecting the AWS root user account",
               "sections": [
-                "iam/root-user"
+                "iam/root-user",
+                "iam/more-essentials-3"
               ]
             },
             {
@@ -435,7 +436,8 @@
               "kind": "skill",
               "text": "Identifying tasks that only the account root user can perform",
               "sections": [
-                "iam/root-user"
+                "iam/root-user",
+                "iam/more-essentials-3"
               ]
             },
             {
@@ -443,7 +445,8 @@
               "kind": "skill",
               "text": "Understanding which methods can achieve root user protection",
               "sections": [
-                "iam/root-user"
+                "iam/root-user",
+                "iam/more-essentials-3"
               ]
             },
             {
@@ -829,6 +832,7 @@
               "text": "AWS network services",
               "sections": [
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "api-gateway/basics",
                 "privatelink/basics",
                 "transit-gateway/basics"
@@ -840,6 +844,7 @@
               "text": "Identifying the components of a VPC (for example, subnets, gateways)",
               "sections": [
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "reference-architectures/web-application-on-aws"
               ]
             },

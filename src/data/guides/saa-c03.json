@@ -67,7 +67,8 @@
                 "iam/design-details-3",
                 "iam/design-details-2",
                 "iam/access-analyzer",
-                "iam/root-user"
+                "iam/root-user",
+                "iam/more-essentials-3"
               ]
             },
             {
@@ -84,6 +85,7 @@
               "text": "Applying AWS security best practices to IAM users and root users (for example, multi-factor authentication [MFA])",
               "sections": [
                 "iam/root-user",
+                "iam/more-essentials-3",
                 "iam/credentials-and-mfa",
                 "iam/design-details"
               ]
@@ -194,6 +196,7 @@
               "text": "AWS service endpoints",
               "sections": [
                 "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/design-details-4",
                 "privatelink/interface-endpoints-and-private-access",
                 "management-console/ways-to-access-aws",
                 "cli/pagination-and-error-handling"
@@ -269,6 +272,7 @@
                 "vpc/route-tables-and-peering",
                 "vpc/design-details",
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "vpc/ip-addressing-and-nat-instances",
                 "reference-architectures/three-tier-web-application",
                 "network-firewall/stateful-domain-and-suricata-rules"
@@ -280,6 +284,7 @@
               "text": "Determining network segmentation strategies (for example, using public subnets and private subnets)",
               "sections": [
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "vpc/security-groups-and-network-acls",
                 "vpc/design-details-2",
                 "vpc/design-details",
@@ -358,6 +363,7 @@
                 "backup/plans-vaults-and-recovery-points",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details-5",
+                "rds/design-details-6",
                 "rds/design-details",
                 "rds/design-details-3",
                 "dynamodb/backups-and-point-in-time-recovery",
@@ -424,6 +430,7 @@
                 "s3/encryption-and-bucket-keys",
                 "s3/design-details-3",
                 "ebs/encryption-and-regional-copies",
+                "ebs/design-details-3",
                 "rds/encryption-authentication-and-maintenance",
                 "rds/design-details-4",
                 "rds/design-details",
@@ -517,6 +524,7 @@
                 "api-gateway/basics",
                 "api-gateway/authentication-and-api-keys",
                 "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/design-details-2",
                 "api-gateway/integrations-and-monitoring",
                 "reference-architectures/serverless-event-driven-application",
                 "api-gateway/canary-releases",
@@ -556,6 +564,7 @@
                 "scalable-architectures/scaling-state-and-coupling",
                 "ecs/task-definitions-tasks-and-services",
                 "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/design-details-2",
                 "reference-architectures/container-microservices"
               ]
             },
@@ -630,6 +639,7 @@
               "sections": [
                 "scalable-architectures/scaling-state-and-coupling",
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "elastic-load-balancing/load-balancer-types",
                 "elastic-load-balancing/design-details-4",
                 "elastic-load-balancing/basics",
@@ -719,6 +729,7 @@
               "sections": [
                 "step-functions/standard-and-express",
                 "step-functions/service-integration-patterns",
+                "step-functions/design-details-2",
                 "data-pipeline/legacy-data-workflows"
               ]
             },
@@ -732,6 +743,7 @@
                 "scalable-architectures/scaling-state-and-coupling",
                 "eventbridge/event-buses-and-patterns",
                 "step-functions/service-integration-patterns",
+                "step-functions/design-details-2",
                 "reference-architectures/three-tier-web-application",
                 "reference-architectures/serverless-event-driven-application"
               ]
@@ -793,6 +805,7 @@
                 "api-gateway/deployments-and-stages",
                 "api-gateway/basics",
                 "serverless-application-repository/application-sharing-and-deployment",
+                "serverless-application-repository/design-details",
                 "lambda/memory-timeout-and-snapstart",
                 "reference-architectures/serverless-event-driven-application"
               ]
@@ -853,6 +866,7 @@
                 "global-infrastructure/more-essentials",
                 "global-infrastructure/multi-region-use-cases",
                 "route53/routing-policies",
+                "route53/design-details",
                 "route53/basics",
                 "route53/dns-failover-and-testing"
               ]
@@ -882,6 +896,7 @@
                 "vpc/route-tables-and-peering",
                 "vpc/design-details",
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "vpc/ip-addressing-and-nat-instances"
               ]
             },
@@ -915,6 +930,7 @@
               "sections": [
                 "route53/dns-failover-and-testing",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-7",
                 "aurora/global-database-switchover-and-failover",
                 "cloudfront/origin-failover",
                 "reference-architectures/multi-region-warm-standby",
@@ -949,6 +965,7 @@
               "text": "Proxy concepts (for example, Amazon RDS Proxy)",
               "sections": [
                 "rds/proxy-connection-pooling",
+                "rds/design-details-7",
                 "rds/design-details",
                 "rds/design-details-3"
               ]
@@ -960,6 +977,7 @@
               "sections": [
                 "service-quotas/quotas-and-increases",
                 "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/design-details-2",
                 "lambda/concurrency-controls",
                 "lambda/design-details-3"
               ]
@@ -1019,6 +1037,7 @@
                 "ec2-auto-scaling/design-details",
                 "ec2-auto-scaling/design-details-2",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-7",
                 "aurora/global-database-switchover-and-failover",
                 "route53/dns-failover-and-testing",
                 "dynamodb/global-tables",
@@ -1053,8 +1072,10 @@
                 "scalable-architectures/scaling-state-and-coupling",
                 "ec2-auto-scaling/groups-launch-templates-and-az-balance",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-7",
                 "well-architected/more-essentials-2",
                 "ec2/ip-addresses-and-network-interfaces",
+                "ec2/design-details-7",
                 "ec2-auto-scaling/health-checks-and-grace-periods",
                 "ec2-auto-scaling/basics",
                 "ec2-auto-scaling/design-details",
@@ -1353,6 +1374,7 @@
                 "ec2/accelerated-computing-for-ai",
                 "ec2/hibernation-user-data-and-instance-connect",
                 "ec2/ip-addresses-and-network-interfaces",
+                "ec2/design-details-7",
                 "workspaces/virtual-desktops-and-secure-browser"
               ]
             },
@@ -1437,6 +1459,7 @@
               "text": "Database connections and proxies",
               "sections": [
                 "rds/proxy-connection-pooling",
+                "rds/design-details-7",
                 "rds/design-details",
                 "rds/design-details-3"
               ]
@@ -1461,6 +1484,7 @@
                 "rds/design-details",
                 "rds/design-details-3",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-7",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
                 "aurora/design-details",
@@ -1506,6 +1530,7 @@
                 "rds/read-replicas-and-regional-recovery",
                 "aurora/global-database-switchover-and-failover",
                 "rds/proxy-connection-pooling",
+                "rds/design-details-7",
                 "rds/design-details",
                 "rds/design-details-3",
                 "dynamodb/indexes-and-read-consistency",
@@ -1586,9 +1611,11 @@
               "sections": [
                 "vpc/ip-addressing-and-nat-instances",
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "vpc/route-tables-and-peering",
                 "vpc/design-details",
-                "ec2/ip-addresses-and-network-interfaces"
+                "ec2/ip-addresses-and-network-interfaces",
+                "ec2/design-details-7"
               ]
             },
             {
@@ -1625,6 +1652,7 @@
               "sections": [
                 "transit-gateway/attachments-route-tables-and-sharing",
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "direct-connect/connections-lags-and-gateways",
                 "site-to-site-vpn/vpn-cloudhub",
                 "global-accelerator/regional-endpoint-routing",
@@ -1664,6 +1692,7 @@
                 "elastic-load-balancing/basics",
                 "elastic-load-balancing/cross-zone-balancing",
                 "route53/routing-policies",
+                "route53/design-details",
                 "route53/basics",
                 "reference-architectures/three-tier-web-application"
               ]
@@ -1930,6 +1959,7 @@
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details-5",
+                "rds/design-details-6",
                 "rds/design-details",
                 "rds/design-details-3",
                 "dynamodb/backups-and-point-in-time-recovery",
@@ -2401,6 +2431,7 @@
                 "backup/plans-vaults-and-recovery-points",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details-5",
+                "rds/design-details-6",
                 "rds/design-details",
                 "rds/design-details-3",
                 "dynamodb/time-to-live"
@@ -2423,6 +2454,7 @@
               "text": "Database connections and proxies",
               "sections": [
                 "rds/proxy-connection-pooling",
+                "rds/design-details-7",
                 "rds/design-details",
                 "rds/design-details-3"
               ]
@@ -2447,6 +2479,7 @@
                 "rds/design-details",
                 "rds/design-details-3",
                 "rds/multi-az-and-failover-tests",
+                "rds/design-details-7",
                 "aurora/storage-replicas-and-auto-scaling",
                 "aurora/basics",
                 "aurora/design-details",
@@ -2482,6 +2515,7 @@
                 "ebs/snapshot-lifecycle-management",
                 "rds/backups-and-point-in-time-recovery",
                 "rds/design-details-5",
+                "rds/design-details-6",
                 "rds/design-details",
                 "rds/design-details-3",
                 "backup/cross-region-copies-and-pitr-limits"
@@ -2627,7 +2661,8 @@
                 "route53/alias-records-and-target-health",
                 "route53/private-hosted-zones",
                 "route53/resolver-endpoints-and-rules",
-                "route53/public-zone-delegation"
+                "route53/public-zone-delegation",
+                "route53/design-details"
               ]
             },
             {
@@ -2638,6 +2673,7 @@
                 "vpc/route-tables-and-peering",
                 "vpc/design-details",
                 "vpc/subnets-and-gateways",
+                "vpc/more-essentials-2",
                 "vpc/ip-addressing-and-nat-instances"
               ]
             },
@@ -2665,6 +2701,7 @@
                 "billing-and-cost-management/design-details",
                 "billing-and-cost-management/design-details-2",
                 "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/design-details-4",
                 "global-accelerator/regional-endpoint-routing",
                 "global-accelerator/basics",
                 "privatelink/interface-endpoints-and-private-access"
@@ -2698,6 +2735,7 @@
                 "vpc/security-basics",
                 "vpc/more-essentials",
                 "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/design-details-4",
                 "well-architected/well-architected-tool"
               ]
             },
@@ -2707,6 +2745,7 @@
               "text": "Selecting an appropriate throttling strategy",
               "sections": [
                 "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/design-details-2",
                 "api-gateway/authentication-and-api-keys",
                 "waf/managed-and-rate-based-rules",
                 "lambda/concurrency-controls",

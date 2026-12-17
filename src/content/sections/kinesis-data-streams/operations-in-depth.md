@@ -11,10 +11,6 @@ facts:
     text: KPL collection uses PutRecords to send multiple Kinesis records in one request; aggregation
       and collection are independently configurable and enabled by default.
     source: https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.html#kinesis-kpl-concepts-batching
-  - id: shard-batch-order
-    text: PutRecords can partially succeed and does not guarantee record ordering; retry failed entries
-      rather than assuming the whole request succeeded.
-    source: https://docs.aws.amazon.com/kinesis/latest/APIReference/API_PutRecords.html#API_PutRecords
   - id: consumer-tables
     text: KCL 3.x uses lease, worker metrics, and coordinator state DynamoDB tables by default; KCL 3.5
       supports consolidating metadata into one lease table.
@@ -31,10 +27,6 @@ facts:
       SequenceNumberForOrdering; sequence numbers do not establish order across shards.
     source: https://docs.aws.amazon.com/kinesis/latest/APIReference/API_PutRecord.html#API_PutRecord
 cards:
-  - id: kinesis-data-streams-012
-    q: What should a Kinesis Data Streams producer retry after a PutRecords request partially succeeds?
-    a: Retry the failed entries rather than assuming the entire request succeeded.
-    facts: [shard-batch-order]
   - id: kinesis-data-streams-020
     q: Are Kinesis Producer Library aggregation and collection enabled by default, and can they be configured separately?
     a: Both are enabled by default and can be configured independently.
@@ -66,7 +58,7 @@ revised:
     cards: [kinesis-data-streams-020]
   - date: 2026-11-23
     note: The producer card now tests retries after partial success.
-    cards: [kinesis-data-streams-012]
+    cards: []
 ---
 Kinesis Data Streams producer batching builds on shard routing. The write method and Kinesis Producer Library (KPL) batching settings affect ordering and producer throughput.
 

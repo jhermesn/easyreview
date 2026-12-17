@@ -61,6 +61,12 @@ facts:
   - id: aws-backup-retention
     text: "AWS Backup snapshot retention can exceed the 35-day maximum for continuous backups."
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html
+  - id: backup-instance-engine
+    text: "For Multi-AZ SQL Server deployments, RDS takes automated backups from the primary."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ManagingAutomatedBackups.html
+  - id: backup-standby-engines
+    text: "For Multi-AZ MariaDB, MySQL, Oracle and PostgreSQL deployments, RDS takes automated backups from the standby."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ManagingAutomatedBackups.html
 cards:
   - id: rds-007
     q: An accidental table deletion is committed on an RDS Multi-AZ DB instance. Is failover sufficient
@@ -121,6 +127,10 @@ cards:
     q: "Can AWS Backup retain Amazon RDS snapshots longer than the continuous backup window?"
     a: "Yes. Snapshot retention can exceed the 35-day continuous backup maximum."
     facts: [aws-backup-retention]
+  - id: rds-158
+    q: "Where does Amazon RDS take automated backups for Multi-AZ SQL Server and MySQL deployments?"
+    a: "SQL Server backups come from the primary. MySQL backups come from the standby."
+    facts: [backup-instance-engine, backup-standby-engines]
 ---
 
 RDS backups provide earlier copies of a database for recovery after a data error. Point-in-time recovery (PITR) combines backups and transaction logs, which record database changes, to recover to an available time within the retention window. The backup guide describes backups of the whole DB instance.
@@ -133,10 +143,9 @@ RDS backups provide earlier copies of a database for recovery after a data error
 
 ### Exam cues
 
+- If the question says compare automated backups for Multi-AZ SQL Server and MySQL, think primary for SQL Server and standby for MySQL, because RDS selects the backup source by engine.
 - If the question says can AWS Backup retain Amazon RDS snapshots longer than the continuous backup window, think yes. Snapshot retention can exceed the 35-day continuous backup maximum, because aWS Backup snapshot retention can exceed the 35-day maximum for continuous backups.
-
 - If the question says how can a team schedule Amazon RDS snapshots with AWS Backup, think configure periodic snapshots in an AWS Backup plan, because aWS Backup can schedule periodic RDS snapshot backups under a backup plan.
-
 - If the question says an accidental deletion has reached the Multi-AZ standby, think PITR before the deletion, because synchronous replication also copies unwanted changes.
 - If the question says recover a deleted DB instance after its automated backups are gone, think a retained manual or final snapshot, because those copies are independent of instance deletion.
 - If the question says restore without overwriting the source, think PITR, because it creates another DB instance.

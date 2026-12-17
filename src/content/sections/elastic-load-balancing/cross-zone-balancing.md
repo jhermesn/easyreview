@@ -31,6 +31,9 @@ facts:
   - id: cross-zone-charges
     text: "ALB has cross-zone balancing always on and charges no regional data transfer for it; an NLB with cross-zone balancing enabled pays regional data transfer between Availability Zones."
     source: https://aws.amazon.com/elasticloadbalancing/faqs/
+  - id: disabled-zone-targets
+    text: Elastic Load Balancing does not route traffic to registered targets in a disabled Availability Zone.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#availability-zones
 cards:
   - id: elastic-load-balancing-003
     q: What are the default cross-zone balancing settings for ALB, NLB, and GWLB?
@@ -61,6 +64,10 @@ cards:
     a: "NLB. Traffic it sends across Availability Zones is billed as regional data transfer; ALB always balances across zones at no such charge."
     trap: true
     facts: [cross-zone-charges]
+  - id: elastic-load-balancing-120
+    q: Can an Application Load Balancer route to registered targets in an Availability Zone disabled on the load balancer?
+    a: No. Targets in a disabled zone do not receive traffic even if they remain registered.
+    facts: [disabled-zone-targets]
 diagrams:
   - id: elb-cross-zone-scope
     title: Cross-zone balancing lets a node reach another zone
@@ -135,6 +142,7 @@ Cross-zone load balancing controls which Availability Zones a load balancer node
 
 ### Exam cues
 
+- If the question says targets remain registered in a disabled Availability Zone, think no traffic, because Elastic Load Balancing routes only to enabled zones.
 - If the question says targets in one NLB zone are overloaded despite spare capacity elsewhere, think cross-zone balancing, because disabled nodes cannot use the other zones' targets.
 - If the question says disable ALB cross-zone balancing, think target group override, because the load balancer level is always enabled.
 - If the question says an empty ALB zone returns 503, think missing zonal targets with cross-zone disabled, because that node cannot use another zone.

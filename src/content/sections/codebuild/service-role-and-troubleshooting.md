@@ -37,6 +37,24 @@ facts:
   - id: endpoint-policy
     text: An S3 bucket policy can restrict requests to a particular VPC endpoint using aws:sourceVpce.
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html#bucket-policies-s3
+  - id: artifact-write
+    text: "The CodeBuild service role needs S3 write permission to upload build output to an S3 bucket."
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/setting-up-service-role.html
+  - id: ecr-pull-role
+    text: "For a cross-account ECR build image, CodeBuild must use its service role as image pull credentials."
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/sample-ecr.html
+  - id: ecr-pull-access
+    text: "The ECR repository must allow the identity pulling the CodeBuild build image to access it."
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/sample-ecr.html
+  - id: debug-breakpoint
+    text: "With session connections enabled, codebuild-breakpoint pauses a build for inspection through Systems Manager Session Manager."
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/session-manager.html
+  - id: execution-timeout
+    text: "CodeBuild stops an unfinished build when its build timeout expires."
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/create-project.html
+  - id: queue-timeout
+    text: "CodeBuild stops a build that remains queued beyond its queued timeout."
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/create-project.html
 diagrams: []
 cards:
   - id: codebuild-017
@@ -67,6 +85,22 @@ cards:
     facts:
       - pipeline-role-override
       - pipeline-pass-role
+  - id: codebuild-064
+    q: "A CodeBuild project cannot upload its output to an S3 bucket. Which identity and permission should be checked?"
+    a: "Check the CodeBuild service role for permission to write the output objects to the bucket."
+    facts: [artifact-write]
+  - id: codebuild-065
+    q: "Which image pull credentials should a CodeBuild project use for a cross-account private ECR build image?"
+    a: "Select SERVICE_ROLE and grant the role access to the ECR repository."
+    facts: [ecr-pull-role, ecr-pull-access]
+  - id: codebuild-067
+    q: "How can a developer inspect a paused CodeBuild container?"
+    a: "Enable session connections and insert codebuild-breakpoint, then connect with Systems Manager Session Manager."
+    facts: [debug-breakpoint]
+  - id: codebuild-068
+    q: "What do the CodeBuild build timeout and queued timeout control?"
+    a: "The build timeout stops an unfinished build. The queued timeout stops a build that waits too long to start."
+    facts: [execution-timeout, queue-timeout]
 ---
 The CodeBuild service role is the permission identity used for operations CodeBuild performs on your behalf. Troubleshooting starts by finding the failed phase, then checking its permissions and network access.
 
@@ -79,6 +113,11 @@ The CodeBuild service role is the permission identity used for operations CodeBu
 
 ### Exam cues
 
+
+- If the question says inspect a paused CodeBuild container, think a breakpoint and enabled session connections, because Session Manager can connect to the paused build.
+- If the question says a CodeBuild request expires before starting, think queued timeout, because it measures time waiting for a build to begin.
+- If the question says CodeBuild cannot upload an S3 artifact, think service role S3 write access, because CodeBuild uses that role for the upload.
+- If the question says a CodeBuild build image is in another account, think SERVICE_ROLE image pull credentials and repository access, because the service role pulls that image.
 - If the question says a build cannot read private S3 scripts, think the CodeBuild service role and bucket restrictions, because that role authorizes the read and an endpoint restriction also controls its path.
 - If the question says shared CodeBuild projects need separate pipeline permissions, think `ServiceRoleArnOverride`, because each pipeline can pass its own scoped role.
 

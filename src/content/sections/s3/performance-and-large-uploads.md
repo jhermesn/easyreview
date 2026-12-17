@@ -69,6 +69,12 @@ facts:
   - id: missing-object-status
     text: "For a missing S3 object in a general purpose bucket, GetObject returns 404 when the caller has s3:ListBucket and 403 when the caller lacks it."
     source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+  - id: acceleration-name
+    text: "An S3 Transfer Acceleration bucket name must be DNS compliant and contain no periods."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration-requirements
+  - id: cli-auto-multipart
+    text: "The high-level aws s3 commands automatically use multipart upload for large objects."
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html#using-s3-commands-before-large
 cards:
   - id: s3-132
     q: An application writes 20,000 objects per second into a single S3 prefix and gets HTTP 503 Slow Down errors. What design change fixes it?
@@ -124,6 +130,14 @@ cards:
     q: "An S3 client gets a 403 for a missing object in a general purpose bucket. Why might it not get 404?"
     a: "A missing object returns 403 when the caller lacks s3:ListBucket; with that permission it returns 404."
     facts: [missing-object-status]
+  - id: s3-324
+    q: "Which bucket naming constraint applies to S3 Transfer Acceleration?"
+    a: "The bucket name must be DNS compliant and contain no periods."
+    facts: [acceleration-name]
+  - id: s3-325
+    q: "How do high-level AWS CLI s3 commands upload large objects?"
+    a: "They automatically use multipart upload."
+    facts: [cli-auto-multipart]
 revised:
   - date: 2026-11-21
     note: Amazon S3 now supports at least 11,000 GET/HEAD requests per second per prefix, up from 5,500, and recommends a hash character at the start of key names to spread load.
@@ -151,11 +165,11 @@ Amazon S3 scales per prefix, so performance problems are usually design problems
 
 ### Exam cues
 
+- If the question says Transfer Acceleration fails for a dotted bucket name, think a name without periods, because accelerated buckets cannot contain them.
+- If the question says a high-level AWS CLI upload is large, think automatic multipart upload, because the CLI selects it for large objects.
 - If the question says an S3 GET for a missing key returns 403, think missing `s3:ListBucket`, because that permission affects the response.
-
 - If the question says S3 returns 503, think exponential backoff, because retries allow time for transient errors to clear.
 - If the question says query selected data inside one S3 object, think S3 Select for an existing customer, because it does not list the bucket.
-
 - If the question says run custom processing for many S3 objects, think S3 Batch Operations invoking Lambda, because it invokes the function for objects in a manifest.
 - If the question says fetch several byte ranges from one S3 object, think separate GET requests, because one GET cannot return multiple ranges.
 - If the question says transfer S3 data to EC2 in the same Region, think no S3 data transfer charge, because that transfer is free.

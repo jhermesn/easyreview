@@ -12,9 +12,6 @@ facts:
   - id: saml-cert-rotation
     text: When SAML response signature validation fails after an identity provider rotates its signing certificate, update the IAM SAML provider with the new metadata document.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_saml.html
-  - id: server-certs
-    text: "ACM is the preferred place for SSL/TLS server certificates; IAM can also store server certificates, and must be used in Regions that ACM does not support."
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html#id_credentials_server-certs
   - id: eight-devices
     text: The root user and every IAM user can each hold as many as eight MFA devices, in any mix of types, and one device is enough to sign in.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html#id_credentials_mfa
@@ -31,10 +28,6 @@ cards:
     q: SAML federation users receive a signature validation error right after their identity provider rotated its signing certificate. What fixes it in IAM?
     a: Update the IAM SAML identity provider with the new metadata document containing the updated signing certificate.
     facts: [saml-cert-rotation]
-  - id: iam-107
-    q: "Where should a team store a server certificate in an AWS Region that ACM does not support?"
-    a: "Use IAM to store the server certificate in that Region. ACM is preferred where supported."
-    facts: [server-certs]
   - id: iam-099
     q: "How many MFA devices can an AWS root user or IAM user register, and how many are needed to sign in?"
     a: "Up to eight devices can be registered; one is needed to sign in."
@@ -42,7 +35,7 @@ cards:
 revised:
   - date: 2026-11-23
     note: Two cards now cover the account alias and server certificate storage.
-    cards: [iam-107]
+    cards: []
   - date: 2026-11-23
     note: The MFA card now tests device registration and sign-in limits.
     cards: [iam-099]

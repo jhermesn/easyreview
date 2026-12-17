@@ -80,6 +80,12 @@ facts:
   - id: cli-put-metric-data
     text: "The AWS CLI put-metric-data command publishes custom CloudWatch metric data."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#publishingDataPoints
+  - id: ec2-monitor-command
+    text: "The AWS CLI ec2 monitor-instances command enables detailed monitoring for the instance IDs supplied with --instance-ids."
+    source: https://docs.aws.amazon.com/cli/latest/reference/ec2/monitor-instances.html
+  - id: ec2-launch-monitoring
+    text: "The AWS CLI ec2 run-instances --monitoring parameter sets detailed monitoring when launching an instance."
+    source: https://docs.aws.amazon.com/cli/latest/reference/ec2/run-instances.html
 cards:
   - id: cloudwatch-001
     q: What identifies a traditional CloudWatch metric, and what does a new dimension value do?
@@ -131,6 +137,14 @@ cards:
     q: "Which EC2 CloudWatch metrics measure network bytes and instance store disk bytes?"
     a: "NetworkIn and NetworkOut measure network bytes across interfaces. DiskReadBytes and DiskWriteBytes measure instance store I/O."
     facts: [ec2-network-bytes, ec2-instance-store-bytes]
+  - id: cloudwatch-175
+    q: "How can the AWS CLI enable detailed monitoring for an existing EC2 instance?"
+    a: "Run aws ec2 monitor-instances with --instance-ids and the target instance ID."
+    facts: [ec2-monitor-command]
+  - id: cloudwatch-176
+    q: "How can the AWS CLI configure detailed monitoring at EC2 instance launch?"
+    a: "Set the --monitoring parameter on ec2 run-instances."
+    facts: [ec2-launch-monitoring]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -147,6 +161,8 @@ CloudWatch metrics store measurements over time, such as CPU use or request late
 
 ### Exam cues
 
+- If the question says enable detailed EC2 monitoring after launch, think `aws ec2 monitor-instances --instance-ids`, because it selects existing instances.
+- If the question says enable detailed EC2 monitoring at launch, think the `run-instances --monitoring` parameter, because it sets monitoring for the new instance.
 - If the question says compare EC2 network and instance store traffic, think NetworkIn and NetworkOut for network bytes and DiskReadBytes and DiskWriteBytes for instance store bytes.
 - If the question says publish custom metric data from the AWS CLI, think `put-metric-data`, because it sends measurements to CloudWatch.
 - If the question says EC2 CPU data must arrive each minute, think detailed monitoring, because basic CPU monitoring uses 5-minute periods.

@@ -3,6 +3,15 @@ title: Visibility, retention, and polling
 level: associate
 order: 20
 facts:
+  - id: queue-delay-attribute
+    text: The queue DelaySeconds attribute sets the initial message delivery delay.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_CreateQueue.html#API_CreateQueue_RequestParameters
+  - id: queue-retention-attribute
+    text: The MessageRetentionPeriod attribute sets how long SQS retains messages in a queue.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_CreateQueue.html#API_CreateQueue_RequestParameters
+  - id: receive-no-selection
+    text: An SQS receive request cannot target a specific message in the queue.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/step-receive-delete-message.html
   - id: visibility-hides
     text: Receiving an SQS message leaves it in the queue but hides it for the visibility timeout.
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html#sqs-visibility-timeout
@@ -51,6 +60,15 @@ facts:
   - id: queue-arn-attribute
     text: "GetQueueAttributes can return QueueArn to identify the queue."
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html#API_GetQueueAttributes_RequestParameters
+  - id: inflight
+    text: An in-flight SQS message has been received but not yet deleted.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html#inflight-messages
+  - id: inflight-standard-limit
+    text: Standard queues allow approximately 120,000 in-flight messages depending on traffic and backlog.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-queues.html#quotas-queues
+  - id: inflight-polling
+    text: At the in-flight limit, short polling returns OverLimit while long polling returns no new messages until in-flight count drops.
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html#inflight-messages
 diagrams:
   - id: sqs-message-visibility-lifecycle
     title: Receiving hides a message until deletion or visibility expiry
@@ -111,6 +129,14 @@ diagrams:
       - Without deletion, expiration of visibility makes the message available again.
       - An available message can be received for another attempt.
 cards:
+  - id: sqs-035
+    q: Can an SQS consumer request a particular queued message by its identity?
+    a: No. A receive request cannot target a specific message.
+    facts: [receive-no-selection]
+  - id: sqs-036
+    q: Which SQS queue attributes control initial delivery delay and message lifetime?
+    a: DelaySeconds controls the initial delay. MessageRetentionPeriod controls retention.
+    facts: [queue-delay-attribute, queue-retention-attribute]
   - id: sqs-003
     q: What SQS timer, polling, and message limits should a consumer design account for?
     a: Visibility defaults to 30 seconds, with a 0-to-12-hour range. Retention defaults to four days, with a one-minute-to-fourteen-day range. Initial delay is at most fifteen minutes; long polling waits at most twenty seconds. Messages are at most 1 MiB and a receive returns up to ten.
@@ -144,6 +170,13 @@ cards:
     q: "How can an IAM policy restrict SQS message operations to a particular queue?"
     a: "Specify the required message actions and the queue ARN as the resource."
     facts: [queue-action-arns]
+  - id: sqs-014
+    q: An SQS standard queue has many received messages and long polling returns no new work without OverLimit. What should the team investigate?
+    a: Check the in-flight message limit and deletion rate. At that limit, long polling stops returning new messages without returning the short-poll OverLimit error.
+    facts:
+      - inflight
+      - inflight-standard-limit
+      - inflight-polling
 ---
 SQS separates when a message becomes available, how long a consumer can process it while hidden, and when it expires. Delay is the wait before the first receive. Visibility timeout is the processing window after a receive. Retention is the message's lifetime in the queue.
 
@@ -164,11 +197,13 @@ SQS separates when a message becomes available, how long a consumer can process 
 
 ### Exam cues
 
+- If the question says configure initial delay or retention, think `DelaySeconds` or `MessageRetentionPeriod`, because each controls a different part of the message lifetime.
+- If the question says receive a particular queued message, think redesign the selection, because SQS cannot target a specific message on receive.
 - If the question says restrict SQS message operations to one queue, think action permissions scoped to its queue ARN, because each action supports a queue resource.
-
 - If the question says two workers repeat work while one is still processing, think visibility timeout and safe duplicate handling, because the processing window may have expired.
 - If the question says reduce empty receive calls, think long polling, because it waits and queries all servers.
 - If the question says postpone a new message, think delay, because visibility only starts after receiving it.
+- If the question says long polling returns nothing while many messages are in flight, think the in-flight limit and the deletion rate, because at that limit long polling stops returning work without an OverLimit error.
 
 ### Remember
 

@@ -3,6 +3,18 @@ title: Groups, launch templates, and AZ balance
 level: associate
 order: 10
 facts:
+  - id: target-deregistration
+    text: EC2 Auto Scaling deregisters a terminating group instance from an attached load balancer.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html
+  - id: supported-balancers
+    text: An Auto Scaling group can use target groups for Application Load Balancers and Network Load Balancers.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/attach-load-balancer-asg.html
+  - id: existing-instance-ami
+    text: Creating a group from an existing instance can copy its AMI ID into the launch configuration.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-from-instance.html
+  - id: group-vpc-subnets
+    text: An Auto Scaling group launches instances into the VPC subnets specified on the group.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-launch-template.html
   - id: template
     text: A launch template is a versioned set of instance launch settings, including the machine image, instance type and security groups.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html#launch-templates
@@ -114,6 +126,18 @@ diagrams:
       - The load balancer distributes requests to instances in one zone.
       - Instances in another zone also serve requests.
 cards:
+  - id: ec2-auto-scaling-110
+    q: Which load balancer types can use target groups attached to an EC2 Auto Scaling group?
+    a: Application Load Balancers and Network Load Balancers.
+    facts: [supported-balancers]
+  - id: ec2-auto-scaling-107
+    q: What happens to a terminating EC2 Auto Scaling instance registered with an attached load balancer?
+    a: Auto Scaling deregisters it from the load balancer.
+    facts: [target-deregistration]
+  - id: ec2-auto-scaling-108
+    q: How can an EC2 Auto Scaling group reuse the AMI of an existing instance?
+    a: Create the group from the instance and reuse its AMI ID in the generated launch configuration.
+    facts: [existing-instance-ami]
   - id: ec2-auto-scaling-076
     q: An EC2 Auto Scaling group switches to a new launch template, but existing instances still use the old AMI.
       How can the fleet be updated?
@@ -155,8 +179,10 @@ An Auto Scaling group uses a launch template as its versioned recipe for new EC2
 
 ### Exam cues
 
+- If the question says an instance leaves an attached load balancer during termination, think automatic deregistration, because EC2 Auto Scaling removes the target.
+- If the question says reuse an existing instance image for an Auto Scaling group, think its existing AMI ID, because the launch configuration can copy it.
+- If the question says select network placement for Auto Scaling instances, think the subnets on the group, because the group uses those subnets for launches.
 - If the question says create a group from an existing EC2 configuration, think a launch template based on the instance, because it supplies launch settings.
-
 - If the question says update an Auto Scaling group AMI without changing its launch template, think a Systems Manager parameter, because the template can resolve the current parameter value.
 - If the question says existing instances still run an old AMI after switching launch templates, think instance refresh, because template updates apply only to new instances.
 - If the question says new instances should automatically pick up every new launch template version, think the Latest version setting, because default or pinned versions do not follow new versions.

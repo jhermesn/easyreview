@@ -27,6 +27,9 @@ facts:
   - id: account-alias
     text: "An account alias replaces the numeric account ID in the IAM user sign-in URL with an easier name."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/console-account-alias.html#console-account-alias
+  - id: alias-signin-pattern
+    text: "An IAM account alias can appear in a sign-in URL in the form https://<alias>.signin.aws.amazon.com/console/."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/console-account-alias.html
 cards:
   - id: iam-140
     q: "Why should a team review wildcard resource ARNs in an IAM policy?"
@@ -57,6 +60,10 @@ cards:
     q: "How can an administrator make an IAM user sign-in URL easier to remember?"
     a: "Create an account alias to replace the numeric account ID in the sign-in URL."
     facts: [account-alias]
+  - id: iam-189
+    q: "What is the IAM user sign-in URL pattern for an AWS account alias?"
+    a: "https://<alias>.signin.aws.amazon.com/console/."
+    facts: [alias-signin-pattern]
 revised:
   - date: 2026-11-23
     note: Two cards now cover the account alias and server certificate storage.
@@ -73,6 +80,7 @@ IAM controls access to AWS resources. User groups collect IAM users and pass gro
 
 ### Exam cues
 
+- If the question says construct an IAM account alias sign-in URL, think `<alias>.signin.aws.amazon.com/console/`, because the alias replaces the account ID.
 - If the question says an IAM resource wildcard grants access too broadly, think multiple matching resources, because an ARN wildcard can extend the scope.
 - If the question says many users need the same permissions, think IAM group, because a group policy gives its permissions to each user in the group.
 - If the question says only the permissions needed for a task, think least privilege, because it limits actions on specific resources under specific conditions.

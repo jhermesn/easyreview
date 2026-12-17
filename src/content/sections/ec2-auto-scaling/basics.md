@@ -3,6 +3,9 @@ title: "EC2 Auto Scaling basics"
 level: foundational
 order: 5
 facts:
+  - id: instance-count-scaling
+    text: EC2 Auto Scaling changes group capacity by launching or terminating EC2 instances.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html
   - id: asg
     text: "Amazon EC2 Auto Scaling keeps the right number of EC2 instances for the load, in collections called Auto Scaling groups with a minimum, desired and maximum size; scaling policies change the count within those limits."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html#what-is-amazon-ec2-auto-scaling
@@ -19,6 +22,10 @@ facts:
     text: "EC2 Auto Scaling can launch group instances into matching EC2 Capacity Reservations."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/use-ec2-capacity-reservations.html#how-to-use-capacity-reservations
 cards:
+  - id: ec2-auto-scaling-109
+    q: What resource does EC2 Auto Scaling add or remove when it scales a group?
+    a: EC2 instances. It changes group capacity by launching or terminating instances.
+    facts: [instance-count-scaling]
   - id: ec2-auto-scaling-084
     q: "Traffic to a web app doubles every evening. How can the number of EC2 instances follow the load automatically?"
     a: "Amazon EC2 Auto Scaling, with an Auto Scaling group and a scaling policy."
@@ -52,6 +59,7 @@ Amazon EC2 Auto Scaling adds and removes EC2 instances so capacity matches deman
 
 ### Exam cues
 
+- If the question says change EC2 fleet capacity, think EC2 Auto Scaling, because it launches or terminates instances instead of attaching a volume to a running instance.
 - If the question says an Auto Scaling group should use reserved EC2 capacity, think Capacity Reservations, because matching group instances can launch into them.
 - If the question says an EC2 Auto Scaling group must survive an Availability Zone failure, think multiple zones in one Region, because a group can span those zones.
 - If the question says match the number of EC2 instances to demand, think EC2 Auto Scaling.
