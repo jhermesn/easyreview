@@ -195,9 +195,13 @@ cards:
     a: "An EventBridge rule matching ACM Certificate Approaching Expiration events, which ACM sends daily from 30 or 45 days before expiry, with an SNS topic as the target."
     facts: [expiration-event, expiration-event-timing]
   - id: acm-026
-    q: "An imported AWS Certificate Manager certificate protects a load balancer. Which EventBridge event warns before expiration, and can its warning period be changed?"
-    a: "Use `ACM Certificate Approaching Expiration`. It arrives daily from 45 days before an imported certificate expires by default; change the lead time with `PutAccountConfiguration`."
-    facts: [expiration-event-timing]
+    q: "An ACM-issued certificate is associated with an integrated AWS service. Is it eligible for managed renewal?"
+    a: "Yes. An ACM-issued certificate associated with an integrated AWS service is eligible for managed renewal."
+    facts: [associated, renewal]
+revised:
+  - date: 2026-12-16
+    note: "The certificate warning card now tests eligibility for ACM managed renewal."
+    cards: [acm-026]
 ---
 ACM managed renewal replaces eligible certificates before expiration. Renewal and installation are separate steps: integrated services can receive replacements automatically, while exported certificates need deployment to their target hosts.
 

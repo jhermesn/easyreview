@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cloudformation/design-details"
+title: Change Impact and Stack Controls
 level: associate
 order: 280
 facts:
@@ -111,18 +111,35 @@ revised:
     note: "An insufficient subnet address error means the request needs more unused addresses than are available; stopped instances keep their addresses."
     cards: [cloudformation-169]
 ---
-PLACEHOLDER first paragraph.
+CloudFormation reports the impact of resource changes and provides controls for nested updates, stack protection, and recovery. These details help distinguish a previewed change from the actions needed to apply or recover it.
 
 ### How it works
 
-PLACEHOLDER
+1. For a changed resource, inspect `Replacement`, `Scope`, and `RequiresRecreation`. Property updates can cause no interruption, some interruption, or replacement.
+2. Set `IncludeNestedStacks` to `true` to create change sets for the full nested stack hierarchy. Execute or delete them through the root change set.
+3. For an RDS DB instance, set `EngineVersion` to request the target version. Set `AllowMajorVersionUpgrade` to `true` when requesting a different major engine version.
+4. A stack policy requires `Principal: "*"`; its statement applies to all principals.
+5. `AutoScalingRollingUpdate` replaces instances in batches and can wait for resource signals while maintaining minimum in-service capacity.
+6. Termination protection is controlled on the root stack and passed to nested stacks. It blocks stack deletion, but does not stop an update from removing a nested stack.
+7. For `UPDATE_ROLLBACK_FAILED`, fix the failure cause and run **Continue update rollback**. If a rollback blocker cannot be fixed, skip only resources that failed during rollback with `ResourcesToSkip`, then reconcile those resources with the template before another update.
+8. `InsufficientFreeAddressesInSubnet` means the request needs more unused private IP addresses than the subnet has. Use EC2 `DescribeSubnets` to check unused addresses; private IPs on stopped instances remain unavailable for new requests.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a change set reports replacement risk, think `Replacement`, `Scope`, and `RequiresRecreation`, because they describe the replacement result, changed attributes, and property recreation requirement.
+- If a question says to preview every level of a nested stack hierarchy, think `IncludeNestedStacks: true`, because it creates change sets for the full hierarchy.
+- If an RDS DB instance needs a major engine upgrade, think `EngineVersion` plus `AllowMajorVersionUpgrade: true`, because one requests the version and the other permits the major-version change.
+- If changing the caller identity seems like a way around a stack policy, think `Principal: "*"`, because the statement applies to all principals.
+- If an Auto Scaling group must update in batches while keeping instances in service, think `AutoScalingRollingUpdate`, because it can maintain minimum in-service capacity and wait for resource signals.
+- If an update removes a nested stack, think termination protection will not prevent that removal, because it blocks stack deletion requests rather than that update.
+- If a stack is stuck in `UPDATE_ROLLBACK_FAILED`, think fix the cause and continue rollback, because further updates are blocked until rollback completes.
+- If a subnet-attached resource fails with `InsufficientFreeAddressesInSubnet`, think unused private IP capacity, because stopped instances still hold their assigned private IP addresses.
 
 ### Remember
 
-PLACEHOLDER
+- `Replacement`: `True`, `False`, or `Conditional`.
+- `RequiresRecreation`: `Never`, `Conditionally`, or `Always`.
+- Property update behavior is no interruption, some interruption, or replacement.
+- Termination protection is disabled by default.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** `AllowMajorVersionUpgrade: true` permits a major RDS engine version change, but `EngineVersion` specifies which version to request.

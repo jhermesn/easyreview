@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER amazon-q/more-essentials"
+title: Amazon Q service basics
 level: foundational
 order: 20
 facts:
@@ -41,18 +41,26 @@ revised:
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [amazon-q-005]
 ---
-PLACEHOLDER first paragraph.
+Amazon Q Developer helps people understand, build, extend and operate AWS applications. Amazon Q Business works with enterprise data to answer questions, summarize, generate content and complete tasks. Both are built on Amazon Bedrock.
 
 ### How it works
 
-PLACEHOLDER
+1. Amazon Q Developer provides conversational help with AWS applications, including questions about architecture, resources, best practices and documentation.
+2. Amazon Q Business uses enterprise data to answer questions, summarize, generate content and complete tasks. Its responses respect permissions and include citations.
+3. Both Amazon Q assistants use Amazon Bedrock and its automated abuse detection.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says an assistant for understanding or operating AWS applications, think Amazon Q Developer, because that is its purpose.
+- If the question says an assistant that works from enterprise data, think Amazon Q Business, because it answers questions and completes tasks using that data.
+- If the question asks what Amazon Q assistants are built on, think Amazon Bedrock, because both use it.
+- If the question asks about Amazon Q Developer pricing options, think Free tier and paid Pro subscription.
+- If the question asks whether new customers can sign up for Amazon Q Business, think no, because it stopped accepting new customers on July 31, 2026; existing customers can continue using it.
 
 ### Remember
 
-PLACEHOLDER
+- Amazon Q Developer and Amazon Q Business are built on Amazon Bedrock.
+- Amazon Q Developer has a Free tier and a paid Pro subscription.
+- Amazon Q Business stopped accepting new customers on July 31, 2026; AWS points to Amazon Quick Suite for similar capabilities.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Amazon Q Business stopped accepting new customers, but existing customers can keep using it.

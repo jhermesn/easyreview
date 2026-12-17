@@ -71,23 +71,21 @@ revised:
     cards: [iam-045]
 ---
 
-AWS Security Token Service (STS) issues temporary credentials for a session. Role chaining is the use of an existing role session to assume another role. Each session acts with its selected role permissions.
+AWS Security Token Service (STS) issues temporary credentials for a session. Role chaining is the use of an existing role session to assume another role. An assumed session uses the target role's permissions, not a combination with the caller's original permissions.
 
 ### How it works
 
 1. Call `AssumeRole` with the target role and optional `DurationSeconds`. STS returns an access key ID, secret access key, session token and expiration time.
 2. Use that credential set for requests during the session. Retrieve replacement credentials before they expire to keep working.
 3. If those role credentials call `AssumeRole` again, the new session is chained and has a one-hour maximum.
-4. Mark session tags, temporary key-value labels, as transitive if they must survive the chain. A source identity, an origin identifier recorded in CloudTrail, also persists and cannot be changed after it is set.
-5. Request credentials through a Regional STS endpoint to reduce latency and align endpoint dependencies with the workload's Region. Regional tokens work in all Regions; global endpoint tokens require version 2 for opt-in Regions, which must be enabled explicitly for the account.
+4. Request credentials through a Regional STS endpoint to reduce latency and align endpoint dependencies with the workload's Region for better failure isolation.
 
 ### Exam cues
 
-- If the question says temporary credentials must work in an opt-in Region, think Regional STS or global version 2 tokens, because global version 1 tokens cover only Regions enabled by default.
 - If the question says a chained role requests four hours, think failed assumption, because a chained API session cannot exceed one hour.
 - If the question says a role has a twelve-hour maximum but no duration was requested, think one-hour session, because the default is separate from the ceiling.
-- If the question says project attributes disappear on the next role, think transitive session tags, because ordinary tags do not pass automatically.
-- If the question says revoke compromised temporary role sessions, think an explicit Deny on `aws:TokenIssueTime`, because it blocks sessions issued before the selected time.
+- If the question says a client cannot reach its original Regional STS endpoint, think choose another Regional endpoint, because STS clients can select an alternative.
+- If the question says reduce latency and align endpoint dependencies to a workload's Region, think its Regional STS endpoint, because AWS recommends Regional endpoints for failure isolation.
 
 ### Remember
 
@@ -96,7 +94,7 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 - `AssumeRole` defaults to 3,600 seconds; its minimum request is 900 seconds.
 - The role maximum setting can range from one to twelve hours.
 - A chained request above 3,600 seconds fails.
-- STS offers Regional endpoints; clients can choose an alternative if the original cannot be reached.
-- Global token version 1 excludes opt-in Regions. Version 2 covers all Regions.
+- STS offers Regional endpoints; a client can choose an alternative if the original cannot be reached.
+- AWS recommends Regional endpoints for lower latency and Regional failure isolation.
 
 > **Trap:** Raising the target role maximum does not raise the role-chaining limit.

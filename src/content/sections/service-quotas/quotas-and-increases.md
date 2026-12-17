@@ -39,13 +39,13 @@ cards:
     trap: true
     facts: [adjustable]
   - id: service-quotas-004
-    q: Does a company need a paid AWS Support plan to request a service quota increase?
-    a: No. Quota increases are available to all customers, through Service Quotas or a Support case, even on Basic.
-    facts: [support-case, increase]
+    q: "For notifications from Service Quotas Automatic Management, which AWS service can a team use to configure them?"
+    a: "AWS User Notifications can configure Service Quotas Automatic Management notifications."
+    facts: [notification-configuration]
   - id: service-quotas-005
-    q: "A company is planning a standby environment for an AWS workload. Why should it review service quotas?"
-    a: "Quotas set maximum values for AWS resources and actions. The company can request increases if the defaults do not meet its needs."
-    facts: [definition, increase]
+    q: "A team wants an alert before an AWS service quota is reached. Which feature can monitor usage and send a notification?"
+    a: "Service Quotas Automatic Management watches quota usage and sends notifications as utilization approaches its thresholds."
+    facts: [automatic-management]
   - id: service-quotas-006
     q: "Which Service Quotas feature monitors quota usage and can notify you or automatically request increases as usage approaches a limit?"
     a: "Service Quotas Automatic Management, which watches quota usage and alerts or requests increases based on its mode."
@@ -54,6 +54,12 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [service-quotas-006]
+  - date: 2026-12-17
+    note: "Reworded flashcards to cover quota usage alerts and notification setup."
+    cards: [service-quotas-004, service-quotas-005]
+  - date: 2026-12-16
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [service-quotas-004, service-quotas-005]
 ---
 Every AWS account has quotas, also called limits, on how many resources and actions it can use. Defaults protect accounts and AWS capacity; Service Quotas shows them and asks for more.
 

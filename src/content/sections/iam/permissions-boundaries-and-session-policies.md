@@ -57,12 +57,10 @@ cards:
       - session-scope
       - role-session-overlap
   - id: iam-023
-    q: A team lead must create IAM roles without escaping an approved privilege ceiling. How should an
-      administrator delegate that work?
-    a: Require the approved iam:PermissionsBoundary policy ARN during role creation. Prevent boundary removal or policy edits, including for the delegate, and protect administrator identities from delegated changes.
-    facts:
-      - require-boundary
-      - protect-boundary
+    q: "An IAM role policy allows an action, but the role's permissions boundary does not. Can the role perform that action?"
+    a: "No. An identity grant must also be allowed by the permissions boundary, and an explicit deny in either policy blocks access."
+    facts: [boundary-overlap]
+    trap: true
   - id: iam-037
     q: An IAM user boundary allows S3 access, but no identity or resource policy grants it. Can the user read S3
       objects?
@@ -71,13 +69,17 @@ cards:
     facts:
       - boundary-no-grant
   - id: iam-170
-    q: "An IAM delegate should create users only under an approved permissions boundary. What must the delegation enforce beyond attaching that boundary to new users?"
-    a: "Require the approved boundary on creation and boundary updates, and restrict the delegate's own permissions. Protect the boundary policy from edits and removal."
-    facts: [delegated-user-boundary, protect-boundary]
+    q: "An IAM role policy allows an action, but a session policy passed to AssumeRole does not. Can the role session perform the action?"
+    a: "No. The session policy further limits the role's permissions and cannot add permissions beyond the role's identity policy."
+    facts: [session-scope, role-session-overlap]
+    trap: true
 revised:
   - date: 2026-12-10
     note: Delegated administration must also protect the delegate's boundary and administrator identities.
     cards: [iam-023]
+  - date: 2026-12-16
+    note: "The permission-boundary and role-session cards now test how IAM policies limit access."
+    cards: [iam-023, iam-170]
 ---
 
 Permissions boundaries let an administrator delegate IAM management while limiting what identity policies may grant. A session policy applies a further limit to a temporary session. Think of each as a filter on a grant.

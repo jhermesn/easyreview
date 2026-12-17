@@ -83,26 +83,19 @@ cards:
       - data-events
       - network-events
   - id: cloudtrail-021
-    q: Investigators need a CloudTrail security configuration change from more than 90 days ago. Where
-      should they search?
-    a: Search previously retained trail logs in S3 with Athena, or a retained event data store. Event
-      history has only 90 days.
-    facts:
-      - history-window
-      - history-lookup
-      - s3-query
+    q: "An application reports an AWS access error. Which CloudTrail event details help trace which principal made the call and which operation it attempted?"
+    a: "Inspect the event identity and event name, along with its time, Region, and source IP."
+    facts: [event-fields]
   - id: cloudtrail-025
     q: Which CloudTrail event category records S3 GetObject and Lambda Invoke?
     a: Data events. They record operations on resources.
     facts:
       - data-events
   - id: cloudtrail-026
-    q: An auditor searches CloudTrail Event history in the management account but cannot find
-      member-account changes. What explains this?
-    a: Event history searches one account and Region. It does not aggregate organization events.
+    q: "An application sees a sudden rise in AWS API errors. Which CloudTrail feature can detect unusual error rates, and is it enabled by default?"
+    a: "CloudTrail Insights can detect unusual API call or error rates against a learned baseline, but trails do not log Insights events by default."
     trap: true
-    facts:
-      - history-scope
+    facts: [insights-events, insights-default]
   - id: cloudtrail-072
     q: "How can CloudTrail help audit AWS KMS Decrypt operations?"
     a: "Inspect CloudTrail events for the AWS KMS Decrypt operation, ensuring KMS events have not been excluded from the trail."
@@ -111,6 +104,10 @@ cards:
     q: "How can AWS CloudTrail help audit IAM API calls?"
     a: "Inspect CloudTrail events for the IAM API activity."
     facts: [iam-api-calls]
+revised:
+  - date: 2026-12-16
+    note: "The history and organization-scope cards now test access troubleshooting and API error-rate analysis."
+    cards: [cloudtrail-021, cloudtrail-026]
 ---
 CloudTrail records supported activity in an AWS account so investigators can identify an action and its caller. An API is the interface a tool uses to ask a service to perform an action. CloudTrail events include API calls and some actions such as console sign-ins.
 

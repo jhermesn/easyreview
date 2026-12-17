@@ -245,9 +245,9 @@ ECS task troubleshooting connects scheduler messages, stop reasons, and applicat
 1. For a service problem, read the service event log first. It reports scheduling and instance-health issues.
 2. Inspect the stopped task with `DescribeTasks`. Read `stopCode`, `stoppedReason`, and container `reason` and `exitCode`. On EC2, inspect agent and container runtime logs as well.
 3. Configure each application's `logConfiguration` with `awslogs`. Standard output (STDOUT) and standard error (STDERR) are the process's normal and error output streams; the driver forwards them directly to CloudWatch Logs without a separate CloudWatch Logs agent for those streams.
-4. Set the log group and Region, plus a stream prefix on Fargate. A log group holds related streams; a stream holds one source's log events. Grant `logs:CreateLogStream` and `logs:PutLogEvents`. On a custom EC2 image, advertise `awslogs` through `ECS_AVAILABLE_LOGGING_DRIVERS`.
+4. Set the log group and Region, plus a stream prefix on Fargate. A log group holds related streams; a stream holds one source's log events. Grant `logs:CreateLogStream` and `logs:PutLogEvents`.
 5. Capture `ECS Task State Change` events in EventBridge. Filter for stopped tasks and forward to SNS, a notification destination. Events include `stoppedReason` and `stopCode`; retrieve health separately through `DescribeTasks`.
-6. For interactive diagnosis without inbound SSH, enable ECS Exec on new tasks. It uses Systems Manager Session Manager and requires task-role `ssmmessages` channel permissions. For private endpoint access, add the `ssmmessages` interface endpoint and, when using a KMS key, a KMS endpoint.
+6. For interactive diagnosis without inbound SSH, enable ECS Exec on new tasks. It uses Systems Manager Session Manager and requires task-role `ssmmessages` channel permissions.
 
 | Application output | Collection approach |
 | --- | --- |
@@ -276,6 +276,6 @@ Match the stop message to the failing operation:
 - Stopped tasks appear in the console for one hour.
 - `awslogs-create-group` defaults to false; automatic creation needs `logs:CreateLogGroup`.
 - FireLens starts before dependent application containers and stops after them by default.
-- ECS Exec needs a writable container file system, runs commands as root, and has a fixed 20-minute idle timeout. IPv6-only tasks are not supported.
+- ECS Exec needs a writable container file system and runs commands as root.
 
 > **Trap:** A task-state event does not include task health. Call `DescribeTasks` for that information.

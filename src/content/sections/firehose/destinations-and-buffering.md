@@ -127,13 +127,17 @@ cards:
       - deliver-api-filter
       - deliver-api-role
   - id: firehose-023
-    q: "How does Amazon Data Firehose charge for data ingestion?"
-    a: "It charges based on the volume of data ingested."
-    facts: [ingestion-cost]
+    q: "An application must stream records directly to a managed delivery service that writes to a configured destination. Which service fits?"
+    a: "Amazon Data Firehose can accept records directly from an application and manage delivery to its configured destination."
+    facts: [deliver-directput, deliver-managed]
   - id: firehose-024
     q: "A server writes application logs to local files that must be streamed continuously to Amazon Data Firehose without writing custom SDK code. What should you install on the host?"
     a: "Amazon Kinesis Agent. It monitors configured local files and sends new records directly to Firehose."
     facts: [deliver-agent]
+revised:
+  - date: 2026-12-16
+    note: "The ingestion billing card now tests direct application ingestion with managed delivery."
+    cards: [firehose-023]
 diagrams:
   - id: firehose-redshift-staging
     title: Firehose stages Redshift loads in S3

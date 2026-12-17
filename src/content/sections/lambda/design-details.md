@@ -41,18 +41,16 @@ facts:
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars
 cards:
   - id: lambda-033
-    q: A same-account Lambda client uses IAM authorization for EFS. Must both its role policy and the EFS file-system policy contain an allow for every action?
-    a: No. EFS evaluates the policies together; an allow in either can grant an action. ClientMount grants read access, while ClientWrite grants write access. An applicable explicit deny still overrides an allow.
+    q: "A Lambda function needs database credentials. Where should the team store them instead of placing sensitive values in environment variables?"
+    a: "Use AWS Secrets Manager for sensitive values such as database credentials and API keys."
     trap: true
     facts:
-      - efs-auth
-      - efs-policy-allow
-      - efs-actions
-      - policy-explicit-deny
+      - env-secrets
   - id: lambda-086
-    q: An organization wants to control which authentication types can be configured for AWS Lambda function URLs across its accounts. What control can it use?
-    a: Use a service control policy to deny creation or updates of function URLs with a specified authentication type.
-    facts: [lambda-url-scp-auth]
+    q: "A caller in another AWS account invokes a Lambda function URL that uses AWS_IAM authorization. Which permissions must be in place?"
+    a: "The caller needs the function URL invocation actions in its identity policy, and the target function's resource policy must allow the caller."
+    facts: [function-url-cross-account]
+    trap: true
   - id: lambda-089
     q: "A role in another AWS account has both Lambda function URL invocation actions in its identity policy. What target-side permission is still required for AWS_IAM access?"
     a: "A function resource-based policy allowing that caller to use both lambda:InvokeFunctionUrl and lambda:InvokeFunction. Cross-account URL access requires both sides."
@@ -79,6 +77,10 @@ cards:
     q: "Lambda environment variables hold third-party API keys that must also be protected in transit, not only at rest. What does Lambda offer?"
     a: "Console helpers for encryption in transit: they encrypt the chosen variables client-side with a KMS key, and the function decrypts them at runtime."
     facts: [env-helpers]
+revised:
+  - date: 2026-12-16
+    note: "The EFS policy and organization SCP cards now test secret storage and cross-account invocation permissions."
+    cards: [lambda-033, lambda-086]
 ---
 Lambda clients and function URLs use different access controls for file systems, callers, and browser requests, and environment variables have their own encryption choices. Knowing which policy or setting applies helps identify the missing permission or configuration.
 

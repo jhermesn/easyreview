@@ -41,34 +41,38 @@ facts:
     source: https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent.html#production-intelligence
 cards:
   - id: devops-agent-004
-    q: A paging tool lacks a built-in AWS Ops Agent integration. How can it start an investigation automatically?
-    a: Send an authenticated event to an Agent Space webhook.
-    facts: [webhook]
+    q: "After an AWS DevOps Agent investigates a production incident, what information can its summary give responders?"
+    a: "It can present cause hypotheses, observations, and mitigation actions."
+    facts: [summary]
   - id: devops-agent-005
-    q: An AWS Ops Agent investigation missed evidence from a repository. Which dashboard information helps identify the missing access?
-    a: Investigation gaps on the Incident RCA dashboard.
-    facts: [gaps]
+    q: "A responder needs to review the sequence of an AWS DevOps Agent incident investigation. Which part records the investigation steps?"
+    a: "The investigation Timeline records its steps."
+    facts: [summary]
   - id: devops-agent-006
-    q: A team wants AWS Ops Agent to apply standing operational guidance whenever a session starts. Should it rely on skill matching?
-    a: Use agent instructions. Skills load on demand when relevant.
+    q: "An incident team expects an AWS DevOps Agent mitigation plan to change production automatically. What does the plan provide?"
+    a: "It proposes incident fixes, checks to confirm recovery, and guidance for reverting changes."
     trap: true
-    facts: [instructions]
+    facts: [mitigation]
   - id: devops-agent-007
-    q: How can a team give AWS Ops Agent reusable runbook procedures?
-    a: Package them as Ops Agent skills.
-    facts: [runbooks]
+    q: "A monitoring system detects a production issue and should trigger an AWS DevOps Agent investigation. What can start the investigation?"
+    a: "A connected ticketing tool or an incoming webhook can start an investigation."
+    facts: [starts]
   - id: devops-agent-008
-    q: An AWS Ops Agent operator on Basic Support wants to escalate a technical incident. Is the support plan eligible?
-    a: No. Basic Support cannot escalate technical investigations to AWS Support.
-    facts: [support-plan]
+    q: "Why should responders check for investigation gaps before acting on an AWS DevOps Agent's analysis?"
+    a: "The agent may not have accessed some accounts or repositories, so the evidence behind its analysis may be incomplete."
+    facts: [gaps]
   - id: devops-agent-009
-    q: An operator has new evidence during an AWS Ops Agent investigation. How can the operator redirect the current analysis?
-    a: Use Chat with investigation to supply the evidence and steer the analysis.
+    q: "New evidence changes the likely cause during an AWS DevOps Agent investigation. How can an operator add it to the ongoing analysis?"
+    a: "Use Chat with investigation to add evidence or redirect the analysis."
     facts: [chat]
   - id: devops-agent-010
-    q: Several related alerts reach AWS Ops Agent during an active investigation. Which capability can consolidate them?
-    a: Incident triage can link related incidents to the active investigation.
+    q: "Several alerts may describe the same production issue. How can AWS DevOps Agent keep a related incident with an active investigation?"
+    a: "Incident triage can link the related incoming incident to the active investigation."
     facts: [correlation]
+revised:
+  - date: 2026-12-16
+    note: "The incident workflow cards now test investigation findings, evidence, and mitigation."
+    cards: [devops-agent-004, devops-agent-005, devops-agent-006, devops-agent-007, devops-agent-008, devops-agent-009, devops-agent-010]
 ---
 AWS Ops Agent investigates from an incident signal and produces evidence for an operator's response.
 

@@ -123,17 +123,18 @@ cards:
     a: "Update the existing stack with the revised template. CloudFormation uses differences from the stack's current template and parameters to determine resource changes."
     facts: [stack-updates]
   - id: cloudformation-176
-    q: "How can CloudFormation adopt a supported existing resource without recreating it?"
-    a: "Import the resource into a stack."
-    facts: [resource-import]
+    q: "In an AWS CloudFormation template, which part of a resource declaration does the template use to refer to that resource?"
+    a: "Use the resource's logical ID. A resource declaration also specifies its type and configuration properties."
+    facts: [logical-id]
   - id: cloudformation-177
     q: "How can CloudFormation identify changes made outside a stack?"
     a: "Run drift detection to compare actual settings with the expected configuration."
     facts: [drift-comparison]
   - id: cloudformation-179
-    q: "A CloudFormation template creates a VPC, internet gateway and public EC2 instance. What ordering does the instance need?"
-    a: "Add DependsOn for the VPC gateway attachment."
-    facts: [gateway-dependency, explicit-order]
+    q: "A resource property in a CloudFormation template uses Ref to another resource. Must the template also add DependsOn to create them in order?"
+    a: "No. Ref creates an implicit dependency, so CloudFormation creates the referenced resource first."
+    facts: [implicit-order]
+    trap: true
 diagrams:
   - id: cfn-dependency-order
     title: Create dependencies before their consumers
@@ -180,6 +181,9 @@ diagrams:
 revised:
   - date: 2026-12-09
     note: The standalone Infrastructure Composer console now ends on December 21, 2026, not December 7.
+  - date: 2026-12-16
+    note: "The import and gateway-ordering cards now test resource identifiers and implicit dependencies."
+    cards: [cloudformation-176, cloudformation-179]
 ---
 CloudFormation turns a JSON or YAML template into a stack, a group of resources managed together. The template describes the resources; references tell CloudFormation which operations must happen first.
 

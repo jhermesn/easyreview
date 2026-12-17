@@ -61,13 +61,20 @@ cards:
     a: Route 53 health checks.
     facts: [health-checks]
   - id: route53-083
-    q: "A VPC and an on-premises data center are connected by VPN. How can Route 53 Resolver exchange DNS queries between them?"
-    a: "Use inbound and outbound Resolver endpoints for the required query directions."
-    facts: [resolver-hybrid]
+    q: "What is Amazon Route 53's role for a website that uses a domain name?"
+    a: "It provides DNS routing so requests for a domain can reach the website's resources."
+    facts: [dns]
   - id: route53-097
     q: "Which Amazon Route 53 routing policy fits a domain served by one web server without geographic or failover selection?"
     a: "Simple routing. It fits one resource performing the domain's required function."
     facts: [simple-routing]
+revised:
+  - date: 2026-12-17
+    note: "Reworded a flashcard to cover Route 53's basic DNS role."
+    cards: [route53-083]
+  - date: 2026-12-16
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [route53-083]
 ---
 Amazon Route 53 is AWS's DNS service: it registers domains, answers DNS queries and checks endpoint health.
 

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER iam/design-details-3"
+title: IAM trust, profiles, and policy details
 level: associate
 order: 190
 facts:
@@ -51,18 +51,28 @@ revised:
     note: The role chaining card now tests instance profile creation.
     cards: [iam-125]
 ---
-PLACEHOLDER first paragraph.
+IAM policies and EC2 roles have details that affect who can assume a role, how its permissions reach an instance, and which AMIs an account can launch.
 
 ### How it works
 
-PLACEHOLDER
+1. Add the `aws:PrincipalOrgID` condition key to a role trust policy to restrict assumption to principals from a specified AWS Organization.
+2. Connect an EC2 role through an instance profile. The console creates a profile with the same name as the role; CLI and API users create the profile separately.
+3. Removing a role from an instance profile can take up to an hour to apply. AWS recommends replacing the instance's profile to change its permissions.
+4. Use `Sid` as an optional identifier for a policy statement.
+5. Scope `ec2:RunInstances` permissions to image ARNs or use conditions such as `ec2:Owner` to restrict AMI selection.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a role should trust principals across one AWS Organization without listing account IDs, think `aws:PrincipalOrgID` in the trust policy, because it restricts assumption to principals from that organization.
+- If the question says an EC2 role is configured in the console versus through the CLI or API, think automatic profile creation only in the console, because CLI and API users create the profile separately.
+- If the question says an EC2 instance still has old permissions after a role was removed from its profile, think up to an hour for the change to apply, because AWS recommends replacing the profile to change permissions.
+- If the question asks what `Sid` does in a policy, think optional statement identifier.
+- If the question says EC2 launches must use approved machine images, think `ec2:RunInstances` resource permissions on image ARNs or conditions such as `ec2:Owner`, because they restrict AMI selection.
 
 ### Remember
 
-PLACEHOLDER
+- The console creates an instance profile with the same name as an EC2 role; CLI and API users create it separately.
+- Removing a role from an instance profile can take up to an hour to apply.
+- `Sid` is optional.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Removing a role from an instance profile is not an immediate way to change instance permissions. The change can take up to an hour, so AWS recommends replacing the profile.

@@ -32,9 +32,9 @@ facts:
     source: https://docs.aws.amazon.com/launchwizard/latest/userguide/launch-wizard-security.html
 cards:
   - id: kms-050
-    q: "How does AWS PrivateLink help protect data in transit between a VPC and AWS services?"
-    a: "It keeps traffic on the Amazon backbone network instead of sending it over the public internet."
-    facts: [privatelink]
+    q: "When data moves between systems, what does encryption in transit protect?"
+    a: "It protects the confidentiality and integrity of data as it is sent from one system to another."
+    facts: [in-transit]
   - id: kms-038
     q: How does AWS encryption at rest differ from encryption in transit?
     a: "- At rest: protects stored data, such as in Amazon S3, Amazon EBS or a database\n- In transit: protects data moving between systems, usually with TLS"
@@ -58,6 +58,12 @@ cards:
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
+    cards: [kms-050]
+  - date: 2026-12-17
+    note: "Reworded a flashcard to cover the purpose of encryption in transit."
+    cards: [kms-050]
+  - date: 2026-12-16
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [kms-050]
 ---
 Encryption protects data in two states. Data at rest sits in storage; data in transit moves between systems. AWS services offer encryption for both, and the customer decides how to use it. Data at rest · Data in transit

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER lambda/design-details-3"
+title: "Scaling, shared files, and network paths"
 level: associate
 order: 920
 facts:
@@ -78,18 +78,31 @@ cards:
     a: "Configure VPC peering, routes and permissions for the resource."
     facts: [peered-vpc-access]
 ---
-PLACEHOLDER first paragraph.
+Lambda scaling, shared storage, network access, and usage pricing each have distinct limits and requirements. Match the configuration to the workload rather than assuming capacity or permissions in one area provide the others.
 
 ### How it works
 
-PLACEHOLDER
+1. A Lambda function can add up to 1,000 execution environments every 10 seconds in each Region. Unused scaling capacity does not accumulate for a later burst.
+2. To share files, mount EFS through an access point at a local path beginning with `/mnt/`. Provide mount targets in every Availability Zone used by the function and allow NFS traffic on port 2049 between the function and mount-target security groups. With a user-configured EFS IAM policy, grant `ClientMount`, `ClientWrite` for writes, and VPC connectivity permissions.
+3. For cross-account EFS, provide both network visibility to the mount targets through VPC routing or peering and IAM permission to mount the file system.
+4. Outbound IPv6 is disabled by default. Enable it with dual-stack subnets, then provide an IPv6 outbound route such as an egress-only internet gateway.
+5. To estimate on-demand Lambda Event Function and Amazon Data Firehose charges, compare Lambda request count and execution duration at configured memory with Firehose ingested data volume and optional features.
+6. If a VPC-connected function has network connectivity errors, check for exhausted subnet IP addresses and the VPC network interface quota. `ENILimitReachedException` indicates the interface quota was reached.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a sudden burst needs more execution environments, think up to 1,000 per 10 seconds per function per Region, because unused scaling capacity does not accrue.
+- If Lambda environments need shared persistent files, think EFS mounted through an access point, because it exposes shared files at a local `/mnt/` path.
+- If cross-account EFS access has IAM permission but cannot reach the mount targets, think VPC routing or peering, because IAM does not provide network visibility.
+- If a VPC-connected function needs outbound IPv6 without an IPv4 NAT path, think dual-stack subnets and an egress-only internet gateway, because IPv6 has its own outbound route.
+- If network errors appear for a VPC-connected function, think subnet IP availability or the VPC network interface quota, because either can block connectivity.
+- If comparing Lambda Event Functions with Data Firehose costs, think requests, duration, and configured memory versus ingested data volume and optional features, because the services use different pricing measures.
 
 ### Remember
 
-PLACEHOLDER
+- Scaling capacity does not accumulate between bursts.
+- EFS NFS traffic uses port 2049; the Lambda mount path begins with `/mnt/`.
+- Every selected Lambda subnet must be dual stack for outbound IPv6.
+- The default VPC network interface quota is 3,000.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** IAM permission alone does not provide cross-account network access to EFS. The function also needs a routed network path to the mount targets.

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER codeartifact/operations-in-depth"
+title: "Token and upstream behavior"
 level: professional
 order: 70
 facts:
@@ -64,18 +64,26 @@ cards:
       - direct-upstream-limit
       - search-limit
 ---
-PLACEHOLDER first paragraph.
+CodeArtifact token permissions govern caller access, package-format permissions govern publishing, and upstream limits govern dependency lookup. Keep these as separate checks when tracing a build.
 
 ### How it works
 
-PLACEHOLDER
+1. Allow `sts:GetServiceBearerToken` in the IAM caller's permissions. A domain resource policy cannot grant this action.
+2. For publishing, allow `codeartifact:PublishPackageVersion` on the package. Maven also needs `codeartifact:PutPackageMetadata`, and NuGet also needs `codeartifact:ReadFromRepository`.
+3. A repository can have up to 10 direct upstreams. When resolving a package version through upstream relationships, CodeArtifact searches at most 25 repositories.
+4. A fetched version is retained by reference in the requesting downstream repository. It is not retained in intermediate repositories in the chain. A version imported from a public registry is also retained in the repository that owns the external connection.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a domain policy allows `sts:GetServiceBearerToken` but a token request still fails, think caller identity permissions, because a domain policy cannot grant this STS action.
+- If `codeartifact:PublishPackageVersion` alone does not let a package format publish, check its additional permission, because Maven needs `codeartifact:PutPackageMetadata` and NuGet needs `codeartifact:ReadFromRepository`.
+- If a public package is fetched through downstream A, intermediate B, and external-connection repository C, think A and C retain it, because the request does not retain it in B.
+- If 10 direct upstreams seem to cap the total search at 10 repositories, think 25, because the direct-upstream limit and resolution search limit are separate.
 
 ### Remember
 
-PLACEHOLDER
+- Direct upstreams: at most 10. Repositories searched through upstream relationships: at most 25.
+- `codeartifact:PublishPackageVersion` is not the only publishing permission for Maven or NuGet.
+- The requesting downstream retains a fetched version; the external-connection repository also retains a public import.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Do not assume every repository in an upstream chain retains a fetched version. Intermediate repositories do not retain it just because the request passed through them.

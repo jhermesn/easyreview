@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER appconfig/operations-in-depth"
+title: "Advanced validation and rollout controls"
 level: professional
 order: 30
 facts:
@@ -86,18 +86,31 @@ cards:
     a: StopDeployment with AllowRevert. Completed deployments can be reverted within 72 hours, changing their status to REVERTED.
     facts: [revert-completed]
 ---
-PLACEHOLDER first paragraph.
+AWS AppConfig supports custom validation and controlled rollouts for configuration changes. At professional depth, the key is matching each validator and deployment strategy to its constraints, then ensuring the environment can monitor alarms and recover when needed.
 
 ### How it works
 
-PLACEHOLDER
+1. Choose validation for the configuration source. Inline JSON Schema supports version 4.X; use a Lambda validator for another schema version. An SSM document must pass its associated JSON Schema before it can be added. Parameter Store parameters do not require validation, though AWS recommends a Lambda check for new or updated configurations.
+2. Configure a Lambda validator to allow `appconfig.amazonaws.com` to invoke it. It has 15 seconds, including startup latency. `StartDeployment` and `ValidateConfigurationActivity` invoke a configured validation Lambda.
+3. Choose a rollout pattern. `LINEAR` adds the configured growth-factor percentage of targets at evenly spaced intervals. `EXPONENTIAL` grows by `G*(2^N)`, where `G` is the growth factor and `N` is the step number starting at zero.
+4. Associate CloudWatch alarms with the AppConfig environment, which groups deployment targets. The alarm-monitoring IAM role must trust `appconfig.amazonaws.com`, allow `cloudwatch:DescribeAlarms`, and be in the current account. AppConfig monitors alarms in that account by default. Disabled alarm actions prevent automatic rollback for that alarm.
+5. For `AppConfig.Linear20PercentEvery6Minutes`, release 20% every six minutes over 30 minutes, then monitor alarms for 30 minutes.
+6. To revert a completed deployment, call `StopDeployment` with `AllowRevert` within 72 hours of completion. Its status becomes `REVERTED`.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question requires JSON Schema newer than 4.X, think Lambda validator, because inline JSON Schema supports version 4.X.
+- If the question asks what invokes a configured validation Lambda, think `StartDeployment` and `ValidateConfigurationActivity`, because both operations invoke it.
+- If the question contrasts SSM documents with Parameter Store parameters, think required associated schema for the document and optional validation for the parameter, because their requirements differ.
+- If the question asks how rollout patterns differ, think equal increments at even intervals for `LINEAR` and `G*(2^N)` for `EXPONENTIAL`.
+- If the question describes an associated alarm whose actions are disabled, think no automatic rollback for that alarm, because disabled actions prevent it.
+- If the question requires restoring a completed deployment within 72 hours, think `StopDeployment` with `AllowRevert`, because it changes the status to `REVERTED`.
 
 ### Remember
 
-PLACEHOLDER
+- A validation Lambda has **15 seconds including startup** and must allow `appconfig.amazonaws.com` to invoke it.
+- `AppConfig.Linear20PercentEvery6Minutes` takes **30 minutes** to release, then has **30 minutes** of alarm monitoring.
+- The alarm-monitoring role must be in the current account; AppConfig monitors alarms in that account by default.
+- `StopDeployment` with `AllowRevert` can revert a completed deployment within **72 hours**.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A configured alarm does not guarantee automatic rollback if its actions are disabled.

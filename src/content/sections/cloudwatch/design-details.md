@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cloudwatch/design-details"
+title: Agent deployment and EC2 health
 level: associate
 order: 220
 facts:
@@ -78,18 +78,34 @@ cards:
     a: "They are retained. Recovery preserves the instance ID and the public, private, and Elastic IP addresses."
     facts: [recovery-identity]
 ---
-PLACEHOLDER first paragraph.
+CloudWatch agent configuration, EC2 metrics, and EC2 alarm actions answer different monitoring needs. Choose the agent setup for guest data, and match an alarm action to the type of instance failure.
 
 ### How it works
 
-PLACEHOLDER
+1. The CloudWatch agent needs HTTPS access to the AWS endpoints for the data it publishes. It can reach them through an internet gateway, NAT gateway, interface VPC endpoint, or proxy.
+2. Systems Manager can install and manage the agent, and its configuration can be stored in Parameter Store. `CloudWatchAgentServerPolicy` grants metric and log publishing permissions and access to read `AmazonCloudWatch-*` parameters.
+3. EC2 publishes `CPUUtilization`, `NetworkPacketsOut`, and instance store disk read metrics without a guest agent. Without instance store volumes, disk read metrics can be zero or absent.
+4. For an EC2 Auto Scaling policy based on memory, configure the CloudWatch agent to aggregate memory utilization by `AutoScalingGroupName`.
+5. Use the unified CloudWatch agent when a server requires IMDSv2 and sends log files to CloudWatch Logs. The deprecated CloudWatch Logs agent does not support IMDSv2.
+6. Match EC2 alarm actions to the failure: reboot restarts the operating system on the same host after an instance status check failure; recovery is for a system status failure. Successful recovery retains the instance ID and public, private, and Elastic IP addresses.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says the CloudWatch agent has publishing permissions but cannot reach its endpoints, think HTTPS connectivity and a supported route, because permissions do not provide network access.
+- If the question says agent configuration should be managed across servers, think Systems Manager and Parameter Store, because Systems Manager can manage the agent and its stored configuration.
+- If the question asks which EC2 metrics arrive without a guest agent, think CPU utilization, outgoing network packets, and instance store disk reads, because EC2 publishes those metrics.
+- If the question says instance store disk reads are zero or missing, check whether the instance has instance store volumes, because those metrics can be zero or unreported without them.
+- If the question says an Auto Scaling policy needs aggregate EC2 memory utilization, think CloudWatch agent aggregation by `AutoScalingGroupName`, because that dimension groups the memory metric.
+- If the question says an EC2 instance requires IMDSv2 and forwards log files, think unified CloudWatch agent, because the deprecated Logs agent does not support IMDSv2.
+- If the question says an EC2 guest operating system fails its instance status check, think reboot, because it restarts the operating system on the same host.
+- If the question says an EC2 system status check fails, think recovery on `StatusCheckFailed_System`, because `StatusCheckFailed_Instance` is not a recovery trigger.
+- If the question asks what remains after successful automatic recovery, think instance ID and public, private, and Elastic IP addresses, because recovery retains them.
 
 ### Remember
 
-PLACEHOLDER
+- The agent needs HTTPS endpoint access as well as publishing permissions.
+- EC2 publishes some host metrics without a guest agent; instance store disk read metrics depend on instance store volumes.
+- Reboot and recovery address different EC2 status check failures.
+- Successful recovery preserves the instance ID and its public, private, and Elastic IP addresses.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** `StatusCheckFailed_Instance` is not a recovery trigger. Use `StatusCheckFailed_System` for an EC2 recovery alarm.

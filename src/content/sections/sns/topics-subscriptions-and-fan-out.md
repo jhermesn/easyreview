@@ -161,10 +161,9 @@ cards:
     a: "Publish each event to an SNS topic with the SQS queues as subscribers. The topic can deliver the message to each queue."
     facts: [fanout]
   - id: sns-039
-    q: "A response application in a private VPC must publish to Amazon SNS without internet connectivity. Which access path fits, and does it make private IP addresses valid topic subscribers?"
-    a: "An SNS interface VPC endpoint. It provides private service connectivity, but it does not enable subscriptions to private IP addresses."
-    trap: true
-    facts: [private-endpoint]
+    q: "A notification must reach an operator by email and also invoke a Lambda responder. How can Amazon SNS deliver it to both?"
+    a: "Publish it to an SNS Standard topic with email and Lambda subscribers. SNS asynchronously delivers the message to its subscribers."
+    facts: [pubsub, destinations]
   - id: sns-040
     q: "A security response application in one AWS account must publish notifications to an Amazon SNS topic owned by another account. What should the topic owner configure?"
     a: "A topic access policy granting the publishing account `sns:Publish` on that topic."
@@ -232,6 +231,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [sns-035]
+  - date: 2026-12-16
+    note: "The VPC endpoint card now tests routing alarm notifications to SNS subscribers."
+    cards: [sns-039]
 ---
 Amazon SNS is a publish/subscribe service: a publisher sends a message to a topic, and subscriptions connect that topic to recipient endpoints. Fan-out means delivering a publication to several independent subscribers.
 

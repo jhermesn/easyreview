@@ -68,24 +68,20 @@ cards:
     facts:
       - cloudwatch-log-streaming
 ---
-Elastic Beanstalk enhanced health explains why an environment or instance is unhealthy by combining request results, system metrics, and operation state. A green load balancer check alone can miss an application that accepts connections before it is ready.
+Elastic Beanstalk enhanced health explains an environment's or instance's status by combining instance signals with environment and deployment information.
 
 ### How it works
 
 1. The instance health agent reads request logs and operating system metrics and sends metrics to Beanstalk every 10 seconds. Beanstalk combines these with load balancer, Auto Scaling, and deployment state.
 2. Inspect **Health** in the console or `eb health` for causes. Compare each instance's deployment ID, the identifier of its last deployment, to locate versions left behind after a failed rolling deployment. Retrieve instance logs for the failure details.
-3. Check the application's health URL. The load balancer expects HTTP GET to return 200. Without a URL, a successful TCP connection, the network connection beneath HTTP, can mark an instance ready before application startup finishes.
-4. Allow enough startup time with Command timeout. With enhanced health, a web batch needs 12 consecutive OK checks within two minutes; a worker batch needs 18 within three minutes.
-5. If an application is confirmed stable at a lower status, adjust `HealthCheckSuccessThreshold`. `Ignore health check` prevents rollback after the health timeout but does not repair the cause.
-6. Match health transitions or operation state changes with EventBridge rules to invoke SNS notifications or Lambda functions. Beanstalk events use best-effort delivery, so individual events can be delayed or missing.
+3. Match health transitions or operation state changes with EventBridge rules to invoke SNS notifications or Lambda functions. Beanstalk events use best-effort delivery, so individual events can be delayed or missing.
 
-Enable instance log streaming to send environment log files to CloudWatch Logs.
+Instances in a failed immutable update upload bundle logs to S3 before termination. These logs remain for one hour, compared with 15 minutes for standard bundle and tail logs. Instance logs provide command and application output; enable instance log streaming to send environment log files to CloudWatch Logs, where a retention period can be configured.
 
 ### Exam cues
 
 - If the question says keep streamed instance logs for a selected period, think the CloudWatch Logs retention setting, because Elastic Beanstalk lets you configure it.
 - If the question says failed rolling deployment with different versions across instances, think deployment IDs and health causes, because they identify which deployment reached each instance.
-- If the question says the load balancer sends requests before startup finishes, think an application health check URL, because accepting a TCP connection does not prove the app is ready.
 - If the question says notify on environment health or deployment failure, think EventBridge rules, because Beanstalk publishes health and operation transitions.
 - If the question says failed immutable instances disappeared, think S3 bundle logs, because they are uploaded before termination.
 - If the question says send instance logs to CloudWatch Logs, think instance log streaming, because Elastic Beanstalk sends the environment's log files when it is enabled.
@@ -93,8 +89,6 @@ Enable instance log streaming to send environment log files to CloudWatch Logs.
 ### Remember
 
 - Agent reports: every 10 seconds.
-- Command timeout default: 10 minutes. This differs from the configuration rolling update timeout.
-- Enhanced deployment health: 12 checks in two minutes for web; 18 in three minutes for workers.
 - Failed immutable logs: one hour in S3. Standard bundle and tail logs: 15 minutes.
 
-> **Trap:** Ignore health check changes whether deployment continues after failed health checks. It does not make an unhealthy application healthy.
+> **Trap:** EventBridge delivery is best effort, so a rule should not be treated as a guarantee that every Beanstalk event arrives.

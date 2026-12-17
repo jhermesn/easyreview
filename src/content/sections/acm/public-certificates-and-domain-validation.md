@@ -212,13 +212,17 @@ cards:
       - dns
     trap: true
   - id: acm-021
-    q: "Third-party certificates imported into ACM must trigger an alert 30 days before they expire. What fits with the least effort?"
-    a: "The AWS Config managed rule acm-certificate-expiration-check with daysToExpiration set to 30, sending noncompliance to SNS. ACM never renews imported certificates, so they need this watch. A CloudWatch alarm on DaysToExpiry also works."
-    facts: [imported-no-renewal, config-expiration-check, days-to-expiry]
+    q: "A team requests an ACM public certificate and wants to prove domain control without email. What should it configure?"
+    a: "Use DNS validation and publish the ACM-provided CNAME record in public DNS. A private hosted zone cannot validate a public certificate."
+    facts: [dns, public-dns]
   - id: acm-028
     q: "Can ACM issue a requested certificate for an Amazon-owned domain?"
     a: "No. Request certificates for domains you control."
     facts: [amazon-owned-domains]
+revised:
+  - date: 2026-12-16
+    note: "The certificate alert card now tests public-certificate DNS validation."
+    cards: [acm-021]
 ---
 ACM issues and manages certificates for TLS, the protocol that authenticates servers and encrypts client-server traffic. A certificate binds an identity to a public key. A certificate authority (CA) signs that binding so clients can decide whether to trust it.
 

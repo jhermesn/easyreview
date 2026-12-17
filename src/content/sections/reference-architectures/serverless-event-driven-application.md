@@ -126,9 +126,9 @@ cards:
     a: Use Amazon EventBridge. Its event bus receives events and delivers them to targets.
     facts: [eventbridge]
   - id: reference-architectures-073
-    q: "A serverless API in API Gateway (REST) receives SQL injection attempts. Can AWS WAF protect it directly, without CloudFront in front?"
-    a: "Yes. A **regional AWS WAF web ACL** can be associated with an API Gateway REST API."
-    facts: [waf-api]
+    q: "A serverless API needs protection from request bursts that could overwhelm its backend. Which API Gateway controls can help?"
+    a: "Configure API Gateway throttling and quotas to limit requests, noting that these controls apply on a best-effort basis."
+    facts: [api-throttling]
   - id: reference-architectures-074
     q: "Failed order messages pile up in an SQS dead-letter queue for days before anyone notices. What should the team add?"
     a: "A **CloudWatch alarm** on the dead-letter queue's `ApproximateNumberOfMessagesVisible` metric, so the team is notified as soon as messages arrive."
@@ -146,6 +146,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [reference-architectures-013]
+  - date: 2026-12-16
+    note: "The WAF card now tests API Gateway throttling and quota controls."
+    cards: [reference-architectures-073]
 ---
 A serverless design answers questions that ask for no servers to manage, cost that follows usage and components that scale on their own. The pieces fit in two halves: a synchronous path that serves the user, and an asynchronous path that does slower work after the response.
 

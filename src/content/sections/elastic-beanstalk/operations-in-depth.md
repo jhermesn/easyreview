@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER elastic-beanstalk/operations-in-depth"
+title: Deployment Edge Cases
 level: professional
 order: 100
 facts:
@@ -105,18 +105,30 @@ cards:
       - mixed-deployment
       - deployment-recovery
 ---
-PLACEHOLDER first paragraph.
+Elastic Beanstalk deployments use different controls for application releases, instance replacement, and health acceptance. Keep each mechanism's settings and recovery behavior distinct.
 
 ### How it works
 
-PLACEHOLDER
+1. A clone reproduces Beanstalk-managed settings and resources, but not RDS data or unmanaged resource changes. Reestablish the intended ingress security groups.
+2. `HealthCheckSuccessThreshold` can accept a lower health status such as Warning. Command timeout controls the time allowed for instance deployment health and defaults to 10 minutes. Ignore health check prevents rollback when a batch misses that timeout, but does not repair the application.
+3. An application health check URL must return HTTP 200 to an HTTP GET before the load balancer sends traffic. Without a URL, a TCP connection can satisfy the check before the application is ready. With enhanced health during rolling deployments, web instances need 12 consecutive OK checks within two minutes; worker instances need 18 within three minutes.
+4. A failed rolling application deployment can leave completed batches on the new version and pending batches on the old one. Recover by deploying a fixed or known-good version. Instance-replacing configuration updates use a separate policy: `MaxBatchSize` and `MinInstancesInService` control replacement capacity, and `RollingUpdateType` selects Health, Time, or Immutable. A failed rolling configuration update starts another rolling update to restore the previous configuration; a failed rollback can leave mixed configurations.
+5. Delete custom DNS records that point to a terminated environment because its released CNAME can be reused.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a clone lacks database contents or manual resource changes, think expected clone limits, because only Beanstalk-managed settings and resources are reproduced.
+- If a retired environment still has a custom DNS alias, think remove the record, because its released CNAME can be reused.
+- If a deployment remains at Warning, think `HealthCheckSuccessThreshold`, because it can accept a lower health status. If the batch needs more time, review Command timeout; ignoring health checks does not fix the cause.
+- If an application is not ready when a batch fails, think the health check URL and Command timeout, because the URL must return HTTP 200 and the timeout controls the time allowed for deployment health.
+- If a rolling deployment asks for enhanced health checks, think 12 checks within two minutes for web instances and 18 within three minutes for worker instances.
+- If an instance type change needs controlled replacement capacity, think `MaxBatchSize` and `MinInstancesInService`, because configuration updates have a separate policy.
+- If a rolling configuration update fails, think another rolling update to restore the prior configuration; a failed application deployment instead needs a fixed or known-good version.
 
 ### Remember
 
-PLACEHOLDER
+- Command timeout defaults to 10 minutes.
+- Enhanced health checks: web, 12 consecutive OK checks within two minutes; worker, 18 within three minutes.
+- Application deployment recovery and configuration-update recovery are separate mechanisms.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Ignore health check can prevent rollback after a health timeout, but it does not make an unhealthy application healthy.

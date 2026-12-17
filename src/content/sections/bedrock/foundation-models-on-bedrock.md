@@ -66,9 +66,16 @@ cards:
     a: "A text-to-image model such as Stability AI Stable Diffusion 3.5 Large (or Amazon Nova Canvas)."
     facts: [stable-diffusion]
   - id: bedrock-062
-    q: "A teacher wants students to experiment with building generative AI apps without code, AWS accounts or credit cards. What fits?"
-    a: "PartyRock, an Amazon Bedrock Playground. It needs no AWS account and gives a free daily usage allowance."
-    facts: [partyrock, partyrock-free]
+    q: "When a developer uses on-demand inference with Amazon Bedrock, what is charged while an app is idle?"
+    a: "Nothing for idle time; with on-demand inference, the developer pays for model use."
+    facts: [serverless]
+revised:
+  - date: 2026-12-17
+    note: "Reworded a flashcard to cover Amazon Bedrock's on-demand pricing model."
+    cards: [bedrock-062]
+  - date: 2026-12-16
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [bedrock-062]
 ---
 Amazon Bedrock is the managed way to use foundation models on AWS: one API, many model providers, no servers. Your data stays yours: providers don't see your prompts and outputs, and customization works on a private copy of a model.
 

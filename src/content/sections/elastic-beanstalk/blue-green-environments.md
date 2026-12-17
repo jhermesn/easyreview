@@ -111,20 +111,18 @@ Elastic Beanstalk blue/green deployment tests a release in a separate environmen
 
 1. Keep the production database independent of the environment. Use an external database, or retain and decouple a Beanstalk-created database before the change.
 2. Clone the current environment or create a new one. Cloning stays within the same platform branch, the family of related platform versions. For an incompatible branch, create the target environment manually and adapt the code and settings.
-3. Deploy and test the new version there. A clone omits RDS data and changes made outside Beanstalk. Reestablish ingress security groups, the rules controlling incoming traffic.
+3. Deploy and test the new version there.
 4. Choose **Swap environment URLs** to exchange the environments' CNAME records. Confirm the old production URL reaches the replacement.
-5. Keep the old environment until DNS changes propagate and cached records expire. Before termination, remove dependencies that reference its security group. After termination, delete any custom DNS records still pointing to its released name.
+5. Keep the old environment until DNS changes propagate and cached records expire. Before termination, remove dependencies that reference its security group.
 
 ### Exam cues
 
 - If the question says an incompatible platform update needs separate testing, think a new environment and CNAME swap, because blue/green separates deployment from the traffic switch.
-- If the question says the clone is missing database contents or manual resource edits, think cloning limits, because only managed configuration and resources are reproduced.
 - If the question says clients still reach the old environment after swapping URLs, think cached DNS, because the swap does not invalidate resolver caches.
 
 ### Remember
 
 - Clone within a platform branch; create an environment manually for a different branch.
-- A clone does not copy RDS contents, unmanaged changes, or ingress security groups.
 - TTL means time to live, the intended cache lifetime; some DNS resolvers retain old records longer.
 - Blue/green needs a production database that survives independently.
 

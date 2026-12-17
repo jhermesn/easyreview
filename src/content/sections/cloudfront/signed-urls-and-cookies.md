@@ -186,9 +186,9 @@ cards:
       - signed-download-finish
       - signed-download-retry
   - id: cloudfront-076
-    q: "An internet-facing ALB behind CloudFront accepts a secret origin header. Does that header alone prove which CloudFront distribution sent a request?"
-    a: "No. A client that learns the header can send it directly. Keep the header secret and restrict the ALB security group to CloudFront origin-facing addresses."
-    facts: [signed-custom-origin]
+    q: "A CloudFront subscriber needs access to several restricted files, and the application must keep their existing URLs unchanged. Which signed-access method fits?"
+    a: "Use signed cookies. They can grant access to multiple restricted files without changing their URLs."
+    facts: [signed-cookie-choice]
   - id: cloudfront-077
     q: "A CloudFront team must delegate signing-key management and automate rotation without root-user access. Which signer configuration fits?"
     a: "Trusted key groups. IAM permissions and the CloudFront API support delegated management and rotation; legacy account key pairs require root-user console access."
@@ -197,6 +197,9 @@ revised:
   - date: 2026-12-10
     note: "A custom origin header can be replayed if disclosed; combine it with network restrictions, and prefer key groups for delegated signing-key rotation."
     cards: [cloudfront-019]
+  - date: 2026-12-16
+    note: "The origin-header card now tests when signed cookies fit restricted content access."
+    cards: [cloudfront-076]
 ---
 Signed URLs and signed cookies let CloudFront enforce an application's decision about who may retrieve private content. A signature is proof generated with a private key and checked with its public key. The application grants access; CloudFront checks that grant before delivering protected content.
 

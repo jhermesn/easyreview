@@ -189,12 +189,9 @@ cards:
       - ecs-model-efs-version
       - ecs-model-disposable
   - id: ecs-028
-    q: An ECS application needs file operations on data held in an S3 bucket. Which volume option fits?
-    a: Use S3 Files with s3filesVolumeConfiguration. Configure a task IAM role; encryption in transit is
-      mandatory.
-    facts:
-      - ecs-model-s3-files
-      - ecs-model-s3-security
+    q: "An ECS application container must call AWS APIs with its own permissions. Which IAM role should the task definition assign to the application?"
+    a: "Assign a task IAM role. The taskRoleArn field specifies the role that containers use to call AWS APIs."
+    facts: [ecs-model-task-role-arn]
   - id: ecs-029
     q: Will an EBS volume attached to an ECS service task automatically preserve application data after
       that task ends?
@@ -240,6 +237,10 @@ cards:
     q: Which Amazon ECS task definition field assigns an IAM role to application containers?
     a: Set taskRoleArn to the task IAM role.
     facts: [ecs-model-task-role-arn]
+revised:
+  - date: 2026-12-16
+    note: "The S3 Files volume card now tests the task role used by application containers."
+    cards: [ecs-028]
 ---
 
 An ECS task definition describes how to run an application in containers, which package code and its dependencies. A task is a running copy; a service keeps the requested number of copies available.

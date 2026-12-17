@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ecs/design-details"
+title: ECS task runtime details
 level: associate
 order: 110
 facts:
@@ -42,18 +42,24 @@ cards:
     a: "The default pull behavior: when the remote pull fails, the agent starts the task from the cached local image. Setting ECS_IMAGE_PULL_BEHAVIOR to always makes the task fail instead, and a new tag per release avoids the ambiguity."
     facts: [ecs-image-pull-behavior]
 ---
-PLACEHOLDER first paragraph.
+ECS task behavior depends on host logging setup, the connection path for ECS Exec, and how the agent handles image pulls. These details help explain failures that can look like task or application problems.
 
 ### How it works
 
-PLACEHOLDER
+1. On a custom EC2 AMI, advertise `awslogs` in `ECS_AVAILABLE_LOGGING_DRIVERS` when starting the ECS agent. Container log delivery also needs `logs:CreateLogStream` and `logs:PutLogEvents`.
+2. For ECS Exec through interface VPC endpoints, provide the Systems Manager `ssmmessages` endpoint. Add a KMS endpoint when using a KMS key for encryption.
+3. On EC2 and external instances, the ECS agent pulls and caches task images. With the default pull behavior, a failed pull falls back to the cached image; `always` makes the task fail instead.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a custom EC2 AMI cannot place tasks using `awslogs`, think `ECS_AVAILABLE_LOGGING_DRIVERS`, because the agent must advertise that driver at startup.
+- If ECS Exec cannot connect through interface VPC endpoints, think `ssmmessages`, because that endpoint is required; add a KMS endpoint when encryption uses a KMS key.
+- If an EC2 task starts an older cached image after a failed pull, think the default pull behavior, because it can fall back to the cached image.
 
 ### Remember
 
-PLACEHOLDER
+- ECS Exec has a fixed 20-minute idle timeout and does not support IPv6-only tasks.
+- Container log delivery requires `logs:CreateLogStream` and `logs:PutLogEvents`.
+- With `ECS_IMAGE_PULL_BEHAVIOR` set to `always`, a failed image pull fails the task rather than using the cached image.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Do not assume a failed image pull always stops a task. Under the default behavior, the ECS agent can use the cached image; `always` makes the task fail instead.

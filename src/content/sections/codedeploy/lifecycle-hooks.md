@@ -163,13 +163,10 @@ A load balancer directs requests to registered servers. Its traffic hooks surrou
 
 ### Exam cues
 
-- If the question says a new revision cannot fix a broken stop hook, think previous successful revision, because that is where `ApplicationStop` comes from.
 - If the question says one revision needs environment-specific settings, think `DEPLOYMENT_GROUP_NAME`, because the agent provides it to hooks.
-- If the question says multiple scripts share one event, think one combined timeout budget, because their configured timeouts must fit within the event limit.
 
 ### Remember
 
-- Script timeout default: 3600 seconds. Combined timeout values per lifecycle event: at most 3600 seconds.
 - Hook context: `APPLICATION_NAME`, `DEPLOYMENT_ID`, `DEPLOYMENT_GROUP_NAME`, `DEPLOYMENT_GROUP_ID`, and `LIFECYCLE_EVENT`.
 - `ApplicationStop`, `BeforeBlockTraffic`, and `AfterBlockTraffic` use the previous successful revision. Other scripts use the current revision.
 - `DownloadBundle`, `Install`, `BlockTraffic`, and `AllowTraffic` are reserved operations.

@@ -143,9 +143,9 @@ cards:
     facts: [policy, policy-layers]
     trap: true
   - id: privatelink-006
-    q: A VPC needs a no-additional-charge endpoint for Amazon S3 using route tables. Which endpoint type fits?
-    a: A gateway endpoint. It does not use AWS PrivateLink.
-    facts: [gateway, gateway-not-privatelink, gateway-cost]
+    q: "A VPC workload must connect to a supported AWS service privately without an internet gateway or NAT device. Which endpoint approach fits?"
+    a: "Use an interface VPC endpoint powered by AWS PrivateLink. It creates private endpoint network interfaces in the selected subnets."
+    facts: [private-connectivity, interface-eni]
   - id: privatelink-007
     q: How many subnets can an AWS PrivateLink interface endpoint select per Availability Zone?
     a: One subnet per Availability Zone.
@@ -179,6 +179,10 @@ cards:
     q: "Which kinds of services can an interface VPC endpoint reach privately?"
     a: "AWS services, AWS Marketplace partner services, and endpoint services in other AWS accounts."
     facts: [endpoint-targets]
+revised:
+  - date: 2026-12-16
+    note: "The S3 gateway endpoint card now tests private access to supported services with interface endpoints."
+    cards: [privatelink-006]
 ---
 
 AWS PrivateLink connects a virtual private cloud (VPC), an isolated virtual network, to supported services privately. An interface endpoint is a private entry point in the consumer's network, not a connection to the provider's entire network.

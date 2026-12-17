@@ -70,9 +70,9 @@ cards:
     a: Shared file storage. Its capacity grows automatically as files are added, without provisioning capacity.
     facts: [shared-files]
   - id: efs-028
-    q: "How can on-premises Linux servers mount an Amazon EFS file system?"
-    a: "Connect to its VPC through AWS Direct Connect or Site-to-Site VPN."
-    facts: [on-premises]
+    q: "What makes Amazon EFS useful when several clients need to use the same files at once?"
+    a: "It provides elastic shared file storage that concurrent clients can access."
+    facts: [shared-nfs]
   - id: efs-029
     q: "What happens to a Regional Amazon EFS file system if one Availability Zone becomes unavailable?"
     a: "It remains available because Regional EFS stores data redundantly across multiple Availability Zones in the Region."
@@ -84,6 +84,12 @@ revised:
   - date: 2026-12-14
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [efs-023]
+  - date: 2026-12-17
+    note: "Reworded a flashcard to cover EFS as shared file storage."
+    cards: [efs-028]
+  - date: 2026-12-16
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [efs-028]
 ---
 Amazon Elastic File System (Amazon EFS) is a shared file system that grows and shrinks with the files stored in it.
 

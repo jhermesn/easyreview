@@ -99,8 +99,8 @@ cards:
     a: "Temporary security credentials, such as IAM roles."
     facts: [prefer-temporary]
   - id: iam-091
-    q: A company wants employees to sign in once and reach several AWS accounts with MFA. Which AWS service provides this?
-    a: AWS IAM Identity Center, which gives MFA-protected single sign-on to assigned accounts.
+    q: "Which AWS service lets users sign in with MFA to access their assigned AWS accounts?"
+    a: "IAM Identity Center provides MFA-protected single sign-on for assigned accounts."
     facts: [identity-center]
   - id: iam-092
     q: Where should an application store database passwords and API keys instead of hardcoding them?
@@ -129,6 +129,12 @@ revised:
   - date: 2026-12-11
     note: "Flashcards that went beyond this section's depth were rewritten to test a different fact."
     cards: [iam-127]
+  - date: 2026-12-17
+    note: "Reworded a flashcard to cover IAM Identity Center as an authentication method."
+    cards: [iam-091]
+  - date: 2026-12-16
+    note: "Flashcards were rewritten to match the depth of every exam that maps this section."
+    cards: [iam-091]
 ---
 Credentials prove who is calling AWS. People sign in to the console with passwords and MFA; programs use access keys or, better, temporary credentials from roles. Fewer long-term credentials mean less to leak.
 

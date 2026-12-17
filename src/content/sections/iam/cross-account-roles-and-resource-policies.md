@@ -179,7 +179,6 @@ Cross-account access lets an identity in one AWS account use resources in anothe
 - If the question says cross-account role assumption fails, think caller permission and target trust, because both must authorize the assumption request.
 - If the question says copy across S3 accounts while retaining original access, think bucket policy for the original principal, because a resource grant does not switch identities.
 - If the question says the service has no resource policy, think cross-account role, because its permissions can authorize the work in the target account.
-- If the question says restrict role assumption to accounts in a specific AWS Organization, think `aws:PrincipalOrgID` in the trust policy, because it checks organization membership dynamically.
 
 ### Remember
 

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER lambda/design-details-2"
+title: Durable runs and execution options
 level: associate
 order: 910
 facts:
@@ -32,18 +32,28 @@ cards:
     trap: true
     facts: [function-url-public-network]
 ---
-PLACEHOLDER first paragraph.
+Lambda durable executions save progress for replay, while Lambda Managed Instances run functions on EC2 capacity. Function URLs have a public network path, so they do not provide private connectivity through AWS PrivateLink.
 
 ### How it works
 
-PLACEHOLDER
+1. A durable execution can run for up to one year and uses checkpoints to save progress.
+2. During replay, completed checkpointed operations use their stored results instead of running again. Waits suspend execution without compute charges.
+3. Lambda Managed Instances run functions on EC2 instances defined by a capacity provider with VPC configuration. An execution environment can handle several invocations at once.
+4. Managed Instances use EC2 pricing options such as Savings Plans and Reserved Instances.
+5. A Lambda function URL requires a public internet access path and does not support AWS PrivateLink.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a Lambda execution must recover progress, think durable execution, because it uses checkpoints and replay.
+- If a replay reaches a completed checkpointed operation, think stored result, because Lambda does not run that operation again.
+- If a Lambda workload needs EC2 pricing options and several invocations per execution environment, think Lambda Managed Instances, because they run on EC2 instances from a capacity provider.
+- If a Lambda endpoint must be reachable only through a private network, do not choose a function URL, because it requires a public internet access path and does not support AWS PrivateLink.
 
 ### Remember
 
-PLACEHOLDER
+- Durable executions can run for up to one year.
+- Completed checkpointed operations reuse stored results on replay; waits suspend execution without compute charges.
+- Managed Instances use EC2 instances from a capacity provider, support EC2 pricing options, and allow several invocations in one execution environment.
+- Function URLs require a public internet access path and do not support AWS PrivateLink.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A Lambda function URL is not a private network endpoint. It requires a public internet access path and does not support AWS PrivateLink.

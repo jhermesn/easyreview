@@ -72,10 +72,10 @@ cards:
     a: The container credential provider can obtain credentials for containerized applications.
     facts: [container-provider]
   - id: sdks-012
-    q: The AWS CLI on an EC2 instance uses unexpected credentials instead of the attached instance role. Which local file takes precedence over EC2 instance metadata?
-    a: "The shared credentials file.\n- In the AWS CLI credential precedence order, the shared credentials file is checked before EC2 instance metadata."
+    q: "The AWS CLI on an EC2 instance acts with old access keys instead of the attached instance role. Why?"
+    a: "The CLI stops at the first credentials it finds, and a shared credentials file is checked before instance metadata. Remove those keys so the role is used."
     trap: true
-    facts: [cli-precedence]
+    facts: [cli-precedence, chain]
   - id: sdks-011
     q: "How can an application authenticate a direct HTTPS request to an AWS API using temporary credentials?"
     a: "Sign the request with the temporary credentials and include their session token."
@@ -84,6 +84,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [sdks-011]
+  - date: 2026-12-16
+    note: "The CLI credential precedence card now explains why stored keys win over the instance role."
+    cards: [sdks-012]
 ---
 AWS software development kits (SDKs) provide libraries for application code to call AWS services. Credential providers supply credentials for requests, pagination retrieves results in portions, and retries handle eligible temporary failures.
 

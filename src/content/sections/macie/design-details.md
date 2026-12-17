@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER macie/design-details"
+title: "Detection and job controls"
 level: associate
 order: 40
 facts:
@@ -111,18 +111,32 @@ revised:
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [macie-025]
 ---
-PLACEHOLDER first paragraph.
+Amazon Macie uses built-in and custom detection criteria to find sensitive data in S3. Automated discovery provides broad visibility through sampling, while discovery jobs let you set a scope, identifiers, and schedule.
 
 ### How it works
 
-PLACEHOLDER
+1. Automated discovery evaluates S3 inventory daily and analyzes the latest versions of representative eligible objects. It does not analyze every object.
+2. For targeted analysis, create a discovery job for selected buckets or buckets that match runtime criteria. Refine the objects and sampling depth, then run the job once or on a daily, weekly, or monthly schedule.
+3. Choose managed data identifiers for built-in detection of credentials, financial information, and personal information, or use custom data identifiers. A custom identifier uses a regular expression and can use optional keywords, ignore words, and proximity criteria. A job can use all managed identifiers, an inclusion or exclusion list, or none when using custom criteria.
+4. Macie can classify an object only when its storage class is supported and its filename extension maps to a supported format, such as text, CSV, JSON, Parquet, Avro, or PDF. Unsupported storage classes or formats are skipped.
+5. Macie publishes findings to EventBridge with source `aws.macie`; an EventBridge rule can send an alert through SNS or start Lambda. Sensitive data findings report detected content, and policy findings report security or privacy reductions caused by changes after Macie is enabled. Discovery results also record analyses with no sensitive data or with errors. Save results in an S3 repository encrypted with an AWS KMS key for long-term retention and analysis with Amazon Athena.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says detect an organization-specific format, think a custom data identifier, because it can combine a regular expression with optional keyword and proximity criteria.
+- If the question says run a targeted scan monthly, think a scheduled discovery job, because jobs can target buckets and refine object scope and sampling depth.
+- If the question says automated discovery found no sensitive data in its sample, do not conclude every object is clear, because it analyzes representative eligible objects rather than every object.
+- If the question says alert as soon as Macie publishes a finding, think an EventBridge rule, because Macie sends findings there automatically.
+- If the question says an object has no supported filename extension or uses an unsupported storage class, think Macie will skip it, because both storage class and file format affect classification.
+- If the question says investigate unsuccessful object analyses as well as detections, think a discovery results repository in S3, because results include analyses with no detection or errors and can be queried with Athena.
+- If the question says a bucket has S3BlockPublicAccessDisabled, do not assume it is publicly accessible, because account-level settings and other access policies still affect access.
+- If the question says S3BucketEncryptionDisabled, think the bucket's default encryption reset to baseline SSE-S3, because new objects remain encrypted with an S3-managed key.
 
 ### Remember
 
-PLACEHOLDER
+- Jobs run once or periodically: daily, weekly, or monthly.
+- Automated discovery evaluates inventory daily and samples representative eligible objects.
+- Automated discovery scores monitored buckets from -1 or 1 through 99, with corresponding labels.
+- Store discovery results in S3 with AWS KMS encryption for long-term retention and Athena analysis.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A Macie sample with no detection does not prove that every object is free of sensitive data. Automated discovery analyzes representative eligible objects, not every object.

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER vpc/design-details-2"
+title: Network filters and shared access
 level: associate
 order: 160
 facts:
@@ -110,18 +110,38 @@ cards:
     a: "An exclusion for that subnet (or its VPC), which exempts it from the account setting."
     facts: [vpc-bpa-exclusions]
 ---
-PLACEHOLDER first paragraph.
+Security groups and network ACLs filter VPC traffic in different ways. Prefix lists and VPC Block Public Access provide additional options for reusable network controls and internet access.
 
 ### How it works
 
-PLACEHOLDER
+1. Security group rules allow traffic only, and rules from attached groups combine. A group reference permits the specified protocol and ports involving private addresses of interfaces in the referenced group, including the same group. It does not copy that group's rules or allow all traffic.
+2. A security group can reference a group in a peered VPC in the same Region, including another account. For a peer in another Region, use its CIDR block.
+3. A network ACL evaluates numbered rules in ascending order and applies the first match. It filters traffic entering or leaving a subnet, not traffic routed within that same subnet. Each subnet associates with one ACL at a time, and an ACL applies to every subnet associated with it.
+4. Because network ACLs are stateless, a deny in either direction can interrupt an active connection, even when a stateful security group tracks it.
+5. A VPC owner can share an eligible security group through AWS RAM with accounts in the same AWS Organization and Region. Default security groups and groups in a default VPC cannot be shared.
+6. AWS-managed prefix lists contain AWS service ranges, such as CloudFront origin-facing addresses, and customers cannot edit them. Customer-managed prefix lists group CIDRs for security group rules and routes, can be shared across accounts, and update referencing resources to the latest version when entries change.
+7. VPC Block Public Access can block internet gateway traffic for an account across a Region. Bidirectional mode blocks traffic in and out; ingress-only mode blocks inbound internet traffic while NAT gateways and egress-only internet gateways keep outbound connections working. An exclusion exempts a chosen VPC or subnet and allows bidirectional or egress-only internet access.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says block an abusive IP range from reaching a subnet, think an ACL deny before any matching allow, because security groups have allow rules only.
+- If an environment cannot be deleted because another security group references its environment-managed group, think move access to a separately managed group, because that avoids tying the access rule to the environment lifecycle.
+- If the question says reference a security group in a peered VPC in another Region, think use the peer VPC CIDR, because security group references work across peering only within the same Region.
+- If instances in one subnet cannot communicate, do not blame the subnet ACL, because ACLs do not evaluate traffic routed within that subnet.
+- If the question says allow RDP administration, think specific trusted IP addresses or ranges, because AWS recommends limiting RDP access to them.
+- If changing a default ACL affects a second subnet, think both subnets share that ACL, because it applies to every associated subnet.
+- If an active connection must stop despite a stateful security group, think block its traffic with the subnet ACL, because an ACL deny in either direction interrupts the connection.
+- If accounts in the same Organization need to use a centrally managed security group, think share it through AWS RAM in the same Region, because default groups and groups in a default VPC cannot be shared.
+- If a security group needs CloudFront origin-facing ranges without manual updates, think use the AWS-managed prefix list, because AWS maintains its entries.
+- If multiple accounts need the same approved CIDRs in security group rules and routes, think a shared customer-managed prefix list, because referencing resources use its latest version.
+- If inbound internet traffic must be blocked while outbound NAT connections continue, think VPC Block Public Access in ingress-only mode, because it preserves those outbound connections.
+- If one subnet needs internet access despite account-level VPC Block Public Access, think add a VPC or subnet exclusion, because exclusions exempt the chosen resource.
 
 ### Remember
 
-PLACEHOLDER
+- ACL numbered rules range from 1 to 32766; the first matching rule wins.
+- A subnet has one network ACL association at a time, but an ACL can govern every subnet associated with it.
+- AWS-managed prefix lists cannot be edited by customers; customer-managed prefix lists can be shared.
+- VPC Block Public Access exclusions allow bidirectional or egress-only internet access.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A security group reference does not inherit the referenced group's rules or allow all traffic. A reference to a peered VPC group is not available across Regions; use the peer's CIDR block.

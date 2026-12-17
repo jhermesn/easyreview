@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER iam/operations-in-depth-3"
+title: Role-session context and credential controls
 level: professional
 order: 200
 facts:
@@ -40,18 +40,27 @@ cards:
     a: "Use a Regional STS endpoint, or configure the global endpoint to issue version 2 tokens. Global version 1 tokens work only in Regions enabled by default."
     facts: [sts-region-token-compatibility]
 ---
-PLACEHOLDER first paragraph.
+Role sessions can carry selected context through role chaining, while administrators can block sessions issued before a cutoff and choose STS endpoints whose tokens work in the needed Regions.
 
 ### How it works
 
-PLACEHOLDER
+1. Mark session tags as transitive when they must pass through role chaining. Ordinary session tags do not pass automatically.
+2. Set a source identity on a role session to preserve its origin through chaining and include it in CloudTrail activity. It cannot be changed after it is set.
+3. To revoke active temporary role sessions when credentials are compromised, attach an explicit Deny policy matching `aws:TokenIssueTime` earlier than a selected timestamp.
+4. Regional STS endpoints issue tokens usable in every AWS Region. If using the global endpoint, version 1 tokens exclude opt-in Regions, while version 2 tokens cover all Regions.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says session tags must survive a role chain, think transitive tags, because ordinary session tags do not pass automatically.
+- If the question says an originating identity must remain visible across role sessions, think source identity, because it persists through chaining and appears in CloudTrail activity.
+- If the question says compromised temporary role sessions must be revoked, think an explicit Deny matching `aws:TokenIssueTime`, because it blocks sessions issued before the selected timestamp.
+- If the question says credentials must work in an opt-in Region, think a Regional STS endpoint or global version 2 tokens, because global version 1 tokens exclude opt-in Regions.
 
 ### Remember
 
-PLACEHOLDER
+- Transitive session tags persist through role chaining; ordinary session tags do not pass automatically.
+- Source identity persists through chaining, appears in CloudTrail activity, and cannot be changed once set.
+- A Deny matching `aws:TokenIssueTime` before a chosen timestamp revokes earlier sessions.
+- Regional STS tokens work in every Region; global version 2 tokens cover opt-in Regions.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Setting a session tag does not make it transitive. Mark it as transitive if it must pass through role chaining.

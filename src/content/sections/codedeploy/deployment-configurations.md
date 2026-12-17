@@ -63,29 +63,27 @@ cards:
       - half-batch
       - one
   - id: codedeploy-024
-    q: For EC2/On-Premises CodeDeploy deployments, what success conditions distinguish AllAtOnce,
-      HalfAtATime, and OneAtATime?
-    a: AllAtOnce needs at least one success. HalfAtATime needs at least half, rounded up. OneAtATime
-      tolerates only a last-instance failure in a group with multiple instances; a single-instance
-      group must succeed.
+    q: "A CodeDeploy team wants to limit simultaneous changes by updating EC2 instances one at a time. Which built-in EC2/On-Premises deployment configuration fits?"
+    a: "Use `CodeDeployDefault.OneAtATime`. It deploys to one instance at a time and is the default configuration."
     facts:
-      - all
-      - half-success
+      - configuration
       - one
-      - single
+      - default
   - id: codedeploy-047
-    q: A CodeDeploy release must update EC2 instances one Availability Zone at a time while keeping
-      healthy capacity in each zone. What should be configured?
-    a: A custom deployment configuration with zonal configuration and minimum healthy hosts per zone.
-      Predefined configurations do not provide this.
+    q: "An EC2 CodeDeploy rollout must preserve a minimum number of healthy hosts while replacing instances. Which deployment setting controls that requirement?"
+    a: "Set the minimum healthy hosts in a custom deployment configuration, using a count or percentage."
     facts:
+      - configuration
       - minimum
-      - zonal
   - id: codedeploy-067
     q: "What does a deployment configuration control during an EC2 blue/green CodeDeploy deployment?"
     a: "It controls installation on replacement instances and the rate at which replacements are registered for traffic."
     facts:
       - bluegreen-rate
+revised:
+  - date: 2026-12-16
+    note: "The deployment cards now test rollout pace and minimum healthy host capacity."
+    cards: [codedeploy-024, codedeploy-047]
 ---
 A deployment configuration defines how quickly CodeDeploy updates instances and when it calls the release successful. Minimum healthy hosts means the number or percentage of instances that must stay available during deployment.
 

@@ -189,20 +189,17 @@ cards:
     a: "Yes. An event source mapping can poll Amazon MQ, as it does SQS, Kinesis, DynamoDB Streams, MSK and DocumentDB change streams."
     facts: [esm-sources]
 ---
-An event source mapping is a Lambda resource that reads a queue or stream and invokes a function with batches of records. Its retries belong to that source path. At-least-once processing means the same record can be processed again.
+An event source mapping is a Lambda resource that reads a queue or stream and invokes a function with batches of records. Its retries belong to that source path.
 
 ### How it works
 
 1. Give the execution role permission to read the source. `AWSLambdaSQSQueueExecutionRole` and `AWSLambdaKinesisExecutionRole` provide source permissions; an encrypted SQS queue can also require `kms:Decrypt`.
-2. For SQS, keep the queue and function in the same Region, including when their accounts differ. Lambda reads messages for a batch; visibility timeout hides received messages while they are being processed.
-3. A failed SQS batch normally makes every message visible again after that timeout. The source queue redrive policy moves repeatedly received messages to its DLQ.
+2. For SQS, configure retries with the source queue's visibility timeout and redrive policy. A failed batch normally makes every message visible again after the timeout, and the queue policy can move repeatedly received messages to its DLQ.
 4. For Kinesis, a shard is a portion of the stream. By default Lambda processes one batch per shard at a time; an error blocks progress in that shard.
 5. Bound stream failures with `MaximumRecordAgeInSeconds` and `MaximumRetryAttempts`. Use `BisectBatchOnFunctionError` to split failed batches and isolate bad records. A mapping on-failure destination retains discarded-batch information; S3 also retains the full invocation record.
 6. A batch can be smaller than its configured maximum when messages and their metadata reach the 6 MB synchronous payload limit.
 
 ### Exam cues
-
-- If the question says compare streaming costs, think request count, execution duration and data volume, because Lambda and Firehose meter different usage.
 
 - If the question says reduce Lambda Kinesis consumer latency, think enhanced fan-out, because a dedicated connection pushes records from each shard.
 - If the question says an SQS batch contains fewer records than configured, think the 6 MB payload limit, because message metadata also uses space.
@@ -212,8 +209,6 @@ An event source mapping is a Lambda resource that reads a queue or stream and in
 ### Remember
 
 - A Lambda Kinesis standard iterator polls each shard at a base rate of once per second.
-- The function timeout must be no greater than the SQS queue visibility timeout.
-- SQS mapping maximum batch size: 10,000 for standard, 10 for FIFO (10,000 in provisioned mode). More than 10 records requires at least a 1-second batching window.
 - Put the DLQ on the SQS source queue. Put stream failure settings and destinations on the event source mapping.
 - Event source mappings: SQS, Kinesis, DynamoDB Streams, Amazon MQ, MSK, DocumentDB change streams.
 

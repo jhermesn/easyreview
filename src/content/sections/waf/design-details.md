@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER waf/design-details"
+title: "WAF resource scope and visibility"
 level: associate
 order: 50
 facts:
@@ -95,18 +95,32 @@ revised:
     note: WAF can also protect Elastic Load Balancing for Envoy proxies.
     cards: [waf-001]
 ---
-PLACEHOLDER first paragraph.
+AWS WAF web ACLs protect supported application resources. The resource type determines whether to use the CloudFront scope or a Regional scope, while logs and metrics show request activity.
 
 ### How it works
 
-PLACEHOLDER
+1. For a CloudFront distribution, create the web ACL and its WAF resources in `us-east-1`.
+2. For a Regional resource, create the web ACL and its WAF resources in the same Region as that resource. Supported types include ALB, Elastic Load Balancing for Envoy proxy, API Gateway REST API, AppSync GraphQL API, Cognito user pool, App Runner service, Bedrock AgentCore Gateway and Verified Access instance.
+3. Amplify apps need a web ACL in the Global CloudFront Region, not an existing Regional ACL. Network Load Balancers and EC2 instances are not listed as directly supported protected resource types.
+4. Send WAF request logs to CloudWatch Logs, an S3 bucket or a Data Firehose delivery stream. WAF also sends web ACL and rule request metrics to CloudWatch under `AWS/WAFV2`, not CloudTrail.
+5. To block requests that bypass CloudFront and reach an ALB, CloudFront can add a secret origin header that an ALB WAF rule checks. A Secrets Manager rotation workflow can update both the CloudFront custom origin header and the ALB WAF rule configuration.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a web ACL protects a CloudFront distribution, think `us-east-1`, because CloudFront web ACLs and their WAF resources are created there.
+- If the question says a Regional resource needs a web ACL, think the resource's Region, because the ACL and WAF resources must be in that same Region.
+- If the question says an Amplify app should use an existing Regional ACL, think the Global CloudFront Region, because Amplify requires that scope.
+- If the question says WAF request logs must prove every request was recorded, think best-effort delivery, because throttling may cause records to be dropped.
+- If the question says where to send request logs, think CloudWatch Logs, S3 or Data Firehose; if it says where WAF publishes request metrics, think CloudWatch under `AWS/WAFV2`, not CloudTrail.
+- If the question says direct requests must not bypass CloudFront to reach an ALB, think a secret origin header checked by the ALB WAF rule, because rotation can update both the header and rule configuration.
 
 ### Remember
 
-PLACEHOLDER
+- CloudFront web ACLs and WAF resources: `us-east-1`.
+- Regional web ACLs and WAF resources: the protected resource's Region.
+- Amplify: Global CloudFront Region.
+- Log destinations: CloudWatch Logs, S3 or Data Firehose. Delivery is best effort.
+- WAF request metrics: CloudWatch (`AWS/WAFV2`), not CloudTrail.
+- Rotate the CloudFront custom origin header and ALB WAF rule configuration together.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** WAF request logs are best effort, so they may not contain every request.
