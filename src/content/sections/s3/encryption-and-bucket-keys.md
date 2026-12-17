@@ -254,14 +254,13 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 3. Set bucket default encryption for uploads without explicit encryption settings. Enforce strict requirements with a bucket-policy deny, because request settings can override the default.
 4. Enable Bucket Keys for SSE-KMS request savings. Existing eligible SSE-KMS objects can use `UpdateObjectEncryption` to enable Bucket Keys without a data copy. Fewer KMS calls also mean fewer KMS CloudTrail events.
 5. If SSE-C is required, check the bucket's SSE-C block and explicitly enable it when necessary. Since April 2026, new general purpose buckets block SSE-C by default outside Middle East (Bahrain) and Middle East (UAE); existing buckets in accounts without SSE-C objects were also blocked. Provide the key over HTTPS and retain it yourself.
-6. Use HTTPS for transport encryption with TLS. Server-side encryption protects the stored object data. With SSE-KMS, S3 stores an encrypted data key in the object metadata and removes the plaintext data key from memory after use. Bucket Keys still produce unique object data keys and support same-Region and cross-Region replication.
+6. Use HTTPS for transport encryption with TLS. Server-side encryption protects the stored object data.
 7. For Batch Operations encryption work, authorize the job role for its object operation, manifest, optional completion report, and required KMS keys.
 
 | Option | Key control |
 |---|---|
 | SSE-S3 | S3 manages keys |
 | SSE-KMS | KMS manages keys with key policies and auditing |
-| DSSE-KMS | A KMS-generated data key for the first layer, then a separate S3-managed key |
 | SSE-C | Caller supplies and retains the key |
 
 ### Exam cues

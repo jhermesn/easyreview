@@ -112,37 +112,27 @@ Infrastructure as code describes resources in files so deployments can be repeat
 ### How it works
 
 1. Choose the authoring format. CDK uses programming languages and reusable constructs; SAM uses shorthand for serverless resources; CloudFormation accepts direct templates.
-2. Package reusable definitions as modules or child templates called nested stacks. Offer approved products through Service Catalog portfolios, which group products and control user access.
+2. Group child stacks under a parent with nested stacks.
 3. Create a change set, a preview of proposed stack changes. Review it, then execute it to apply the update.
-4. Use StackSets when the same template must create stacks across accounts and Regions. Use State Manager afterward to maintain settings inside managed servers.
+4. Use StackSets when the same template must create stacks across accounts and Regions.
 
 | Need | Tool or feature |
 |---|---|
 | Programming-language infrastructure and reusable components | CDK constructs |
 | Serverless templates and local testing | SAM and SAM CLI, which also supports CDK apps |
-| Reusable resource configurations within templates | CloudFormation modules |
-| Approved versions, access, and launch constraints for users | Service Catalog |
 | Related child templates managed through a parent | Nested stacks |
-| Share outputs within one account and Region | Export and Fn::ImportValue |
-| Read outputs across accounts or Regions | Fn::GetStackOutput, a reference resolved during create or update |
 | Wait for configuration success during creation | CreationPolicy on supported resources |
 | Control Auto Scaling rolling replacement | UpdatePolicy |
-| Custom provisioning logic | Custom resource |
-| Transform template content | Macro |
-| Inspect and reject configurations before provisioning | Hook configured to fail |
 | Protect resources during stack updates | Stack policy |
 
 ### Exam cues
 
 - If the question says deploy one baseline to many accounts and Regions, think StackSets, because it creates stacks from the same template across targets.
-- If the question says users may launch only approved product versions, think Service Catalog, because portfolios, permissions, and constraints govern self-service provisioning.
 - If the question says patch a Linux machine image, think AWS-UpdateLinuxAmi, because this Automation runbook updates an AMI, an image used to launch instances.
 
 ### Remember
 
 - Change sets apply changes only when executed.
-- Imported exports prevent changing the exported value or deleting its stack until imports are removed.
-- Fn::GetStackOutput does not automatically update a consumer when the source output changes.
 - Drift means actual resource settings differ from template expectations. Detection covers supported properties explicitly set in templates or parameters.
 
-> **Trap:** A stack policy protects resources during stack updates. A Hook configured to fail can reject provisioning. Select the control for the operation being tested.
+> **Trap:** A stack policy protects selected resources during stack updates. Use a change set to preview proposed changes, then execute it to apply them.

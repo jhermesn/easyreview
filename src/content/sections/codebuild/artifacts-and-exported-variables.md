@@ -168,19 +168,17 @@ CodeBuild artifacts are output files selected for later use. Exported variables 
 ### How it works
 
 1. Select output files with `artifacts.files`. Use `base-directory` to select their parent directory and `discard-paths` to flatten directory paths if required.
-2. Declare the CodeBuild action outputs in CodePipeline. CodePipeline stores artifacts in its S3 artifact bucket. Later actions take those outputs as inputs. With multiple inputs, set `PrimarySource` to the artifact containing the buildspec; each input is extracted separately.
-3. For multiple outputs, define every output under `secondary-artifacts` and match each identifier to its CodePipeline output name. Include the top-level `artifacts.files` sequence even when only secondary artifacts are defined.
-4. List values under `env.exported-variables`. Give the action a namespace, a name grouping its output variables, and read them later with `#{namespace.variable}`.
-5. Authorize artifact encryption. CodeBuild needs KMS key access; a customer managed key requires an appropriate key policy.
-6. For standalone S3 output, choose `ZIP` packaging or an uncompressed folder and optionally include `BUILD_ID` in the path. Enable `overrideArtifactName` to use the buildspec name. CodePipeline manages its own output location and packaging.
+2. Declare the CodeBuild action outputs in CodePipeline. CodePipeline stores artifacts in its S3 artifact bucket, and later actions take those outputs as inputs.
+3. List values under `env.exported-variables`. Give the action a namespace, a name grouping its output variables, and read them later with `#{namespace.variable}`.
+4. Authorize artifact encryption. CodeBuild needs KMS key access; a customer managed key requires an appropriate key policy.
+5. For standalone S3 output, choose `ZIP` packaging or an uncompressed folder. CodePipeline manages its own output location and packaging.
+6. For a cross-account pipeline, configure the trusted role and grant access to the artifact bucket and customer managed KMS key.
 
 ### Exam cues
 
-- If the question says one build must produce separate packages for later actions, think secondary artifacts, because output identifiers map each bundle to a pipeline output.
 - If the question says a later action needs a build version, think an exported variable and namespace, because CodePipeline can resolve the value during execution.
 - If the question says an S3 upload fails on encryption, think KMS key access, because writing an object and using its encryption key require separate authorization.
 - If an explicit proxy blocks artifact upload, set `proxy.upload-artifacts` to `yes`, because the default is `no`.
-- If a CodePipeline batch build needs one output, enable `BatchEnabled` and `CombineArtifacts`.
 - If a CodeDeploy action in another account needs a pipeline artifact, configure role trust and bucket and customer managed KMS key access. Artifacts cannot pass directly between two non-pipeline accounts.
 - If upload reports an invalid ARN, check that the S3 output bucket and CodeBuild project are in the same Region.
 - If the question says verify a CodeBuild artifact with the hash CodeBuild reports, think ZIP packaging, because the hashes exist only for ZIP artifacts.
@@ -191,7 +189,6 @@ CodeBuild artifacts are output files selected for later use. Exported variables 
 - Export values can change from `install` through the end of `post_build`.
 - Project-configured Parameter Store and Secrets Manager secrets cannot be exported. Variables starting `AWS_` cannot be exported.
 - Default artifact encryption key: the account's AWS managed key for S3.
-- Standalone S3 artifacts default to an uncompressed folder and no build ID in the path.
-- CodeBuild attempts artifact upload even when the build phase fails.
+- Standalone S3 artifacts default to an uncompressed folder.
 
-> **Trap:** Defining several pipeline output names is insufficient. Each must match an identifier in the buildspec's secondary artifacts.
+> **Trap:** S3 write access alone does not authorize use of a customer managed KMS key.

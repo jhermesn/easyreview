@@ -203,7 +203,6 @@ S3 separates public-access safeguards from object ownership. Block Public Access
 
 ### Remember
 
-- ACL permissions are `READ`, `WRITE`, `READ_ACP`, `WRITE_ACP`, and `FULL_CONTROL`. Bucket `READ` lists objects; object `READ` retrieves data and metadata. Bucket `WRITE` permits object creation.
 - `BlockPublicAcls` rejects new public ACLs; `IgnorePublicAcls` ignores their grants.
 - `BlockPublicPolicy` rejects new public policies; `RestrictPublicBuckets` restricts access when a policy is public.
 - Bucket owner enforced accepts no ACL or `bucket-owner-full-control`; other upload ACLs fail with `AccessControlListNotSupported`.

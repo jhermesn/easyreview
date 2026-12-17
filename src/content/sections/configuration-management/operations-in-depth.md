@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER configuration-management/operations-in-depth"
+title: Infrastructure operations and controls
 level: professional
 order: 40
 facts:
@@ -66,18 +66,27 @@ cards:
       - macro
       - custom
 ---
-PLACEHOLDER first paragraph.
+CloudFormation manages resources defined in a template as a stack. For deeper operational needs, AWS provides separate tools for maintaining node configuration, reusing infrastructure definitions, governing self-service products, and controlling stack operations.
 
 ### How it works
 
-PLACEHOLDER
+1. Define resources in a CloudFormation template and manage them together as a stack.
+2. Use Systems Manager State Manager associations to maintain desired configurations on targeted managed nodes.
+3. Reuse infrastructure definitions with CDK constructs or CloudFormation modules. Service Catalog portfolios organize products and give end users access to approved product versions; constraints control deployment choices and launch permissions.
+4. Share stack outputs with `Fn::ImportValue` only within the same account and Region. For cross-account or cross-Region references, use `Fn::GetStackOutput`, which resolves the reference during stack creation or update.
+5. Apply the right CloudFormation extension: Hooks inspect configurations before provisioning, macros transform template content, and custom resources run provisioning logic during stack create, applicable update, and delete operations.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question asks to provision EC2 infrastructure and keep operating-system settings consistent, think CloudFormation followed by State Manager associations, because they handle stack provisioning and desired node configuration.
+- If developers need reusable infrastructure while operators need approved self-service products, think CDK constructs or CloudFormation modules for reuse and Service Catalog products and portfolios for governance.
+- If a consumer needs an output from a stack in another Region, think `Fn::GetStackOutput`, because `Fn::ImportValue` is limited to the same account and Region.
+- If the requirement is to reject a configuration before provisioning, think of a CloudFormation Hook configured to fail. A macro transforms the template, while a custom resource runs provisioning logic.
 
 ### Remember
 
-PLACEHOLDER
+- `Fn::ImportValue` stays within one account and Region.
+- `Fn::GetStackOutput` resolves at create or update time; consumers do not update automatically when the producer changes.
+- A Hook inspects before provisioning, a macro transforms template content, and a custom resource runs provisioning logic during stack operations.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** `Fn::GetStackOutput` can reference an output across accounts or Regions, but it does not automatically update the consumer later. `Fn::ImportValue` cannot cross either boundary.

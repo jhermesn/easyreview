@@ -191,9 +191,7 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 
 1. Identify the workload's bottleneck: CPU, memory, local disk, or specialized math such as graphics.
 2. Pick the matching category, then an instance family suited to the workload.
-3. Compare sizes within the family for the required virtual CPUs (vCPUs) and memory. Processor choices include Intel and AMD using x86_64, and AWS Graviton using Arm (arm64).
-4. For consistently high CPU demand, choose fixed-performance instances. Burstable instances use CPU credits to run above their baseline.
-5. Check local storage performance for the selected family and size. Local disk IOPS (I/O operations per second) vary across configurations.
+3. Check local storage performance for the selected family and size. Local disk IOPS (I/O operations per second) vary across configurations.
 
 | Category | Strength | Example workloads |
 |---|---|---|
@@ -206,7 +204,6 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 
 ### Exam cues
 
-- If the question says sustained high CPU utilization on EC2, think fixed-performance instances, because AWS recommends them for consistent CPU demand.
 - If the question says an S3-backed EC2 AMI, think instance store root on supported Linux instance types, because that image uses a local root volume.
 - If the question says select an EC2 instance for network throughput, think instance type and size, because bandwidth varies across them.
 - If the question says an EC2 instance must forward traffic for another host, think disable source and destination checks, because they are enabled by default.
@@ -224,7 +221,5 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 ### Remember
 
 - Six categories: general purpose, compute, memory, storage, accelerated computing, HPC.
-- Within a family, larger sizes provide more vCPUs and memory.
-- Intel and AMD use x86_64; AWS Graviton uses arm64.
 
 > **Trap:** Storage optimized instances suit workloads that need high, sequential access to large data sets on local storage.

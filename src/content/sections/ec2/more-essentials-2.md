@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ec2/more-essentials-2"
+title: "Discounts and Dedicated Hardware"
 level: foundational
 order: 190
 facts:
@@ -78,18 +78,31 @@ revised:
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [ec2-127]
 ---
-PLACEHOLDER first paragraph.
+Amazon EC2 purchasing choices can lower compute prices, support dedicated hardware and software licensing needs, or reserve capacity. Match the option to the workload's flexibility and hardware requirements.
 
 ### How it works
 
-PLACEHOLDER
+1. Savings Plans trade a commitment to a consistent amount of compute usage per hour, for one or three years, for lower prices. Compute Savings Plans cover different instance families, sizes, operating systems, tenancy and Regions, and also apply to AWS Fargate and AWS Lambda.
+2. EC2 Instance Savings Plans apply to one instance family in one Region, while allowing changes in size, operating system and tenancy. AWS also offers Database and SageMaker AI Savings Plans.
+3. Spot Instances can cost less than On-Demand. Their prices adjust gradually with long-term trends in spare capacity supply and demand.
+4. A Dedicated Host is a physical server for your instances and supports software licenses tied to sockets, cores or virtual machines. Dedicated Instances use single-tenant hardware, but do not provide the host-level visibility, placement control or per-core licensing of a Dedicated Host.
+5. EC2 can run Microsoft SQL Server with a license included by AWS through a license-included Windows AMI, or with a license you bring. A Capacity Reservation request can fail if enough capacity is unavailable.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a steady workload may change instance families, think Compute Savings Plans, because they cover different families and Regions.
+- If the question asks which Savings Plan type has the largest EC2 discount, think EC2 Instance Savings Plans, because they offer up to 72% for one family in one Region, compared with up to 66% for Compute Savings Plans across families and Regions.
+- If the question asks which Savings Plan types AWS offers, think Compute, EC2 Instance, Database and SageMaker AI.
+- If a question asks for an EC2 option with up to a 90% discount, think Spot Instances, because AWS lists that discount compared with On-Demand prices.
+- If a workload needs per-core software licenses on a physical server, think Dedicated Host, because it supports per-socket, per-core and per-VM licenses.
+- If a SQL Server workload needs its license included, think a license-included Windows AMI, because AWS includes the SQL Server license.
+- If an immediate Capacity Reservation request is assumed to always succeed, think it can fail, because sufficient capacity might be unavailable.
 
 ### Remember
 
-PLACEHOLDER
+- Savings Plans commit to usage per hour for 1 or 3 years.
+- EC2 Instance Savings Plans: up to 72%; Compute Savings Plans: up to 66%.
+- Spot Instances: up to 90% off On-Demand prices.
+- AWS offers four Savings Plans types.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A Dedicated Instance is not a Dedicated Host. Single-tenant hardware does not provide the host visibility, placement control or per-core licensing of a Dedicated Host.

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER vpc/design-details-3"
+title: Flow log boundaries and mirroring
 level: associate
 order: 170
 facts:
@@ -51,18 +51,30 @@ revised:
     note: "Added delivery-role requirements and clarified custom DNS, router-address, and mirrored-traffic logging."
     cards: [vpc-065]
 ---
-PLACEHOLDER first paragraph.
+VPC Flow Logs have limits on which traffic they record and when records appear. Traffic Mirroring copies packets when inspection needs packet contents, while GuardDuty uses a separate flow-data stream.
 
 ### How it works
 
-PLACEHOLDER
+1. A flow's aggregation interval is the capture window used to combine it into a record. It is not a publication schedule.
+2. The maximum aggregation interval defaults to ten minutes and can be set to one minute. On Nitro instance interfaces, it is one minute or less.
+3. Processing and delivery take additional time after capture, so the aggregation interval does not predict when a record arrives.
+4. Flow Logs exclude traffic to the Amazon DNS server, instance metadata at `169.254.169.254`, Amazon Time Sync at `169.254.169.123`, DHCP, Windows license activation, and the reserved default VPC router address. Traffic to a custom DNS server is logged.
+5. Traffic Mirroring copies packets from an elastic network interface to another network interface, a Network Load Balancer, or a Gateway Load Balancer endpoint. Flow Logs contain metadata, not packet contents.
+6. In a cross-VPC Gateway Load Balancer design, the mirror source and endpoint can be in a consumer VPC, while the Gateway Load Balancer and monitoring appliances are in a provider VPC.
+7. GuardDuty analyzes its own independent stream of EC2 flow data. It does not expose customer-retained flow logs, so configure VPC Flow Logs separately when retention is needed.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a one-minute capture interval but records arrive later, think processing and delivery add time, because the interval is not a publication schedule.
+- If the question says inspect packet contents, think Traffic Mirroring, because Flow Logs contain metadata only.
+- If the question says a GuardDuty account needs retained flow logs, think configure VPC Flow Logs separately, because GuardDuty's stream is independent and not exposed for retention.
+- If traffic to an Amazon-provided DNS server or instance metadata is missing, think Flow Logs exclude it, because those destinations are not recorded.
+- If a mirror target is behind a Gateway Load Balancer in another VPC, think endpoint in the consumer VPC, because the Gateway Load Balancer and appliances can be in the provider VPC.
 
 ### Remember
 
-PLACEHOLDER
+- Ten minutes is the default maximum aggregation interval; one minute can be selected.
+- Nitro instance interfaces aggregate in one minute or less.
+- The aggregation interval is a capture window, not a delivery guarantee.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A one-minute aggregation interval does not mean records arrive every minute. Processing and delivery take additional time.

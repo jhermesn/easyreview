@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ec2/design-details-5"
+title: Instance sizing and CPU performance
 level: associate
 order: 200
 facts:
@@ -26,18 +26,24 @@ cards:
     a: "Fixed-performance instances. AWS recommends them for consistently high CPU demand; burstable instances rely on CPU credits above baseline."
     facts: [fixed-cpu-performance]
 ---
-PLACEHOLDER first paragraph.
+EC2 instance choices include processor architecture, size within a family, and CPU performance behavior. Match the size and performance model to the workload's needs.
 
 ### How it works
 
-PLACEHOLDER
+1. Choose a processor architecture: Intel or AMD with x86_64, or AWS Graviton with Arm (arm64).
+2. Compare sizes within the same instance family. Larger sizes provide more vCPUs and memory.
+3. For applications that need consistently high CPU utilization, choose fixed-performance instances. Burstable instances use CPU credits to exceed their baseline.
 
 ### Exam cues
 
-PLACEHOLDER
+- If an application needs more vCPUs and memory while staying in the same EC2 family, think about a larger size, because larger family sizes provide more of both.
+- If the question asks which processor architectures are available across EC2 families, think x86_64 with Intel or AMD, or arm64 with AWS Graviton, because EC2 families offer those processor options.
+- If an application keeps CPU utilization high throughout the day, think fixed-performance instances, because AWS recommends them for consistently high CPU utilization.
 
 ### Remember
 
-PLACEHOLDER
+- Larger sizes within a family provide more vCPUs and memory.
+- Intel and AMD use x86_64; AWS Graviton uses arm64.
+- Burstable instances use CPU credits to exceed their baseline.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Burstable instances can exceed their baseline with CPU credits, but AWS recommends fixed-performance instances for applications that need consistently high CPU utilization.

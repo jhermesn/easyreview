@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER codebuild/operations-in-depth-2"
+title: Pipeline artifact handling
 level: professional
 order: 120
 facts:
@@ -63,18 +63,33 @@ cards:
     trap: true
     facts: [upload-after-failure]
 ---
-PLACEHOLDER first paragraph.
+CodeBuild artifacts carry build files into later CodePipeline actions or to S3. The settings differ between pipeline-managed outputs and standalone S3 output, so match the artifact configuration to how the build is used.
 
 ### How it works
 
-PLACEHOLDER
+1. For a CodePipeline action with multiple source artifacts, set `PrimarySource` to the input containing the buildspec. CodeBuild reads the buildspec from that input and extracts each input into a separate directory.
+2. For multiple CodePipeline outputs, define each one as a secondary artifact and match its identifier to the action output name. The top-level `artifacts.files` sequence is still required.
+3. For a CodePipeline batch build that should produce one combined artifact, enable `BatchEnabled` and `CombineArtifacts`.
+4. For standalone S3 output, CodeBuild defaults to an uncompressed folder. Choose ZIP packaging when needed, and set the namespace type to `BUILD_ID` to include the build ID in the output path. By default, the namespace type is `NONE`.
+5. Enable `overrideArtifactName` when the buildspec must override the configured artifact name. CodePipeline manages its own output location and packaging.
+6. If the `BUILD` phase fails, CodeBuild still attempts `UPLOAD_ARTIFACTS`.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a CodePipeline CodeBuild action has multiple inputs, think `PrimarySource`, because that input supplies the buildspec and each input gets a separate directory.
+- If an action needs several output artifacts, think secondary artifacts with identifiers matching the action output names, because each output name must map to a buildspec artifact.
+- If a CodePipeline batch build needs one combined artifact, think `BatchEnabled` and `CombineArtifacts`, because combining outputs requires batch builds to be enabled.
+- If a standalone S3 artifact needs a build-specific path, think namespace type `BUILD_ID`, because the default `NONE` does not add the build ID.
+- If a standalone S3 artifact must be a ZIP, set ZIP packaging, because the default is an uncompressed folder.
+- If the buildspec must set the artifact name, enable `overrideArtifactName`, because it lets the buildspec name override the configured name.
 
 ### Remember
 
-PLACEHOLDER
+- Top-level `artifacts.files` is required even when only secondary artifacts are defined.
+- CodePipeline manages its own output location and packaging.
+- Standalone S3 defaults: uncompressed folder and namespace type `NONE`.
+- `BUILD_ID` includes the build ID in the output path.
+- `CombineArtifacts` requires `BatchEnabled`.
+- CodeBuild attempts `UPLOAD_ARTIFACTS` even if `BUILD` fails.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Do not omit the top-level `artifacts.files` sequence just because the buildspec defines only secondary artifacts.

@@ -106,7 +106,6 @@ A database coupled to Elastic Beanstalk shares lifecycle management with its env
 2. To keep it running, apply `DBDeletionPolicy: Retain` in `aws:rds:dbinstance` and wait for that update to finish.
 3. In a separate update, set `HasCoupledDatabase: false` to decouple. Any other database changes submitted with decoupling are ignored, including a pending deletion policy.
 4. Configure the application's connection string, the parameters it uses to locate and connect to the database, and the database security group to allow the replacement environment. External databases can be shared by multiple environments.
-5. Before retiring the old environment, preserve replacement access and remove security group references to the old environment that would prevent its termination.
 
 | Deletion policy | Saved data | Running database after removal |
 |---|---|---|

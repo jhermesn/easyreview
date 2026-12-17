@@ -117,16 +117,9 @@ Parameters, mappings, and conditions let one CloudFormation template serve diffe
 1. Give every parameter a `Type`. Supply a `Default` or require an input at stack creation. Use `AllowedValues`, `AllowedPattern`, string length bounds, or numeric value bounds to reject unsuitable inputs. `ConstraintDescription` explains a constraint failure.
 2. Use built-in pseudo parameters such as `AWS::Region`, `AWS::AccountId`, and `AWS::StackName` for deployment context. Read literal mapping values with `Fn::FindInMap`.
 3. Attach a `Condition` to resources that should exist only in some environments. Use `Fn::If` for property values and return `AWS::NoValue` to omit a property.
-4. Resolve environment details with the functions and parameter types below.
+4. To resolve an AMI from Parameter Store, use the SSM parameter type below. A stack operation resolves the key's latest value.
 
 To create a Parameter Store parameter, declare an `AWS::SSM::Parameter` resource. To read an existing AMI parameter, use the SSM parameter type below. An `ssm` dynamic reference can also retrieve an existing plaintext `String` or `StringList` value.
-
-| Need | Template feature | Behavior |
-|---|---|---|
-| Current AMI from Parameter Store | `AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>` | Takes a key, including an AWS public parameter key, and resolves its latest value |
-| Available zone names | `Fn::GetAZs` | Empty Region argument uses the stack Region; default-subnet filtering applies |
-| One element from a list | `Fn::Select` | Uses a zero-based index; invalid indexes or selected null values fail |
-| Smaller subnet address ranges | `Fn::Cidr` | Returns smaller CIDR blocks, which describe network address ranges |
 
 The public path `/aws/service/ami-windows-latest` contains Windows AMI IDs. A stack update resolves the current value of an SSM parameter type.
 
@@ -139,8 +132,7 @@ The public path `/aws/service/ami-windows-latest` contains Windows AMI IDs. A st
 
 ### Remember
 
+- An SSM parameter type resolves the key's latest value for a stack operation.
 - `UsePreviousValue` preserves the SSM key, not the old resolved value.
-- `Fn::Cidr` accepts a count from 1 to 256.
-- `Fn::GetAZs` can filter out zones without default subnets; its result order can change.
 
-> **Trap:** Selecting a fixed list index does not guarantee that the Availability Zone exists in every account. Check the available list before selecting an element.
+> **Trap:** `UsePreviousValue` preserves the SSM parameter key, not its previously resolved value. A later stack operation can resolve a newer value for that key.

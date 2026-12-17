@@ -240,13 +240,11 @@ S3 Replication creates copies in other buckets without making the application up
 4. For server-side encryption using KMS keys (SSE-KMS), or its dual-layer form (DSSE-KMS), explicitly enable encrypted-object replication and specify a destination-Region KMS key. Grant source decrypt and destination encrypt access.
 5. S3 copies new matching versions. Configure destination lifecycle and other bucket settings separately.
 6. To backfill existing objects or retry failures, run S3 Batch Replication with a manifest and an existing replication configuration.
-7. The caller setting replication needs `s3:PutReplicationConfiguration` and `iam:PassRole`.
 
 ### Exam cues
 
 - If the question says new S3 writes need copies in another Region, think CRR, because it copies matching versions asynchronously across Regions.
 - If the question says S3 replicas must survive version-specific deletes in the source, think replication, because these deletes are not propagated.
-- If the question says a replication chain misses copies from its first bucket, think direct source-to-destination rules, because live replication skips replicas from another rule.
 - If the question says a replication time target and CloudWatch visibility are required, think S3 Replication Time Control, because it enables replication metrics and replicates within 15 minutes for 99.9 percent of uploaded objects.
 - If the question says an SSE-KMS replica must be readable in another account, think a destination-owned customer managed KMS key and key policy access for the replication role.
 - If the question says copy every new object to buckets in several Regions, think S3 Replication to multiple destinations, because one source bucket can replicate to many.
@@ -258,9 +256,6 @@ S3 Replication creates copies in other buckets without making the application up
 - Both buckets need versioning. Existing objects need Batch Replication.
 - V2 delete-marker replication is off by default and cannot be enabled for tag-filtered rules. V1 rules replicate markers from user deletes.
 - Lifecycle actions, bucket settings, and archived source objects are excluded.
-- An Object Lock source requires Object Lock on the destination and permissions to read retention and legal holds.
 - SSE-S3 and SSE-C do not need the SSE-KMS opt-in.
-- Replicas of SSE-S3, SSE-KMS, or DSSE-KMS objects keep the source encryption type rather than using the destination bucket default.
-- Cross-account destinations cannot use Requester Pays.
 
 > **Trap:** A destination bucket does not automatically inherit the source lifecycle configuration. A version-specific source delete also does not remove the replica.

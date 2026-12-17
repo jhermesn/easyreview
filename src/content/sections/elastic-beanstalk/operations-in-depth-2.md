@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER elastic-beanstalk/operations-in-depth-2"
+title: Database and worker operations
 level: professional
 order: 110
 facts:
@@ -48,18 +48,27 @@ cards:
     facts:
       - worker-post
 ---
-PLACEHOLDER first paragraph.
+Elastic Beanstalk can decouple a database for use outside its environment, and worker environments process SQS jobs through a local HTTP endpoint. Both workflows depend on applying changes in the right sequence and honoring the service's lifecycle and acknowledgment rules.
 
 ### How it works
 
-PLACEHOLDER
+1. Apply a database deletion policy in an update before requesting decoupling. Changes submitted with the decouple operation, including a new deletion policy, are ignored.
+2. Configure an external database's security group and connection string for every environment that needs access. An external database can serve multiple environments.
+3. Before retiring an environment, preserve database access from its replacement. Remove references to the retiring environment's security group, since an external reference can prevent that environment from terminating.
+4. The worker daemon reads SQS messages and POSTs their bodies to the local application. The default path is `/`, and the destination port is fixed at 80.
+5. Return HTTP `200 OK` only after successful processing to have the daemon delete the message. A non-200 response retries after `ErrorVisibilityTimeout`; no response retries after `InactivityTimeout`.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a deletion policy and database decoupling are requested together, think apply the policy first in a separate update, because changes submitted with decoupling are ignored.
+- If the question says a replacement environment cannot access a retained database or the old environment will not terminate, think security-group references and connection-string configuration, because the external database needs access from active environments and a reference to the old environment's group can block termination.
+- If the question says a worker returns a status other than 200 or listens on another port, think retry or fixed port 80, because only HTTP 200 acknowledges the message and the daemon's port cannot be changed.
 
 ### Remember
 
-PLACEHOLDER
+- Configure external database access with the appropriate security group and connection string.
+- Worker daemon path defaults to `/`; port 80 is fixed.
+- Only HTTP `200 OK` deletes a processed message.
+- Non-200 response: retry after `ErrorVisibilityTimeout`. No response: retry after `InactivityTimeout`.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Do not combine a new deletion policy with the decouple operation and expect it to take effect. A worker response such as HTTP 202 does not acknowledge processing.

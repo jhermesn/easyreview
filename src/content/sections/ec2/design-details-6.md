@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ec2/design-details-6"
+title: "EC2 access and instance settings"
 level: associate
 order: 210
 facts:
@@ -54,18 +54,33 @@ cards:
     a: "Remove the unwanted public key from authorized_keys before creating the AMI. The image can carry that key into new instances."
     facts: [ami-inherited-ssh-key]
 ---
-PLACEHOLDER first paragraph.
+EC2 access paths and instance settings affect how administrators connect, how metadata options are chosen, and which SSH keys an image can carry.
 
 ### How it works
 
-PLACEHOLDER
+1. When the EC2 console creates a key pair, save the downloaded private key at creation. That is the only chance to save that file.
+2. Metadata settings follow this precedence: launch settings, account defaults, then AMI settings. An account default or AMI can require IMDSv2.
+3. Before requiring IMDSv2, use CloudWatch's `MetadataNoToken` metric to count calls made with IMDSv1 and find remaining usage.
+4. EC2 Instance Connect Endpoint uses its network interface address as the connection source by default. With client IP preservation, the instance security group must allow the client's IP. Preservation requires an IPv4 endpoint and instances in the same VPC.
+5. The EC2 Serial Console reaches an instance's serial port for boot or network troubleshooting without working instance networking. Access starts disabled; enable it for the account and grant users access through IAM policies.
+6. A Linux AMI can retain SSH public keys, allowing holders of their private keys to access instances launched from that image. Remove unwanted `authorized_keys` entries before creating the image.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says the EC2 console created a key pair, think save the private key at creation, because there is no later opportunity to download it.
+- If the question says launch metadata settings conflict with account or AMI settings, think launch settings take precedence, because they are first in the precedence order.
+- If the question says a team needs to find remaining IMDSv1 use before requiring IMDSv2, think `MetadataNoToken`, because it counts calls made without a token.
+- If the question says client IP preservation is enabled on an EC2 Instance Connect Endpoint, think allow the client's IP in the instance security group, because that becomes the connection source.
+- If the question says instance networking is broken during boot or network troubleshooting, think EC2 Serial Console, because it reaches the serial port without instance networking.
+- If the question says an SSH key should not grant access to new instances from a Linux AMI, think remove its public key from `authorized_keys` before creating the image, because the AMI can retain those keys.
 
 ### Remember
 
-PLACEHOLDER
+- Save a console-created private key when it is downloaded at creation.
+- Metadata precedence: launch settings, account defaults, then AMI settings.
+- `MetadataNoToken` counts IMDSv1 calls.
+- Client IP preservation requires an IPv4 EC2 Instance Connect Endpoint and instances in the same VPC.
+- Serial Console access starts disabled and needs account enablement plus IAM policies.
+- Remove unwanted SSH public keys from `authorized_keys` before creating a Linux AMI.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Client IP preservation is not the default for an EC2 Instance Connect Endpoint. By default, the connection source is the endpoint's network interface address.

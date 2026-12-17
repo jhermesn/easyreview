@@ -113,20 +113,20 @@ Amazon EC2 charges the same instance in different ways depending on how much you
 
 ### How it works
 
-| Option | You commit to | Best for |
+| Option | Main distinction |
 |---|---|---|
-| On-Demand | Nothing; pay per second | Short, unpredictable or new workloads |
-| Savings Plans | USD per hour of usage for 1 or 3 years | Steady usage that may change shape; up to 72% off |
-| Reserved Instances | An instance configuration for 1 or 3 years | Steady usage of one configuration; up to 72% off |
-| Spot Instances | Nothing, but instances can be interrupted | Fault-tolerant, flexible jobs; steepest discounts |
-| Dedicated Hosts | A physical server | Server-bound licenses, compliance |
-| Dedicated Instances | Single-tenant hardware | Hardware isolation without host control |
-| Capacity Reservations | Capacity in one AZ | Guaranteed capacity |
+| On-Demand | No commitment; billed per second while running |
+| Savings Plans | A commitment to hourly compute usage for 1 or 3 years |
+| Reserved Instances | A commitment tied to an instance configuration; up to 72% off On-Demand |
+| Spot Instances | Discounted spare capacity that EC2 can reclaim |
+| Dedicated Hosts | On-Demand pricing bills the allocated host regardless of the number or size of its instances |
+| Dedicated Instances | Instance usage is billed on single-tenant hardware |
+| Capacity Reservations | Reserve EC2 capacity in a specific Availability Zone |
 
 1. Start with On-Demand while usage is unknown.
 2. Cover steady usage with Savings Plans; AWS recommends them over Reserved Instances.
 3. Move fault-tolerant work to Spot. Notices are best effort; stop and termination notices give two minutes, while hibernation begins immediately.
-4. Use Dedicated Hosts when licenses are tied to sockets or cores.
+4. On-Demand Dedicated Host pricing varies by instance family and Region; the allocated host is billed regardless of the number or size of instances on it.
 
 Spot uses spare capacity that EC2 can reclaim. Select it for work that can tolerate interruptions and flexible run times.
 
@@ -134,23 +134,18 @@ On-Demand gives the customer control of interruption timing. Spot also permits E
 
 ### Exam cues
 
-- If the question compares Dedicated Host and Dedicated Instance costs, think per host versus per instance, because the active host is billed regardless of its instance count.
-- If the question says reserve capacity in a placement group, think cluster or Precision Time, because Capacity Reservations support those placement groups.
-- If the question says an immediate Capacity Reservation is guaranteed to succeed, think no, because the requested capacity might be unavailable.
+- If the question compares On-Demand Dedicated Host and Dedicated Instance costs, think per host versus per instance, because the allocated host is billed regardless of its instance count.
 - If the question says buy a new Scheduled Instance, think unavailable, because EC2 no longer sells Scheduled Instances.
-- If the question says steady usage for one or three years, think Savings Plans or Reserved Instances.
+- If the question says commit to a set amount of compute usage per hour for one or three years, think Savings Plans.
 - If the question says can be interrupted or flexible start times, think Spot.
 - If the question says short-term, unpredictable, no commitment, think On-Demand.
-- If the question says bring per-core licenses or physical server, think Dedicated Hosts.
-- If the question says guaranteed capacity in a specific AZ, think Capacity Reservations.
+- If the question says reserve EC2 capacity in one Availability Zone, think Capacity Reservations.
 
 ### Remember
 
-- Savings Plans and RIs: 1 or 3 years, up to 72% off.
+- Savings Plans: 1 or 3 years; Savings Plans and Reserved Instances can offer up to 72% off On-Demand.
 - Spot notices: best effort; two minutes for stop or termination, immediate hibernation.
 - Savings Plans payment: All Upfront, Partial Upfront or No Upfront.
 - On-Demand: per second, 60-second minimum.
-- Spot: up to 90% off.
-- EC2 Instance Savings Plans up to 72%; Compute Savings Plans up to 66%.
 
-> **Trap:** A Reserved Instance is a billing discount, not a server. It applies automatically to matching On-Demand usage.
+> **Trap:** A Savings Plan is a pricing model, not reserved capacity. Use a Capacity Reservation when the requirement is to reserve capacity in an Availability Zone.

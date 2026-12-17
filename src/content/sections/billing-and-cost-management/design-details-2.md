@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER billing-and-cost-management/design-details-2"
+title: Recommendations, cost history, and transfer pricing
 level: associate
 order: 130
 facts:
@@ -30,18 +30,23 @@ revised:
     note: S3 waives the Transfer Acceleration charge for uploads it expects will be no faster than a regular transfer.
     cards: [billing-and-cost-management-053]
 ---
-PLACEHOLDER first paragraph.
+Cost Optimization Hub prioritizes cost-saving recommendations, Cost Explorer extends an organization's history, and Amazon S3 Transfer Acceleration has a separate charge. These details help match a cost question to the right feature or pricing rule.
 
 ### How it works
 
-PLACEHOLDER
+1. Cost Optimization Hub consolidates and prioritizes recommendations across accounts and Regions, including rightsizing, deleting idle resources, Savings Plans and Reserved Instances.
+2. For an organization, Cost Explorer multi-year data can extend monthly history to 38 months across multiple years. Daily resource-level data for chosen services covers the past 14 days.
+3. Amazon S3 Transfer Acceleration pricing is additional to data transfer pricing. AWS waives the acceleration charge for an upload it expects will be no faster than a regular S3 transfer.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says prioritize cost-saving actions across accounts and Regions, think Cost Optimization Hub, because it consolidates and prioritizes recommendations.
+- If the question says compare costs year over year for the past three years, think Cost Explorer multi-year data, because monthly history can extend to 38 months.
+- If the question says an S3 upload uses Transfer Acceleration, account for the additional acceleration pricing, because AWS may waive that charge when it expects no speed improvement.
 
 ### Remember
 
-PLACEHOLDER
+- Cost Explorer multi-year data: up to 38 months of monthly history.
+- Daily resource-level data for chosen services: the past 14 days.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** A waived Transfer Acceleration charge does not waive data transfer pricing. The acceleration charge is separate and is waived only when AWS expects the upload will be no faster than a regular S3 transfer.

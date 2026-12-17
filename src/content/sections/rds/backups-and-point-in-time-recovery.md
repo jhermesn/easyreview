@@ -128,25 +128,15 @@ RDS backups provide earlier copies of a database for recovery after a data error
 ### How it works
 
 1. Set automated backup retention. A value of 0 disables automated backups for a DB instance; changing between 0 and a nonzero value causes an outage.
-2. RDS stores automated backups and manual DB snapshots in Amazon S3, and uploads transaction logs every five minutes. Check `LatestRestorableTime` before selecting a recovery point.
-3. Use PITR to restore to an available time before the error. RDS restores to a new DB instance or DB cluster (`RestoreDBClusterToPointInTime`) without altering the source.
-4. Preserve a manual or final snapshot when deleting an instance if you need a lasting recovery copy. Automated backups require an explicit retain choice to survive deletion for their retention period.
-5. For supported DB instances, cross-Region automated backup replication copies snapshots and transaction logs to a destination Region. Multi-AZ DB clusters do not support this feature.
-6. A snapshot restore can be available before all data has loaded from Amazon S3. Include this background loading and its effect on queries when assessing recovery readiness.
+2. Use PITR to restore to an available time before the error. RDS restores to a new DB instance or DB cluster (`RestoreDBClusterToPointInTime`) without altering the source.
+3. Preserve a manual or final snapshot when deleting an instance if you need a lasting recovery copy. Automated backups require an explicit retain choice to survive deletion for their retention period.
 
 ### Exam cues
-
-- If the question says does an RDS for MySQL Multi-AZ DB instance snapshot suspend primary I/O, think no. The backup is taken from the standby, because for a Multi-AZ RDS for MySQL DB instance, snapshots use the standby without suspending I/O on the primary.
 
 - If the question says can AWS Backup retain Amazon RDS snapshots longer than the continuous backup window, think yes. Snapshot retention can exceed the 35-day continuous backup maximum, because aWS Backup snapshot retention can exceed the 35-day maximum for continuous backups.
 
 - If the question says how can a team schedule Amazon RDS snapshots with AWS Backup, think configure periodic snapshots in an AWS Backup plan, because aWS Backup can schedule periodic RDS snapshot backups under a backup plan.
 
-- If the question says does AWS DMS ongoing replication replace a historical RDS backup for point-in-time recovery, think no. Ongoing replication applies source changes to the target; use a backup for historical recovery, because aWS DMS ongoing replication applies changes from a source database to a target database.
-
-- If the question says restore an Aurora cluster, think a DB cluster snapshot, because exported snapshot data in S3 cannot restore a cluster.
-
-- If the question says an hourly RDS snapshot schedule guarantees an hourly cross-Region recovery point, think copy completion time, because a copy can take hours.
 - If the question says an accidental deletion has reached the Multi-AZ standby, think PITR before the deletion, because synchronous replication also copies unwanted changes.
 - If the question says recover a deleted DB instance after its automated backups are gone, think a retained manual or final snapshot, because those copies are independent of instance deletion.
 - If the question says restore without overwriting the source, think PITR, because it creates another DB instance.
@@ -155,7 +145,6 @@ RDS backups provide earlier copies of a database for recovery after a data error
 
 - DB instance retention: 0 to 35 days. Multi-AZ DB cluster retention: 1 to 35 days.
 - New DB instance defaults: one day through API/CLI, seven days through the console.
-- Transaction log upload interval: five minutes. Use the actual `LatestRestorableTime` for recovery.
 - Automated backups and manual DB snapshots cover DB instance storage, rather than a selected table or database.
 
 > **Trap:** Multi-AZ availability does not supply an earlier database state. A committed mistake is copied to the standby; restore a backup from before the mistake.

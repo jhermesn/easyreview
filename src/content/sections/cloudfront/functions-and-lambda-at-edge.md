@@ -2,6 +2,10 @@
 title: CloudFront Functions and Lambda@Edge
 level: associate
 order: 80
+revised:
+  - date: 2026-11-21
+    note: CloudFront Functions can now make one network call per invocation to an origin configured on the same distribution; before, they had no network access.
+    cards: [cloudfront-024]
 facts:
   - id: edge-functions
     text: CloudFront Functions and Lambda@Edge run code in response to CloudFront request and response events.
@@ -337,10 +341,6 @@ cards:
     q: "A team plans to move a Lambda function with VPC configuration and Lambda layers to CloudFront Lambda@Edge. Can it keep those settings?"
     a: "No. Lambda@Edge supports neither VPC attachment nor Lambda layers; redesign those dependencies before deploying at the edge."
     facts: [edge-unsupported-features]
-revised:
-  - date: 2026-11-21
-    note: CloudFront Functions can now make one network call per invocation to an origin configured on the same distribution; before, they had no network access.
-    cards: [cloudfront-024]
 ---
 CloudFront Functions and Lambda@Edge run code at CloudFront events so a request or response can be changed during delivery. A trigger is an association between a function and an event on a cache behavior, the rule for a set of URL paths. Event placement decides whether the function also runs for cached content.
 

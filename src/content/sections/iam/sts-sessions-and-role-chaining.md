@@ -2,6 +2,10 @@
 title: STS sessions and role chaining
 level: associate
 order: 60
+revised:
+  - date: 2026-11-23
+    note: The temporary credential card now tests Regional endpoint selection.
+    cards: [iam-045]
 facts:
   - id: sts-credential-parts
     text: STS temporary credentials contain an access key ID, secret access key and session token.
@@ -83,10 +87,6 @@ cards:
     a: Seconds since MFA authentication for temporary credentials created with MFA.
     facts:
       - mfa-age
-revised:
-  - date: 2026-11-23
-    note: The temporary credential card now tests Regional endpoint selection.
-    cards: [iam-045]
 ---
 
 AWS Security Token Service (STS) issues temporary credentials for a session. Role chaining is the use of an existing role session to assume another role. Each session acts with its selected role permissions.

@@ -148,12 +148,10 @@ Three EC2 features help manage instance state and access: hibernation keeps memo
 1. Hibernation: enable it at launch; on hibernate, the OS writes RAM to the encrypted EBS root volume and the instance stops.
 2. On start, the root volume is restored, RAM reloads and processes continue where they were.
 3. User data: keep it within 16 KB before base64 encoding. Stop an EBS-backed instance to change its user data.
-4. Instance Connect: an IAM-authorized API call pushes a temporary public key; you SSH in within 60 seconds. When using a key pair created in the EC2 console, save its private key at creation.
+4. Instance Connect: an IAM-authorized API call pushes a temporary public key; you SSH in within 60 seconds.
 5. Set metadata options to require IMDSv2 tokens or disable the metadata service entirely.
-6. Before requiring IMDSv2, use CloudWatch's `MetadataNoToken` metric to find remaining IMDSv1 calls. Launch settings override account defaults, which override AMI settings. Use IAM policies or service control policies to enforce IMDSv2 for launches and prevent re-enabling IMDSv1.
-7. For private-address administration, use EC2 Instance Connect Endpoint. Permit outbound management traffic in the endpoint security group and inbound traffic in the instance security group. By default the source is the endpoint's network interface address; client IP preservation uses the client's address and requires an IPv4 endpoint and instances in the same VPC.
-8. Import the public key when using a key pair generated outside EC2. Deleting its registered EC2 key pair leaves the key on existing instances, so their SSH access remains possible.
-9. For boot or network configuration failures, use the EC2 Serial Console to reach the serial port without working instance networking. Enable account access and grant users IAM access before relying on this recovery path.
+6. Use IAM policies or service control policies to enforce IMDSv2 for launches and prevent re-enabling IMDSv1.
+7. For private-address administration, use EC2 Instance Connect Endpoint. Permit outbound management traffic in the endpoint security group and inbound traffic in the instance security group.
 
 Before termination, inspect `DeleteOnTermination` on each EBS volume. The block-device mapping defaults to deleting the root volume and retaining additional volumes; the configured setting controls the outcome.
 
@@ -161,10 +159,7 @@ Hibernation memory limits differ by operating system: Linux requires less than 1
 
 ### Exam cues
 
-- If the question says instance networking is broken, think EC2 Serial Console, because its serial-port access does not require instance networking.
-- If the question says an exposed SSH key was deleted from EC2, think existing access remains, because deleting the key pair leaves the instance's public key in place.
 - If the question says Instance Connect Endpoint access fails, think outbound endpoint rules and inbound instance rules, because both security groups must allow management traffic.
-- If the question says require IMDSv2 without disrupting older applications, think `MetadataNoToken`, because it shows remaining IMDSv1 calls.
 - If the question says code on an EC2 instance lost its role credentials after IMDS was turned off, think instance metadata, because the SDKs and CLI read role credentials from it.
 - If the question says an EC2 application needs its own addresses, think instance metadata, because it exposes local and assigned public IPv4 addresses.
 - If the question says long warm-up time and instances stopped on a schedule, think hibernation.
@@ -173,10 +168,8 @@ Hibernation memory limits differ by operating system: Linux requires less than 1
 
 ### Remember
 
-- EC2 Serial Console access is disabled by default and requires account enablement plus IAM permissions.
 - Hibernation: enable at launch, encrypted EBS root, Linux RAM under 150 GiB or Windows RAM at most 16 GiB.
 - User data is limited to 16 KB before base64 encoding; stop an EBS-backed instance to change it.
 - Instance Connect key lives 60 seconds in instance metadata.
-- Metadata defaults can require IMDSv2; launch settings take precedence over account and AMI defaults.
 
 > **Trap:** Hibernation can't be added to a running instance that was launched without it. It must be enabled at launch.

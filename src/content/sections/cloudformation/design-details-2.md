@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cloudformation/design-details-2"
+title: Exports and Network Functions
 level: associate
 order: 290
 facts:
@@ -50,18 +50,26 @@ cards:
     facts:
       - cidr
 ---
-PLACEHOLDER first paragraph.
+An imported CloudFormation export stays locked until its consumers remove their imports. `Fn::GetAZs` returns available Availability Zone names, `Fn::Select` chooses a list item, and `Fn::Cidr` splits an address block into smaller ranges.
 
 ### How it works
 
-PLACEHOLDER
+1. Use `list-imports` to identify stacks that import an export. Remove every import before changing the exported value or deleting its producing stack.
+2. Use `Fn::GetAZs` to get Availability Zone names for a Region. An empty Region argument uses the stack Region. The function returns zones with default subnets unless no zones have a default subnet.
+3. Use `Fn::Select` with a zero-based index to choose an item from a list.
+4. Use `Fn::Cidr` to split an address block into a requested list of smaller CIDR blocks. The requested count can be from 1 to 256.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a stack cannot be deleted because another stack imports its export, think remove all imports first, because an imported export locks its value and producer stack.
+- If a template needs an Availability Zone name without hardcoding it, think `Fn::GetAZs` with `Fn::Select`, because the first returns available names and the second selects by zero-based index.
+- If an Availability Zone selection fails, think the selected index or value, because `Fn::Select` fails for an invalid index or a selected null value.
+- If a template must split an address block into subnet ranges, think `Fn::Cidr`, because it returns a requested list of smaller CIDR blocks.
 
 ### Remember
 
-PLACEHOLDER
+- `Fn::Select` indexes start at zero.
+- `Fn::Cidr` accepts a count from 1 to 256.
+- `Fn::GetAZs` result order can change, and default-subnet filtering can change which zones it returns.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Do not assume the same `Fn::GetAZs` position always refers to the same Availability Zone. Its result order can change, and `Fn::Select` also fails when the index is invalid or the selected value is null.

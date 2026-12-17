@@ -60,7 +60,7 @@ Cross-stack exports share values between independently managed CloudFormation st
 
 1. Define an output in the producing stack and give it an `Export` name unique within the account and Region.
 2. Use `Fn::ImportValue` with that name in a consuming stack in the same account and Region.
-3. To change the export value or delete the producer, find consumers with `list-imports` and remove all imports first.
+3. Remove all imports before changing the export value or deleting the producer.
 
 ### Exam cues
 

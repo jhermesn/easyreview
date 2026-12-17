@@ -432,8 +432,6 @@ For ECS services on Fargate, the ECS guide lists ALB, NLB, and GWLB as supported
 
 NLB added QUIC and TCP_QUIC listeners in November 2025. QUIC is a transport protocol carried over UDP; an NLB QUIC listener passes that traffic to targets.
 
-For static addresses or AWS PrivateLink with HTTP routing, an NLB can forward to an ALB in the same account and VPC. Use a TCP target group whose port matches the ALB listener. For inspection across VPCs, route application traffic to a Gateway Load Balancer endpoint in a separate subnet from the application servers.
-
 An NLB created without security groups cannot add them later. NLB health checks must be allowed by outbound security group rules.
 
 NLB client IP preservation determines the source address that targets see. Instance targets default to enabled; TCP and TLS IP targets default to disabled and see the NLB private address.
@@ -452,7 +450,6 @@ An internet-facing load balancer can front the web tier while an internal load b
 - If the question says the application must decrypt TLS, think an NLB TCP listener on port 443, because it passes encrypted traffic through.
 - If the question says keep backend instances private, think either load balancer scheme with private targets, because internet access terminates at the internet-facing load balancer.
 - If the backend needs a different path but clients should keep their URL, think a URL rewrite transform, not a redirect.
-- If static IP addresses and path-based routing are both required, think NLB forwarding to an ALB, because the two can combine transport and HTTP features.
 - If a zone loses healthy NLB targets, check cross-zone routing and DNS: cross-zone is off by default and the zone's address can be removed.
 - If the question says route part of several ALB paths to different Lambda functions, think one Lambda target group per function and a weighted rule per path, because a Lambda target group holds a single function.
 

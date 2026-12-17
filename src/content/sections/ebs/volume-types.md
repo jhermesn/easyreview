@@ -203,16 +203,13 @@ Amazon EBS provides block storage through volumes that attach to EC2 instances. 
 
 Burst credits are an allowance for performance above a volume's baseline. gp2 uses them; gp3 does not. Since April 2025, all io2 volumes use Block Express.
 
-For Kubernetes on EKS, the standard EBS Container Storage Interface (CSI) driver manages volume creation and attachment for application storage. Its controller needs an IAM role, an AWS permissions identity, associated through EKS Pod Identity or IAM roles for service accounts. EBS volumes cannot be mounted to Fargate Pods.
-
-EKS Auto Mode manages block storage without installing that CSI controller. Its StorageClass, a set of rules for provisioning disks, uses the separate `ebs.csi.eks.amazonaws.com` provisioner to set volume type and encryption.
+EKS Auto Mode manages block storage without installing the standard EBS CSI controller. Its StorageClass, a set of rules for provisioning disks, uses the separate `ebs.csi.eks.amazonaws.com` provisioner to set volume type and encryption.
 
 ### Exam cues
 
 - If the question says a stuck volume needs force detachment, think last resort and file system repair, because force detachment can damage data.
 - If the question says separate operating system and durable data, think separate EBS volumes, because the data volume can persist after termination.
 - If the question says a detached volume still costs money, think retained storage charges, because detaching does not delete it.
-- If the question says a transaction workload is sensitive to EBS latency, think a low queue length and sufficient IOPS, because excessive queued I/O increases latency.
 - If the question says a small gp2 disk slows after sustained I/O, think BurstBalance, because its above-baseline performance consumes credits.
 - If the question says storage size is sufficient but performance must increase, think gp3, because IOPS and throughput can be provisioned independently of size.
 - If the question says EKS EBS provisioning fails with UnauthorizedOperation, think CSI controller permissions, because the driver calls AWS APIs.

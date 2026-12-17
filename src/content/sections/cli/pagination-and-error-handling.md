@@ -110,15 +110,11 @@ The AWS Command Line Interface (CLI) reports errors that help identify why a com
 1. Check the command's return code, the process status reported to the script, and inspect the error details.
 2. For access denied, check the caller's identity and permissions. For invalid parameters, correct the syntax or values.
 3. Use `--debug` to inspect processing details, including parameter parsing, requests and responses.
-4. For supported paginated list commands, the CLI retrieves every page by default with the service's default page size. A smaller `--page-size` requests fewer items per call, which can avoid timeouts without capping the total.
-5. To work in batches, set `--max-items`. When more items remain, keep the returned `NextToken` and pass it as `--starting-token` on the next call; never pass a null or empty token.
 
 ### Exam cues
 
 - If a deployment command returns access denied, think check the caller's identity and permissions, because the error points to an access problem.
 - If a command has invalid parameters, think correct the syntax or values, because the request needs correction.
-- If a large list command times out, think a smaller `--page-size`, because each service call returns fewer items while the CLI still retrieves every page.
-- If a script must handle a limited batch and continue later, think `--max-items` with `--starting-token`, because the returned `NextToken` marks where to resume.
 
 ### Remember
 

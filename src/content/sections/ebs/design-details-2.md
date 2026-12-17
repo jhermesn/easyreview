@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER ebs/design-details-2"
+title: "Storage design patterns"
 level: associate
 order: 120
 facts:
@@ -54,18 +54,27 @@ cards:
     a: "A RAID 0 stripe across several EBS volumes, up to the instance EBS bandwidth limit. Avoid RAID 5 or 6, which waste IOPS on parity."
     facts: [raid0]
 ---
-PLACEHOLDER first paragraph.
+Amazon EBS design choices include matching HDD storage to access patterns, keeping transaction I/O queues short, and connecting container storage through the right EKS driver identity. RAID 0 can combine performance across volumes.
 
 ### How it works
 
-PLACEHOLDER
+1. For a small dataset accessed infrequently when performance is not the priority, previous-generation Magnetic volumes may fit. Cold HDD (sc1) is for large, infrequently accessed sequential data at lower cost than st1.
+2. For transaction-intensive I/O, keep the queue length low and provide enough available IOPS to help maintain high IOPS with low latency.
+3. The EBS CSI driver manages EBS volume lifecycles for Kubernetes storage and needs IAM permissions to call AWS APIs. Configure its permissions with EKS Pod Identity or IAM roles for service accounts, associating the role with the controller identity. EBS volumes cannot be mounted to EKS Fargate Pods.
+4. RAID 0 spreads I/O across EBS volumes, adding their IOPS and throughput. AWS advises against RAID 5 or 6 because parity writes consume 20 to 30 percent of usable IOPS.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a small dataset is accessed infrequently and performance is not the priority, think previous-generation Magnetic volumes, because they suit that use.
+- If the question says large sequential data is accessed infrequently, think Cold HDD (sc1), because it targets that workload at lower cost than st1.
+- If the question says transaction-intensive EBS I/O needs low latency while maintaining high IOPS, think a low queue length and enough available IOPS, because both are needed.
+- If the question says an EKS application cannot provision EBS storage with `UnauthorizedOperation`, think the CSI controller's IAM role and its EKS Pod Identity or IAM roles for service accounts association, because the driver calls AWS APIs.
+- If the question says an EKS Fargate Pod needs an EBS volume, think that EBS volumes cannot be mounted to Fargate Pods.
+- If the question says performance must be combined across EBS volumes, think RAID 0, because it spreads I/O and adds IOPS and throughput.
 
 ### Remember
 
-PLACEHOLDER
+- RAID 0 spreads I/O across volumes, adding their IOPS and throughput.
+- Avoid RAID 5 or 6 for EBS because parity writes consume 20 to 30 percent of usable IOPS.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** RAID 5 or 6 may look like an option for combining EBS volumes, but parity writes consume 20 to 30 percent of usable IOPS.

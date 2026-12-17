@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER elastic-load-balancing/design-details-4"
+title: Load Balancer Integration Patterns
 level: associate
 order: 130
 facts:
@@ -41,18 +41,30 @@ cards:
     trap: true
     facts: [clb-no-sni]
 ---
-PLACEHOLDER first paragraph.
+Load balancer designs can combine load balancers, target registration methods, and network paths to meet different routing and connectivity needs.
 
 ### How it works
 
-PLACEHOLDER
+1. To combine static IP addresses or AWS PrivateLink with HTTP routing, place an Application Load Balancer (ALB) in a Network Load Balancer (NLB) target group of type `alb`. The load balancers must share an account and VPC, and the target group's TCP port must match an ALB listener.
+2. To connect consumer and appliance VPCs for traffic inspection, use a Gateway Load Balancer endpoint. Route tables in the consumer VPC direct traffic to the endpoint, which must be in a different subnet from application servers.
+3. When an NLB target is registered by instance ID, the NLB sends traffic to the instance's primary private IP address on its primary network interface.
+4. An ALB target group of type `ip` can include on-premises servers reachable through Direct Connect or Site-to-Site VPN, alongside AWS targets.
+5. Classic Load Balancers do not support Server Name Indication (SNI). To serve multiple HTTPS sites, use one certificate with a Subject Alternative Name (SAN) for each site.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a design needs static IP addresses or AWS PrivateLink together with HTTP routing, think NLB forwarding to an ALB, because the NLB target group can use an ALB target.
+- If traffic from a consumer VPC must reach appliances in another VPC, think Gateway Load Balancer endpoint and consumer route tables, because the routes direct traffic to that endpoint.
+- If an NLB target is registered by instance ID, think the primary private IP on the primary network interface, because that is where the NLB sends traffic.
+- If an ALB must reach on-premises servers over Direct Connect or Site-to-Site VPN, think the `ip` target type, because it can register those servers.
+- If a Classic Load Balancer must serve multiple HTTPS sites, think one certificate with a SAN for each site, because Classic Load Balancers do not support SNI.
 
 ### Remember
 
-PLACEHOLDER
+- An NLB and ALB target must share an account and VPC; the NLB target group's TCP port must match the ALB listener.
+- A Gateway Load Balancer endpoint must be in a different subnet from application servers.
+- NLB instance-ID targets receive traffic at the primary private IP on the primary network interface.
+- ALB `ip` targets can include on-premises servers reachable over Direct Connect or Site-to-Site VPN.
+- Classic Load Balancers do not support SNI.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Do not expect a Classic Load Balancer to select a certificate by hostname using SNI. Use one certificate with a SAN for each HTTPS site.

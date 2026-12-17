@@ -156,7 +156,7 @@ S3 Versioning keeps earlier copies when an object is overwritten or deleted. An 
 1. Enable versioning on the bucket. Existing objects keep a `null` version ID; later writes create versions with unique IDs.
 2. Overwrite a key to create a new current version. The earlier copy becomes noncurrent, meaning it is no longer the copy returned by an ordinary read.
 3. Delete without a version ID to add a delete marker, a current version that hides the object. Delete that marker by its version ID to expose the preceding version.
-4. Use a version ID to target permanent deletion of one version. MFA delete can add a requirement for an authentication code.
+4. Use a version ID to target permanent deletion of one version.
 
 ### Exam cues
 
@@ -173,15 +173,12 @@ S3 Versioning keeps earlier copies when an object is overwritten or deleted. An 
 
 - If the question says an overwritten S3 file must be recovered, think versioning and retrieval of the earlier version, because each write retains a separate copy.
 - If the question says an S3 object vanished after an ordinary delete, think delete-marker removal, because the earlier versions remain.
-- If the question says permanent version deletion must require MFA, think root-enabled MFA delete, because this protection covers version deletion and versioning-state changes.
 
 ### Remember
 
 - A bucket default retention uses days or years. Fixed retention on a version can use a retain-until date.
 
-- Versioning starts disabled; after enabling it, you can only enable or suspend it.
-- Suspension preserves existing versions but new writes can overwrite the `null` version.
+- Versioning starts disabled.
 - Every version incurs storage charges for a full object.
-- MFA delete is configured through the CLI or API and cannot be used with lifecycle configurations.
 
-> **Trap:** Suspending versioning does not remove the stored history. Deleting a specific version permanently is different from placing a delete marker.
+> **Trap:** Deleting a specific version permanently is different from placing a delete marker.

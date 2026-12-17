@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER s3/design-details-5"
+title: "S3 configuration edge cases"
 level: associate
 order: 280
 facts:
@@ -107,18 +107,30 @@ cards:
       - mfa-actions
       - mfa-lifecycle
 ---
-PLACEHOLDER first paragraph.
+S3 ACL permissions, replication requirements, suspended versioning, and MFA delete each have specific limits. Check which resource, account, or version an operation affects before choosing a setting.
 
 ### How it works
 
-PLACEHOLDER
+1. ACL permissions depend on whether the grant applies to a bucket or an object. Bucket `READ` lists objects; object `READ` retrieves data and metadata. Bucket `WRITE` permits object creation, but does not apply to object ACLs.
+2. Replication requires versioning on both buckets. An Object Lock source also requires Object Lock on the destination and source permissions to read retention and legal-hold settings. A cross-account destination cannot use Requester Pays.
+3. The caller configuring replication needs `s3:PutReplicationConfiguration` and `iam:PassRole`. Replicas use the source encryption type, not the destination bucket's default. Live replication does not copy replicas created by another rule.
+4. Suspending versioning keeps existing versions. New writes use the `null` version ID and can replace an existing null version. A bucket that has enabled versioning cannot return to the unversioned state.
+5. The bucket owner's root account configures MFA delete through the CLI or API. It requires an authentication code for permanent version deletion and changes to the bucket versioning state, and it cannot be used with lifecycle configurations.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a bucket ACL `READ` grant lets a client list a bucket, think object-level `READ` for retrieving each object's data and metadata, because bucket and object permissions have different scopes.
+- If an Object Lock source bucket is replicated, think Object Lock on the destination plus source retention and legal-hold permissions, because the required source permissions cover those settings.
+- If a team configures replication, think `s3:PutReplicationConfiguration` and `iam:PassRole` for the caller, because both are required to set the configuration.
+- If a replica's encryption differs from the destination bucket default, think the source encryption type, because the replica uses that type.
+- If versioning is suspended and a null version already exists, think that a new write can replace that null version, because suspended-versioning writes use the null ID.
+- If permanent version deletion or a versioning-state change must require MFA, think MFA delete, because those are the protected actions.
 
 ### Remember
 
-PLACEHOLDER
+- Both replication buckets need versioning enabled.
+- A cross-account replication destination cannot be Requester Pays.
+- Versioning can be suspended after it is enabled, but cannot return to the unversioned state.
+- MFA delete is configured by the bucket owner's root account through the CLI or API.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** Do not assume a replica uses the destination bucket's default encryption. It uses the source object's encryption type.

@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER cli/design-details"
+title: "Paginating CLI results"
 level: associate
 order: 30
 facts:
@@ -40,18 +40,25 @@ cards:
       - max-items
       - starting-token
 ---
-PLACEHOLDER first paragraph.
+The AWS CLI follows service pages for supported list commands, so scripts can collect complete results without requesting every page themselves. Page size controls each service call, while an output limit controls how many items the CLI returns.
 
 ### How it works
 
-PLACEHOLDER
+1. For supported paginated commands, the CLI retrieves all pages by default, using the service-specific default page size.
+2. Set `--page-size` to change how many items each service call requests. A smaller page can reduce timeouts without limiting the total results retrieved.
+3. Set `--max-items` to limit the items in CLI output. If more results remain, the CLI returns a `NextToken`.
+4. Pass that token as `--starting-token` to resume the listing. Do not pass a null or empty starting token.
 
 ### Exam cues
 
-PLACEHOLDER
+- If a supported list command must return all results, think automatic pagination, because the CLI follows the service's pages by default.
+- If a large list request times out, think a smaller `--page-size`, because it reduces items requested per service call without limiting total results.
+- If a script needs a limited batch and must continue later, think `--max-items` and the returned `NextToken`, because the token can be passed as `--starting-token` to resume.
 
 ### Remember
 
-PLACEHOLDER
+- `--page-size` changes the number of items requested per service call; it does not cap total results.
+- `--max-items` limits CLI output and can return a `NextToken` when more items remain.
+- Do not pass a null or empty `--starting-token`.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** `--page-size` is not an output limit. Use `--max-items` to limit CLI output.
