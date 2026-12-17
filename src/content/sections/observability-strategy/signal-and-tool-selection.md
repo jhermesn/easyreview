@@ -106,8 +106,8 @@ cards:
     a: Use CloudWatch Logs Insights for log groups and Athena for SQL over S3 data.
     facts: [logs, athena]
   - id: observability-strategy-005
-    q: Which AWS service evaluates supported resource configurations against compliance rules?
-    a: AWS Config records supported configurations and evaluates rules for compliance.
+    q: During AWS compliance monitoring, what configuration evidence does AWS Config record, and how does it assess that evidence?
+    a: AWS Config records supported resource configurations and their history, then evaluates rules for compliance.
     facts: [config]
   - id: observability-strategy-008
     q: Which AWS tools show a security group change actor, configuration history, network traffic, and stack drift?

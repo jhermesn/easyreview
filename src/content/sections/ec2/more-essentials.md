@@ -22,8 +22,8 @@ cards:
     a: "All Upfront, Partial Upfront or No Upfront.\nWith Partial or No Upfront, the remaining balance is billed monthly over the term."
     facts: [payment-options]
   - id: ec2-085
-    q: "Which Amazon EC2 Reserved Instance type supports changing the instance family, operating system or tenancy through an exchange?"
-    a: "A Convertible Reserved Instance supports exchanges when those requirements change."
+    q: "An Amazon EC2 workload may later need a different instance family, operating system or tenancy. What exchange flexibility does a Convertible Reserved Instance provide?"
+    a: "An EC2 Convertible Reserved Instance supports exchanges when those requirements change."
     trap: true
     facts: [convertible-exchange-value]
 ---

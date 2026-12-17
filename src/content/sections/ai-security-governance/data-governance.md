@@ -21,8 +21,8 @@ cards:
     a: De-identify the data by masking or tokenizing direct identifiers (or removing them) before training.
     facts: [privacy-techniques]
   - id: ai-security-governance-010
-    q: What is the difference between data residency and data retention?
-    a: "Residency is where data is physically stored and processed.\nRetention is how long data is kept before deletion."
+    q: In Amazon Bedrock geographic cross-Region inference, what does a data residency requirement control, and what separate data-lifecycle duration does retention control?
+    a: "Residency controls the geography where data must stay and processing occurs.\nRetention controls how long data is kept before removal."
     facts: [residency, minimize]
   - id: ai-security-governance-011
     q: A team keeps every customer chat log forever in case it's useful for training later. Which governance practice does this break?

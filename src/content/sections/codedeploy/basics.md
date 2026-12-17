@@ -11,8 +11,8 @@ facts:
     source: https://docs.aws.amazon.com/codedeploy/latest/userguide/instances-on-premises.html
 cards:
   - id: codedeploy-073
-    q: Which AWS service automates application deployment to EC2 instances and on-premises servers?
-    a: AWS CodeDeploy.
+    q: A hybrid release targets Amazon EC2 instances and registered on-premises instances. What deployment work does AWS CodeDeploy automate for these targets?
+    a: AWS CodeDeploy automates application deployments to EC2 and configured, registered on-premises instances.
     facts: [deployment, on-premises]
   - id: codedeploy-074
     q: Can AWS CodeDeploy deploy application revisions to registered on-premises instances?

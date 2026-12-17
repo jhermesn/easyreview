@@ -97,8 +97,8 @@ cards:
       - allow-block
       - count
   - id: waf-023
-    q: "How can an AWS WAF web ACL allow requests only from approved CIDR ranges?"
-    a: An IP set of the CIDR ranges, an Allow rule on that IP set, and Block as the web ACL default action.
+    q: "In an AWS WAF web ACL protecting CloudFront, how should requests from IP addresses outside the approved CIDR set be handled?"
+    a: Block requests outside the approved CIDR ranges by default, using an IP set and an Allow rule for matching ranges.
     facts: [ip-set]
   - id: waf-024
     q: "A web app must reject requests whose query string is longer than 100 bytes. Which AWS WAF rule statement fits?"

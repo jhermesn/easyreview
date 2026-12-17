@@ -22,8 +22,8 @@ cards:
     a: "AWS Certificate Manager, which renews ACM-issued certificates."
     facts: [certificates]
   - id: acm-025
-    q: Can AWS Certificate Manager import an SSL/TLS certificate issued outside AWS?
-    a: "Yes. Import the certificate into ACM for use with integrated AWS services."
+    q: A team already has a third-party SSL/TLS certificate for an AWS workload. What can AWS Certificate Manager do with that certificate?
+    a: AWS Certificate Manager can import SSL/TLS certificates obtained outside AWS.
     facts: [import-external]
 ---
 AWS Certificate Manager (ACM) provides SSL/TLS certificates for HTTPS and renews them, so encrypted connections keep working.

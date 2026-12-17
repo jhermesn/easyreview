@@ -96,8 +96,8 @@ cards:
     trap: true
     facts: [on-prem-saturation, fixed-to-variable]
   - id: cloud-value-025
-    q: What are the three fundamental drivers of cost on AWS?
-    a: Compute, storage and outbound data transfer.
+    q: In an AWS cost review, which resource-use categories should a team track separately to explain the main cost drivers?
+    a: Compute, storage and outbound data transfer are the three fundamental AWS cost drivers.
     facts: [cost-drivers]
   - id: cloud-value-026
     q: "Which AWS services in this list are free to use: IAM, EC2 Auto Scaling, Amazon EC2 instances, Amazon EBS volumes?"

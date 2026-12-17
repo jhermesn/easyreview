@@ -15,8 +15,8 @@ cards:
     a: "Amazon SNS, publishing to a topic with those subscribers."
     facts: [pub-sub]
   - id: sns-034
-    q: "Which AWS service can send push notifications to mobile applications?"
-    a: "Amazon SNS."
+    q: "For an AWS mobile application that needs to notify its users, what push-notification role can Amazon SNS provide?"
+    a: "Amazon SNS can send push notifications directly to applications on mobile devices."
     facts: [mobile-push]
 ---
 Amazon SNS is publish and subscribe messaging: one message to a topic reaches many subscribers.

@@ -88,7 +88,7 @@ cards:
     trap: true
     facts: [rds-patching, in-cloud, abstracted]
   - id: shared-responsibility-011
-    q: Under the AWS shared responsibility model, who is responsible for the Regions, Availability Zones and edge locations?
+    q: "How does the AWS shared responsibility model classify the global infrastructure made up of Regions, Availability Zones and edge locations?"
     a: AWS, as part of security of the cloud.
     facts: [global-infra]
   - id: shared-responsibility-012

@@ -179,8 +179,8 @@ cards:
     a: "Lambda@Edge can select an origin from request header values. Cache behaviors match URL paths."
     facts: [dynamic-origin-headers, cache-behavior]
   - id: cloudfront-069
-    q: "What does a CloudFront response headers policy change?"
-    a: "It adds or removes HTTP response headers sent to viewers."
+    q: "When a CloudFront distribution uses a response headers policy, which part of the viewer exchange can the policy modify?"
+    a: "A CloudFront response headers policy adds or removes HTTP headers in responses to viewers."
     facts: [response-policy-headers]
   - id: cloudfront-071
     q: "A CloudFront distribution forwards the Authorization header with an origin request policy while caching is enabled and Authorization is omitted from the cache key. What security risk does this create?"

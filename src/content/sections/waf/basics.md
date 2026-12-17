@@ -34,8 +34,8 @@ cards:
     a: AWS WAF with a geo match rule statement.
     facts: [geo-match]
   - id: waf-021
-    q: Which AWS service can block SQL injection attempts in web requests?
-    a: AWS WAF, with an SQL injection rule statement.
+    q: "For AWS WAF protecting a web application, what rule statement inspects requests for SQL injection patterns?"
+    a: An AWS WAF SQL injection rule statement.
     facts: [sqli]
   - id: waf-029
     q: "Can AWS WAF inspect a web request header or URI path for a CloudFront distribution?"

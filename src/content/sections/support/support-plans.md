@@ -77,8 +77,8 @@ cards:
     a: AWS Business Support+, from 29 USD per month per account.
     facts: [business-plus, business-plus-price]
   - id: support-004
-    q: Which AWS Support plan is the lowest that includes a designated Technical Account Manager (TAM)?
-    a: AWS Enterprise Support.
+    q: When a customer uses AWS Enterprise Support for technical account guidance, what named resource does the plan add?
+    a: AWS Enterprise Support adds a designated Technical Account Manager (TAM).
     facts: [enterprise]
   - id: support-005
     q: A company with Basic Support has a technical problem with Amazon EC2. Can it open a technical support case?
@@ -110,8 +110,8 @@ cards:
     a: "AWS Unified Operations: 50,000 USD, compared with 5,000 USD for Enterprise Support."
     facts: [unified-price]
   - id: support-017
-    q: Can an AWS Business Support+ customer open an unlimited number of support cases?
-    a: Yes. AWS Business Support+ permits an unlimited number of support cases.
+    q: What case-volume limit applies when a team uses AWS Business Support+ for support?
+    a: AWS Business Support+ permits an unlimited number of support cases.
     facts: [unlimited-cases]
   - id: support-018
     q: Which AWS Support plan offers architectural guidance from support engineers at the lowest paid tier?

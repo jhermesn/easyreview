@@ -76,8 +76,8 @@ cards:
     a: "It buffers the documents and uploads them in batches."
     facts: [daemon-batches]
   - id: xray-048
-    q: "How can an application send X-Ray segment documents without the daemon?"
-    a: "Call PutTraceSegments directly; segment documents can contain subsegments."
+    q: "When an application calls AWS X-Ray PutTraceSegments directly, what trace-document content can the API accept?"
+    a: "AWS X-Ray PutTraceSegments accepts segment documents, including segments containing subsegments."
     facts: [direct-upload]
   - id: xray-050
     q: "Which namespace values identify X-Ray subsegments for AWS SDK and other downstream calls?"

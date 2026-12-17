@@ -41,8 +41,8 @@ facts:
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html#Introduction
 cards:
   - id: dynamodb-049
-    q: "Which AWS database service is a serverless, fully managed NoSQL database?"
-    a: "Amazon DynamoDB is a distributed NoSQL database with single-digit millisecond performance at any scale."
+    q: "For a high-frequency application built on Amazon DynamoDB, which service properties support serverless NoSQL use with low latency as demand grows?"
+    a: "Amazon DynamoDB is a serverless, fully managed, distributed NoSQL database with single-digit millisecond performance at any scale."
     facts: [nosql]
   - id: dynamodb-008
     q: "Which feature gives Amazon DynamoDB an in-memory cache for microsecond read response times?"

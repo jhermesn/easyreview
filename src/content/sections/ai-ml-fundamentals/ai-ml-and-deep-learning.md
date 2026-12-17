@@ -2,6 +2,10 @@
 title: AI, ML, deep learning and generative AI
 level: foundational
 order: 10
+revised:
+  - date: 2026-12-17
+    note: "The AI hierarchy card now asks how each field relates to AI instead of an ordering."
+    cards: [ai-ml-fundamentals-001]
 facts:
   - id: ai-umbrella
     text: Artificial intelligence is an umbrella term for techniques that let machines solve problems in human-like ways; machine learning and deep learning fall under it, but not all AI is machine learning.
@@ -29,8 +33,8 @@ facts:
     source: https://aws.amazon.com/what-is/generative-ai/
 cards:
   - id: ai-ml-fundamentals-001
-    q: Order these from broadest to narrowest - deep learning, artificial intelligence, generative AI, machine learning.
-    a: "Artificial intelligence, then machine learning, then deep learning, then generative AI.\nEach is a subset of the one before it."
+    q: For AWS AI and ML concepts, how does generative AI relate to AI, and what narrower data-learning methods sit within AI?
+    a: "Generative AI is a subset of AI that creates new content. Machine learning is a branch of AI, and deep learning is machine learning that uses neural networks with many layers."
     facts: [ai-umbrella, ml, deep-learning, genai-subset]
   - id: ai-ml-fundamentals-002
     q: What makes deep learning different from other machine learning?

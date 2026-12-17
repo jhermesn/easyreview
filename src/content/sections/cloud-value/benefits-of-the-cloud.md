@@ -46,7 +46,7 @@ cards:
     a: Trade fixed expense for variable expense. It pays only when it consumes resources, and only for how much it consumes.
     facts: [variable-expense]
   - id: cloud-value-003
-    q: Why can AWS offer lower pay-as-you-go prices than a company running its own data center?
+    q: "When many customers share usage in the AWS Cloud, what benefit does that scale provide to AWS's variable costs?"
     a: Economies of scale. AWS aggregates usage from hundreds of thousands of customers, which lowers its variable cost.
     facts: [economies-of-scale]
   - id: cloud-value-004

@@ -128,8 +128,8 @@ cards:
     a: "A **tool** is a function or API the agent can call. **MCP** is an open protocol that connects LLM applications to data sources and tools, exposing resources, tools and prompts."
     facts: [tool, mcp, mcp-primitives]
   - id: reference-architectures-217
-    q: "Which AWS service deploys and operates agents built with any framework, and turns existing APIs and Lambda functions into MCP tools?"
-    a: "**Amazon Bedrock AgentCore**: **Runtime** runs the agent, and **Gateway** exposes APIs and Lambda functions as MCP-compatible tools."
+    q: "For an agent built with any framework that needs to run securely and call existing APIs or Lambda functions as tools, which Amazon Bedrock AgentCore components handle runtime and tool access?"
+    a: "**Runtime** runs the agent, and **Gateway** exposes APIs and Lambda functions as MCP-compatible tools in **Amazon Bedrock AgentCore**."
     facts: [agentcore, frameworks, runtime, gateway]
   - id: reference-architectures-218
     q: "An agent must remember the current conversation and also a customer's preferences across sessions. What is the difference?"

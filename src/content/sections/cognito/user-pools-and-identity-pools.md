@@ -50,7 +50,7 @@ facts:
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
 cards:
   - id: cognito-001
-    q: Which Amazon Cognito feature supports app user sign-up and sign-in with social and SAML 2.0 identity providers?
+    q: For an app that uses Amazon Cognito user pools with social or SAML 2.0 identity providers, what does the user pool handle?
     a: Amazon Cognito user pools authenticate app users and support social and SAML 2.0 identity providers.
     facts: [purpose, user-pools]
   - id: cognito-002

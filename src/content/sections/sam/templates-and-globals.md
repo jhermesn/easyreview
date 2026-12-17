@@ -133,7 +133,7 @@ cards:
     a: "Use SQSPollerPolicy for polling and LambdaInvokePolicy for invocation."
     facts: [sqs-poller-policy, lambda-invoke-policy]
   - id: sam-025
-    q: "How can an AWS SAM template embed a published serverless application?"
+    q: "In an AWS SAM template, where can the `AWS::Serverless::Application` resource retrieve a nested serverless application from?"
     a: "Use AWS::Serverless::Application with a location in S3 or the AWS Serverless Application Repository."
     facts: [nested-application]
 ---

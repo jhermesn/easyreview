@@ -25,8 +25,8 @@ cards:
     trap: true
     facts: [cad-what, cad-alerts]
   - id: billing-and-cost-management-054
-    q: "Which AWS Budgets option alerts when reservation coverage or utilization falls below a target?"
-    a: "A reservation budget configured for coverage or utilization."
+    q: "For an AWS reservation portfolio that misses its plan, how can AWS Budgets notify the team about its coverage or utilization?"
+    a: "Configure a reservation budget with a threshold for coverage or utilization; AWS Budgets can alert when the metric falls below it."
     facts: [reservation-budget-alerts]
   - id: billing-and-cost-management-051
     q: "A company wants custom chargeback data without changing its AWS invoice. Which service fits?"

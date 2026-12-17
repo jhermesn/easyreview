@@ -126,8 +126,8 @@ cards:
     a: Memory optimized.
     facts: [memory]
   - id: ec2-033
-    q: Which EC2 instance category fits workloads needing high sequential read and write access to very large local data sets?
-    a: Storage optimized.
+    q: "What workload profile does the storage-optimized Amazon EC2 instance category serve?"
+    a: Storage optimized Amazon EC2 instances serve workloads that need high sequential read and write access to very large local data sets.
     facts: [storage]
   - id: ec2-034
     q: A team trains machine learning models and renders graphics on GPUs. Which EC2 instance category fits?

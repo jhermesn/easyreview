@@ -2,6 +2,10 @@
 title: AWS Cloud Adoption Framework
 level: foundational
 order: 10
+revised:
+  - date: 2026-12-17
+    note: "The CAF card now contrasts the Align and Launch phases."
+    cards: [cloud-adoption-007]
 facts:
   - id: purpose
     text: The AWS Cloud Adoption Framework (AWS CAF) uses AWS experience and best practices to help organizations digitally transform and accelerate business outcomes through innovative use of AWS.
@@ -104,8 +108,8 @@ cards:
     a: Envision, Align, Launch, Scale.
     facts: [phases, phase-details]
   - id: cloud-adoption-007
-    q: In the AWS Cloud Adoption Framework journey, in which phase does a company find capability gaps and stakeholder concerns?
-    a: Align.
+    q: In an AWS Cloud Adoption Framework transformation plan, what work distinguishes Align from Launch?
+    a: Align identifies capability gaps across the six perspectives; Launch delivers pilots in production.
     facts: [phase-details]
   - id: cloud-adoption-008
     q: Which AWS Cloud Adoption Framework perspective has the CFO and CEO among its common stakeholders and makes sure cloud investments serve business outcomes?

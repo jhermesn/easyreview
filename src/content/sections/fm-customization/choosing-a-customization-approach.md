@@ -2,6 +2,10 @@
 title: Choosing a customization approach
 level: foundational
 order: 10
+revised:
+  - date: 2026-12-17
+    note: "The customization card now asks which approaches come first and why pre-training is the most demanding."
+    cards: [fm-customization-001]
 facts:
   - id: order
     text: Prioritize prompt engineering and RAG before model customization; start with the least resource-intensive option and move to more advanced methods only if needed.
@@ -29,8 +33,8 @@ facts:
     source: https://docs.aws.amazon.com/nova/latest/userguide/prompting-examples.html
 cards:
   - id: fm-customization-001
-    q: Order these customization approaches from least to most cost and effort - fine-tuning, prompt engineering, continued pre-training, RAG, pre-training from scratch.
-    a: Prompt engineering, RAG, fine-tuning, continued pre-training, pre-training from scratch.
+    q: For an Amazon Bedrock foundation-model team with limited development resources, which approaches should it try before changing model weights, and what makes building from scratch the most demanding path?
+    a: Prompt engineering and RAG come before model customization because they are less resource-intensive. Pre-training from scratch requires GPU clusters running continuously for weeks.
     facts: [order, pretraining]
   - id: fm-customization-002
     q: A company wants answers grounded in product manuals that are updated every week. Which approach fits best?

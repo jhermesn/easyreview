@@ -38,8 +38,8 @@ cards:
     a: "An active/standby broker: two brokers in two AZs on shared Amazon EFS storage."
     facts: [active-standby]
   - id: amazon-mq-003
-    q: Which message broker engines does Amazon MQ manage?
-    a: "Apache ActiveMQ Classic and RabbitMQ."
+    q: "When Amazon MQ provides the managed broker layer, which broker engines can it operate?"
+    a: "Amazon MQ manages Apache ActiveMQ Classic and RabbitMQ."
     facts: [what]
   - id: amazon-mq-004
     q: A RabbitMQ workload on Amazon MQ needs high availability across Availability Zones. Which deployment fits?

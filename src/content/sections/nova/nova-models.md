@@ -58,8 +58,8 @@ cards:
     a: Amazon Nova Sonic, the speech-to-speech model.
     facts: [sonic]
   - id: nova-006
-    q: Can Amazon Nova Micro analyze an uploaded image?
-    a: "No. Nova Micro is text-only; Nova Lite, Pro and Premier accept images and video."
+    q: "For an Amazon Nova workflow that accepts image input, which models support that input, and what input limitation applies to Nova Micro?"
+    a: "Nova Micro is text-only; Nova Lite, Pro and Premier accept images and video."
     trap: true
     facts: [micro, lite, pro-premier]
   - id: nova-007

@@ -43,8 +43,8 @@ cards:
     a: Dedicated Hosts, which give a physical server and support per-socket, per-core and per-VM licenses.
     facts: [dedicated-host]
   - id: ec2-052
-    q: Which EC2 purchasing option can give up to a 90% discount compared with On-Demand?
-    a: Spot Instances.
+    q: When comparing Amazon EC2 Spot Instances with On-Demand prices, what is the maximum stated discount?
+    a: Spot Instances can be available at up to a 90% discount compared with On-Demand prices.
     facts: [spot-90]
   - id: ec2-053
     q: Which Savings Plans type gives the largest EC2 discount, and what does it tie you to?

@@ -30,8 +30,8 @@ cards:
     a: Data lineage tracking.
     facts: [lineage]
   - id: ai-security-governance-012
-    q: What does ISO/IEC 42001 certification indicate about an organization's AI management practices?
-    a: ISO/IEC 42001, for Artificial Intelligence Management Systems.
+    q: An organization is applying ISO/IEC 42001 to its AI work. Which management system does the standard guide it to establish, implement, maintain and improve?
+    a: An Artificial Intelligence Management System (AIMS).
     facts: [iso42001]
   - id: ai-security-governance-015
     q: Why do LLMs hallucinate?
@@ -55,6 +55,9 @@ cards:
     trap: true
     facts: [scopes, matrix]
 revised:
+  - date: 2026-12-17
+    note: "The ISO/IEC 42001 card now asks which management system the standard guides."
+    cards: [ai-security-governance-012]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [ai-security-governance-007]

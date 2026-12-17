@@ -2,6 +2,10 @@
 title: MLOps, monitoring and governance
 level: foundational
 order: 50
+revised:
+  - date: 2026-12-17
+    note: "The Model Card flashcard now contrasts governance documentation with drift monitoring."
+    cards: [sagemaker-ai-021]
 facts:
   - id: pipelines
     text: A SageMaker AI pipeline is a series of connected steps in a directed acyclic graph (DAG), built with a drag-and-drop UI or the Pipelines SDK, that automates ML workflows.
@@ -39,9 +43,9 @@ cards:
     a: SageMaker Pipelines (a DAG of ML workflow steps).
     facts: [pipelines]
   - id: sagemaker-ai-021
-    q: An auditor asks for one document per model with its intended use, risk rating, training data and evaluation results. Which SageMaker AI feature fits?
-    a: SageMaker Model Cards.
-    facts: [model-cards]
+    q: Does a SageMaker Model Card watch a deployed model for drift?
+    a: No. A Model Card is governance documentation of the model's intended use, risk rating, training details and evaluation results; SageMaker Model Monitor watches production models for drift.
+    facts: [model-cards, model-monitor]
   - id: sagemaker-ai-022
     q: A model's accuracy drops months after launch because customer behavior changed. What is this, and what fixes it?
     a: Drift (data or concept drift). Detect it with monitoring and retrain the model on recent, representative data.

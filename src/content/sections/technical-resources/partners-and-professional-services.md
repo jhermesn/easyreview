@@ -60,8 +60,8 @@ cards:
     a: Access to partner programs, AWS training and certifications, incentives, funding and tools, and a way to reach AWS customers through AWS Marketplace.
     facts: [partner-benefits, partner-types]
   - id: technical-resources-010
-    q: Which AWS Support plans give a customer a designated Technical Account Manager?
-    a: AWS Enterprise Support and AWS Unified Operations.
+    q: What named technical-contact benefit do AWS Enterprise Support and AWS Unified Operations share?
+    a: A designated Technical Account Manager is provided with AWS Enterprise Support and AWS Unified Operations.
     facts: [tam]
   - id: technical-resources-011
     q: Is AWS Professional Services the same as AWS Support?
@@ -77,8 +77,8 @@ cards:
     a: "In AWS Partner Central, in the AWS Management Console."
     facts: [partner-central]
   - id: technical-resources-019
-    q: "Which AWS team can help a company design and migrate its AWS workloads?"
-    a: "AWS Professional Services helps organizations design, build, migrate and manage AWS workloads."
+    q: "When an organization engages AWS Professional Services for an AWS workload, which lifecycle activities can the team support?"
+    a: "Design, build, migrate and manage AWS workloads. AWS Professional Services supports organizations across these activities."
     facts: [proserve]
   - id: technical-resources-020
     q: "What replaced the former AWS technology and consulting partner types?"

@@ -29,8 +29,8 @@ facts:
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html
 cards:
   - id: ai-ml-fundamentals-019
-    q: Which neural network type is best known for image classification?
-    a: A convolutional neural network (CNN).
+    q: For image classification and recognition, what property makes a convolutional neural network (CNN) useful?
+    a: A convolutional neural network uses hidden layers that apply convolutions, making it useful for image classification and recognition.
     facts: [cnn]
   - id: ai-ml-fundamentals-020
     q: Which neural network type processes sequences one step at a time, for example in time-series forecasting?

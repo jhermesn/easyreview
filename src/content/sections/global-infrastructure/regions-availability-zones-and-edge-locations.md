@@ -72,8 +72,8 @@ cards:
     a: A Region is a geographic area that contains multiple isolated Availability Zones. Each public Region has at least three.
     facts: [region, three-azs]
   - id: global-infrastructure-002
-    q: What is an AWS Availability Zone?
-    a: One or more discrete data centers with independent, redundant power, networking and connectivity inside a Region.
+    q: For an AWS workload designed to withstand a local infrastructure failure, why can spreading resources across Availability Zones reduce shared-failure risk?
+    a: Each Availability Zone consists of one or more data centers with independent, redundant power, networking and connectivity within a Region.
     facts: [az]
   - id: global-infrastructure-003
     q: A company runs its web servers in one Availability Zone and wants the application to survive the loss of that zone. What should it do?

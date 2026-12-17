@@ -115,8 +115,8 @@ cards:
     a: "A Secrets Manager interface VPC endpoint with private DNS enabled. The standard Regional name then reaches the service through the private endpoint."
     facts: [private-endpoint]
   - id: secrets-manager-039
-    q: "Where does AWS recommend storing database credentials used by an AWS Lambda function?"
-    a: "Use AWS Secrets Manager rather than storing the credentials in Lambda environment variables."
+    q: "Should an AWS Lambda function keep the database credentials it needs at runtime in its environment variables?"
+    a: "No. AWS recommends AWS Secrets Manager for database credentials rather than Lambda environment variables."
     facts: [lambda-db-secret]
   - id: secrets-manager-040
     q: "How can an AWS Lambda function obtain database credentials without embedding their values in its configuration?"

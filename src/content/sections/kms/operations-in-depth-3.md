@@ -33,7 +33,7 @@ cards:
       - principal-org-id
       - principal-is-aws-service
   - id: kms-057
-    q: "How can a KMS key policy limit grant operations to requests made by an integrated AWS service on a principal's behalf?"
+    q: "Which AWS KMS key-policy condition distinguishes service-managed grant requests from other grant operations?"
     a: "Add `kms:GrantIsForAWSResource` set to `true` on the key policy statement for `kms:CreateGrant`, `kms:ListGrants`, and `kms:RevokeGrant`."
     facts:
       - grant-services

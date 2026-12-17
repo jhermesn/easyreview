@@ -2,6 +2,10 @@
 title: Transparency and explainability
 level: foundational
 order: 30
+revised:
+  - date: 2026-12-17
+    note: "The Model Card flashcard now contrasts Model Cards with AI Service Cards."
+    cards: [responsible-ai-019]
 facts:
   - id: explainability
     text: Explainability provides an understanding of how and why a model makes predictions, which builds trust, enables auditing and supports regulatory requirements.
@@ -45,9 +49,9 @@ cards:
     a: Complex models (deep neural networks) often predict better but are opaque; simpler models are easier to explain but may be less accurate.
     facts: [tradeoff]
   - id: responsible-ai-019
-    q: Which SageMaker AI feature documents a model's intended use and risk rating for governance?
-    a: SageMaker Model Cards.
-    facts: [model-cards]
+    q: How does a SageMaker Model Card differ from an AWS AI Service Card?
+    a: "A Model Card documents one of your own models (intended use, risk rating, training details, metrics and evaluation results); an AI Service Card explains how an AWS AI service is meant to be used and designed responsibly."
+    facts: [model-cards, service-cards]
   - id: responsible-ai-020
     q: An AI system recommends insurance plans. Name two human-centered design practices that build user trust.
     a: Disclose that the recommendation is AI-generated and explain its main factors, and give users a way to give feedback or reach a human for consequential decisions.

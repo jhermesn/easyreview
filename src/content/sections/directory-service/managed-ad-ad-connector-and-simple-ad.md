@@ -94,7 +94,7 @@ cards:
     a: "Against the source Active Directory. IAM Identity Center synchronizes users, groups and memberships, but not passwords."
     facts: [ds-identity-sync]
   - id: directory-service-004
-    q: Which AWS Directory Service option forwards directory requests to an existing Active Directory without caching directory data in AWS?
+    q: In a hybrid authentication setup, what role does AWS Directory Service AD Connector play between an AWS application and an existing Active Directory?
     a: AD Connector forwards directory requests to the existing AD without caching directory information in the cloud.
     facts: [ds-proxy]
   - id: directory-service-005

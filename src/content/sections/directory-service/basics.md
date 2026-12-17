@@ -8,8 +8,8 @@ facts:
     source: https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html#what_is
 cards:
   - id: directory-service-009
-    q: "A company wants to use Microsoft Active Directory with AWS services. Which service provides it?"
-    a: "AWS Directory Service."
+    q: "For AWS resources that need Microsoft Active Directory, what directory capability does AWS Directory Service make available?"
+    a: "Ways to use Microsoft Active Directory with AWS services, provided by AWS Directory Service."
     facts: [managed-ad]
 ---
 AWS Directory Service brings Microsoft Active Directory to AWS, as a managed directory or a connection to an existing one.
