@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER s3/operations-in-depth-4"
+title: Integrity checks, log processing, ACLs and versioned cleanup
 level: professional
 order: 260
 facts:
@@ -116,18 +116,28 @@ cards:
     a: "It denies the request; the parameter verifies bucket ownership."
     facts: [expected-owner]
 ---
-PLACEHOLDER first paragraph.
+S3 operations at this depth cover proving that uploads arrived intact, processing log objects as they land, granting access through ACLs when they are still enabled, and emptying versioned buckets safely.
 
 ### How it works
 
-PLACEHOLDER
+1. Verify uploads with checksums rather than ETags. A multipart upload ETag is not the MD5 of the whole object. S3 compares a supplied checksum and rejects a mismatch with `BadDigest`, and a download can request the stored checksum.
+2. Process arriving log objects with code. An S3 notification carries the bucket and a URL-encoded object key that the consumer decodes; Lambda can then parse the object and index records into OpenSearch Service or upload batches to CloudWatch Logs with `PutLogEvents`.
+3. Request SSE-KMS on an upload with `x-amz-server-side-encryption: aws:kms`. Server access logging adds no delivery charge; normal storage and transfer charges apply.
+4. With ACLs enabled and Object writer ownership, the uploading account owns the object; it can grant the bucket owner access with `PutObjectAcl` or the `bucket-owner-full-control` canned ACL. A bucket policy can require a specific canned ACL for named accounts.
+5. Before deleting a versioned bucket, remove every object version and delete marker; `aws s3 rb --force` does not delete versioned objects. Millions of versions on one object can throttle the bucket with 503 errors.
+6. Add the expected bucket owner to requests so S3 denies them when the bucket belongs to another account.
 
 ### Exam cues
 
-PLACEHOLDER
+- If the question says a multipart upload ETag does not match a local MD5, think S3 checksums, because a multipart ETag is not a whole-object digest.
+- If the question says a log consumer cannot find the object from a notification, think URL-decoding the object key, because S3 encodes it in the event.
+- If the question says an uploader's object is unreadable by the bucket owner under Object writer ownership, think `bucket-owner-full-control` or `PutObjectAcl`, because the uploader owns the object.
+- If the question says a versioned bucket returns 503 on PUT or DELETE, think an object with millions of versions, because that can throttle the bucket.
 
 ### Remember
 
-PLACEHOLDER
+- `WRITE_ACP` changes an ACL; `FULL_CONTROL` includes `READ`, `WRITE`, `READ_ACP` and `WRITE_ACP`.
+- Explicit denies in a bucket policy still apply to objects owned by the uploader.
+- An expected bucket owner mismatch is denied.
 
-> **Trap:** PLACEHOLDER
+> **Trap:** `aws s3 rb --force` looks like a one-step delete, but it leaves object versions and delete markers behind, so a versioned bucket must be emptied version by version first.

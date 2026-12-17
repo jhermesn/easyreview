@@ -36,6 +36,8 @@ function check(file) {
     if (!body.includes('> **Trap:**')) problems.push('body: missing a > **Trap:** block');
     if (/[ \t]$/m.test(body)) problems.push('body: line ends with whitespace (a wrapped or cut-off line)');
   }
+  // New sections start from a placeholder title and body that a writer fills in before publishing.
+  if (/PLACEHOLDER/.test(data.title ?? '') || /PLACEHOLDER/.test(match[2])) problems.push('placeholder title or body left unwritten');
   // Sources are listed once, under "From the AWS docs" (the facts); the body names things without linking out.
   if (/\]\(https?:\/\//.test(match[2])) problems.push('body: external link (put the source in a fact instead)');
   for (const d of data.diagrams ?? []) for (const p of lintDiagram(withDefaults(d))) problems.push(`diagram ${d.id}: ${p}`);
