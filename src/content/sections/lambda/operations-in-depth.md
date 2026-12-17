@@ -27,9 +27,6 @@ facts:
   - id: async-age
     text: MaximumEventAgeInSeconds limits time in the asynchronous queue to at most six hours.
     source: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.html#invocation-async-configuring
-  - id: alb-multivalue
-    text: Enabling lambda.multi_value_headers.enabled on the ALB target group preserves repeated headers and query parameters as arrays; responses must then use multiValueHeaders.
-    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html#multi-value-headers
   - id: extensions
     text: An external Lambda extension is a separate process in the execution environment; an internal extension runs within the runtime process.
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html#lambda-extensions
@@ -76,11 +73,6 @@ cards:
       - async-config
       - async-system-retries
       - async-age
-  - id: lambda-022
-    q: An ALB invokes a Lambda function, but repeated query parameters are lost. What should the team enable?
-    a: Enable lambda.multi_value_headers.enabled on the target group. The request uses arrays for repeated values, and the function must use multiValueHeaders in its response.
-    facts:
-      - alb-multivalue
   - id: lambda-023
     q: How do internal and external Lambda extensions differ?
     a: An internal extension runs inside the runtime process. An external extension runs as a separate process in the same execution environment.
@@ -135,8 +127,7 @@ Lambda operational settings control how asynchronous errors are retried, how fai
 3. An S3 destination is available for failures, including large records that exceed the SNS message limit. Its execution role needs `s3:PutObject` and `s3:ListBucket`; a KMS-encrypted bucket also needs `kms:GenerateDataKey`.
 4. For SQS partial batch responses, enable `ReportBatchItemFailures` in `FunctionResponseTypes` and return failed message IDs as `itemIdentifier` entries in `batchItemFailures`. For FIFO (first-in, first-out), stop at the first failure and return failed and unprocessed messages. Throwing an exception fails the entire batch. With this setting enabled, Lambda does not back off polling when the function returns a response listing failed messages, but an exception or timeout still triggers the backoff.
 5. Set the SQS visibility timeout to at least six times the function timeout plus `MaximumBatchingWindowInSeconds`, as AWS recommends. For Kinesis, `ParallelizationFactor` increases concurrent batches per shard while preserving partition-key order.
-6. For an Application Load Balancer (ALB) Lambda target, enable multi-value headers to preserve repeated headers and query parameters as arrays. The response must then use `multiValueHeaders`.
-7. An external extension runs as a separate process in the execution environment; an internal extension runs inside the runtime process. Lambda can also share Hyperplane network interfaces between functions in the same account that use the same subnet and security-group combination.
+6. An external extension runs as a separate process in the execution environment; an internal extension runs inside the runtime process. Lambda can also share Hyperplane network interfaces between functions in the same account that use the same subnet and security-group combination.
 
 ### Exam cues
 
@@ -144,7 +135,6 @@ Lambda operational settings control how asynchronous errors are retried, how fai
 - If the question says a destination stopped receiving records after a permissions change, think `DestinationDeliveryFailures` and the execution role, because delivery can fail independently.
 - If the question says successful SQS messages are retried with failed ones, think partial batch responses, because the handler can report failed IDs.
 - If the question says a Kinesis consumer needs more concurrent batches per shard while retaining partition-key order, think `ParallelizationFactor`, because it controls that concurrency.
-- If the question says an ALB loses repeated query parameters, think multi-value headers, because the setting preserves them as arrays.
 - If the question says functions in one account use the same subnet and security groups, think Hyperplane interface reuse, because they can share an interface.
 
 ### Remember

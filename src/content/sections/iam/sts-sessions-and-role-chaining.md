@@ -37,6 +37,13 @@ facts:
   - id: issued-session-permissions
     text: "Changing an IAM role permissions policy affects temporary credentials that the role issued earlier; an explicit deny can block their access before expiration."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html#deny-access-to-all-sessions
+  - id: mfa-session-token
+    text: GetSessionToken with MFA returns user temporary credentials with MFA authentication information.
+    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html#API_GetSessionToken
+  - id: mfa-age
+    text: aws:MultiFactorAuthAge measures seconds since MFA authentication and is available only for temporary
+      credentials created with MFA.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-multifactorauthage
 cards:
   - id: iam-014
     q: A pipeline uses role A credentials to assume role B and requests a four-hour STS session. What happens?
@@ -65,6 +72,17 @@ cards:
     q: "An AWS STS role session has not expired when an administrator adds a deny-all permissions policy to the IAM role. Can the previously issued credentials keep using the old permissions?"
     a: "No. Policy updates affect existing role sessions too. The deny blocks their access once the policy update takes effect."
     facts: [issued-session-permissions]
+  - id: iam-050
+    q: An IAM user needs temporary credentials carrying MFA information while retaining user permissions. Which
+      STS operation fits?
+    a: GetSessionToken with MFA information.
+    facts:
+      - mfa-session-token
+  - id: iam-051
+    q: What does the IAM condition key aws:MultiFactorAuthAge measure?
+    a: Seconds since MFA authentication for temporary credentials created with MFA.
+    facts:
+      - mfa-age
 revised:
   - date: 2026-11-23
     note: The temporary credential card now tests Regional endpoint selection.
@@ -79,11 +97,13 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 2. Use that credential set for requests during the session. Retrieve replacement credentials before they expire to keep working.
 3. If those role credentials call `AssumeRole` again, the new session is chained and has a one-hour maximum.
 4. Request credentials through a Regional STS endpoint to reduce latency and align endpoint dependencies with the workload's Region.
+5. An IAM user who needs temporary credentials that carry MFA information, while keeping the user's own permissions, calls `GetSessionToken` with the MFA code. Policies can test `aws:MultiFactorAuthAge`, the seconds since MFA authentication, which exists only for temporary credentials created with MFA.
 
 ### Exam cues
 
 - If the question says a chained role requests four hours, think failed assumption, because a chained API session cannot exceed one hour.
 - If the question says a role has a twelve-hour maximum but no duration was requested, think one-hour session, because the default is separate from the ceiling.
+- If the question says an IAM user needs temporary credentials that prove MFA, think `GetSessionToken` with the MFA code, because it returns user credentials carrying MFA information.
 
 ### Remember
 
@@ -93,5 +113,6 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 - The role maximum setting can range from one to twelve hours.
 - A chained request above 3,600 seconds fails.
 - STS offers Regional endpoints; clients can choose an alternative if the original cannot be reached.
+- `aws:MultiFactorAuthAge` counts seconds since MFA and is present only in MFA-created temporary credentials.
 
 > **Trap:** Raising the target role maximum does not raise the role-chaining limit.

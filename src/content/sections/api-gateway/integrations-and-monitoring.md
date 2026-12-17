@@ -24,6 +24,12 @@ facts:
   - id: proxy-502
     text: "If a Lambda proxy integration returns output in a format other than the expected statusCode, headers and body structure, API Gateway returns 502 Bad Gateway."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html
+  - id: latency-metrics
+    text: The Latency metric covers the time from receiving a client request to returning the response, including IntegrationLatency, which is only the time the backend takes to respond.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html#api-gateway-metrics
+  - id: cache-metrics
+    text: With API caching on, CacheHitCount counts requests served from the cache and CacheMissCount counts requests served by the backend; their Average statistic gives the hit and miss rates.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html#api-gateway-metrics
 cards:
   - id: api-gateway-040
     q: Which REST API integration type should you use to call a Lambda function with the least setup?
@@ -46,6 +52,14 @@ cards:
     q: "An Amazon API Gateway REST API calls multiple HTTP backends that share a similar format, and you want to transform requests and responses with reusable templates. Which integration type fits?"
     a: "Use a custom HTTP integration (or Lambda custom integration for Lambda) with mapping templates.\nYou can reuse those mappings across backends with similar formats."
     facts: [custom-mapping, integration-types]
+  - id: api-gateway-042
+    q: An API's Latency metric is high, but IntegrationLatency is low. Where is the time going?
+    a: In API Gateway itself rather than the backend, since Latency includes IntegrationLatency plus API Gateway overhead.
+    facts: [latency-metrics]
+  - id: api-gateway-045
+    q: How do you measure whether an API Gateway cache is effective?
+    a: Watch CacheHitCount and CacheMissCount. Their Average statistic gives the cache hit and miss rates.
+    facts: [cache-metrics]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -59,6 +73,7 @@ An integration connects an API method to its backend. The integration type decid
 2. The integration request sends the call to the backend: as is for proxy types, or through mapping templates for AWS and HTTP custom types.
 3. The backend has up to the integration timeout to answer (29 seconds by default).
 4. API Gateway returns the response. With HTTP API CORS configured, it also answers preflight OPTIONS requests automatically.
+5. Monitor `Latency`, the full time from request to response, beside `IntegrationLatency`, the backend's share of it. With caching on, the `Average` of `CacheHitCount` and `CacheMissCount` gives the hit and miss rates.
 
 | Integration type | Backend | Mappings |
 |---|---|---|
@@ -72,6 +87,8 @@ An integration connects an API method to its backend. The integration type decid
 - If the question says call Lambda with the least configuration, think Lambda proxy integration.
 - If the question says reject bad input before it reaches the backend, think request validation.
 - If a browser fails an HTTP API preflight request, configure CORS so API Gateway answers OPTIONS requests automatically.
+- If the question says `Latency` is high but `IntegrationLatency` is low, think time spent in API Gateway rather than the backend, because `Latency` includes the integration time plus the gateway's own work.
+- If the question says measure how well an API cache works, think `CacheHitCount` and `CacheMissCount`, because their averages give the hit and miss rates.
 
 ### Remember
 

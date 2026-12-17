@@ -72,6 +72,9 @@ facts:
   - id: function-url-concurrency
     text: "Reserved concurrency caps concurrent Lambda function URL invocations; exceeding the limit returns HTTP 429."
     source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html#urls-throttling
+  - id: alb-multivalue
+    text: Enabling lambda.multi_value_headers.enabled on the ALB target group preserves repeated headers and query parameters as arrays; responses must then use multiValueHeaders.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html#multi-value-headers
 diagrams:
   - id: lambda-async-invocation-flow
     title: Asynchronous invocation separates acceptance from execution
@@ -197,6 +200,11 @@ cards:
     q: "A team must cap simultaneous AWS Lambda executions reached through a function URL. Which control should it configure, and what happens above the limit?"
     a: "Set reserved concurrency on the function. Function URL requests above that concurrency limit receive HTTP 429."
     facts: [function-url-concurrency]
+  - id: lambda-022
+    q: An ALB invokes a Lambda function, but repeated query parameters are lost. What should the team enable?
+    a: Enable lambda.multi_value_headers.enabled on the target group. The request uses arrays for repeated values, and the function must use multiValueHeaders in its response.
+    facts:
+      - alb-multivalue
 revised:
   - date: 2026-11-19
     note: The maximum Lambda function timeout is now 1,800 seconds (30 minutes), up from 900 seconds (15 minutes).
@@ -212,6 +220,7 @@ Lambda runs function code in response to invocations, meaning requests to execut
 4. An event source mapping, a Lambda resource that reads a queue or stream, follows its source-specific retry rules. For SQS, configure visibility timeout and the source queue's redrive policy, which moves repeatedly received messages to a failure queue.
 5. Set timeout, memory, and temporary storage for the work. More memory also provides more CPU capacity. Each environment has its own encrypted `/tmp` scratch directory.
 6. Reserved concurrency caps simultaneous function URL executions; excess requests receive HTTP 429.
+7. When an Application Load Balancer (ALB) invokes a function, enable multi-value headers on the target group to keep repeated headers and query parameters as arrays; the function must then reply with `multiValueHeaders`.
 
 | Invocation path | Result delivery | Function-error retry owner |
 |---|---|---|
@@ -225,6 +234,7 @@ An Application Load Balancer (ALB) invokes a Lambda target directly with a JSON 
 
 - If the question says a synchronous Lambda call failed, think caller retry logic, because Lambda does not automatically retry that function error.
 - If the question says CPU-bound Lambda processing is slow, think increasing memory, because CPU capacity scales with memory.
+- If the question says an ALB-invoked function loses repeated query parameters, think multi-value headers on the target group, because that setting passes them as arrays.
 
 ### Remember
 

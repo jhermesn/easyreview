@@ -6,9 +6,6 @@ facts:
   - id: groups-account-quota
     text: "IAM sets a quota for the number of user groups in an AWS account."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-quotas-entities
-  - id: billing-console-gate
-    text: "For Billing console pages governed by Activate IAM Access, the root user enables that account setting when needed and the caller must have suitable IAM permissions; accounts created as AWS Organizations members have the setting enabled by default."
-    source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html#ControllingAccessWebsite-Activate
   - id: date-boundary
     text: DateGreaterThan and DateLessThan exclude their boundary timestamps, whereas DateGreaterThanEquals and DateLessThanEquals include them.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html
@@ -26,10 +23,6 @@ cards:
     q: "Does IAM limit the number of user groups in an AWS account?"
     a: "Yes. IAM sets an account quota for user groups."
     facts: [groups-account-quota]
-  - id: iam-117
-    q: "An IAM role has billing permissions but cannot open Billing console pages governed by Activate IAM Access. What account setting should the administrator check?"
-    a: "Activate IAM Access. The root user enables the setting when needed; the role also needs appropriate IAM permissions. Organizations-created member accounts enable the setting by default."
-    facts: [billing-console-gate]
   - id: iam-150
     q: In an IAM date condition, how do DateGreaterThan and DateLessThan treat the exact boundary timestamp compared with DateGreaterThanEquals and DateLessThanEquals?
     a: "`DateGreaterThan` and `DateLessThan` exclude the boundary timestamp. The `Equals` variants include it."
@@ -54,20 +47,18 @@ revised:
     note: The MFA card now tests device registration and sign-in limits.
     cards: [iam-099]
 ---
-Some IAM problems come from account settings and stored configuration, not from policy logic. A group quota, a billing console setting, a date boundary, an expired signing certificate or a missing ACM Region can each block work even when the policies look right.
+Some IAM problems come from account settings and stored configuration, not from policy logic. A group quota, a date boundary, an expired signing certificate or a missing ACM Region can each block work even when the policies look right.
 
 ### How it works
 
 1. IAM sets a quota on the number of user groups in an account. Check the quota in the IAM quotas reference before planning many groups.
-2. For Billing console pages governed by **Activate IAM Access**, the root user enables that account setting when needed. The caller also needs suitable IAM permissions. Accounts created as AWS Organizations members have the setting enabled by default.
-3. In date conditions, `DateGreaterThan` and `DateLessThan` exclude the boundary timestamp. `DateGreaterThanEquals` and `DateLessThanEquals` include it.
-4. When SAML federation fails signature validation after the identity provider rotates its signing certificate, update the IAM SAML provider with the new metadata document.
-5. Store SSL/TLS server certificates in ACM where possible. IAM can also store them, and must be used in Regions that ACM does not support.
+2. In date conditions, `DateGreaterThan` and `DateLessThan` exclude the boundary timestamp. `DateGreaterThanEquals` and `DateLessThanEquals` include it.
+3. When SAML federation fails signature validation after the identity provider rotates its signing certificate, update the IAM SAML provider with the new metadata document.
+4. Store SSL/TLS server certificates in ACM where possible. IAM can also store them, and must be used in Regions that ACM does not support.
 
 ### Exam cues
 
 - If the question says an account cannot create more groups, think the group quota, because IAM limits user groups per account.
-- If the question says a role with billing permissions cannot open certain Billing pages, think **Activate IAM Access**, because the root user enables it and the caller also needs IAM permissions.
 - If the question says a time window must include its exact end time, think the `Equals` date operators, because the plain ones exclude the boundary.
 - If the question says SAML users fail signature validation after a certificate rotation, think updating the IAM SAML provider metadata, because the new signing certificate must reach IAM.
 - If the question says a server certificate is needed in a Region without ACM, think IAM certificate storage, because IAM must be used there.
@@ -75,9 +66,8 @@ Some IAM problems come from account settings and stored configuration, not from 
 ### Remember
 
 - Group count is limited by an account quota.
-- Organizations member accounts start with Activate IAM Access enabled.
 - `DateGreaterThan` and `DateLessThan` exclude the boundary; the `Equals` forms include it.
 - Fix SAML signature failures after rotation with the new metadata document.
 - ACM is preferred for server certificates; IAM is the fallback in unsupported Regions.
 
-> **Trap:** Billing permissions in a policy are not enough on their own. For pages governed by Activate IAM Access, the account setting must also be enabled.
+> **Trap:** `DateLessThan` stops just before the boundary timestamp. A window that must include its exact end time needs `DateLessThanEquals`.

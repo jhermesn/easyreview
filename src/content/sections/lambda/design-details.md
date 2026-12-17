@@ -39,6 +39,9 @@ facts:
   - id: env-secrets
     text: AWS recommends Secrets Manager for sensitive values such as database credentials and API keys rather than environment variables.
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars
+  - id: execution-environment-log-stream
+    text: "A Lambda execution environment writes to one CloudWatch Logs stream throughout its lifetime, so invocations that reuse that environment share a stream."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html#monitoring-cloudwatchlogs-console
 cards:
   - id: lambda-033
     q: A same-account Lambda client uses IAM authorization for EFS. Must both its role policy and the EFS file-system policy contain an allow for every action?
@@ -79,6 +82,10 @@ cards:
     q: "Lambda environment variables hold third-party API keys that must also be protected in transit, not only at rest. What does Lambda offer?"
     a: "Console helpers for encryption in transit: they encrypt the chosen variables client-side with a KMS key, and the function decrypts them at runtime."
     facts: [env-helpers]
+  - id: lambda-090
+    q: "An AWS Lambda function writes several invocation request IDs into one CloudWatch Logs stream. Does each invocation need a separate stream?"
+    a: "No. One execution environment keeps the same stream for its lifetime; invocations reusing that environment share it."
+    facts: [execution-environment-log-stream]
 ---
 Lambda clients and function URLs use different access controls for file systems, callers, and browser requests, and environment variables have their own encryption choices. Knowing which policy or setting applies helps identify the missing permission or configuration.
 
@@ -91,6 +98,7 @@ Lambda clients and function URLs use different access controls for file systems,
 5. Configure cross-origin resource sharing (CORS) on the function URL to specify permitted browser origins, methods, and request headers.
 6. Lambda encrypts environment variables at rest with an AWS managed KMS key by default. Choose a customer managed key to control who can decrypt them in the console. For credentials and API keys, AWS recommends Secrets Manager instead.
 7. For protection in transit, turn on the console encryption helpers: they encrypt chosen variables client-side with a KMS key. The function code then decrypts them, and its execution role needs permission to decrypt.
+8. An execution environment writes to one CloudWatch Logs stream for its whole lifetime, so invocations that reuse it share that stream and one stream can hold many request IDs.
 
 ### Exam cues
 
@@ -100,6 +108,7 @@ Lambda clients and function URLs use different access controls for file systems,
 - If the question says a browser on another domain sends a custom header to a function URL, think CORS settings, because they specify permitted origins and headers.
 - If the question says limit who can decrypt Lambda environment variables, think a customer managed KMS key, because its permissions control decryption.
 - If the question says environment variables must also be protected in transit, think the console encryption helpers, because they encrypt values client-side before sending.
+- If the question says one log stream holds several invocation request IDs, think execution environment reuse, because a stream lasts as long as its environment.
 
 ### Remember
 

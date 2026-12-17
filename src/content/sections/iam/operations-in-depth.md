@@ -24,13 +24,6 @@ facts:
   - id: generation-data-gap
     text: Policy generation does not identify action-level activity for data events such as S3 object data events.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html#access-analyzer-policy-generation-know
-  - id: mfa-session-token
-    text: GetSessionToken with MFA returns user temporary credentials with MFA authentication information.
-    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html#API_GetSessionToken
-  - id: mfa-age
-    text: aws:MultiFactorAuthAge measures seconds since MFA authentication and is available only for temporary
-      credentials created with MFA.
-    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-multifactorauthage
   - id: credential-vpc
     text: Compare aws:SourceVpc with aws:Ec2InstanceSourceVpc to require EC2 role credentials to be used through
       an endpoint in their original VPC.
@@ -124,17 +117,6 @@ cards:
     facts:
       - generation-passrole-gap
       - generation-data-gap
-  - id: iam-050
-    q: An IAM user needs temporary credentials carrying MFA information while retaining user permissions. Which
-      STS operation fits?
-    a: GetSessionToken with MFA information.
-    facts:
-      - mfa-session-token
-  - id: iam-051
-    q: What does the IAM condition key aws:MultiFactorAuthAge measure?
-    a: Seconds since MFA authentication for temporary credentials created with MFA.
-    facts:
-      - mfa-age
   - id: iam-029
     q: A security team wants stolen EC2 role credentials rejected outside their original VPC and private address.
       Which IAM context keys should it compare?
@@ -223,11 +205,10 @@ IAM operational safeguards help teams review policies and control how temporary 
 
 1. To detect added access, use a custom policy check against a reference policy. Grammar validation does not compare permission scope with the baseline.
 2. Create external access analyzers in each Region with supported resources. Unused access findings do not depend on Region.
-3. Use `GetSessionToken` with MFA for IAM user temporary credentials carrying MFA information. `aws:MultiFactorAuthAge` measures seconds since authentication and is available only for temporary credentials created with MFA.
-4. To restrict EC2 role credentials to their original network, compare `aws:SourceVpc` with `aws:Ec2InstanceSourceVpc`, and `aws:VpcSourceIp` with `aws:Ec2InstanceSourcePrivateIPv4`. AWS's example checks for `ec2:SourceInstanceARN` and exempts forwarded service calls with `aws:ViaAWSService`.
-5. For IAM Identity Center attribute-based access control (ABAC), select and map access-control attributes. For example, map `Department` to `${path:enterprise.department}`. Identity Center passes selected attributes as session tags; policies can compare `aws:PrincipalTag/Department` with a supported resource tag.
-6. A role receiving provider session tags needs `sts:TagSession` in its trust policy. Restrict the permitted tag keys and values.
-7. For policy variables, substitute only inside the resource component of a `Resource` ARN, after its fifth colon. Condition values accept variables with string or ARN operators.
+3. To restrict EC2 role credentials to their original network, compare `aws:SourceVpc` with `aws:Ec2InstanceSourceVpc`, and `aws:VpcSourceIp` with `aws:Ec2InstanceSourcePrivateIPv4`. AWS's example checks for `ec2:SourceInstanceARN` and exempts forwarded service calls with `aws:ViaAWSService`.
+4. For IAM Identity Center attribute-based access control (ABAC), select and map access-control attributes. For example, map `Department` to `${path:enterprise.department}`. Identity Center passes selected attributes as session tags; policies can compare `aws:PrincipalTag/Department` with a supported resource tag.
+5. A role receiving provider session tags needs `sts:TagSession` in its trust policy. Restrict the permitted tag keys and values.
+6. For policy variables, substitute only inside the resource component of a `Resource` ARN, after its fifth colon. Condition values accept variables with string or ARN operators.
 
 | Policy element or key | Evaluation rule |
 |---|---|

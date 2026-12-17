@@ -23,18 +23,6 @@ facts:
   - id: client-sdk
     text: API Gateway GetSdk generates a client SDK for a REST API and a stage.
     source: https://docs.aws.amazon.com/apigateway/latest/api/API_GetSdk.html#API_GetSdk
-  - id: stage-cache-ttl
-    text: REST API cache TTL defaults to 300 seconds, has a maximum of 3600 seconds, and zero disables caching.
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html#api-gateway-caching
-  - id: stage-cache-method
-    text: Default method-level caching applies to GET methods; other methods require a method override.
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html#enable-api-gateway-caching
-  - id: stage-cache-resize
-    text: Changing REST API cache capacity replaces the cache instance and deletes its existing cached data.
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html#enable-api-gateway-caching
-  - id: stage-cache-invalidate
-    text: A client can refresh a REST API cache entry with Cache-Control max-age=0; if authorization is required, the client needs execute-api:InvalidateCache. Cross-account invalidation is unsupported.
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html#invalidate-method-caching
   - id: http-default-stage
     text: An HTTP API $default stage is served from the base API URL without a stage name in the path.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-stages.html
@@ -50,15 +38,6 @@ facts:
   - id: mock
     text: A MOCK integration returns a response from API Gateway without calling a backend, which helps test the integration setup without backend charges and lets teams work in parallel.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-integration-types.html#api-gateway-api-integration-types
-  - id: latency-metrics
-    text: The Latency metric covers the time from receiving a client request to returning the response, including IntegrationLatency, which is only the time the backend takes to respond.
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html#api-gateway-metrics
-  - id: cache-metrics
-    text: With API caching on, CacheHitCount counts requests served from the cache and CacheMissCount counts requests served by the backend; their Average statistic gives the hit and miss rates.
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html#api-gateway-metrics
-  - id: openapi-import
-    text: "API Gateway can create or update a REST API by importing an OpenAPI 2.0 or 3.0 definition file, and can export an API as an OpenAPI definition."
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api.html#api-gateway-import-api
   - id: proxy-502
     text: "With a Lambda proxy integration, a function response that is not in the required format makes API Gateway return 502 Bad Gateway."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html
@@ -99,27 +78,6 @@ cards:
     a: GetSdk generates a client SDK for the REST API and stage.
     facts:
       - client-sdk
-  - id: api-gateway-019
-    q: What are the default and maximum TTL values for an API Gateway REST API cache?
-    a: The default is 300 seconds and the maximum is 3600 seconds. Zero disables caching.
-    facts:
-      - stage-cache-ttl
-  - id: api-gateway-020
-    q: A team enables default method-level caching for an API Gateway REST API stage. Are POST responses cached automatically?
-    a: No. Default method-level caching applies to GET methods; use a method override for POST.
-    trap: true
-    facts:
-      - stage-cache-method
-  - id: api-gateway-021
-    q: What happens to cached responses when an API Gateway REST API stage cache is resized?
-    a: The cache instance is replaced and existing cached data is deleted.
-    facts:
-      - stage-cache-resize
-  - id: api-gateway-023
-    q: How can an authorized client refresh one API Gateway REST API cache entry?
-    a: Send Cache-Control max-age=0. When authorization is required, the client needs execute-api:InvalidateCache. Cross-account invalidation is unsupported.
-    facts:
-      - stage-cache-invalidate
   - id: api-gateway-024
     q: Which API Gateway HTTP API stage is served from the base API URL without a stage path?
     a: The $default stage.
@@ -143,18 +101,6 @@ cards:
     q: A frontend team needs a working API endpoint that returns fixed responses before the backend exists. Which integration type fits?
     a: A MOCK integration, which answers from API Gateway without calling any backend.
     facts: [mock]
-  - id: api-gateway-042
-    q: An API's Latency metric is high, but IntegrationLatency is low. Where is the time going?
-    a: In API Gateway itself rather than the backend, since Latency includes IntegrationLatency plus API Gateway overhead.
-    facts: [latency-metrics]
-  - id: api-gateway-045
-    q: How do you measure whether an API Gateway cache is effective?
-    a: Watch CacheHitCount and CacheMissCount. Their Average statistic gives the cache hit and miss rates.
-    facts: [cache-metrics]
-  - id: api-gateway-046
-    q: "A team keeps its REST API definition in an OpenAPI file in Git. How does it create the API in API Gateway from that file?"
-    a: "Import the OpenAPI 2.0 or 3.0 definition into API Gateway, which builds or updates the REST API from it."
-    facts: [openapi-import]
   - id: api-gateway-049
     q: What response issue can cause API Gateway to return 502 for a Lambda proxy integration?
     a: "The function returns a response **not in the proxy integration format** (statusCode, headers, body). API Gateway answers 502 when it cannot use the output."
@@ -174,16 +120,14 @@ revised:
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [api-gateway-010]
 ---
-API Gateway offers settings and diagnostics for operating deployed APIs, from stage configuration and caching to integration troubleshooting and client SDK generation.
+API Gateway offers settings and diagnostics for operating deployed APIs, from stage configuration to integration troubleshooting and client SDK generation.
 
 ### How it works
 
 1. For a REST API, redeploy changes to resources, methods, integrations, authorizers or models. Changes to stage settings and usage plans do not need redeployment.
 2. Stage variables can select a backend endpoint within the configured integration type. When a variable supplies a Lambda function name, configure invoke permission manually.
-3. Configure REST API caching for methods and choose a time to live (TTL). A client can refresh an entry with `Cache-Control: max-age=0`; when authorization is required, it needs `execute-api:InvalidateCache`. Resizing replaces the cache and deletes its data.
-4. Use a mapping template in Velocity Template Language (VTL) to transform a REST API integration request or response. A MOCK integration returns a response without calling a backend. Mapping templates | Integration types
-5. Compare `Latency`, which includes the backend response time, with `IntegrationLatency`, which measures that backend time. With caching on, use the `Average` statistic of `CacheHitCount` and `CacheMissCount` for hit and miss rates.
-6. Import an OpenAPI definition to create or update a REST API, or export the API as a definition. After deploying to a stage, use `GetSdk` to generate a client software development kit (SDK) for that API and stage. OpenAPI import and export | GetSdk
+3. Use a mapping template in Velocity Template Language (VTL) to transform a REST API integration request or response. A MOCK integration returns a response without calling a backend. Mapping templates | Integration types
+4. After deploying a REST API to a stage, use `GetSdk` to generate a client software development kit (SDK) for that API and stage.
 
 ### Exam cues
 
@@ -191,16 +135,12 @@ API Gateway offers settings and diagnostics for operating deployed APIs, from st
 - If the question says a stage variable selects a Lambda function but invocation fails, check the target's invoke permission, because it must be configured manually.
 - If the question says a backend needs a different request body, think an integration request mapping template, because it transforms the payload before the backend is called.
 - If the question says a frontend needs responses before the backend exists, think MOCK integration, because API Gateway answers without a backend.
-- If the question says overall latency is high but integration latency is low, compare the two metrics, because overall latency includes more than the backend response time.
 - If the question says a Lambda proxy integration returns 502, check the function response format, because an incorrectly formatted response causes that error.
 - If the question says automate SDK generation for a stage, think `GetSdk`, because it generates an SDK for the specified REST API and stage.
 
 ### Remember
 
-- REST API cache TTL defaults to 300 seconds, has a maximum of 3600 seconds, and zero disables caching. Default method caching covers GET; other methods need an override.
-- Cross-account cache invalidation is unsupported.
 - An HTTP API `$default` stage uses the base API URL without a stage name in the path.
 - A REST API defaults to 10 stages per API, an adjustable quota. The limit of 100 stage variables per stage cannot be increased.
-- OpenAPI 2.0 and 3.0 definitions can be imported.
 
 > **Trap:** A stage variable can change the backend endpoint, but it cannot switch an HTTP proxy integration to a Lambda proxy integration.

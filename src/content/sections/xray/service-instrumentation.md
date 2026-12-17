@@ -63,6 +63,17 @@ facts:
   - id: s3-sdk-tracing
     text: "An application instrumented with the X-Ray SDK can trace calls made to Amazon S3 through an AWS SDK."
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-services-s3.html
+  - id: bridge
+    text: For the documented ECS bridge setup, link the app to the daemon and set
+      AWS_XRAY_DAEMON_ADDRESS to its address.
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ecs.html
+  - id: awsvpc
+    text: The documented ECS awsvpc setup omits the bridge link, hostPort, and AWS_XRAY_DAEMON_ADDRESS.
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ecs.html
+  - id: ecs-2
+    text: An ECS application can run an X-Ray daemon container alongside the application and authorize
+      trace uploads through the task role.
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ecs.html
 diagrams:
   - id: xray-ecs-upload
     title: Existing SDK trace upload from an ECS task
@@ -175,6 +186,12 @@ cards:
     q: "How can an application trace its AWS SDK calls to Amazon S3 with AWS X-Ray?"
     a: "Instrument the application with the X-Ray SDK."
     facts: [s3-sdk-tracing]
+  - id: xray-018
+    q: An ECS team uses the X-Ray daemon in bridge mode. How does its configuration differ from the
+      documented awsvpc example?
+    a: Bridge mode uses a container link and AWS_XRAY_DAEMON_ADDRESS. The awsvpc example omits that
+      link, address variable, and hostPort. The task role authorizes trace uploads.
+    facts: [bridge, awsvpc, ecs-2]
 ---
 Instrumentation adds tracing code or configuration that records application work for collection. AWS recommends OpenTelemetry for application instrumentation and supports sending its traces to X-Ray.
 
@@ -184,6 +201,7 @@ Instrumentation adds tracing code or configuration that records application work
 2. Choose the collection path. The X-Ray daemon receives SDK segments over UDP, the network protocol used for segment delivery, on port 2000. The CloudWatch agent can also collect traces from EC2 and on-premises servers.
 3. Give the uploader permission to send traces. An ECS daemon uses the task role, the identity assigned to application containers. Lambda uses its execution role.
 4. Enable managed tracing where needed: Active for Lambda, and stage tracing plus redeployment for API Gateway REST APIs.
+5. On Amazon ECS, run the X-Ray daemon as a container beside the application and let the task role authorize trace uploads. In the documented bridge setup, link the application to the daemon and set `AWS_XRAY_DAEMON_ADDRESS`; the awsvpc setup needs neither the link, `hostPort` nor that variable.
 
 | Platform | Configuration to recognize |
 |---|---|
@@ -205,6 +223,7 @@ Since February 25, 2026, the X-Ray SDKs and daemon are in maintenance with secur
 - If the question says API Gateway has traces but Lambda does not, think Lambda Active tracing and role permissions, because default PassThrough forwards context without automatic segments.
 - If the question says an ECS daemon cannot upload, think task-role permissions, because that role authorizes its API calls.
 - If the question says choose new application instrumentation, think OpenTelemetry, because AWS recommends it following SDK and daemon maintenance.
+- If the question says an ECS task in bridge networking sends traces to a daemon container, think a container link plus `AWS_XRAY_DAEMON_ADDRESS`, because the documented bridge setup uses both.
 
 ### Remember
 
@@ -212,5 +231,6 @@ Since February 25, 2026, the X-Ray SDKs and daemon are in maintenance with secur
 - CloudFormation Lambda: TracingConfig with Mode: Active. SAM: Tracing: Active.
 - X-Ray daemon receiver: UDP 2000.
 - API Gateway X-Ray support is for REST APIs.
+- ECS awsvpc tasks reach the daemon without a link, `hostPort` or `AWS_XRAY_DAEMON_ADDRESS`.
 
 > **Trap:** PassThrough does not automatically emit Lambda traces even when the upstream header requests sampling. Enable Active tracing for native Lambda segments.

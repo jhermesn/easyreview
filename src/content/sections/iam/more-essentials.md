@@ -41,6 +41,9 @@ facts:
     text: External access analysis covers resources in the analyzer Region; create analyzers in each Region with
       supported resources.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html#what-is-access-analyzer-resource-identification
+  - id: billing-console-gate
+    text: "For Billing console pages governed by Activate IAM Access, the root user enables that account setting when needed and the caller must have suitable IAM permissions; accounts created as AWS Organizations members have the setting enabled by default."
+    source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html#ControllingAccessWebsite-Activate
 cards:
   - id: iam-131
     q: "Which IAM feature can generate a policy template from a user or role CloudTrail activity?"
@@ -88,6 +91,10 @@ cards:
     facts:
       - external-zone
       - external-region
+  - id: iam-117
+    q: "An IAM role has billing permissions but cannot open Billing console pages governed by Activate IAM Access. What account setting should the administrator check?"
+    a: "Activate IAM Access. The root user enables the setting when needed; the role also needs appropriate IAM permissions. Organizations-created member accounts enable the setting by default."
+    facts: [billing-console-gate]
 ---
 IAM offers different policy types and tools to manage and review permissions. User groups help administrators organize users as their jobs change.
 
@@ -97,6 +104,7 @@ IAM offers different policy types and tools to manage and review permissions. Us
 2. Place users in groups. When someone changes jobs, remove the user from the old groups and add them to the new ones.
 3. Review credential status with the credential report, and use last accessed information to identify unused permissions.
 4. Test a simulated request with the IAM policy simulator, without sending a real request to a service.
+5. For Billing console pages governed by **Activate IAM Access**, the root user turns that account setting on and the caller still needs IAM permissions. Accounts created as AWS Organizations members start with it enabled.
 
 | Policy type | Managed by | Attachment |
 |---|---|---|
@@ -112,11 +120,13 @@ IAM offers different policy types and tools to manage and review permissions. Us
 - If the question says audit users' passwords, access keys and MFA, think credential report, because it lists their status for all account users.
 - If the question says remove unused service permissions, think last accessed information, because it shows service usage for an identity or policy.
 - If the question says test whether a request would be allowed, think policy simulator, because it evaluates a simulated request.
+- If the question says a role with billing permissions still cannot open some Billing console pages, think **Activate IAM Access**, because the root user must enable it in addition to IAM permissions.
 
 ### Remember
 
 - A user can belong to multiple groups; groups contain only users and cannot be nested.
 - There is no default group containing all users.
 - The policy simulator can test identity-based policies, permissions boundaries, service control policies and resource-based policies.
+- Billing console pages behind Activate IAM Access need the account setting plus IAM permissions.
 
 > **Trap:** An AWS managed policy cannot be edited by customers. For an editable policy shared by multiple identities, use a customer managed policy.

@@ -62,6 +62,21 @@ facts:
   - id: front-door
     text: Amazon API Gateway creates, publishes and secures REST, HTTP and WebSocket APIs and acts as a front door to backends such as Lambda functions, EC2 and web applications.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+  - id: stage-cache-ttl
+    text: REST API cache TTL defaults to 300 seconds, has a maximum of 3600 seconds, and zero disables caching.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html#api-gateway-caching
+  - id: stage-cache-method
+    text: Default method-level caching applies to GET methods; other methods require a method override.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html#enable-api-gateway-caching
+  - id: stage-cache-resize
+    text: Changing REST API cache capacity replaces the cache instance and deletes its existing cached data.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html#enable-api-gateway-caching
+  - id: stage-cache-invalidate
+    text: A client can refresh a REST API cache entry with Cache-Control max-age=0; if authorization is required, the client needs execute-api:InvalidateCache. Cross-account invalidation is unsupported.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html#invalidate-method-caching
+  - id: openapi-import
+    text: "API Gateway can create or update a REST API by importing an OpenAPI 2.0 or 3.0 definition file, and can export an API as an OpenAPI definition."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api.html#api-gateway-import-api
 diagrams:
   - id: api-deployment-stage
     title: Publishing a REST API configuration
@@ -155,6 +170,31 @@ cards:
     q: A team wants a managed front door for a REST API whose backend is AWS Lambda. Which service fits?
     a: Amazon API Gateway.
     facts: [front-door]
+  - id: api-gateway-019
+    q: What are the default and maximum TTL values for an API Gateway REST API cache?
+    a: The default is 300 seconds and the maximum is 3600 seconds. Zero disables caching.
+    facts:
+      - stage-cache-ttl
+  - id: api-gateway-020
+    q: A team enables default method-level caching for an API Gateway REST API stage. Are POST responses cached automatically?
+    a: No. Default method-level caching applies to GET methods; use a method override for POST.
+    trap: true
+    facts:
+      - stage-cache-method
+  - id: api-gateway-021
+    q: What happens to cached responses when an API Gateway REST API stage cache is resized?
+    a: The cache instance is replaced and existing cached data is deleted.
+    facts:
+      - stage-cache-resize
+  - id: api-gateway-023
+    q: How can an authorized client refresh one API Gateway REST API cache entry?
+    a: Send Cache-Control max-age=0. When authorization is required, the client needs execute-api:InvalidateCache. Cross-account invalidation is unsupported.
+    facts:
+      - stage-cache-invalidate
+  - id: api-gateway-046
+    q: "A team keeps its REST API definition in an OpenAPI file in Git. How does it create the API in API Gateway from that file?"
+    a: "Import the OpenAPI 2.0 or 3.0 definition into API Gateway, which builds or updates the REST API from it."
+    facts: [openapi-import]
 ---
 A REST API deployment is a fixed snapshot of the API configuration. A stage is the named reference clients use to reach a deployment, allowing a release to be attached to a new or existing stage.
 
@@ -168,6 +208,8 @@ A REST API deployment is a fixed snapshot of the API configuration. A stage is t
 6. Provision a stage cache and enable method caching to serve cached responses and reduce calls to the endpoint.
 7. Roll back an API snapshot by changing the stage's active deployment to an earlier deployment. Configure an API Gateway account IAM role for CloudWatch Logs when enabling stage logging.
 8. Select request parameters as cache keys when responses differ by those parameters.
+9. Choose the cache time to live (TTL). A client can refresh one entry with `Cache-Control: max-age=0`; when authorization is required, it needs `execute-api:InvalidateCache`. Resizing the cache replaces it and deletes its cached data.
+10. Keep the API definition in an OpenAPI 2.0 or 3.0 file and import it to create or update the REST API; an existing API can also be exported as an OpenAPI definition.
 
 ### Exam cues
 
@@ -178,10 +220,14 @@ A REST API deployment is a fixed snapshot of the API configuration. A stage is t
 - If an API Gateway deployment breaks production, think changing the active deployment back to an earlier snapshot.
 - If requests with different query values receive the same cached response, include the distinguishing parameter in the cache key.
 - If CloudFormation deploys a REST API before its methods exist, add deployment dependencies on the methods.
+- If the question says a client must bypass a stale cached response, think `Cache-Control: max-age=0` plus `execute-api:InvalidateCache` when authorization is required, because that refreshes the entry.
+- If the question says create a REST API from a definition kept in source control, think OpenAPI import, because API Gateway builds or updates the API from that file.
 
 ### Remember
 
 - Resource changes need deployment; stage configuration changes do not.
 - Keep credentials out of stage variables.
+- Cache TTL: 300 seconds by default, 3600 seconds maximum, 0 turns caching off.
+- Default method caching covers GET only; other methods need an override. Cross-account invalidation is unsupported.
 
 > **Trap:** A stage variable containing a Lambda target does not create its invoke permission. Configure that permission on the selected target.

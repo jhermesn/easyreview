@@ -20,7 +20,9 @@
                 "event-processing-patterns/durable-fan-out",
                 "sqs/standard-and-fifo-queues",
                 "eventbridge/event-buses-and-patterns",
-                "reference-architectures/serverless-event-driven-application"
+                "reference-architectures/serverless-event-driven-application",
+                "elastic-beanstalk/worker-environments",
+                "reference-architectures/three-tier-web-application"
               ]
             },
             {
@@ -33,7 +35,9 @@
                 "sqs/basics",
                 "eventbridge/event-buses-and-patterns",
                 "event-processing-patterns/routing-queuing-and-streaming",
-                "reference-architectures/serverless-event-driven-application"
+                "reference-architectures/serverless-event-driven-application",
+                "step-functions/standard-and-express",
+                "step-functions/service-integration-patterns"
               ]
             },
             {
@@ -46,7 +50,11 @@
                 "eventbridge/target-retries-and-dead-letter-queues",
                 "step-functions/retry-and-catch",
                 "sdks/credential-providers-pagination-and-retries",
-                "step-functions/activities-and-heartbeats"
+                "step-functions/activities-and-heartbeats",
+                "sqs/visibility-retention-and-polling",
+                "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/cross-zone-balancing",
+                "reference-architectures/three-tier-web-application"
               ]
             },
             {
@@ -56,7 +64,9 @@
               "sections": [
                 "api-gateway/basics",
                 "api-gateway/integrations-and-monitoring",
-                "waf/web-acl-scope-and-rule-actions"
+                "waf/web-acl-scope-and-rule-actions",
+                "appsync/graphql-apis-and-real-time-data",
+                "cloudfront/functions-and-lambda-at-edge"
               ]
             },
             {
@@ -65,7 +75,8 @@
               "text": "Develop code that interacts with AWS services by using APIs and AWS SDKs.",
               "sections": [
                 "sdks/basics",
-                "sdks/credential-providers-pagination-and-retries"
+                "sdks/credential-providers-pagination-and-retries",
+                "s3/design-details-4"
               ]
             },
             {
@@ -99,7 +110,8 @@
                 "sqs/basics",
                 "sns/topics-subscriptions-and-fan-out",
                 "lambda/queue-and-stream-event-sources",
-                "reference-architectures/serverless-event-driven-application"
+                "reference-architectures/serverless-event-driven-application",
+                "eventbridge/scheduler"
               ]
             },
             {
@@ -193,7 +205,10 @@
               "sections": [
                 "s3/lifecycle-basics",
                 "s3/lifecycle-and-retention",
-                "dynamodb/time-to-live"
+                "dynamodb/time-to-live",
+                "s3/versioning-and-delete-markers",
+                "rds/backups-and-point-in-time-recovery",
+                "dynamodb/backups-and-point-in-time-recovery"
               ]
             },
             {
@@ -207,7 +222,11 @@
                 "aurora/basics",
                 "ebs/volume-types-basics",
                 "efs/basics",
-                "elasticache/engines-replicas-and-multi-az"
+                "elasticache/engines-replicas-and-multi-az",
+                "s3/design-details-2",
+                "s3/replication",
+                "ebs/volume-types",
+                "ebs/basics"
               ]
             },
             {
@@ -259,7 +278,9 @@
                 "iam/users-groups-and-policies",
                 "iam/policy-evaluation",
                 "iam/credentials-and-mfa",
-                "iam/permissions-boundaries-and-session-policies"
+                "iam/permissions-boundaries-and-session-policies",
+                "s3/design-details-2",
+                "api-gateway/authentication-and-api-keys"
               ]
             },
             {
@@ -303,7 +324,10 @@
                 "iam/users-groups-and-policies",
                 "iam/policy-evaluation",
                 "iam/identities-roles-and-instance-profiles",
-                "iam/permissions-boundaries-and-session-policies"
+                "iam/permissions-boundaries-and-session-policies",
+                "iam/access-analyzer",
+                "iam/more-essentials",
+                "s3/public-access-and-object-ownership"
               ]
             },
             {
@@ -330,7 +354,8 @@
                 "kms/encryption-at-rest-and-in-transit",
                 "s3/encryption-and-bucket-keys",
                 "dynamodb/encryption-and-private-access",
-                "rds/encryption-authentication-and-maintenance"
+                "rds/encryption-authentication-and-maintenance",
+                "cloudfront/tls-and-field-level-encryption"
               ]
             },
             {
@@ -358,7 +383,8 @@
               "text": "Use encryption keys to encrypt and decrypt data.",
               "sections": [
                 "kms/envelope-encryption-and-context",
-                "kms/key-policies-and-grants"
+                "kms/key-policies-and-grants",
+                "cloudhsm/basics"
               ]
             },
             {
@@ -504,7 +530,9 @@
                 "appconfig/configuration-validation",
                 "api-gateway/deployments-and-stages",
                 "appconfig/deployment-strategies-and-alarm-rollback",
-                "secrets-manager/managed-and-lambda-rotation"
+                "secrets-manager/managed-and-lambda-rotation",
+                "ec2/hibernation-user-data-and-instance-connect",
+                "elastic-beanstalk/configuration-files-and-hooks"
               ]
             },
             {
@@ -528,7 +556,8 @@
               "sections": [
                 "sam/build-package-and-deploy",
                 "cdk/assertions-and-snapshot-tests",
-                "codebuild/test-and-coverage-reports"
+                "codebuild/test-and-coverage-reports",
+                "testing-in-pipelines/quality-gates-and-evidence"
               ]
             },
             {
@@ -558,7 +587,9 @@
                 "api-gateway/deployments-and-stages",
                 "ecr/repositories-and-image-tags",
                 "amplify/frontend-and-mobile-apps",
-                "copilot/container-application-workflows-and-support"
+                "copilot/container-application-workflows-and-support",
+                "elastic-beanstalk/applications-environments-and-roles",
+                "elastic-beanstalk/database-lifecycle"
               ]
             },
             {
@@ -604,7 +635,10 @@
               "sections": [
                 "cloudformation/template-structure-and-dependencies",
                 "sam/templates-and-globals",
-                "sam/build-package-and-deploy"
+                "sam/build-package-and-deploy",
+                "cloudformation/parameters-mappings-and-conditions",
+                "configuration-management/provisioning-tool-selection",
+                "cloudformation/cross-stack-exports"
               ]
             },
             {
@@ -624,7 +658,11 @@
               "text": "Use AWS CodePipeline to orchestrate CI/CD pipelines (for example, invoke pipelines from linked code repositories, orchestrate progression through multiple environments).",
               "sections": [
                 "codepipeline/stages-actions-and-triggers",
-                "codepipeline/artifacts-and-variables"
+                "codepipeline/artifacts-and-variables",
+                "codebuild/artifacts-and-exported-variables",
+                "codebuild/basics",
+                "codestar/legacy-projects-and-retirement",
+                "codebuild/vpc-builds"
               ]
             },
             {
@@ -641,7 +679,8 @@
                 "elastic-beanstalk/blue-green-environments",
                 "codedeploy/lambda-and-ecs-traffic-shifting",
                 "sam/gradual-deployments",
-                "reference-architectures/canary-release-with-automatic-rollback"
+                "reference-architectures/canary-release-with-automatic-rollback",
+                "elastic-beanstalk/applications-environments-and-roles"
               ]
             },
             {
@@ -697,7 +736,9 @@
                 "api-gateway/integrations-and-monitoring",
                 "ecs/task-troubleshooting",
                 "codebuild/exit-codes-and-failure-handling",
-                "cloudtrail/event-history-and-event-types"
+                "cloudtrail/event-history-and-event-types",
+                "vpc/flow-logs",
+                "elastic-load-balancing/operations-troubleshooting"
               ]
             },
             {
@@ -708,7 +749,9 @@
                 "cloudwatch/application-signals-and-slos",
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "xray/traces-segments-and-propagation",
-                "xray/trace-analysis-and-retention"
+                "xray/trace-analysis-and-retention",
+                "xray/annotations-metadata-and-groups",
+                "elastic-load-balancing/error-metrics-and-access-logs"
               ]
             },
             {
@@ -752,7 +795,9 @@
               "kind": "skill",
               "text": "Implement effective logging strategies to record application behavior and state (for example, by using structured logging for application events and user actions).",
               "sections": [
-                "lambda/test-events-and-structured-logs"
+                "lambda/test-events-and-structured-logs",
+                "cloudwatch/s3-log-exports",
+                "s3/inventory-and-access-logging"
               ]
             },
             {
@@ -773,7 +818,8 @@
                 "sns/topics-subscriptions-and-fan-out",
                 "eventbridge/event-buses-and-patterns",
                 "service-quotas/quotas-and-increases",
-                "reference-architectures/canary-release-with-automatic-rollback"
+                "reference-architectures/canary-release-with-automatic-rollback",
+                "billing-and-cost-management/design-details"
               ]
             },
             {
@@ -782,7 +828,8 @@
               "text": "Implement tracing by using AWS services and tools.",
               "sections": [
                 "xray/service-instrumentation",
-                "adot/instrumentation-collectors-and-exporters"
+                "adot/instrumentation-collectors-and-exporters",
+                "xray/annotations-metadata-and-groups"
               ]
             },
             {
@@ -795,7 +842,8 @@
                 "cloudwatch/synthetics-and-release-diagnostics",
                 "elastic-load-balancing/target-health-and-fail-open",
                 "route53/basics",
-                "reference-architectures/container-microservices"
+                "reference-architectures/container-microservices",
+                "ec2-auto-scaling/health-checks-and-grace-periods"
               ]
             }
           ]
@@ -811,7 +859,11 @@
               "sections": [
                 "lambda/concurrency-controls",
                 "rds/design-details",
-                "reference-architectures/container-microservices"
+                "reference-architectures/container-microservices",
+                "ec2-auto-scaling/basics",
+                "scalable-architectures/scaling-state-and-coupling",
+                "elastic-load-balancing/draining-slow-start-and-stickiness",
+                "reference-architectures/three-tier-web-application"
               ]
             },
             {
@@ -820,7 +872,8 @@
               "text": "Optimize memory and compute power for an application.",
               "sections": [
                 "lambda/memory-timeout-and-snapstart",
-                "ec2/instance-types"
+                "ec2/instance-types",
+                "ec2/purchasing-options"
               ]
             },
             {
@@ -831,7 +884,9 @@
                 "sqs/standard-and-fifo-queues",
                 "sqs/basics",
                 "sns/topics-subscriptions-and-fan-out",
-                "reference-architectures/serverless-event-driven-application"
+                "reference-architectures/serverless-event-driven-application",
+                "sqs/visibility-retention-and-polling",
+                "sqs/large-payloads"
               ]
             },
             {
@@ -852,7 +907,8 @@
               "sections": [
                 "cloudwatch/metrics-dimensions-and-resolution",
                 "cloudwatch/application-signals-and-slos",
-                "codeguru/reviewer-profiler-and-availability"
+                "codeguru/reviewer-profiler-and-availability",
+                "rds/storage-autoscaling-and-metrics"
               ]
             },
             {
@@ -1207,6 +1263,15 @@
         "2.3.s3"
       ],
       "section": "reference-architectures/rag-generative-ai-application"
+    },
+    {
+      "title": "Load-balanced web application with a managed database",
+      "items": [
+        "1.1.s1",
+        "1.1.s3",
+        "4.3.s1"
+      ],
+      "section": "reference-architectures/three-tier-web-application"
     }
   ]
 }

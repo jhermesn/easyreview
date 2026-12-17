@@ -32,7 +32,8 @@
       "units": [
         "lambda",
         "api-gateway",
-        "step-functions"
+        "step-functions",
+        "appsync"
       ]
     },
     {
@@ -98,7 +99,9 @@
         "privatelink",
         "elastic-load-balancing",
         "route53",
-        "cloudfront"
+        "cloudfront",
+        "ec2-auto-scaling",
+        "scalable-architectures"
       ]
     },
     {
@@ -118,7 +121,8 @@
         "secrets-manager",
         "systems-manager",
         "macie",
-        "waf"
+        "waf",
+        "cloudhsm"
       ]
     },
     {
@@ -163,7 +167,10 @@
         "codebuild",
         "codedeploy",
         "codepipeline",
-        "reference-architectures"
+        "reference-architectures",
+        "codestar",
+        "configuration-management",
+        "testing-in-pipelines"
       ]
     },
     {
@@ -182,7 +189,8 @@
         "adot",
         "cloudtrail",
         "service-quotas",
-        "compute-optimizer"
+        "compute-optimizer",
+        "billing-and-cost-management"
       ]
     }
   ]
