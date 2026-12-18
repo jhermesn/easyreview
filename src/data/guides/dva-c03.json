@@ -270,7 +270,9 @@
                 "ebs/basics",
                 "ebs/encryption-and-regional-copies",
                 "memorydb/durable-in-memory-workloads",
-                "s3/storage-classes"
+                "s3/storage-classes",
+                "aurora/serverless-v2-capacity-and-promotion",
+                "rds/managed-vs-self-managed-databases"
               ]
             },
             {
@@ -383,7 +385,8 @@
                 "s3/public-access-and-object-ownership",
                 "s3/design-details-7",
                 "s3/access-points-and-cors",
-                "iam/rbac-and-abac"
+                "iam/rbac-and-abac",
+                "cloudfront/origin-access-control"
               ]
             },
             {
@@ -717,7 +720,9 @@
                 "cdk/basics",
                 "cloudformation/dynamic-references",
                 "serverless-application-repository/application-sharing-and-deployment",
-                "cloudformation/bootstrap-helpers-and-signals"
+                "cloudformation/bootstrap-helpers-and-signals",
+                "cloudformation/nested-stacks",
+                "cloudformation/deletion-and-replacement-policies"
               ]
             },
             {
@@ -888,7 +893,8 @@
               "sections": [
                 "lambda/test-events-and-structured-logs",
                 "cloudwatch/s3-log-exports",
-                "s3/inventory-and-access-logging"
+                "s3/inventory-and-access-logging",
+                "cloudwatch/log-groups-and-retention"
               ]
             },
             {
