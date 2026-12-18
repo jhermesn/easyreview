@@ -85,6 +85,9 @@ facts:
   - id: parameter-iam-scope
     text: "Parameter Store IAM policies can limit retrieval actions to selected parameter ARNs or name prefixes; GetParametersByPath authorizes the requested path and can return its descendants even when another action denies a child parameter."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-access.html#sysman-paramstore-access
+  - id: parameter-intelligent-tiering
+    text: "When Intelligent-Tiering is used, Parameter Store automatically upgrades a standard parameter to advanced if its data type changes to url, json, or jsonc."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html#parameter-store-tier-settings-overview
 cards:
   - id: systems-manager-152
     q: What permissions does a cross-account Systems Manager SecureString share require?
@@ -160,7 +163,14 @@ cards:
     q: "How can an application role limit AWS Systems Manager Parameter Store reads to its own configuration names?"
     a: "Allow the required retrieval actions on the intended parameter ARNs or prefixes. Avoid granting a broader ancestor path through GetParametersByPath."
     facts: [parameter-iam-scope]
+  - id: systems-manager-155
+    q: "An application changes an AWS Systems Manager Parameter Store standard parameter to the json data type while using Intelligent-Tiering. What happens to its tier?"
+    a: "It becomes an advanced parameter automatically. The json data type requires the advanced tier."
+    facts: [parameter-intelligent-tiering]
 revised:
+  - date: 2026-12-18
+    note: "Added automatic advanced-tier promotion for supported data type changes with Intelligent-Tiering."
+    cards: []
   - date: 2026-12-17
     note: "Added restoration of earlier configuration values as new versions and parameter-scoped IAM retrieval controls."
     cards: []
@@ -173,7 +183,7 @@ Parameter Store keeps application configuration as named values. The tier determ
 ### How it works
 
 1. Choose `String` for text, `StringList` for a comma-separated list, or `SecureString` for an encrypted value.
-2. Choose the standard or advanced tier. Upgrade a standard parameter if its size, policy or sharing needs require advanced.
+2. Choose the standard or advanced tier. Upgrade a standard parameter if its size, policy or sharing needs require advanced. With Intelligent-Tiering, changing a standard parameter to the `url`, `json`, or `jsonc` data type upgrades it to advanced automatically.
 3. Update the value to create a numbered version. Request a specific version when a deployment must retain a reviewed value. To restore an earlier setting for unversioned readers, retrieve that version and write its value back as a new version.
 4. Attach parameter policies to an advanced parameter when needed. Limit IAM retrieval permissions to the application's parameter ARNs or prefixes. Keep `GetParametersByPath` permissions narrow: they apply to the requested path and can expose descendant parameters despite a deny on another retrieval action.
 
@@ -198,6 +208,7 @@ Parameter Store keeps application configuration as named values. The tier determ
 
 ### Remember
 
+- Intelligent-Tiering automatically upgrades a standard parameter to advanced when its data type changes to `url`, `json`, or `jsonc`.
 - Version one is initial; edits increment it. Restoring an older value creates another version.
 - Scope parameter retrieval by action and ARN; a broad path read can expose descendant values.
 - No version specified means latest; a nonexistent version causes an error.

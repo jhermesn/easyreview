@@ -51,6 +51,9 @@ facts:
   - id: recursive-calls
     text: "Recursive Lambda invocation can produce unintended invocation volume and increased cost."
     source: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+  - id: environment-single-invocation
+    text: "For Lambda Event Functions, each execution environment handles one invocation at a time; simultaneous requests use separate environments."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html#understanding-concurrency
 cards:
   - id: lambda-010
     q: How do reserved concurrency and provisioned concurrency differ for Lambda?
@@ -104,12 +107,21 @@ cards:
     q: "What risk comes from a Lambda function that triggers itself?"
     a: "It can create unintended invocation volume and increased cost."
     facts: [recursive-calls]
+  - id: lambda-161
+    q: "An AWS Lambda Event Function receives another request while its execution environment is still running a handler. Can that environment process both invocations at once?"
+    a: "No. Each execution environment handles one invocation at a time. Lambda uses a separate environment for a concurrent request."
+    trap: true
+    facts: [environment-single-invocation]
+revised:
+  - date: 2026-12-18
+    note: "Explained that concurrent Lambda Event Function invocations use separate execution environments."
+    cards: []
 ---
 Lambda concurrency is the number of requests a function handles at the same time. Reserved concurrency protects and limits capacity; provisioned concurrency prepares execution environments so requests avoid initialization delays called cold starts.
 
 ### How it works
 
-1. Estimate average concurrency as requests per second multiplied by average duration in seconds. Check the regional quota, because functions share that account capacity.
+1. Each Lambda Event Function execution environment handles one invocation at a time. Simultaneous requests use separate environments. Estimate average concurrency as requests per second multiplied by average duration in seconds. Check the regional quota, because functions share that account capacity.
 2. Reserve concurrency for a function that needs dedicated capacity or a ceiling to protect a database. Other functions cannot borrow the reservation, even when it is unused.
 3. For predictable response latency, allocate provisioned concurrency to a published version or alias. Send requests to that version or alias to use the prepared environments.
 4. Scale provisioned concurrency with Application Auto Scaling using schedules or a target utilization. Requests beyond the prepared capacity can use on-demand environments when capacity remains, so they can still have cold starts.
@@ -128,6 +140,7 @@ Lambda concurrency is the number of requests a function handles at the same time
 - Keep 100 units available for functions without reserved concurrency.
 - Reserved concurrency has no extra charge. Provisioned concurrency costs extra and cannot target `$LATEST`.
 - Synchronous request rate has a separate ceiling of 10 times the concurrency limit. Do not apply that synchronous ceiling to asynchronous invocation.
+- Each Event Function execution environment handles one invocation at a time.
 - Concurrency is simultaneous work; request rate is work arriving per second.
 - `ConcurrentExecutions` in CloudWatch shows how many function instances are processing events; alarm on it to catch runaway scaling.
 

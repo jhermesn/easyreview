@@ -45,6 +45,9 @@ facts:
   - id: alarms
     text: Auto Scaling creates and manages target tracking CloudWatch alarms; operators should not create, edit or delete those alarms.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html#target-tracking-considerations
+  - id: step-metric-alarm
+    text: "An EC2 Auto Scaling step scaling policy is invoked by a configured CloudWatch metric alarm and selects a capacity adjustment according to the size of the threshold breach."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html#as-scaling-simple-step
 cards:
   - id: ec2-auto-scaling-001
     q: Which EC2 Auto Scaling target tracking metrics work for web servers or queue workers?
@@ -102,6 +105,14 @@ cards:
     a: Enable EC2 detailed monitoring to publish one-minute metrics instead of the default five-minute interval.
     facts:
       - monitoring
+  - id: ec2-auto-scaling-114
+    q: "An Amazon SQS worker fleet uses EC2 Auto Scaling. How do alarm-driven step scaling and target tracking use queue measurements differently?"
+    a: "Step scaling uses a CloudWatch queue-metric alarm to invoke capacity adjustments. Target tracking needs backlog per instance; raw queue depth does not measure each worker's utilization."
+    facts: [step-metric-alarm, queue]
+revised:
+  - date: 2026-12-18
+    note: "Added the distinction between queue-metric alarms for step scaling and per-instance backlog for target tracking."
+    cards: []
 ---
 Target tracking adjusts EC2 Auto Scaling capacity toward a chosen utilization value. Its metric must describe how busy each instance is, so adding capacity reduces the measured load per instance.
 
@@ -118,6 +129,8 @@ Target tracking adjusts EC2 Auto Scaling capacity toward a chosen utilization va
 | ASGAverageNetworkIn | Average incoming bytes |
 | ASGAverageNetworkOut | Average outgoing bytes |
 | ALBRequestCountPerTarget | Average requests per target; requires ResourceLabel for the load balancer target group |
+
+For alarm-driven capacity adjustments, step scaling uses a CloudWatch metric alarm and chooses an adjustment by breach size. A queue-depth alarm can drive that policy; target tracking needs backlog per instance so the metric reflects utilization as worker capacity changes.
 
 ### Exam cues
 

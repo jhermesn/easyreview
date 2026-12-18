@@ -48,6 +48,9 @@ facts:
   - id: discard-change-set
     text: "DeleteChangeSet removes an unwanted change set so that it cannot be executed."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteChangeSet.html#API_DeleteChangeSet
+  - id: userdata-update
+    text: "Updating AWS::EC2::Instance UserData restarts an instance with an EBS root volume; an instance-store root volume causes replacement."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html#cfn-ec2-instance-userdata
 diagrams:
   - id: cfn-change-flow
     title: Preview and execute a stack update
@@ -177,7 +180,14 @@ cards:
     q: "A developer rejects a proposed CloudFormation change set after reviewing it. How can the developer prevent its later execution?"
     a: "Delete the change set with DeleteChangeSet. Only execute a change set whose proposed changes should be applied."
     facts: [discard-change-set, preview]
+  - id: cloudformation-240
+    q: "An AWS CloudFormation update changes an EC2 instance UserData property. How does its root volume determine the effect?"
+    a: "An EBS-backed instance restarts. An instance-store-backed instance is replaced."
+    facts: [userdata-update]
 revised:
+  - date: 2026-12-18
+    note: "Added the root-volume-dependent restart or replacement caused by an EC2 user data update."
+    cards: []
   - date: 2026-12-17
     note: "Added deletion of unwanted change sets before execution."
     cards: []
@@ -196,6 +206,8 @@ A CloudFormation change set is a preview of a proposed stack operation. It separ
 | No interruption | Update without disrupting resource operation |
 | Some interruption | Update can disrupt resource operation |
 | Replacement | Create a resource with a new physical ID |
+
+Changing an EC2 instance's `UserData` restarts it when its root volume is EBS. With an instance-store root volume, the same update replaces the instance.
 
 The direct-update console workflow shows a change set preview.
 
