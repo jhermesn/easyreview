@@ -25,7 +25,7 @@ facts:
     text: "AWS PrivateLink provides private connectivity through interface VPC endpoints. For AWS KMS, communication stays within the AWS network and instances do not need public IP addresses."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/kms-vpc-endpoint.html#kms-vpc-endpoint
   - id: rds-at-create
-    text: An Amazon RDS DB instance is encrypted when it is created; to encrypt an existing one, restore from an encrypted copy of its snapshot, or use a blue/green deployment whose green environment is encrypted.
+    text: An Amazon RDS DB instance is encrypted when it is created; to encrypt an existing one, create a new instance through a restore, a blue/green deployment, or a same-Region encrypted read replica that you promote.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
   - id: launch-wizard-sap
     text: AWS Launch Wizard for SAP supports customer managed KMS keys for EBS volume encryption.
@@ -57,6 +57,9 @@ cards:
     facts: [kms, kms-integration]
 revised:
   - date: 2026-12-17
+    note: An unencrypted RDS instance can also be replaced by an encrypted read replica in the same Region.
+    cards: []
+  - date: 2026-12-17
     note: "Private connectivity notes now include an AWS KMS interface endpoint as an example that needs no public instance IP addresses."
     cards: []
   - date: 2026-12-11
@@ -82,7 +85,7 @@ Encryption protects data in two states. Data at rest sits in storage; data in tr
 - If the question says manage the keys that encrypt stored data, think AWS KMS.
 - If the question says HTTPS certificates, think ACM.
 - If the question says protect data moving over the network, think encryption in transit (TLS).
-- If the question says encrypt an existing unencrypted RDS instance, think snapshot copy with encryption and restore, or a blue/green deployment, because RDS encryption is set at creation.
+- If the question says encrypt an existing unencrypted RDS instance, think restore, blue/green deployment, or a same-Region encrypted read replica that you promote, because RDS encryption is set at creation.
 
 ### Remember
 

@@ -2,12 +2,16 @@
 title: Encryption, authentication and maintenance
 level: associate
 order: 70
+revised:
+  - date: 2026-12-17
+    note: RDS can encrypt eligible replicas and restores directly when creating a new DB instance.
+    cards: [rds-048, rds-053, rds-070, rds-138]
 facts:
   - id: kms
     text: Amazon RDS encrypts DB instances at rest with an AWS KMS key, either the AWS managed key for RDS (the default) or a customer managed key you choose when creating the instance.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Overview
   - id: encrypt-existing
-    text: To encrypt an unencrypted RDS DB instance or change its KMS key, copy a manual snapshot with encryption enabled and restore it, or use a blue/green deployment with an encrypted green environment.
+    text: To encrypt an unencrypted RDS DB instance or change its KMS key, create a new instance through a blue/green deployment, a read replica, or a restore, specifying the desired key.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Limitations
   - id: key-fixed
     text: Once an encrypted RDS DB instance exists, you can't change the KMS key it uses.
@@ -28,7 +32,7 @@ facts:
     text: A database engine upgrade on a Multi-AZ RDS instance modifies the primary and standby at the same time, so the database is unavailable until the upgrade finishes.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html#USER_UpgradeDBInstance.Maintenance.Multi-AZ
   - id: replica-encryption
-    text: "A read replica matches its source in encryption state. Replicas of unencrypted instances cannot be encrypted; replicas of encrypted instances cannot be unencrypted."
+    text: "An encrypted read replica of an unencrypted RDS instance must be in the same Region as its source. A replica of an encrypted instance cannot be unencrypted."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Limitations
   - id: log-export
     text: "RDS can publish database logs, such as the MySQL audit, error, general and slow query logs, to CloudWatch Logs, where they are kept until a retention period is set."
@@ -46,7 +50,7 @@ facts:
     text: "An IAM policy authorizes RDS IAM database authentication with rds-db:connect on a resource ARN identifying the DB instance resource ID and database user name."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html
   - id: no-direct-encrypted-restore
-    text: "RDS cannot restore an unencrypted backup or snapshot directly to an encrypted DB instance."
+    text: "RDS can restore an unencrypted backup or snapshot to a new encrypted DB instance by specifying a KMS key."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Limitations
   - id: no-disable-encryption
     text: "Encryption cannot be turned off on an existing encrypted RDS DB instance."
@@ -63,7 +67,7 @@ facts:
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
-    a: "Take a manual snapshot, copy it with encryption enabled (KMS key), restore a new instance from it, and switch over.\nA blue/green deployment with an encrypted green environment also works."
+    a: "Create a new encrypted instance using a snapshot or point-in-time restore, a same-Region read replica, or a blue/green deployment. Specify the KMS key and switch over."
     trap: true
     facts: [encrypt-existing, kms]
   - id: rds-049
@@ -81,7 +85,7 @@ cards:
     facts: [maz-engine]
   - id: rds-053
     q: Can you switch an existing encrypted RDS instance to a different KMS key in place?
-    a: "No. The key is fixed; copy a snapshot with the new key and restore, or use blue/green."
+    a: "No. Create a new instance with the desired key using a restore, read replica, or blue/green deployment."
     facts: [key-fixed, encrypt-existing]
   - id: rds-054
     q: Which mechanism encrypts data in transit between an application and an Amazon RDS database?
@@ -89,7 +93,7 @@ cards:
     facts: [tls]
   - id: rds-070
     q: "Can you create an encrypted read replica to get an encrypted copy of an unencrypted RDS instance?"
-    a: "No. A replica follows the source encryption state. Encrypt a snapshot copy and restore it, or use a blue/green deployment."
+    a: "Yes. Create an encrypted read replica in the same Region as the unencrypted source and specify a KMS key."
     trap: true
     facts: [replica-encryption]
   - id: rds-071
@@ -110,7 +114,7 @@ cards:
     facts: [iam-connect-resource]
   - id: rds-138
     q: "Can Amazon RDS directly restore an unencrypted snapshot to an encrypted DB instance?"
-    a: "No. Make an encrypted snapshot copy first, then restore it."
+    a: "Yes. Specify a KMS key when restoring to a new DB instance."
     facts: [no-direct-encrypted-restore, encrypt-existing]
   - id: rds-139
     q: "Can encryption be disabled on an existing encrypted Amazon RDS DB instance?"
@@ -130,7 +134,7 @@ RDS security includes encryption at rest and SSL/TLS encryption for connections.
 ### How it works
 
 1. Choose encryption and a KMS key when creating the instance.
-2. To fix an unencrypted instance: snapshot, encrypted copy, restore (or blue/green).
+2. To encrypt an existing unencrypted instance, create a new encrypted instance through a restore, a same-Region read replica, or blue/green deployment.
 3. To share an encrypted snapshot: it must use a customer managed key shared with the target account.
 4. Clients use SSL/TLS to encrypt connections in transit.
 5. For database-user single sign-on with Active Directory, consider Kerberos on a supported engine, such as SQL Server, Oracle or PostgreSQL. MariaDB does not support Kerberos authentication.
@@ -147,9 +151,9 @@ For IAM database authentication, grant the application role `rds-db:connect` on 
 - If the question says use Active Directory identities for RDS database single sign-on, think Kerberos on a supported engine, because it centralizes database-user authentication.
 - If the question says encrypt SQL Server database files, think Transparent Data Encryption, because SQL Server encrypts data at rest and decrypts it on read.
 - If the question says can encryption be disabled on an existing encrypted Amazon RDS DB instance, think no. The encrypted instance cannot be changed to unencrypted, because encryption cannot be turned off on an existing encrypted RDS DB instance.
-- If the question says can Amazon RDS directly restore an unencrypted snapshot to an encrypted DB instance, think no. Make an encrypted snapshot copy first, then restore it, because rDS cannot restore an unencrypted backup or snapshot directly to an encrypted DB instance.
+- If the question says can Amazon RDS directly restore an unencrypted snapshot to an encrypted DB instance, think yes, because RDS can encrypt the new instance during restore when you specify a KMS key.
 - If the question says authorize an application role to connect as an RDS database user through IAM authentication, think `rds-db:connect` on that database-user ARN, because the grant identifies both the DB instance and the user.
-- If the question says encrypt an existing unencrypted RDS database, think encrypted snapshot copy and restore.
+- If the question says encrypt an existing unencrypted RDS database, think restore, same-Region read replica, or blue/green deployment with a KMS key.
 - If the question says share an encrypted snapshot across accounts, think a customer managed key.
 - If the question says encrypt connections to an RDS database, think SSL/TLS.
 

@@ -2,6 +2,10 @@
 title: Multi-Region active-active with automated failover
 level: professional
 order: 110
+revised:
+  - date: 2026-12-17
+    note: A single-Region table can be converted to MRSC even when it contains data.
+    cards: [reference-architectures-147]
 facts:
   - id: global-tables
     text: Global tables provide managed replication across Regions and every replica can serve reads and writes.
@@ -13,8 +17,8 @@ facts:
     text: MRSC synchronously replicates a write to at least one other Region before success; strong reads at any replica return the latest item.
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html
   - id: mrsc-create
-    text: Conversion to MRSC requires an empty table and additional replicas cannot be added later.
-    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html
+    text: An existing single-Region table can be converted to MRSC even if it contains data; additional replicas cannot be added after conversion.
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrsc.html
   - id: mrsc-accounts
     text: Global tables support same-account and multi-account configurations; MRSC supports same-account configurations only.
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html
@@ -119,7 +123,7 @@ cards:
     facts: [global-tables, mrec, gt-failover]
   - id: reference-architectures-147
     q: "A multi-Region DynamoDB application needs strong reads that always return the latest write, in any Region. What fits, and what are the limits?"
-    a: "A global table in **MRSC** mode, which replicates each write to another Region before succeeding. It needs an empty table, cannot add replicas later and works in one account."
+    a: "A global table in **MRSC** mode, which replicates each write to another Region before succeeding. It can start from a table with data, cannot add replicas later and works in one account."
     trap: true
     facts: [mrsc, mrsc-create, mrsc-accounts]
   - id: reference-architectures-148
@@ -179,7 +183,7 @@ Professional resilience questions ask for more than a standby Region: both Regio
 
 ### Remember
 
-- MREC: last writer wins. MRSC: strong reads everywhere, empty table, one account.
+- MREC: last writer wins. MRSC: strong reads everywhere, conversion supports existing data, one account.
 - Origin group failover status codes: 400, 403, 404, 416, 429, 500, 502, 503, 504.
 - Cache hits never touch the origin group.
 - ARC routing controls do not measure health.

@@ -5,10 +5,10 @@ order: 30
 facts:
   - id: mgn
     text: AWS Application Migration Service, now named AWS Transform MGN, automates migrating physical, virtual and cloud servers to AWS with minimal downtime, typically with cutover windows of minutes.
-    source: https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html#what-is-mgn
+    source: https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html
   - id: mgn-replication
     text: AWS Transform MGN continuously replicates source servers at the block level and converts them to launch on AWS.
-    source: https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html#what-is-mgn
+    source: https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html
   - id: mgn-rehost
     text: AWS Application Migration Service is the primary service AWS recommends for lift-and-shift migrations.
     source: https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html#whatishub

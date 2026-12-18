@@ -2,6 +2,10 @@
 title: Centralized backups with cross-Region and cross-account copies and tested restores
 level: associate
 order: 160
+revised:
+  - date: 2026-12-17
+    note: An RDS DB instance with read replicas cannot set backup retention to zero.
+    cards: []
 facts:
   - id: centralized-backup
     text: "AWS Backup centralizes and automates data protection across AWS services, in the cloud and on premises, with backup policies and monitoring in one place."
@@ -76,7 +80,7 @@ facts:
     text: With RDS point-in-time recovery, the restored DB instance is new and the source remains unchanged.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html#USER_PIT
   - id: rds-retention
-    text: An RDS DB instance backup retention period can be 0 to 35 days; 0 disables automated backups.
+    text: An RDS DB instance backup retention period can be 0 to 35 days; 0 disables automated backups but cannot be set on an instance with read replicas.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html#USER_WorkingWithAutomatedBackups.BackupRetention
   - id: s3-versions
     text: S3 Versioning preserves separate versions of objects to recover from accidental overwrites or deletions.
@@ -246,7 +250,7 @@ AWS Backup centralizes data protection. Encryption depends on backup type: the v
 2. Assign resources by tags and configure each backup rule's schedule, retention, vault, and copy actions. Service opt-in still applies to tag-only assignments.
 3. Store recovery points in a backup vault. The vault KMS key encrypts backups with independent AWS Backup encryption; other backups inherit encryption from the source service. Apply Vault Lock to reject early recovery-point deletion and lifecycle changes.
 4. Use Data Lifecycle Manager separately when the requirement is a schedule and lifecycle for EBS snapshots or EBS-backed AMIs.
-5. RDS point-in-time recovery restores a DB instance to an available time within its backup retention period and creates a new instance. RDS DB instance backup retention can be 0 to 35 days; zero disables automated backups.
+5. RDS point-in-time recovery restores a DB instance to an available time within its backup retention period and creates a new instance. RDS DB instance backup retention can be 0 to 35 days; zero disables automated backups and is unavailable when the instance has read replicas.
 6. Enable S3 Versioning to preserve prior object versions. S3 Replication copies objects asynchronously, and both buckets need Versioning. AWS Backup also requires Versioning on an S3 source bucket.
 7. For a standard cross-account copy, keep both accounts in the same AWS Organizations organization. Give the source copy role the required identity actions, allow the source caller in the destination vault policy, and permit destination-account use of the source customer-managed KMS key. Select an eligible destination key.
 8. Use a plan copy action for supported cross-Region backups. Copy support depends on resource type and Region. With standard vaults, copy a cross-account recovery point into the target account before restoring it there.

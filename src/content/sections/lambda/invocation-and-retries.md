@@ -52,7 +52,7 @@ facts:
     text: Each execution environment has its own temporary /tmp storage, with a configurable range of 512 to 10,240 MB and increments of 1 MB.
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html#configuration-ephemeral-storage
   - id: tmp-encryption
-    text: Lambda encrypts /tmp data at rest using an AWS managed key.
+    text: Lambda encrypts /tmp data at rest using a key owned by AWS.
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html#configuration-ephemeral-storage
   - id: alb-json
     text: An Application Load Balancer invokes a Lambda target directly with a JSON representation of the HTTP request.
@@ -229,6 +229,9 @@ cards:
     a: "Verify the request signature using the sender shared secret before processing the payload."
     facts: [webhook-signature]
 revised:
+  - date: 2026-12-17
+    note: Lambda uses an AWS-owned key to encrypt temporary storage.
+    cards: []
   - date: 2026-11-19
     note: The maximum Lambda function timeout is now 1,800 seconds (30 minutes), up from 900 seconds (15 minutes).
     cards: [lambda-004]

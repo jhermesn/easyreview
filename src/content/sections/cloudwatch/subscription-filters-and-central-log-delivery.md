@@ -20,7 +20,7 @@ facts:
     text: Subscription events are usually delivered less than 3 minutes after ingestion.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html#Subscriptions
   - id: subscription-encoding
-    text: Subscription payloads use gzip compression and base64 encoding at their receiving interfaces.
+    text: Subscription payloads use gzip compression. Lambda and the AWS CLI display Kinesis data as base64; OTLP endpoints receive gzip-compressed protobuf without base64.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html#Subscriptions
   - id: subscription-lambda-payload
     text: Direct Lambda subscriptions carry the base64-encoded gzip payload in awslogs.data.
@@ -32,8 +32,7 @@ facts:
     text: Retryable destination errors are retried for up to 24 hours.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html#Subscriptions
   - id: subscription-access-errors
-    text: Non-retryable destination errors can disable a subscription for up to 10 minutes, during which
-      logs are skipped.
+    text: For AWS service destinations, non-retryable errors can disable a subscription for up to 10 minutes, during which logs are skipped. OTLP endpoints use different error handling.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html#Subscriptions
   - id: destination-setup
     text: The cross-account recipient creates a target, a delivery role, a logical destination, and an
@@ -86,10 +85,10 @@ facts:
     source: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html#CWL-PutSubscriptionFilter-request-applyOnTransformedLogs
   - id: subscription-system-fields
     text: Subscription filters can emit account, Region, and source log group system fields and select
-      events by account and Region system fields.
+      events by account and Region system fields. Emitting system fields is not supported for OTLP destinations.
     source: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html#CWL-PutSubscriptionFilter-request-emitSystemFields
   - id: subscription-pass-role
-    text: PutSubscriptionFilter requires iam:PassRole for destinations other than Lambda.
+    text: PutSubscriptionFilter requires iam:PassRole except for Lambda and OTLP endpoint destinations.
     source: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html#API_PutSubscriptionFilter
   - id: subscription-source-arn
     text: A CloudWatch Logs delivery role trust policy can restrict role assumption with aws:SourceArn to
@@ -237,6 +236,13 @@ diagrams:
       - A Lambda event source mapping can read Kinesis records for processing.
       - Firehose can also read the Kinesis stream.
       - Firehose buffers and delivers records to S3.
+revised:
+  - date: 2026-12-17
+    note: OTLP endpoint subscriptions also do not require iam:PassRole.
+    cards: []
+  - date: 2026-12-17
+    note: OTLP destinations receive gzip data without base64 encoding, handle errors differently, and do not support emitting system fields.
+    cards: [cloudwatch-096]
 cards:
   - id: cloudwatch-015
     q: What are the CloudWatch Logs subscription filter limits and delivery guarantees?
@@ -346,7 +352,7 @@ cards:
   - id: cloudwatch-096
     q: A central CloudWatch Logs subscription must identify and select events by their original account
       and Region. Which subscription options help?
-    a: Emit the source system fields and use fieldSelectionCriteria to select account and Region values.
+    a: For an AWS service destination, emit the source system fields and use fieldSelectionCriteria to select account and Region values. Emitting system fields is not supported for OTLP destinations.
     facts:
       - subscription-system-fields
   - id: cloudwatch-097
@@ -393,7 +399,7 @@ A CloudWatch Logs subscription forwards matching new events to a processing dest
 3. Each sender creates a subscription filter pointing to that ARN. The log group and logical destination must share a Region, although the target resource can be elsewhere.
 4. For direct cross-account Lambda delivery, grant the recipient role invocation rights and let CloudWatch Logs invoke the function. Create the logical destination and sender access policy before the sender filter.
 5. Process compressed batches and tolerate duplicates. Direct Lambda delivery uses `awslogs.data`; delivery through Kinesis uses the Kinesis event record structure.
-6. For an active log transformer, set `applyOnTransformedLogs` to match transformed rather than original events. Emit system fields to identify account, Region, and source log group, and use field selection criteria to select source accounts or Regions.
+6. For an active log transformer, set `applyOnTransformedLogs` to match transformed rather than original events. For AWS service destinations, emit system fields to identify account, Region, and source log group. Use field selection criteria to select source accounts or Regions.
 
 For automatic coverage, use an account-level subscription policy and selection criteria, rules choosing eligible log groups. Exclude log groups produced by the delivery workflow to prevent a loop. If a design needs per-group setup, an EventBridge rule can match CloudTrail API events using `source: aws.logs`, `eventSource: logs.amazonaws.com`, and `eventName: CreateLogGroup`, invoke Lambda, and call `PutSubscriptionFilter` for Firehose.
 
@@ -415,7 +421,7 @@ For automatic coverage, use an account-level subscription policy and selection c
 - Standard class only; up to 5 filters per group and 1 account-level filter per Region.
 - Delivery is usually under 3 minutes. Retryable errors are retried up to 24 hours.
 - Delivery is at least once, meaning a consumer may see an event again.
-- Non-retryable errors can disable forwarding for up to 10 minutes and skip logs during that time.
+- For AWS service destinations, non-retryable errors can disable forwarding for up to 10 minutes and skip logs during that time. OTLP endpoints handle errors differently.
 - The diagram shows a Kinesis-based path with Lambda processing and Firehose delivery to S3; direct Firehose and Lambda destinations are alternatives.
 
 > **Trap:** A subscription's delivery role and destination access policy solve different permission checks. Permission to send to a destination does not give CloudWatch Logs permission to invoke or write to the target.

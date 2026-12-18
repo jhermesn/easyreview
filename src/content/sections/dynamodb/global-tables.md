@@ -31,8 +31,8 @@
     },
     {
       "id": "create",
-      "text": "Conversion to MRSC requires an empty table and additional replicas cannot be added later.",
-      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html"
+      "text": "An existing single-Region table can be converted to MRSC even if it contains data; additional replicas cannot be added after conversion.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrsc.html"
     },
     {
       "id": "accounts",
@@ -198,6 +198,11 @@
   ],
   "revised": [
     {
+      "date": "2026-12-17",
+      "note": "A single-Region table can be converted to MRSC even when it contains data.",
+      "cards": []
+    },
+    {
       "date": "2026-12-11",
       "note": "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth.",
       "cards": [
@@ -233,7 +238,7 @@ DynamoDB global tables replicate data across Regions so applications can read an
 ### Remember
 
 - Default: MREC. The mode cannot change or differ between replicas.
-- MRSC conversion needs an empty table; additional replicas cannot be added afterward.
+- MRSC conversion supports a table with data; additional replicas cannot be added afterward.
 - MRSC supports same-account configurations only. MREC also supports multi-account configurations.
 - Current version (2019.11.21): create an MREC global table by adding a replica to an existing table.
 - MREC replication: typically a second or less; RPO equals that delay, usually a few seconds.

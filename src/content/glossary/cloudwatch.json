@@ -421,7 +421,7 @@
     "aliases": [
       "base64 encoding"
     ],
-    "definition": "Base64 represents binary subscription data as text in receiving interfaces.",
+    "definition": "Base64 represents binary subscription data as text in interfaces such as Lambda and the AWS CLI.",
     "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html#Subscriptions"
   },
   {

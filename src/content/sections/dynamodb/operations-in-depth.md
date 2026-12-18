@@ -20,7 +20,7 @@ facts:
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html
   - id: mrec-streams
     text: "MREC replication reads changes from DynamoDB Streams, which are enabled by default on every replica and cannot be disabled there."
-    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html#global-tables-streams
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrec.html#global-tables-mrec.streams
   - id: readers
     text: "DynamoDB Streams supports up to two simultaneous readers per shard; exceeding this can throttle reads."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streamsmain.html

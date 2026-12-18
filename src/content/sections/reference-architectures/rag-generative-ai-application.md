@@ -67,7 +67,7 @@ facts:
     text: An interface VPC endpoint with AWS PrivateLink gives a private connection from a VPC to Amazon Bedrock, so traffic doesn't cross the internet.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/usingVPC.html
   - id: invocation-logging
-    text: Model invocation logging collects the full request data, response data and metadata of model calls in a Region and sends them to Amazon CloudWatch Logs or Amazon S3; it is disabled by default.
+    text: Model invocation logging is disabled by default. For supported calls through the bedrock-runtime endpoint, it can collect request and response data and metadata in CloudWatch Logs or Amazon S3; calls through bedrock-mantle are not captured, and large or binary data requires S3.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html#model-invocation-logging
   - id: encryption
     text: Training datasets, fine-tuning datasets and vector databases should be encrypted at rest with fine-grained access controls, and prompts, outputs and retrieved context should be protected in transit with TLS.
@@ -127,8 +127,8 @@ cards:
     a: "Encrypt datasets and vector databases **at rest** with fine-grained access controls, and protect prompts, outputs and retrieved context **in transit** with TLS."
     facts: [encryption]
   - id: reference-architectures-199
-    q: "A team must keep the full prompts and model responses of its Amazon Bedrock RAG application for audits. What should it turn on?"
-    a: "Amazon Bedrock model invocation logging. It sends request data, response data and metadata to Amazon CloudWatch Logs or Amazon S3."
+    q: "A team must keep the full prompts and model responses of its Amazon Bedrock RAG application using bedrock-runtime for audits. What should it turn on?"
+    a: "Amazon Bedrock model invocation logging. For supported bedrock-runtime calls, select the needed data types and use Amazon S3 for large or binary data."
     facts: [invocation-logging]
   - id: reference-architectures-200
     q: "How does RAG with Amazon Bedrock Knowledge Bases help an assistant answer from company data while reducing hallucinations?"
@@ -156,6 +156,9 @@ cards:
     trap: true
     facts: [provider-access, bedrock-shared]
 revised:
+  - date: 2026-12-17
+    note: Model invocation logging only captures supported calls through bedrock-runtime, not bedrock-mantle, and large or binary data requires S3.
+    cards: [reference-architectures-199]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [reference-architectures-196, reference-architectures-197, reference-architectures-198, reference-architectures-199, reference-architectures-200]
@@ -181,7 +184,7 @@ AI Practitioner questions describe an assistant that must answer from company da
 | Block or mask PII in answers | Guardrails sensitive information filters |
 | Find sensitive data in S3 | Amazon Macie |
 | Private access from a VPC | Interface VPC endpoint (PrivateLink) |
-| Record prompts and responses | Model invocation logging |
+| Record prompts and responses from supported bedrock-runtime calls | Model invocation logging |
 
 ### Exam cues
 

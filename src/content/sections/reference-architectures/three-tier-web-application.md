@@ -49,7 +49,7 @@ facts:
     text: Amazon RDS encrypts DB instances at rest with an AWS KMS key, either the AWS managed key for RDS (the default) or a customer managed key you choose when creating the instance.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Overview
   - id: rds-encrypt-existing
-    text: To encrypt an unencrypted RDS DB instance or change its KMS key, copy a manual snapshot with encryption enabled and restore it, or use a blue/green deployment with an encrypted green environment.
+    text: To encrypt an unencrypted RDS DB instance or change its KMS key, create a new instance through a blue/green deployment, a read replica, or a restore, specifying the desired key.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Limitations
   - id: target-tracking
     text: Target tracking adjusts group capacity toward a metric target and manages the associated CloudWatch alarms.
@@ -159,13 +159,16 @@ cards:
     facts: [acm, acm-integrated]
   - id: reference-architectures-071
     q: "How can a team encrypt an existing unencrypted Amazon RDS DB instance with a customer managed AWS KMS key?"
-    a: "Copy a manual snapshot with encryption enabled and the chosen key, then restore it; or use a blue/green deployment with an encrypted green environment."
+    a: "Create a new encrypted instance with the chosen key using a restore, a same-Region read replica, or a blue/green deployment."
     facts: [rds-kms, rds-encrypt-existing]
   - id: reference-architectures-072
     q: "An Auto Scaling group behind an ALB should keep average CPU near 50 percent as traffic changes, without hand-built alarms. Which scaling policy fits?"
     a: "A **target tracking** policy on average CPU with a target of 50. It adjusts capacity and manages its own CloudWatch alarms."
     facts: [target-tracking]
 revised:
+  - date: 2026-12-17
+    note: RDS can encrypt an unencrypted instance through a direct restore or a same-Region read replica.
+    cards: [reference-architectures-071]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [reference-architectures-006, reference-architectures-071]
@@ -217,6 +220,6 @@ Security groups chain the tiers: the ALB accepts HTTPS, the app tier accepts tra
 - NAT gateway: one per AZ for zone-independent egress.
 - Alias, not CNAME, at the zone apex.
 - Shield Standard is automatic and free; AWS WAF is configured per resource.
-- RDS encryption is set at creation; encrypt later through an encrypted snapshot copy.
+- RDS encryption is set at creation; encrypt an existing unencrypted instance by creating a new encrypted instance.
 
 > **Trap:** One NAT gateway or one database instance makes the whole design depend on a single zone, even when the web tier spans two. Check every tier, not just compute.

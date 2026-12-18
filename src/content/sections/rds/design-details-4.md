@@ -2,6 +2,10 @@
 title: Engine security and snapshot sharing
 level: associate
 order: 910
+revised:
+  - date: 2026-12-17
+    note: A shared encrypted RDS snapshot can be restored directly when the source KMS key remains accessible.
+    cards: []
 facts:
   - id: force-ssl
     text: "To require encrypted connections, set rds.force_ssl to 1 for RDS for SQL Server (a static parameter, so reboot) or require_secure_transport to ON for RDS for MySQL (no reboot needed) in the DB parameter group."
@@ -25,7 +29,7 @@ facts:
     text: An RDS snapshot encrypted with the account's default AWS managed key can't be shared; copy it with a customer managed key, share that copy, and give the target account access to the key.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/share-encrypted-snapshot.html#share-encrypted-snapshot
   - id: copy-shared-encrypted
-    text: "In the receiving account, copy a shared encrypted RDS snapshot before restoring it; re-encrypting the copy with a destination-account KMS key removes dependence on the source account's key."
+    text: "A receiving account can restore a shared encrypted RDS snapshot directly or copy it with a destination-account KMS key to avoid dependence on the source key."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/share-encrypted-snapshot.html
 cards:
   - id: rds-065
@@ -57,7 +61,7 @@ RDS and Aurora use engine-specific connection settings. RDS also has engine-leve
 2. For Aurora MySQL, set `require_secure_transport` to `ON` in the DB cluster parameter group. For Aurora PostgreSQL, set `rds.force_ssl` to `1` there.
 3. RDS for Oracle and RDS for SQL Server support Transparent Data Encryption (TDE). TDE uses its own keys and can run alongside RDS encryption at rest.
 4. To reduce downtime for an RDS for MySQL upgrade, upgrade a read replica, suspend writes to the source, promote the replica, then redirect writes.
-5. To share an RDS snapshot, first copy an automated snapshot to a manual one. An encrypted snapshot using the account's default AWS managed key cannot be shared. Copy it using a customer managed key and give the target account access to that key. The receiving account must copy a shared encrypted snapshot before restoring it; using a destination-account KMS key for that copy removes dependence on the source account's key.
+5. To share an RDS snapshot, first copy an automated snapshot to a manual one. An encrypted snapshot using the account's default AWS managed key cannot be shared. Copy it using a customer managed key and give the target account access to that key. The receiving account can restore the shared snapshot directly, or copy it with a destination-account KMS key to avoid depending on the source key.
 
 ### Exam cues
 
@@ -74,6 +78,6 @@ RDS and Aurora use engine-specific connection settings. RDS also has engine-leve
 - RDS for SQL Server uses a static parameter and needs a reboot; RDS for MySQL does not need a reboot for its transport security setting.
 - Aurora MySQL and Aurora PostgreSQL use different DB cluster parameter settings to require TLS.
 - TDE is available for RDS for Oracle and RDS for SQL Server and uses its own keys.
-- Snapshot sharing uses a manual snapshot and a customer managed key; copy a shared encrypted snapshot in the receiving account before restoring it.
+- Snapshot sharing uses a manual snapshot and a customer managed key; a destination-key copy avoids dependence on the source key.
 
-> **Trap:** Do not treat TDE as a replacement for RDS encryption at rest. For snapshot sharing, an automated snapshot or a snapshot encrypted with the account's default AWS managed key is not directly shareable, and a shared encrypted snapshot must be copied in the receiving account before restore.
+> **Trap:** Do not treat TDE as a replacement for RDS encryption at rest. For snapshot sharing, an automated snapshot or a snapshot encrypted with the account's default AWS managed key is not directly shareable, and a direct restore of a shared encrypted snapshot depends on access to the source key.

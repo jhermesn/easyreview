@@ -16,7 +16,7 @@ facts:
     text: In November 2026 AWS raised the on-demand Lambda Event Function timeout limit from 900 seconds (15 minutes) to 1,800 seconds (30 minutes).
     source: https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/
   - id: snapstart
-    text: Lambda SnapStart cuts cold start latency, often to under a second, by initializing the function when you publish a version and resuming later invocations from a cached snapshot.
+    text: Lambda SnapStart can cut cold start latency to under a second by initializing the function when you publish a version and resuming later invocations from a cached snapshot.
     source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html#snapstart
   - id: snapstart-runtimes
     text: SnapStart supports Java 11 and later, Python 3.12 and later, and .NET 8 and later managed runtimes.
@@ -75,6 +75,9 @@ cards:
     a: "No. Files can survive in a reused environment, but later invocations are not guaranteed to use it. Pass required data explicitly or persist it outside the execution environment."
     facts: [cold-start]
 revised:
+  - date: 2026-12-17
+    note: SnapStart can reach subsecond startup, but that result is not guaranteed.
+    cards: []
   - date: 2026-12-17
     note: "Clarified temporary-file reuse and why later invocations cannot rely on local state."
     cards: ["lambda-075"]

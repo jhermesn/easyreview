@@ -14,7 +14,7 @@ facts:
     text: With RDS point-in-time recovery, the restored DB instance is new and the source remains unchanged.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html#USER_PIT
   - id: retention-range
-    text: An RDS DB instance backup retention period can be 0 to 35 days; 0 disables automated backups.
+    text: An RDS DB instance backup retention period can be 0 to 35 days; 0 disables automated backups but cannot be set on an instance with read replicas.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html#USER_WorkingWithAutomatedBackups.BackupRetention
   - id: retention-defaults
     text: For a newly created RDS DB instance, backup retention defaults to one day through the API or
@@ -87,7 +87,7 @@ cards:
   - id: rds-021
     q: What are the automated backup retention defaults for a newly created RDS DB instance?
     a: One day through the API or CLI; seven days through the console. DB instance retention can be 0 to
-      35 days, with 0 disabling automated backups.
+      35 days, with 0 disabling automated backups. An instance with read replicas cannot use 0.
     facts:
       - retention-defaults
       - retention-range
@@ -143,6 +143,9 @@ cards:
     facts: [aurora-manual-retention]
 revised:
   - date: 2026-12-17
+    note: An RDS DB instance with read replicas cannot set backup retention to zero.
+    cards: [rds-021]
+  - date: 2026-12-17
     note: "Multi-AZ automated backup behavior is scoped to DB instances and distinguishes standby-backed engines from SQL Server."
     cards: [rds-158]
 ---
@@ -151,7 +154,7 @@ RDS backups provide earlier copies of a database for recovery after a data error
 
 ### How it works
 
-1. Set automated backup retention and the preferred daily backup window. RDS assigns a window if none is chosen at creation. A running backup can finish after the window ends. A retention value of 0 disables automated backups for a DB instance; changing between 0 and a nonzero value causes an outage.
+1. Set automated backup retention and the preferred daily backup window. RDS assigns a window if none is chosen at creation. A running backup can finish after the window ends. A retention value of 0 disables automated backups for a DB instance, but cannot be set while it has read replicas; changing between 0 and a nonzero value causes an outage.
 2. Use PITR to restore to an available time before the error. RDS restores to a new DB instance or DB cluster (`RestoreDBClusterToPointInTime`) without altering the source.
 3. Preserve a manual or final snapshot when deleting an instance if you need a lasting recovery copy. Automated backups require an explicit retain choice to survive deletion for their retention period.
 4. Aurora keeps continuous, incremental automated backups that cannot be disabled. For retention beyond that window, create a manual DB cluster snapshot; it does not expire and restores to a new cluster.
@@ -169,7 +172,7 @@ RDS backups provide earlier copies of a database for recovery after a data error
 
 ### Remember
 
-- DB instance retention: 0 to 35 days. Multi-AZ DB cluster retention: 1 to 35 days.
+- DB instance retention: 0 to 35 days, except that an instance with read replicas cannot use 0. Multi-AZ DB cluster retention: 1 to 35 days.
 - New DB instance defaults: one day through API/CLI, seven days through the console.
 - Automated backups and manual DB snapshots cover DB instance storage, rather than a selected table or database.
 

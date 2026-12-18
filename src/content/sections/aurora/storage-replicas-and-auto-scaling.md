@@ -46,7 +46,7 @@ facts:
     text: "An Aurora custom endpoint points to a set of DB instances you choose and balances connections among them, for example to send reporting queries to specific replicas."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Custom.html#Aurora.Endpoints.Custom
   - id: xtrabackup
-    text: "A MySQL 5.7 or 8.0 database can be migrated physically to Aurora MySQL by copying Percona XtraBackup files to Amazon S3 and restoring from them."
+    text: "A MySQL Community Edition 5.7, 8.0 or 8.4 database can be migrated physically to Aurora MySQL by copying Percona XtraBackup files to Amazon S3 and restoring from them."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.ExtMySQL.S3.html#AuroraMySQL.Migrating.ExtMySQL.S3
   - id: no-replica-failover
     text: "If an Aurora cluster has no Aurora Replicas, a failure recreates the primary instance in the same Availability Zone, which typically takes under 10 minutes; promoting a replica is much faster."
@@ -211,6 +211,9 @@ diagrams:
       - The writer modifies data in the shared volume.
       - Readers use the same volume without making another full copy of the tables.
 revised:
+  - date: 2026-12-17
+    note: Physical migration using Percona XtraBackup and Amazon S3 also supports MySQL Community Edition 8.4.
+    cards: []
   - date: 2026-12-03
     note: Aurora patching is managed by RDS, with timing that depends on the maintenance action and customer scheduling.
     cards: []

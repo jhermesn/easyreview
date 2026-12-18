@@ -12,7 +12,8 @@ facts:
     source: https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html#basic-deliver
   - id: deliver-options
     text: Firehose destination choices include S3, Redshift, OpenSearch Service, OpenSearch Serverless,
-      Splunk, HTTP endpoints, Snowflake, and Apache Iceberg tables.
+      Splunk, HTTP endpoints, Snowflake, and Apache Iceberg tables. Snowflake closes to new customers
+      on January 14, 2027, and support ends after December 15, 2027.
     source: https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html#create-destination
   - id: deliver-s3
     text: For S3 delivery, Firehose concatenates buffered records into objects without delimiters by
@@ -95,8 +96,9 @@ cards:
       - deliver-s3-buffer
   - id: firehose-003
     q: Which Firehose destinations are available, and how does its Redshift destination load data?
-    a: Destinations include S3, Redshift, OpenSearch, Splunk, HTTP endpoints, Snowflake, and Iceberg
-      tables. For Redshift, Firehose stages objects in S3 and then runs COPY.
+    a: Destinations include S3, Redshift, OpenSearch, Splunk, HTTP endpoints, and Iceberg tables.
+      Snowflake closes to new customers on January 14, 2027, and support ends after December 15, 2027.
+      For Redshift, Firehose stages objects in S3 and then runs COPY.
     facts:
       - deliver-options
       - deliver-redshift
@@ -186,6 +188,10 @@ diagrams:
     steps:
       - Firehose writes the buffered records to S3.
       - Firehose issues COPY to load those S3 objects into Redshift.
+revised:
+  - date: 2026-12-17
+    note: Firehose is ending support for Snowflake as a destination.
+    cards: [firehose-003]
 ---
 
 Amazon Data Firehose delivers streaming records to storage and analytics destinations. Its buffer collects records before delivery, so applications can send data without writing a destination delivery consumer.
@@ -222,5 +228,6 @@ Amazon Data Firehose delivers streaming records to storage and analytics destina
 - S3 concatenation adds no delimiter by default. Enable the newline option when needed.
 - OpenSearch expects UTF-8 single-line JSON objects.
 - WAF request logs can use CloudWatch Logs, S3, or Firehose.
+- Snowflake closes to new Firehose customers on January 14, 2027, and support ends after December 15, 2027.
 
 > **Trap:** The buffering range belongs to the selected destination. Do not apply the S3 destination range to HTTP delivery.

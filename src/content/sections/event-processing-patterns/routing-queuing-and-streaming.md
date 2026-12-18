@@ -29,7 +29,8 @@ facts:
     source: https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html#kinesis-extended-retention
   - id: route-firehose
     text: Firehose delivers records to a configured destination, including S3, Redshift, OpenSearch,
-      Splunk, HTTP endpoints, or Snowflake.
+      Splunk, HTTP endpoints, or Snowflake. Snowflake closes to new customers on January 14, 2027,
+      and support ends for existing customers after December 15, 2027.
     source: https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html#basic-deliver
   - id: route-buffer
     text: Firehose buffers incoming records before delivery; an S3 destination combines records into
@@ -202,6 +203,10 @@ cards:
       events to its targets.
     facts:
       - route-bus
+revised:
+  - date: 2026-12-17
+    note: Firehose Snowflake delivery closes to new customers on January 14, 2027, and ends after December 15, 2027.
+    cards: []
 ---
 
 Event processing separates the component that reports a change from the component that handles it. EventBridge routes events, SNS distributes copies, SQS buffers work, and Kinesis Data Streams retains records for independent readers.

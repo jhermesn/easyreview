@@ -19,7 +19,7 @@ facts:
       to the same vault and key remain incremental.
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html
   - id: copy-encryption
-    text: Cross-Region and cross-account copies of resources fully managed by AWS Backup use the destination vault key; a same-account cross-Region copy of a resource such as EBS into an aws/backup vault uses that service's AWS managed key; copies of unencrypted Aurora, DocumentDB and Neptune clusters stay unencrypted.
+    text: Cross-Region and cross-account copies of resources fully managed by AWS Backup use the destination vault key. A same-account cross-Region EBS copy into an aws/backup vault uses the destination Region's default EBS key, which can be changed. Copies of unencrypted Aurora, DocumentDB and Neptune clusters stay unencrypted.
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/encryption.html#copy-encryption
   - id: continuous-copy
     text: A continuous backup rule with a supported copy action produces periodic snapshot copies at the
@@ -134,6 +134,9 @@ cards:
     a: Cross-Region copies can take hours and may queue, delaying the availability of the newer recovery point.
     facts: [aurora-copy-delay]
 revised:
+  - date: 2026-12-17
+    note: An EBS cross-Region copy into an aws/backup vault can use a changed default EBS key instead of aws/ebs.
+    cards: []
   - date: 2026-12-03
     note: SQL Server and Oracle database cloud copies require copying back to the local vault for PITR, so the PITR restriction applies to the cloud copy.
     cards: [backup-001]

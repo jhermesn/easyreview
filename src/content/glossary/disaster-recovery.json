@@ -177,7 +177,7 @@
     "term": "Last writer wins",
     "aliases": [],
     "definition": "Conflict handling that retains the item update with the latest internal timestamp.",
-    "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html#V2globaltables_HowItWorks"
+    "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrec.html#global-tables-mrec.replication"
   },
   {
     "term": "Delete marker",

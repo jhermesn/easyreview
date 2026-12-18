@@ -26,7 +26,7 @@ facts:
     source: https://docs.aws.amazon.com/quick/latest/userguide/creating-a-visual.html#creating-a-visual
   - id: sight-athena-permissions
     text: Quick Sight requires authorization to connect to Athena and the associated S3 buckets, including the query results bucket.
-    source: https://docs.aws.amazon.com/quick/latest/userguide/athena.html#athena
+    source: https://docs.aws.amazon.com/quick/latest/userguide/configuring-access-to-amazon-athena.html
   - id: sight-redshift
     text: Amazon Redshift is a managed cloud data warehouse for SQL and business intelligence tools.
     source: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html#welcome

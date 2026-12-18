@@ -61,7 +61,7 @@ facts:
     text: CloudWatch Logs can stream log events to OpenSearch through a Lambda subscription delivery path.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_OpenSearch_Stream.html#CWL_OpenSearch_Stream
   - id: subscription-errors
-    text: Non-retryable destination errors can disable a subscription for up to 10 minutes, during which logs are skipped.
+    text: For AWS service destinations, non-retryable errors can disable a subscription for up to 10 minutes, during which logs are skipped. OTLP endpoints use different error handling.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html#Subscriptions
   - id: missing-breaching
     text: breaching treats missing data as violating the threshold.
@@ -126,6 +126,10 @@ diagrams:
       - "The destination hands events to Data Firehose, which delivers them to an S3 bucket whose Object Lock retention keeps them from being deleted."
       - "Athena queries the archive in place, and Quick Sight builds dashboards on those queries."
       - "Records Firehose cannot deliver or process go to an error prefix in S3 instead of being lost."
+revised:
+  - date: 2026-12-17
+    note: OTLP destinations handle subscription delivery errors differently from AWS service destinations.
+    cards: []
 cards:
   - id: reference-architectures-061
     q: "An operations team wants one CloudWatch console to view metrics, logs and traces from 30 workload accounts in the same Region, without copying data. What fits?"
