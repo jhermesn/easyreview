@@ -39,6 +39,9 @@ facts:
   - id: private-ingestion
     text: "An interface VPC endpoint powered by AWS PrivateLink lets resources in a VPC send logs to CloudWatch Logs over private IP addresses."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch-logs-and-interface-VPC.html
+  - id: logs-regional-endpoints
+    text: "CloudWatch Logs exposes HTTPS service endpoints for individual AWS Regions and also supports VPC endpoints."
+    source: https://docs.aws.amazon.com/general/latest/gr/cwl_region.html#cwl_region
 cards:
   - id: cloudwatch-057
     q: What is the difference between a CloudWatch Logs log stream and a log group?
@@ -82,12 +85,20 @@ cards:
     q: "EC2 instances in private subnets with no internet access must send logs to Amazon CloudWatch Logs. What should the VPC add?"
     a: "An interface VPC endpoint for CloudWatch Logs (AWS PrivateLink)."
     facts: [private-ingestion]
+  - id: cloudwatch-199
+    q: "An application sends logs to Amazon CloudWatch Logs in a chosen AWS Region. Which endpoint does it use, and how can a VPC application keep that traffic off the internet?"
+    a: "Use the CloudWatch Logs endpoint for that Region. For private connectivity from a VPC, use an interface VPC endpoint powered by AWS PrivateLink."
+    facts: [logs-regional-endpoints, private-ingestion]
+revised:
+  - date: 2026-12-18
+    note: "Added regional service endpoint selection alongside private log ingestion."
+    cards: []
 ---
 CloudWatch Logs stores timestamped events from applications and infrastructure. A log stream holds events from one source; a log group collects streams that need the same retention, monitoring, and access settings.
 
 ### How it works
 
-1. Create a log group for streams with a shared storage and access policy. Each producer writes its events to a stream.
+1. Create a log group for streams with a shared storage and access policy. Each producer writes its events to a stream using the CloudWatch Logs HTTPS endpoint for that Region. VPC producers can use an interface VPC endpoint to send logs privately.
 2. Choose how long to retain events. Without configured retention or an overriding account policy, storage does not expire.
 3. For a common account rule, apply an account-level retention policy. RETROACTIVE includes matching existing groups; NEW_ONLY applies to groups created after the policy.
 

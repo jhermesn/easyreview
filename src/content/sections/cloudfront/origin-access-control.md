@@ -23,7 +23,8 @@ facts:
       preferred.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html#private-content-restricting-access-to-s3
   - id: oac-read
-    text: The read-only OAC bucket policy grants s3:GetObject on the bucket objects.
+    text: OAC does not grant S3 permissions by itself; a read-only bucket policy must allow
+      s3:GetObject for the CloudFront service principal, scoped to the distribution.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html#oac-permission-to-access-s3
   - id: oac-signature
     text: OAC signs origin requests using Signature Version 4 (sigv4).
@@ -80,6 +81,12 @@ facts:
   - id: viewer-signed-access
     text: CloudFront signed URLs and signed cookies control viewer access to private content.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html
+  - id: oai-bucket-principal
+    text: "An S3 bucket policy grants a legacy CloudFront OAI access by naming the OAI ARN, including its identity ID, as Principal."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html#private-content-updating-s3-bucket-policies-principal
+  - id: distribution-propagation
+    text: "Attaching OAC deploys the distribution configuration to all CloudFront edge locations; each location signs origin requests after receiving the new configuration."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html#create-oac-s3
 diagrams:
   - id: cloudfront-oac-private-origin
     title: CloudFront signs requests to a private S3 origin
@@ -128,7 +135,6 @@ diagrams:
       - The viewer requests content through the distribution.
       - When CloudFront requests the object from S3, OAC signs the request; the bucket policy grants the
         distribution access.
-
 cards:
   - id: cloudfront-093
     q: Why is a custom CloudFront origin header alone insufficient if its name and value are disclosed?
@@ -189,7 +195,22 @@ cards:
     q: "An internet-facing ALB must accept traffic only from CloudFront. What restricts it at the network layer?"
     a: "An ALB security group inbound rule that allows only the CloudFront managed prefix list (a custom origin header checked by the ALB adds a second control)."
     facts: [managed-prefix-list]
+  - id: cloudfront-110
+    q: "Which principal belongs in an Amazon S3 bucket policy that grants a legacy Amazon CloudFront origin access identity permission to read objects?"
+    a: "The OAI ARN containing its identity ID. The bucket policy grants that CloudFront origin identity access."
+    facts: [oai-bucket-principal]
+  - id: cloudfront-111
+    q: "An application attaches Amazon CloudFront OAC to an S3 origin but has not granted origin read permission. Does the signing configuration authorize access on its own?"
+    a: "No. Grant the CloudFront service principal s3:GetObject in the bucket policy and scope it to the distribution."
+    facts: [oac-read]
+  - id: cloudfront-113
+    q: "During an Amazon CloudFront migration from OAI to OAC, should the application remove the OAI bucket-policy grant as soon as the update is submitted?"
+    a: "No. Wait until the distribution is fully deployed, then remove the old OAI grant."
+    facts: [distribution-propagation, oac-migrate-remove]
 revised:
+  - date: 2026-12-18
+    note: "Clarified the OAI bucket-policy principal, OAC permissions, and configuration propagation during deployment."
+    cards: []
   - date: 2026-12-10
     note: "Added private VPC origins and clarified that the SSE-KMS permission is scoped to the distribution."
     cards: [cloudfront-035]
@@ -201,7 +222,7 @@ Origin access control (OAC) lets CloudFront authenticate to an S3 bucket so the 
 1. Use the regular S3 bucket origin. A static website endpoint is a custom origin, an HTTP server endpoint, and cannot use OAC or the legacy origin access identity (OAI).
 2. Set S3 Object Ownership, the setting for who controls uploaded objects, to `Bucket owner enforced`. If access control lists (ACLs), permission lists for buckets or objects, are required, AWS specifies `Bucket owner preferred`.
 3. Grant the CloudFront service principal, the AWS service identity `cloudfront.amazonaws.com`, permission in the bucket policy. For reads, grant `s3:GetObject` on objects and use `AWS:SourceArn` to limit the grant to the distribution's Amazon Resource Name (ARN), its AWS resource identifier.
-4. Attach OAC and select `Sign requests`. CloudFront signs origin requests with Signature Version 4 (SigV4), AWS's request authentication format, and uses HTTPS to S3.
+4. Attach OAC and select `Sign requests`. OAC configures request signing; the bucket policy supplies permission to read objects. CloudFront signs origin requests with Signature Version 4 (SigV4), AWS's request authentication format, and uses HTTPS to S3.
 5. For server-side encryption with AWS KMS (SSE-KMS), encryption of stored objects using a KMS key, also grant the CloudFront service principal key access in the KMS key policy, with `AWS:SourceArn` set to the distribution ARN.
 
 | Signing behavior | API value | Effect |
@@ -211,6 +232,10 @@ Origin access control (OAC) lets CloudFront authenticate to an S3 bucket so the 
 | Do not override authorization header | `no-override` | Preserve viewer Authorization when supplied; otherwise sign |
 
 For `no-override`, add `Authorization` to the cache policy on relevant S3 behaviors so CloudFront forwards the viewer's header.
+
+For legacy OAI access, put the OAI ARN containing its identity ID in the S3 bucket policy's `Principal`. This identifies the CloudFront origin identity receiving the grant.
+
+When OAC is attached, CloudFront propagates the distribution configuration to all edge locations. Each location starts signing requests when it receives that configuration. Wait for full deployment before removing an OAI grant during migration.
 
 ### Exam cues
 

@@ -3,6 +3,9 @@ title: Policy evaluation
 level: associate
 order: 20
 revised:
+  - date: 2026-12-18
+    note: Explained wildcard matching across ARN fields and resource paths.
+    cards: []
   - date: 2026-12-17
     note: "ListAllMyBuckets requires wildcard resource scope, and Region denies need exceptions for required global services."
     cards: []
@@ -131,6 +134,9 @@ facts:
   - id: s3-bucket-location-scope
     text: "The s3:GetBucketLocation IAM action supports permissions scoped to an S3 bucket resource."
     source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html#list_s3-action-GetBucketLocation
+  - id: arn-wildcard-fields
+    text: "In IAM Resource and NotResource elements, ARN wildcards can match paths and colon-separated fields: * matches multiple characters and ? matches one character; wildcards cannot replace a resource type."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html#arns-paths-wildcards
 cards:
   - id: iam-137
     q: "What Resource value is used for an IAM action that cannot be scoped to a specific resource?"
@@ -251,6 +257,10 @@ cards:
     q: "What Resource scope does an IAM policy need for Amazon S3 ListAllMyBuckets?"
     a: "Resource: \"*\". The action has no supported resource type for resource-level scoping."
     facts: [s3-list-account-buckets]
+  - id: iam-202
+    q: "An IAM policy must match resources with a common path prefix across multiple Regions and accounts. How can its Resource ARN express that pattern?"
+    a: "Use wildcards in the Region and account fields and after the resource path prefix. Keep the service's resource type explicit; * matches multiple characters and ? matches one."
+    facts: [arn-wildcard-fields]
 ---
 
 IAM policy evaluation decides whether a request has permission to perform an action on a resource. A principal is the identity making the request. Start with the request's action, resource and context, then find every policy that applies.
@@ -273,6 +283,8 @@ IAM policy evaluation decides whether a request has permission to perform an act
 
 An Amazon Resource Name (ARN) identifies a resource with `arn:partition:service:region:account-id:resource`. Some resources leave Region or account fields empty.
 
+In `Resource` and `NotResource`, wildcards can match ARN fields and resource paths. Use `*` for multiple characters and `?` for one character. Keep the resource type explicit.
+
 For resource matching, use the service's ARN format:
 
 | Resource | ARN pattern in the standard AWS partition |
@@ -286,6 +298,7 @@ For resource matching, use the service's ARN format:
 ### Exam cues
 
 - If the question says restrict S3 object access to a key prefix, think a wildcard after the prefix in the object ARN, because it matches keys that start with that prefix.
+- If the question says match resources across Regions and accounts with a common path prefix, think ARN wildcards in those fields and after the path prefix, because resource matching supports both fields and paths.
 - If the question says an IAM resource policy lists several principals, actions and resources, think each matching combination, because the statement applies to each subject to conditions and other policy rules.
 - If the question says an S3 bucket policy locks out the owner root principal, think root policy recovery, because the root principal can manage the bucket policy unless an Organizations or VPC endpoint policy blocks it.
 - If the question says multiple IAM condition operators, think logical AND. DateGreaterThan and DateLessThan exclude their exact boundaries; aws:SourceVpc applies to requests through a VPC endpoint.
@@ -303,5 +316,6 @@ For resource matching, use the service's ARN format:
 - An explicit deny wins. Root's initial access is the exception to implicit deny, not a reason to ignore applicable controls.
 - Boundaries, session policies, SCPs and RCPs grant no permissions themselves.
 - S3 bucket ARNs leave the Region and account fields empty.
+- ARN wildcards can match fields and paths, but cannot replace the resource type.
 
 > **Trap:** A boundary Allow cannot substitute for a policy that grants access.

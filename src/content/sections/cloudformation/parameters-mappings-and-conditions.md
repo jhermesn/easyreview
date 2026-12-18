@@ -16,8 +16,8 @@ facts:
     text: Parameters supplies typed inputs each time a stack is created or updated.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html#parameters-section-structure
   - id: parameter-type
-    text: Type is required for each parameter; a parameter without a Default needs an input value at
-      creation.
+    text: Every parameter needs a Type. At creation, an omitted input uses its template Default;
+      without a Default, a value must be supplied.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html#parameters-section-structure-syntax
   - id: constraints
     text: AllowedValues and AllowedPattern constrain allowed parameter values; MinLength and MaxLength
@@ -205,7 +205,14 @@ cards:
     q: "An application template deployed with CloudFormation in another Region cannot use its original EC2 AMI ID. What should the developer check?"
     a: "Select an AMI available in the target Region. AMIs are specific to a Region."
     facts: [ami-region]
+  - id: cloudformation-234
+    q: "When creating an AWS CloudFormation nested stack, must the parent supply a child parameter that has a template Default?"
+    a: "No. The child uses its template default when that input is omitted. Parameters without defaults need supplied values."
+    facts: [parameter-type]
 revised:
+  - date: 2026-12-18
+    note: "Clarified how omitted parameter inputs use template defaults at stack creation."
+    cards: []
   - date: 2026-12-17
     note: "Expanded template input types, condition composition and evaluation, and Region-specific resource selection."
     cards: []
@@ -214,7 +221,7 @@ Parameters, mappings, and conditions let one CloudFormation template serve diffe
 
 ### How it works
 
-1. Give every parameter a `Type`. Supply a `Default` or require an input at stack creation. Use `AllowedValues`, `AllowedPattern`, string length bounds, or numeric value bounds to reject unsuitable inputs. `ConstraintDescription` explains a constraint failure.
+1. Give every parameter a `Type`. An omitted input uses its template `Default`; without a default, require an input at stack creation. Use `AllowedValues`, `AllowedPattern`, string length bounds, or numeric value bounds to reject unsuitable inputs. `ConstraintDescription` explains a constraint failure.
    Common input types are `String`, `Number`, `List<Number>`, and `CommaDelimitedList`. AWS-specific types validate existing resource identifiers in the deployment account and Region and offer console selections for supported types.
 2. Use built-in pseudo parameters such as `AWS::Region`, `AWS::AccountId`, and `AWS::StackName` for deployment context. Read two-level literal mappings with `Fn::FindInMap`, supplying `MapName`, `TopLevelKey`, and `SecondLevelKey`. AMIs are Region-specific, so select an image available in the target Region.
 3. Conditions are evaluated during creation and reevaluated before resource changes during updates. Use `Fn::Equals` to compare values, `Fn::And` or `Fn::Or` to combine conditions, and `Fn::Not` to invert a result. Attach a `Condition` to resources that should exist only in some environments. Use `Fn::If` for property values and return `AWS::NoValue` to omit a property.

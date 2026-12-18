@@ -16,7 +16,7 @@ facts:
     text: Best practice is to choose the highest severity only for cases that can't be worked around or that directly affect production.
     source: https://docs.aws.amazon.com/awssupport/latest/user/case-management.html#choosing-severity
   - id: change-severity
-    text: Business Support+, Enterprise Support and Unified Operations customers can change a case's severity after creating it; Basic Support customers can't.
+    text: Enterprise Support and Unified Operations customers can change a case's severity after creating it; Basic Support and Business Support+ customers can't.
     source: https://docs.aws.amazon.com/awssupport/latest/user/case-management.html#change-severity-for-support-cases
   - id: always
     text: All support plans provide round-the-clock access to customer service, documentation, technical papers and support forums.
@@ -42,6 +42,10 @@ cards:
     q: Where can an AWS customer open an account or billing support case?
     a: In the AWS Support Center. Account and billing cases are available to all customers.
     facts: [case-types, all-customers]
+revised:
+  - date: 2026-12-17
+    note: Business Support+ customers cannot change a case's severity after creating it.
+    cards: []
 ---
 The AWS Support Center is where customers open and track cases with AWS Support. The case type and the support plan decide what help is available, and the severity sets how fast the first response comes.
 
@@ -50,7 +54,7 @@ The AWS Support Center is where customers open and track cases with AWS Support.
 1. Open a case in the Support Center console and choose its type.
 2. Describe the problem in detail: resources, timestamps and logs.
 3. Pick a severity that matches the business impact.
-4. On Business Support+ or higher, change the severity later if the impact changes.
+4. On Enterprise Support or Unified Operations, change the severity later if the impact changes. With Business Support+, work with the support agent instead.
 
 | Severity | First response | Plans |
 |---|---|---|

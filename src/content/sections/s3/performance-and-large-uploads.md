@@ -19,7 +19,7 @@ facts:
     text: A single PUT uploads an object of up to 5 GB; multipart upload handles objects from 5 MB up to 50 TB.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html
   - id: multipart
-    text: Multipart upload sends an object as independent parts, in any order and in parallel, which raises throughput and lets you retry only the parts that failed on an unreliable network.
+    text: "Multipart upload sends independent parts in any order or in parallel and lets clients retry interrupted parts; a failed single-request upload requires retrying the whole object."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuoverview
   - id: part-numbers
     text: A multipart upload has three steps (initiate, upload parts, complete), part numbers run from 1 to 10,000, and an unfinished upload never expires until you complete or stop it.
@@ -28,7 +28,7 @@ facts:
     text: A GET with the Range header fetches only part of an object, and concurrent range requests on one object raise aggregate throughput.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-guidelines.html#optimizing-performance-guidelines-get-range
   - id: ta-what
-    text: S3 Transfer Acceleration speeds up transfers over long distances between clients and a bucket by routing them through CloudFront's globally distributed edge locations.
+    text: "S3 Transfer Acceleration routes long-distance transfers through CloudFront edge locations, then sends the data to the S3 bucket over an optimized network path."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration
   - id: ta-when
     text: Transfer Acceleration suits customers uploading to a central bucket from around the world, regular cross-continent transfers of gigabytes to terabytes, and uploads that can't use the available internet bandwidth.
@@ -49,7 +49,7 @@ facts:
     text: "S3 Select is no longer available to new customers; existing customers can keep using it."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
   - id: multipart-guidance
-    text: "AWS suggests multipart upload once an object reaches about 100 MB; an upload can have up to 10,000 parts, and only the last part may be smaller than 5 MiB."
+    text: "AWS suggests multipart upload once an object reaches about 100 MB; an upload can have up to 10,000 parts, each 5 MiB to 5 GiB, except that the last part has no minimum size."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html#qfacts
   - id: same-region-free
     text: "S3 data transfer to an EC2 instance in the same AWS Region has no S3 data transfer charge."
@@ -75,6 +75,9 @@ facts:
   - id: cli-auto-multipart
     text: "The high-level aws s3 commands automatically use multipart upload for large objects."
     source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html#using-s3-commands-before-large
+  - id: integrity-algorithms
+    text: "Amazon S3 supports checksum algorithms including MD5, SHA and CRC variants to validate transferred object data; a stored checksum can also be requested to check a download."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.html#using-additional-checksums
 cards:
   - id: s3-132
     q: An application writes 20,000 objects per second into a single S3 prefix and gets HTTP 503 Slow Down errors. What design change fixes it?
@@ -138,7 +141,26 @@ cards:
     q: "How do high-level AWS CLI s3 commands upload large objects?"
     a: "They automatically use multipart upload."
     facts: [cli-auto-multipart]
+  - id: s3-350
+    q: "An Amazon S3 client must detect changes to object data during transfer. Which integrity mechanism should it use for uploads and downloads?"
+    a: "Object checksums, using a supported algorithm such as MD5, SHA or CRC. Request the stored checksum when validating a download."
+    facts: [integrity-algorithms]
+  - id: s3-351
+    q: "What part sizes can an Amazon S3 multipart upload use, and which part has a different minimum?"
+    a: "5 MiB to 5 GiB per part. The final part has no minimum size."
+    facts: [multipart-guidance]
+  - id: s3-352
+    q: "An Amazon S3 upload is interrupted by a network error. How does the retry scope differ between a single PUT and multipart upload?"
+    a: "Retry the whole object for a single PUT. With multipart upload, retry only interrupted parts."
+    facts: [multipart]
+  - id: s3-353
+    q: "How does Amazon S3 Transfer Acceleration route data after it reaches a CloudFront edge location?"
+    a: "Through an optimized network path to the S3 bucket."
+    facts: [ta-what]
 revised:
+  - date: 2026-12-18
+    note: "Upload notes now include multipart part sizes, retry scope, checksum validation and the optimized Transfer Acceleration path."
+    cards: []
   - date: 2026-11-21
     note: Amazon S3 now supports at least 11,000 GET/HEAD requests per second per prefix, up from 5,500, and recommends a hash character at the start of key names to spread load.
     cards: [s3-132]
@@ -151,9 +173,10 @@ Amazon S3 scales per prefix, so performance problems are usually design problems
 ### How it works
 
 1. Each partitioned prefix gets its own request capacity; spreading keys across more prefixes lets S3 partition more of them in parallel. The `/` is not special, so add entropy (a hash character) at the start of key names.
-2. Large objects go up with multipart upload: initiate, upload parts in parallel, complete.
+2. Large objects go up with multipart upload: initiate, upload parts in parallel, complete. Retry interrupted parts independently; a failed single PUT requires retrying the whole object.
 3. Large reads use concurrent byte-range GETs.
-4. Distant clients use Transfer Acceleration, which enters the AWS network at the nearest edge location.
+4. Distant clients use Transfer Acceleration through CloudFront edge locations, followed by an optimized network path to the bucket.
+5. Use object checksums to detect changes during transfers. S3 supports algorithms such as MD5, SHA and CRC; request the stored checksum when checking a download.
 
 | Problem | Fix |
 |---|---|
@@ -165,6 +188,8 @@ Amazon S3 scales per prefix, so performance problems are usually design problems
 
 ### Exam cues
 
+- If the question says retrying a large upload wastes bandwidth, think multipart upload, because only interrupted parts need to be sent again.
+- If the question says detect changed object data during transfer, think checksums, because S3 supports integrity validation on upload and download.
 - If the question says Transfer Acceleration fails for a dotted bucket name, think a name without periods, because accelerated buckets cannot contain them.
 - If the question says a high-level AWS CLI upload is large, think automatic multipart upload, because the CLI selects it for large objects.
 - If the question says an S3 GET for a missing key returns 403, think missing `s3:ListBucket`, because that permission affects the response.
@@ -181,6 +206,8 @@ Amazon S3 scales per prefix, so performance problems are usually design problems
 
 - At least 3,500 writes and 11,000 reads per second per prefix (5,500 reads until November 2026).
 - Single PUT up to 5 GB; multipart up to 50 TB, parts 1 to 10,000.
+- Multipart part sizes: 5 MiB to 5 GiB; the last part has no minimum.
+- Stored checksums can be requested to validate downloads.
 - Transfer Acceleration can add data transfer charges.
 
 > **Trap:** Abandoned multipart uploads keep their parts until completed or stopped. Add a lifecycle rule that aborts incomplete multipart uploads.
