@@ -272,7 +272,8 @@
                 "memorydb/durable-in-memory-workloads",
                 "s3/storage-classes",
                 "aurora/serverless-v2-capacity-and-promotion",
-                "rds/managed-vs-self-managed-databases"
+                "rds/managed-vs-self-managed-databases",
+                "dynamodb/global-tables"
               ]
             },
             {
@@ -386,7 +387,8 @@
                 "s3/design-details-7",
                 "s3/access-points-and-cors",
                 "iam/rbac-and-abac",
-                "cloudfront/origin-access-control"
+                "cloudfront/origin-access-control",
+                "iam/passrole-and-service-linked-roles"
               ]
             },
             {
@@ -722,7 +724,8 @@
                 "serverless-application-repository/application-sharing-and-deployment",
                 "cloudformation/bootstrap-helpers-and-signals",
                 "cloudformation/nested-stacks",
-                "cloudformation/deletion-and-replacement-policies"
+                "cloudformation/deletion-and-replacement-policies",
+                "cdk/apps-stacks-and-constructs"
               ]
             },
             {

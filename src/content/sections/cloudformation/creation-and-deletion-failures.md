@@ -58,6 +58,9 @@ facts:
   - id: missing-signal
     text: "When a required success signal does not arrive, CloudFormation waits until the creation policy timeout and fails creation."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-creationpolicy.html#aws-attribute-creationpolicy
+  - id: stack-sns-notifications
+    text: "Stack options can name a new or existing Amazon SNS topic that receives notifications of stack events."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-add-tags.html
 cards:
   - id: cloudformation-041
     q: A CloudFormation stack reaches ROLLBACK_COMPLETE after its first creation failed. How can the

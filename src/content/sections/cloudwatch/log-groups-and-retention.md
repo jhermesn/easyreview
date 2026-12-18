@@ -39,6 +39,12 @@ facts:
   - id: private-ingestion
     text: "An interface VPC endpoint powered by AWS PrivateLink lets resources in a VPC send logs to CloudWatch Logs over private IP addresses."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch-logs-and-interface-VPC.html
+  - id: logs-regional-endpoints
+    text: "CloudWatch Logs exposes HTTPS service endpoints for individual AWS Regions and also supports VPC endpoints."
+    source: https://docs.aws.amazon.com/general/latest/gr/cwl_region.html#cwl_region
+  - id: subscription-targets
+    text: "CloudWatch Logs subscription filters forward matching incoming log events to Kinesis Data Streams, Amazon Data Firehose, or AWS Lambda for further processing."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html#Subscriptions
 cards:
   - id: cloudwatch-057
     q: What is the difference between a CloudWatch Logs log stream and a log group?
@@ -82,14 +88,30 @@ cards:
     q: "EC2 instances in private subnets with no internet access must send logs to Amazon CloudWatch Logs. What should the VPC add?"
     a: "An interface VPC endpoint for CloudWatch Logs (AWS PrivateLink)."
     facts: [private-ingestion]
+  - id: cloudwatch-199
+    q: "An application sends logs to Amazon CloudWatch Logs in a chosen AWS Region. Which endpoint does it use, and how can a VPC application keep that traffic off the internet?"
+    a: "Use the CloudWatch Logs endpoint for that Region. For private connectivity from a VPC, use an interface VPC endpoint powered by AWS PrivateLink."
+    facts: [logs-regional-endpoints, private-ingestion]
+  - id: cloudwatch-202
+    q: "An application must process matching Amazon CloudWatch Logs events as they arrive. Which feature forwards them, and which AWS services can receive them?"
+    a: "A subscription filter. Send matching events to Kinesis Data Streams, Amazon Data Firehose, or AWS Lambda."
+    facts: [subscription-targets]
+revised:
+  - date: 2026-12-18
+    note: "Added subscription filters and their stream and function destinations for incoming application logs."
+    cards: []
+  - date: 2026-12-18
+    note: "Added regional service endpoint selection alongside private log ingestion."
+    cards: []
 ---
 CloudWatch Logs stores timestamped events from applications and infrastructure. A log stream holds events from one source; a log group collects streams that need the same retention, monitoring, and access settings.
 
 ### How it works
 
-1. Create a log group for streams with a shared storage and access policy. Each producer writes its events to a stream.
+1. Create a log group for streams with a shared storage and access policy. Each producer writes its events to a stream using the CloudWatch Logs HTTPS endpoint for that Region. VPC producers can use an interface VPC endpoint to send logs privately.
 2. Choose how long to retain events. Without configured retention or an overriding account policy, storage does not expire.
-3. For a common account rule, apply an account-level retention policy. RETROACTIVE includes matching existing groups; NEW_ONLY applies to groups created after the policy.
+3. For continuous processing of new events, attach a subscription filter to a Standard log group. Its pattern selects events for Kinesis Data Streams, Amazon Data Firehose, or AWS Lambda.
+4. For a common account rule, apply an account-level retention policy. RETROACTIVE includes matching existing groups; NEW_ONLY applies to groups created after the policy.
 
 ### Exam cues
 

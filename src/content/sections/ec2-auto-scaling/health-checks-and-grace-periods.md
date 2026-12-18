@@ -40,7 +40,7 @@ facts:
     text: "By default, Auto Scaling replaces an unhealthy instance by terminating it first and then launching a new one in a separate scaling activity; an instance maintenance policy can make it launch the replacement first."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/replace-unhealthy-instance.html#replace-unhealthy-instance
   - id: health-check-types
-    text: "EC2 Auto Scaling supports EC2 status and scheduled-event checks, Elastic Load Balancing checks, VPC Lattice checks, EBS checks, and custom health reports."
+    text: "EC2 Auto Scaling supports EC2 status and scheduled-event checks, Elastic Load Balancing checks, VPC Lattice checks, EBS checks, and custom health checks."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html#available-health-checks
   - id: alb-health-response
     text: "An Application Load Balancer target group configures the HTTP health-check path and the response codes that count as success."

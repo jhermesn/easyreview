@@ -178,6 +178,11 @@
       "id": "query-filter-capacity",
       "text": "A DynamoDB Query applies its filter after reading items, so adding a filter does not lower the read capacity consumed.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html"
+    },
+    {
+      "id": "mrsc-write-conflict",
+      "text": "For a DynamoDB global table using multi-Region strong consistency (MRSC), a write that overlaps an item update in another Region fails with ReplicatedWriteConflictException and can be retried after the competing update finishes.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html#V2globaltables_HowItWorks.consistency-modes.mrsc"
     }
   ],
   "cards": [
@@ -372,6 +377,11 @@
       "date": "2026-12-17",
       "note": "Query notes now state the default consistency and explain why filtering does not reduce read capacity.",
       "cards": []
+    },
+    {
+      "date": "2026-12-18",
+      "note": "MRSC write conflicts now explain the error and when the application can retry.",
+      "cards": []
     }
   ]
 }
@@ -384,8 +394,11 @@ DynamoDB stores items, or records, in tables. Each item contains attributes, or 
 2. Use `Query` with one partition-key value and an optional sort-key comparison, `BETWEEN` range, or `begins_with` prefix. Results are ascending unless `ScanIndexForward=false`.
 3. Choose a local secondary index (LSI) for another sort key under the same partition key. Choose a global secondary index (GSI) when different keys and eventual reads fit.
 4. Choose an LSI projection: `KEYS_ONLY` copies table and index keys, `INCLUDE` adds selected attributes, and `ALL` copies all attributes. An LSI query can fetch unprojected attributes from the table at extra latency and read capacity cost.
+5. For a global table using multi-Region strong consistency (MRSC), handle `ReplicatedWriteConflictException` when another Region is modifying the same item. Retry after the competing update finishes.
 
 ### Exam cues
+
+- If the question says an MRSC global table rejects an overlapping cross-Region write, think `ReplicatedWriteConflictException`, because another Region is modifying the same item; retry after that update finishes.
 
 - If the question says several item changes must succeed together, think TransactWriteItems, because the write actions are atomic as a group.
 
@@ -400,6 +413,8 @@ DynamoDB stores items, or records, in tables. Each item contains attributes, or 
 - If the question says only some items need an index entry, think sparse index, because DynamoDB indexes items that have the index key attributes.
 
 ### Remember
+
+- MRSC means multi-Region strong consistency. An overlapping item write in another Region can fail with `ReplicatedWriteConflictException`; the client must handle and retry it.
 
 - Query defaults to eventual consistency. Request strong reads with `ConsistentRead=true` on a table or LSI; GSIs support eventual reads only.
 - A Query filter discards items after reading them and does not reduce read capacity.

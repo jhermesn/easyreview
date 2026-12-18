@@ -4,8 +4,8 @@ level: associate
 order: 20
 facts:
   - id: ecs-roles-task
-    text: A task IAM role supplies temporary AWS credentials to application code inside the task.
-    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
+    text: AWS recommends task IAM roles for application AWS API access on all ECS launch types; the role supplies temporary credentials to code inside the task.
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html#create_task_iam_policy_and_role
   - id: ecs-roles-no-inherit
     text: SDK calls using a task role do not inherit the EC2 container instance role permissions.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
@@ -214,7 +214,14 @@ cards:
     q: "An Amazon ECS service injects a Systems Manager Parameter Store value into container environment variables. How should it pick up an updated parameter?"
     a: "Force a new service deployment or launch replacement tasks. Running containers keep the value injected when they started."
     facts: [ecs-roles-parameter-refresh]
+  - id: ecs-121
+    q: "Which credential mechanism does AWS recommend for application code in Amazon ECS containers that calls AWS APIs across ECS launch types?"
+    a: "A task IAM role. It delivers temporary credentials to the application at runtime with the permissions assigned to that task."
+    facts: [ecs-roles-task]
 revised:
+  - date: 2026-12-18
+    note: "Clarified that AWS recommends task IAM roles for application API access on every ECS launch type."
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [ecs-062, ecs-071]
@@ -226,7 +233,7 @@ ECS separates application permissions from the permissions needed to start a tas
 
 1. On EC2, attach a container instance role through an instance profile, the attachment used to give an EC2 instance a role. The agent uses it to register with ECS.
 2. Configure an execution role for agent operations such as Fargate image pulls, log delivery, and secret injection.
-3. Give the task role the permissions that application code needs, such as S3 reads. The application receives task credentials; execution-role credentials are reserved for the agent.
+3. Give the task role the permissions that application code needs, such as S3 reads. AWS recommends task roles for application AWS API access on every launch type. The application receives temporary task credentials at runtime; execution-role credentials are reserved for the agent.
 
 | Role | User of the credentials | Typical purpose |
 | --- | --- | --- |

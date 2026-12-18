@@ -4,8 +4,8 @@ level: associate
 order: 120
 facts:
   - id: nested-resource
-    text: An AWS::CloudFormation::Stack resource creates a nested stack from another template for reuse
-      within a stack hierarchy.
+    text: Each AWS::CloudFormation::Stack resource provisions its own child stack from the referenced template;
+      multiple references reuse the template, not one shared stack.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-nested-stacks.html#using-cfn-nested-stacks
   - id: root
     text: The root stack is the top of a nested hierarchy; each nested stack also has an immediate
@@ -77,6 +77,10 @@ cards:
     q: "A team has changed a nested CloudFormation template. From which stack should it initiate the deployment?"
     a: "Start the update from the root stack. CloudFormation updates nested stacks whose templates changed."
     facts: [nested-update]
+  - id: cloudformation-233
+    q: "Two AWS CloudFormation application stacks reference the same child template through separate AWS::CloudFormation::Stack resources. Do they share one child stack?"
+    a: "No. Each nested stack resource creates its own child stack from that template."
+    facts: [nested-resource]
 diagrams:
   - id: cfn-nested-values
     title: Pass an output between nested stacks
@@ -120,12 +124,16 @@ diagrams:
     steps:
       - Read the network child output in the parent template.
       - Pass the output as an input to the application child.
+revised:
+  - date: 2026-12-18
+    note: "Clarified that reusing a nested template creates separate child stacks."
+    cards: []
 ---
 Nested stacks reuse a CloudFormation template as a child of another stack. They let a root stack manage a hierarchy while passing inputs and outputs between reusable pieces.
 
 ### How it works
 
-1. Store the child template in S3 and reference it with `TemplateURL` on an `AWS::CloudFormation::Stack` resource.
+1. Store the child template in S3 and reference it with `TemplateURL` on an `AWS::CloudFormation::Stack` resource. Each such resource creates a separate child stack, even when several use the same template.
 2. Pass child inputs through that resource's `Parameters` property.
 3. Read child results with `Fn::GetAtt Child.Outputs.OutputName`. The parent can pass one child's result into another child's parameters.
 4. Initiate updates and deletion through the root stack. The root sits at the top of the hierarchy; a parent is the immediate stack containing a child. CloudFormation updates the nested stacks that need changes.

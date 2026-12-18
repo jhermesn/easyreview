@@ -68,7 +68,7 @@ facts:
     text: "An existing EC2 instance can provide settings for a launch template used to create an Auto Scaling group."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-from-instance.html
   - id: capacity
-    text: An Auto Scaling group attempts to maintain desired capacity even without scaling policies; manual desired-capacity changes must stay within its minimum and maximum size limits.
+    text: An Auto Scaling group attempts to maintain desired capacity even without scaling policies; manual changes and scaling policies must respect its capacity limits. Scale-in cannot reduce desired capacity below the group minimum, so removing every instance requires a minimum of zero.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html#asg-capacity-limits
 diagrams:
   - id: asg-alb-zones
@@ -175,6 +175,10 @@ cards:
     q: "How can an application team change EC2 Auto Scaling fleet capacity without configuring a scaling policy?"
     a: "Change desired capacity manually within the group minimum and maximum limits. The group attempts to maintain that desired capacity."
     facts: [capacity]
+revised:
+  - date: 2026-12-18
+    note: "Clarified that scaling policies respect minimum capacity, including the minimum required for an empty worker fleet."
+    cards: []
 ---
 An Auto Scaling group uses a launch template as its versioned recipe for new EC2 instances, including the machine image, instance type, and security groups. A machine image supplies the software to boot the instance, while security groups control incoming and outgoing network traffic.
 
@@ -186,6 +190,8 @@ An Auto Scaling group uses a launch template as its versioned recipe for new EC2
 4. Select subnets in the Availability Zones to use. An Availability Zone is an isolated location within a Region, and each subnet belongs to one zone. Balanced best effort and balanced only aim for an even instance distribution across enabled Availability Zones.
 5. Attach a load balancer to distribute application traffic among group instances; Auto Scaling registers newly launched instances with the attached load balancer automatically.
 6. Updating a launch template applies only to new instances. Existing instances keep their original configuration until replaced, such as by an instance refresh. Instances marked unhealthy bypass termination policy evaluation.
+
+The group maintains desired capacity within its configured limits. Scale-in cannot go below the minimum: a worker fleet that should become empty needs a minimum of zero and a policy that reduces desired capacity when work drains.
 
 ### Exam cues
 

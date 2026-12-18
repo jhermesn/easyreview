@@ -13,8 +13,8 @@ facts:
     text: Lambda custom and HTTP custom integrations need mapping templates for the integration request and response, but let you reuse those mappings across backends with similar formats.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-integration-types.html#api-gateway-api-integration-types
   - id: request-validation
-    text: REST API request validation checks a request before the integration request; on failure API Gateway returns 400 to the caller and logs the result in CloudWatch Logs, which saves backend calls.
-    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html#api-gateway-method-request-validation
+    text: REST API gateway responses BAD_REQUEST_PARAMETERS and BAD_REQUEST_BODY default to status 400 when an enabled request validator rejects request parameters or the request body.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html
   - id: integration-timeout
     text: The integration timeout is 50 milliseconds to 29 seconds for every integration type; Regional and private APIs can request a higher quota, edge-optimized APIs can't.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html#api-gateway-execution-service-limits-table
@@ -36,6 +36,9 @@ facts:
   - id: error-counts
     text: "API Gateway 4XXError and 5XXError metrics count client and server errors, respectively."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html#api-gateway-metrics
+  - id: forbidden-responses
+    text: "API Gateway defaults to status 403 for the ACCESS_DENIED gateway response when authorization fails and for WAF_FILTERED when AWS WAF blocks a request."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html
 cards:
   - id: api-gateway-040
     q: Which REST API integration type should you use to call a Lambda function with the least setup?
@@ -66,7 +69,19 @@ cards:
     q: How do you measure whether an API Gateway cache is effective?
     a: Watch CacheHitCount and CacheMissCount. Their Average statistic gives the cache hit and miss rates.
     facts: [cache-metrics]
+  - id: api-gateway-082
+    q: "An Amazon API Gateway REST API returns 403. Can the response come from either failed authorization or an AWS WAF block?"
+    a: "Yes. ACCESS_DENIED and WAF_FILTERED both default to 403; the status alone does not distinguish them."
+    facts: [forbidden-responses]
+  - id: api-gateway-083
+    q: "Does a default 400 gateway response from an Amazon API Gateway REST API identify only a request-body validation failure?"
+    a: "No. Request-parameter validation failures and request-body validation failures both default to 400."
+    trap: true
+    facts: [request-validation]
 revised:
+  - date: 2026-12-18
+    note: "Clarified default validation failures and authorization or WAF denial responses."
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [api-gateway-051]
@@ -75,7 +90,7 @@ An integration connects an API method to its backend. The integration type decid
 
 ### How it works
 
-1. A client calls a method. If request validation is on, API Gateway rejects an invalid request with 400 before going further.
+1. A client calls a method. If request validation is on, invalid request parameters or an invalid request body produce a default 400 response before the backend is called.
 2. The integration request sends the call to the backend: as is for proxy types, or through mapping templates for AWS and HTTP custom types.
 3. The backend has up to the integration timeout to answer (29 seconds by default).
 4. API Gateway returns the response. With HTTP API CORS configured, API Gateway also answers preflight OPTIONS requests automatically.
@@ -90,6 +105,7 @@ An integration connects an API method to its backend. The integration type decid
 
 ### Exam cues
 
+- If the question says a REST API returns 403, think authorization failure or an AWS WAF block, because both gateway response types default to that status.
 - If the question says compare request volume and errors, think `Count`, `4XXError` and `5XXError`, because they measure requests and client or server errors.
 - If the question says call Lambda with the least configuration, think Lambda proxy integration.
 - If the question says reject bad input before it reaches the backend, think request validation.
@@ -99,6 +115,8 @@ An integration connects an API method to its backend. The integration type decid
 
 ### Remember
 
+- `BAD_REQUEST_PARAMETERS` and `BAD_REQUEST_BODY` default to 400.
+- `ACCESS_DENIED` and `WAF_FILTERED` default to 403.
 - Integration timeout: 50 ms to 29 seconds; raise it only for Regional or private APIs.
 
 > **Trap:** Regional and private APIs can request a higher integration timeout quota, but edge-optimized APIs cannot.

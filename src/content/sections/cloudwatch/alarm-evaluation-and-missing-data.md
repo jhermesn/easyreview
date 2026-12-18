@@ -8,7 +8,7 @@ facts:
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html#alarm-states
   - id: m-of-n
     text: Evaluation Periods specifies N recent periods and Datapoints to Alarm specifies M breaches;
-      breaching points need not be consecutive.
+      breaching points need not be consecutive. Requiring more than one breaching point prevents a single isolated breach from being enough when all evaluated data is present.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html#alarm-evaluation-settings
   - id: alarm-cadence
     text: Alarms with periods of at least 1 minute evaluate every minute unless their total evaluation
@@ -46,6 +46,12 @@ facts:
     text: AWS recommends missing and actions only in ALARM for EC2 alarms that stop, terminate, reboot,
       or recover instances.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html#alarms-and-missing-data
+  - id: alarm-period-window
+    text: "An alarm period is the interval used to form each metric data point; the evaluation interval is the period length multiplied by Evaluation Periods. Shortening the period shortens that window for the same number of evaluation periods; 10-, 20-, and 30-second alarms require high-resolution metrics."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html#alarm-evaluation-settings
+  - id: static-comparison
+    text: "For a CloudWatch static-threshold alarm, GreaterThanOrEqualToThreshold counts a statistic equal to or above the threshold as breaching, while GreaterThanThreshold excludes equality."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html#ACW-PutMetricAlarm-request-ComparisonOperator
 cards:
   - id: cloudwatch-007
     q: A CloudWatch metric alarm uses Datapoints to Alarm=3 and Evaluation Periods=5. With all data
@@ -86,13 +92,32 @@ cards:
     facts:
       - heartbeat
       - missing-bad
+  - id: cloudwatch-198
+    q: "For an Amazon CloudWatch metric alarm with the same Evaluation Periods count, what does reducing Period change, and what is required for a sub-minute alarm?"
+    a: "It shortens each measurement interval and the total evaluation window. A 10-, 20-, or 30-second alarm requires a high-resolution metric."
+    facts: [alarm-period-window]
+  - id: cloudwatch-200
+    q: "An Amazon CloudWatch CPU alarm must count a measurement exactly equal to its configured threshold as a breach. Which comparison operator fits?"
+    a: "GreaterThanOrEqualToThreshold. GreaterThanThreshold counts only values above the threshold."
+    facts: [static-comparison]
+  - id: cloudwatch-201
+    q: "An Amazon CloudWatch application alarm needs a shorter evaluation window but should tolerate one isolated breaching period. Which settings should the developer consider?"
+    a: "Shorten Period and require more than one breaching datapoint with Datapoints to Alarm. Period times Evaluation Periods sets the window; M out of N controls how many breaches cause ALARM."
+    facts: [alarm-period-window, m-of-n]
+revised:
+  - date: 2026-12-18
+    note: "Added inclusive threshold comparison and how multiple required breaches tolerate an isolated spike."
+    cards: []
+  - date: 2026-12-18
+    note: "Added the relationship between alarm periods, evaluation windows, and metric resolution."
+    cards: []
 ---
 A CloudWatch metric alarm compares a measurement or expression with a threshold. Its period defines each measurement interval; its evaluation settings decide how many breaches indicate a problem.
 
 ### How it works
 
-1. Choose the metric or expression, statistic, threshold, and period.
-2. Set Evaluation Periods to N and Datapoints to Alarm to M. The alarm counts M breaches within N periods; breaches need not be consecutive.
+1. Choose the metric or expression, statistic, threshold, and period. For a static threshold, `GreaterThanOrEqualToThreshold` includes equality; `GreaterThanThreshold` excludes it. The period forms each measurement interval. Multiplying it by Evaluation Periods gives the evaluation window, so a shorter period shortens that window for the same count. Sub-minute periods of 10, 20, or 30 seconds require high-resolution metrics.
+2. Set Evaluation Periods to N and Datapoints to Alarm to M. The alarm counts M breaches within N periods; breaches need not be consecutive. Requiring multiple breaching periods can tolerate an isolated spike when the evaluated data is complete.
 3. With the default sliding window, CloudWatch looks farther back for real points before filling missing data. The missing-data setting matters only when it cannot obtain enough real points.
 4. Evaluate as OK, ALARM, or INSUFFICIENT_DATA, meaning healthy, breaching, or unable to decide from the available data.
 
@@ -113,6 +138,7 @@ A CloudWatch metric alarm compares a measurement or expression with a threshold.
 
 - Three out of five means any 3 breaches among 5 available periods, not necessarily consecutive.
 - Periods of at least 1 minute normally evaluate each minute.
+- Evaluation window: Period multiplied by Evaluation Periods. Sub-minute alarms need high-resolution metrics.
 - Evaluation intervals longer than 1 day evaluate hourly.
 
 > **Trap:** Selecting `breaching` does not force every absent recent point to count as bad. The default sliding window first uses real points from its wider evaluation range.

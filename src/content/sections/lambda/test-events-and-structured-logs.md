@@ -2,6 +2,10 @@
 title: Test events and structured logs
 level: associate
 order: 95
+revised:
+  - date: 2026-12-18
+    note: Added where Node.js function output and runtime handler duration appear in CloudWatch Logs.
+    cards: []
 facts:
   - id: test-event
     text: A Lambda test event is a JSON document passed to the function; a function that needs no input can use an empty object.
@@ -54,6 +58,9 @@ facts:
   - id: python-context
     text: "The Python Lambda context exposes log_group_name, log_stream_name, and aws_request_id."
     source: https://docs.aws.amazon.com/lambda/latest/dg/python-context.html
+  - id: node-log-contents
+    text: "For a Node.js Lambda function, CloudWatch Logs receives application output from stdout and stderr together with runtime invocation records; the REPORT record includes the time the handler spent processing the event."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.html#node-logging-output
 cards:
   - id: lambda-106
     q: Several developers in one account want to reuse the same saved Lambda test event in the console. What should they create, and where does Lambda store it?
@@ -100,6 +107,10 @@ cards:
     q: "Where can a Python Lambda handler find its log stream and invocation request ID?"
     a: "Use context.log_stream_name and context.aws_request_id. The context also provides log_group_name."
     facts: [python-context]
+  - id: lambda-160
+    q: "Where can a developer inspect a Node.js AWS Lambda function's logged errors and handler execution time for an invocation?"
+    a: "Amazon CloudWatch Logs. Application stdout and stderr carry logged errors, and the runtime REPORT record's Duration field gives handler processing time."
+    facts: [node-log-contents]
 ---
 Lambda's console tests and logging settings cover two daily developer tasks: running a function with sample input, and writing logs that tools can filter by field.
 
@@ -110,8 +121,10 @@ Lambda's console tests and logging settings cover two daily developer tasks: run
 3. Choose Test: Lambda invokes the function synchronously and shows the execution result.
 4. Set `LoggingConfig` `LogFormat` to `JSON`. Supported built-in loggers then write `timestamp`, `level`, `message` and the request ID as keys; other runtimes can use Powertools for AWS Lambda.
 5. Set `ApplicationLogLevel` and `SystemLogLevel`. Lambda sends only entries at that level or less detailed ones to CloudWatch Logs.
+6. For Node.js functions, inspect application output from `stdout` and `stderr` alongside runtime invocation records in CloudWatch Logs. The runtime's `REPORT` record includes `Duration`, the time the handler spent processing the event.
 
 ### Exam cues
+- If the question says investigate a Node.js Lambda function's logged errors and handler processing time, think CloudWatch Logs, because it contains application output and runtime `REPORT` records.
 - If the question says a Lambda REPORT line lists memory values, think allocation and environment peak, because those fields measure different things.
 - If the question says a Lambda REPORT line contains memory fields, think to inspect status and runtime logs, because the fields also appear for successful invocations.
 - If the question says Python Lambda code needs its current request ID and log stream, think the context object, because it exposes both values.
@@ -124,5 +137,6 @@ Lambda's console tests and logging settings cover two daily developer tasks: run
 - Plain text is the default log format; level filtering needs JSON.
 - Both log levels default to INFO; entries with no valid level count as INFO.
 - A level set in code wins over the function setting.
+- The Node.js runtime's `REPORT` Duration field measures handler processing time.
 
 > **Trap:** Log-level filtering does nothing for a function that still uses the plain text format.

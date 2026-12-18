@@ -94,6 +94,12 @@ facts:
   - id: property-reference
     text: "CloudFormation resource reference pages specify a property’s type, whether it is required, and the update behavior of changing it."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html#aws-resource-s3-bucket-properties
+  - id: custom-provisioning
+    text: "A CloudFormation custom resource delegates provisioning that native resource types cannot express to provider code during stack creation, relevant updates, and deletion."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources.html#template-custom-resources
+  - id: custom-declaration
+    text: "A template declares a custom resource with Type set to AWS::CloudFormation::CustomResource or Custom::<name>; its required ServiceToken property identifies the Lambda function or SNS topic receiving provider requests."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources.html#template-custom-resources
 cards:
   - id: cloudformation-232
     q: Which AWS CLI cloudformation operations deploy a new StackSet to target accounts and Regions?
@@ -189,6 +195,14 @@ cards:
     q: "Which AWS::EC2::Instance properties select the AMI and instance type in a CloudFormation template?"
     a: "ImageId selects the AMI; InstanceType selects the instance type."
     facts: [ec2-launch-properties]
+  - id: cloudformation-238
+    q: "An AWS CloudFormation application template needs provisioning logic that no native resource type supports. Which feature lets the developer supply that logic?"
+    a: "A custom resource. Its provider code performs the work as part of the stack lifecycle."
+    facts: [custom-provisioning]
+  - id: cloudformation-239
+    q: "How does an AWS CloudFormation template declare a custom resource and select the provider that handles it?"
+    a: "Set Type to AWS::CloudFormation::CustomResource or Custom::<name>, and set ServiceToken to the provider Lambda function or SNS topic ARN."
+    facts: [custom-declaration]
 diagrams:
   - id: cfn-dependency-order
     title: Create dependencies before their consumers
@@ -233,6 +247,9 @@ diagrams:
       - Create the referenced resource before its dependent.
       - Complete the remaining stack resources according to their dependencies.
 revised:
+  - date: 2026-12-18
+    note: "Added custom resource provisioning and the template fields that select its provider."
+    cards: []
   - date: 2026-12-17
     note: "Expanded template resource identifiers, explicit dependencies, output fields, parameter presentation, and property reference guidance."
     cards: []
@@ -262,6 +279,8 @@ CloudFormation turns a JSON or YAML template into a stack, a group of resources 
 Read completed stack outputs in the console **Outputs** tab or with `describe-stacks`. Interface metadata only affects console presentation.
 
 A public EC2 instance in a template that also creates its VPC and internet gateway needs `DependsOn` on the gateway attachment. Resource import adopts supported resources, while drift detection compares actual settings with the expected configuration.
+
+A custom resource includes provider code in stack provisioning when native resource types cannot express the required work. Declare it as `AWS::CloudFormation::CustomResource` or `Custom::<name>`, and use `ServiceToken` to select the Lambda function or SNS topic that receives requests.
 
 ### Exam cues
 

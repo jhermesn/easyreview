@@ -82,6 +82,9 @@ facts:
   - id: legacy-trusted-signer
     text: "A legacy CloudFront trusted signer is an AWS account containing a CloudFront key pair; a cache behavior trusts that account to issue signed URLs or signed cookies."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html#private-content-trusted-signers
+  - id: signed-query-fields
+    text: "A CloudFront signed URL with a custom policy carries Policy, Signature, Key-Pair-Id, and Hash-Algorithm query parameters: the encoded policy, its signature, the public key identifier, and SHA1 or SHA256."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-creating-signed-url-custom-policy.html
 diagrams:
   - id: cloudfront-signed-access-flow
     title: The application grants access and CloudFront checks it
@@ -203,7 +206,14 @@ cards:
     q: "Which principal should an S3 bucket policy allow when Amazon CloudFront uses OAC to read a private origin?"
     a: "The CloudFront service principal, cloudfront.amazonaws.com. Limit the grant to requests on behalf of the intended distribution."
     facts: [signed-s3-origin]
+  - id: cloudfront-116
+    q: "An application issues Amazon CloudFront signed URLs using a custom policy. Where does the authorization information travel, and which alternative preserves existing content URLs?"
+    a: "In the URL query string: Policy, Signature, and Key-Pair-Id. Use signed cookies when existing content URLs must stay unchanged."
+    facts: [signed-query-fields, signed-cookie-choice]
 revised:
+  - date: 2026-12-18
+    note: "Added the query parameters used by custom-policy signed URLs alongside the unchanged-URL cookie option."
+    cards: []
   - date: 2026-12-17
     note: "S3 origin permissions are scoped to a CloudFront distribution, and legacy trusted signers are identified as AWS accounts with CloudFront key pairs."
     cards: []
@@ -217,7 +227,7 @@ Signed URLs and signed cookies let CloudFront enforce an application's decision 
 
 1. Configure a trusted key group, a collection of public keys accepted for signed access, on the relevant cache behavior, the rule for that URL path. AWS recommends key groups because keys can be managed through APIs and IAM permissions without the account root user.
 2. The application determines whether a viewer may access the content. It uses its private key to sign a URL or cookie policy, the rules that set the permitted resource and access period.
-3. For a signed URL, the viewer requests the returned link. For signed cookies, the application sends three `Set-Cookie` headers; the client stores these values and returns them with content requests. A cookie is a value a client stores and sends with later requests.
+3. For a signed URL, the viewer requests the returned link. With a custom policy, its query string carries `Policy`, `Signature`, and `Key-Pair-Id` for the encoded policy, signature, and public key identifier. For signed cookies, the application sends three `Set-Cookie` headers; the client stores these values and returns them with content requests. A cookie is a value a client stores and sends with later requests.
 4. CloudFront uses the public key to check the signature and evaluates the policy. Once access is permitted, it serves a cached copy or retrieves the file from the origin.
 5. Restrict the origin separately. For S3, use origin access control (OAC) and grant the CloudFront service principal bucket access for the intended distribution; for an internet-facing ALB, require a secret custom header and restrict its security group to CloudFront origin-facing addresses. A leaked header can be sent by other clients. See the origin access control section for private VPC origins.
 

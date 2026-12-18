@@ -85,7 +85,6 @@ export const certs: Cert[] = [
     level: 'associate',
     page: awsCert('certified-developer-associate'),
     guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html',
-    draft: true,
     domains: [
       { id: 'd1', name: 'Development with AWS Services', weight: 30 },
       { id: 'd2', name: 'Security', weight: 26 },

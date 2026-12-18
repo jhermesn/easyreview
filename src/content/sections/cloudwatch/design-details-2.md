@@ -13,8 +13,8 @@ facts:
     text: "The PutMetricData StorageResolution field takes 1 for a high-resolution metric or 60 for standard 1-minute resolution."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_MetricDatum.html#ACW-Type-MetricDatum-StorageResolution
   - id: metric-period-aggregation
-    text: "GetMetricStatistics groups measurements whose timestamps fall within each requested Period into the returned statistics."
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricStatistics.html#API_GetMetricStatistics
+    text: "CloudWatch calculates statistics over the selected period: Minimum and Maximum are the lowest and highest samples, Sum adds the sample values, SampleCount counts the samples, and Average is Sum divided by SampleCount."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Statistics-definitions.html#Statistics-definitions
   - id: custom-metric-search
     text: "The CloudWatch metric math SEARCH function can retrieve statistics for multiple custom metrics even when their dimension combinations differ."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html#dimension-combinations
@@ -29,12 +29,16 @@ cards:
     facts: [publish-statistic-sets, high-resolution-publish]
   - id: cloudwatch-181
     q: "How does Amazon CloudWatch GetMetricStatistics combine samples when an application requests a longer Period?"
-    a: "It groups samples by timestamp within each period and calculates the requested statistic for those samples."
+    a: "It calculates statistics for the samples in each period. Minimum and Maximum are the extremes, Sum totals the values, SampleCount counts samples, and Average is Sum divided by SampleCount."
     facts: [metric-period-aggregation]
   - id: cloudwatch-188
     q: "An application publishes traditional Amazon CloudWatch custom metrics with different dimension combinations. Which metric math function can find statistics for several of them?"
     a: "SEARCH. It can retrieve statistics for multiple metrics without implying automatic aggregation of custom metric dimensions."
     facts: [custom-metric-search, custom-aggregation]
+revised:
+  - date: 2026-12-18
+    note: "Expanded period aggregation to explain the five basic metric statistics."
+    cards: [cloudwatch-181]
 ---
 How an application publishes custom metrics changes both cost and what CloudWatch can return later. Batching, resolution, period, and dimensions each shape the result.
 
@@ -42,7 +46,7 @@ How an application publishes custom metrics changes both cost and what CloudWatc
 
 1. Combining samples into a statistic set before calling `PutMetricData` reduces the number of calls.
 2. `StorageResolution=1` publishes high-resolution custom metrics. Each publishing call is charged, so frequent calls raise the bill.
-3. `GetMetricStatistics` groups all measurements whose timestamps fall in each requested `Period` into the returned statistics.
+3. Select the period over which to calculate statistics. `Minimum` and `Maximum` show the lowest and highest samples. `Sum` adds sample values, `SampleCount` counts samples, and `Average` divides `Sum` by `SampleCount`.
 4. CloudWatch does not aggregate traditional custom metrics across different dimension combinations by itself. The metric math `SEARCH` function can retrieve statistics for several of them at once.
 
 ### Exam cues
@@ -55,6 +59,7 @@ How an application publishes custom metrics changes both cost and what CloudWatc
 ### Remember
 
 - Every `PutMetricData` call has a cost.
+- Statistics apply to the selected period; `Average = Sum / SampleCount`.
 - Different dimension combinations are separate metrics to CloudWatch.
 
 > **Trap:** CloudWatch does not roll up custom metrics across dimension combinations unless the application publishes the aggregate or a query such as `SEARCH` gathers them.

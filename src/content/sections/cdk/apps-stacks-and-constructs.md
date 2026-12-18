@@ -2,6 +2,10 @@
 title: Apps, stacks, and constructs
 level: associate
 order: 10
+revised:
+  - date: 2026-12-18
+    note: "Added resource definitions with loops and conditionals, and references between stacks in the same environment."
+    cards: []
 facts:
   - id: iac
     text: AWS CDK defines infrastructure in programming languages and synthesizes CloudFormation
@@ -50,6 +54,12 @@ facts:
   - id: deploy-command
     text: cdk deploy deploys stacks.
     source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-commands
+  - id: language-control-flow
+    text: "An AWS CDK app can use ordinary programming-language conditionals and loops to decide which infrastructure resources to define."
+    source: https://docs.aws.amazon.com/cdk/v2/guide/develop.html
+  - id: cross-stack-resources
+    text: "A CDK stack can pass a resource reference to another stack; for resources in the same environment, CDK can synthesize CloudFormation exports in the producing stack and Fn::ImportValue in the consuming stack."
+    source: https://docs.aws.amazon.com/cdk/v2/guide/resources.html#resource-stack
 cards:
   - id: cdk-003
     q: How do AWS CDK L1, L2 and L3 constructs differ?
@@ -92,15 +102,25 @@ cards:
       - synth-command
       - diff-command
       - deploy-command
+  - id: cdk-047
+    q: "An AWS CDK app needs a resource for each entry in an application configuration list. How can the developer define them?"
+    a: "Use a loop in the CDK programming language to create the resource constructs. Conditionals can decide whether a resource is defined."
+    facts: [language-control-flow]
+  - id: cdk-048
+    q: "An AWS CDK app has two stacks in the same account and Region, and one needs a resource defined by the other. How can the developer connect them?"
+    a: "Pass the resource construct reference to the consuming stack. CDK can generate a CloudFormation export and Fn::ImportValue for the cross-stack reference."
+    facts: [cross-stack-resources]
 ---
 AWS CDK defines infrastructure in a programming language and turns it into CloudFormation templates. A construct is a reusable component that describes resources; a stack groups constructs into a CloudFormation deployment.
 
 ### How it works
 
 1. Create an app, the root that contains your stacks.
-2. Add stacks and define resources inside them with constructs.
+2. Add stacks and define resources inside them with constructs. Use loops for repeated resource definitions and conditionals to decide which resources to include.
 3. Choose the construct level that exposes the control you need. Compose your own constructs when several apps need the same pattern.
 4. Run `cdk synth` to produce the deployment files, `cdk diff` to inspect changes, and `cdk deploy` to deploy through CloudFormation.
+
+Pass a resource construct reference to another stack when it needs that resource. For stacks in the same environment (account and Region), CDK can generate a CloudFormation export in the producing stack and `Fn::ImportValue` in the consuming stack.
 
 | Level | What it provides | Example |
 |---|---|---|
@@ -116,6 +136,8 @@ AWS CDK defines infrastructure in a programming language and turns it into Cloud
 ### Remember
 
 - An app contains stacks; stacks contain constructs.
+- Loops and conditionals run in the CDK app to define infrastructure.
+- Stacks in the same environment can share resources through generated CloudFormation references.
 - L1 names start with `Cfn`. L2 adds defaults and helpers. L3 combines resources.
 
 > **Trap:** CDK code produces CloudFormation templates. Choosing a higher construct level still leads to a CloudFormation deployment.

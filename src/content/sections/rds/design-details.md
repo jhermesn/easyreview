@@ -63,6 +63,9 @@ facts:
   - id: application-security-group
     text: "An Amazon RDS DB instance can restrict database connections to an EC2 application by allowing inbound traffic on its database port from the application's security group."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html#Overview.RDSSecurityGroups.Scenarios
+  - id: application-endpoint
+    text: "An application connects to an Amazon RDS DB instance using its endpoint as the database host and the port configured for that instance."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_CommonTasks.Connect.EndpointAndPort.html#CHAP_CommonTasks.Connect.EndpointAndPort.Console
 cards:
   - id: rds-055
     q: "Does an Amazon RDS Multi-AZ deployment guarantee no performance impact during automated backups?"
@@ -144,7 +147,14 @@ cards:
     q: "An EC2 application needs to connect to Amazon RDS while database access stays limited to the application tier. What inbound rule belongs on the DB instance's security group?"
     a: "Allow the database port with the application's security group as the source. Associate the rule's security group with the DB instance."
     facts: [application-security-group]
+  - id: rds-167
+    q: "An application is being configured to use an Amazon RDS DB instance. Which values belong in its database host and port settings?"
+    a: "Use the DB instance endpoint as the host and its configured database port. Both are listed under Connectivity & security in the RDS console."
+    facts: [application-endpoint]
 revised:
+  - date: 2026-12-18
+    note: "Application connections now explicitly use the DB instance endpoint and configured port."
+    cards: []
   - date: 2026-12-17
     note: "Multi-AZ automated backups can raise latency for a few minutes even without suspending primary I/O."
     cards: [rds-055]
@@ -165,9 +175,11 @@ RDS design choices affect database access, availability and operations. These de
 7. A DB instance can host multiple logical databases, depending on its engine. Estimate instance compute, provisioned storage and any provisioned IOPS separately.
 8. An eligible instance can change VPCs through a destination DB subnet group, after resolving Multi-AZ and replica restrictions.
 9. For an EC2 application connecting to RDS, allow inbound traffic on the database port from the application's security group in the DB instance's security group.
+10. Use the DB instance endpoint as the application database host and its configured port. Find both under **Connectivity & security** in the RDS console.
 
 ### Exam cues
 
+- If the question says configure an application connection to an RDS DB instance, think its endpoint and configured port, because they identify the database connection destination.
 - If the question says only the EC2 application tier may connect to RDS, think database-port ingress from the application security group, because that rule limits the permitted source.
 - If the question says group changes into a transaction in RDS for MySQL, think InnoDB, because that storage engine supports transactions.
 - If the question says protect traffic for an RDS IAM database authentication connection, think SSL or TLS, because IAM database authentication encrypts database traffic.
@@ -180,6 +192,7 @@ RDS design choices affect database access, availability and operations. These de
 
 ### Remember
 
+- Application database host: DB instance endpoint; database port: the instance's configured port.
 - IAM authentication tokens last 15 minutes.
 - A DB instance can remain stopped for at most 7 consecutive days.
 - RDS for MySQL supports up to 15 read replicas per source DB instance in the same Region.

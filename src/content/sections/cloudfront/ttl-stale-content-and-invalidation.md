@@ -4,8 +4,9 @@ level: associate
 order: 20
 facts:
   - id: ttl-validity
-    text: TTL settings and origin Cache-Control or Expires headers determine how long cached objects remain valid.
-    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-key-understand-cache-policy.html#cache-key-understand-cache-policy-ttl
+    text: TTL settings and origin Cache-Control or Expires headers determine how long cached objects remain valid;
+      S3 origins can supply these headers through object metadata.
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html#Expiration
   - id: ttl-default
     text: Default TTL applies when the origin provides no Cache-Control or Expires header.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-key-understand-cache-policy.html#cache-key-understand-cache-policy-ttl
@@ -59,7 +60,8 @@ facts:
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#Invalidation
   - id: ttl-versioned
     text: AWS recommends versioned file names for frequent updates because they avoid invalidation charges and
-      select a new file despite older copies in browser or proxy caches.
+      select a new file despite older copies in browser or proxy caches; keeping prior named revisions
+      also makes rolling back easier.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#Invalidation_Expiration
   - id: ttl-browser
     text: CloudFront invalidation does not clear browser or corporate proxy caches.
@@ -151,7 +153,18 @@ cards:
     q: "An operations team needs CloudFront request logs within seconds to troubleshoot a live caching issue rather than waiting for standard log delivery. Which CloudFront logging option fits?"
     a: "Enable CloudFront real-time logs, which deliver request records to Kinesis Data Streams within seconds, and inspect `x-edge-result-type` for values such as Hit, Miss, RefreshHit or Error."
     facts: [logs-standard-realtime, logs-edge-result-type]
+  - id: cloudfront-114
+    q: "An application serves versioned assets through Amazon CloudFront. How can it make an earlier release available for rollback?"
+    a: "Keep the earlier named assets and point the application back to those names. Versioned file names simplify switching between revisions."
+    facts: [ttl-versioned]
+  - id: cloudfront-115
+    q: "An application serves objects from Amazon S3 through Amazon CloudFront and needs different freshness durations per object. Where can it set the origin caching headers?"
+    a: "In each S3 object's metadata, set Cache-Control or Expires. CloudFront combines these headers with its TTL settings."
+    facts: [ttl-validity]
 revised:
+  - date: 2026-12-18
+    note: "Added S3 object metadata for cache headers and retained file revisions for rollback."
+    cards: []
   - date: 2026-12-11
     note: "CloudFront result classifications include redirects, quota and capacity failures, and Lambda execution failures alongside cache and error results."
     cards: [cloudfront-079]
@@ -160,11 +173,11 @@ CloudFront expiration settings control when a stored response needs another orig
 
 ### How it works
 
-1. CloudFront combines the cache policy's minimum, default and maximum TTLs with the origin's caching headers. It uses default TTL when both `Cache-Control` and `Expires` are absent.
+1. CloudFront combines the cache policy's minimum, default and maximum TTLs with the origin's caching headers. For S3 origins, set `Cache-Control` or `Expires` in object metadata. It uses default TTL when both `Cache-Control` and `Expires` are absent.
 2. An origin `Cache-Control` directive is an instruction about caching. `max-age` sets freshness in seconds; `s-maxage` sets CloudFront freshness separately from the browser. When both appear, CloudFront uses `s-maxage` and the browser uses `max-age`. CloudFront applies its minimum and maximum TTL bounds. `max-age` takes precedence over `Expires`, an expiration timestamp.
 3. After expiry, CloudFront can check with the origin. `304 Not Modified` means the cached version is still current; `200 OK` supplies a new version. CloudFront can also evict, or remove, an infrequently used object before expiry to free space.
 4. Origin stale directives allow continued delivery from an expired copy. Background refresh uses `stale-while-revalidate`; origin failure uses `stale-if-error`. Each has a duration limit and remains bounded by maximum TTL.
-5. To replace a file before expiry, invalidate its CloudFront path or publish a versioned file name, a new name for a new revision. Invalidation removes edge copies; versioned names also avoid selecting old browser or proxy copies.
+5. To replace a file before expiry, invalidate its CloudFront path or publish a versioned file name, a new name for a new revision. Invalidation removes edge copies; versioned names also avoid selecting old browser or proxy copies. Keep earlier named revisions so application references can roll back to them.
 6. For request records within seconds, use real-time logs delivered to Kinesis Data Streams. The `x-edge-result-type` field includes cache and error classifications.
 
 | Origin instruction | CloudFront effect |

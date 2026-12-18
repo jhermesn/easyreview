@@ -3,6 +3,9 @@ title: "EFS basics"
 level: foundational
 order: 5
 facts:
+  - id: efs-encryption-all
+    text: "Every Amazon EFS file system created from December 2026 on is encrypted at rest."
+    source: https://docs.aws.amazon.com/efs/latest/ug/security_iam_id-based-policy-examples.html#using-iam-to-enforce-encryption-at-rest
   - id: shared-files
     text: "Amazon EFS provides serverless, fully elastic file storage that many clients can share, growing to petabytes without provisioning capacity."
     source: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html#whatisefs
@@ -65,6 +68,10 @@ facts:
     text: "Amazon EFS can provide shared files to Amazon EC2, Amazon ECS, Amazon EKS, AWS Lambda, and AWS Fargate workloads."
     source: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html#whatisefs
 cards:
+  - id: efs-030
+    q: "What encryption at rest applies to Amazon EFS file systems created starting in December 2026?"
+    a: "Encryption at rest is automatic for all new file systems starting in December 2026."
+    facts: [efs-encryption-all]
   - id: efs-025
     q: "Many Linux EC2 instances must read and write the same files at the same time. Which AWS storage service fits?"
     a: "Amazon EFS, a shared, elastic file system."
@@ -115,6 +122,9 @@ cards:
     a: "Regional EFS. It stores data across multiple Availability Zones in the Region."
     facts: [regional-placement]
 revised:
+  - date: 2026-12-18
+    note: "Creation-time encryption is now covered here: all new EFS file systems are encrypted at rest starting in December 2026."
+    cards: []
   - date: 2026-12-17
     note: "The compute client list and AWS's Regional deployment recommendation are now explicit."
     cards: []
@@ -129,7 +139,7 @@ Amazon Elastic File System (Amazon EFS) is a shared file system that grows and s
 
 ### How it works
 
-1. Create a file system.
+1. Create a file system. All new EFS file systems are encrypted at rest starting in December 2026.
 2. Mount it from supported compute workloads, including Amazon EC2, Amazon ECS, Amazon EKS, AWS Lambda, and AWS Fargate.
 3. Capacity grows and shrinks automatically.
 
@@ -143,6 +153,7 @@ Amazon Elastic File System (Amazon EFS) is a shared file system that grows and s
 
 ### Remember
 
+- Since December 2026, all newly created EFS file systems are encrypted at rest.
 - Elastic, shared, no capacity to provision.
 - Regional is AWS's recommended deployment for availability across AZs.
 

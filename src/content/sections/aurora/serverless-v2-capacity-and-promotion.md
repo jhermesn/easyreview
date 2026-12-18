@@ -28,7 +28,7 @@ facts:
     text: Setting minimum capacity to 0.5 ACU or greater turns off auto-pause.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html#auto-pause-disabling
   - id: pause-cost
-    text: A paused Serverless v2 instance incurs no charge for instance capacity; charges for storage and other cluster resources continue.
+    text: Auto-pause can reduce instance-capacity costs during periods without user connections; a paused Serverless v2 instance has no instance-capacity charge, while storage and other cluster charges continue.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html#auto-pause-billing
   - id: resume
     text: A connection to an auto-paused instance must wait for it to resume, so applications must tolerate resume latency.
@@ -42,6 +42,9 @@ facts:
   - id: acu-per-second
     text: "Aurora Serverless measures capacity in Aurora Capacity Units (ACUs) and bills them per second."
     source: https://aws.amazon.com/rds/aurora/pricing/
+  - id: scaling-load
+    text: "Aurora Serverless v2 adjusts each instance's compute capacity using its CPU, memory and network utilization, including application activity and database background work."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html#aurora-serverless-v2.how-it-works.scaling
 cards:
   - id: aurora-006
     q: An Aurora workload has unpredictable bursts. What does Serverless v2 scale, and does ordinary capacity scaling require idle connections?
@@ -71,6 +74,14 @@ cards:
     q: "How is Amazon Aurora Serverless v2 compute billed?"
     a: "In Aurora Capacity Units (ACUs), billed per second as capacity scales."
     facts: [acu-per-second]
+  - id: aurora-063
+    q: "Which resource signals drive compute scaling for an Amazon Aurora Serverless v2 database instance?"
+    a: "CPU, memory and network utilization. The measured load includes application queries and database background work."
+    facts: [scaling-load]
+  - id: aurora-064
+    q: "An application uses Amazon Aurora Serverless v2 only during occasional processing windows and can tolerate resume latency. How can auto-pause reduce its idle-period cost?"
+    a: "Pause unused instances to eliminate their instance-capacity charges during those periods. Storage and other cluster charges continue."
+    facts: [pause-cost, resume]
 diagrams:
   - id: aurora-serverless-promotion-tiers
     title: Promotion tiers choose shared or independent capacity
@@ -113,6 +124,9 @@ diagrams:
     steps:
       - A tier 0 or 1 reader keeps its minimum tied to writer capacity within the configured maximum.
 revised:
+  - date: 2026-12-18
+    note: Explained the resource signals behind compute scaling and how auto-pause reduces costs during idle periods.
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [aurora-029]
@@ -122,7 +136,7 @@ Aurora Serverless v2 changes database compute capacity as load varies. Each writ
 ### How it works
 
 1. Set the cluster's minimum and maximum capacity range before adding Serverless instances. Each instance has its own current capacity within that range.
-2. Aurora adjusts capacity during active connections and transactions without waiting for the database to become idle.
+2. Aurora tracks CPU, memory and network utilization from application activity and database background work. It adjusts capacity during active connections and transactions without waiting for the database to become idle.
 3. Provisioned and Serverless instances can coexist. A Serverless reader in promotion tier 0 or 1 uses the ACU equivalent of a provisioned writer's memory as its capacity floor.
 4. To move a provisioned writer to Serverless v2, add or convert a Serverless reader and fail over to promote it. The existing cluster and data remain in place.
 5. When an instance auto-pauses, its compute-capacity charge stops, but storage and other cluster charges continue. A new connection waits for the instance to resume.
@@ -130,6 +144,7 @@ Aurora Serverless v2 changes database compute capacity as load varies. Each writ
 ### Exam cues
 
 - If the question says unpredictable database load with active transactions, think Serverless v2, because it scales instance compute without waiting for idle connections.
+- If the question says occasional database activity with idle periods and acceptable resume latency, think auto-pause, because it removes instance-capacity charges while an instance is paused.
 - If the question says a provisioned writer must move to Serverless with little downtime, think add or convert a Serverless reader and promote it through failover, because the cluster and data remain in place.
 - If the question says a Serverless reader must be ready to replace a provisioned writer, think tier 0 or 1, because its capacity floor uses the ACU equivalent of the writer's memory.
 
@@ -138,6 +153,7 @@ Aurora Serverless v2 changes database compute capacity as load varies. Each writ
 - One ACU includes about 2 GiB of memory with corresponding CPU and networking.
 - Provisioned and Serverless instances can coexist in a cluster.
 - Paused instances have no compute-capacity charge; storage and other cluster charges continue.
+- Scaling uses CPU, memory and network utilization, including background database work.
 - Serverless capacity: ACUs billed per second.
 
 > **Trap:** Normal capacity scaling can occur during active transactions, but a connection to a paused instance must wait for it to resume.

@@ -12,7 +12,7 @@ facts:
       DBClusterIdentifier default to Snapshot.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html#aws-attribute-deletionpolicy
   - id: delete
-    text: Delete removes the resource and applicable contents.
+    text: Delete removes the resource and any applicable contents, so stored data can be lost.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html#aws-attribute-deletionpolicy-options
   - id: retain
     text: Retain keeps the physical resource while removing it from CloudFormation management when it
@@ -23,7 +23,9 @@ facts:
       rolls back, when CloudFormation deletes it.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html#aws-attribute-deletionpolicy-options
   - id: snapshot
-    text: Snapshot takes a snapshot before deleting a resource that supports this policy.
+    text: Snapshot saves data before deletion only for supported resource types, including EBS volumes,
+      ElastiCache clusters and replication groups, and DocumentDB, Neptune, RDS and Redshift databases;
+      EC2 instances are not among the supported types.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html#aws-attribute-deletionpolicy-options
   - id: replacement-scope
     text: UpdateReplacePolicy controls the old physical resource when an update requires replacement.
@@ -35,7 +37,8 @@ facts:
     text: UpdateReplacePolicy Snapshot falls back to Delete on a resource type without snapshot support.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-updatereplacepolicy.html#aws-attribute-updatereplacepolicy-options
   - id: retain-cost
-    text: Retained resources and snapshots continue to incur applicable charges until deleted.
+    text: Retained resources and policy-created snapshots survive stack deletion and continue to incur
+      applicable charges until they are deleted separately.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html#aws-attribute-deletionpolicy-options
   - id: replace-sequence
     text: Replacement normally creates a new physical resource and redirects dependents before removing
@@ -90,6 +93,22 @@ cards:
     facts:
       - retain
       - retain-cost
+  - id: cloudformation-235
+    q: "An AWS CloudFormation stack has been deleted after DeletionPolicy: Snapshot saved a database. What happens to the snapshot and its charges?"
+    a: "The snapshot remains and can incur charges. Delete it separately when it is no longer needed."
+    facts: [retain-cost]
+  - id: cloudformation-236
+    q: "An AWS CloudFormation application stack contains disposable data. What data-loss risk does DeletionPolicy: Delete introduce?"
+    a: "It can delete the stored contents along with the resource. Use Retain or Snapshot on a supported resource when the data must survive."
+    facts: [delete, retain, snapshot]
+  - id: cloudformation-237
+    q: "An AWS CloudFormation application template must preserve an EBS volume before deleting it. Can DeletionPolicy: Snapshot be attached to the EC2 instance instead?"
+    a: "No. Apply Snapshot to the supported AWS::EC2::Volume resource. The EC2 instance itself is not a supported snapshot resource type."
+    facts: [snapshot]
+revised:
+  - date: 2026-12-18
+    note: "Clarified deletion data loss, snapshot support, and cleanup of snapshots left after stack deletion."
+    cards: []
 ---
 Deletion and replacement policies decide what CloudFormation does with a physical resource when it leaves a stack. Choose the policy by the event: removal from the stack or replacement during an update.
 
@@ -97,7 +116,7 @@ Deletion and replacement policies decide what CloudFormation does with a physica
 
 1. Set `DeletionPolicy` for stack deletion or removal of a resource definition from the template.
 2. Set `UpdateReplacePolicy` separately when an update might replace the resource. Replacement normally creates the new resource and redirects dependents before disposing of the old one.
-3. Select the retention behavior. A snapshot is a saved copy of a resource's data, available only for supported types.
+3. Select the retention behavior. `Delete` can remove stored data with the resource. A snapshot is a saved copy of a resource's data, available only for supported types such as EBS volumes and RDS databases. An EC2 instance itself does not support this snapshot policy.
 
 | Behavior | DeletionPolicy | UpdateReplacePolicy |
 |---|---|---|
@@ -116,6 +135,6 @@ Deletion and replacement policies decide what CloudFormation does with a physica
 
 - `DeletionPolicy` defaults to `Delete`, except `Snapshot` for RDS DBCluster and RDS DBInstance without `DBClusterIdentifier`.
 - `UpdateReplacePolicy` defaults to `Delete`.
-- Retained resources and snapshots can keep incurring charges.
+- Retained resources and policy-created snapshots survive stack deletion. Delete them separately when no longer needed to stop applicable charges.
 
 > **Trap:** DeletionPolicy does not cover replacement. UpdateReplacePolicy: Snapshot falls back to Delete when the resource does not support snapshots.

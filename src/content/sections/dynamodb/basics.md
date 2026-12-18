@@ -107,4 +107,4 @@ Amazon DynamoDB is a serverless NoSQL database for fast key-value and document a
 - SSD-backed partitions; partition management is automatic.
 - Global tables: multi-Region replicas, each readable and writable.
 
-> **Trap:** DynamoDB is NoSQL; joins and complex SQL point to a relational database.
+> **Trap:** DynamoDB is a NoSQL database. Choose it for key-value and document access patterns.
