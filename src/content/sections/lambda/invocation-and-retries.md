@@ -88,8 +88,8 @@ facts:
     text: A buffered API Gateway REST API Lambda proxy integration uses base64 encoding for binary function responses.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-payload-encodings.html#api-gateway-payload-encodings-proxy
   - id: base64-overhead
-    text: Base64 encoding adds size overhead to binary data.
-    source: https://docs.aws.amazon.com/clean-rooms/latest/userguide/verify-encryption.html
+    text: "Base64 encoding grows data: n bytes become ceil(n/3) x 4 characters, about a third more."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html
 diagrams:
   - id: lambda-async-invocation-flow
     title: Asynchronous invocation separates acceptance from execution

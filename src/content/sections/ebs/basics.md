@@ -42,8 +42,11 @@ facts:
     text: General Purpose SSD volumes are suitable for boot volumes.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html#general-purpose
   - id: same-az
-    text: "An EBS volume persists independently of its EC2 instance and must attach within its own Availability Zone; a retained volume can be detached and attached to another compatible instance there."
+    text: "An EBS volume persists independently of the running life of its EC2 instance, and the volume and instance must be in the same Availability Zone."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  - id: detach-reattach
+    text: "A volume must be detached before it can attach to a different instance; detaching does not affect its data."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html
   - id: pricing-dimensions
     text: EBS storage is billed per GB-month of provisioned capacity, except gp3a and io2a Adaptive Volumes,
       which bill for used storage; provisioned performance beyond any included baseline and snapshot storage are charged separately.
@@ -117,7 +120,7 @@ cards:
   - id: ebs-104
     q: "An application on Amazon EC2 must keep its Amazon EBS data volume while moving to another compatible instance in the same Availability Zone. Can it reuse the volume?"
     a: "Yes. Detach the retained volume and attach it to the replacement instance in the same Availability Zone."
-    facts: [same-az]
+    facts: [same-az, detach-reattach]
 ---
 Amazon Elastic Block Store (Amazon EBS) gives EC2 instances network-attached disks (block storage) that keep data when the instance stops.
 

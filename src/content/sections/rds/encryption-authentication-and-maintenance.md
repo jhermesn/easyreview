@@ -56,10 +56,10 @@ facts:
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
   - id: sqlserver-tde
     text: "SQL Server Transparent Data Encryption encrypts database files at rest and decrypts data when read."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-sqlserver-features.smk.html
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.Options.TDE.html
   - id: kerberos-authentication
     text: "Amazon RDS supports Kerberos with Active Directory for centralized database-user authentication and single sign-on. Documented integrations include SQL Server, Oracle and PostgreSQL; MariaDB does not support Kerberos authentication."
-    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/database-authentication.html#kerberos-authentication
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/kerberos-authentication.html
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?

@@ -7,8 +7,11 @@ facts:
     text: "Combining application samples into a statistic set before publishing reduces the number of PutMetricData calls."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#publishingDataPoints1
   - id: high-resolution-publish
-    text: "PutMetricData uses StorageResolution=1 to publish high-resolution custom metrics; more frequent calls can increase charges because each custom metric publishing call is charged."
+    text: "CloudWatch stores a high-resolution custom metric at 1-second resolution; every PutMetricData call for a custom metric is charged, so calling it more often raises the bill."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#high-resolution-metrics
+  - id: storage-resolution
+    text: "The PutMetricData StorageResolution field takes 1 for a high-resolution metric or 60 for standard 1-minute resolution."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_MetricDatum.html#ACW-Type-MetricDatum-StorageResolution
   - id: metric-period-aggregation
     text: "GetMetricStatistics groups measurements whose timestamps fall within each requested Period into the returned statistics."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricStatistics.html#API_GetMetricStatistics

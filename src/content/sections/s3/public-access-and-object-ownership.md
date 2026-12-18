@@ -58,8 +58,11 @@ facts:
     text: "IAM Access Analyzer for S3 reports general purpose buckets that allow access to the public or to other AWS accounts, and a public bucket can be blocked from that page with one action."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-analyzer.html#access-analyzer
   - id: cross-account-policies
-    text: "S3 bucket policies can grant access to IAM identities in the owning account or other AWS accounts; cross-account callers also need authorization from their own account."
+    text: "S3 bucket policies can grant access to IAM identities in the owning account or in other AWS accounts."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-overview.html#access-mgmt-bucket-policy
+  - id: cross-account-both
+    text: "A cross-account request needs both the resource-based policy in the resource account and an identity-based policy for the caller in its own account to allow it."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html
   - id: website-server-side
     text: "S3 website hosting serves static webpages and client-side scripts without running a web server for application code; it does not execute server-side scripts."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/RoutingToS3Bucket.html
@@ -156,7 +159,7 @@ cards:
   - id: s3-231
     q: "In the standard cross-account Amazon S3 bucket access model, which accounts must grant permission?"
     a: "The bucket owner grants access in its bucket policy, and the caller account grants its identity permission."
-    facts: [cross-account-policies]
+    facts: [cross-account-policies, cross-account-both]
   - id: s3-239
     q: "Can Amazon S3 static website hosting run server-side application scripts?"
     a: "No. Use a separate compute service for server-side logic."
@@ -207,7 +210,7 @@ cards:
   - id: s3-349
     q: "Can an Amazon S3 bucket policy grant access to IAM identities in its own account as well as another AWS account?"
     a: "Yes. Bucket policies support both. A cross-account caller also needs authorization from its own account."
-    facts: [cross-account-policies]
+    facts: [cross-account-policies, cross-account-both]
 revised:
   - date: 2026-12-17
     note: "Added website document configuration and API permissions, and clarified anonymous and cross-account access controls."

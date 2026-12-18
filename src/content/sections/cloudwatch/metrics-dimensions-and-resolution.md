@@ -33,8 +33,11 @@ facts:
     text: "Traditional custom metrics can be published at standard resolution (60 seconds) or high resolution (1 second); AWS service metrics use standard resolution by default."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html#Resolution_definition
   - id: high-resolution-publish
-    text: "PutMetricData uses StorageResolution=1 to publish high-resolution custom metrics; more frequent calls can increase charges because each custom metric publishing call is charged."
+    text: "CloudWatch stores a high-resolution custom metric at 1-second resolution; every PutMetricData call for a custom metric is charged, so calling it more often raises the bill."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html#high-resolution-metrics
+  - id: storage-resolution
+    text: "The PutMetricData StorageResolution field takes 1 for a high-resolution metric or 60 for standard 1-minute resolution."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_MetricDatum.html#ACW-Type-MetricDatum-StorageResolution
   - id: high-resolution-alarms
     text: High-resolution alarms support periods of 10, 20, or 30 seconds and cost more than standard
       alarms.
@@ -125,6 +128,7 @@ cards:
     facts:
       - resolution
       - high-resolution-publish
+      - storage-resolution
       - high-resolution-alarms
   - id: cloudwatch-003
     q: Which AWS Region owns a traditional custom Amazon CloudWatch metric published in us-east-1?

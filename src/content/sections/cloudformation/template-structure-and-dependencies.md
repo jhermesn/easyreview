@@ -4,7 +4,7 @@ level: associate
 order: 10
 facts:
   - id: stackset-cli-instances
-    text: With the CloudFormation CLI, create a StackSet before creating its stack instances in target accounts and Regions.
+    text: With the AWS CLI (aws cloudformation), create a StackSet before creating its stack instances in target accounts and Regions.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-getting-started-create-self-managed.html#stacksets-getting-started-self-managed-cli
   - id: resource-charges
     text: "Resources created by CloudFormation incur their applicable service charges."
@@ -96,7 +96,7 @@ facts:
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html#aws-resource-s3-bucket-properties
 cards:
   - id: cloudformation-232
-    q: Which CloudFormation CLI operations deploy a new StackSet to target accounts and Regions?
+    q: Which AWS CLI cloudformation operations deploy a new StackSet to target accounts and Regions?
     a: Create the StackSet, then use create-stack-instances to deploy to the targets.
     facts: [stackset-cli-instances]
   - id: cloudformation-164

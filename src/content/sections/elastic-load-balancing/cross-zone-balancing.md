@@ -4,8 +4,11 @@ level: associate
 order: 30
 facts:
   - id: scope
-    text: "Cross-zone load balancing lets a node select targets across enabled zones; without it, selection stays in its own zone. An ALB then uses its target group routing algorithm, so cross-zone routing alone does not guarantee equal request counts per target."
+    text: "With cross-zone load balancing, each node distributes traffic across registered targets in all enabled zones; without it, a node uses only targets in its own zone."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#cross-zone-load-balancing
+  - id: routing-algorithm
+    text: "An ALB target group picks targets with its routing algorithm: round robin by default, or least outstanding requests or weighted random."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#modify-routing-algorithm
   - id: alb-default
     text: ALB cross-zone balancing is always enabled at the load balancer level; target groups inherit
       that setting by default but can override it.
@@ -71,7 +74,7 @@ cards:
   - id: elastic-load-balancing-130
     q: "Does enabling cross-zone load balancing on an Application Load Balancer guarantee equal request counts for every target?"
     a: "No. It makes targets in other enabled zones eligible; the target group routing algorithm still selects the target."
-    facts: [scope]
+    facts: [scope, routing-algorithm]
 diagrams:
   - id: elb-cross-zone-scope
     title: Cross-zone balancing lets a node reach another zone

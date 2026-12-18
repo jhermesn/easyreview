@@ -2,6 +2,10 @@
 title: "Runtime settings and trace APIs"
 level: associate
 order: 90
+revised:
+  - date: 2026-12-17
+    note: "PutTraceSegments takes completed segments, in-progress segments, or arrays of subsegments."
+    cards: [xray-048]
 facts:
   - id: lambda-context-missing
     text: "Lambda sets AWS_XRAY_CONTEXT_MISSING to LOG_ERROR for X-Ray SDK errors."
@@ -37,7 +41,7 @@ facts:
     text: "The X-Ray daemon buffers segment documents and uploads them to X-Ray in batches."
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-api-sendingdata.html#xray-api-daemon
   - id: direct-upload
-    text: "PutTraceSegments accepts segment documents, including segments containing subsegments."
+    text: "PutTraceSegments uploads segment documents; each can be a completed segment, an in-progress segment, or an array of subsegments."
     source: https://docs.aws.amazon.com/xray/latest/api/API_PutTraceSegments.html
   - id: subsegment-namespace
     text: "X-Ray subsegment namespace is aws for AWS SDK calls and remote for other downstream calls."
@@ -77,7 +81,7 @@ cards:
     facts: [daemon-batches]
   - id: xray-048
     q: "When an application calls AWS X-Ray PutTraceSegments directly, what trace-document content can the API accept?"
-    a: "AWS X-Ray PutTraceSegments accepts segment documents, including segments containing subsegments."
+    a: "Segment documents: a completed segment, an in-progress segment, or an array of subsegments."
     facts: [direct-upload]
   - id: xray-050
     q: "Which namespace values identify X-Ray subsegments for AWS SDK and other downstream calls?"
@@ -90,7 +94,7 @@ X-Ray applications can configure SDK behavior, pass trace context through Lambda
 
 1. Set `AWS_XRAY_TRACING_NAME` to choose the service name on SDK segments. `AWS_XRAY_CONTEXT_MISSING` controls missing-context behavior; Lambda sets it to `LOG_ERROR`.
 2. Lambda changes `_X_AMZN_TRACE_ID` for each invocation. OS-only runtimes do not define that variable, and Java 17 and later use a system property instead.
-3. Instrument outgoing HTTP and SQL calls to record downstream work. The X-Ray daemon needs AWS permissions to upload segments and buffers documents for batch uploads. For a direct upload path, `PutTraceSegments` accepts segment documents, including documents with subsegments.
+3. Instrument outgoing HTTP and SQL calls to record downstream work. The X-Ray daemon needs AWS permissions to upload segments and buffers documents for batch uploads. For a direct upload path, `PutTraceSegments` accepts completed segments, in-progress segments, or arrays of subsegments.
 4. To upload to another account, configure the daemon with `--role-arn` for a role it can assume. OpenTelemetry instrumentation can also send traces to different backends without instrumenting the application again.
 5. To retrieve traces, call `GetTraceSummaries` for a time range, optionally with a filter, then use the returned trace IDs with `BatchGetTraces` to get full traces.
 6. In subsegments, use the `aws` namespace for AWS SDK calls and `remote` for other downstream calls.
