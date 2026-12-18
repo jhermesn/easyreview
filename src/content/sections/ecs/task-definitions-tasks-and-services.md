@@ -171,6 +171,9 @@ facts:
   - id: fargate-resource-billing
     text: "AWS Fargate charges for task resources without requiring customers to manage compute infrastructure."
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-configuration.html#ecs-configuration-capacity
+  - id: fargate-public-route
+    text: "A Fargate task ENI has a private IP; in a public subnet the task can also get a public IP, and pulling an image needs a route to the internet."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html
 diagrams:
   - id: ecs-service-replacement
     title: A service replaces a stopped task

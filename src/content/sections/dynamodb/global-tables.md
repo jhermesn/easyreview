@@ -52,7 +52,7 @@
     {
       "id": "create-by-replica",
       "text": "In the current global tables version (2019.11.21), which AWS recommends over the legacy 2017.11.29 version, an MREC global table is created by adding a replica to an existing DynamoDB table.",
-      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html"
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html#V2globaltables_HowItWorks.consistency-modes.mrec"
     },
     {
       "id": "mrec-latency",
@@ -115,8 +115,8 @@
     },
     {
       "id": "dynamodb-063",
-      "q": "A team wants an existing single-Region Amazon DynamoDB table to replicate to a second Region with the current global tables version. How does it create the global table?",
-      "a": "Add a replica in the second Region to the existing table.\nCreating separate tables first and linking them belongs to the legacy 2017 version.",
+      "q": "How does an application team turn an existing Amazon DynamoDB table into a multi-Region eventual consistency (MREC) global table with the current version?",
+      "a": "Add a replica in another AWS Region to the existing table. DynamoDB manages replication to the new replica.",
       "trap": true,
       "facts": [
         "create-by-replica"
@@ -208,6 +208,11 @@
       "cards": [
         "dynamodb-081"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "note": "The creation card now explicitly describes MREC global tables and adding a replica to an existing table.",
+      "cards": []
     }
   ]
 }
@@ -216,7 +221,7 @@ DynamoDB global tables replicate data across Regions so applications can read an
 
 ### How it works
 
-1. Choose the consistency mode at creation; it is fixed across the global table.
+1. Choose the consistency mode at creation; it is fixed across the global table. To create an MREC global table, add a replica in another Region to an existing DynamoDB table.
 2. Multi-Region eventual consistency (MREC) accepts a local write and copies it asynchronously. Simultaneous changes to an item resolve to the version with the latest internal timestamp.
 3. Multi-Region strong consistency (MRSC) copies a write synchronously to another Region before success. Strong reads at any replica return the latest item.
 4. If application processing is impaired in a Region, shift traffic to another replica that can serve reads and writes.

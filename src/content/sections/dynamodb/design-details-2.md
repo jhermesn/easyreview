@@ -3,6 +3,9 @@ title: "DynamoDB request and export details"
 level: associate
 order: 110
 facts:
+  - id: partiql
+    text: "DynamoDB supports a subset of PartiQL for SQL-compatible statements that select, insert, update and delete items."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.html#ql-reference.what-is
   - id: emr-export
     text: "Amazon EMR Hive can export DynamoDB table data to Amazon S3."
     source: https://docs.aws.amazon.com/emr/latest/ReleaseGuide/EMR_Hive_Commands.html#EMR_Hive_Commands_exporting
@@ -43,6 +46,10 @@ facts:
     text: "An eventual-read cache miss fetches the item from DynamoDB and fills the primary cache; DAX synchronizes read replicas with that primary."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html#DAX.concepts.request-processing-read
 cards:
+  - id: dynamodb-062
+    q: "An application team wants SQL-compatible statements for reading and modifying Amazon DynamoDB items. Which interface can it use?"
+    a: "PartiQL. DynamoDB supports a subset for reads, inserts, updates and deletes."
+    facts: [partiql]
   - id: dynamodb-109
     q: "Which AWS services can copy DynamoDB table data to S3 using a data processing job?"
     a: "Amazon EMR with Hive or AWS Glue."
@@ -79,19 +86,25 @@ cards:
     q: "What client change does an application need to read Amazon DynamoDB data through DAX?"
     a: "Use the DAX client for the application language and adapt the code to send requests through it."
     facts: [dax-client-integration]
+revised:
+  - date: 2026-12-18
+    note: "The request notes now include PartiQL support for SQL-compatible item operations."
+    cards: []
 ---
 DynamoDB offers different ways to write items, report consumed capacity, and move table data to Amazon S3. Choose the operation that matches whether the task needs a conditional write, a batch, or a stream consumer.
 
 ### How it works
 
-1. `UpdateItem` creates an item when its key is missing or changes the existing item. A condition can make the write depend on the item's current state.
-2. `BatchWriteItem` can return writes it did not process. It cannot update items or apply conditions to individual writes.
-3. For a data processing job that copies table data to S3, use Amazon EMR Hive or AWS Glue.
-4. Set `ReturnConsumedCapacity` to `INDEXES`, `TOTAL`, or `NONE`. `INDEXES` reports the total and the subtotals for tables and indexes accessed.
-5. To let a Kinesis Client Library application process DynamoDB Streams records, use the DynamoDB Streams Kinesis Adapter.
+1. Use PartiQL when the application needs SQL-compatible statements to select, insert, update or delete DynamoDB items. DynamoDB implements a subset of the language.
+2. `UpdateItem` creates an item when its key is missing or changes the existing item. A condition can make the write depend on the item's current state.
+3. `BatchWriteItem` can return writes it did not process. It cannot update items or apply conditions to individual writes.
+4. For a data processing job that copies table data to S3, use Amazon EMR Hive or AWS Glue.
+5. Set `ReturnConsumedCapacity` to `INDEXES`, `TOTAL`, or `NONE`. `INDEXES` reports the total and the subtotals for tables and indexes accessed.
+6. To let a Kinesis Client Library application process DynamoDB Streams records, use the DynamoDB Streams Kinesis Adapter.
 
 ### Exam cues
 
+- If the question says SQL-compatible statements against DynamoDB, think PartiQL, because it supports selecting and modifying items through a subset of SQL-compatible syntax.
 - If a Kinesis Client Library application must process DynamoDB Streams records, think DynamoDB Streams Kinesis Adapter, because it connects those records to KCL applications.
 - If a DynamoDB data processing job must copy table data to S3, think Amazon EMR Hive or AWS Glue, because both can export the data.
 - If the request needs consumed-capacity totals and table or index subtotals, think `ReturnConsumedCapacity=INDEXES`, because `TOTAL` gives only the aggregate.
@@ -100,6 +113,7 @@ DynamoDB offers different ways to write items, report consumed capacity, and mov
 
 ### Remember
 
+- PartiQL supports a subset of SQL-compatible statements for selecting and modifying items.
 - `ReturnConsumedCapacity`: `INDEXES`, `TOTAL`, or `NONE`.
 - `BatchWriteItem` can return unprocessed writes; handle them separately.
 - A conditional write succeeds only when the current item satisfies its condition.

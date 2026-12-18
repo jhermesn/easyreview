@@ -30,9 +30,6 @@ facts:
   - id: lsi-read-capacity
     text: "A DynamoDB Query against a local secondary index consumes the base table's read capacity; a global secondary index uses its own read capacity."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Other.html#Query.CapacityUnits
-  - id: partiql
-    text: "DynamoDB supports a subset of PartiQL for SQL-compatible reads, inserts, updates and deletes."
-    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.html#ql-reference.what-is
   - id: single-digit-latency
     text: "DynamoDB is a serverless, fully managed NoSQL database with single-digit millisecond performance at any scale."
     source: https://aws.amazon.com/dynamodb/
@@ -86,10 +83,6 @@ cards:
     q: "A provisioned Amazon DynamoDB table uses a local secondary index for a second query pattern. Where must the team budget the index query read capacity?"
     a: "In the base table capacity. Local secondary index queries share it; global secondary index queries use the index capacity."
     facts: [lsi-read-capacity]
-  - id: dynamodb-062
-    q: "An application team wants SQL-compatible statements for reading and modifying Amazon DynamoDB items. Which interface can it use?"
-    a: "PartiQL. DynamoDB supports a subset for reads, inserts, updates and deletes."
-    facts: [partiql]
   - id: dynamodb-070
     q: "An application needs a serverless NoSQL database with consistent single-digit millisecond latency as traffic grows to millions of requests. Which AWS service fits?"
     a: "Amazon DynamoDB."
@@ -107,6 +100,9 @@ cards:
     a: 400 KB.
     facts: [size]
 revised:
+  - date: 2026-12-18
+    note: "PartiQL coverage moved to the request and export details section."
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [dynamodb-072]
@@ -121,7 +117,6 @@ DynamoDB tables allow items with different attributes and provide settings for d
 4. DynamoDB replicates data across three Availability Zones in the Region. For provisioned capacity, reserved capacity can discount read and write capacity for a commitment term.
 5. Compare on-demand charges for requests consumed with provisioned charges for capacity allocated each hour. Include table storage and enabled extra features in the budget.
 6. Budget local secondary index (LSI) queries against the base table read capacity. Global secondary indexes (GSIs) use their own read capacity. Returning fewer attributes from a `Query` does not reduce its read capacity cost.
-7. Use PartiQL when SQL-compatible statements fit the application. DynamoDB supports a subset for reading and modifying items.
 
 ### Exam cues
 
@@ -132,7 +127,6 @@ DynamoDB tables allow items with different attributes and provide settings for d
 - If the question says prevent accidental table deletion, think deletion protection, because it blocks deletion until an authorized administrator disables it.
 - If the question says steady provisioned traffic and a one-year commitment, think reserved capacity, because it discounts provisioned read and write capacity.
 - If the question says a small Query response still costs the same, think item sizes, because selecting fewer attributes does not reduce read capacity.
-- If the question says SQL-compatible statements against DynamoDB, think PartiQL, because it supports reads and data modifications.
 
 ### Remember
 
