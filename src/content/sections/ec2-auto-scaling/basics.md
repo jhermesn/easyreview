@@ -10,7 +10,7 @@ facts:
     text: "Amazon EC2 Auto Scaling keeps the right number of EC2 instances for the load, in collections called Auto Scaling groups with a minimum, desired and maximum size; scaling policies change the count within those limits."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html#what-is-amazon-ec2-auto-scaling
   - id: capacity
-    text: An Auto Scaling group maintains desired capacity within its minimum and maximum size limits.
+    text: An Auto Scaling group attempts to maintain desired capacity even without scaling policies; manual desired-capacity changes must stay within its minimum and maximum size limits.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html#asg-capacity-limits
   - id: unexpected-loss
     text: An Auto Scaling group launches replacement instances after unexpected termination to maintain desired capacity.
@@ -48,13 +48,17 @@ cards:
     q: "How can an EC2 Auto Scaling group use reserved compute capacity?"
     a: "Launch matching instances into EC2 Capacity Reservations."
     facts: [capacity-reservations]
+revised:
+  - date: 2026-12-17
+    note: "Capacity notes now state that scaling policies are optional and manual changes respect group limits."
+    cards: []
 ---
 Amazon EC2 Auto Scaling adds and removes EC2 instances so capacity matches demand, which supports elasticity and availability.
 
 ### How it works
 
 1. Create an Auto Scaling group with minimum, desired and maximum sizes.
-2. Scaling policies raise or lower the desired count as load changes.
+2. Change desired capacity manually or use optional scaling policies to adjust it as load changes. Both operate within the minimum and maximum sizes.
 3. The group replaces instances to keep the count.
 
 ### Exam cues
@@ -66,6 +70,7 @@ Amazon EC2 Auto Scaling adds and removes EC2 instances so capacity matches deman
 
 ### Remember
 
-- Group sizes: minimum, desired, maximum.
+- Group sizes: minimum, desired, maximum. Desired capacity stays within those limits.
+- Scaling policies are optional; without them or scheduled changes, the group maintains its desired capacity.
 
 > **Trap:** Auto Scaling changes how many instances run (horizontal scaling); it does not resize one instance.

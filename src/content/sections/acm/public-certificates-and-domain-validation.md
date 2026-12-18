@@ -99,6 +99,9 @@ facts:
   - id: amazon-owned-domains
     text: "ACM does not issue requested certificates for Amazon-owned domain names."
     source: https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-cert-requests.html
+  - id: route53-console-validation
+    text: "For a domain awaiting DNS validation, the ACM console can create its CNAME record in Route 53 when Route 53 hosts the domain's DNS and the caller has permission to write to that hosted zone."
+    source: https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html#setting-up-dns-validation
 diagrams:
   - id: acm-dns-issuance
     title: DNS validation and ALB attachment with Route 53
@@ -219,13 +222,17 @@ cards:
     q: "Can ACM issue a requested certificate for an Amazon-owned domain?"
     a: "No. Request certificates for domains you control."
     facts: [amazon-owned-domains]
+  - id: acm-030
+    q: "An AWS Certificate Manager public certificate is awaiting DNS validation for a domain hosted in Amazon Route 53. How can a developer publish the validation record through the ACM console?"
+    a: "Choose `Create records in Route 53` and confirm record creation. The caller must have permission to write to the domain's hosted zone."
+    facts: [route53-console-validation]
 ---
 ACM issues and manages certificates for TLS, the protocol that authenticates servers and encrypts client-server traffic. A certificate binds an identity to a public key. A certificate authority (CA) signs that binding so clients can decide whether to trust it.
 
 ### How it works
 
 1. Choose the certificate type. Public certificates suit public endpoints; private certificates rely on a root CA trusted by your clients. A trust store is the client's collection of trusted CA certificates.
-2. For an ACM-issued public certificate, prove control of every requested domain. With DNS, the directory of domain records, publish the CNAME record supplied by ACM. A CNAME points one DNS name to another. The record must be in public DNS, not a private hosted zone.
+2. For an ACM-issued public certificate, prove control of every requested domain. With DNS, the directory of domain records, publish the CNAME record supplied by ACM. A CNAME points one DNS name to another. The record must be in public DNS, not a private hosted zone. For a domain awaiting validation whose DNS is hosted in Route 53, use the ACM console's `Create records in Route 53` action if you have permission to write to that hosted zone.
 3. Wait for issuance, then attach the certificate to the integrated endpoint. Request it in the Region required by that endpoint.
 4. Keep validation records in place for later renewal. The DNS token can support requests for the same domain across Regions, but each certificate remains a separate Regional resource.
 
@@ -249,6 +256,7 @@ ACM issues and manages certificates for TLS, the protocol that authenticates ser
 
 ### Exam cues
 
+- If the question says publish an ACM validation record for a domain hosted in Route 53, think `Create records in Route 53` in the ACM console, because it creates the record when the caller has zone write permission.
 - If the question says request a certificate for an Amazon-owned domain, think request failure, because ACM does not issue certificates for those names.
 - If the question says public browsers and internal clients need different trust, think public ACM certificates and private CA certificates, because private trust must be installed in client trust stores.
 - If the question says renew without repeated email approval, think DNS validation, because public CNAME records provide reusable domain-control proof.
@@ -256,6 +264,7 @@ ACM issues and manages certificates for TLS, the protocol that authenticates ser
 
 ### Remember
 
+- The ACM console's Route 53 record creation requires permission to write to the hosted zone.
 - `*.example.com` covers one subdomain level. It does not cover `example.com` or `a.b.example.com`.
 - The wildcard and base name share a DNS validation record; the token works across Regions.
 - Public certificate domain validation does not apply to imported or private CA certificates.

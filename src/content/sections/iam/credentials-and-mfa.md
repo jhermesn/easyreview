@@ -16,7 +16,9 @@ facts:
     text: The IAM password policy does not apply to the root user password or to IAM user access keys.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html#password-policy-rules
   - id: access-keys
-    text: Access keys are long-term credentials, an access key ID plus a secret access key, used to sign programmatic requests to the AWS CLI or API.
+    text: Access keys are long-term credentials, an access key ID plus a secret access key used together to
+      authenticate signed programmatic requests to the AWS CLI or API. Disclosing the pair can give
+      an unauthorized party access as that identity.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#id_credentials_access-keys
   - id: secret-once
     text: The secret access key can be retrieved only when the key is created; if it is lost, delete the key and create a new one. A user can have at most two access keys.
@@ -125,7 +127,14 @@ cards:
     q: "How does an IAM Deny with NumericGreaterThanIfExists evaluate an absent aws:MultiFactorAuthAge key?"
     a: "The condition matches when the key is absent, as well as when a present value exceeds the threshold."
     facts: [mfa-age-ifexists]
+  - id: iam-199
+    q: "Why must an application's IAM access key ID and secret access key be protected together?"
+    a: "The pair authenticates signed AWS API requests. Someone who obtains it can use the associated identity's access."
+    facts: [access-keys]
 revised:
+  - date: 2026-12-17
+    note: "The access key explanation now states the risk of exposing the key ID and secret together."
+    cards: []
   - date: 2026-11-23
     note: The MFA card now tests device registration and sign-in limits.
     cards: []
@@ -142,7 +151,7 @@ Credentials prove who is calling AWS. People sign in to the console with passwor
 
 1. **Passwords** sign people in to the console. An account password policy sets complexity and rotation for IAM users.
 2. **MFA** adds a device check to sign-in. Passkeys and security keys resist phishing best; authenticator apps generate time-based codes.
-3. **Access keys** sign CLI, SDK and API calls. They are long-term, so AWS prefers roles, which hand out temporary credentials.
+3. **Access keys** sign CLI, SDK and API calls. The key ID and secret work together; keep the pair private because it authenticates requests as the associated identity. They are long-term, so AWS prefers roles, which hand out temporary credentials.
 4. **Application secrets**, such as database passwords, belong in AWS Secrets Manager or Systems Manager Parameter Store, not in code.
 5. **Single sign-on:** IAM Identity Center signs a person in once, with MFA, to every account they are assigned.
 

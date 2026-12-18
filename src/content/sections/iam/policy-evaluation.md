@@ -4,6 +4,9 @@ level: associate
 order: 20
 revised:
   - date: 2026-12-17
+    note: "ListAllMyBuckets requires wildcard resource scope, and Region denies need exceptions for required global services."
+    cards: []
+  - date: 2026-12-17
     note: "The statement card now asks which request parts IAM compares with each statement."
     cards: [iam-180]
 facts:
@@ -61,8 +64,9 @@ facts:
     text: DateGreaterThan and DateLessThan with aws:CurrentTime can bound access to a time window.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Date
   - id: region-deny
-    text: A Deny using aws:RequestedRegion can restrict endpoint Regions; NotAction exempts listed global-service
-      actions from that deny.
+    text: A Deny using aws:RequestedRegion restricts endpoint Regions. Global services such as CloudFront,
+      IAM, Route 53 and Support use a single endpoint, so NotAction exceptions can keep their calls
+      from being blocked by that deny.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html#reference_policies_examples_aws_deny-requested-region
   - id: ami-definition
     text: An AMI supplies the software required to set up and boot an EC2 instance.
@@ -83,7 +87,7 @@ facts:
     text: Allow statements add up, so a narrower or conditional Allow never limits a broader Allow that already applies; an explicit Deny in any applicable policy overrides it.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
   - id: s3-list-account-buckets
-    text: "Amazon S3 ListAllMyBuckets enumerates buckets owned by the authenticated requester; it does not list the objects within those buckets."
+    text: "Amazon S3 ListAllMyBuckets enumerates buckets owned by the authenticated requester, not objects within them. It supports no resource-level scope, so its IAM Resource must be *."
     source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html#list_s3-action-ListAllMyBuckets
   - id: string-condition-matching
     text: "IAM StringEquals requires an exact, case-sensitive match; StringLike also respects case but accepts * for multiple characters and ? for one character."
@@ -118,6 +122,15 @@ facts:
   - id: statement-combinations
     text: "IAM evaluates a request by comparing its principal, action, resource and condition context with the elements of each policy statement."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html
+  - id: ec2-instance-arn
+    text: "An EC2 instance ARN has the form arn:partition:ec2:region:account-id:instance/instance-id, identifying its Region, account and instance."
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonec2.html#list_ec2-resources-for-iam-policies
+  - id: rds-instance-arn
+    text: "An RDS DB instance ARN has the form arn:partition:rds:region:account-id:db:db-instance-name."
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonrds.html#list_rds-resources-for-iam-policies
+  - id: s3-bucket-location-scope
+    text: "The s3:GetBucketLocation IAM action supports permissions scoped to an S3 bucket resource."
+    source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html#list_s3-action-GetBucketLocation
 cards:
   - id: iam-137
     q: "What Resource value is used for an IAM action that cannot be scoped to a specific resource?"
@@ -226,6 +239,18 @@ cards:
     q: "Which parts of a request does IAM compare with a policy statement?"
     a: "Its principal, action, resource and condition context."
     facts: [statement-combinations]
+  - id: iam-193
+    q: "How should an IAM policy identify one Amazon EC2 instance in its Resource element?"
+    a: "Use arn:partition:ec2:region:account-id:instance/instance-id, filling in the instance's Region, account and ID."
+    facts: [ec2-instance-arn]
+  - id: iam-195
+    q: "Can an IAM policy scope Amazon S3 GetBucketLocation to a specific bucket?"
+    a: "Yes. Use the bucket ARN in Resource."
+    facts: [s3-bucket-location-scope]
+  - id: iam-196
+    q: "What Resource scope does an IAM policy need for Amazon S3 ListAllMyBuckets?"
+    a: "Resource: \"*\". The action has no supported resource type for resource-level scoping."
+    facts: [s3-list-account-buckets]
 ---
 
 IAM policy evaluation decides whether a request has permission to perform an action on a resource. A principal is the identity making the request. Start with the request's action, resource and context, then find every policy that applies.
@@ -253,6 +278,10 @@ For resource matching, use the service's ARN format:
 | Resource | ARN pattern in the standard AWS partition |
 |---|---|
 | S3 bucket | `arn:aws:s3:::bucket-name` |
+| EC2 instance | `arn:aws:ec2:region:account-id:instance/instance-id` |
+| RDS DB instance | `arn:aws:rds:region:account-id:db:db-instance-name` |
+
+`s3:GetBucketLocation` can use a bucket ARN. `s3:ListAllMyBuckets` requires `Resource: "*"` because it has no resource-level scope.
 
 ### Exam cues
 
@@ -265,7 +294,7 @@ For resource matching, use the service's ARN format:
 - If the question says several identities need the same policy, think customer managed policy, because it is reusable and an edit applies to every attached identity. Inline policies belong to one identity and are deleted with it.
 - If the question says `s3:GetObject` is allowed but objects remain inaccessible, think resource ARN matching, because a bucket ARN differs from an object ARN. `s3:ListBucket` targets the bucket; object actions target object paths.
 - If the question says a user can list Amazon S3 buckets but cannot browse their contents, think `s3:ListBucket` on the bucket ARN, because `s3:ListAllMyBuckets` only enumerates the requester's buckets.
-- If the question says restrict endpoint Regions, think an explicit deny using `aws:RequestedRegion`, because it can restrict endpoint Regions.
+- If the question says restrict endpoint Regions, think an explicit deny using `aws:RequestedRegion`, because it tests the called endpoint. Exempt needed global-service actions with `NotAction` so the deny does not block their single endpoint.
 - If the question says a conditional Allow was added to restrict an existing broad Allow, think explicit Deny, because a separate Allow does not narrow another Allow.
 
 ### Remember

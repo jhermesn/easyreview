@@ -2,6 +2,10 @@
 title: "CLI basics"
 level: foundational
 order: 5
+revised:
+  - date: 2026-12-17
+    note: Named profiles separate CLI credentials and settings, and shared credential files need protection because they are plaintext.
+    cards: []
 facts:
   - id: command-line
     text: "The AWS Command Line Interface (AWS CLI) is an open-source tool for working with AWS services through commands in a command-line shell."
@@ -18,6 +22,9 @@ facts:
   - id: skeleton-input
     text: "AWS CLI --generate-cli-skeleton input prints a sample JSON input without sending an API request."
     source: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html#options
+  - id: local-config-files
+    text: "AWS CLI settings entered with aws configure are stored locally: sensitive credentials in the shared credentials file and configuration such as the Region in the config file."
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-where
 cards:
   - id: cli-009
     q: "An administrator wants to script AWS tasks from a terminal. Which tool fits?"
@@ -44,12 +51,16 @@ The AWS CLI controls AWS services with commands from a terminal, which makes tas
 
 ### How it works
 
-1. Install and configure the CLI with credentials.
-2. Run commands that call AWS APIs.
-3. Combine commands in scripts.
+1. Install the CLI and configure access. Prefer federation through an identity provider such as IAM Identity Center for application development.
+2. Use named profiles to group credentials, Regions and output formats for different identities or projects. The CLI uses `default` when no profile is selected. Set `AWS_PROFILE` for a shell session, or pass `--profile` for a command; the command option takes precedence.
+3. Settings entered with `aws configure` go in local files: credentials in the shared credentials file and settings such as the Region in the config file. These files are plaintext, so protect any credentials they contain.
+4. Run commands that call AWS APIs.
+5. Combine commands in scripts.
 
 ### Exam cues
 
+- If the question says use separate CLI identities for separate projects, think named profiles, because each profile can hold different credentials and configuration.
+- If the question says override a shell's CLI profile for one command, think `--profile`, because it takes precedence over `AWS_PROFILE`.
 - If the question says use another Region for one CLI command, think `--region`, because it overrides the configured Region for that invocation.
 - If the question says check EC2 describe-instances permissions without performing the request, think `--dry-run`, because its error response indicates whether permission exists.
 - If the question says create a sample CLI input, think `--generate-cli-skeleton input`, because it prints a JSON template without making a request.
@@ -58,5 +69,6 @@ The AWS CLI controls AWS services with commands from a terminal, which makes tas
 ### Remember
 
 - Open-source command-line tool.
+- Shared config and credentials files are plaintext; keep credential files private.
 
 > **Trap:** The CLI and the console call the same AWS APIs; the CLI suits automation.

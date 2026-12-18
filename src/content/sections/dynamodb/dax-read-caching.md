@@ -6,7 +6,7 @@
   "facts": [
     {
       "id": "dax",
-      "text": "DAX is an in-memory cache for repeated eventually consistent DynamoDB reads with microsecond response times.",
+      "text": "DAX serves repeated eventually consistent reads from memory with microsecond response times; DynamoDB table response times are typically single-digit milliseconds.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
     },
     {
@@ -16,8 +16,8 @@
     },
     {
       "id": "query",
-      "text": "The query cache stores Query and Scan result sets separately from the item cache.",
-      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html"
+      "text": "The DAX query cache stores Query and Scan result sets by request parameter values, separately from the primary-key item cache.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html#DAX.concepts.query-cache"
     },
     {
       "id": "freshness",
@@ -58,6 +58,21 @@
       "id": "dax-three-azs",
       "text": "AWS recommends at least three DAX nodes in different Availability Zones for production; three nodes are required for a fault-tolerant cluster.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html"
+    },
+    {
+      "id": "dax-read-scaling",
+      "text": "DAX read throughput can grow by adding read replicas; using a larger node type requires a new cluster.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html#DAX.concepts.nodes"
+    },
+    {
+      "id": "dax-cache-propagation",
+      "text": "An eventual-read cache miss fetches the item from DynamoDB and fills the primary cache; DAX synchronizes read replicas with that primary.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html#DAX.concepts.request-processing-read"
+    },
+    {
+      "id": "dax-read-capacity",
+      "text": "Offloading repeated reads to DAX can reduce the DynamoDB read capacity needed and may lower costs for read-heavy workloads.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html#DAX.use-cases"
     }
   ],
   "cards": [
@@ -112,6 +127,31 @@
       "facts": [
         "dax-three-azs",
         "dax-nodes"
+      ]
+    },
+    {
+      "id": "dynamodb-111",
+      "q": "An Amazon DynamoDB application has more concurrent DAX reads. How can its DAX cluster gain read throughput?",
+      "a": "Add read replicas. A larger node type is another option, but requires creating a new cluster.",
+      "facts": [
+        "dax-read-scaling"
+      ]
+    },
+    {
+      "id": "dynamodb-114",
+      "q": "Why can DAX reduce DynamoDB read capacity costs for an application that repeatedly reads the same keys?",
+      "a": "Cached reads offload table reads, reducing the read capacity the table needs. Savings depend on the workload.",
+      "facts": [
+        "dax-read-capacity"
+      ]
+    },
+    {
+      "id": "dynamodb-115",
+      "q": "Does an Amazon DynamoDB DAX cache miss have the same microsecond latency benefit as a cache hit?",
+      "a": "No. A miss must read DynamoDB; microsecond cached reads avoid that table access. DynamoDB response times are typically single-digit milliseconds.",
+      "facts": [
+        "dax",
+        "dax-cache-propagation"
       ]
     }
   ],
@@ -178,6 +218,11 @@
       "cards": [
         "dynamodb-039"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "note": "DAX notes now distinguish client integration, parameter-based cache matching, miss processing, and read scaling.",
+      "cards": []
     }
   ]
 }
@@ -186,9 +231,9 @@ DynamoDB Accelerator (DAX) caches frequently read DynamoDB data in memory. A cac
 
 ### How it works
 
-1. Connect through the DAX client to a cluster within a VPC, a private virtual network. Security groups control cluster access.
-2. For an eventual read, check the cache. A hit returns cached data; a miss reads DynamoDB and caches the result.
-3. Store individual reads by primary key in the item cache, which has a default time to live (TTL) of five minutes. Store Query or Scan results in the separate query cache. Writes do not invalidate cached query results; those results are read again after the query-cache TTL expires.
+1. Integrate the DAX client for the application language with small code changes. Connect through the cluster endpoint so the client discovers nodes as replicas change. DAX runs within a VPC, a private virtual network, with access controlled by security groups.
+2. For an eventual read, check the cache. A hit avoids a table read and can return in microseconds. A miss reads DynamoDB, whose response times are typically single-digit milliseconds, then fills the primary cache and synchronizes replicas.
+3. Store individual reads by primary key in the item cache, which has a default time to live (TTL) of five minutes. Store Query or Scan results by their request parameter values in the separate query cache. Writes do not invalidate cached query results; those results are read again after the query-cache TTL expires.
 4. Standard writes through DAX reach DynamoDB first, then update the item cache before success. Direct table writes bypass this cache update.
 5. Forward strong reads, which require the latest successful value, and transactional `TransactGetItems` reads to DynamoDB without caching their results.
 
@@ -206,6 +251,9 @@ DynamoDB Accelerator (DAX) caches frequently read DynamoDB data in memory. A cac
 - If the question says every read requires the latest value, think strong DynamoDB reads, because DAX forwards those requests.
 
 ### Remember
+
+- Add read replicas for more read throughput; a larger node type requires a new cluster.
+- Serving repeated reads from DAX can reduce table read capacity needs and costs.
 
 - A production cluster needs at least three nodes in different Availability Zones for fault tolerance.
 - A cluster has one primary and up to 10 read replicas; a replica is promoted if the primary fails.

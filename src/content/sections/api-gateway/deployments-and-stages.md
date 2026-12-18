@@ -2,6 +2,10 @@
 title: Deployments and stages
 level: associate
 order: 10
+revised:
+  - date: 2026-12-17
+    note: Cached REST API responses containing sensitive data can be encrypted through method cache settings.
+    cards: []
 facts:
   - id: snapshot
     text: A REST API Deployment is an immutable representation of an API.
@@ -86,6 +90,9 @@ facts:
   - id: stage-variable-template
     text: "A REST API mapping template can pass a stage variable to a Lambda integration."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html
+  - id: cache-encryption
+    text: "API Gateway REST API method cache settings can enable encryption for cached responses containing sensitive data."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html#override-api-gateway-stage-cache-for-method-cache
 diagrams:
   - id: api-deployment-stage
     title: Publishing a REST API configuration
@@ -212,6 +219,10 @@ cards:
     q: "How can a custom hostname and path route requests to an API Gateway REST API stage?"
     a: "Create a custom domain and an API mapping from the path to the stage."
     facts: [custom-domain-mapping]
+  - id: api-gateway-080
+    q: "An Amazon API Gateway REST API caches responses containing sensitive application data. Which cache setting should the developer enable?"
+    a: "Enable cache data encryption in the method cache settings."
+    facts: [cache-encryption]
 ---
 A REST API deployment is a fixed snapshot of the API configuration. A stage is the named reference clients use to reach a deployment, allowing a release to be attached to a new or existing stage.
 
@@ -222,7 +233,7 @@ A REST API deployment is a fixed snapshot of the API configuration. A stage is t
 3. After resource or integration changes, deploy the updated API to the stage. Updates to stage settings or usage plans do not require redeployment.
 4. Use stage variables, per-stage key-value settings, to select a backend URL or Lambda version or alias. A Lambda alias is an updatable pointer to a function version.
 5. Configure Lambda invoke permissions manually for stage-variable targets. The selected function must belong to the API's account.
-6. Provision a stage cache and enable method caching to serve cached responses and reduce calls to the endpoint.
+6. Provision a stage cache and enable method caching to serve cached responses and reduce calls to the endpoint. Enable cache data encryption in method cache settings when responses contain sensitive data.
 7. Roll back an API snapshot by changing the stage's active deployment to an earlier deployment. Configure an API Gateway account IAM role for CloudWatch Logs when enabling stage logging.
 8. Select request parameters as cache keys when responses differ by those parameters.
 9. Choose the cache time to live (TTL). A client can refresh one entry with `Cache-Control: max-age=0`; when authorization is required, it needs `execute-api:InvalidateCache`. Resizing the cache replaces it and deletes its cached data.
@@ -247,6 +258,7 @@ A REST API deployment is a fixed snapshot of the API configuration. A stage is t
 - Resource changes need deployment; stage configuration changes do not.
 - Keep credentials out of stage variables.
 - Cache TTL: 300 seconds by default, 3600 seconds maximum, 0 turns caching off.
+- Encrypt cached responses that contain sensitive data.
 - Default method caching covers GET only; other methods need an override. Cross-account invalidation is unsupported.
 
 > **Trap:** A stage variable containing a Lambda target does not create its invoke permission. Configure that permission on the selected target.

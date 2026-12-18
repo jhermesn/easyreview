@@ -40,8 +40,8 @@ facts:
     text: Node-based Memcached partitions data across nodes rather than replicating data between them.
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/disaster-recovery-resiliency.html
   - id: cache-aside
-    text: Lazy loading checks the cache first; on a miss, the application reads the database and writes the result to the cache.
-    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+    text: Application code implements lazy loading by checking the cache first and, when a value is absent or expired, reading the database and populating the cache.
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html#Strategies.LazyLoading
   - id: stale
     text: Lazy-loaded cache values can become stale after database changes; write-through updates or time to live can address stale data.
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
@@ -76,7 +76,7 @@ facts:
     text: ElastiCache Auto Scaling is not supported for Global Datastore clusters.
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoScaling.html
   - id: snapshots
-    text: Valkey, Redis OSS, and Serverless Memcached support snapshot backup and restore; node-based Memcached does not.
+    text: Valkey, Redis OSS, and Serverless Memcached support backups containing cache data and metadata, stored as snapshots in Amazon S3; node-based Memcached does not support backups.
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups.html
   - id: restore
     text: Restoring an ElastiCache backup creates and populates a new cache.
@@ -301,7 +301,18 @@ cards:
     q: "Can a supported ElastiCache Redis OSS cluster serve requests while scaling down its node type?"
     a: "Yes. Online vertical scaling supports scaling down with minimal downtime."
     facts: [redis-online-down]
+  - id: elasticache-049
+    q: "What must application code do when an Amazon ElastiCache lazy-loaded key is missing or expired, and how can it limit stale values?"
+    a: "Read the database and populate the cache. Use write-through updates or a time to live to address stale values."
+    facts: [cache-aside, stale]
+  - id: elasticache-050
+    q: "Which Amazon ElastiCache deployment types support snapshot backups, and what do those snapshots preserve?"
+    a: "Valkey, Redis OSS, and Serverless Memcached support snapshots of cache data and metadata in Amazon S3. Node-based Memcached does not."
+    facts: [snapshots]
 revised:
+  - date: 2026-12-17
+    note: "Clarified application-owned cache miss handling and what snapshot backups preserve, separately from write durability."
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [elasticache-029]
@@ -317,7 +328,7 @@ ElastiCache keeps data in memory to serve application reads without repeatedly q
 2. Implement lazy loading, also called cache-aside. Read the cache first. On a cache miss, meaning the value is absent or expired, query the database and populate the cache. Address stale values with write-through updates or a time to live (TTL), an expiration duration.
 3. For Valkey or Redis OSS, split data across shards, partitions with a primary node for writes and optional replicas for reads. Enable Multi-AZ to place a replica in another Availability Zone, a separate failure location within a Region.
 4. On primary failure, ElastiCache promotes the replica with the least lag, meaning the smallest delay behind the primary, and updates the primary endpoint's DNS address. Non-durable replication is asynchronous, so recent writes may be lost.
-5. Configure authentication, backups, and operational logs for the selected deployment. AUTH requires encryption in transit; role-based access control (RBAC) uses users and user groups to restrict commands and keys.
+5. Configure authentication, backups, and operational logs for the selected deployment. Backups save snapshots of cache data and metadata to Amazon S3; they are separate from synchronous durability, which persists writes before acknowledgment. AUTH requires encryption in transit; role-based access control (RBAC) uses users and user groups to restrict commands and keys.
 
 | Scaling need | Mechanism |
 |---|---|
@@ -353,7 +364,7 @@ ElastiCache keeps data in memory to serve application reads without repeatedly q
 - ElastiCache IAM tokens last 15 minutes; an authenticated connection disconnects after 12 hours unless renewed.
 - With cluster mode disabled, use the primary endpoint for writes and reader endpoint for replica connections. With cluster mode enabled, use the configuration endpoint and a cluster-aware client.
 - Cluster mode enabled defaults to Multi-AZ and requires automatic failover.
-- Valkey, Redis OSS, and Serverless Memcached support snapshots. Node-based Memcached does not. A restore creates a new cache.
+- Valkey, Redis OSS, and Serverless Memcached support snapshots of data and metadata in Amazon S3. Node-based Memcached does not. A restore creates a new cache.
 - June 2026: AWS introduced optional durability for Valkey 9.0 and later. It requires node-based cluster mode enabled, Multi-AZ, and a replica per shard.
 - Synchronous durability logs writes across at least two Zones before acknowledging them. Asynchronous durability can lose up to 10 seconds of uncommitted writes.
 - Durability is unavailable for Serverless and Global Datastore clusters.

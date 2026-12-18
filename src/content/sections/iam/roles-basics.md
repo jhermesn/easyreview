@@ -7,7 +7,7 @@ facts:
     text: "AWS Security Token Service (AWS STS) issues temporary security credentials."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html
   - id: role-basic
-    text: "An IAM role is an identity with permissions that anyone or anything allowed can assume, such as a service or application, and it provides temporary credentials instead of long-term keys."
+    text: "An IAM role is an identity with permissions that an authorized caller can assume for temporary credentials. It is not tied to one person; service principals such as Amazon EC2 and AWS Lambda can assume roles for application code without long-term keys."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#id_roles
   - id: prefer-federation
     text: "AWS recommends identity federation with temporary credentials for people, and IAM users with long-term keys only for use cases federation does not support."
@@ -31,7 +31,14 @@ cards:
     q: "Employees already sign in to a corporate identity provider. How should they get access to AWS?"
     a: "Through identity federation, which gives them temporary credentials by assuming roles, instead of creating IAM users."
     facts: [prefer-federation, role-basic]
+  - id: iam-201
+    q: "Which IAM credential approach fits AWS Lambda workloads whose number of running executions changes with demand?"
+    a: "IAM roles with temporary credentials. AWS compute services can assume roles without assigning long-term keys to each workload."
+    facts: [role-basic]
 revised:
+  - date: 2026-12-17
+    note: "AWS compute service principals, including Lambda, can assume roles for application code."
+    cards: []
   - date: 2026-11-23
     note: The EC2 role card now tests credential refresh.
     cards: []
@@ -41,7 +48,7 @@ An IAM role gives temporary permissions to whoever is allowed to assume it, such
 ### How it works
 
 1. Create a role with permission policies.
-2. Say who may assume it, such as EC2 or a federated user.
+2. Say who may assume it, such as Amazon EC2, AWS Lambda, or a federated user.
 3. The identity assumes the role and gets temporary credentials.
 
 ### Exam cues

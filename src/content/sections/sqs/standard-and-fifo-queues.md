@@ -63,6 +63,12 @@ facts:
   - id: delay-values
     text: A queue delay hides newly sent messages before their first receive, defaults to zero, and can be up to fifteen minutes.
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html#sqs-delay-queues
+  - id: https-transport
+    text: "Use HTTPS with TLS for Amazon SQS API traffic; a queue policy can enforce encrypted transport with the aws:SecureTransport condition."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-security-best-practices.html#enforce-encryption-data-in-transit
+  - id: private-queue-access
+    text: "Amazon SQS supports access through VPC endpoints; queue policies can restrict access to specific VPCs or VPC endpoints."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-security-best-practices.html#consider-using-vpc-endpoints-access-sqs
 diagrams:
   - id: sqs-fifo-independent-groups
     title: FIFO ordering is local to a message group
@@ -182,6 +188,14 @@ cards:
     facts:
       - message-timer
       - delay-values
+  - id: sqs-038
+    q: "An application uses SSE-KMS on an Amazon SQS queue. How should it also protect messages while making API requests?"
+    a: "Use HTTPS with TLS. Enforce encrypted transport in the queue policy with `aws:SecureTransport`; SSE-KMS protects stored messages."
+    facts: [https-transport, sse-options]
+  - id: sqs-039
+    q: "An application must reach Amazon SQS privately and limit queue access to its VPC endpoint. What should it configure?"
+    a: "A VPC endpoint for SQS and a queue policy restricting access to that endpoint."
+    facts: [private-queue-access]
 revised:
   - date: 2026-12-14
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -196,6 +210,8 @@ SQS queues buffer work between producers, which send messages, and consumers, wh
 3. FIFO suppresses repeated sends with the same deduplication ID within five minutes. This does not make the consumer's business operation idempotent, meaning safe to repeat without extra effects. A received message can become available again if it is not deleted before visibility timeout.
 4. A FIFO receive can return several messages from one group. Later receives cannot take more from that group until the received messages are deleted or visible again. Different groups can progress independently.
 5. For higher FIFO throughput, set `DeduplicationScope=messageGroup` and `FifoThroughputLimit=perMessageGroupId`. Use distinct groups for independent work so SQS can distribute it across partitions, the storage allocations that hold queue messages. Regional quotas still apply.
+
+Protect stored messages with SSE-SQS or SSE-KMS and API traffic with HTTPS (TLS). The `aws:SecureTransport` queue policy condition can enforce encrypted transport. For private access, use a VPC endpoint and restrict the queue policy to the required VPC or endpoint.
 
 | Property | Standard | FIFO |
 |---|---|---|
@@ -215,6 +231,7 @@ SQS queues buffer work between producers, which send messages, and consumers, wh
 
 ### Remember
 
+- Encryption at rest and HTTPS transport protect different parts of the message path. VPC endpoints provide private queue access.
 - FIFO queue name: `.fifo` suffix. Every FIFO send needs `MessageGroupId`.
 - Send deduplication interval: 5 minutes.
 - Non-high-throughput FIFO: 300 transactions per second per action per partition, up to 3,000 messages per second with batching.

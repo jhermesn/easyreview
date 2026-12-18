@@ -4,9 +4,8 @@ level: associate
 order: 10
 facts:
   - id: registry-definition
-    text: An ECR private registry contains private image repositories; each AWS account has a default
-      private registry.
-    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/Registries.html
+    text: "An AWS account has a default private ECR registry whose endpoint identifies the account and Region: https://<account-id>.dkr.ecr.<region>.amazonaws.com. The registry contains private image repositories."
+    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/Registries.html#registry_concepts
   - id: repository-definition
     text: An ECR repository stores Docker images, OCI images and compatible artifacts.
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html
@@ -34,7 +33,7 @@ facts:
     text: "With Amazon ECR basic scanning, only repositories matched by scan-on-push filters scan newly pushed images automatically; unmatched repositories require a manual scan."
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-filters.html
   - id: repository-encryption-default
-    text: "Amazon ECR encrypts stored images with Amazon S3-managed keys unless the repository is configured to use AWS KMS."
+    text: "Amazon ECR uses AES-256 encryption with Amazon S3-managed keys for stored images by default; AWS KMS encryption is an alternative chosen at repository creation."
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html
   - id: repository-kms-grants
     text: "For a repository encrypted with AWS KMS, Amazon ECR creates grants on the KMS key to authorize encryption and decryption."
@@ -48,6 +47,9 @@ facts:
   - id: docker-pull-private
     text: "After authenticating to a private Amazon ECR registry, Docker can pull an image using its repository URI and tag or digest."
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-pull-ecr-image.html
+  - id: push-repository-scope
+    text: "For private Amazon ECR image pushes, an IAM policy can restrict push permissions to the full ARN of the intended repository; registry authentication also requires an authorization token."
+    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-push-iam.html
 cards:
   - id: ecr-002
     q: A team must prevent release tags in an ECR repository from being overwritten. Which setting
@@ -83,17 +85,32 @@ cards:
     q: "How does Docker retrieve an image from a private Amazon ECR repository after registry authentication?"
     a: "Run docker pull with the image URI and its tag or digest."
     facts: [docker-pull-private]
+  - id: ecr-033
+    q: "How should an image build job limit its Amazon ECR push permissions to its deployment repository?"
+    a: "Scope the IAM push permissions to that repository ARN and authenticate to its registry with an authorization token."
+    facts: [push-repository-scope]
+  - id: ecr-034
+    q: "Which parts of a private Amazon ECR registry endpoint identify where a deployment should push its image?"
+    a: "The account ID and AWS Region, in https://<account-id>.dkr.ecr.<region>.amazonaws.com."
+    facts: [registry-definition]
+  - id: ecr-035
+    q: "Which encryption algorithm protects images in an Amazon ECR repository that uses the default encryption setting?"
+    a: "AES-256 with Amazon S3-managed keys. Choose AWS KMS encryption when creating the repository if required."
+    facts: [repository-encryption-default]
 revised:
+  - date: 2026-12-17
+    note: "Added the regional registry endpoint format, repository-scoped push access, and the default image encryption algorithm."
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [ecr-029]
 ---
-Amazon ECR stores container images in repositories. A registry is the collection of repositories for an account. An image tag is a name used to select an image; an image digest is the SHA-256 content identifier of its manifest, the image description used to retrieve it.
+Amazon ECR stores container images in repositories. A private registry groups an account's repositories behind an endpoint containing its account ID and Region: `https://<account-id>.dkr.ecr.<region>.amazonaws.com`. An image tag is a name used to select an image; an image digest is the SHA-256 content identifier of its manifest, the image description used to retrieve it.
 
 ### How it works
 
-1. Use a private repository for controlled image access. Authenticate the Docker client before private pushes or pulls. Images are encrypted with Amazon S3-managed keys by default. Choose AWS KMS at repository creation when required; ECR creates grants to use the selected KMS key.
-2. Push an image with a tag and choose the repository's tag mutability setting. Mutability determines whether a later push can reuse that tag for different content.
+1. Use a private repository for controlled image access. Authenticate the Docker client before private pushes or pulls. Images use AES-256 encryption with Amazon S3-managed keys by default. Choose AWS KMS at repository creation when required; ECR creates grants to use the selected KMS key.
+2. Limit IAM push permissions to the repository ARN. Obtain an authorization token for registry authentication. Push an image with a tag and choose the repository's tag mutability setting. Mutability determines whether a later push can reuse that tag for different content.
 3. Pull by tag for a named reference or by digest for a specific manifest.
 
 | Setting | Tags that can be overwritten |
@@ -111,7 +128,8 @@ Amazon ECR stores container images in repositories. A registry is the collection
 ### Remember
 
 - Repository encryption is fixed at creation. A different encryption configuration requires a new repository.
-- Images are encrypted at rest by default; AWS KMS is an alternative.
+- Default image encryption uses AES-256 with Amazon S3-managed keys; AWS KMS is an alternative.
+- The private registry endpoint identifies both the AWS account and Region.
 - With basic scanning, configure scan-on-push filters for automatic scans. Unmatched repositories require manual scans.
 - CreateRepository defaults to `MUTABLE`.
 - Reusing an immutable tag returns `ImageTagAlreadyExistsException`.

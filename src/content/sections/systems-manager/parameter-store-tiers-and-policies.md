@@ -50,7 +50,7 @@ facts:
     text: Parameter values begin at version one.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-versions.html#sysman-paramstore-versions
   - id: parameter-version-increment
-    text: Each parameter value edit increments the version.
+    text: Parameter Store keeps earlier parameter values as numbered versions; writing a value again, including a value retrieved from an older version, creates a new version.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-versions.html#sysman-paramstore-versions
   - id: parameter-version-latest
     text: Requests without a parameter version use the latest version.
@@ -82,6 +82,9 @@ facts:
   - id: parameter-recursive
     text: GetParametersByPath supports recursive retrieval of parameters below a path.
     source: https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_GetParametersByPath.html#systemsmanager-GetParametersByPath-request-Recursive
+  - id: parameter-iam-scope
+    text: "Parameter Store IAM policies can limit retrieval actions to selected parameter ARNs or name prefixes; GetParametersByPath authorizes the requested path and can return its descendants even when another action denies a child parameter."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-access.html#sysman-paramstore-access
 cards:
   - id: systems-manager-152
     q: What permissions does a cross-account Systems Manager SecureString share require?
@@ -149,7 +152,18 @@ cards:
     q: "When comparing AWS Secrets Manager and KMS costs for a Systems Manager Parameter Store design, which charges should a team consider?"
     a: "Secrets Manager charges for secrets and retrieval API calls. Customer managed KMS keys have key and API usage charges."
     facts: [secrets-manager-pricing, kms-pricing]
+  - id: systems-manager-153
+    q: "How can an application restore an earlier AWS Systems Manager Parameter Store setting while continuing to request the latest version?"
+    a: "Retrieve the earlier numbered version and write its value back as a new version. Unversioned reads then use that latest version."
+    facts: [parameter-version-increment, parameter-version-latest]
+  - id: systems-manager-154
+    q: "How can an application role limit AWS Systems Manager Parameter Store reads to its own configuration names?"
+    a: "Allow the required retrieval actions on the intended parameter ARNs or prefixes. Avoid granting a broader ancestor path through GetParametersByPath."
+    facts: [parameter-iam-scope]
 revised:
+  - date: 2026-12-17
+    note: "Added restoration of earlier configuration values as new versions and parameter-scoped IAM retrieval controls."
+    cards: []
   - date: 2026-11-23
     note: The hierarchy card now tests the maximum number of levels in a parameter name.
     cards: []
@@ -160,8 +174,8 @@ Parameter Store keeps application configuration as named values. The tier determ
 
 1. Choose `String` for text, `StringList` for a comma-separated list, or `SecureString` for an encrypted value.
 2. Choose the standard or advanced tier. Upgrade a standard parameter if its size, policy or sharing needs require advanced.
-3. Update the value to create a numbered version. Request a specific version when a deployment must retain a reviewed value.
-4. Attach parameter policies to an advanced parameter when needed.
+3. Update the value to create a numbered version. Request a specific version when a deployment must retain a reviewed value. To restore an earlier setting for unversioned readers, retrieve that version and write its value back as a new version.
+4. Attach parameter policies to an advanced parameter when needed. Limit IAM retrieval permissions to the application's parameter ARNs or prefixes. Keep `GetParametersByPath` permissions narrow: they apply to the requested path and can expose descendant parameters despite a deny on another retrieval action.
 
 | Property | Standard | Advanced |
 |---|---|---|
@@ -184,7 +198,8 @@ Parameter Store keeps application configuration as named values. The tier determ
 
 ### Remember
 
-- Version one is initial; edits increment it.
+- Version one is initial; edits increment it. Restoring an older value creates another version.
+- Scope parameter retrieval by action and ARN; a broad path read can expose descendant values.
 - No version specified means latest; a nonexistent version causes an error.
 - Private subnets reach Systems Manager through interface VPC endpoints.
 - Hierarchies: up to 15 levels; GetParametersByPath reads everything under a level.

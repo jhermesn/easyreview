@@ -31,7 +31,7 @@ facts:
     text: BatchWriteItem puts or deletes multiple DynamoDB items across one or more tables.
     source: https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html
   - id: storage-growth
-    text: "DynamoDB automatically expands table storage as data grows."
+    text: "DynamoDB manages table partitions automatically, adding partitions when storage or provisioned throughput needs grow."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html
   - id: regional-table
     text: "A DynamoDB table without global tables is Regional."
@@ -39,6 +39,9 @@ facts:
   - id: on-demand-capacity
     text: "DynamoDB on-demand mode automatically adjusts table read and write capacity to traffic, without customer server administration."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html#Introduction
+  - id: ssd-storage
+    text: "DynamoDB stores table data in partitions backed by solid-state drives (SSDs)."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html
 cards:
   - id: dynamodb-049
     q: "For a high-frequency application built on Amazon DynamoDB, which service properties support serverless NoSQL use with low latency as demand grows?"
@@ -74,6 +77,9 @@ cards:
     a: "On-demand mode. DynamoDB adjusts capacity automatically, with no servers for the customer to manage."
     facts: [on-demand-capacity]
 revised:
+  - date: 2026-12-17
+    note: "Storage notes now explain SSD-backed partitions and automatic partition growth."
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [dynamodb-008, dynamodb-015]
@@ -84,7 +90,7 @@ Amazon DynamoDB is a serverless NoSQL database for fast key-value and document a
 
 1. Create a table with a key.
 2. Read and write items through the API.
-3. DynamoDB scales without servers to manage.
+3. DynamoDB stores data in SSD-backed partitions and adds partitions as storage or provisioned throughput needs grow, without application partition management.
 
 ### Exam cues
 
@@ -98,6 +104,7 @@ Amazon DynamoDB is a serverless NoSQL database for fast key-value and document a
 ### Remember
 
 - Serverless NoSQL, single-digit millisecond.
+- SSD-backed partitions; partition management is automatic.
 - Global tables: multi-Region replicas, each readable and writable.
 
 > **Trap:** DynamoDB is NoSQL; joins and complex SQL point to a relational database.

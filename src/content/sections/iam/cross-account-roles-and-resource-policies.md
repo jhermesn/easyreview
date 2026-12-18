@@ -2,6 +2,10 @@
 title: Cross-account roles and resource policies
 level: associate
 order: 50
+revised:
+  - date: 2026-12-17
+    note: "Cross-account role trust can also require MFA before a temporary session is issued."
+    cards: []
 facts:
   - id: cross-both-allow
     text: Cross-account resource access requires an Allow in the caller identity policy and the resource policy.
@@ -14,7 +18,8 @@ facts:
     text: A cross-account AssumeRole caller needs sts:AssumeRole permission on the target role ARN.
     source: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html#API_AssumeRole
   - id: role-trust-allow
-    text: The target role trust policy must trust the caller or its account for cross-account AssumeRole.
+    text: The target role trust policy must trust the caller or its account for cross-account AssumeRole;
+      it can also require MFA before allowing the caller to assume the role.
     source: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html#API_AssumeRole
   - id: trust-account-delegation
     text: Naming an AWS account principal delegates authority to that account; it does not directly authorize
@@ -84,6 +89,10 @@ cards:
     facts:
       - resource-support
       - role-credentials
+  - id: iam-198
+    q: "How can an IAM role require MFA before granting a temporary cross-account AWS STS session?"
+    a: "Require MFA in the role trust policy. AssumeRole then returns temporary credentials for the role session."
+    facts: [role-trust-allow, role-credentials]
 diagrams:
   - id: iam-cross-account-role
     title: Cross-account role assumption
@@ -170,6 +179,7 @@ Cross-account access lets an identity in one AWS account use resources in anothe
 
 1. For direct resource access, give the caller an identity Allow and add a resource Allow in the owning account. AWS evaluates both sides with their applicable limits.
 2. For role access, allow `sts:AssumeRole` on the target role ARN in the caller's identity policy. In the target account, create a trust policy that trusts the caller or its account.
+   The trust policy can also require MFA before STS issues the temporary role credentials.
 3. STS checks the assumption request and returns temporary role credentials. Subsequent requests use the role session permissions, without combining the original caller permissions.
 4. Use the original credentials with a resource policy when retaining those permissions matters. If the service lacks resource-policy support, use a role with the permissions required for the work.
 

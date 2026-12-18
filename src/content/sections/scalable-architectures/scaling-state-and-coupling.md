@@ -65,7 +65,7 @@ Most SAA architecture questions test the same ideas: scale out instead of up, ke
 
 | Approach | How | Trade-off |
 |---|---|---|
-| Vertical scaling | Larger instance type | Simple, but one point of failure and a size ceiling |
+| Vertical scaling | Resize one EC2 instance by changing its type | Keeps one instance; charges follow the new type |
 | Horizontal scaling | More instances behind a load balancer | Needs a stateless design |
 | Sticky sessions | ALB keeps a client on one instance | Session lost when that instance fails |
 | Shared session store | ElastiCache, DynamoDB or RDS | Recommended; any instance serves any user |

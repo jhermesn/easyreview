@@ -71,7 +71,7 @@
     },
     {
       "id": "consistent-read-param",
-      "text": "GetItem, Query and Scan take an optional ConsistentRead parameter; setting it to true requests a strongly consistent read.",
+      "text": "GetItem, Query and Scan default to eventual consistency; ConsistentRead=true requests strong reads on tables and local secondary indexes, but not global secondary indexes.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html"
     },
     {
@@ -173,6 +173,11 @@
       "id": "delete-table",
       "text": "DeleteTable removes a table and all of its items.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteTable.html"
+    },
+    {
+      "id": "query-filter-capacity",
+      "text": "A DynamoDB Query applies its filter after reading items, so adding a filter does not lower the read capacity consumed.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html"
     }
   ],
   "cards": [
@@ -336,6 +341,23 @@
       "facts": [
         "index-capacity"
       ]
+    },
+    {
+      "id": "dynamodb-122",
+      "q": "An Amazon DynamoDB Query filters out most of the items it reads. Does that reduce its read capacity charge?",
+      "a": "No. Query filters run after the read and do not reduce consumed read capacity.",
+      "facts": [
+        "query-filter-capacity"
+      ]
+    },
+    {
+      "id": "dynamodb-123",
+      "q": "What consistency does Amazon DynamoDB Query use when ConsistentRead is omitted, and can a GSI Query request strong consistency?",
+      "a": "Eventual consistency by default. ConsistentRead=true requests strong reads on tables and LSIs, but GSIs support eventual reads only.",
+      "facts": [
+        "consistent-read-param",
+        "gsi"
+      ]
     }
   ],
   "revised": [
@@ -345,6 +367,11 @@
       "cards": [
         "dynamodb-054"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "note": "Query notes now state the default consistency and explain why filtering does not reduce read capacity.",
+      "cards": []
     }
   ]
 }
@@ -373,6 +400,9 @@ DynamoDB stores items, or records, in tables. Each item contains attributes, or 
 - If the question says only some items need an index entry, think sparse index, because DynamoDB indexes items that have the index key attributes.
 
 ### Remember
+
+- Query defaults to eventual consistency. Request strong reads with `ConsistentRead=true` on a table or LSI; GSIs support eventual reads only.
+- A Query filter discards items after reading them and does not reduce read capacity.
 
 - Item maximum: 400 KB including attribute names and values.
 - LSI item collection maximum: 10 GB per partition key including table and local index entries.

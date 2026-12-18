@@ -3,6 +3,9 @@ title: S3 log queries and permissions
 level: associate
 order: 10
 revised:
+  - date: 2026-12-17
+    note: Log query coverage includes Classic Load Balancer and Network Load Balancer datasets.
+    cards: []
   - date: 2026-12-03
     note: DuckDB preview workgroups use compute-based pricing and GetQueryResultStream, while engine version 3 retains scan or capacity pricing and GetQueryResultsStream.
     cards: [athena-002]
@@ -11,8 +14,8 @@ facts:
     text: Athena SQL queries data directly in S3 without requiring users to manage query servers.
     source: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
   - id: logs
-    text: Athena supports querying CloudTrail, Application Load Balancer, CloudFront, and VPC flow log
-      datasets.
+    text: Athena can query AWS service log datasets including CloudTrail, CloudFront, VPC flow logs,
+      and Classic, Application, and Network Load Balancer logs.
     source: https://docs.aws.amazon.com/athena/latest/ug/querying-aws-service-logs.html
   - id: catalog
     text: Athena uses the Glue Data Catalog for S3 table metadata such as column and table names.
@@ -266,12 +269,16 @@ cards:
     q: Can Amazon Redshift Serverless query an Amazon S3 data lake without a provisioned cluster?
     a: Yes. Redshift Serverless can query S3 data lake data without a provisioned cluster.
     facts: [redshift-serverless-lake]
+  - id: athena-029
+    q: "A developer needs to investigate requests recorded in Classic Load Balancer and Network Load Balancer logs stored in Amazon S3. Which Amazon Athena capability fits?"
+    a: "Query the load balancer log datasets with Athena. AWS documents queries for both Classic Load Balancer and Network Load Balancer logs."
+    facts: [logs]
 ---
 Athena runs SQL, the language used to select and aggregate table data, directly over logs stored in S3. It is serverless: you do not manage the query servers. A table supplies the schema, meaning field names and types, while the log objects stay in S3.
 
 ### How it works
 
-1. Store supported logs in S3. Athena documentation covers CloudTrail, Application Load Balancer, CloudFront, and VPC flow logs.
+1. Store supported logs in S3. Athena documentation covers CloudTrail, CloudFront, VPC flow logs, and Classic, Application, and Network Load Balancer logs.
 2. Define a table in the Glue Data Catalog, the metadata store for table definitions. Create it with SQL or use a Glue crawler, which infers the schema from data. For CloudTrail, point the external table LOCATION at the log files.
 3. Authorize Athena API calls, the source data, and catalog resources. Identity and Access Management (IAM) policies govern these permissions. If keys from KMS, AWS's encryption-key service, protect the data, authorize the keys too.
 4. When preparing a derived dataset with CREATE TABLE AS SELECT (CTAS), account for the query output data files it writes to S3 as well as the new table. For a QuickSight dataset, authorize its S3 bucket and grant the QuickSight IAM role KMS Decrypt permission for encrypted files.

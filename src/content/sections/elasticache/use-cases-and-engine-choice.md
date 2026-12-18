@@ -16,7 +16,7 @@ facts:
     text: Unlike Memcached, Valkey and Redis OSS on ElastiCache support complex data types, replication for high availability and pub/sub.
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html
   - id: cache-expensive-queries
-    text: "Caching the results of expensive queries, such as joins across many tables or heavy calculations, means the database pays for the query once and later reads come from memory."
+    text: "Keeping expensive database query results in Amazon ElastiCache lets later requests retrieve a key from memory with lower latency than repeating the query, including joins or calculations."
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html#elasticache-use-cases-data-store
   - id: geospatial
     text: "Valkey and Redis OSS on ElastiCache support geospatial indexes; Memcached does not."
@@ -36,6 +36,10 @@ facts:
   - id: create-node-type
     text: "CreateCacheCluster accepts CacheNodeType when creating an ElastiCache Memcached cluster."
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_CreateCacheCluster.html
+revised:
+  - date: 2026-12-17
+    note: "Explained why reading cached query results reduces latency compared with repeating database queries."
+    cards: []
 cards:
   - id: elasticache-018
     q: A mobile game needs a real-time global leaderboard that updates with every score change for millions of players. Which service and data structure fit?
@@ -82,12 +86,16 @@ cards:
     q: "An ElastiCache Memcached cluster has excessive evictions. Which capacity changes should the operator consider?"
     a: "Choose a larger node type or add more nodes to increase cache capacity."
     facts: [memcached-evictions]
+  - id: elasticache-048
+    q: "Why can an application lower database read latency by keeping reusable query results in Amazon ElastiCache?"
+    a: "Later requests read the stored result from memory instead of repeating the database query."
+    facts: [cache-expensive-queries]
 ---
 ElastiCache is more than a database cache. Valkey and Redis OSS add data structures, replication and pub/sub; Memcached stays a simple, multi-threaded object cache.
 
 ### How it works
 
-1. Pick the engine from the features you need.
+1. Pick the engine from the features you need. Cache reusable database query results to serve later reads from memory with lower latency than repeating the query.
 2. Valkey or Redis OSS: rich types (sorted sets, hashes), replicas, Multi-AZ, pub/sub.
 3. Memcached: plain key-value objects, many threads per node, scale by adding nodes.
 
@@ -102,9 +110,7 @@ ElastiCache is more than a database cache. Valkey and Redis OSS add data structu
 
 
 - If the question says create a Memcached cluster with a specific node type, think CreateCacheCluster with CacheNodeType, because the request sets the node type.
-
 - If the question says Memcached evictions exceed the chosen threshold, think larger nodes or more nodes, because both increase cache capacity.
-
 - If the question says a Memcached node fails, think automatic replacement, because ElastiCache detects and replaces failed nodes.
 - If the question says an ElastiCache Memcached node is replaced, think an empty replacement, because cached data is not restored to it.
 - If the question says leaderboard or ranking in real time, think ElastiCache with sorted sets.
@@ -113,6 +119,7 @@ ElastiCache is more than a database cache. Valkey and Redis OSS add data structu
 
 ### Remember
 
+- Reusing cached query results avoids database work and lowers read latency.
 - Sorted sets for leaderboards; pub/sub on Valkey and Redis OSS.
 - Memcached: no replication, no pub/sub, simple types.
 

@@ -61,7 +61,7 @@ facts:
     text: "SNS server-side encryption encrypts message bodies with symmetric KMS keys only; topic metadata and message metadata such as subject, ID and attributes are not encrypted."
     source: https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#what-does-sse-encrypt
   - id: delivery-status
-    text: "SNS can log the delivery status of messages to endpoints such as Amazon SQS, AWS Lambda, Data Firehose and HTTP/S."
+    text: "SNS delivery status logging sends delivery outcomes, endpoint responses and message dwell time to CloudWatch Logs for supported endpoints, including SQS, Lambda, Firehose and HTTPS."
     source: https://docs.aws.amazon.com/sns/latest/dg/sns-topic-attributes.html
   - id: "sms-replies-sns"
     text: "AWS End User Messaging SMS can send incoming two-way SMS message bodies to an Amazon SNS topic for processing."
@@ -154,7 +154,7 @@ cards:
     facts: [sse-scope]
   - id: sns-033
     q: "A team must confirm whether Amazon SNS messages reached an SQS queue and a Lambda function. Which SNS feature helps?"
-    a: "Delivery status logging for those endpoints."
+    a: "Delivery status logging to CloudWatch Logs. It records delivery outcomes, endpoint responses and message dwell time for supported endpoints."
     facts: [delivery-status]
   - id: sns-035
     q: "An application needs to send each event to several independent SQS queues. How can Amazon SNS support this design?"
@@ -229,6 +229,9 @@ diagrams:
       - SNS pushes the message to the first subscribed queue.
       - SNS also pushes the message to the other subscribed queue; each application polls its own queue.
 revised:
+  - date: 2026-12-17
+    note: SNS delivery status logs go to CloudWatch Logs and show delivery outcomes, endpoint responses and message dwell time.
+    cards: [sns-033]
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [sns-035]
@@ -252,7 +255,7 @@ Amazon SNS is a publish/subscribe service: a publisher sends a message to a topi
 2. Confirm email and HTTP(S) subscriptions before expecting notifications. HTTP(S) endpoints must accept SNS POST requests, including subscription confirmation.
 3. Authorize cross-account publishers with the topic access policy. A publisher in a private VPC can reach SNS through an interface VPC endpoint without an internet gateway, NAT instance, or VPN. Publish to the topic. SNS pushes to subscribers; SQS consumers poll, meaning they ask the queue for waiting messages. Separate queues let independent applications retain and process their own copies.
 4. For ordered processing, combine an SNS FIFO topic with an SQS FIFO queue. FIFO means first in, first out. Set `MessageGroupId` to identify events whose order must be preserved. Ordering applies within a group.
-5. For deployment notifications, configure a CodeDeploy deployment-group event trigger to send events, including failures, to an SNS topic.
+5. For deployment notifications, configure a CodeDeploy deployment-group event trigger to send events, including failures, to an SNS topic. Enable delivery status logging for supported endpoints to record outcomes, endpoint responses and message dwell time in CloudWatch Logs.
 
 ### Exam cues
 
@@ -271,6 +274,6 @@ Amazon SNS is a publish/subscribe service: a publisher sends a message to a topi
 - FIFO topics do not directly support email, HTTP(S), SMS, or mobile push.
 - FIFO topics store messages across multiple Availability Zones.
 - SSE encrypts message bodies only, with symmetric KMS keys.
-- Delivery status logging covers endpoints such as SQS, Lambda, Firehose and HTTP/S.
+- Delivery status logs go to CloudWatch Logs for supported endpoints such as SQS, Lambda, Firehose and HTTPS.
 
 > **Trap:** An SNS FIFO topic alone cannot preserve ordered processing through an SQS Standard queue. Choose a FIFO queue when consumer ordering matters.

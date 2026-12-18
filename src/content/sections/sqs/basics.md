@@ -16,8 +16,8 @@ facts:
     text: An SQS queue can store an unlimited backlog of messages.
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-queues.html
   - id: decouple
-    text: "Amazon SQS is a hosted message queue that lets you decouple and integrate distributed software components."
-    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html#welcome
+    text: "Amazon SQS is a hosted queue for decoupling software components; it stores messages across multiple servers and provides redundant infrastructure for availability."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html#sqs-benefits
 cards:
   - id: sqs-037
     q: How many messages can an SQS queue hold in its backlog?
@@ -27,13 +27,21 @@ cards:
     q: "A web tier must hand jobs to a worker tier that sometimes falls behind, without losing jobs. Which service fits?"
     a: "Amazon SQS, a queue between the two tiers."
     facts: [decouple]
+  - id: sqs-040
+    q: "An application buffers jobs in Amazon SQS and must tolerate a queue storage server failing. Who provides the redundant storage?"
+    a: "No. SQS stores messages across multiple servers and provides redundant queue infrastructure."
+    facts: [decouple]
+revised:
+  - date: 2026-12-17
+    note: "SQS provides redundant queue infrastructure and stores messages across multiple servers."
+    cards: []
 ---
 Amazon SQS is a message queue: producers add messages and consumers process them at their own pace.
 
 ### How it works
 
 1. A producer sends a message to the queue.
-2. The queue stores it durably.
+2. SQS stores the message across multiple servers and provides redundant infrastructure for queue availability.
 3. A consumer polls, processes and deletes it.
 
 ### Exam cues
@@ -45,6 +53,6 @@ Amazon SQS is a message queue: producers add messages and consumers process them
 ### Remember
 
 - The stored message backlog is unlimited.
-- Durable hosted queue.
+- Hosted queue with messages stored across multiple servers.
 
 > **Trap:** SQS consumers pull messages; SNS pushes them to subscribers.

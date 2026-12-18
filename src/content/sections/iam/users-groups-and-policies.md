@@ -30,6 +30,12 @@ facts:
   - id: alias-signin-pattern
     text: "An IAM account alias can appear in a sign-in URL in the form https://<alias>.signin.aws.amazon.com/console/."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/console-account-alias.html
+  - id: administrator-managed-policy
+    text: "AdministratorAccess is an AWS managed policy that grants every action on every AWS service and resource."
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AdministratorAccess.html
+  - id: admin-root-distinction
+    text: "An IAM administrator still needs root user access for tasks reserved for the AWS account root user."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-tasks.html#root-user-tasks
 cards:
   - id: iam-140
     q: "Why should a team review wildcard resource ARNs in an IAM policy?"
@@ -64,6 +70,10 @@ cards:
     q: "What is the IAM user sign-in URL pattern for an AWS account alias?"
     a: "https://<alias>.signin.aws.amazon.com/console/."
     facts: [alias-signin-pattern]
+  - id: iam-190
+    q: "Which AWS managed IAM policy allows every action on every AWS resource?"
+    a: "AdministratorAccess. It grants broad administrative access, so use narrower permissions when a task needs less."
+    facts: [administrator-managed-policy, least-privilege]
 revised:
   - date: 2026-11-23
     note: Two cards now cover the account alias and server certificate storage.
@@ -77,6 +87,8 @@ IAM controls access to AWS resources. User groups collect IAM users and pass gro
 2. Collect users in a group when they need the same group permissions.
 3. Attach a policy to the group to give its permissions to every user in it.
 4. Start from AWS managed policies, then narrow them into customer managed policies that give only what each job needs.
+
+`AdministratorAccess` allows every action on every resource, but root-only tasks still require root user access. `IAMUserChangePassword` is a narrower AWS managed policy for users to change their own passwords.
 
 ### Exam cues
 

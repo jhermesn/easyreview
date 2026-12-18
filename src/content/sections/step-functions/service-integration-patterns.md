@@ -40,7 +40,7 @@ facts:
     source: https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html#state-choice
   - id: wait-state
     text: Wait delays execution for a duration or until a timestamp without invoking a worker for the
-      delay.
+      delay; maximum waits are one year for Standard and five minutes for Express.
     source: https://docs.aws.amazon.com/step-functions/latest/dg/state-wait.html#state-wait
   - id: parallel-state
     text: Parallel runs separate branches concurrently and waits for all branches to terminate before
@@ -68,6 +68,12 @@ facts:
   - id: batch-scheduler
     text: "The AWS Batch scheduler decides when and where queued batch jobs run."
     source: https://docs.aws.amazon.com/batch/latest/userguide/job_scheduling.html
+  - id: sns-publish-task
+    text: "An AWS Step Functions request-response Task can call Amazon SNS Publish directly and proceeds after the Publish API responds."
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-default
+  - id: service-pattern-matrix
+    text: "Step Functions optimized integrations support request-response for Batch, DynamoDB, ECS, SNS, SQS, Glue and SageMaker AI; Standard also supports job waiting for Batch, ECS, Glue and SageMaker AI, and task-token callbacks for ECS, SNS and SQS."
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-to-services-integration-patterns
 cards:
   - id: step-functions-037
     q: "What role does AWS Batch play in a Step Functions workflow that submits batch work?"
@@ -115,6 +121,19 @@ cards:
     facts:
       - event-target
       - exposed-key-event
+  - id: step-functions-041
+    q: "An AWS Step Functions branch only needs to publish an Amazon SNS notification. Is a Lambda function required for that API call?"
+    a: "No. Use a Task that calls SNS `Publish` directly. With request-response, the next state runs after the API response."
+    facts: [sns-publish-task]
+  - id: step-functions-042
+    q: "An AWS Step Functions workflow must pause for several hours before its next task. Which workflow type and state fit?"
+    a: "A Standard workflow with a Wait state. Standard supports waits up to one year; Express waits are limited to five minutes."
+    facts: [wait-state]
+  - id: step-functions-043
+    q: "Can an AWS Step Functions Standard workflow use the optimized `.sync` pattern for both an ECS task and a DynamoDB item operation?"
+    a: "No. ECS supports `.sync` job waiting. The optimized DynamoDB integration supports request-response, without job waiting or task-token callbacks."
+    trap: true
+    facts: [service-pattern-matrix]
 diagrams:
   - id: sfn-job-before-next-step
     title: Wait for the job before continuing
@@ -157,6 +176,10 @@ diagrams:
     steps:
       - Step Functions starts an ECS task using the .sync pattern.
       - Step Functions waits for the job to finish before invoking the next task.
+revised:
+  - date: 2026-12-17
+    note: "Wait states support delays up to one year on Standard and five minutes on Express."
+    cards: []
 ---
 
 Step Functions service integrations call work from a state machine, the definition of a workflow. Amazon States Language (ASL) is the JSON-based language that describes its steps and transitions. The integration pattern determines what completion means: an API response, a finished job, or an external callback.
@@ -164,14 +187,26 @@ Step Functions service integrations call work from a state machine, the definiti
 ### How it works
 
 1. Define the work in a `Task` state. Grant its state machine an IAM execution role, the permission-bearing identity Step Functions uses to access AWS resources.
-2. Choose the integration pattern below. Only use a job or callback pattern where that integration supports it.
-3. Route results with `Choice`, delay with `Wait`, or coordinate concurrent work with `Parallel` and `Map`.
+2. Choose the integration pattern below. Only use a job or callback pattern where that integration supports it. A notification task can call SNS `Publish` directly and advance after the API response.
+3. Route results with `Choice`, delay with `Wait`, or coordinate concurrent work with `Parallel` and `Map`. Use Standard for delays lasting hours: a Wait can last up to one year on Standard, compared with five minutes on Express.
 
 | Pattern | Continue when | Workflow support |
 |---|---|---|
 | Request-response | The API responds | Standard and Express |
 | `.sync` | The supported job finishes | Standard |
 | `.waitForTaskToken` | An external process reports using its token | Standard |
+
+Optimized integrations support different patterns by service:
+
+| Service | Request-response | Job waiting on Standard | Callback on Standard |
+|---|---|---|---|
+| Batch | Yes | Yes | No |
+| DynamoDB | Yes | No | No |
+| ECS | Yes | Yes | Yes |
+| SNS | Yes | No | Yes |
+| SQS | Yes | No | Yes |
+| Glue | Yes | Yes | No |
+| SageMaker AI | Yes | Yes | No |
 
 | Flow state | Purpose |
 |---|---|
@@ -190,6 +225,7 @@ Step Functions service integrations call work from a state machine, the definiti
 
 ### Remember
 
+- Wait maximums: one year on Standard, five minutes on Express.
 - Inline Map is the default: up to 40 concurrent iterations. Distributed Map: up to 10,000 parallel child executions.
 - Same-account `.sync` monitoring uses polling and EventBridge; cross-account monitoring uses polling only.
 - `.sync` cancellation is best effort, so an aborted workflow can leave a job running.

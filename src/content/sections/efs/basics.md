@@ -23,7 +23,7 @@ facts:
     text: EFS supports POSIX file permissions, using numeric users and groups to control file access.
     source: https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-nfs-permissions.html#accessing-fs-nfs-permissions
   - id: regional-placement
-    text: Regional EFS stores data redundantly across multiple AZs in one Region and remains available
+    text: AWS recommends Regional EFS, which stores data redundantly across multiple AZs in one Region and remains available
       when an AZ is unavailable.
     source: https://docs.aws.amazon.com/efs/latest/ug/features.html#availability-durability
   - id: regional-targets
@@ -61,6 +61,9 @@ facts:
   - id: standard-latency
     text: "EFS Standard is intended for active data and has sub-millisecond first-byte read latency."
     source: https://docs.aws.amazon.com/efs/latest/ug/features.html#sc-compare
+  - id: compute-clients
+    text: "Amazon EFS can provide shared files to Amazon EC2, Amazon ECS, Amazon EKS, AWS Lambda, and AWS Fargate workloads."
+    source: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html#whatisefs
 cards:
   - id: efs-025
     q: "Many Linux EC2 instances must read and write the same files at the same time. Which AWS storage service fits?"
@@ -103,7 +106,18 @@ cards:
     q: "Which EFS storage class offers lower first-byte read latency for active data?"
     a: "EFS Standard. Its first-byte read latency is below one millisecond; Infrequent Access is measured in tens of milliseconds."
     facts: [standard-latency, ia-latency]
+  - id: efs-036
+    q: "Which AWS compute services can use Amazon EFS for shared file storage?"
+    a: "Amazon EC2, Amazon ECS, Amazon EKS, AWS Lambda, and AWS Fargate."
+    facts: [compute-clients]
+  - id: efs-037
+    q: "Which Amazon EFS deployment does AWS recommend for files that must remain available during an Availability Zone outage?"
+    a: "Regional EFS. It stores data across multiple Availability Zones in the Region."
+    facts: [regional-placement]
 revised:
+  - date: 2026-12-17
+    note: "The compute client list and AWS's Regional deployment recommendation are now explicit."
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [efs-012, efs-029]
@@ -116,7 +130,7 @@ Amazon Elastic File System (Amazon EFS) is a shared file system that grows and s
 ### How it works
 
 1. Create a file system.
-2. Mount it on many instances or containers.
+2. Mount it from supported compute workloads, including Amazon EC2, Amazon ECS, Amazon EKS, AWS Lambda, and AWS Fargate.
 3. Capacity grows and shrinks automatically.
 
 ### Exam cues
@@ -130,5 +144,6 @@ Amazon Elastic File System (Amazon EFS) is a shared file system that grows and s
 ### Remember
 
 - Elastic, shared, no capacity to provision.
+- Regional is AWS's recommended deployment for availability across AZs.
 
 > **Trap:** EFS is shared file storage; EBS is a disk for one instance at a time.

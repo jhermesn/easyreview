@@ -2,6 +2,10 @@
 title: Traces, segments, and propagation
 level: associate
 order: 10
+revised:
+  - date: 2026-12-17
+    note: "Trace context creation and the request, response, timing and error details in segments are now explicit."
+    cards: []
 facts:
   - id: forwarded-ip
     text: "For forwarded requests X-Ray records the client IP from X-Forwarded-For, which can be forged."
@@ -11,8 +15,8 @@ facts:
       services.
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-traces
   - id: segment
-    text: A segment records one resource or service handling a request, including timing and response
-      information.
+    text: A segment records a resource or service handling a request, including its name, request details,
+      start and end times, response details, and errors or exceptions.
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-segments
   - id: subsegment
     text: A subsegment describes part of a segment, such as an outgoing service call, SQL query, or
@@ -40,6 +44,9 @@ facts:
   - id: sdk-maintenance
     text: "On February 25, 2026, the AWS X-Ray SDKs and daemon entered maintenance mode, with releases limited to security fixes; AWS recommends OpenTelemetry-based instrumentation instead."
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html
+  - id: initial-trace-header
+    text: "When a request has no tracing header, its first X-Ray-integrated service adds one; propagating that header carries the trace ID and sampling decision to downstream services."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-tracingheader
 diagrams:
   - id: xray-request-trace
     title: One trace across API Gateway, Lambda and DynamoDB
@@ -134,13 +141,21 @@ cards:
     q: "A new service needs distributed tracing that reaches AWS X-Ray (2026 onward). Should it add the X-Ray SDK and daemon?"
     a: "No. Since February 2026 they are in maintenance mode; use OpenTelemetry-based instrumentation."
     facts: [sdk-maintenance]
+  - id: xray-056
+    q: "How does AWS X-Ray establish trace context when a request reaches an integrated service without a tracing header?"
+    a: "The first X-Ray-integrated service adds the header. Downstream propagation carries the trace ID and sampling decision across service calls."
+    facts: [initial-trace-header]
+  - id: xray-057
+    q: "What information can an AWS X-Ray segment record about a service handling an HTTP request?"
+    a: "The service name, request details, start and end times, response details, and errors or exceptions."
+    facts: [segment]
 ---
 X-Ray follows recorded requests across a distributed application, meaning an application whose work spans services. A trace is the request's connected record; segments describe service work and subsegments describe smaller operations within that work.
 
 ### How it works
 
-1. For API Gateway REST APIs, a stage can sample incoming requests and add a missing trace header.
-2. Services send segments for their work. Instrumented clients add subsegments for calls to other services or databases.
+1. The first X-Ray-integrated service adds a tracing header when a request has none. The header carries the trace ID and sampling decision downstream. For API Gateway REST APIs, a stage can sample incoming requests and add a missing header.
+2. Services send segments describing their name, request details, timing, response, and errors or exceptions. Instrumented clients add subsegments for calls to other services or databases.
 3. X-Ray collects segments associated with a request. For a dependency such as DynamoDB, it creates an inferred node from the client subsegment.
 
 An inferred node is X-Ray's reconstruction of a dependency from client observations. Lambda Active tracing follows upstream sampling and produces segments for sampled requests.

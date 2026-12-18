@@ -79,6 +79,9 @@ facts:
   - id: autoscaling-role-delete
     text: "Delete all dependent Auto Scaling groups before deleting their service-linked role."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-service-linked-role.html
+  - id: ec2-service-assumption
+    text: "Amazon EC2 is a service principal that can assume an IAM role for code running on the service."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#id_roles_terms-and-concepts
 cards:
   - id: iam-011
     q: Does an IAM role trust policy grant the resulting session permission to read application data?
@@ -144,6 +147,10 @@ cards:
     a: "No. AWS evaluates applicable policies on requests, so permission changes can affect an active role session."
     trap: true
     facts: [role-permissions]
+  - id: iam-200
+    q: "For an IAM role attached to Amazon EC2, who assumes the role and where can the AWS CLI on the instance obtain its credentials?"
+    a: "The Amazon EC2 service assumes the role. The AWS CLI retrieves temporary role credentials from instance metadata."
+    facts: [ec2-service-assumption, cli-instance-credentials]
 diagrams:
   - id: iam-ec2-credentials
     title: EC2 applications use temporary role credentials
@@ -204,7 +211,7 @@ IAM identities determine who makes a request. A role supplies permissions throug
 
 1. Set the role trust policy to identify who can assume it. Attach a permissions policy for the actions and resources the application needs. Applicable policies are evaluated on requests, so permission edits can affect sessions that are already active.
 2. Attach an IAM role to a running or stopped EC2 instance. An instance profile can contain one role.
-3. Applications and the AWS CLI can retrieve the attached role's temporary credentials from EC2 instance metadata, information available to software on the instance.
+3. The Amazon EC2 service assumes the role. Applications and the AWS CLI can retrieve the attached role's temporary credentials from EC2 instance metadata, information available to software on the instance.
 4. For human access, IAM groups distribute policies to their user members. Multi-factor authentication (MFA) adds an independent factor: a password is something known, a security key is something held, and a biometric is something inherent to the person.
 5. If an application still uses a user access key, create its replacement while the old key is active. Update every consumer, inspect usage, deactivate the old key, test, then delete it after confirming the transition.
 

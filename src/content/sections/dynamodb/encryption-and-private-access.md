@@ -16,7 +16,7 @@
     },
     {
       "id": "endpoint-types",
-      "text": "DynamoDB supports gateway and interface VPC endpoints. Gateway endpoints use route tables; interface endpoints use private IP addresses and can provide on-premises access. Both keep traffic on the AWS network.",
+      "text": "DynamoDB gateway endpoints route traffic to DynamoDB public IP addresses through VPC route tables; interface endpoints use private IP addresses and allow on-premises access. Both keep traffic on the AWS network.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html#types-of-vpc-endpoints-for-ddb"
     },
     {
@@ -132,6 +132,14 @@
       "facts": [
         "cross-account-policy"
       ]
+    },
+    {
+      "id": "dynamodb-124",
+      "q": "Does using public DynamoDB IP addresses through a gateway VPC endpoint mean application traffic leaves the AWS network?",
+      "a": "No. A gateway endpoint routes DynamoDB public IP traffic over the AWS network. Interface endpoints use private IP addresses.",
+      "facts": [
+        "endpoint-types"
+      ]
     }
   ],
   "revised": [
@@ -147,6 +155,11 @@
         "dynamodb-086",
         "dynamodb-089"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "note": "Endpoint notes now distinguish public service IP addresses from the private network route used by gateway endpoints.",
+      "cards": []
     }
   ]
 }
@@ -171,6 +184,8 @@ Amazon DynamoDB protects stored data with encryption and provides VPC endpoints 
 - If the question says configure a DynamoDB interface endpoint client, think endpoint-specific URL, because private DNS overrides can route requests unexpectedly.
 
 ### Remember
+
+- A gateway endpoint uses DynamoDB public IP addresses while keeping traffic on the AWS network; an interface endpoint uses private IP addresses.
 
 - Local and global secondary indexes use the base table's encryption key.
 - DAX clusters do not support customer managed KMS keys for encryption at rest.

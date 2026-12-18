@@ -81,8 +81,8 @@
     },
     {
       "id": "partition-key-uniform",
-      "text": "DynamoDB uses provisioned throughput best when the workload is spread across many distinct partition key values; a key with few values, such as a creation date, concentrates traffic on a few partitions.",
-      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-uniform-load.html#bp-partition-key-uniform-load"
+      "text": "DynamoDB hashes partition key values to determine item placement; many distinct key values support uniform distribution across partitions.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html#HowItWorks.Partitions.SimpleKey"
     },
     {
       "id": "on-demand-default",
@@ -106,7 +106,7 @@
     },
     {
       "id": "query-scan-size",
-      "text": "A Query sums the size of all items it returns and rounds the total up to the next 4 KB; a Scan counts the size of every item it evaluates, not only the items it returns.",
+      "text": "Each Query adds the sizes of its items and rounds that request total up to 4 KB; separate queries round separately. A Scan counts all items evaluated before filtering.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html#read-operation-consumption"
     },
     {
@@ -158,6 +158,11 @@
       "id": "gsi-write-sizing",
       "text": "AWS recommends provisioned GSI write capacity at least equal to the base table write capacity to reduce potential throttling.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html#GSI.ThroughputConsiderations"
+    },
+    {
+      "id": "provisioned-overload",
+      "text": "Burst capacity can absorb brief DynamoDB traffic spikes, but sustained demand above provisioned table or index capacity causes throttling, even when auto scaling is enabled.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-provisioned-capacity-exceeded-mitigation.html"
     }
   ],
   "cards": [
@@ -280,6 +285,16 @@
       "facts": [
         "gsi-write-sizing"
       ]
+    },
+    {
+      "id": "dynamodb-117",
+      "q": "Why can sustained Amazon DynamoDB requests throttle even when provisioned-capacity auto scaling is enabled?",
+      "a": "Demand can exceed provisioned table or index capacity. Burst capacity handles brief spikes, and auto scaling has response delays and maximum limits.",
+      "facts": [
+        "provisioned-overload",
+        "delay",
+        "provisioned"
+      ]
     }
   ],
   "diagrams": [
@@ -337,6 +352,13 @@
         "The alarm invokes Application Auto Scaling, which issues UpdateTable to adjust capacity."
       ]
     }
+  ],
+  "revised": [
+    {
+      "date": "2026-12-17",
+      "note": "Capacity notes now explain per-request Query rounding, partition-key hashing, and sustained provisioned-capacity throttling.",
+      "cards": []
+    }
   ]
 }
 ---
@@ -348,7 +370,7 @@ DynamoDB capacity controls how much read and write work a table can accept. On-d
 2. With provisioned capacity, calculate read capacity units (RCUs) and write capacity units (WCUs) from item size and operation type. Round size before applying multipliers.
 3. Configure Application Auto Scaling for the table and global secondary indexes (GSIs), which have separate capacity. Set minimum, maximum, and target utilization, the desired consumed share of provisioned capacity.
 4. DynamoDB sends capacity measurements to CloudWatch. An alarm invokes Application Auto Scaling to issue `UpdateTable`. Capacity changes take time.
-5. Diagnose throttling, rejected work beyond a throughput limit, with exception reasons and metrics. GSI back-pressure means an index cannot keep up and table writes throttle too.
+5. Diagnose throttling, rejected work beyond a throughput limit, with exception reasons and metrics. Burst capacity absorbs brief spikes, but sustained requests above provisioned capacity can throttle even with auto scaling. GSI back-pressure means an index cannot keep up and table writes throttle too.
 
 | Item operation | Size rounding | Units per block |
 | --- | --- | --- |
@@ -378,6 +400,7 @@ DynamoDB capacity controls how much read and write work a table can accept. On-d
 - Scale-out triggers after two consecutive minutes above target, followed by alarm and update delay.
 - An 8 KB item read uses 2 strong, 1 eventual, or 4 transactional read units.
 - Index metrics use TableName and GlobalSecondaryIndexName.
-- Query sums returned item sizes, then rounds up to 4 KB. Scan counts every item evaluated, filtered or not.
+- Each Query rounds its total item size up to 4 KB independently. Several small queries can repeat that rounding. Scan counts every item evaluated, filtered or not.
+- DynamoDB hashes the partition key to locate an item; many distinct key values help distribute data.
 
 > **Trap:** Auto scaling does not react instantly to spikes. On-demand can also throttle at quotas or configured maximums.

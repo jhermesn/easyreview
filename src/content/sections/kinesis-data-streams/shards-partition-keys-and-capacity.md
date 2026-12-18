@@ -27,8 +27,8 @@ facts:
     text: Provisioned mode requires a chosen shard count and charges by shard-hour.
     source: https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html#stream-capacity-mode
   - id: shard-standard
-    text: On-demand Standard automatically manages shard capacity and suits variable, unpredictable
-      traffic.
+    text: On-demand Standard automatically manages shard capacity for variable traffic; usage charges
+      depend on the GB of data written to and read from the stream.
     source: https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html#ondemandmode
   - id: shard-advantage
     text: On-demand Advantage is an account-level setting for on-demand streams and supports proactively
@@ -125,7 +125,7 @@ cards:
   - id: kinesis-data-streams-005
     q: How do Kinesis Data Streams Provisioned and On-demand Standard capacity modes differ?
     a: Provisioned requires choosing and managing shard capacity and charges by shard-hour. On-demand
-      Standard manages shards automatically and suits unpredictable traffic.
+      Standard manages shards automatically and charges for GB written and read.
     facts:
       - shard-provisioned
       - shard-standard
@@ -175,6 +175,9 @@ cards:
     a: Write serially to one shard with PutRecord and set SequenceNumberForOrdering to the previous record sequence number. Sequence numbers do not establish order across shards.
     facts: [producer-ordered-writes, producer-shard-order]
 revised:
+  - date: 2026-12-17
+    note: "On-demand Kinesis usage charges depend on the GB written and read."
+    cards: ["kinesis-data-streams-005"]
   - date: 2026-11-23
     note: The partition key card now tests whether the default shard mapping can be overridden.
     cards: []
@@ -237,7 +240,7 @@ Kinesis Data Streams shard capacity builds on real-time streams. A shard is an o
 
 1. A producer sends record bytes with a partition key. Kinesis hashes that key using MD5, a function that maps it to a number, and chooses the shard whose hash range contains it.
 2. Distribute traffic across keys. A hot key, meaning one key carrying too much traffic, can throttle its shard even while other shards have room.
-3. Choose capacity management. Provisioned mode requires a shard count; on-demand manages shards automatically. On-demand can still throttle on a hot key or a sudden increase beyond its scaling envelope.
+3. Choose capacity management. Provisioned mode requires a shard count and charges by shard-hour; on-demand manages shards automatically and charges for GB written and read. On-demand can still throttle on a hot key or a sudden increase beyond its scaling envelope.
 4. Choose a maximum record size that downstream consumers can handle. Protect stored data with KMS server-side encryption and API connections with Transport Layer Security, or TLS, which encrypts data in transit.
 
 | Mode | Capacity responsibility | Cue |
@@ -257,6 +260,7 @@ Kinesis Data Streams shard capacity builds on real-time streams. A shard is an o
 
 ### Remember
 
+- On-demand usage is metered by data written and read; provisioned capacity is charged by shard-hour.
 - Sustained shard writes: 1 MB/s or 1,000 service records/s. Shared reads: 2 MB/s and 5 `GetRecords` calls/s.
 - New on-demand stream: 4 MB/s writes and 8 MB/s reads.
 - On-demand supports twice the prior 30-day peak; exceeding that within 15 minutes can throttle.

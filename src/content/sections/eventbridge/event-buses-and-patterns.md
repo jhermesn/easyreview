@@ -132,6 +132,9 @@ facts:
   - id: event-envelope
     text: "Amazon EventBridge events use JSON with common top-level metadata, including source, detail-type, account, Region and time; detail holds fields specific to the originating service and event."
     source: https://docs.aws.amazon.com/eventbridge/latest/ref/overiew-event-structure.html
+  - id: default-bus-provided
+    text: "Amazon EventBridge provides a default event bus in every AWS account; applications can create additional Custom Event Bus - Classic buses for their events."
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html
 diagrams:
   - id: eventbridge-bus-routing
     title: "Classic bus: select events before invoking a target"
@@ -287,12 +290,16 @@ cards:
     q: "An Amazon EventBridge rule must select a service event and inspect its resource-specific status. Where should the event pattern look?"
     a: "Use top-level metadata such as `source` and `detail-type` to identify the event, then match its service-specific fields inside `detail`."
     facts: [event-envelope]
+  - id: eventbridge-063
+    q: "An application using Amazon EventBridge needs its own event bus alongside AWS service events. Must it first create the default bus?"
+    a: "No. Every account already has a default bus. Create an additional Classic bus for the application's events."
+    facts: [default-bus-provided]
 ---
 An EventBridge event bus routes JSON events, which are messages describing something that happened, to matching targets. A target is the resource or endpoint that receives the event. Think of a Classic bus as a sorting desk: rules select events, then send them to the configured destinations.
 
 ### How it works
 
-1. Choose the bus for the producer, the system sending events. The default bus receives AWS service events. A custom Classic bus separates application traffic, and a partner bus receives events from a software as a service (SaaS) provider.
+1. Choose the bus for the producer, the system sending events. Every account already has a default bus for AWS service events. Create additional Classic buses to separate application traffic. A partner bus receives events from a software as a service (SaaS) provider.
 2. Events have common top-level metadata for the source, account, Region, and time. Their `detail` object holds service-specific fields. Create a rule with an event pattern, a JSON filter over fields such as `source`, `detail-type`, and `detail.state`. Required fields must exist at the same nesting level. Omitted fields are ignored.
 3. Test the pattern with `TestEventPattern`.
 4. Grant permission to invoke each target. A rule can send matches directly to SNS, Lambda, Step Functions, Systems Manager Automation or Run Command, or an ECS task.
@@ -315,6 +322,7 @@ The Custom Event Bus model uses subscribers instead of rules. Each subscriber fi
 
 ### Remember
 
+- The default bus is provided in every account; additional Classic buses can separate application events.
 - Event metadata is at the top level; service-specific event data is inside `detail`.
 - At most five targets per rule.
 - API destination requests time out after five seconds, then follow the retry policy.

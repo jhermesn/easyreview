@@ -28,8 +28,8 @@ facts:
     text: With a launch lifecycle hook, the grace period starts after the instance reaches InService.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html#lifecycle-hook-considerations
   - id: standby
-    text: Auto Scaling does not perform health checks on instances in Standby until they return to service.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html#health-check-considerations
+    text: Auto Scaling preserves an instance's pre-Standby health status without checking it again until the instance returns to service.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-enter-exit-standby.html#standby-instance-health-status
   - id: suspend
     text: Suspending HealthCheck and ReplaceUnhealthy can prevent automatic health-based replacement during troubleshooting.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html#health-check-considerations
@@ -39,6 +39,15 @@ facts:
   - id: replace-order
     text: "By default, Auto Scaling replaces an unhealthy instance by terminating it first and then launching a new one in a separate scaling activity; an instance maintenance policy can make it launch the replacement first."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/replace-unhealthy-instance.html#replace-unhealthy-instance
+  - id: health-check-types
+    text: "EC2 Auto Scaling supports EC2 status and scheduled-event checks, Elastic Load Balancing checks, VPC Lattice checks, EBS checks, and custom health reports."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html#available-health-checks
+  - id: alb-health-response
+    text: "An Application Load Balancer target group configures the HTTP health-check path and the response codes that count as success."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html#health-check-settings
+  - id: custom-health-report
+    text: "Application monitoring code can call EC2 Auto Scaling SetInstanceHealth to mark an instance Unhealthy, causing Auto Scaling to terminate and replace it."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_SetInstanceHealth.html#API_SetInstanceHealth_RequestParameters
 cards:
   - id: ec2-auto-scaling-010
     q: An ALB marks an EC2 Auto Scaling instance unhealthy, but the group keeps it. What should be enabled?
@@ -81,16 +90,25 @@ cards:
     a: "It terminates the unhealthy instance first, then launches a replacement. AZ rebalancing does the opposite: it launches new instances before terminating old ones."
     trap: true
     facts: [replace-order]
+  - id: ec2-auto-scaling-113
+    q: "An application endpoint returns a healthy HTTP response, but its Application Load Balancer target is unhealthy. What should be checked before EC2 Auto Scaling replaces it?"
+    a: "Check the target group health-check path and success-code matcher. EC2 Auto Scaling uses the load balancer result only when ELB health checks are enabled."
+    facts: [alb-health-response, elb]
+revised:
+  - date: 2026-12-17
+    note: "Health notes now cover supported signals, ALB response checks, custom health reporting, and preserved Standby status."
+    cards: []
 ---
 Health checks let EC2 Auto Scaling identify instances to replace. EC2 checks cover instance and host problems; optional traffic-service checks let the group also react when an application cannot serve requests.
 
 ### How it works
 
 1. Auto Scaling evaluates EC2 status checks and scheduled events. These checks are always included.
-2. Enable additional checks that match the application. By default the group ignores load balancer health results, even when the load balancer reports an unhealthy target.
+2. Enable additional checks that match the application. For an Application Load Balancer, configure the target group health-check path and success-code matcher to test the application response. By default the group ignores load balancer health results, even when the load balancer reports an unhealthy target.
 3. After a new instance reaches InService, meaning it has entered the serving state, the grace period delays replacement for health failures while initialization finishes. A launch hook completes before this period starts.
 4. Load balancer checks continue independently. If an instance leaves the EC2 running state, Auto Scaling replaces it immediately, including during grace.
-5. For diagnosis, use Standby to suspend Auto Scaling health checks for that instance, or suspend the group's HealthCheck and ReplaceUnhealthy processes.
+5. For diagnosis, use Standby to suspend Auto Scaling health checks for that instance, or suspend the group's HealthCheck and ReplaceUnhealthy processes. Standby preserves the previous health status until the instance returns to service.
+6. Application monitoring code can report a failed custom check with `SetInstanceHealth` and `Unhealthy`, allowing Auto Scaling to replace that instance.
 
 | Signal | Configuration |
 |---|---|
@@ -108,6 +126,7 @@ Health checks let EC2 Auto Scaling identify instances to replace. EC2 checks cov
 
 ### Remember
 
+- ALB target groups define the HTTP health-check path and successful response codes.
 - Grace period defaults: console 300 seconds; CLI and SDK 0 seconds.
 - Impaired EC2 checks receive a short opportunity to recover; insufficient-data alone does not mark an instance unhealthy.
 - Leaving running state causes immediate replacement.

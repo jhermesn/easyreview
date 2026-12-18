@@ -28,8 +28,8 @@ facts:
     text: A NAT gateway lives in one Availability Zone; to stay resilient, create one in each zone and route each zone's private subnets to the NAT gateway in the same zone.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html
   - id: sg-reference
-    text: A security group rule can name another security group as its source, allowing traffic from every instance associated with that group over private IP addresses.
-    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+    text: A database security group can allow its protocol and port from an application security group, permitting requests from the associated instances over private IP addresses.
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html#security-group-referencing
   - id: waf
     text: AWS WAF filters HTTP(S) requests using rules to allow or block traffic to resources including API Gateway REST APIs and CloudFront distributions.
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html#waf-chapter
@@ -54,6 +54,9 @@ facts:
   - id: target-tracking
     text: Target tracking adjusts group capacity toward a metric target and manages the associated CloudWatch alarms.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html#as-scaling-target-tracking
+  - id: independent-tier-capacity
+    text: "An EC2 application can use a separate Auto Scaling group for each tier, so instance capacity for one tier can be adjusted separately from the others."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html#autoscaling-design-example
 diagrams:
   - id: three-tier-web-application
     title: Three-tier web application across two Availability Zones
@@ -165,10 +168,17 @@ cards:
     q: "An Auto Scaling group behind an ALB should keep average CPU near 50 percent as traffic changes, without hand-built alarms. Which scaling policy fits?"
     a: "A **target tracking** policy on average CPU with a target of 50. It adjusts capacity and manages its own CloudWatch alarms."
     facts: [target-tracking]
+  - id: reference-architectures-335
+    q: "An EC2 application tier needs more instances while its database tier has sufficient capacity. How can the tiers scale separately?"
+    a: "Use separate capacity management for each tier, such as one Auto Scaling group per EC2 tier. Increase the application group's capacity without increasing the database tier's instance count."
+    facts: [independent-tier-capacity]
 revised:
   - date: 2026-12-17
     note: RDS can encrypt an unencrypted instance through a direct restore or a same-Region read replica.
     cards: [reference-architectures-071]
+  - date: 2026-12-17
+    note: "Database access requires an allowed application-to-database protocol and port; separate EC2 tiers can scale independently."
+    cards: []
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [reference-architectures-006, reference-architectures-071]
@@ -201,7 +211,9 @@ The classic architecture question describes a web application that must stay up 
 | Scaling policy | Target tracking | Keep one metric near a target |
 | Egress for private subnets | One NAT gateway per AZ | Egress must survive an AZ failure |
 
-Security groups chain the tiers: the ALB accepts HTTPS, the app tier accepts traffic only from the ALB security group, and the database accepts its port only from the app tier security group.
+Security groups chain the tiers: the ALB accepts HTTPS, the app tier accepts traffic only from the ALB security group, and the database accepts its port only from the app tier security group. Database requests need that allowed connection; a blocked database port prevents the application tier from making those requests.
+
+Separate EC2 tiers can have their own Auto Scaling groups. Adjust application instance capacity independently when the database tier already has enough capacity.
 
 ### Exam cues
 
@@ -215,6 +227,7 @@ Security groups chain the tiers: the ALB accepts HTTPS, the app tier accepts tra
 
 ### Remember
 
+- Allow the database protocol and port from the application security group. Separate EC2 tiers can scale through separate Auto Scaling groups.
 - ALB: subnets in at least two AZs.
 - Aurora: storage copies in three AZs; up to 15 Aurora Replicas.
 - NAT gateway: one per AZ for zone-independent egress.

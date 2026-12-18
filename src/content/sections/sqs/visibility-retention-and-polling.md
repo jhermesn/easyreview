@@ -69,6 +69,9 @@ facts:
   - id: inflight-polling
     text: At the in-flight limit, short polling returns OverLimit while long polling returns no new messages until in-flight count drops.
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html#inflight-messages
+  - id: request-billing
+    text: "Every Amazon SQS API action counts as a request for billing, including a receive that returns no messages."
+    source: https://aws.amazon.com/sqs/pricing/#How_are_Amazon_SQS_charges_metered.3F
 diagrams:
   - id: sqs-message-visibility-lifecycle
     title: Receiving hides a message until deletion or visibility expiry
@@ -177,13 +180,17 @@ cards:
       - inflight
       - inflight-standard-limit
       - inflight-polling
+  - id: sqs-041
+    q: "An Amazon SQS worker repeatedly receives empty short-poll responses. Why can long polling reduce request charges?"
+    a: "It reduces empty receive calls. Each API action counts as a request even when a receive returns no messages; long polling waits for available work."
+    facts: [request-billing, short-poll, long-poll]
 ---
 SQS separates when a message becomes available, how long a consumer can process it while hidden, and when it expires. Delay is the wait before the first receive. Visibility timeout is the processing window after a receive. Retention is the message's lifetime in the queue.
 
 ### How it works
 
 1. A producer sends a message. Queue delay hides new messages before their first receive.
-2. The consumer calls `ReceiveMessage`. Short polling samples some servers and responds immediately. Long polling queries all servers and waits for an available message or its wait deadline, reducing empty results and false-empty results, where messages exist but the response contains none.
+2. The consumer calls `ReceiveMessage`. Short polling samples some servers and responds immediately. Long polling queries all servers and waits for an available message or its wait deadline, reducing empty results and false-empty results, where messages exist but the response contains none. Each API action counts as a request, including empty receives, so reducing empty calls can reduce request charges.
 3. Receiving leaves the message in the queue but starts visibility timeout. Process and delete the message after success.
 4. If processing needs longer, call `ChangeMessageVisibility`. Extensions do not reset the maximum allowance measured from initial receipt. Set visibility to 0 to release the message immediately. An undeleted message becomes available again when visibility expires.
 5. SQS deletes messages after retention expires. A delay or a longer visibility timeout is not a replacement for choosing enough retention.
@@ -201,7 +208,7 @@ SQS separates when a message becomes available, how long a consumer can process 
 - If the question says receive a particular queued message, think redesign the selection, because SQS cannot target a specific message on receive.
 - If the question says restrict SQS message operations to one queue, think action permissions scoped to its queue ARN, because each action supports a queue resource.
 - If the question says two workers repeat work while one is still processing, think visibility timeout and safe duplicate handling, because the processing window may have expired.
-- If the question says reduce empty receive calls, think long polling, because it waits and queries all servers.
+- If the question says reduce empty receive calls and their request charges, think long polling, because it waits and queries all servers.
 - If the question says postpone a new message, think delay, because visibility only starts after receiving it.
 - If the question says long polling returns nothing while many messages are in flight, think the in-flight limit and the deletion rate, because at that limit long polling stops returning work without an OverLimit error.
 

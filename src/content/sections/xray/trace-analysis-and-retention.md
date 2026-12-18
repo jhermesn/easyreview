@@ -2,11 +2,16 @@
 title: Trace analysis and retention
 level: associate
 order: 50
+revised:
+  - date: 2026-12-17
+    note: "The trace map Metrics display shows average response time and traces per minute."
+    cards: []
 facts:
   - id: map
     text: The X-Ray trace map identifies services with errors, high-latency connections, and
-      unsuccessful requests.
-    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-console-servicemap.html
+      unsuccessful requests; its Metrics display shows average response time and traces per minute
+      for the selected time range.
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-console-servicemap.html#xray-console-servicemap-view
   - id: timeline
     text: Trace details show a service-node map and a timeline of segments and subsegments.
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-console-traces.html
@@ -73,12 +78,17 @@ cards:
     facts:
       - search
       - timeline
+  - id: xray-058
+    q: "Which AWS X-Ray trace map metrics help compare service latency and traffic during an incident?"
+    a: "Average response time and traces per minute. Compare them over the selected time range alongside error information."
+    facts: [map]
 ---
 X-Ray analysis connects an application's symptoms to the service work recorded for a request. The trace map shows dependencies and their health; the timeline shows where a selected request spent its time.
 
 ### How it works
 
 1. Select a service node or connection with high latency or failures on the trace map.
+   Use its Metrics display to compare average response time and traces per minute over the selected time range.
 2. Narrow the trace list by URL, response code, or other summary fields. Search by trace ID when investigating a known request.
 3. Open a trace and inspect the segment and subsegment timeline for the slow operation or failing call.
 4. Open associated CloudWatch logs where the node supports them.

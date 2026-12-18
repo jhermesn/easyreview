@@ -67,6 +67,9 @@ facts:
   - id: instance-source
     text: "An existing EC2 instance can provide settings for a launch template used to create an Auto Scaling group."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-from-instance.html
+  - id: capacity
+    text: An Auto Scaling group attempts to maintain desired capacity even without scaling policies; manual desired-capacity changes must stay within its minimum and maximum size limits.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html#asg-capacity-limits
 diagrams:
   - id: asg-alb-zones
     title: Load balancing across an Auto Scaling group
@@ -168,6 +171,10 @@ cards:
     q: "How can an EC2 Auto Scaling launch template use a new AMI without creating a new template version?"
     a: "Reference a Systems Manager parameter for the AMI ID and update the parameter."
     facts: [parameter-ami]
+  - id: ec2-auto-scaling-111
+    q: "How can an application team change EC2 Auto Scaling fleet capacity without configuring a scaling policy?"
+    a: "Change desired capacity manually within the group minimum and maximum limits. The group attempts to maintain that desired capacity."
+    facts: [capacity]
 ---
 An Auto Scaling group uses a launch template as its versioned recipe for new EC2 instances, including the machine image, instance type, and security groups. A machine image supplies the software to boot the instance, while security groups control incoming and outgoing network traffic.
 

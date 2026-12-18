@@ -16,6 +16,9 @@ facts:
   - id: policy-json-syntax
     text: "In IAM policy grammar, a list that holds a single value is written without a trailing comma."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html
+  - id: self-password-policy
+    text: "The AWS managed IAMUserChangePassword policy lets an IAM user update their own password."
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/IAMUserChangePassword.html
 cards:
   - id: iam-187
     q: "How can the AWS CLI select a configured IAM role for a command?"
@@ -29,6 +32,10 @@ cards:
     q: "How is an IAM policy list that holds a single value written?"
     a: "Without a trailing comma after that value."
     facts: [policy-json-syntax]
+  - id: iam-192
+    q: "Which AWS managed IAM policy lets an IAM user change their own console password?"
+    a: "IAMUserChangePassword."
+    facts: [self-password-policy]
 ---
 An AWS CLI named profile can select a configured role. EC2 DryRun results and IAM policy JSON syntax help interpret authorization checks and policy validation.
 

@@ -28,9 +28,9 @@ facts:
       at-most-once execution.
     source: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html#express-at-least-once-execution
   - id: express-start
-    text: StartExecution starts asynchronous Express and returns before completion; StartSyncExecution
-      waits for synchronous Express results.
-    source: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html#choosing-workflow-type
+    text: StartExecution starts asynchronous Express and acknowledges the start without waiting for
+      completion; StartSyncExecution waits for synchronous Express to finish and returns its result.
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html#concepts-express-synchronous
   - id: express-price
     text: Express billing depends on execution count, duration, and memory consumption.
     source: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html#choosing-workflow-type
@@ -139,6 +139,14 @@ cards:
     q: "An exam option offers Amazon SWF for a new workflow. When does SWF still fit, and what does AWS recommend first?"
     a: "SWF coordinates tasks run by workers on EC2 or on premises. For most new workflows AWS recommends Step Functions."
     facts: [swf]
+  - id: step-functions-044
+    q: "An API starts an AWS Step Functions Express workflow asynchronously. Does the start response contain the completed workflow result?"
+    a: "No. It confirms the start without waiting. Use synchronous Express when the caller needs to wait for the result."
+    facts: [express-start]
+revised:
+  - date: 2026-12-17
+    note: "An asynchronous Express start confirms the start without waiting for the completed result."
+    cards: []
 ---
 
 Step Functions runs a workflow, a sequence of steps with rules for moving between them. Its state machine is the workflow definition; an execution is one run. Choose Standard for long processes and Express for short event processing.
@@ -147,7 +155,7 @@ Step Functions runs a workflow, a sequence of steps with rules for moving betwee
 
 1. Select a workflow type when creating the state machine. Standard is the default, and the type is fixed after creation.
 2. Choose execution behavior using the table below. An idempotent action has the same outcome when repeated, so duplicate processing does not change its result.
-3. Start asynchronous Express with `StartExecution` or synchronous Express with `StartSyncExecution` when the caller needs to wait for the result.
+3. Start asynchronous Express with `StartExecution` to receive confirmation without waiting for completion. Use synchronous Express with `StartSyncExecution` when the caller needs to wait for the result.
 4. Inspect state inputs and outputs in execution details. Enable CloudWatch Logs to record Express execution history.
 
 | Workflow | Execution guarantee | Maximum duration | Billing basis |

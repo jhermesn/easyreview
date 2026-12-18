@@ -81,6 +81,9 @@ facts:
   - id: deliver-agent
     text: "Amazon Kinesis Agent can continuously monitor local files on a host and send new records to a Firehose delivery stream."
     source: https://docs.aws.amazon.com/firehose/latest/dev/writing-with-agents.html
+  - id: deliver-zero-latency
+    text: "For destinations that support zero buffering, setting the Amazon Data Firehose buffering interval to zero removes the buffering wait, with delivery taking a few seconds."
+    source: https://docs.aws.amazon.com/firehose/latest/dev/create-configure-backup.html#buffering-hints
 cards:
   - id: firehose-025
     q: How can Amazon Data Firehose receive changes from a DynamoDB table?
@@ -143,6 +146,11 @@ cards:
     q: "A server writes application logs to local files that must be streamed continuously to Amazon Data Firehose without writing custom SDK code. What should you install on the host?"
     a: "Amazon Kinesis Agent. It monitors configured local files and sends new records directly to Firehose."
     facts: [deliver-agent]
+  - id: firehose-026
+    q: "An application sets the Amazon Data Firehose buffering interval to zero. Does that guarantee records reach the destination instantly?"
+    a: "No. Zero disables the buffering wait; delivery still takes a few seconds."
+    trap: true
+    facts: [deliver-zero-latency]
 diagrams:
   - id: firehose-redshift-staging
     title: Firehose stages Redshift loads in S3
@@ -203,7 +211,7 @@ Amazon Data Firehose delivers streaming records to storage and analytics destina
 
 3. Give Firehose an IAM delivery role, a set of permissions it can assume. Its trust policy permits `firehose.amazonaws.com`; its permissions cover source reads and destination writes.
 4. If the source is Kinesis Data Streams, write to that source stream. Firehose starts reading at `LATEST`, the newest position, and disables its own `PutRecord` and `PutRecordBatch` ingestion calls.
-5. Firehose delivers when the size or interval buffer condition is met. S3 receives objects; OpenSearch receives bulk indexing requests. Redshift receives data through an intermediate S3 bucket followed by `COPY`, the database command that loads those objects.
+5. Firehose delivers when the size or interval buffer condition is met. A zero-second interval removes the buffering wait, with delivery taking a few seconds. S3 receives objects; OpenSearch receives bulk indexing requests. Redshift receives data through an intermediate S3 bucket followed by `COPY`, the database command that loads those objects.
 
 | Destination | Buffer size hint, default | Interval hint, default |
 |---|---|---|
@@ -225,6 +233,7 @@ Amazon Data Firehose delivers streaming records to storage and analytics destina
 
 
 - S3 destination defaults: 5 MB or 300 seconds, whichever is met first.
+- A zero-second interval removes the buffering wait; it does not guarantee instantaneous delivery.
 - S3 concatenation adds no delimiter by default. Enable the newline option when needed.
 - OpenSearch expects UTF-8 single-line JSON objects.
 - WAF request logs can use CloudWatch Logs, S3, or Firehose.

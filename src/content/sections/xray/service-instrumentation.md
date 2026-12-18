@@ -77,6 +77,9 @@ facts:
     text: An ECS application can run an X-Ray daemon container alongside the application and authorize
       trace uploads through the task role.
     source: https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ecs.html
+  - id: messaging-trace-context
+    text: "Amazon SNS and Amazon SQS can pass tracing headers from X-Ray SDK-instrumented publishers or senders so downstream consumers can continue the original trace ID."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-services.html
 diagrams:
   - id: xray-ecs-upload
     title: Existing SDK trace upload from an ECS task
@@ -199,6 +202,10 @@ cards:
     a: Bridge mode uses a container link and AWS_XRAY_DAEMON_ADDRESS. The awsvpc example omits that
       link, address variable, and hostPort. The task role authorizes trace uploads.
     facts: [bridge, awsvpc, ecs-2]
+  - id: xray-059
+    q: "How can an application preserve AWS X-Ray trace context when sending work through Amazon SNS or Amazon SQS?"
+    a: "Instrument the publisher or sender with the X-Ray SDK and propagate the messaging service's tracing header to downstream consumers, preserving the trace ID."
+    facts: [messaging-trace-context]
 ---
 Instrumentation adds tracing code or configuration that records application work for collection. AWS recommends OpenTelemetry for application instrumentation and supports sending its traces to X-Ray.
 
@@ -219,6 +226,8 @@ Instrumentation adds tracing code or configuration that records application work
 | Elastic Beanstalk | XRayEnabled runs the daemon |
 
 A sidecar is a supporting container alongside the application.
+
+Amazon SNS and Amazon SQS can carry the tracing header from an X-Ray SDK-instrumented publisher or sender. Downstream consumers propagate that header to continue the original trace ID.
 
 Since February 25, 2026, the X-Ray SDKs and daemon are in maintenance with security fixes only. AWS recommends OpenTelemetry. This support notice concerns the instrumentation components.
 

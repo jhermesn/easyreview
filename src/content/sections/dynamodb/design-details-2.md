@@ -24,6 +24,24 @@ facts:
   - id: kcl-adapter
     text: "The DynamoDB Streams Kinesis Adapter lets Kinesis Client Library applications process DynamoDB Streams records."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.KCLAdapter.html
+  - id: storage-growth
+    text: "DynamoDB manages table partitions automatically, adding partitions when storage or provisioned throughput needs grow."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html
+  - id: query-scan-size
+    text: "Each Query adds the sizes of its items and rounds that request total up to 4 KB; separate queries round separately. A Scan counts all items evaluated before filtering."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html#read-operation-consumption
+  - id: partition-key-uniform
+    text: "DynamoDB hashes partition key values to determine item placement; many distinct key values support uniform distribution across partitions."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html#HowItWorks.Partitions.SimpleKey
+  - id: dax-client-integration
+    text: "Applications use a language-specific DAX client and make small code changes to send DynamoDB requests through DAX."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.html
+  - id: dax-endpoint-discovery
+    text: "A DAX cluster endpoint lets the client discover cluster nodes as replicas change, without an application-maintained list of node addresses."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html#DAX.concepts.cluster-endpoint
+  - id: dax-cache-propagation
+    text: "An eventual-read cache miss fetches the item from DynamoDB and fills the primary cache; DAX synchronizes read replicas with that primary."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html#DAX.concepts.request-processing-read
 cards:
   - id: dynamodb-109
     q: "Which AWS services can copy DynamoDB table data to S3 using a data processing job?"
@@ -45,6 +63,22 @@ cards:
     q: "How can a Kinesis Client Library application process DynamoDB Streams records?"
     a: "Use the DynamoDB Streams Kinesis Adapter."
     facts: [kcl-adapter]
+  - id: dynamodb-121
+    q: "Does an application need to allocate new Amazon DynamoDB partitions as table storage or provisioned throughput grows?"
+    a: "No. DynamoDB manages partitions and adds them as storage or provisioned throughput requires."
+    facts: [storage-growth]
+  - id: dynamodb-118
+    q: "Why can combining needed items in one Amazon DynamoDB Query use fewer read units than several small Query requests?"
+    a: "Each Query rounds its own total item size up to a 4 KB boundary. Separate requests repeat that rounding."
+    facts: [query-scan-size]
+  - id: dynamodb-119
+    q: "How does Amazon DynamoDB use a partition key to place and find an item?"
+    a: "It hashes the partition key value to locate the storage partition. Many distinct key values help spread data across partitions."
+    facts: [partition-key-uniform]
+  - id: dynamodb-110
+    q: "What client change does an application need to read Amazon DynamoDB data through DAX?"
+    a: "Use the DAX client for the application language and adapt the code to send requests through it."
+    facts: [dax-client-integration]
 ---
 DynamoDB offers different ways to write items, report consumed capacity, and move table data to Amazon S3. Choose the operation that matches whether the task needs a conditional write, a batch, or a stream consumer.
 

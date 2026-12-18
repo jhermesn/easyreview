@@ -57,6 +57,9 @@ facts:
   - id: route-kcl
     text: Kinesis Client Library supports fault-tolerant consumption of stream records.
     source: https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html#client-library
+  - id: queue-workers
+    text: "An Amazon SQS queue can accept messages from multiple producers and supply work to multiple consumers that receive messages from that queue."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html#sqs-distributed-queue
 diagrams:
   - id: streaming-observability
     title: Stream, deliver and query operational data
@@ -203,6 +206,10 @@ cards:
       events to its targets.
     facts:
       - route-bus
+  - id: event-processing-patterns-019
+    q: "Several producers send background jobs to Amazon SQS. Must each polling worker have a separate queue?"
+    a: "No. Multiple producers and consumers can share a queue. Workers receive and delete completed work; use independent Kinesis Data Streams readers when applications need to reread the same retained records."
+    facts: [queue-workers, route-sqs, route-stream]
 revised:
   - date: 2026-12-17
     note: Firehose Snowflake delivery closes to new customers on January 14, 2027, and ends after December 15, 2027.
@@ -225,7 +232,7 @@ A shard is one ordered sequence within a Kinesis stream. A consumer is an applic
 ### How it works
 
 1. Choose routing when event content determines the destination. A default or Classic event bus compares the event with rule patterns.
-2. Choose SNS when subscribers need copies. Add an SQS queue to a subscription when that consumer needs stored work to poll later.
+2. Choose SNS when subscribers need copies. Add an SQS queue to a subscription when that consumer needs stored work to poll later. A queue can accept work from multiple producers and serve multiple polling workers; each worker deletes messages after successful processing.
 3. Choose Kinesis Data Streams when applications need separate read positions and replay. Reading does not consume the retained record for other applications.
 4. For managed destination delivery, let Firehose consume Kinesis Data Streams. It can write batches to S3 or index records in OpenSearch. A Lambda consumer can independently process the same stream.
 
