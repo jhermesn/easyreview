@@ -25,7 +25,7 @@ facts:
     text: "AWS PrivateLink provides private connectivity through interface VPC endpoints. For AWS KMS, communication stays within the AWS network and instances do not need public IP addresses."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/kms-vpc-endpoint.html#kms-vpc-endpoint
   - id: rds-at-create
-    text: An Amazon RDS DB instance is encrypted when it is created; to encrypt an existing one, create a new instance through a restore, a blue/green deployment, or a same-Region encrypted read replica that you promote.
+    text: Encryption is chosen when an Amazon RDS DB instance is created; to encrypt an existing one, create a new instance through a restore, a blue/green deployment, or a same-Region encrypted read replica that you promote.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
   - id: launch-wizard-sap
     text: AWS Launch Wizard for SAP supports customer managed KMS keys for EBS volume encryption.

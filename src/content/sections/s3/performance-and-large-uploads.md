@@ -19,7 +19,7 @@ facts:
     text: A single PUT uploads an object of up to 5 GB; multipart upload handles objects from 5 MB up to 50 TB.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html
   - id: multipart
-    text: "Multipart upload sends independent parts in any order or in parallel and lets clients retry interrupted parts; a failed single-request upload requires retrying the whole object."
+    text: "Multipart upload sends independent parts in any order or in parallel and lets clients retry only the interrupted parts instead of restarting the upload."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuoverview
   - id: part-numbers
     text: A multipart upload has three steps (initiate, upload parts, complete), part numbers run from 1 to 10,000, and an unfinished upload never expires until you complete or stop it.

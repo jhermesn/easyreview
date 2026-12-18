@@ -10,7 +10,7 @@ facts:
     text: Amazon RDS Custom gives database administrators access to customize the database environment and operating system for legacy, custom and packaged applications, while automating administration tasks.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html#rds-custom
   - id: nosql-types
-    text: "Key-value (DynamoDB), document (DocumentDB) and graph (Neptune) databases are non-relational NoSQL models that generally offer flexible schemas."
+    text: "NoSQL databases are purpose-built for data models such as key-value, document and graph, and store data in flexible schemas."
     source: https://aws.amazon.com/nosql/
   - id: timestream
     text: "Amazon Timestream is the purpose-built time series database; Timestream for LiveAnalytics is serverless with a memory store for recent data and a magnetic store for history, and Timestream for InfluxDB runs managed InfluxDB."

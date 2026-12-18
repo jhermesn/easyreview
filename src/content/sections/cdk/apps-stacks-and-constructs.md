@@ -56,10 +56,10 @@ facts:
     source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-commands
   - id: language-control-flow
     text: "An AWS CDK app can use ordinary programming-language conditionals and loops to decide which infrastructure resources to define."
-    source: https://docs.aws.amazon.com/cdk/v2/guide/home.html#home
+    source: https://docs.aws.amazon.com/cdk/v2/guide/develop.html
   - id: cross-stack-resources
     text: "A CDK stack can pass a resource reference to another stack; for resources in the same environment, CDK can synthesize CloudFormation exports in the producing stack and Fn::ImportValue in the consuming stack."
-    source: https://docs.aws.amazon.com/cdk/v2/guide/resources.html#resources-cross-stack
+    source: https://docs.aws.amazon.com/cdk/v2/guide/resources.html#resource-stack
 cards:
   - id: cdk-003
     q: How do AWS CDK L1, L2 and L3 constructs differ?

@@ -83,7 +83,7 @@ facts:
     text: "A legacy CloudFront trusted signer is an AWS account containing a CloudFront key pair; a cache behavior trusts that account to issue signed URLs or signed cookies."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html#private-content-trusted-signers
   - id: signed-query-fields
-    text: "A CloudFront signed URL with a custom policy carries Policy, Signature, and Key-Pair-Id query parameters containing the encoded policy, its signature, and the public key identifier."
+    text: "A CloudFront signed URL with a custom policy carries Policy, Signature, Key-Pair-Id, and Hash-Algorithm query parameters: the encoded policy, its signature, the public key identifier, and SHA1 or SHA256."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-creating-signed-url-custom-policy.html
 diagrams:
   - id: cloudfront-signed-access-flow

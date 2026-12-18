@@ -28,7 +28,7 @@ facts:
     text: The failover-global-cluster CLI operation uses --allow-data-loss to request failover that can lose unreplicated writes.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html#aurora-global-database-failover.managed-unplanned.cli
   - id: versions
-    text: Managed switchover requires matching major and minor versions. Managed failover also requires these for Aurora MySQL, but Aurora PostgreSQL can fail over across minor or patch versions. Patch compatibility for switchover and MySQL failover depends on the engine version.
+    text: Managed switchover and failover require equal major and minor engine versions; allowed patch-level differences depend on the engine version.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html#aurora-global-database-failover.managed-unplanned
   - id: lag
     text: Choose the secondary with the least replication lag to minimize failover data loss.
@@ -49,7 +49,7 @@ facts:
     text: Managed failover rebuilds other secondary clusters and adds the recovered old primary back as a secondary; switchover can later return the primary role to the original Region.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html#aurora-global-database-failover.managed-unplanned
   - id: headless
-    text: A headless secondary needs an instance before switchover or Aurora MySQL failover. Aurora PostgreSQL managed failover can proceed without one; add an instance to the new primary afterward.
+    text: A secondary without database instances needs an instance added before switchover or failover.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html#aurora-global-database-bcdr-planning
   - id: snapshot-copy
     text: Aurora DB clusters cannot natively replicate automated backups across Regions; for recovery, copy cluster snapshots into a different Region.
@@ -121,7 +121,7 @@ cards:
       - proxy-endpoint
   - id: aurora-022
     q: Can an Aurora Global Database immediately promote a headless secondary during switchover or failover?
-    a: For switchover or Aurora MySQL failover, add an instance first. Aurora PostgreSQL managed failover can use a headless secondary, then needs an instance added to the new primary.
+    a: No. Add a database instance to that secondary first. Headless means the secondary has storage but no database instance.
     trap: true
     facts:
       - headless
@@ -203,9 +203,6 @@ diagrams:
       - The old primary becomes read-only and the target assumes the primary role.
       - The global writer endpoint points to the new primary; observe its DNS change before resuming writes.
 revised:
-  - date: 2026-12-17
-    note: Aurora PostgreSQL managed failover can use a headless secondary or a secondary with a different minor or patch version.
-    cards: [aurora-022]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [aurora-056]
@@ -219,7 +216,7 @@ Recovery point objective (RPO) measures how much recent data can be lost, expres
 
 ### How it works
 
-1. Check engine compatibility. Switchover requires matching major and minor versions, as does Aurora MySQL managed failover; Aurora PostgreSQL managed failover allows different minor or patch versions. Patch compatibility for switchover and MySQL failover depends on the engine version. A headless secondary has storage without database instances. Add an instance before switchover or MySQL failover; for PostgreSQL managed failover, add one to the new primary afterward.
+1. Prepare a secondary with database instances and compatible engine versions. Managed operations require matching major and minor versions; permitted patch differences depend on the version. A headless secondary, meaning storage without database instances, needs an instance before promotion.
 2. For a planned move, use switchover. Aurora synchronizes the target, makes the old primary read-only and promotes a writer in the target Region. The topology stays intact and RPO is zero, though the role change briefly interrupts service.
 3. For an outage, stop application writes to the old primary and select the least-lag secondary. Managed failover does not wait for synchronization and can lose unreplicated writes. Write fencing, Aurora's attempt to block writes to the old primary, is best effort; split-brain means both sides might accept writes.
 4. Use the global writer endpoint, the stable hostname that follows the primary Region. Confirm DNS changes, meaning the hostname resolves to the new destination, before resuming writes. With RDS Proxy, use the read/write proxy endpoint associated with the new primary.
