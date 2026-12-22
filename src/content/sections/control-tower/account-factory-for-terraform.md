@@ -2,6 +2,10 @@
 title: Account Factory for Terraform
 level: professional
 order: 40
+revised:
+  - date: 2026-12-22
+    note: AFT skips default VPC deletion in temporarily unreachable Regions and retries them on the next customization pipeline run.
+    cards: []
 facts:
   - id: aft
     text: AFT provides a Terraform pipeline for provisioning and customizing Control Tower accounts through account request files committed to Git.
@@ -37,7 +41,7 @@ facts:
     text: Setting aft_feature_enterprise_support to true requests Enterprise Support enrollment for AFT-provisioned accounts; the payer account must already have Enterprise Support.
     source: https://docs.aws.amazon.com/controltower/latest/userguide/aft-feature-options.html#enterprise-support-option
   - id: vpc
-    text: Setting aft_feature_delete_default_vpcs_enabled to true deletes default VPCs only in the AFT management account across Regions, not in accounts AFT provisions or enrolls.
+    text: Setting aft_feature_delete_default_vpcs_enabled to true deletes default VPCs across Regions only in the AFT management account. Temporarily unreachable Regions are skipped and retried on the next customization pipeline run.
     source: https://docs.aws.amazon.com/controltower/latest/userguide/aft-feature-options.md#delete-default-vpc-option
   - id: vpc-custom
     text: Default-VPC deletion in accounts AFT provisions or enrolls requires custom deletion logic; Control Tower account creation separately deletes default VPCs in governed Regions but enrollment does not.
@@ -159,7 +163,7 @@ Account Factory for Terraform (AFT) turns Terraform account request files in Git
 |---|---|---|
 | aft_feature_cloudtrail_data_events | Organization trail for S3 and Lambda data events | All organization accounts; CloudTrail trusted access required |
 | aft_feature_enterprise_support | Requests Enterprise Support enrollment | AFT-provisioned accounts; payer already enrolled |
-| aft_feature_delete_default_vpcs_enabled | Removes default VPCs across Regions | AFT management account only |
+| aft_feature_delete_default_vpcs_enabled | Removes default VPCs across Regions on a best-effort basis | AFT management account only |
 
 - These feature flags are opt-in and disabled by default.
 - Data-event logs use KMS encryption and log validation in an aws-aft-logs-* bucket in the logging account. Existing logging-account buckets are excluded from S3 data events.

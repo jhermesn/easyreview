@@ -2,6 +2,10 @@
 title: SQS delivery policies and encryption
 level: associate
 order: 30
+revised:
+  - date: 2026-12-22
+    note: Raw SNS delivery to SQS now supports up to 100 message attributes, up from 10.
+    cards: [sns-022]
 facts:
   - id: queue-policy
     text: An SQS queue policy must allow sns.amazonaws.com to call sqs:SendMessage, scoped with aws:SourceArn to
@@ -26,7 +30,7 @@ facts:
       body as-is."
     source: https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.html#sns-large-payload-raw-message-delivery
   - id: raw-attributes
-    text: Raw SQS delivery supports at most 10 message attributes; SNS discards messages with more attributes as
+    text: Raw SQS delivery supports at most 100 message attributes; SNS discards messages with more attributes as
       client-side errors.
     source: https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.html#sns-large-payload-raw-message-delivery
   - id: retries
@@ -101,7 +105,7 @@ cards:
     q: An SQS consumer expects the original application JSON but receives an SNS notification envelope. Which
       subscription setting helps?
     a: Set RawMessageDelivery to true. It removes the SNS envelope for SQS delivery; keep message attributes
-      within the 10-attribute limit.
+      within the 100-attribute limit.
     facts:
       - raw
       - raw-attributes
@@ -218,7 +222,7 @@ SNS-to-SQS delivery needs both a subscription and destination permission. Encryp
 - Queue permission: `sqs:SendMessage` for `sns.amazonaws.com`, restricted by topic ARN.
 - Queue KMS permissions: `kms:GenerateDataKey` and `kms:Decrypt`.
 - Encrypted-topic publisher permissions: `kms:GenerateDataKey*` and `kms:Decrypt`; SNS supports symmetric keys only.
-- Raw SQS delivery: maximum 10 attributes; messages above that count are discarded as client-side errors.
+- Raw SQS delivery: maximum 100 attributes; messages above that count are discarded as client-side errors.
 - Recommended subscription DLQ retention: 14 days.
 
 > **Trap:** Topic-key permission does not authorize the destination queue or its key. Each resource has its own policy.

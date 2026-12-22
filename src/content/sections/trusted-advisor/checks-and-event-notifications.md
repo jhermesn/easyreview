@@ -73,10 +73,10 @@ facts:
     text: "The Trusted Advisor Kinesis shards per Region check looks for usage above 80 percent of the quota."
     source: https://docs.aws.amazon.com/awssupport/latest/user/service-limits.html
   - id: quota-monitor
-    text: "Quota Monitor for AWS, an AWS Solution that tracked quota usage and notified Slack or email recipients, is no longer available."
+    text: "Quota Monitor for AWS is no longer available."
     source: https://docs.aws.amazon.com/solutions/quota-monitor/
   - id: quota-monitor-retirement
-    text: "AWS discontinued Quota Monitor for AWS in December 2026 and points to Service Quotas Automatic Management, which alerts at AWS-defined 80% and 95% thresholds for resource quotas in a subset of services."
+    text: "AWS points to Service Quotas Automatic Management as an alternative to Quota Monitor for AWS. Automatic Management uses AWS-defined 80% and 95% alert thresholds for resource quotas in a subset of services."
     source: https://docs.aws.amazon.com/solutions/quota-monitor/
 cards:
   - id: trusted-advisor-002
@@ -141,6 +141,9 @@ diagrams:
       - A matching rule sends the event to an SNS topic.
 
 revised:
+  - date: 2026-12-22
+    note: The Quota Monitor discontinuation date and former notification channels are no longer stated in its documentation.
+    cards: []
   - date: 2026-12-17
     note: "Quota Monitor for AWS is discontinued; Service Quotas Automatic Management replaces it."
     cards: []
@@ -167,7 +170,7 @@ Trusted Advisor check results identify recommendations across six categories. Re
 
 ### Exam cues
 
-- If the question says alert before a resource quota is reached without running your own monitoring stack, think Service Quotas Automatic Management, because AWS discontinued Quota Monitor for AWS in December 2026.
+- If the question says alert before a resource quota is reached without running your own monitoring stack, think Service Quotas Automatic Management, because AWS discontinued Quota Monitor for AWS.
 
 - If the question says monitor Kinesis shard quota usage, think the Trusted Advisor Kinesis shards per Region check, because it checks for usage above 80 percent.
 

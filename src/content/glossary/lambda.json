@@ -178,7 +178,7 @@
   {
     "term": "Layer",
     "aliases": [],
-    "definition": "A ZIP archive of supplementary function code or data extracted into /opt.",
+    "definition": "A parent resource for versions of supplementary function code or data extracted into /opt.",
     "source": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html#chapter-layers"
   },
   {

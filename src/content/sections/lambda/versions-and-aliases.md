@@ -40,7 +40,7 @@ facts:
     text: Python native libraries must match the Lambda Linux environment and instruction-set architecture.
     source: https://docs.aws.amazon.com/lambda/latest/dg/python-package.html#python-package
   - id: layer-content
-    text: A Lambda layer is a ZIP archive of supplementary code or data extracted into /opt.
+    text: A Lambda layer is a parent resource for versions of supplementary code or data, which Lambda extracts into /opt.
     source: https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html#chapter-layers
   - id: layer-version
     text: Layer versions are immutable and functions reference a specific layer-version ARN.
@@ -237,13 +237,16 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [lambda-095]
+  - date: 2026-12-22
+    note: A Lambda layer is a parent resource for versions of supplementary code or data.
+    cards: []
 ---
 Lambda versions preserve a release while aliases give callers a stable name for a published version. A weighted alias can send part of the traffic to a second version, allowing a canary release, where only some requests try the new code.
 
 ### How it works
 
 1. Package the handler and its dependencies, then deploy to `$LATEST`, the editable function version. For Python ZIPs, include compatible dependencies and match native libraries, compiled code loaded by Python, to Lambda's Linux environment and target processor architecture.
-2. For reusable dependencies, attach a specific layer-version ARN. A layer is a ZIP archive of supplementary code or data; Lambda extracts it into `/opt`. Layer versions are immutable, meaning their contents cannot be edited after publication.
+2. For reusable dependencies, attach a specific layer-version ARN. A layer holds versions of supplementary code or data; Lambda extracts the version into `/opt`. Layer versions are immutable, meaning their contents cannot be edited after publication.
 3. For image packaging, implement the Lambda Runtime API, the contract used to receive invocations and return results. A runtime interface client implements it. AWS Lambda base images include a runtime interface emulator for local testing. Images must use Linux, target one architecture, and support a read-only filesystem except `/tmp`. Store the image in Amazon Elastic Container Registry (ECR) in the function's Region. Changing an existing function between ZIP and image packaging requires a new function.
 4. Set environment variables, literal string pairs available to the code. They are version-specific.
 5. Publish a numbered version. Code and most configuration, including memory, layers, and environment variables, are fixed for that version. Operational settings such as triggers, destinations, and provisioned concurrency can still change.

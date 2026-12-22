@@ -2,6 +2,10 @@
 title: S3 Files
 level: associate
 order: 180
+revised:
+  - date: 2026-12-22
+    note: ECS S3 Files volumes now support the EC2 launch type.
+    cards: [s3-272]
 facts:
   - id: files-purpose
     text: S3 Files exposes a bucket or prefix as a shared file system for file-based applications.
@@ -28,8 +32,8 @@ facts:
     text: Mounting through an S3 Files endpoint needs the amazon-efs-utils client at version 4.0.0 or later.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-networking.html#s3-files-networking-how-clients-connect
   - id: files-ecs-support
-    text: ECS S3 Files volumes support Fargate and Managed Instances, but not the EC2 launch type.
-    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting-ecs.html
+    text: ECS S3 Files volumes support Fargate, Managed Instances and the EC2 launch type.
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/s3files-volumes.html
   - id: efs-file-storage
     text: Amazon EFS provides elastic shared file storage accessed through NFS.
     source: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
@@ -47,7 +51,7 @@ cards:
     facts: [files-client, files-auth-encryption]
   - id: s3-272
     q: Can an Amazon ECS task use an S3 Files volume on the EC2 launch type?
-    a: No. Use Fargate or ECS Managed Instances for this volume integration.
+    a: Yes. ECS S3 Files volumes also support Fargate and Managed Instances.
     trap: true
     facts: [files-ecs-support]
   - id: s3-273
@@ -70,7 +74,7 @@ Amazon S3 Files gives file-based applications a shared view of S3 objects. A fil
 
 1. Link an S3 file system to the bucket or prefix. Applications read and write files while S3 Files synchronizes changes with S3.
 2. Choose a VPC mount target, the network entry point in an Availability Zone, or S3 Files Endpoints for eligible AWS compute without a VPC attachment.
-3. On Linux EC2, install `amazon-efs-utils` and mount with type `s3files`. AWS Identity and Access Management (IAM) identifies the caller, and Transport Layer Security (TLS) encrypts the connection. ECS uses a file system volume in its task definition on Fargate or Managed Instances.
+3. On Linux EC2, install `amazon-efs-utils` and mount with type `s3files`. AWS Identity and Access Management (IAM) identifies the caller, and Transport Layer Security (TLS) encrypts the connection. ECS uses a file system volume in its task definition on Fargate, Managed Instances or the EC2 launch type.
 
 | Requirement | Choice |
 |---|---|
@@ -89,6 +93,6 @@ Amazon S3 Files gives file-based applications a shared view of S3 objects. A fil
 - VPC mount targets: at most one per Availability Zone, port `2049`.
 - S3 Files Endpoints: port `443`; client version `4.0.0` or later and explicit endpoint permissions.
 - IAM and TLS are required.
-- ECS volumes: Fargate or Managed Instances.
+- ECS volumes: Fargate, Managed Instances or the EC2 launch type.
 
-> **Trap:** Mounting S3 Files on an EC2 instance does not mean the ECS EC2 launch type supports S3 Files volumes. That task volume integration excludes it.
+> **Trap:** An ECS task on the EC2 launch type can use an S3 Files volume.

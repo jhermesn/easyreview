@@ -25,7 +25,7 @@ facts:
     text: Cross-Region inference routes requests across AWS Regions for more throughput; a geographic profile keeps processing inside a geography such as the US or EU, while a global profile can use any supported commercial Region.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
   - id: caching
-    text: Prompt caching reuses long, repeated prompt content, such as an uploaded document asked about many times, to reduce response latency and input token cost on supported models.
+    text: Prompt caching can reuse long, repeated prompt content on supported models to reduce latency and input token costs, but a cache hit is not guaranteed.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
   - id: routing
     text: Intelligent prompt routing offers one serverless endpoint that predicts response quality and routes each request to the best model within a model family, to optimize quality and cost.
@@ -44,8 +44,8 @@ cards:
     a: Provisioned Throughput (model units at a fixed hourly price, cheaper with a 1- or 6-month commitment).
     facts: [provisioned]
   - id: bedrock-010
-    q: A chatbot sends the same 20-page manual with every user question. Which Amazon Bedrock feature cuts the input token cost and latency?
-    a: Prompt caching, which reuses the cached manual instead of reprocessing it for each request.
+    q: A chatbot sends the same 20-page manual with every user question. Which Amazon Bedrock feature can reduce input token cost and latency?
+    a: Prompt caching can reuse the cached manual, but a cache hit is not guaranteed for every request.
     facts: [caching]
   - id: bedrock-011
     q: Which Amazon Bedrock inference profile type can increase throughput while keeping processing within a defined geography?
@@ -63,6 +63,10 @@ cards:
     q: How does Amazon Bedrock Provisioned Throughput affect the cost of model inference?
     a: "It provides a higher level of throughput at a fixed hourly cost, with discounts for longer commitments."
     facts: [provisioned]
+revised:
+  - date: 2026-12-22
+    note: Prompt caching does not guarantee a cache hit on every request.
+    cards: [bedrock-010]
 ---
 Bedrock pricing follows tokens. On-demand bills each input and output token; batch, caching, routing and service tiers lower the bill or raise performance; Provisioned Throughput buys reserved capacity by the hour.
 
@@ -76,7 +80,7 @@ Bedrock pricing follows tokens. On-demand bills each input and output token; bat
 | Flex tier | Latency-tolerant work | Discounted per token |
 | Priority tier | Fastest responses | Premium per token |
 
-1. Prompt caching cuts cost and latency when the same long context repeats.
+1. Prompt caching can reduce cost and latency when the same long context repeats, but a cache hit is not guaranteed.
 2. Intelligent prompt routing sends easy prompts to cheaper models in a family.
 3. Cross-Region inference adds throughput; geographic profiles keep data in one geography.
 

@@ -19,7 +19,7 @@ facts:
     text: Amazon Bedrock is in scope for compliance standards such as SOC and ISO and is HIPAA eligible.
     source: https://aws.amazon.com/bedrock/faqs/
   - id: provider-access
-    text: Model providers have no access to the Amazon Bedrock model deployment accounts, so they can't see Amazon Bedrock logs or customer prompts and completions.
+    text: Model providers cannot access Bedrock model deployment accounts or their logs and prompts. When Bedrock Gateway routes to a third-party endpoint, prompts and responses leave AWS and the provider's terms apply.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html
 cards:
   - id: bedrock-015
@@ -44,11 +44,14 @@ cards:
     trap: true
     facts: [invocation-logging]
 revised:
+  - date: 2026-12-22
+    note: Bedrock Gateway requests routed to third-party endpoints send prompts and responses outside AWS.
+    cards: []
   - date: 2026-12-17
     note: Model invocation logging only captures supported calls through bedrock-runtime, not bedrock-mantle, and large or binary data requires S3.
     cards: [bedrock-015, bedrock-016]
 ---
-Bedrock follows the shared responsibility model: AWS runs the infrastructure and keeps model providers out of it, and you decide who can call which model, how traffic flows and what gets logged.
+Bedrock follows the shared responsibility model: AWS runs the infrastructure, and you decide who can call which model, how traffic flows and what gets logged.
 
 ### How it works
 
@@ -70,5 +73,6 @@ Bedrock follows the shared responsibility model: AWS runs the infrastructure and
 - Invocation logging is off by default; destinations are CloudWatch Logs and S3.
 - Invocation logging does not capture calls through bedrock-mantle.
 - Model providers can't access Bedrock's deployment accounts.
+- Bedrock Gateway requests routed to third-party endpoints send prompts and responses outside AWS, under the provider's terms.
 
 > **Trap:** CloudTrail doesn't store prompt and response text. Model invocation logging can capture them for supported bedrock-runtime calls.

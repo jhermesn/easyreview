@@ -61,7 +61,7 @@ facts:
     text: Under the shared responsibility model for Amazon Bedrock, AWS protects the infrastructure, and the customer controls its content, access permissions and security settings.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html
   - id: provider-access
-    text: Model providers have no access to the Amazon Bedrock model deployment accounts, so they can't see Amazon Bedrock logs or customer prompts and completions.
+    text: Model providers cannot access Bedrock model deployment accounts or their logs and prompts. When Bedrock Gateway routes to a third-party endpoint, prompts and responses leave AWS and the provider's terms apply.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html
   - id: bedrock-privatelink
     text: An interface VPC endpoint with AWS PrivateLink gives a private connection from a VPC to Amazon Bedrock, so traffic doesn't cross the internet.
@@ -152,10 +152,13 @@ cards:
     facts: [citations]
   - id: reference-architectures-205
     q: "Can the model provider see a company's prompts and answers in Amazon Bedrock?"
-    a: "No. Providers have **no access** to the model deployment accounts. Under shared responsibility, the customer controls its content, access and settings."
+    a: "Providers cannot access Bedrock model deployment accounts. If Bedrock Gateway routes to a third-party endpoint, prompts and responses leave AWS and the provider's terms apply."
     trap: true
     facts: [provider-access, bedrock-shared]
 revised:
+  - date: 2026-12-22
+    note: Bedrock Gateway requests routed to third-party endpoints send prompts and responses outside AWS.
+    cards: [reference-architectures-205]
   - date: 2026-12-17
     note: Model invocation logging only captures supported calls through bedrock-runtime, not bedrock-mantle, and large or binary data requires S3.
     cards: [reference-architectures-199]

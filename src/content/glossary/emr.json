@@ -7,5 +7,5 @@
   {"term":"Spot Instance","aliases":["Spot"],"definition":"An EC2 instance using spare capacity that EC2 can interrupt when it needs the capacity back.","source":"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html#using-spot-instances"},
   {"term":"instance fleet","aliases":["instance fleets"],"definition":"A node configuration that can mix EC2 instance types and purchasing options.","source":"https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-overview.html#emr-overview-clusters"},
   {"term":"S3A","aliases":[],"definition":"A Hadoop connector for reading and writing data in Amazon S3.","source":"https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-file-systems.html#emr-plan-file-systems"},
-  {"term":"EMRFS","aliases":["EMR File System"],"definition":"An EMR file system that lets Hadoop applications read and write files in Amazon S3.","source":"https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-gs.html#emr-getting-started-prepare-storage"}
+  {"term":"EMRFS","aliases":["EMR File System"],"definition":"An EMR file system that lets Hadoop applications read and write files in Amazon S3.","source":"https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-fs.html"}
 ]

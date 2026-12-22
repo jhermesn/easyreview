@@ -9,6 +9,9 @@ revised:
   - date: 2026-12-17
     note: The console code editor works for .zip functions under 50 MB unzipped, not 3 MB.
     cards: []
+  - date: 2026-12-22
+    note: A Lambda layer is a parent resource for layer versions, and must be created before publishing new versions.
+    cards: []
 facts:
   - id: package-types
     text: A Lambda function's code ships either as a .zip file archive or as a container image, and the package type of an existing function can't be changed; a new function is needed.
@@ -29,7 +32,7 @@ facts:
     text: In CloudFormation, a .zip function points its Code property at an S3 bucket and key; Node.js and Python functions can also use inline code.
     source: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html#configuration-function-cloudformation
   - id: layer-what
-    text: A Lambda layer is a .zip archive of extra code or data, such as libraries, a custom runtime or configuration files.
+    text: A Lambda layer is a parent resource for versions packaged as .zip archives of extra code or data, such as libraries, a custom runtime or configuration files. Create the layer before publishing versions.
     source: https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html
   - id: layer-why
     text: Layers keep deployment packages small, let dependencies be updated apart from function code, share the same dependencies across functions and can pin an SDK version.
@@ -154,7 +157,7 @@ Lambda code ships as a .zip archive or as a container image. Layers and extensio
 ### How it works
 
 1. Choose the package type when you create the function; it can't change later.
-2. For a layer, package libraries, a custom runtime or configuration as a .zip and publish it as a layer version, an immutable snapshot with its own ARN.
+2. Create a layer, package libraries, a custom runtime or configuration as a .zip, and publish a layer version, an immutable snapshot with its own ARN.
 3. Add that exact layer version to each function. Lambda extracts it into `/opt`, where the runtime finds it.
 4. For an extension, add it (usually as a layer). During Init, Lambda starts every executable in `/opt/extensions/` before the function runs.
 
