@@ -144,7 +144,23 @@ export const certs: Cert[] = [
     ],
   },
   { id: 'ans-c01', code: 'ANS-C01', name: 'Advanced Networking - Specialty', level: 'specialty', page: awsCert('certified-advanced-networking-specialty'), domains: [], note: 'Retires December 31, 2026' },
-  { id: 'aib-c01', code: 'AIB-C01', name: 'AI Business Strategist', level: 'business', page: awsCert('certified-ai-business-strategist'), domains: [], note: 'Beta exam', beta: true },
+  {
+    id: 'aib-c01',
+    code: 'AIB-C01',
+    name: 'AI Business Strategist',
+    level: 'business',
+    page: awsCert('certified-ai-business-strategist'),
+    guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html',
+    note: 'Beta exam',
+    beta: true,
+    draft: true,
+    domains: [
+      { id: 'd1', name: 'AI Fundamentals and Literacy', weight: 24 },
+      { id: 'd2', name: 'AI Strategy and Business Value Creation', weight: 28 },
+      { id: 'd3', name: 'AI Governance and Responsible AI Leadership', weight: 24 },
+      { id: 'd4', name: 'Business Readiness, Leadership, and AI Transformation', weight: 24 },
+    ],
+  },
 ];
 
 const showDraftCerts = import.meta.env?.DEV || (typeof process !== 'undefined' && process.env.DRAFT_CERTS === '1');

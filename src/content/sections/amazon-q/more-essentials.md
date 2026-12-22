@@ -7,7 +7,7 @@ facts:
     text: Amazon Q Business is a fully managed generative AI assistant that answers questions, summarizes, generates content and completes tasks based on enterprise data, with permissions-aware responses and citations.
     source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html#what-is
   - id: business-closed
-    text: Amazon Q Business stopped accepting new customers on July 31, 2026; AWS points to Amazon Quick Suite for similar capabilities, and existing customers can keep using it.
+    text: Amazon Q Business stopped accepting new customers on July 31, 2026; AWS points to AWS Quick (earlier Amazon Quick Suite) for similar capabilities, and existing customers can keep using it.
     source: https://docs.aws.amazon.com/decision-guides/latest/generative-ai-on-aws-how-to-choose/guide.html#understand
   - id: bedrock
     text: Amazon Q Developer and Amazon Q Business are built on Amazon Bedrock and use its automated abuse detection.
@@ -21,7 +21,7 @@ facts:
 cards:
   - id: amazon-q-002
     q: Employees want a generative AI assistant that answers HR and IT questions from company documents, respecting their permissions. Which AWS service was built for this?
-    a: Amazon Q Business. It closed to new customers on July 31, 2026, and AWS points to Amazon Quick Suite.
+    a: Amazon Q Business. It closed to new customers on July 31, 2026, and AWS points to AWS Quick (earlier Amazon Quick Suite).
     facts: [business, business-closed]
   - id: amazon-q-003
     q: Which AWS service are the Amazon Q assistants built on?
@@ -61,6 +61,6 @@ Amazon Q Developer helps people understand, build, extend and operate AWS applic
 
 - Amazon Q Developer and Amazon Q Business are built on Amazon Bedrock.
 - Amazon Q Developer has a Free tier and a paid Pro subscription.
-- Amazon Q Business stopped accepting new customers on July 31, 2026; AWS points to Amazon Quick Suite for similar capabilities.
+- Amazon Q Business stopped accepting new customers on July 31, 2026; AWS points to AWS Quick (earlier Amazon Quick Suite) for similar capabilities.
 
 > **Trap:** Amazon Q Business stopped accepting new customers, but existing customers can keep using it.

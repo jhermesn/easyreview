@@ -1,0 +1,729 @@
+{
+  "cert": "aib-c01",
+  "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html",
+  "retrieved": "2026-12-22",
+  "domains": [
+    {
+      "id": "d1",
+      "name": "AI Fundamentals and Literacy",
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": "Describe core AI concepts and define terminology.",
+          "items": [
+            {
+              "id": "1.1.s1",
+              "kind": "skill",
+              "text": "Recognize and explain fundamental AI concepts in business contexts (for example, algorithms, models, training, inference, predictions).",
+              "sections": [
+                "ai-ml-fundamentals/ai-ml-and-deep-learning",
+                "ml-lifecycle/training-and-model-fit"
+              ]
+            },
+            {
+              "id": "1.1.s2",
+              "kind": "skill",
+              "text": "Distinguish between AI, machine learning (ML), and generative AI (GenAI).",
+              "sections": [
+                "ai-ml-fundamentals/ai-ml-and-deep-learning",
+                "generative-ai/foundation-models-and-llms"
+              ]
+            },
+            {
+              "id": "1.1.s3",
+              "kind": "skill",
+              "text": "Distinguish between structured and unstructured data and explain the relevance of data types for AI.",
+              "sections": [
+                "ai-ml-fundamentals/types-of-data"
+              ]
+            },
+            {
+              "id": "1.1.s4",
+              "kind": "skill",
+              "text": "Describe why data quality matters for AI outcomes.",
+              "sections": [
+                "ai-ml-fundamentals/types-of-data",
+                "ai-adoption/data-readiness-and-ownership",
+                "responsible-ai/bias-and-datasets"
+              ]
+            },
+            {
+              "id": "1.1.s5",
+              "kind": "skill",
+              "text": "Explain concepts related to training an AI model by using historical data.",
+              "sections": [
+                "ai-ml-fundamentals/learning-paradigms",
+                "ml-lifecycle/training-and-model-fit"
+              ]
+            },
+            {
+              "id": "1.1.s6",
+              "kind": "skill",
+              "text": "Ensure awareness of global frameworks and unified AI vocabulary (for example, ISO/IEC 23053, ISO/IEC 42001).",
+              "sections": [
+                "ai-security-governance/governance-structures"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Identify and select appropriate AI solution types.",
+          "items": [
+            {
+              "id": "1.2.s1",
+              "kind": "skill",
+              "text": "Determine when to use rule-based automation and when to use AI solutions.",
+              "sections": [
+                "ai-strategy/when-ai-is-not-the-answer"
+              ]
+            },
+            {
+              "id": "1.2.s2",
+              "kind": "skill",
+              "text": "Distinguish AI agents from other AI solutions and identify the core capabilities of AI agents (for example, autonomy, tool use, agent-to-agent communication, and orchestration strategies).",
+              "sections": [
+                "agentic-ai/agents-and-tools",
+                "agentic-ai/multi-agent-systems-and-memory",
+                "quicksight/ai-assistant-for-work"
+              ]
+            },
+            {
+              "id": "1.2.s3",
+              "kind": "skill",
+              "text": "Describe why AI solutions require ongoing monitoring and updates to detect and remediate model drift and performance changes.",
+              "sections": [
+                "ai-security-governance/monitoring-ai-in-production",
+                "ai-security-governance/drift-signals-and-retraining"
+              ]
+            },
+            {
+              "id": "1.2.s4",
+              "kind": "skill",
+              "text": "Establish transparent classification of AI tools (for example, approved, blocked, under evaluation) to mitigate shadow AI risks.",
+              "sections": [
+                "ai-security-governance/shadow-ai"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Apply GenAI concepts and techniques.",
+          "items": [
+            {
+              "id": "1.3.s1",
+              "kind": "skill",
+              "text": "Apply basic prompt engineering principles to achieve desired AI outputs.",
+              "sections": [
+                "prompt-engineering/prompt-techniques",
+                "generative-ai/diagnosing-genai-problems",
+                "prompt-engineering/testing-prompt-changes"
+              ]
+            },
+            {
+              "id": "1.3.s2",
+              "kind": "skill",
+              "text": "Identify when token limits or context window constraints affect GenAI system performance.",
+              "sections": [
+                "generative-ai/tokens-and-embeddings",
+                "generative-ai/diagnosing-genai-problems"
+              ]
+            },
+            {
+              "id": "1.3.s3",
+              "kind": "skill",
+              "text": "Recognize how model adaptation techniques (for example, Retrieval Augmented Generation [RAG], fine-tuning) improve AI responses for specific business needs.",
+              "sections": [
+                "fm-customization/choosing-a-customization-approach",
+                "bedrock/knowledge-bases-and-rag",
+                "generative-ai/diagnosing-genai-problems",
+                "reference-architectures/governed-ai-assistant"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "name": "AI Strategy and Business Value Creation",
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": "Develop AI strategies that align with business objectives.",
+          "items": [
+            {
+              "id": "2.1.s1",
+              "kind": "skill",
+              "text": "Identify high-impact AI use cases across business functions (for example, customer operations, sales and marketing, research and development, software development) and map AI capabilities to specific business outcomes.",
+              "sections": [
+                "ai-strategy/choosing-use-cases",
+                "generative-ai/capabilities-and-limitations"
+              ]
+            },
+            {
+              "id": "2.1.s2",
+              "kind": "skill",
+              "text": "Evaluate build-buy-partner decisions for AI implementations (by considering factors including budget, timelines, capabilities, vendor proposals, and regulatory compliance requirements).",
+              "sections": [
+                "ai-strategy/build-buy-or-partner",
+                "generative-ai/choosing-aws-genai-services",
+                "marketplace/buying-software",
+                "quicksight/ai-assistant-for-work",
+                "ai-strategy/supplier-contracts-and-switching-costs"
+              ]
+            },
+            {
+              "id": "2.1.s3",
+              "kind": "skill",
+              "text": "Prioritize AI initiatives based on business value, feasibility, sustainability, and strategic alignment (by deciding to scale, pause, or terminate initiatives).",
+              "sections": [
+                "ai-strategy/prioritizing-initiatives",
+                "ai-strategy/scale-pause-or-stop"
+              ]
+            },
+            {
+              "id": "2.1.s4",
+              "kind": "skill",
+              "text": "Determine when AI is not the appropriate solution for a business problem.",
+              "sections": [
+                "ai-strategy/when-ai-is-not-the-answer"
+              ]
+            },
+            {
+              "id": "2.1.s5",
+              "kind": "skill",
+              "text": "Evaluate key considerations when preparing to transition business processes to AI-based solutions or between AI platforms (for example, business continuity, cost implications, data readiness, performance impact).",
+              "sections": [
+                "ai-strategy/moving-a-process-to-ai",
+                "ai-strategy/supplier-contracts-and-switching-costs"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Measure and demonstrate AI business value.",
+          "items": [
+            {
+              "id": "2.2.s1",
+              "kind": "skill",
+              "text": "Define key performance indicators (KPIs) for AI initiatives, including tangible benefits (for example, cost reduction, revenue growth) and intangible benefits (for example, customer satisfaction, employee productivity).",
+              "sections": [
+                "ai-strategy/kpis-and-baselines",
+                "fm-evaluation/business-and-application-metrics",
+                "ai-strategy/attribution-and-leading-indicators"
+              ]
+            },
+            {
+              "id": "2.2.s2",
+              "kind": "skill",
+              "text": "Establish baseline metrics before implementing AI solutions to accurately measure AI adoption effects.",
+              "sections": [
+                "ai-strategy/kpis-and-baselines",
+                "ai-strategy/attribution-and-leading-indicators"
+              ]
+            },
+            {
+              "id": "2.2.s3",
+              "kind": "skill",
+              "text": "Calculate AI return on investment (ROI) by using comprehensive frameworks (for example, time savings, cost reduction, revenue growth, productivity gains).",
+              "sections": [
+                "ai-strategy/return-on-investment"
+              ]
+            },
+            {
+              "id": "2.2.s4",
+              "kind": "skill",
+              "text": "Identify leading indicators that predict AI project success.",
+              "sections": [
+                "ai-strategy/kpis-and-baselines",
+                "ai-strategy/attribution-and-leading-indicators"
+              ]
+            },
+            {
+              "id": "2.2.s5",
+              "kind": "skill",
+              "text": "Implement basic cost factor controls for AI implementations, including cost planning and optimization strategies.",
+              "sections": [
+                "ai-strategy/pricing-models-and-cost-control",
+                "bedrock/pricing-and-throughput",
+                "billing-and-cost-management/cost-explorer",
+                "billing-and-cost-management/pricing-calculator",
+                "billing-and-cost-management/budgets",
+                "billing-and-cost-management/cost-allocation-tags",
+                "ai-strategy/ai-running-costs",
+                "ai-strategy/charging-teams-for-ai"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Position AI for competitive advantage.",
+          "items": [
+            {
+              "id": "2.3.s1",
+              "kind": "skill",
+              "text": "Assess competitive landscapes and identify advantages to adopting AI.",
+              "sections": [
+                "ai-strategy/competitive-advantage"
+              ]
+            },
+            {
+              "id": "2.3.s2",
+              "kind": "skill",
+              "text": "Identify opportunities to transform business models by using AI solutions.",
+              "sections": [
+                "ai-strategy/competitive-advantage"
+              ]
+            },
+            {
+              "id": "2.3.s3",
+              "kind": "skill",
+              "text": "Describe how AI creates sustainable competitive advantages and operational improvements.",
+              "sections": [
+                "ai-strategy/competitive-advantage"
+              ]
+            },
+            {
+              "id": "2.3.s4",
+              "kind": "skill",
+              "text": "Determine appropriate AI investment levels based on industry maturity and competitive dynamics.",
+              "sections": [
+                "ai-strategy/prioritizing-initiatives",
+                "ai-strategy/competitive-advantage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "name": "AI Governance and Responsible AI Leadership",
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": "Apply responsible AI principles to business decisions.",
+          "items": [
+            {
+              "id": "3.1.s1",
+              "kind": "skill",
+              "text": "Apply responsible AI principles and dimensions (for example, fairness, explainability, privacy, safety, transparency, robustness) to business scenarios.",
+              "sections": [
+                "responsible-ai/dimensions-of-responsible-ai",
+                "responsible-ai/transparency-and-explainability"
+              ]
+            },
+            {
+              "id": "3.1.s2",
+              "kind": "skill",
+              "text": "Navigate tradeoffs when business objectives conflict with responsible AI principles.",
+              "sections": [
+                "responsible-ai/tradeoffs-and-governance-by-design"
+              ]
+            },
+            {
+              "id": "3.1.s3",
+              "kind": "skill",
+              "text": "Identify when responsible AI practices should be integrated into AI project planning to ensure governance by design.",
+              "sections": [
+                "responsible-ai/tradeoffs-and-governance-by-design",
+                "well-architected/ai-lenses",
+                "ai-security-governance/governance-across-the-lifecycle"
+              ]
+            },
+            {
+              "id": "3.1.s4",
+              "kind": "skill",
+              "text": "Recognize circumstances when AI systems require human oversight and identify appropriate safeguards (for example, hallucination detection, guardrails, escalation criteria).",
+              "sections": [
+                "responsible-ai/human-oversight-and-escalation",
+                "bedrock/guardrails",
+                "ai-security-governance/grounding-and-hallucinations",
+                "responsible-ai/routing-cases-to-people",
+                "reference-architectures/governed-ai-assistant"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Establish AI governance structures and ensure regulatory compliance.",
+          "items": [
+            {
+              "id": "3.2.s1",
+              "kind": "skill",
+              "text": "Establish AI governance structures that have appropriate cross-functional representation and clear accountability.",
+              "sections": [
+                "ai-security-governance/governance-structures",
+                "ai-security-governance/governance-across-the-lifecycle"
+              ]
+            },
+            {
+              "id": "3.2.s2",
+              "kind": "skill",
+              "text": "Identify and address regulatory compliance risks for business processes that use AI.",
+              "sections": [
+                "ai-security-governance/risk-classification",
+                "ai-security-governance/governance-structures",
+                "artifact/reports-and-agreements",
+                "ai-security-governance/regulated-processes-and-evidence"
+              ]
+            },
+            {
+              "id": "3.2.s3",
+              "kind": "skill",
+              "text": "Identify appropriate access controls and data security measures for AI systems.",
+              "sections": [
+                "ai-security-governance/data-governance",
+                "ai-security-governance/data-consent-and-residency",
+                "ai-security-governance/securing-ai-workloads",
+                "shared-responsibility/security-of-and-in-the-cloud"
+              ]
+            },
+            {
+              "id": "3.2.s4",
+              "kind": "skill",
+              "text": "Apply AI risk classification frameworks to prioritize governance and compliance decisions across the AI lifecycle.",
+              "sections": [
+                "ai-security-governance/risk-classification"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Identify enterprise AI risks and direct mitigation strategies.",
+          "items": [
+            {
+              "id": "3.3.s1",
+              "kind": "skill",
+              "text": "Identify the need for risk controls and monitoring mechanisms for AI systems in production.",
+              "sections": [
+                "ai-security-governance/monitoring-ai-in-production",
+                "responsible-ai/human-oversight-and-escalation",
+                "ai-security-governance/drift-signals-and-retraining",
+                "responsible-ai/routing-cases-to-people",
+                "reference-architectures/governed-ai-assistant"
+              ]
+            },
+            {
+              "id": "3.3.s2",
+              "kind": "skill",
+              "text": "Recognize that bias can occur at multiple stages of the AI lifecycle and explain the importance of ongoing monitoring for bias drift.",
+              "sections": [
+                "responsible-ai/bias-and-datasets",
+                "ai-security-governance/monitoring-ai-in-production",
+                "responsible-ai/bias-across-the-lifecycle"
+              ]
+            },
+            {
+              "id": "3.3.s3",
+              "kind": "skill",
+              "text": "Manage harmful content risks and intellectual property (IP) concerns for AI systems.",
+              "sections": [
+                "responsible-ai/generative-ai-risks",
+                "bedrock/guardrails"
+              ]
+            },
+            {
+              "id": "3.3.s4",
+              "kind": "skill",
+              "text": "Identify and mitigate risks related to AI system reliability (for example, hallucinations, data quality degradation, model drift).",
+              "sections": [
+                "ai-security-governance/monitoring-ai-in-production",
+                "ai-security-governance/grounding-and-hallucinations",
+                "ai-security-governance/drift-signals-and-retraining",
+                "ai-adoption/keeping-data-current"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "name": "Business Readiness, Leadership, and AI Transformation",
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": "Assess AI business readiness and maturity.",
+          "items": [
+            {
+              "id": "4.1.s1",
+              "kind": "skill",
+              "text": "Assess business readiness to adopt AI across critical dimensions (for example, leadership alignment, data quality, cultural preparedness, technical infrastructure, governance frameworks).",
+              "sections": [
+                "ai-adoption/readiness-and-capability-gaps",
+                "cloud-adoption/cloud-adoption-framework",
+                "cloud-adoption/choosing-ai-adoption-guidance"
+              ]
+            },
+            {
+              "id": "4.1.s2",
+              "kind": "skill",
+              "text": "Apply AI maturity models to evaluate where an enterprise is in its AI journey (for example, experimentation, enterprise-scale deployment).",
+              "sections": [
+                "ai-adoption/maturity-levels",
+                "cloud-adoption/choosing-ai-adoption-guidance"
+              ]
+            },
+            {
+              "id": "4.1.s3",
+              "kind": "skill",
+              "text": "Identify specific capability gaps across people, process, technology, and governance that prevent successful AI transformations.",
+              "sections": [
+                "ai-adoption/readiness-and-capability-gaps"
+              ]
+            },
+            {
+              "id": "4.1.s4",
+              "kind": "skill",
+              "text": "Prioritize development investments and create progression pathways based on strategic objectives and the current business maturity level.",
+              "sections": [
+                "ai-adoption/maturity-levels",
+                "ai-adoption/readiness-and-capability-gaps"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Establish data and infrastructure foundations for AI.",
+          "items": [
+            {
+              "id": "4.2.s1",
+              "kind": "skill",
+              "text": "Evaluate data readiness, including data quality, accessibility, and the effects of data silos on AI initiatives.",
+              "sections": [
+                "ai-adoption/data-readiness-and-ownership",
+                "ai-adoption/combining-data-across-systems",
+                "ai-adoption/keeping-data-current"
+              ]
+            },
+            {
+              "id": "4.2.s2",
+              "kind": "skill",
+              "text": "Describe the importance of data strategies, data ownership, and data sharing frameworks that provide the foundation for AI.",
+              "sections": [
+                "ai-adoption/data-readiness-and-ownership",
+                "ai-security-governance/data-governance",
+                "ai-security-governance/data-consent-and-residency",
+                "ai-adoption/combining-data-across-systems"
+              ]
+            },
+            {
+              "id": "4.2.s3",
+              "kind": "skill",
+              "text": "Assess foundational technology and infrastructure requirements to support AI initiatives.",
+              "sections": [
+                "ai-adoption/infrastructure-readiness",
+                "sagemaker-ai/build-train-and-deploy-models",
+                "ai-adoption/keeping-data-current"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Lead enterprise-wide change and build AI-ready workforce capabilities.",
+          "items": [
+            {
+              "id": "4.3.s1",
+              "kind": "skill",
+              "text": "Establish executive sponsorship and leadership alignment to identify and empower AI champions to sustain momentum across an enterprise.",
+              "sections": [
+                "ai-adoption/sponsors-champions-and-teams"
+              ]
+            },
+            {
+              "id": "4.3.s2",
+              "kind": "skill",
+              "text": "Build cross-functional teams that represent diverse areas of expertise (for example, business leads, technical experts, legal, compliance) and assign clear accountability standards for AI initiatives.",
+              "sections": [
+                "ai-adoption/sponsors-champions-and-teams"
+              ]
+            },
+            {
+              "id": "4.3.s3",
+              "kind": "skill",
+              "text": "Create transparent communication strategies that address workforce concerns about AI (for example, implementation timelines, outcome expectations, effects on workforce roles).",
+              "sections": [
+                "ai-adoption/communication-and-culture"
+              ]
+            },
+            {
+              "id": "4.3.s4",
+              "kind": "skill",
+              "text": "Recognize cultural barriers to AI adoption (for example, risk aversion, resistance to change, fear of failure) and identify leadership interventions to address these concerns.",
+              "sections": [
+                "ai-adoption/communication-and-culture"
+              ]
+            },
+            {
+              "id": "4.3.s5",
+              "kind": "skill",
+              "text": "Determine appropriate workforce development approaches to accelerate enterprise-wide AI literacy (for example, proof of concept [POC] programs, hackathons, training programs, responsible AI training).",
+              "sections": [
+                "ai-adoption/ai-literacy-and-new-roles"
+              ]
+            },
+            {
+              "id": "4.3.s6",
+              "kind": "skill",
+              "text": "Identify opportunities to transition human roles from manual operations to human oversight and collaboration with AI systems, and make strategic decisions that balance human strengths (for example, critical thinking, empathy, creativity) with AI capabilities.",
+              "sections": [
+                "ai-adoption/ai-literacy-and-new-roles",
+                "responsible-ai/human-oversight-and-escalation",
+                "responsible-ai/routing-cases-to-people"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "Scale AI from pilots to enterprise-wide deployments.",
+          "items": [
+            {
+              "id": "4.4.s1",
+              "kind": "skill",
+              "text": "Apply iterative transformation approaches that progress through phases (for example, envision, experiment, launch, scale).",
+              "sections": [
+                "ai-adoption/maturity-levels",
+                "ai-adoption/scaling-and-centers-of-excellence"
+              ]
+            },
+            {
+              "id": "4.4.s2",
+              "kind": "skill",
+              "text": "Implement scaling methodologies that start with short-term wins and build toward enterprise-wide deployments.",
+              "sections": [
+                "ai-adoption/scaling-and-centers-of-excellence",
+                "ai-adoption/expanding-to-more-teams"
+              ]
+            },
+            {
+              "id": "4.4.s3",
+              "kind": "skill",
+              "text": "Establish AI centers of excellence (COEs) and cross-functional collaboration mechanisms to support scaling.",
+              "sections": [
+                "ai-adoption/scaling-and-centers-of-excellence"
+              ]
+            },
+            {
+              "id": "4.4.s4",
+              "kind": "skill",
+              "text": "Establish continuous feedback mechanisms and success metrics to track AI initiative progress and long-term value.",
+              "sections": [
+                "ai-adoption/from-pilot-to-production",
+                "ai-strategy/kpis-and-baselines",
+                "ai-adoption/expanding-to-more-teams"
+              ]
+            },
+            {
+              "id": "4.4.s5",
+              "kind": "skill",
+              "text": "Address the transition of AI initiatives from experimental to production-grade, including governance and operational requirements.",
+              "sections": [
+                "ai-adoption/from-pilot-to-production",
+                "reference-architectures/governed-ai-assistant"
+              ]
+            },
+            {
+              "id": "4.4.s6",
+              "kind": "skill",
+              "text": "Evaluate multiple factors throughout AI scaling initiatives across an enterprise to ensure business continuity and performance.",
+              "sections": [
+                "ai-adoption/scaling-and-centers-of-excellence",
+                "ai-adoption/from-pilot-to-production",
+                "ai-adoption/expanding-to-more-teams"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [],
+  "services": [
+    {
+      "category": "AI and Machine Learning",
+      "services": [
+        {
+          "name": "Amazon Bedrock",
+          "unit": "bedrock"
+        },
+        {
+          "name": "Amazon SageMaker AI",
+          "unit": "sagemaker-ai"
+        }
+      ]
+    },
+    {
+      "category": "Business Intelligence",
+      "services": [
+        {
+          "name": "Amazon Quick",
+          "unit": "quicksight"
+        }
+      ]
+    },
+    {
+      "category": "Cloud Strategy and Governance",
+      "services": [
+        {
+          "name": "AWS Cloud Adoption Framework (AWS CAF)",
+          "sections": [
+            "cloud-adoption/cloud-adoption-framework"
+          ]
+        },
+        {
+          "name": "AWS shared responsibility model",
+          "unit": "shared-responsibility"
+        }
+      ]
+    },
+    {
+      "category": "Pricing and Cost Management",
+      "services": [
+        {
+          "name": "AWS AI service pricing structures",
+          "sections": [
+            "ai-strategy/pricing-models-and-cost-control"
+          ]
+        },
+        {
+          "name": "AWS Cost Explorer",
+          "sections": [
+            "billing-and-cost-management/cost-explorer"
+          ]
+        },
+        {
+          "name": "AWS Marketplace",
+          "unit": "marketplace"
+        },
+        {
+          "name": "AWS Pricing Calculator",
+          "sections": [
+            "billing-and-cost-management/pricing-calculator"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Customer assistant with safeguards, human review and named owners",
+      "items": [
+        "1.3.s3",
+        "3.1.s4",
+        "3.3.s1",
+        "4.4.s5"
+      ],
+      "section": "reference-architectures/governed-ai-assistant"
+    }
+  ]
+}

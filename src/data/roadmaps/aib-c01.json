@@ -1,0 +1,117 @@
+{
+  "cert": "aib-c01",
+  "stages": [
+    {
+      "id": "concepts",
+      "title": {
+        "en": "AI vocabulary",
+        "pt-br": "Vocabulário de IA"
+      },
+      "goal": {
+        "en": "What AI, ML and generative AI are, how models learn, and why data quality decides the result.",
+        "pt-br": "O que são IA, ML e IA generativa, como os modelos aprendem e por que a qualidade dos dados decide o resultado."
+      },
+      "units": [
+        "ai-ml-fundamentals",
+        "ml-lifecycle",
+        "generative-ai"
+      ]
+    },
+    {
+      "id": "genai",
+      "title": {
+        "en": "Generative AI and agents",
+        "pt-br": "IA generativa e agentes"
+      },
+      "goal": {
+        "en": "How prompts, company data and agents shape what a solution can do.",
+        "pt-br": "Como prompts, dados da empresa e agentes definem o que uma solução consegue fazer."
+      },
+      "units": [
+        "prompt-engineering",
+        "fm-customization",
+        "agentic-ai"
+      ]
+    },
+    {
+      "id": "services",
+      "title": {
+        "en": "The AWS offer",
+        "pt-br": "A oferta da AWS"
+      },
+      "goal": {
+        "en": "What Amazon Bedrock, SageMaker AI and AWS Quick are for, at the level a business decision needs.",
+        "pt-br": "Para que servem o Amazon Bedrock, o SageMaker AI e o AWS Quick, no nível que uma decisão de negócio pede."
+      },
+      "units": [
+        "bedrock",
+        "sagemaker-ai",
+        "quicksight"
+      ]
+    },
+    {
+      "id": "strategy",
+      "title": {
+        "en": "Strategy and value",
+        "pt-br": "Estratégia e valor"
+      },
+      "goal": {
+        "en": "Choose and fund use cases, measure them against a baseline and keep the cost under control.",
+        "pt-br": "Escolher e financiar casos de uso, medir contra uma linha de base e manter o custo sob controle."
+      },
+      "units": [
+        "ai-strategy",
+        "fm-evaluation",
+        "marketplace",
+        "billing-and-cost-management"
+      ]
+    },
+    {
+      "id": "governance",
+      "title": {
+        "en": "Governance and responsible AI",
+        "pt-br": "Governança e IA responsável"
+      },
+      "goal": {
+        "en": "Decide who approves, which risks need stricter controls and where people keep the decision.",
+        "pt-br": "Decidir quem aprova, quais riscos pedem controles mais rígidos e onde as pessoas mantêm a decisão."
+      },
+      "units": [
+        "responsible-ai",
+        "ai-security-governance",
+        "shared-responsibility",
+        "artifact",
+        "well-architected"
+      ]
+    },
+    {
+      "id": "transformation",
+      "title": {
+        "en": "Readiness, change and scale",
+        "pt-br": "Prontidão, mudança e escala"
+      },
+      "goal": {
+        "en": "Prepare data and people, then move from a pilot to use across the company.",
+        "pt-br": "Preparar dados e pessoas e então levar um piloto ao uso em toda a empresa."
+      },
+      "units": [
+        "ai-adoption",
+        "cloud-adoption"
+      ]
+    },
+    {
+      "id": "reference-architectures",
+      "title": {
+        "en": "Reference architectures",
+        "pt-br": "Arquiteturas de referência"
+      },
+      "goal": {
+        "en": "A complete AI assistant that shows where data, controls and approvals sit.",
+        "pt-br": "Um assistente de IA completo que mostra onde ficam dados, controles e aprovações."
+      },
+      "units": [
+        "reference-architectures"
+      ]
+    }
+  ]
+}

@@ -24,6 +24,9 @@ facts:
   - id: a2a
     text: Amazon Bedrock AgentCore supports agent protocols such as MCP and Agent2Agent (A2A).
     source: https://docs.aws.amazon.com/decision-guides/latest/generative-ai-on-aws-how-to-choose/guide.html#understand
+  - id: fallback
+    text: "An orchestrator needs a planned fallback for each critical agent: retry temporary failures, use an alternative for permanent ones, and tell users or later systems when quality is reduced."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentrel04-bp03.html
 cards:
   - id: agentic-ai-008
     q: A support request needs billing, shipping and technical knowledge. One agent splits the request and sends parts to three expert agents, then combines their answers. Which pattern is this?
@@ -46,6 +49,11 @@ cards:
     a: "No. Multiple agents add coordination cost and failure points; use them when the task needs separate specialties."
     trap: true
     facts: [multi-agent, specialized]
+  - id: agentic-ai-016
+    q: One specialized agent fails in a multi-agent process, and the coordinator still sends a complete-looking result. What should the design include?
+    a: "A defined way to handle failures: retry, use an alternative agent or escalate, and say clearly that part of the result is missing or reduced."
+    trap: true
+    facts: [fallback, orchestrator]
 ---
 When one agent can't hold all the skills or context, a multi-agent system splits the work among specialized agents, coordinated by an orchestrator or by peers. Memory lets agents carry context within a session and across sessions.
 
@@ -66,6 +74,7 @@ When one agent can't hold all the skills or context, a multi-agent system splits
 ### Exam cues
 
 - If the question says one agent breaks down requests and delegates to specialists, think supervisor (orchestrator) pattern.
+- If the question says one agent fails or returns nothing, think a planned fallback in the coordinator, because one failure should not stop or falsify the whole result.
 - If the question says remember within a session versus across sessions, think short-term versus long-term memory.
 - If the question says agents communicating with agents, think A2A; agents to tools, think MCP.
 

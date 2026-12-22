@@ -18,6 +18,9 @@ facts:
   - id: time-series
     text: Time series data is a sequence of data points recorded over a time interval, such as a stock price, an instance's CPU use or an IoT sensor's temperature over time.
     source: https://docs.aws.amazon.com/timestream/latest/developerguide/concepts.html
+  - id: genai-data
+    text: Traditional machine learning usually depends on structured, labeled data; generative AI relies on large volumes of unstructured data such as text, images, audio and video.
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/introduction.html
 cards:
   - id: ai-ml-fundamentals-014
     q: What type of data is a sequence of measurements recorded over time?
@@ -39,6 +42,10 @@ cards:
     q: A spreadsheet of customers with age, income and plan columns is which data type?
     a: Structured, tabular data.
     facts: [structured]
+  - id: ai-ml-fundamentals-030
+    q: A company has years of sales tables and a large archive of recorded calls. Which data suits a sales forecast, and which suits an assistant that answers questions about the calls?
+    a: The sales tables suit the forecast, a traditional ML task on structured data. The recordings are unstructured data, which generative AI can work with.
+    facts: [genai-data, structured, unstructured]
 ---
 The kind of data you have shapes which model you can build. Supervised learning needs labeled data; text, images and audio are unstructured; sales by day are time series.
 
@@ -59,6 +66,7 @@ The kind of data you have shapes which model you can build. Supervised learning 
 
 - If the question says rows and columns with a fixed schema, think structured (tabular) data.
 - If the question says readings over time or forecasting, think time series data.
+- If the question says tables and a score or forecast, think traditional ML; if it says documents or recordings and an assistant, think generative AI.
 - If the question says the model learns badly from inconsistent labels, think label quality and ground truth.
 
 ### Remember

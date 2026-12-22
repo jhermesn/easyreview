@@ -1,7 +1,7 @@
 ---
 title: Reference architectures
 names: []
-summary: Complete multi-service designs that associate and professional exams describe in their scenarios, drawn end to end with the reason behind each piece.
+summary: Complete multi-service designs that exams describe in their scenarios, drawn end to end with the reason behind each piece.
 icon: group-aws-cloud
 category: cloud-concepts
 ---

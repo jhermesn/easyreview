@@ -31,6 +31,9 @@ facts:
   - id: interpretability
     text: Model interpretability is the ability to understand and explain the reasoning behind a model's outputs.
     source: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/definitions.html
+  - id: regulated-explanations
+    text: Regulated fields may need reliable explanations of model predictions; a lending application, for example, may have to explain them to loan officers and customers.
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html
 cards:
   - id: responsible-ai-015
     q: A regulator requires a bank to explain which factors drove each individual loan decision. Which technique gives per-prediction explanations?
@@ -65,6 +68,11 @@ cards:
     a: "Not automatically. Open weights help inspection, but you still need documentation of training data, licensing and explanation methods."
     trap: true
     facts: [interpretability, model-cards]
+  - id: responsible-ai-062
+    q: The law requires a company to give customers a reason when an automated system declines them. Is a more accurate model that cannot be explained acceptable?
+    a: No. Explainability is a requirement for this use, so choose a model or method that can give the reason. Accuracy does not replace it.
+    trap: true
+    facts: [regulated-explanations, explainability]
 ---
 A transparent system tells people that AI is involved and how it was built; an explainable model lets you see why it produced an output. Both build trust, support audits and satisfy regulators.
 
@@ -92,6 +100,7 @@ A transparent system tells people that AI is involved and how it was built; an e
 ### Remember
 
 - Interpretability: understand the model's internal reasoning. Explainability: explain why it produced an output.
+- Where rules demand a reason for a decision, explainability is a requirement.
 - Simpler models are more transparent; complex ones often more accurate.
 
 > **Trap:** Explaining a model and documenting it are different jobs. Model Cards document; SHAP and PDPs explain.

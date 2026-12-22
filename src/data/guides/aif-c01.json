@@ -18,7 +18,9 @@
               "sections": [
                 "ai-ml-fundamentals/ai-ml-and-deep-learning",
                 "ml-lifecycle/training-and-model-fit",
+                "ml-lifecycle/overfitting-and-validation",
                 "generative-ai/foundation-models-and-llms",
+                "generative-ai/model-architectures",
                 "generative-ai/tokens-and-embeddings",
                 "responsible-ai/bias-and-datasets",
                 "ai-ml-fundamentals/common-algorithms"
@@ -101,6 +103,7 @@
                 "rekognition/image-and-video-analysis",
                 "textract/document-text-extraction",
                 "bedrock/knowledge-bases-and-rag",
+                "bedrock/ingestion-and-vector-stores",
                 "agentic-ai/agents-and-tools",
                 "kendra/intelligent-search"
               ]
@@ -146,6 +149,7 @@
               "sections": [
                 "ml-lifecycle/lifecycle-phases",
                 "ml-lifecycle/training-and-model-fit",
+                "ml-lifecycle/overfitting-and-validation",
                 "reference-architectures/ml-lifecycle-on-sagemaker"
               ]
             },
@@ -231,7 +235,9 @@
               "sections": [
                 "generative-ai/tokens-and-embeddings",
                 "generative-ai/foundation-models-and-llms",
+                "generative-ai/model-architectures",
                 "bedrock/knowledge-bases-and-rag",
+                "bedrock/ingestion-and-vector-stores",
                 "nova/nova-models",
                 "reference-architectures/rag-generative-ai-application"
               ]
@@ -408,6 +414,7 @@
               "text": "Define Retrieval Augmented Generation (RAG) and describe its business applications (for example, Amazon Bedrock Knowledge Bases).",
               "sections": [
                 "bedrock/knowledge-bases-and-rag",
+                "bedrock/ingestion-and-vector-stores",
                 "reference-architectures/rag-generative-ai-application"
               ]
             },
@@ -417,6 +424,7 @@
               "text": "Identify AWS services that help store embeddings within vector databases (for example, Amazon OpenSearch Service, Amazon Aurora, Amazon Neptune, Amazon RDS for PostgreSQL).",
               "sections": [
                 "bedrock/knowledge-bases-and-rag",
+                "bedrock/ingestion-and-vector-stores",
                 "opensearch/basics",
                 "neptune/graph-databases",
                 "aurora/basics",
@@ -471,7 +479,8 @@
               "text": "Identify and describe the benefits and best practices for prompt engineering (for example, response quality improvement, experimentation, guardrails, discovery, specificity and concision, using multiple comments).",
               "sections": [
                 "prompt-engineering/prompt-techniques",
-                "bedrock/guardrails"
+                "bedrock/guardrails",
+                "prompt-engineering/testing-prompt-changes"
               ]
             },
             {
@@ -504,7 +513,8 @@
               "sections": [
                 "fm-customization/choosing-a-customization-approach",
                 "bedrock/model-customization",
-                "generative-ai/foundation-models-and-llms"
+                "generative-ai/foundation-models-and-llms",
+                "generative-ai/model-architectures"
               ]
             },
             {
@@ -633,6 +643,7 @@
               "text": "Describe effects of bias and variance (for example, effects on demographic groups, inaccuracy, overfitting, underfitting).",
               "sections": [
                 "ml-lifecycle/training-and-model-fit",
+                "ml-lifecycle/overfitting-and-validation",
                 "responsible-ai/bias-and-datasets"
               ]
             },
@@ -726,8 +737,10 @@
               "text": "Describe the concept of source citation and documenting data origins (for example, data lineage, data cataloging, Amazon SageMaker Model Cards).",
               "sections": [
                 "ai-security-governance/data-governance",
+                "ai-security-governance/data-consent-and-residency",
                 "ai-security-governance/more-essentials",
                 "bedrock/knowledge-bases-and-rag",
+                "bedrock/ingestion-and-vector-stores",
                 "glue/data-integration-and-catalog",
                 "sagemaker-ai/mlops-and-governance"
               ]
@@ -738,6 +751,7 @@
               "text": "Describe best practices for secure data engineering (for example, assessing data quality, implementing privacy-enhancing technologies, data access control, data integrity).",
               "sections": [
                 "ai-security-governance/data-governance",
+                "ai-security-governance/data-consent-and-residency",
                 "ai-security-governance/more-essentials",
                 "lake-formation/data-lake-governance",
                 "glue/databrew"
@@ -794,6 +808,7 @@
               "text": "Describe data governance strategies (for example, data lifecycles, logging, residency, monitoring, observation, retention).",
               "sections": [
                 "ai-security-governance/data-governance",
+                "ai-security-governance/data-consent-and-residency",
                 "ai-security-governance/more-essentials",
                 "s3/lifecycle-basics",
                 "s3/storage-classes",
@@ -808,8 +823,10 @@
               "sections": [
                 "ai-security-governance/securing-ai-workloads",
                 "ai-security-governance/data-governance",
+                "ai-security-governance/data-consent-and-residency",
                 "ai-security-governance/more-essentials",
-                "well-architected/well-architected-tool"
+                "well-architected/well-architected-tool",
+                "well-architected/ai-lenses"
               ]
             }
           ]
@@ -1028,7 +1045,8 @@
         {
           "name": "AWS Well-Architected Tool",
           "sections": [
-            "well-architected/well-architected-tool"
+            "well-architected/well-architected-tool",
+            "well-architected/ai-lenses"
           ]
         }
       ]

@@ -21,6 +21,15 @@ facts:
   - id: data-privacy
     text: Using proprietary data to customize generative AI models raises data privacy and security concerns, so responses must not give unauthorized access to that data.
     source: https://aws.amazon.com/what-is/generative-ai/
+  - id: safety-scope
+    text: A safety assessment considers immediate and downstream harm to different groups, unsafe inputs and possible misuse of the output.
+    source: https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raibr02-bp05.html
+  - id: two-sided
+    text: Safeguards such as Amazon Bedrock Guardrails can filter harmful user inputs as well as toxic model responses.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  - id: output-rights
+    text: Organizations should seek legal guidance before using AI output commercially and find out who owns it and who is liable for it.
+    source: https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/
 cards:
   - id: responsible-ai-023
     q: A marketing team's image generator produces a picture very similar to a famous cartoon character. Which legal risk is this?
@@ -43,6 +52,19 @@ cards:
     a: "No. Models pick up bias from their training data; the deployer still has to test, filter and monitor outputs."
     trap: true
     facts: [bias]
+  - id: responsible-ai-063
+    q: A company plans to publish images made by a generative AI tool in a paid campaign. Which step should come first?
+    a: Legal review of the output and the tool's terms. Ownership and liability depend on those terms and the law, and the output may resemble protected work.
+    facts: [output-rights]
+  - id: responsible-ai-064
+    q: An AI assistant is available only to employees. Does that remove the risk of harmful content?
+    a: No. Employees can be harmed by unsafe answers, and the output can be copied outside the company. Internal tools need safeguards too.
+    trap: true
+    facts: [safety-scope, two-sided]
+  - id: responsible-ai-065
+    q: Why should generative AI safeguards check both what users enter and what the model returns?
+    a: Harmful content can be provoked by a user or appear without anyone asking for it. The organization deploying the AI has to cover both.
+    facts: [two-sided, safety-scope]
 ---
 Generative AI creates new legal and business exposure: output that copies protected work, biased or toxic content, confident falsehoods, leaked data and the loss of trust that follows.
 
@@ -60,11 +82,13 @@ Generative AI creates new legal and business exposure: output that copies protec
 
 - If the question says output resembles a protected character, brand or text, think IP infringement claims.
 - If the question says users acted on false AI answers, think hallucination and end-user risk.
+- If the question says generated material will be sold or published, think legal review, because ownership and liability depend on terms and law.
 - If the question says disclose AI use and limits to keep trust, think transparency.
 
 ### Remember
 
 - AWS's IP indemnity covers copyright claims on output of Amazon models and listed services.
 - Bias and toxicity come from training data; filter and test.
+- Check inputs and outputs, for internal tools as well.
 
 > **Trap:** An indemnity covers certain copyright claims; it doesn't make the output accurate, fair or safe to publish.

@@ -30,6 +30,12 @@ facts:
   - id: template
     text: Prompt engineers build reusable templates and scripts that users customize, so prompts can be reused across the enterprise.
     source: https://aws.amazon.com/what-is/prompt-engineering/
+  - id: components
+    text: A prompt can combine the task, the context of the task, demonstration examples and the input text for the model to use.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html
+  - id: good-examples
+    text: Good few-shot examples are diverse, relevant to the task and as complex as the real input.
+    source: https://docs.aws.amazon.com/nova/latest/userguide/prompting-examples.html
 cards:
   - id: prompt-engineering-001
     q: A prompt includes three example reviews with their correct sentiment labels, then a new review to label. Which technique is this?
@@ -64,6 +70,15 @@ cards:
     a: "No. It changes only the input. It's the cheapest customization: no training, no new model."
     trap: true
     facts: [definition]
+  - id: prompt-engineering-022
+    q: A model writes a correct explanation that is far too technical for new customers. What did the prompt leave out?
+    a: Context, such as who reads the answer, the limits to respect and the terms to use. The model cannot know these by itself.
+    facts: [components, instructions]
+  - id: prompt-engineering-023
+    q: A team adds examples in the right tone to a prompt and deletes the written rules. The answers now sound right but miss required content. Why?
+    a: Examples show style and format. They do not replace clear instructions, so keep both and test the required content.
+    trap: true
+    facts: [good-examples, instructions, components]
 ---
 A prompt is everything the model sees: the task, the context, the data to work on and how the answer should look. Techniques such as few-shot examples and chain-of-thought get better answers from the same model.
 
@@ -72,7 +87,7 @@ A prompt is everything the model sees: the task, the context, the data to work o
 | Element | Example |
 |---|---|
 | Instruction | "Classify the review as positive, negative or neutral." |
-| Context | "You are a support analyst for an airline." |
+| Context | Who reads the answer, the limits and the definitions: "You are a support analyst for an airline." |
 | Input data | The review text |
 | Output indicator | "Answer with one word." |
 
@@ -88,12 +103,13 @@ A prompt is everything the model sees: the task, the context, the data to work o
 
 - If the question says examples of input and output in the prompt, think few-shot prompting.
 - If the question says no examples, think zero-shot.
+- If the question says correct but unsuitable for the reader, think missing context, because the model does not know the audience.
 - If the question says step-by-step reasoning for complex problems, think chain-of-thought.
 - If the question says keep something out of a generated image, think negative prompt.
 
 ### Remember
 
 - Clear, specific instructions; question at the end; state the output format.
-- Few-shot improves consistency and reduces misinterpretation.
+- Few-shot improves consistency and reduces misinterpretation. Vary the examples and keep the instructions.
 
 > **Trap:** "Single-shot" or "one-shot" means one example in the prompt, not one training run. None of these techniques train the model.

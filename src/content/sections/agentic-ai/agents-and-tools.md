@@ -27,6 +27,12 @@ facts:
   - id: use-cases
     text: Agentic AI use cases include supporting research and development, code transformation, incident response automation and customer service automation.
     source: https://aws.amazon.com/what-is/agentic-ai/
+  - id: least-privilege
+    text: An agent should have only the permissions its function needs, enforced at a gateway outside the model, so the reasoning of the model cannot widen its reach.
+    source: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentrel02-bp02.html
+  - id: autonomy
+    text: An AI agent chooses the next action toward a goal set by people and carries it out without continuous human oversight.
+    source: https://aws.amazon.com/what-is/ai-agents/
 cards:
   - id: agentic-ai-001
     q: What makes an AI agent different from a single call to a foundation model?
@@ -57,6 +63,20 @@ cards:
     q: A company wants to classify support emails by topic. Does it need an AI agent?
     a: "No. One model call (or a classifier) does it; agents fit tasks needing reasoning, tools and several steps."
     facts: [how-much]
+  - id: agentic-ai-013
+    q: An agent's prompt says "never change customer records", but its account has permission to do so. Is the limit reliable?
+    a: No. A prompt is not an access control. Remove the permission, so the limit holds whatever the model decides.
+    trap: true
+    facts: [least-privilege]
+  - id: agentic-ai-014
+    q: An assistant uses a foundation model and answers questions from company documents in natural language. Is it an agent?
+    a: Not for those reasons. An agent chooses and carries out actions toward a goal. An assistant that only answers does not.
+    trap: true
+    facts: [autonomy, agent]
+  - id: agentic-ai-015
+    q: A business needs a system that reads a return request, checks the policy, issues the refund and informs the customer. Is a predictive model enough?
+    a: No. A predictive model gives a score for someone else to act on. A process carried out across several steps and systems needs an agent or a workflow.
+    facts: [autonomy, how-much, workflow]
 ---
 An agent is a foundation model given a goal, tools and memory, running in a loop: think, act, observe, repeat. The Model Context Protocol (MCP) standardizes how agents reach tools and data.
 
@@ -69,6 +89,9 @@ An agent is a foundation model given a goal, tools and memory, running in a loop
 
 | Need | Build |
 |---|---|
+| See current figures | Dashboard |
+| A score or forecast for a person to use | Predictive model |
+| Answers to questions | Assistant |
 | One-shot task (summarize, classify) | Direct model call |
 | Fixed steps in a known order | Workflow with model calls inside steps |
 | Reasoning plus tools over several steps | Single agent |
@@ -78,6 +101,7 @@ An agent is a foundation model given a goal, tools and memory, running in a loop
 
 - If the question says connect an agent to many tools and data sources in a standard way, think MCP.
 - If the question says the system decides its own steps and calls tools, think AI agent.
+- If the question says limit what an agent can do, think permissions outside the model, because instructions in a prompt can be ignored.
 - If the question says steps are fixed and known, think a predefined workflow.
 - If the question says a person must approve risky actions, think human-in-the-loop.
 

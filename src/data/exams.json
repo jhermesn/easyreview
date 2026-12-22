@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-16",
+  "retrieved": "2026-12-22",
   "exams": {
     "clf-c02": {
       "source": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
@@ -139,7 +139,10 @@
       "duration": "170 minutes",
       "format": "85 questions, multiple choice and multiple response",
       "testing": "Pearson testing center or online proctored exam",
-      "languages": "English, Japanese"
+      "languages": "English, Japanese",
+      "guide": "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html",
+      "passingScore": "700",
+      "scaledScore": "100–1,000"
     }
   }
 }

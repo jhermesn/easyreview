@@ -36,6 +36,9 @@ facts:
   - id: guardrail-metrics
     text: "Bedrock Guardrails publishes CloudWatch metrics such as InvocationsIntervened, the number of invocations where a guardrail intervened, with dimensions for input or output and for policy type (content, topic, word, sensitive information, contextual grounding)."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-guardrails-cw-metrics.html#monitoring-guardrails-cw-metrics
+  - id: tune
+    text: Guardrail settings should be judged on both harmful content they miss and harmless content they block, against acceptance criteria set for the use case.
+    source: https://docs.aws.amazon.com/ai/responsible-ai/bedrock-guardrails/overview.html
 cards:
   - id: bedrock-027
     q: A bank's chatbot must refuse to give investment advice. Which Amazon Bedrock Guardrails policy fits?
@@ -78,6 +81,11 @@ cards:
     q: "How can Amazon Bedrock Guardrails help protect sensitive information in AI responses?"
     a: "Its sensitive information filters can block or mask personally identifiable information."
     facts: [sensitive]
+  - id: bedrock-071
+    q: A stricter Amazon Bedrock Guardrails setting blocks twice as much content. Is it better?
+    a: Not by itself. Test it with labeled harmful and harmless examples. Choose the setting that meets the safety limit and blocks the least legitimate content.
+    trap: true
+    facts: [tune]
 ---
 Amazon Bedrock Guardrails screens what goes into and comes out of a model, with the same policies whatever model you use. Each policy targets a different risk: harmful content, off-limits topics, banned words, PII, ungrounded answers and attacks on the prompt.
 
@@ -103,6 +111,7 @@ Amazon Bedrock Guardrails screens what goes into and comes out of a model, with 
 - If the question says detect hallucinations against the retrieved source, think contextual grounding checks.
 - If the question says jailbreak, prompt injection or reveal the system prompt, think the prompt attack filter.
 - If the question says verify answers against formal policy rules, think Automated Reasoning checks.
+- If the question says a guardrail blocks legitimate requests, think testing with both harmful and harmless examples, because safety and usefulness must be measured together.
 - If the question says alert when a guardrail blocks content, think the InvocationsIntervened CloudWatch metric with an alarm.
 
 ### Remember

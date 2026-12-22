@@ -31,6 +31,12 @@ facts:
   - id: discriminative
     text: Traditional discriminative models classify data, predicting a label from features; generative models learn the distribution of the data so they can create new samples, such as animal images that were not in the training set.
     source: https://aws.amazon.com/what-is/generative-ai/
+  - id: genai-ml
+    text: Generative AI is a kind of machine learning that generates content, such as documents, answers, images or audio, in response to prompts.
+    source: https://aws.amazon.com/blogs/enterprise-strategy/overseeing-ai-risk-in-a-rapidly-changing-landscape/
+  - id: prediction
+    text: Machine learning can process large amounts of historical data, find patterns and use them for classification and prediction.
+    source: https://aws.amazon.com/what-is/machine-learning/
 cards:
   - id: ai-ml-fundamentals-001
     q: For AWS AI and ML concepts, how does generative AI relate to AI, and what narrower data-learning methods sit within AI?
@@ -57,6 +63,16 @@ cards:
     q: What separates agentic AI from a chatbot that answers one prompt at a time?
     a: An agentic system works toward a goal on its own, planning steps and taking actions (calling tools) without a prompt for each step.
     facts: [agentic]
+  - id: ai-ml-fundamentals-028
+    q: A manager asks AI to "generate a list of customers ranked by how likely they are to cancel". Is this a task for generative AI?
+    a: No. The output is a score and a ranking, so it is predictive machine learning. The word "generate" in the request does not decide it.
+    trap: true
+    facts: [prediction, genai-ml]
+  - id: ai-ml-fundamentals-029
+    q: Does generative AI avoid the training data questions that apply to machine learning?
+    a: No. Generative AI is a kind of machine learning. It also learns from data, so the quality and age of that data matter.
+    trap: true
+    facts: [genai-ml, ml]
 ---
 Artificial intelligence (AI) is the broad goal of making machines solve problems the way people do. Machine learning (ML) is the part of AI where a system learns from data; deep learning is ML with many-layered neural networks; generative AI uses deep learning to create new content. Picture four nested circles.
 
@@ -78,6 +94,7 @@ Artificial intelligence (AI) is the broad goal of making machines solve problems
 
 - If the question asks for the hierarchy, think AI > ML > deep learning > generative AI, because each is a subset of the one before.
 - If the question says the model creates new content, think generative AI; if it assigns labels, think a discriminative (traditional) model.
+- If the question asks for a score, label, forecast or ranking, think predictive machine learning, because the type of output decides, not the verb in the request.
 - If the question says the system decides its next steps and uses tools on its own, think agentic AI.
 
 ### Remember

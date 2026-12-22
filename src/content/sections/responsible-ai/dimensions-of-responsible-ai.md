@@ -30,6 +30,12 @@ facts:
   - id: is-ai-needed
     text: The Responsible AI Lens starts by clarifying the business problem and verifying that AI is actually required to solve it.
     source: https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raiuc01-bp02.html
+  - id: all-ai
+    text: The AWS responsible AI best practices cover traditional machine learning, generative AI and agentic applications.
+    source: https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/design-principles.html
+  - id: scale
+    text: The scale and speed at which generative AI operates make strong business controls essential.
+    source: https://aws.amazon.com/blogs/security/enabling-ai-adoption-at-scale-through-enterprise-risk-management-framework-part-1/
 cards:
   - id: responsible-ai-001
     q: Name the eight dimensions AWS uses to define responsible AI.
@@ -60,6 +66,15 @@ cards:
     a: "No. It applies across the whole lifecycle, starting with whether AI is needed at all."
     trap: true
     facts: [definition, is-ai-needed]
+  - id: responsible-ai-057
+    q: A company builds only a traditional predictive model, with no generative AI. Do responsible AI practices apply to it?
+    a: Yes. They cover traditional machine learning as well as generative and agentic AI. A credit scoring model can treat groups unfairly without generating any text.
+    trap: true
+    facts: [all-ai, fairness]
+  - id: responsible-ai-058
+    q: Why can one design flaw in an AI system cause more harm than one mistake by an employee?
+    a: The system repeats the flaw in every decision, at high speed. Harm grows with volume, so controls matter before scaling.
+    facts: [scale]
 ---
 Responsible AI weighs the benefits of an AI system against its risks, across eight dimensions, from the first decision about whether AI is needed to the system's retirement.
 
@@ -86,6 +101,7 @@ Responsible AI weighs the benefits of an AI system against its risks, across eig
 ### Remember
 
 - Eight dimensions; veracity weighs more for generative AI.
+- Responsible AI covers traditional machine learning as well as generative AI.
 - Start by asking whether AI is required at all.
 
 > **Trap:** Explainability and transparency differ: explainability is understanding why the system produced an output; transparency is telling people that AI is used and how.
