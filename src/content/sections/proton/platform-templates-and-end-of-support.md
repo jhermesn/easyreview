@@ -4,50 +4,23 @@ level: associate
 order: 10
 facts:
   - id: purpose
-    text: AWS Proton provided automated infrastructure provisioning and deployment for serverless and container-based applications using versioned templates.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/Welcome.html#Welcome
-  - id: service-template
-    text: A Proton service template defines the infrastructure needed to deploy and maintain an application or microservice in an environment.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/Welcome.html#ag-admin
-  - id: compatible-environments
-    text: Administrators could specify which environment templates were compatible with a Proton service template.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/Welcome.html#ag-admin
-  - id: service-instance
-    text: A Proton service instance instantiates a service template in a specific environment.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/Welcome.html#ag-admin
-  - id: service-pipeline
-    text: A Proton service normally includes service instances and a pipeline.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/Welcome.html#ag-admin
+    text: AWS Proton let platform teams define infrastructure and deployment tools as templates, and gave developers a self-service way to deploy with them.
+    source: https://aws.amazon.com/proton/faqs/
+  - id: template-kinds
+    text: Environment templates covered shared resources, and service templates covered resources specific to one application.
+    source: https://aws.amazon.com/proton/faqs/
   - id: workflow
-    text: A platform administrator registers templates and a developer selects a service template and source repository; Proton provisions the service and its pipeline.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/Welcome.html#ag-workflow
+    text: A platform engineer registered the templates and deployed environments; a developer picked a service template, entered its parameters and deployed.
+    source: https://aws.amazon.com/proton/faqs/
   - id: versions
-    text: Proton identified service instances using outdated template versions and allowed administrators to request upgrades.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/Welcome.html#Welcome
+    text: Proton versioned its templates and showed which deployments were out of date.
+    source: https://aws.amazon.com/proton/features/
   - id: end-support
-    text: AWS Proton support ended on October 7, 2026.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/proton-end-of-support.html#proton-end-of-support
-  - id: new-customers
-    text: New customers could not sign up for Proton after October 7, 2025.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/proton-end-of-support.html#proton-end-of-support
-  - id: data-deletion
-    text: Proton data was retained until October 7, 2026 and deleted after that date.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/proton-end-of-support.html#faqs
+    text: AWS Proton support ended on October 7, 2026. After that date the Proton console and Proton resources became inaccessible, while infrastructure already deployed stayed intact.
+    source: https://aws.amazon.com/proton/
   - id: git-sync
-    text: AWS lists CloudFormation Git sync as an alternative for a Git-based workflow, with no Proton-style environments or advanced pipeline features.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/proton-end-of-support.html#cloudformation-git-sync
-  - id: minor-version
-    text: Proton minor template versions require a backward-compatible schema.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/ag-template-versions.html#ag-template-versions
-  - id: minor-inputs
-    text: A Proton minor version does not require the developer to supply new information when updating.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/ag-template-versions.html#ag-template-versions
-  - id: minor-iac
-    text: Proton did not check whether infrastructure code in a minor template version was backward compatible.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/ag-template-versions.html#ag-template-versions
-  - id: major-version
-    text: Proton major template versions can introduce incompatible changes that typically require new developer inputs.
-    source: https://docs.aws.amazon.com/proton/latest/userguide/ag-template-versions.html#ag-template-versions
+    text: CloudFormation Git sync monitors a Git repository and updates a stack when a commit changes its template or stack deployment file.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/git-sync.html
 diagrams:
   - id: proton-template-workflow
     title: Proton template workflow
@@ -65,36 +38,35 @@ diagrams:
     steps:
       - Administrators register environment and service templates.
       - A developer selects a service template and Proton provisions a pipeline.
-      - The pipeline deploys code to a service instance in an environment.
+      - The pipeline deploys code to a service in an environment.
 cards:
   - id: proton-001
     q: "A team is choosing an infrastructure automation service for a new workload. Is AWS Proton available for this purpose?"
-    a: "No. AWS Proton support ended on October 7, 2026. AWS lists CloudFormation Git sync as an alternative for a Git-based workflow."
+    a: "No. AWS Proton support ended on October 7, 2026. For stacks driven by a Git repository, use CloudFormation Git sync."
     trap: true
     facts: [end-support, git-sync]
   - id: proton-006
-    q: A team replacing AWS Proton wants CloudFormation changes driven by a Git repository. Which AWS-documented alternative fits?
-    a: CloudFormation Git sync, although it does not provide Proton-style environments or advanced pipeline features.
+    q: "A team replacing AWS Proton wants CloudFormation changes driven by a Git repository. Which feature fits?"
+    a: "CloudFormation Git sync. A commit to the template or the stack deployment file updates the stack."
     facts: [git-sync]
 ---
 
-AWS Proton was a platform service for deploying serverless and container applications from standardized infrastructure templates. Support ended on October 7, 2026, so the workflow below is historical.
+AWS Proton was a platform service for deploying applications from standardized infrastructure templates. Support ended on October 7, 2026, so the workflow below is historical.
 
 ### How it works
 
-1. A platform administrator registered templates, including a service template defining application infrastructure and compatible environments.
-2. A developer selected a service template and supplied a source code repository.
-3. Proton provisioned a service and a deployment pipeline, an automated sequence for delivering changes. Each service instance represented the service template in a specific environment.
-4. Proton identified instances using older template versions so an administrator could request an upgrade.
+1. A platform engineer registered environment templates for shared resources and service templates for applications.
+2. A developer selected a service template and entered its parameters.
+3. Proton provisioned the service, with a deployment pipeline when the template included one.
+4. Proton versioned the templates and showed which deployments were out of date.
 
 ### Exam cues
 
 - If the question says a team wants to use Proton for a new workload, remember that support has ended.
-- If the question says replace Proton with a Git-driven CloudFormation workflow, think CloudFormation Git sync, because AWS lists it as an alternative, although it lacks Proton-style environments and advanced pipeline features.
+- If the question says CloudFormation changes should follow a Git repository, think CloudFormation Git sync, because a commit updates the stack.
 
 ### Remember
 
-- New customer signup ended after October 7, 2025; support ended October 7, 2026.
-- CloudFormation Git sync does not include Proton-style environments or advanced pipeline features.
+- Proton support ended on October 7, 2026, and deployed infrastructure stayed intact.
 
-> **Trap:** CloudFormation Git sync is an alternative for a Git-driven workflow, but it does not provide Proton-style environments or advanced pipeline features.
+> **Trap:** Proton can still appear in an exam guide's service list. It is not available for new work.
