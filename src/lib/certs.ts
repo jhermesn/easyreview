@@ -153,7 +153,6 @@ export const certs: Cert[] = [
     guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html',
     note: 'Beta exam',
     beta: true,
-    draft: true,
     domains: [
       { id: 'd1', name: 'AI Fundamentals and Literacy', weight: 24 },
       { id: 'd2', name: 'AI Strategy and Business Value Creation', weight: 28 },
