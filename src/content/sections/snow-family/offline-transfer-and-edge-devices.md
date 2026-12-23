@@ -24,6 +24,9 @@ facts:
   - id: terminal-equipment
     text: AWS Data Transfer Terminal customers must bring compatible equipment for their scheduled reservation.
     source: https://docs.aws.amazon.com/datatransferterminal/latest/userguide/tech-requirements.html
+  - id: support-end
+    text: "Snowball Edge support in commercial Regions ends on December 31, 2026."
+    source: https://aws.amazon.com/snowball/
 cards:
   - id: snow-family-001
     q: What network adapter speed can a Snowball Edge device use for offline data transfers?
@@ -62,7 +65,7 @@ revised:
     note: The terminal card now tests the required support tier.
     cards: [snow-family-008]
 ---
-Snowball Edge also supports local workloads and device clusters at disconnected sites.
+Snowball Edge also supports local workloads and device clusters at disconnected sites. Its support ends on December 31, 2026 in commercial Regions.
 
 ### How it works
 
@@ -72,7 +75,7 @@ Snowball Edge also supports local workloads and device clusters at disconnected 
 
 | Situation | Option |
 |---|---|
-| Large one-time move, network too slow (existing Snow customers) | Snowball Edge Storage Optimized |
+| Large one-time move, network too slow | Snowball Edge Storage Optimized until December 31, 2026; AWS Data Transfer Terminal for new customers |
 | Compute at a disconnected site | Snowball Edge Compute Optimized, or AWS Outposts for new customers |
 
 ### Exam cues

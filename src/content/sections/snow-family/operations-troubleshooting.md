@@ -12,6 +12,9 @@ facts:
   - id: new-customers
     text: "AWS Snowball Edge is unavailable to new customers."
     source: https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html
+  - id: support-end
+    text: "AWS stops supporting Snowball Edge in commercial Regions on December 31, 2026."
+    source: https://aws.amazon.com/snowball/
 cards:
   - id: snow-family-009
     q: "How can an existing AWS Snowball Edge customer archive imported data in S3?"
@@ -22,7 +25,7 @@ cards:
     a: "AWS must import the device data into Amazon S3. S3 Lifecycle can then transition the objects to an archive storage class."
     facts: ["edge-import", "lifecycle-archive"]
 ---
-AWS Snowball Edge supports physical data transfer for existing customers.
+AWS Snowball Edge supports physical data transfer for existing customers until December 31, 2026 in commercial Regions.
 
 ### How it works
 
@@ -35,6 +38,6 @@ AWS Snowball Edge supports physical data transfer for existing customers.
 
 ### Remember
 
-- Snowball Edge is unavailable to new customers.
+- Snowball Edge is unavailable to new customers, and its support ends on December 31, 2026 in commercial Regions.
 
 > **Trap:** Snowball Edge is unavailable to new customers.

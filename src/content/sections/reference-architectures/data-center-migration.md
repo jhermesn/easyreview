@@ -51,6 +51,9 @@ facts:
   - id: snow-closed
     text: AWS Snowball Edge is no longer available to new customers; AWS points new customers to DataSync for online transfers, AWS Data Transfer Terminal for physical transfers, and Outposts for edge computing.
     source: https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html#whatisedge
+  - id: snow-support-end
+    text: "Support for Snowball Edge devices ends in commercial Regions on December 31, 2026."
+    source: https://aws.amazon.com/snowball/
   - id: storage-gateway
     text: AWS Storage Gateway connects an on-premises software appliance with AWS cloud storage so on-premises applications can use it.
     source: https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html#WhatIsStorageGateway
@@ -208,4 +211,4 @@ Migration questions describe a company leaving its data center and ask which str
 - Schema conversion changes the schema; DMS moves the data.
 - Direct Connect does not use the public internet; a VPN does.
 
-> **Trap:** Snowball Edge is no longer offered to new customers. For online transfers, think DataSync.
+> **Trap:** Snowball Edge is no longer offered to new customers, and its support ends on December 31, 2026 in commercial Regions. For online transfers, think DataSync.
