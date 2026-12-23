@@ -6,40 +6,40 @@ facts:
   - id: time-ratio
     text: Time-based availability is usable time divided by total time over a specified measurement
       period.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: downtime-budget
     text: Rearranging the time-based availability formula gives allowed downtime as total time
       multiplied by one minus target availability, using availability as a fraction.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: nines-meaning
     text: Five nines means 99.999% availability.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: annual-99
     text: AWS lists approximately 3 days 15 hours of annual unavailability for a 99% target.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: annual-999
     text: AWS lists approximately 8 hours 45 minutes of annual unavailability for a 99.9% target.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: annual-9995
     text: AWS lists approximately 4 hours 22 minutes of annual unavailability for a 99.95% target.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: annual-9999
     text: AWS lists approximately 52 minutes of annual unavailability for a 99.99% target.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: annual-99999
     text: AWS lists approximately 5 minutes of annual unavailability for a 99.999% target.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: planned-downtime
     text: The strict availability interpretation includes scheduled and unscheduled interruptions; AWS
       advises against excluding scheduled downtime.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: request-ratio
     text: Availability can be measured as successful responses divided by valid requests.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: request-periods
     text: AWS describes measuring request-based availability in one-minute or five-minute periods and
       averaging periods for monthly uptime; an interval without requests counts as 100% available.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
 cards:
   - id: availability-targets-001
     q: A business permits roughly 50 minutes of yearly unavailability for its order system. Which

@@ -5,13 +5,13 @@ order: 5
 facts:
   - id: at-rest
     text: Data at rest is data persisted in non-volatile storage, such as block storage, object storage, databases and archives; encryption and access controls reduce the risk of unauthorized access to it.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/protecting-data-at-rest.html#protecting-data-at-rest
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec08.html
   - id: in-transit
-    text: Data in transit is data sent from one system to another, inside a workload or between services and end users; protecting it preserves confidentiality and integrity.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/protecting-data-in-transit.html#protecting-data-in-transit
+    text: "Data in transit is data moving between systems, inside a workload or between it and its users and services; protecting it keeps it confidential and intact."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09.html
   - id: encryption
-    text: Encryption transforms content so it is unreadable without the secret key needed to decrypt it back to plaintext.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/protecting-data-at-rest.html#protecting-data-at-rest
+    text: "Encryption makes data unreadable to anyone who does not have the key."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec08.html
   - id: kms
     text: AWS Key Management Service (AWS KMS) creates and controls the keys used to encrypt and sign data; KMS keys are protected by FIPS 140-3 Security Level 3 validated HSMs and never leave AWS KMS unencrypted.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html#overview

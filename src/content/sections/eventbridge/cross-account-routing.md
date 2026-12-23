@@ -36,6 +36,12 @@ facts:
   - id: cross-account-input
     text: Input, InputPath and InputTransformer cannot be specified on a rule target that is an event bus in a different account.
     source: https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutTargets.html#API_PutTargets
+  - id: custom-bus-sharing
+    text: "The newer EventBridge Custom Event Bus can be shared with other accounts through AWS RAM, so they can publish to it or create their own subscribers."
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-sharing.html
+  - id: custom-bus-new
+    text: "For new applications, AWS recommends starting with the Custom Event Bus rather than Custom Event Bus - Classic, which uses rules and targets."
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html
 diagrams:
   - id: eventbridge-cross-account-routing
     title: Authorize the sender and filter again in the receiver
@@ -134,6 +140,8 @@ cards:
       - receiver-rule
 ---
 Cross-account EventBridge routing sends selected events to a bus owned by another AWS account. It lets a central account receive events while each sender keeps its own rules.
+
+The rules and cross-account targets below belong to the default bus and Custom Event Bus - Classic. For new applications, AWS recommends the newer Custom Event Bus: share it through AWS RAM and let each consumer account create its own subscribers.
 
 ### How it works
 

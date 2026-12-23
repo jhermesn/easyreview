@@ -36,11 +36,14 @@ facts:
   - id: q-github-secrets
     text: Amazon Q Developer can review GitHub repositories and detect exposed secrets.
     source: https://docs.aws.amazon.com/codeguru/latest/reviewer-ug/codeguru-reviewer-availability-change.html#run-code-reviews-with-amazon-q-developer
+  - id: signups-closed
+    text: "Since May 15, 2026, new Amazon Q Developer Free tier accounts and new Q Developer subscriptions are blocked; existing Pro subscriptions can still add users."
+    source: https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
 cards:
   - id: codeguru-007
     q: Which AWS developer tool can review a GitHub repository for exposed secrets?
-    a: Amazon Q Developer.
-    facts: [q-github-secrets]
+    a: "Amazon Q Developer, although it takes **no new sign-ups** since May 15, 2026."
+    facts: [q-github-secrets, signups-closed]
   - id: codeguru-001
     q: How do Amazon CodeGuru Reviewer and Profiler differ?
     a: Reviewer analyzes source code for defects; Profiler analyzes runtime performance in live applications.
@@ -67,8 +70,12 @@ cards:
       - inspector
   - id: codeguru-006
     q: A team needs a new code review tool after CodeGuru Reviewer stopped accepting repository associations. What AWS option provides code review?
-    a: Amazon Q Developer offers code review, including security and secrets detection.
-    facts: [reviewer-availability, alternatives]
+    a: "Amazon Inspector can scan GitHub and GitLab repositories. AWS also names Amazon Q Developer, but it takes no new sign-ups since May 15, 2026."
+    facts: [reviewer-availability, alternatives, inspector, signups-closed]
+revised:
+  - date: 2026-12-22
+    note: "Amazon Q Developer, the named successor for code review, takes no new sign-ups since May 15, 2026."
+    cards: [codeguru-006, codeguru-007]
 ---
 Amazon CodeGuru offers tools for finding code defects and understanding application performance. Reviewer examines code; Profiler examines a running application.
 
@@ -77,14 +84,14 @@ Amazon CodeGuru offers tools for finding code defects and understanding applicat
 1. CodeGuru Reviewer analyzes Java or Python code in an existing associated repository and recommends fixes for issues such as security problems and resource leaks. An incremental review can show recommendations in a pull request, a proposed change to repository code.
 2. Its Secrets Manager integration detects unprotected secrets, such as hardcoded credentials. Move exposed secrets to Secrets Manager.
 3. CodeGuru Profiler collects performance data from a live application. Its visualizations help locate expensive code and CPU bottlenecks.
-4. For a new code review setup, consider Amazon Q Developer. Amazon Inspector also scans discovered GitHub and GitLab repositories for vulnerabilities and unintended network exposure.
+4. For a new setup, note that Amazon Q Developer, which also reviews code, takes no new sign-ups since May 15, 2026. Amazon Inspector scans discovered GitHub and GitLab repositories for vulnerabilities and unintended network exposure.
 
 ### Exam cues
 
 - If the question says find exposed secrets in a GitHub repository, think Amazon Q Developer, because it can review repositories for secrets exposure.
 - If the question says find hardcoded secrets in an existing Reviewer association, think Reviewer with Secrets Manager, because it detects unprotected secrets in code.
 - If the question says identify code consuming CPU in a running application, think CodeGuru Profiler, because it collects runtime performance data.
-- If the question says review a newly associated repository, think Amazon Q Developer, because Reviewer stopped accepting new associations.
+- If the question says review a newly associated repository, think Amazon Inspector code scanning for a new customer, because Reviewer takes no new associations and Q Developer takes no new sign-ups.
 
 ### Remember
 

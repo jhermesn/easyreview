@@ -21,11 +21,14 @@ facts:
   - id: evidence-finder-results
     text: "AWS Audit Manager evidence finder lets you review evidence matching search criteria and generate an assessment report or export the results as CSV."
     source: https://docs.aws.amazon.com/audit-manager/latest/userguide/viewing-search-results-in-evidence-finder.html
+  - id: closed
+    text: "AWS Audit Manager takes no new customers, with new setups stopped since April 30, 2026; current users keep it."
+    source: https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html
 cards:
   - id: audit-manager-001
     q: An auditor asks for continuously collected evidence that AWS resources meet a compliance framework. Which service collects it automatically?
-    a: AWS Audit Manager, through an assessment based on a framework.
-    facts: [assessment]
+    a: "AWS Audit Manager, through an assessment based on a framework. It is closed to new customers since April 30, 2026."
+    facts: [assessment, closed]
   - id: audit-manager-002
     q: Which Audit Manager framework type fits a company-specific control set?
     a: A custom framework. Standard frameworks have prebuilt controls for a specific standard.
@@ -46,6 +49,10 @@ cards:
     q: "An auditor using AWS Audit Manager needs a report containing only evidence matching selected search criteria. Which feature fits?"
     a: "Evidence finder. Review the matching evidence and generate an assessment report from those results; CSV export is also available."
     facts: [evidence-finder-results]
+revised:
+  - date: 2026-12-22
+    note: "AWS Audit Manager is closed to new customers since April 30, 2026."
+    cards: [audit-manager-001]
 ---
 AWS Audit Manager automates evidence gathering for audits. Mental model: a framework defines the controls, an assessment collects proof for them.
 
@@ -65,6 +72,7 @@ AWS Audit Manager automates evidence gathering for audits. Mental model: a frame
 
 - Manual evidence can come from S3, a browser file upload, or text. Evidence finder can generate a report from matching evidence.
 - Framework, assessment, evidence, report.
+- Closed to new customers since April 30, 2026.
 - Collection is continuous until inactive.
 
 > **Trap:** Audit Manager collects evidence. It does not make resources compliant. Config and Security Hub detect and remediate.

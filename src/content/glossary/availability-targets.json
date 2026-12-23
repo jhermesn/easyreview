@@ -3,7 +3,7 @@
     "term": "Availability",
     "aliases": [],
     "definition": "The percentage of a measurement period during which a workload performs its agreed function successfully.",
-    "source": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability",
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html",
     "notIn": [
       "Availability Zone"
     ]
@@ -14,13 +14,13 @@
       "allowed downtime"
     ],
     "definition": "The unavailability compatible with a target over its measurement period.",
-    "source": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability"
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html"
   },
   {
     "term": "Nines",
     "aliases": [],
     "definition": "Shorthand for an availability percentage, such as five nines meaning 99.999%.",
-    "source": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability"
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html"
   },
   {
     "term": "Service-level agreement",
@@ -58,7 +58,7 @@
       "RTO"
     ],
     "definition": "The maximum acceptable delay from service interruption to restoration.",
-    "source": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html#disaster-recovery-dr-objectives"
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html"
   },
   {
     "term": "Recovery point objective",
@@ -66,7 +66,7 @@
       "RPO"
     ],
     "definition": "The maximum acceptable time since the last recoverable data point.",
-    "source": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html#disaster-recovery-dr-objectives"
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html"
   },
   {
     "term": "Authoritative DNS",
@@ -112,7 +112,7 @@
       "MTBF"
     ],
     "definition": "The average interval between component failures.",
-    "source": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability"
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html"
   },
   {
     "term": "Mean time to recover",
@@ -120,7 +120,7 @@
       "MTTR"
     ],
     "definition": "The average time needed to recover after failure.",
-    "source": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability"
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html"
   },
   {
     "term": "Domain Name System",
@@ -162,13 +162,13 @@
       "quota buffer"
     ],
     "definition": "Unused quota that allows replacement resources to coexist with resources affected by failure.",
-    "source": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_manage_service_limits_suff_buffer_limits.html#implementation-guidance"
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel01-bp06.html"
   },
   {
     "term": "Subnet",
     "aliases": [],
     "definition": "A range of network addresses allocated within a virtual private cloud.",
-    "source": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_network_topology_ip_subnet_allocation.html#rel_planning_network_topology_ip_subnet_allocation"
+    "source": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
   },
   {
     "term": "Block storage",
@@ -180,6 +180,6 @@
     "term": "Fault injection",
     "aliases": [],
     "definition": "Deliberately introducing failures to observe how a workload responds.",
-    "source": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html#rel_testing_resiliency_failure_injection_resiliency"
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel12-bp04.html"
   }
 ]

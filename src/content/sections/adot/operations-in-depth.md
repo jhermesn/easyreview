@@ -10,8 +10,8 @@ facts:
     text: The X-Ray OTLP traces endpoint is https://xray.<region>.amazonaws.com/v1/traces.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.html#CloudWatch-TracesEndpoint
   - id: direct-transaction
-    text: Sending spans to the X-Ray OTLP endpoint requires Transaction Search to be enabled.
-    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-UsingADOT.html#CloudWatch-OTLP-UsingADOT-Prerequisite
+    text: "Spans sent to the X-Ray OTLP endpoint can carry x-aws-log-group and x-aws-log-stream headers to be stored in that log group; to keep them with X-Ray segments, enable Transaction Search and omit the headers."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.html
   - id: direct-role
     text: The documented ADOT SDK trace export setup grants AWSXrayWriteOnlyPolicy to the application
       role.
@@ -46,8 +46,7 @@ facts:
 cards:
   - id: adot-002
     q: Can an application use ADOT to send traces to X-Ray without a collector?
-    a: Yes. Use a supported ADOT SDK and the X-Ray OTLP traces endpoint. Enable Transaction Search and
-      configure the documented export permissions, credentials, and HTTP protocol.
+    a: "Yes. Use a supported ADOT SDK and the X-Ray OTLP traces endpoint over HTTP, with credentials and permissions. Name a log group in headers, or use Transaction Search."
     facts:
       - direct-export
       - direct-endpoint
@@ -56,10 +55,8 @@ cards:
       - direct-credentials
       - direct-protocol
   - id: adot-006
-    q: A supported ADOT SDK sends traces directly to the X-Ray OTLP endpoint, but Transaction Search is
-      disabled. What prerequisite is missing?
-    a: Enable Transaction Search before sending spans to the X-Ray OTLP endpoint. Collectorless export
-      still requires this setting.
+    q: "A supported ADOT SDK must send traces directly to the X-Ray OTLP endpoint in an account without Transaction Search. Is this possible?"
+    a: "Yes. Add the `x-aws-log-group` and `x-aws-log-stream` headers to each request, and X-Ray stores the spans in that log group."
     facts:
       - direct-export
       - direct-transaction
@@ -79,12 +76,16 @@ cards:
     facts:
       - collector-service-pipelines
       - collector-role
+revised:
+  - date: 2026-12-22
+    note: "Transaction Search is no longer required to send spans to the X-Ray OTLP endpoint."
+    cards: [adot-002, adot-006]
 ---
 ADOT can export telemetry directly from a supported SDK or through a collector. A collector receives telemetry, processes it, and exports it to a destination.
 
 ### How it works
 
-1. For direct trace export, configure a supported ADOT SDK to send to the X-Ray OpenTelemetry Protocol (OTLP) traces endpoint. Enable Transaction Search, use HTTP, and configure credentials. The documented setup grants `AWSXrayWriteOnlyPolicy` to the application role; ADOT discovers credentials through AWS SDK credential providers.
+1. For direct trace export, configure a supported ADOT SDK to send to the X-Ray OpenTelemetry Protocol (OTLP) traces endpoint. Set the log group and log stream headers, or enable Transaction Search and omit them. Use HTTP, and configure credentials. The documented setup grants `AWSXrayWriteOnlyPolicy` to the application role; ADOT discovers credentials through AWS SDK credential providers.
 2. For collector export, configure a receiver. An OTLP receiver accepts telemetry from OpenTelemetry SDKs, while a Prometheus receiver scrapes metrics from compatible endpoints.
 3. Configure processors as needed to batch, filter, sample, or add and remove attributes before export. Connect the receiver, processors, and exporter under `service.pipelines`; activate extensions under `service.extensions`.
 4. Export the telemetry. For example, `prometheusremotewrite` sends scraped metrics to an Amazon Managed Service for Prometheus workspace.
@@ -92,7 +93,7 @@ ADOT can export telemetry directly from a supported SDK or through a collector. 
 ### Exam cues
 
 - If the question says a supported SDK must send traces to X-Ray without a collector, think direct OTLP export, because the SDK can send to the X-Ray endpoint.
-- If the question says direct trace export fails with Transaction Search disabled, think enable Transaction Search, because the X-Ray OTLP endpoint requires it for spans.
+- If the question says send spans directly without Transaction Search, think log group and log stream headers, because X-Ray then stores the spans in that log group.
 - If the question says a collector receives traces but its exporter is absent from the pipeline, think `service.pipelines`, because the receiver, processors, and exporter must be connected there.
 - If the question says Prometheus metrics need to reach a workspace, think Prometheus receiver and `prometheusremotewrite`, because one scrapes the metrics and the other exports them.
 
@@ -102,4 +103,4 @@ ADOT can export telemetry directly from a supported SDK or through a collector. 
 - X-Ray OTLP traces endpoint: `https://xray.<region>.amazonaws.com/v1/traces`.
 - AWS OTLP endpoints support HTTP, not gRPC.
 
-> **Trap:** Direct export removes the collector, but sending spans to the X-Ray OTLP endpoint still requires Transaction Search, credentials, and the documented permissions.
+> **Trap:** Direct export removes the collector, but it still needs a destination for spans (log group headers or Transaction Search), credentials, and the documented permissions.

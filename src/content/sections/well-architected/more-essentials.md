@@ -37,8 +37,8 @@ facts:
     text: "Sustainability design principles: understand your impact, establish sustainability goals, maximize utilization, anticipate and adopt more efficient hardware and software, align the computational approach to problem complexity, and minimize the footprint of data and its processing."
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/sus-design-principles.html#sus-design-principles
   - id: performance-right-sizing
-    text: The Well-Architected performance efficiency pillar recommends choosing compute resources that match a workload's performance characteristics.
-    source: https://docs.aws.amazon.com/wellarchitected/2023-04-10/framework/perf_select_compute_right_sizing.html
+    text: "The performance efficiency pillar recommends matching the type and amount of compute to what the workload uses."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/perf02-bp03.html
   - id: scalability
     text: Scalability measures a system's ability to grow as demand increases.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html

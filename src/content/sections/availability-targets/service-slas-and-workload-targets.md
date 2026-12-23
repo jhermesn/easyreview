@@ -6,22 +6,22 @@ facts:
   - id: availability-function
     text: Workload availability measures the percentage of a stated period during which the workload
       performs its agreed function successfully.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: sla-contract
     text: An SLA defines a service commitment, its measurement and remedies if the commitment is not met.
     source: https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-dependencies.html#availability-with-dependencies
   - id: target-cost
     text: Higher availability targets typically increase cost and require more extensive failure testing
       and recovery automation.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: rto-definition
     text: Recovery time objective is the maximum acceptable delay between service interruption and
       restoration.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html#disaster-recovery-dr-objectives
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: rpo-definition
     text: Recovery point objective is the maximum acceptable time since the last data recovery point,
       expressing acceptable data loss.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html#disaster-recovery-dr-objectives
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: ec2-region-sla
     text: The EC2 Region-Level SLA commits to at least 99.99% monthly uptime for running instances
       concurrently deployed across two or more AZs in a Region, or at least two Regions if a Region

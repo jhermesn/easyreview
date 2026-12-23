@@ -30,6 +30,9 @@ facts:
   - id: ads-closed
     text: AWS Application Discovery Service closed to new customers on November 7, 2025; AWS Transform provides similar capabilities.
     source: https://docs.aws.amazon.com/application-discovery/latest/userguide/application-discovery-service-availability-change.html#application-discovery-service-availability-change
+  - id: migration-retire
+    text: "AWS Migration Hub and AWS Application Discovery Service retire on March 31, 2027; AWS says to move to AWS Transform."
+    source: https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html#whatishub
 cards:
   - id: cloud-adoption-043
     q: A company builds server images on premises with VMware and wants to test them against the same Amazon Linux 2 build that will run on Amazon EC2. What gives the on-premises pipeline a matching VMware image?
@@ -41,8 +44,12 @@ cards:
     facts: [export-formats]
   - id: cloud-adoption-045
     q: A company runs over a thousand VMware VMs managed by vCenter plus some Amazon EC2 instances, and must collect server configuration and usage data for migration planning. Which collection setup fits?
-    a: "**AWS Application Discovery Service**: the Agentless Collector OVA in vCenter for the VMs, and the Discovery Agent on the EC2 instances (and on servers that need process and network data). It closed to new customers in November 2025; AWS Transform offers similar capabilities."
-    facts: [ads, ads-collectors, discovery-agent-ec2, ads-closed]
+    a: "**AWS Application Discovery Service**: the Agentless Collector OVA in vCenter for the VMs, and the Discovery Agent on the EC2 instances (and on servers that need process and network data). It closed to new customers in November 2025 and retires March 31, 2027; AWS Transform offers similar capabilities."
+    facts: [ads, ads-collectors, discovery-agent-ec2, ads-closed, migration-retire]
+revised:
+  - date: 2026-12-22
+    note: "AWS Application Discovery Service retires on March 31, 2027."
+    cards: [cloud-adoption-045]
 ---
 Hybrid fleets need two things before and during a move: an inventory of the servers, and machine images that work on both sides. Application Discovery Service collects the inventory; VM Import/Export exports EC2 instances or AMIs as VM files, so an on-premises pipeline can test the same build that runs on Amazon EC2.
 

@@ -13,35 +13,35 @@ facts:
   - id: serial-formula
     text: For independent required components, theoretical workload availability is the product of their
       availabilities.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: serial-two
     text: Using the required-component formula, two independent components each available 99.9% give
       0.999 multiplied by 0.999, or 99.8001% availability.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: serial-three
     text: AWS gives three independent required components at 99.99% each as approximately 99.97%
       theoretical workload availability.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: redundant-formula
     text: If independent redundant components can each serve the workload alone, theoretical
       availability is one minus the product of their failure probabilities.
     source: https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html#availability-with-redundancy
   - id: redundant-example
     text: Two independent redundant components at 99.9% each yield 99.9999% theoretical availability.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: nines-shortcut
     text: For independent redundant components whose availability percentages contain only nines,
       summing the count of nines gives the resulting nines count.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: mtbf-definition
     text: MTBF means mean time between failures and MTTR means mean time to recover.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: mtbf-formula
     text: An availability estimate can be calculated as MTBF divided by the sum of MTBF and MTTR.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: mtbf-example
     text: AWS gives MTBF of 150 days and MTTR of 1 hour as an availability estimate of about 99.97%.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html#availability
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
   - id: theory-limits
     text: Availability calculations using SLA or SLO figures are rough estimates, not a guarantee of
       actual downtime.

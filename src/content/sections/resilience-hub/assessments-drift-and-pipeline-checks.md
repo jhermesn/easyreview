@@ -49,11 +49,14 @@ facts:
     text: Some resources are unsupported or ignored, including resources that do not affect estimated RTO or RPO and non-top-level resources.
     source: https://docs.aws.amazon.com/resilience-hub/latest/userguide/supported-resources.html#supported-resources
   - id: fis
-    text: AWS recommends controlled failure simulations with Fault Injection Service to gain confidence before production deployment.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_tracking_change_management_resiliency_testing.html#implementation-guidance
+    text: "AWS recommends fault injection experiments, for example with Fault Injection Service, starting in non-production before moving toward production."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel12-bp04.html
   - id: run-fis
     text: Resilience Hub can create and run Fault Injection Service experiments that mimic application disruptions.
     source: https://docs.aws.amazon.com/resilience-hub/latest/userguide/what-is.html#what-is
+  - id: next-gen
+    text: "In May 2026 the next generation of AWS Resilience Hub became generally available, with a new application model and AI-based failure mode analysis."
+    source: https://aws.amazon.com/about-aws/whats-new/2026/05/aws-announces-next-gen-aws-resilience-hub/
 cards:
   - id: resilience-hub-002
     q: What does an AWS Resilience Hub assessment report?
@@ -101,6 +104,8 @@ diagrams:
       - Run controlled failure tests to measure recovery.
 ---
 In the original AWS Resilience Hub experience, assessments compare recovery estimates with an application's policy and suggest improvements. A test measures recovery during a simulated outage.
+
+This section describes the original experience. A next generation of Resilience Hub, with a new application model and AI-based failure mode analysis, has been generally available since May 2026.
 
 ### How it works
 

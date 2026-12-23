@@ -38,8 +38,8 @@ facts:
     source: https://aws.amazon.com/blogs/security/balancing-speed-and-safety-a-control-framework-for-ai-coding-agents/
 cards:
   - id: kiro-007
-    q: A team wants Kiro to run the unit tests every time a source file is saved. Which Kiro feature does this?
-    a: An agent hook triggered on file save, running the test command as a shell hook.
+    q: "A team wants Kiro to run a fixed test command automatically on a file-save event. Which Kiro feature does this?"
+    a: "An agent hook on the file-save event, set up as a shell hook that runs the test command."
     facts: [hooks]
   - id: kiro-008
     q: When the agent finishes a task, the team wants it to check the work against the spec and look for untested edge cases. What should they configure?
@@ -79,7 +79,7 @@ Kiro brings AI agents into the whole delivery loop: it writes code and tests fro
 
 ### Exam cues
 
-- If the question says run tests automatically when code changes in the IDE, think Kiro agent hooks, because they react to file saves.
+- If the question says run a fixed check automatically on a Kiro event, think agent hooks, because a shell hook runs the command when the event fires.
 - If the question says shared rules for every AI coding session, think steering files, because the agent loads them at session start.
 - If the question says AI-written code needs a person's sign-off before production, think a CodePipeline manual approval action, because it stops the pipeline and notifies reviewers through SNS.
 

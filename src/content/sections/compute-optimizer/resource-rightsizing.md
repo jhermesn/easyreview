@@ -13,7 +13,7 @@ facts:
     text: An organization management account can opt in all member accounts, including new members added later.
     source: https://docs.aws.amazon.com/compute-optimizer/latest/ug/account-opt-in.html#opt-in-procedure
   - id: supported
-    text: Supported resources include EC2 instances and Auto Scaling groups, Lambda functions, EBS volumes, ECS services on Fargate, and Aurora and RDS databases.
+    text: "Compute Optimizer covers compute (EC2, Auto Scaling groups, Lambda, Fargate services), EBS volumes, NAT gateways, databases and caches (RDS, Aurora, DynamoDB, DocumentDB, ElastiCache, MemoryDB), WorkSpaces, SageMaker and commercial software licenses."
     source: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html#intro-supported-resources
   - id: lookback
     text: The default analysis lookback is 14 days; paid enhanced infrastructure metrics extend it to 93 days for selected resources.
@@ -66,13 +66,17 @@ cards:
     q: A team wants AWS Compute Optimizer EC2 recommendations to consider instance memory use. What can it configure?
     a: Collect memory metrics with the CloudWatch agent or ingest them from a supported external product.
     facts: [memory-metrics]
+revised:
+  - date: 2026-12-22
+    note: "Compute Optimizer now also covers NAT gateways, DynamoDB, ElastiCache, MemoryDB, DocumentDB, WorkSpaces and SageMaker."
+    cards: []
 ---
 AWS Compute Optimizer analyzes resource configuration and utilization metrics to recommend sizes and identify idle resources.
 
 ### How it works
 
 1. Opt in an account. An organization management account can opt in all member accounts, including members added later.
-2. Compute Optimizer examines resource configuration and utilization metrics, measurements of how resources are used. Supported examples include EC2 instances and Auto Scaling groups, Lambda functions, EBS volumes, ECS services on Fargate, and Aurora and RDS databases.
+2. Compute Optimizer examines resource configuration and utilization metrics, measurements of how resources are used. Supported examples include EC2 instances and Auto Scaling groups, Lambda functions, EBS volumes, ECS services on Fargate, Aurora and RDS databases, NAT gateways, DynamoDB, ElastiCache, MemoryDB, DocumentDB, WorkSpaces and SageMaker.
 3. Once sufficient metrics are available, analysis can take up to 24 hours.
 4. Review recommendations alongside recent and projected utilization graphs. Adjust rightsizing preferences such as CPU and memory headroom, the spare capacity reserved above observed use, when appropriate.
 

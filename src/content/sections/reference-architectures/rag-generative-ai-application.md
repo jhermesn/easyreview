@@ -75,6 +75,9 @@ facts:
   - id: macie
     text: Amazon Macie discovers sensitive data in Amazon S3 using machine learning and pattern matching, and evaluates buckets for security and access risks.
     source: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html#what-is-macie
+  - id: connector-change
+    text: "Since September 30, 2026, customer-managed knowledge bases accept no new Confluence, SharePoint, Salesforce or web crawler connectors; AWS recommends Bedrock Managed Knowledge Base for those sources."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/data-source-connectors.html#data-source-connectors
 diagrams:
   - id: rag-generative-ai-application
     title: Company documents are indexed for retrieval, and answers are grounded and checked
@@ -156,6 +159,9 @@ cards:
     trap: true
     facts: [provider-access, bedrock-shared]
 revised:
+  - date: 2026-12-22
+    note: "Customer-managed Bedrock knowledge bases take no new Confluence, SharePoint, Salesforce or web crawler connectors since September 30, 2026."
+    cards: []
   - date: 2026-12-22
     note: Bedrock Gateway requests routed to third-party endpoints send prompts and responses outside AWS.
     cards: [reference-architectures-205]

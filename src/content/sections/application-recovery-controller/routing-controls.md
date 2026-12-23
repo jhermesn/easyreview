@@ -71,6 +71,9 @@ facts:
     text: ARC readiness checks audit replica capacity, configuration, quotas, and routing policies; they
       should not be the primary failover trigger during a disaster.
     source: https://docs.aws.amazon.com/r53recovery/latest/dg/readiness-what-is.html
+  - id: readiness-closed
+    text: "ARC takes no new customers for readiness checks; those already using them keep them."
+    source: https://docs.aws.amazon.com/r53recovery/latest/dg/recovery-readiness.html
 cards:
   - id: application-recovery-controller-009
     q: An application has primary and standby stacks in separate Regions and needs an
@@ -132,11 +135,8 @@ cards:
       - ttl
   - id: application-recovery-controller-017
     q: Should an ARC readiness check be the primary trigger for regional failover during a disaster?
-    a: No. It audits preparedness, including capacity and configuration, and complements application
-      monitoring rather than serving as the primary failover trigger.
-    facts:
-      - readiness
-    trap: true
+    a: "No. It audits preparedness, not application health, so it complements monitoring. The feature is **closed to new customers**."
+    facts: [readiness, readiness-closed]
 diagrams:
   - id: arc-routing-control-dns-flow
     title: Routing controls change DNS eligibility of regional replicas
@@ -191,6 +191,10 @@ diagrams:
     steps:
       - Change primary and standby routing control states through a cluster endpoint.
       - Associated Route 53 health checks let DNS failover records select the standby replica.
+revised:
+  - date: 2026-12-22
+    note: "ARC readiness checks are closed to new customers."
+    cards: [application-recovery-controller-017]
 ---
 ARC routing controls let an operator or automation switch DNS traffic between application replicas. A replica is another deployment of the application that can serve the same workload. Each control is an On or Off switch connected to a Route 53 health check; it does not probe the application itself.
 
@@ -226,5 +230,6 @@ Readiness checks have a different role: they audit replica capacity, configurati
 - Control panel: related routing controls and safety rules.
 - Configure before the event; use data plane state updates during recovery.
 - Readiness checks audit preparedness; routing controls change traffic eligibility.
+- Readiness checks are closed to new customers.
 
 > **Trap:** A routing control health check reflects a switch state. It does not independently detect application failure or remove the need for monitoring and a failover decision.

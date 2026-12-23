@@ -10,8 +10,8 @@ facts:
     text: All traffic between Availability Zones is encrypted.
     source: https://aws.amazon.com/about-aws/global-infrastructure/regions_az/
   - id: region-pricing
-    text: "Resource pricing can differ between Regions because of local costs such as land, electricity and taxes, so Region cost is a selection factor alongside latency, data residency and service availability."
-    source: https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_pricing_model_region_cost.html#cost_pricing_model_region_cost
+    text: "Resource prices vary by Region because operating costs differ by location, so cost is a selection factor alongside latency, data residency and service availability."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost07-bp02.html
 cards:
   - id: global-infrastructure-008
     q: A game studio needs single-digit millisecond latency for players in a large city that has no AWS Region. Which AWS infrastructure option fits?
@@ -31,7 +31,7 @@ AWS Local Zones bring selected resources close to large population and industry 
 ### How it works
 
 1. Use a Local Zone to place compute, storage, database and other selected resources closer to users who need low latency.
-2. Consider Region pricing alongside latency, data residency and service availability. Local costs, including land, electricity and taxes, can make resource prices differ by Region.
+2. Consider Region pricing alongside latency, data residency and service availability. Operating costs differ by location, so resource prices differ by Region.
 3. All traffic between Availability Zones is encrypted.
 
 ### Exam cues

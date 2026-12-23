@@ -14,26 +14,28 @@ facts:
   - id: static-capacity
     text: Static stability for compute means provisioning enough capacity before failure for the
       surviving locations to handle the workload.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_withstand_component_failures_static_stability.html#implementation-guidance
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html
   - id: planes
     text: The control plane creates or changes resources; the data plane provides the existing
       resources' working functionality.
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html#control-planes-and-data-planes
   - id: route-repair
-    text: Load balancer or Route 53 health checks can shift traffic from impaired instances; Auto
-      Scaling can replace lost capacity afterward.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_withstand_component_failures_static_stability.html#implementation-guidance
+    text: "An Application Load Balancer health checks its registered targets and routes requests only to healthy ones."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+  - id: replace-capacity
+    text: With Elastic Load Balancing health checks added to an Auto Scaling group, Amazon EC2 Auto Scaling can find and replace unhealthy instances.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html
   - id: quota-overlap
     text: Inaccessible resources can still consume quotas, so failover quotas must allow failed
       resources and their replacements to overlap.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_manage_service_limits_suff_buffer_limits.html#implementation-guidance
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel01-bp06.html
   - id: address-space
-    text: Subnet address allocation must accommodate expansion and high availability.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_network_topology_ip_subnet_allocation.html#rel_planning_network_topology_ip_subnet_allocation
+    text: "Network addressing should be planned ahead for failures and future growth."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel02.html
   - id: test-failure
     text: Fault injection and expected-load testing exercise recovery behavior that architecture alone
       does not prove.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html#rel_testing_resiliency_failure_injection_resiliency
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel12-bp04.html
   - id: ebs-zone
     text: EBS provides block storage and uses one Availability Zone by default; multi-AZ volumes
       synchronously replicate across two AZs and support failover to the standby AZ. A volume and
@@ -77,6 +79,7 @@ cards:
       capacity. Immediate service recovery need not wait for new instances.
     facts:
       - route-repair
+      - replace-capacity
       - static-capacity
 revised:
   - date: 2026-12-03

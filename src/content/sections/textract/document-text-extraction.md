@@ -18,6 +18,9 @@ facts:
   - id: analyze-lending
     text: "Textract Analyze Lending splits a mortgage document packet into pages, classifies each by document type and extracts and validates its information."
     source: https://docs.aws.amazon.com/textract/latest/dg/lending-document-classification-extraction.html#lending-document-classification-extraction
+  - id: insights
+    text: "Amazon Textract Insights, generally available since November 2026, is a generative AI capability built on the text and layout extraction of Textract Core."
+    source: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
 cards:
   - id: textract-001
     q: An insurer receives thousands of scanned claim forms and must extract the fields and tables. Which AWS service fits?
@@ -48,6 +51,7 @@ Amazon Textract pulls text and structure out of documents. It reads printed and 
 1. Send a document image or PDF, from Amazon S3 or directly.
 2. Textract detects the text, plus forms and tables with Document Analysis.
 3. Use specialized APIs for receipts and invoices or for identity documents.
+4. Amazon Textract Insights (November 2026) adds generative AI on top of the text and layout extraction.
 
 ### Exam cues
 

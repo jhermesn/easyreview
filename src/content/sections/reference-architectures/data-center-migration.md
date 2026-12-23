@@ -75,6 +75,9 @@ facts:
   - id: dx-no-encryption
     text: Direct Connect does not encrypt traffic in transit by default.
     source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html
+  - id: migration-retire
+    text: "AWS Migration Hub and AWS Application Discovery Service retire on March 31, 2027; AWS says to move to AWS Transform."
+    source: https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html#whatishub
 diagrams:
   - id: data-center-migration
     title: Servers, a database and files move to AWS over a private connection
@@ -158,6 +161,10 @@ cards:
     a: "**Refactor** (re-architect). For large migrations, AWS recommends starting with rehost, relocate or replatform."
     trap: true
     facts: [refactor-cost]
+revised:
+  - date: 2026-12-22
+    note: "AWS Migration Hub and Application Discovery Service retire on March 31, 2027."
+    cards: []
 ---
 Migration questions describe a company leaving its data center and ask which strategy fits each workload and which AWS service moves it. This design shows the common pieces together: servers rehosted, a database replatformed, files transferred, a gateway for files that stay and a private network link.
 

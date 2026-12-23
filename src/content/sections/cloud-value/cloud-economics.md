@@ -14,19 +14,22 @@ facts:
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html#six-advantages-of-cloud-computing
   - id: consumption-model
     text: Adopting a consumption model means paying only for resources consumed; stopping development and test environments outside an 8-hour workday can save about 75% (40 hours instead of 168 per week).
-    source: https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html#design-principles
+    source: https://docs.aws.amazon.com/wellarchitected/latest/maori-data-lens/cost-optimisation.html
   - id: heavy-lifting
-    text: AWS does the heavy lifting of data center operations such as racking, stacking and powering servers, and managed services remove the burden of managing operating systems and applications.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html#design-principles
+    text: "Cloud computing removes the heavy lifting of racking, stacking and powering servers, so teams can focus on their customers."
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html#six-advantages-of-cloud-computing
+  - id: managed-services
+    text: Using managed services and automation reduces operational complexity, so teams spend less effort maintaining infrastructure.
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html
   - id: attribution
-    text: The cloud makes it easier to identify the cost and usage of workloads and attribute IT costs to revenue streams and workload owners.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/design-principles.html#design-principles
+    text: "Designing for cost visibility with granular allocation lets teams track resource costs and attribute them to workload components."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html
   - id: rightsizing
     text: Right-sizing selects the resource type, size and number that meet technical requirements at the lowest cost, and can repeat as usage, prices or resource types change.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-correct-resource-type-size-and-number.html#select-the-correct-resource-type-size-and-number
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html
   - id: rightsizing-automatic
     text: Resource type, size and number can be selected automatically based on metrics, as well as from data and cost modeling.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-correct-resource-type-size-and-number.html#select-the-correct-resource-type-size-and-number
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06-bp03.html
   - id: automation-recovery
     text: Automation can track failures and run recovery processes when a monitored threshold is breached, and more advanced automation can remediate failures before they occur.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html#rel-design-principles
@@ -68,8 +71,8 @@ cards:
     facts: [consumption-model]
   - id: cloud-value-016
     q: Which on-premises costs does a company stop paying when it moves servers to AWS?
-    a: The data center work of racking, stacking and powering servers. With managed services, AWS also takes over operating system and application management.
-    facts: [heavy-lifting]
+    a: The data center work of racking, stacking and powering servers. Managed services also cut the effort of maintaining infrastructure.
+    facts: [heavy-lifting, managed-services]
   - id: cloud-value-017
     q: What does right-sizing mean in AWS cost optimization?
     a: Choosing the resource type, size and number that meet the requirements at the lowest cost, and repeating it as usage or prices change.

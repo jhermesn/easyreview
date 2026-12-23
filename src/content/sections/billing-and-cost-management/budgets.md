@@ -30,6 +30,9 @@ facts:
   - id: budget-percent
     text: "AWS Budgets notifications can use a percentage of the budgeted amount as the alert threshold."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  - id: ai-budget-block
+    text: "An AI cost budget can block new Amazon Bedrock requests at 100 percent of its limit; blocking needs an account-level budget created in an AWS Organizations management account and uses service control policies."
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-block-bedrock.html
 cards:
   - id: billing-and-cost-management-001
     q: A company wants an email before its monthly AWS spend goes over 1,000 USD. Which AWS service does this?
@@ -71,5 +74,6 @@ AWS Budgets tracks costs against a spending target and can alert on actual or fo
 ### Remember
 
 - Alerts on actual and forecasted spend.
+- AI cost budgets (December 2026) can also block new Amazon Bedrock requests at the limit, from an organization management account.
 
 > **Trap:** A forecast alert concerns expected spending, while an actual spend alert tracks costs after they accrue.

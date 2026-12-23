@@ -15,6 +15,9 @@ facts:
   - id: rule-order
     text: Default stateful action order is pass, drop, reject, then alert; strict order follows rule-group priority and the order of rules within each group.
     source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/suricata-rule-evaluation-order.html
+  - id: next-generation
+    text: "AWS recommends Next Generation firewall policies for new firewalls: a firewall engine that drops by default and an IPS engine that passes by default, with no stateless rule groups; Classic policies remain supported."
+    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policy-versions.html
 cards:
   - id: network-firewall-008
     q: An AWS Network Firewall rule group needs more capacity after creation. Can the team raise its capacity in place?
@@ -42,6 +45,8 @@ AWS Network Firewall rule groups reserve processing capacity when they are creat
 2. To grow past that capacity, create a replacement group and point the policy at it.
 3. Choose the stateful rule order. Default action order evaluates pass, then drop, reject and alert. Strict order follows rule group priority and the order of rules inside each group.
 4. For domain list rules in a central inspection VPC, set `HOME_NET` to include the other VPC address ranges. By default it covers only the VPC where the firewall is deployed.
+
+The rule order choice above belongs to Classic policies. AWS recommends Next Generation policies for new firewalls: their firewall engine drops by default and runs rules by priority, while their IPS engine passes by default.
 
 ### Exam cues
 

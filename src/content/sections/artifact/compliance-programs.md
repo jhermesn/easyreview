@@ -42,6 +42,9 @@ facts:
   - id: "audit-evidence"
     text: "AWS Audit Manager automatically collects evidence for active assessments."
     source: "https://docs.aws.amazon.com/audit-manager/latest/userguide/how-evidence-is-collected.html#how-evidence-is-collected"
+  - id: audit-closed
+    text: "AWS Audit Manager takes no new customers, with new setups stopped since April 30, 2026; current users keep it."
+    source: https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html
 cards:
   - id: artifact-006
     q: Who audits AWS for compliance certifications such as ISO 27001 and SOC 2?
@@ -78,8 +81,12 @@ cards:
     facts: [soc-financial, soc-trust]
   - id: artifact-014
     q: "Which AWS service automatically collects evidence for active compliance assessments?"
-    a: "AWS Audit Manager."
-    facts: [audit-evidence]
+    a: "AWS Audit Manager, which is closed to new customers since April 30, 2026."
+    facts: [audit-evidence, audit-closed]
+revised:
+  - date: 2026-12-22
+    note: "AWS Audit Manager is closed to new customers since April 30, 2026."
+    cards: [artifact-014]
 ---
 AWS takes part in many compliance programs: global standards, industry rules and government programs. Each covers a specific set of services. Customers inherit the AWS side of these programs and remain responsible for their own.
 

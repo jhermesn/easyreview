@@ -18,6 +18,12 @@ facts:
   - id: qdev-tiers
     text: "Amazon Q Developer has a Free tier and a paid Amazon Q Developer Pro subscription."
     source: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html#pricing
+  - id: signups-closed
+    text: "Since May 15, 2026, new Amazon Q Developer Free tier accounts and new Q Developer subscriptions are blocked; existing Pro subscriptions can still add users."
+    source: https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
+  - id: paid-end
+    text: "Amazon Q Developer IDE plugins and paid subscriptions reach end of support on April 30, 2027, and AWS points to Kiro."
+    source: https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
 cards:
   - id: amazon-q-002
     q: Employees want a generative AI assistant that answers HR and IT questions from company documents, respecting their permissions. Which AWS service was built for this?
@@ -34,9 +40,12 @@ cards:
     facts: [developer, business]
   - id: amazon-q-005
     q: "What pricing options are available for Amazon Q Developer?"
-    a: "Amazon Q Developer has a Free tier and a paid Amazon Q Developer Pro subscription."
-    facts: [qdev-tiers]
+    a: "A Free tier and a paid Pro subscription, but **no new sign-ups** since May 15, 2026. Paid subscriptions end April 30, 2027; AWS points to Kiro."
+    facts: [qdev-tiers, signups-closed, paid-end]
 revised:
+  - date: 2026-12-22
+    note: "Amazon Q Developer takes no new Free tier or Pro sign-ups since May 15, 2026, and paid subscriptions end on April 30, 2027."
+    cards: [amazon-q-005]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [amazon-q-005]
@@ -54,13 +63,13 @@ Amazon Q Developer helps people understand, build, extend and operate AWS applic
 - If the question says an assistant for understanding or operating AWS applications, think Amazon Q Developer, because that is its purpose.
 - If the question says an assistant that works from enterprise data, think Amazon Q Business, because it answers questions and completes tasks using that data.
 - If the question asks what Amazon Q assistants are built on, think Amazon Bedrock, because both use it.
-- If the question asks about Amazon Q Developer pricing options, think Free tier and paid Pro subscription.
+- If the question asks about Amazon Q Developer pricing options, think Free tier and paid Pro subscription, both closed to new sign-ups since May 15, 2026.
 - If the question asks whether new customers can sign up for Amazon Q Business, think no, because it stopped accepting new customers on July 31, 2026; existing customers can continue using it.
 
 ### Remember
 
 - Amazon Q Developer and Amazon Q Business are built on Amazon Bedrock.
-- Amazon Q Developer has a Free tier and a paid Pro subscription.
+- Amazon Q Developer has a Free tier and a paid Pro subscription; no new sign-ups since May 15, 2026, and paid subscriptions end April 30, 2027.
 - Amazon Q Business stopped accepting new customers on July 31, 2026; AWS points to AWS Quick (earlier Amazon Quick Suite) for similar capabilities.
 
 > **Trap:** Amazon Q Business stopped accepting new customers, but existing customers can keep using it.

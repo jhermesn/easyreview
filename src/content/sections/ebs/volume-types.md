@@ -113,6 +113,9 @@ facts:
   - id: ssd-io-size
     text: "Amazon EBS counts an SSD I/O operation as at most 256 KiB; an application request larger than that is split into multiple EBS I/O operations."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html#ebs-io-iops
+  - id: adaptive-volumes
+    text: "gp3a and io2a are EBS Adaptive Volumes: General Purpose and Provisioned IOPS SSD types that bill for the data stored, not the provisioned size."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
 cards:
   - id: ebs-101
     q: "How can an operator preserve the root EBS volume of a running EC2 instance when it terminates?"
@@ -227,6 +230,7 @@ EKS Auto Mode manages block storage without installing the standard EBS CSI cont
 
 ### Remember
 
+- Adaptive Volumes (`gp3a`, `io2a`) are SSD types that charge for stored data, not provisioned size.
 - gp3 comes with 3000 IOPS plus 125 MiB/s; extra provisioned performance costs extra.
 - io2 Block Express targets average latency below 500 microseconds for 16 KiB I/O on Nitro-based instances.
 - SSD requests larger than 256 KiB consume multiple EBS I/O operations.

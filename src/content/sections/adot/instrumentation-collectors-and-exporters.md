@@ -171,15 +171,15 @@ diagrams:
         w: 190
         h: 86
         tone: mgmt
-        sub: Transaction Search on
+        sub: span destination set
     edges:
       - from: sdk
         to: endpoint
         step: 1
         label: OTLP over HTTP
     steps:
-      - The instrumented application exports traces directly to the X-Ray OTLP endpoint with
-        Transaction Search enabled and destination permissions.
+      - The instrumented application exports traces directly to the X-Ray OTLP endpoint with a
+        span destination (log group headers or Transaction Search) and permissions.
 cards:
   - id: adot-001
     q: What does the AWS Distro for OpenTelemetry collector do, and where can telemetry go?

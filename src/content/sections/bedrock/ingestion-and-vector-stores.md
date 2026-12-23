@@ -33,6 +33,9 @@ facts:
   - id: kb-quick-create
     text: "When you create a knowledge base, Bedrock can quick-create the vector store for you in Amazon OpenSearch Serverless, Amazon Aurora PostgreSQL Serverless or Amazon S3 Vectors, or you can connect a vector store you set up."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-create.html#knowledge-base-create-console
+  - id: dynamodb-vectors
+    text: "In August 2026 Amazon DynamoDB gained vector search: vector indexes on table items for similarity searches, including for retrieval augmented generation."
+    source: https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-dynamodb-vector-search/
 cards:
   - id: bedrock-021
     q: What is the order of the document ingestion steps for an Amazon Bedrock Knowledge Base?
@@ -40,8 +43,8 @@ cards:
     facts: [ingestion]
   - id: bedrock-023
     q: Which AWS services can store vector embeddings for a RAG application?
-    a: "Amazon OpenSearch Service (recommended for Bedrock), Aurora PostgreSQL and RDS for PostgreSQL (pgvector), Amazon Neptune, Amazon DocumentDB and Amazon MemoryDB."
-    facts: [vector-stores, kb-types]
+    a: "Amazon OpenSearch Service (recommended for Bedrock), Aurora PostgreSQL and RDS for PostgreSQL (pgvector), Amazon Neptune, Amazon DocumentDB, Amazon MemoryDB and Amazon DynamoDB (vector indexes, August 2026)."
+    facts: [vector-stores, kb-types, dynamodb-vectors]
   - id: bedrock-024
     q: Which Amazon Bedrock Knowledge Bases API retrieves relevant chunks and generates the answer in a single call?
     a: RetrieveAndGenerate. Retrieve alone returns only the chunks.
@@ -58,6 +61,10 @@ cards:
     q: "Which AWS databases can store embeddings for an Amazon Bedrock knowledge base?"
     a: "Amazon Aurora and Amazon OpenSearch Service are among the supported options."
     facts: [vector-stores, kb-vector-stores]
+revised:
+  - date: 2026-12-22
+    note: "Amazon DynamoDB supports vector search since August 2026."
+    cards: [bedrock-023]
 ---
 A knowledge base prepares documents once and searches them on every question. The vector store holds the prepared pieces as embeddings, which are lists of numbers that place similar meanings close together.
 
@@ -90,4 +97,4 @@ A knowledge base prepares documents once and searches them on every question. Th
 - A Managed Knowledge Base runs storage and retrieval for you; a customer-managed one uses your own vector store.
 - Bedrock can create the vector store for you in OpenSearch Serverless, Aurora PostgreSQL Serverless or S3 Vectors.
 
-> **Trap:** Amazon DocumentDB and Amazon MemoryDB support vector search, but they are not in the list of vector stores for a customer-managed Bedrock knowledge base.
+> **Trap:** Amazon DocumentDB, Amazon MemoryDB and Amazon DynamoDB support vector search, but they are not in the list of vector stores for a customer-managed Bedrock knowledge base.

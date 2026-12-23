@@ -33,6 +33,9 @@ facts:
   - id: vm-export-formats
     text: VM Import/Export supports VHD, VMDK and raw image export formats.
     source: https://docs.aws.amazon.com/vm-import/latest/userguide/limits-image-export.html
+  - id: migration-retire
+    text: "AWS Migration Hub and AWS Application Discovery Service retire on March 31, 2027; AWS says to move to AWS Transform."
+    source: https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html#whatishub
 cards:
   - id: cloud-adoption-023
     q: Which AWS service does AWS recommend first for a lift-and-shift migration of servers?
@@ -44,8 +47,8 @@ cards:
     facts: [mgn, mgn-replication]
   - id: cloud-adoption-020
     q: Which AWS service collected configuration, usage and network connection data about on-premises servers to plan a migration?
-    a: AWS Application Discovery Service. It closed to new customers on November 7, 2025; AWS Transform offers similar capabilities.
-    facts: [ads, ads-closed]
+    a: "AWS Application Discovery Service. It closed to new customers on November 7, 2025 and **retires March 31, 2027**; move to AWS Transform."
+    facts: [ads, ads-closed, migration-retire]
   - id: cloud-adoption-039
     q: Which AWS service transfers files or objects between storage systems and AWS storage services?
     a: AWS DataSync.
@@ -59,6 +62,9 @@ cards:
     a: "AWS Transform MGN. It replicates whole servers and launches them on AWS, while DataSync moves file and object data."
     facts: [mgn, datasync]
 revised:
+  - date: 2026-12-22
+    note: "AWS Application Discovery Service retires on March 31, 2027."
+    cards: [cloud-adoption-020]
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [cloud-adoption-041]
@@ -75,7 +81,7 @@ AWS migration services help discover on-premises servers and move them to AWS. S
 
 | Service | Stage | Status (November 2026) |
 |---|---|---|
-| AWS Application Discovery Service | Discover | Closed to new customers since November 7, 2025 |
+| AWS Application Discovery Service | Discover | Closed to new customers since November 7, 2025; retires March 31, 2027 |
 | AWS Application Migration Service | Move servers (rehost) | Now named AWS Transform MGN |
 
 AWS Transform provides similar capabilities to Application Discovery Service.
@@ -91,6 +97,6 @@ AWS DataSync transfers file or object data between storage systems. The Discover
 ### Remember
 
 - Application Migration Service cutovers typically take minutes.
-- Application Discovery Service stopped accepting new customers on November 7, 2025.
+- Application Discovery Service stopped accepting new customers on November 7, 2025 and retires on March 31, 2027.
 
 > **Trap:** Application Discovery Service closed to new customers on November 7, 2025. AWS Transform provides similar capabilities.

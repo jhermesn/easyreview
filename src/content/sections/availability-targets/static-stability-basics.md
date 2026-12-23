@@ -8,16 +8,16 @@ facts:
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html
   - id: surviving-capacity
     text: EC2 capacity can be provisioned across Availability Zones so the healthy zones handle the full workload if one zone fails.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_withstand_component_failures_static_stability.html#implementation-guidance
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html
   - id: three-zone-example
-    text: For three Availability Zones, AWS illustrates provisioning enough EC2 capacity for the two remaining zones to handle the full workload after one zone fails.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_withstand_component_failures_static_stability.html#implementation-guidance
+    text: "For a service spread across three Availability Zones, AWS illustrates pre-provisioning EC2 instances in the remaining zones so they absorb the load of a lost zone."
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/static-stability.html#static-stability
   - id: shift-traffic
-    text: Health checks can shift traffic away from impaired EC2 instances.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_withstand_component_failures_static_stability.html#implementation-guidance
+    text: "Load balancer health checks keep requests away from unhealthy EC2 targets."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
   - id: cost
     text: Holding spare compute capacity costs more than provisioning less capacity and launching instances after a failure.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_withstand_component_failures_static_stability.html#implementation-guidance
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html
   - id: dependencies
     text: Static stability must also be considered for workload components such as databases, storage and routing.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html
