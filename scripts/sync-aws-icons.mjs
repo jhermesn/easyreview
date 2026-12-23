@@ -26,7 +26,7 @@ function usedIcons() {
   for (const file of walk('src/content')) {
     if (!file.endsWith('.md')) continue;
     const text = readFileSync(file, 'utf8');
-    for (const m of text.matchAll(/\bicon:\s*["']?([a-z0-9-]+)/g)) used.add(m[1]);
+    for (const m of text.matchAll(/\bicon"?:\s*["']?([a-z0-9-]+)/g)) used.add(m[1]);
   }
   return used;
 }

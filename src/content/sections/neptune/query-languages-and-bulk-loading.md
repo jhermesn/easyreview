@@ -185,7 +185,7 @@
         {
           "id": "files",
           "label": "S3 files",
-          "icon": "s3",
+          "icon": "res-simple-storage-service-bucket",
           "x": 90,
           "y": 55,
           "w": 250,
