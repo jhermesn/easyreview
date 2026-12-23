@@ -92,7 +92,7 @@
     },
     {
       "id": "pitr-off-default",
-      "text": "Point-in-time recovery is off by default and must be enabled for each table before it can be restored to a point in time.",
+      "text": "Point-in-time recovery is off by default and must be enabled for each table before any restore to an earlier second is possible.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html"
     },
     {

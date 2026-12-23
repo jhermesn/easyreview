@@ -10,7 +10,7 @@ facts:
     text: Amazon Comprehend can search social media feeds for product mentions or scan a document repository for key phrases.
     source: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html#what-is
   - id: modes
-    text: Amazon Comprehend runs real-time analysis for small workloads or asynchronous jobs for large document sets, with pre-trained models or custom models for classification and entity recognition.
+    text: Amazon Comprehend analyzes small workloads in real time and large document sets in asynchronous jobs, with pre-trained models or custom models for classification and entity recognition.
     source: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html#what-is
   - id: comprehend-medical
     text: "Amazon Comprehend Medical uses NLP to detect medical information such as conditions, medications and test results in unstructured clinical text like physician notes and discharge summaries."

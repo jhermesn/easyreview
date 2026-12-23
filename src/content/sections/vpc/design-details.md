@@ -7,7 +7,7 @@ facts:
     text: "A Traffic Mirroring filter can isolate non-VPC traffic by rejecting egress packets destined for the local VPC CIDR and ingress packets sourced from it, then accepting remaining traffic."
     source: https://docs.aws.amazon.com/vpc/latest/mirroring/Traffic_Mirroring_Scenarios.html#tm-example-non-vpc
   - id: gateway-ingress-inspection
-    text: "A route table associated with an internet gateway or virtual private gateway can direct incoming traffic for a VPC subnet to a security appliance network interface."
+    text: "A gateway route table, which you attach to an internet or virtual private gateway, can direct incoming traffic for a VPC subnet to a security appliance network interface."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html#appliance-routing-configuration
   - id: local-route-replacement
     text: "A VPC local route can target an appliance network interface instead of local routing; its target can later be restored to local."
