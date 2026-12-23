@@ -92,6 +92,30 @@ facts:
   - id: variable-condition-operators
     text: "IAM policy variables can supply condition values for string and ARN operators; numeric, date, Boolean, binary, IP-address, and Null comparisons do not accept policy variables."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html#policy-vars-conditionelement
+  - id: finding-event-fields
+    text: An external access finding event in EventBridge carries fields such as isPublic, status and resourceType, which an event pattern can filter on.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html
+  - id: eventbridge-findings
+    text: IAM Access Analyzer sends finding and preview state-change events to Amazon EventBridge (source aws.access-analyzer) to trigger notifications or automated remediation.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html
+  - id: power-user-access
+    text: The PowerUserAccess AWS managed policy grants broad access across AWS services while excluding most IAM, Organizations, and Account management actions.
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/PowerUserAccess.html
+  - id: power-user-org-read
+    text: PowerUserAccess leaves out most Organizations actions through NotAction, but it still allows organizations:DescribeOrganization and organizations:DescribeEffectivePolicy.
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/PowerUserAccess.html
+  - id: system-admin
+    text: The SystemAdministrator job function policy covers operational services such as EC2, CloudWatch, CloudTrail, RDS and S3, and it contains no AWS Organizations actions.
+    source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/SystemAdministrator.html
+  - id: missing-tag
+    text: When a tag is missing on the principal or the resource, StringEquals does not match, so an Allow gives nothing; StringNotEquals does match a missing value.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html
+  - id: saml-role-attribute
+    text: "A SAML assertion for AWS must carry a Role attribute with at least one pair of ARNs: the IAM role and the IAM SAML provider the identity provider maps the user to."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html
+  - id: assume-saml-inputs
+    text: AssumeRoleWithSAML requires the ARN of the role, the ARN of the SAML provider in IAM and the base64-encoded assertion.
+    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html
 cards:
   - id: iam-061
     q: A CI pipeline must reject an IAM policy that adds access beyond an approved baseline. Which Access Analyzer
@@ -197,6 +221,28 @@ cards:
     q: "An IAM policy compares a resource tag with a principal tag supplied as a policy variable. Which condition-operator families accept that variable?"
     a: "String or ARN operators. Policy variables cannot supply values for numeric, date, Boolean, binary, IP-address, or Null comparisons."
     facts: [variable-condition-operators]
+  - id: iam-229
+    q: A team wants an alert only when IAM Access Analyzer reports an S3 bucket that is open to the public. How can Amazon EventBridge ignore the other findings?
+    a: "Match on the event detail: `isPublic` true, `status` ACTIVE and `resourceType` AWS::S3::Bucket, with source `aws.access-analyzer`.\nThe rule then sends only those findings to its target."
+    facts: [finding-event-fields, eventbridge-findings]
+  - id: iam-226
+    q: A developer must create resources in most AWS services and also read the ID of the organization the account belongs to, but must not manage IAM. Which AWS managed policy fits?
+    a: "`PowerUserAccess`. It leaves out IAM and Organizations management but still allows `organizations:DescribeOrganization`.\n`SystemAdministrator` has no Organizations actions."
+    trap: true
+    facts: [power-user-access, power-user-org-read, system-admin]
+  - id: iam-228
+    q: An ABAC policy in IAM compares principal and resource tags with StringEquals. A user has no team tag. Does an untagged resource match that user?
+    a: "No. A missing tag has no equal value, so the Allow does not apply.\nBe careful with StringNotEquals: it does match a missing value."
+    trap: true
+    facts: [missing-tag]
+  - id: iam-224
+    q: Users sign in to a corporate SAML 2.0 identity provider, but AWS gives them no role. The IAM SAML provider and the role trust are correct. What should be checked in the assertion?
+    a: "The Role attribute. The identity provider must map the user or group to a pair of ARNs, the IAM role and the IAM SAML provider.\nWithout that pair, AWS does not know which role to give."
+    facts: [saml-role-attribute]
+  - id: iam-225
+    q: An application calls AWS STS AssumeRoleWithSAML itself. Besides the assertion, which two values must it pass?
+    a: "The ARN of the role and the ARN of the SAML provider in IAM.\nThe SAML provider ARN tells AWS which identity provider issued the assertion."
+    facts: [assume-saml-inputs]
 ---
 
 IAM operational safeguards help teams review policies and control how temporary credentials are used. The right check depends on the policy, the request context and the source of the session.
@@ -227,6 +273,9 @@ IAM operational safeguards help teams review policies and control how temporary 
 - If the question says EC2 credentials must stay at their original private address, think both VPC and IP comparisons, because private addresses alone are not globally unique.
 - If the question says an IAM user request lacks `aws:SourceAccount`, think request context, because the key applies to qualifying direct service principal calls and not every service integration uses it.
 - If the question says a resource Deny with `NotPrincipal` blocks a role with a boundary, think `ArnNotEquals` with `aws:PrincipalArn`, because the Deny applies to principals with boundaries regardless of its exceptions.
+- If the question says alert only on public resources, think an EventBridge pattern on `isPublic` and `status`, because the Access Analyzer finding event carries both fields.
+- If the question says broad service access plus reading the organization details, think `PowerUserAccess`, because it keeps `organizations:DescribeOrganization` and `SystemAdministrator` has no Organizations actions.
+- If the question says SAML users sign in but get no role, think the Role attribute of the assertion, because it must pair the IAM role with the IAM SAML provider.
 
 ### Remember
 
@@ -235,5 +284,7 @@ IAM operational safeguards help teams review policies and control how temporary 
 - `aws:CalledVia` is absent when the service uses a service role rather than the caller's credentials.
 - IAM user sessions from `GetFederationToken` and `GetSessionToken` default to twelve hours and support fifteen minutes to thirty-six hours.
 - Root sessions from either operation are capped at one hour. `GetSessionToken` also defaults to one hour for root.
+- Missing tag on the principal or the resource: `StringEquals` does not match, `StringNotEquals` does.
+- `AssumeRoleWithSAML` inputs: role ARN, SAML provider ARN and the base64-encoded assertion.
 
 > **Trap:** A generated policy omitting an action does not prove the application does not need it. Review the template and its generation limits.

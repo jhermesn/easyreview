@@ -30,6 +30,9 @@ facts:
   - id: grant-lifecycle
     text: "Retiring or revoking a grant removes its permissions; retirement is performed by an authorized principal specified in the grant, while revocation is typically performed by a key administrator."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#terms-retire-grant
+  - id: grant-no-expiry
+    text: "KMS grants do not expire on their own; a grant that nobody retires or revokes keeps giving access to the key."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/grant-best-practices.html
 cards:
   - id: kms-061
     q: Can you call GenerateDataKeyPair using a KMS key stored in an AWS KMS custom key store?
@@ -71,6 +74,11 @@ cards:
     q: "An AWS KMS service grant is no longer needed after a task finishes. How do grant retirement and revocation differ?"
     a: "Both remove the grant and its permissions. A principal specified in the grant retires it; an authorized key administrator typically revokes it."
     facts: [grant-lifecycle]
+  - id: kms-128
+    q: "A KMS grant was created for a one-day job a year ago and nobody touched it. Does it still give access to the key?"
+    a: "Yes. Grants do not expire on their own.\nRetire or revoke a grant when its task ends."
+    trap: true
+    facts: [grant-no-expiry]
 ---
 A few KMS details decide whether a design works: which key type each API accepts, how long the Encryption SDK reuses a data key, how Decrypt finds its key, and how grants end. Each is fixed by a rule that is easy to assume wrongly.
 
@@ -99,6 +107,6 @@ A few KMS details decide whether a design works: which key type each API accepts
 - Caching: maximum cache-entry age is required; message-count and byte-count limits have defaults.
 - Without caching, the SDK makes a new data key for each encryption operation.
 - `KeySpec` and `KeyUsage` cannot be changed after creation.
-- One grantee per grant; retire and revoke both remove the permissions.
+- One grantee per grant; retire and revoke both remove the permissions. A grant has no expiry.
 
 > **Trap:** Omitting the key ID from Decrypt does not remove the permission requirement. For symmetric ciphertext produced by KMS, KMS can find the key in the ciphertext metadata, but the caller still needs `kms:Decrypt`.

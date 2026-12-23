@@ -30,6 +30,12 @@ facts:
   - id: permission-set-definition
     text: A permission set is a collection of IAM policies used to assign account access in IAM Identity Center.
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html#permissionsetsconcept
+  - id: tag-guard
+    text: A policy can limit the tag values a request may set with the aws:RequestTag condition key, and the tag keys it may use with aws:TagKeys.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html
+  - id: untag-deny
+    text: The AWS ABAC tutorial denies the untag action on the tag keys used for access control, because removing those tags might remove permissions.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html
 cards:
   - id: iam-133
     q: "How can an IAM policy allow EC2 termination only for instances with a specified tag?"
@@ -53,6 +59,11 @@ cards:
       - abac-definition
       - abac-keys
       - abac-service-support
+  - id: iam-227
+    q: An IAM policy lets teams manage only EC2 instances whose team tag matches theirs. A user retags the instance of another team and gains access to it. What is missing?
+    a: "Control over the tags themselves.\nAllow tagging only with the matching value through `aws:RequestTag`, limit keys with `aws:TagKeys`, and deny removal of the access tags."
+    trap: true
+    facts: [tag-guard, untag-deny]
 ---
 
 Role-based access control (RBAC) assigns permissions by job function. Attribute-based access control (ABAC) uses attributes, represented as key-value tags in AWS. A tag such as `project=payments` can connect an identity's access to the resources it should use.
@@ -62,6 +73,7 @@ Role-based access control (RBAC) assigns permissions by job function. Attribute-
 1. With RBAC, attach the policies for each job function to the relevant identities. With ABAC, define a comparison between principal attributes and resource attributes.
 2. For supported operations, compare `aws:PrincipalTag/project` with `aws:ResourceTag/project`, or the service's supported resource-tag key. Check support for the selected service and action.
 3. A SAML or OIDC provider can pass identity attributes as session tags.
+4. Protect the tags that decide access. Limit who can set or remove them.
 
 ### Exam cues
 

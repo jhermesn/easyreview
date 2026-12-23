@@ -39,6 +39,12 @@ facts:
   - id: task-throughput
     text: "A DataSync task reaches up to 10 Gbps when it uses an agent and up to 5 Gbps without one."
     source: https://docs.aws.amazon.com/general/latest/gr/datasync.html
+  - id: compression
+    text: "DataSync compresses data in line during a transfer, next to incremental copies, validation and encryption."
+    source: https://aws.amazon.com/datasync/features/
+  - id: pricing
+    text: "DataSync charges a flat fee per GB copied, plus a fee per task execution for Enhanced mode tasks. There is no upfront cost and no minimum charge. Request and data transfer charges of other services come on top."
+    source: https://aws.amazon.com/datasync/pricing/
 cards:
   - id: datasync-001
     q: A company must copy 200 TB from an on-premises NFS server to Amazon EFS over its existing network link, with encryption in transit and integrity checks, and then keep syncing changes nightly. Which service fits?
@@ -65,6 +71,14 @@ cards:
     q: What does an AWS DataSync agent run on?
     a: "A VM on VMware ESXi, KVM, Nutanix AHV or Hyper-V, or an EC2 instance when the storage is in a VPC."
     facts: [agent]
+  - id: datasync-029
+    q: "How is AWS DataSync billed, and does a small recurring copy need an upfront commitment?"
+    a: "Per **GB copied**, plus a fee per task execution in Enhanced mode. There is no upfront cost or minimum charge.\nS3 requests and data transfer can add their own charges."
+    facts: [pricing]
+  - id: datasync-030
+    q: "A network link is slow, and the files to copy compress well. Does AWS DataSync need a script that compresses them first?"
+    a: "No. DataSync compresses data in line while it transfers, and it sends only what changed since the last run."
+    facts: [compression, changed-only]
 ---
 AWS DataSync copies files and objects over the network, fast and with checks, so you don't have to script `rsync` jobs and verify them yourself.
 
@@ -93,5 +107,6 @@ AWS DataSync copies files and objects over the network, fast and with checks, so
 - Sources: NFS, SMB, HDFS, object storage, other clouds. Targets: S3, EFS, all FSx types.
 - Agent needed for on-premises and other clouds; none between AWS services in one account.
 - TLS in transit, integrity verification, incremental runs, schedules, bandwidth limits.
+- Compression in flight is built in. Price: per GB copied, plus a fee per execution in Enhanced mode.
 
 > **Trap:** DataSync is a copy job, not a file share. When on-premises applications must keep reading and writing through NFS or SMB after the move, add Storage Gateway.

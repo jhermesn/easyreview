@@ -27,6 +27,9 @@ facts:
   - id: deregistration-counts
     text: Deregistering an ALB target lowers HealthyHostCount without raising UnHealthyHostCount.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html#target-metric-table
+  - id: classic-draining
+    text: "Classic Load Balancer connection draining lets in-flight requests finish on a deregistering instance for 1 to 3,600 seconds, 300 by default, and then closes the connections. This time limit does not apply to unhealthy instances."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-conn-drain.html
 cards:
   - id: elastic-load-balancing-101
     q: Which Classic Load Balancer metrics distinguish a full surge queue from failed connections to instances?
@@ -50,6 +53,10 @@ cards:
     a: No. Deregistration can lower HealthyHostCount without raising UnHealthyHostCount. Check both metrics and the registered targets.
     facts: [target-health-counts, deregistration-counts]
     trap: true
+  - id: elastic-load-balancing-151
+    q: "Instances behind a Classic Load Balancer are removed while they still serve long requests. Which setting lets the requests finish, and what is it called on an Application Load Balancer?"
+    a: "Connection draining, with a timeout up to 3,600 seconds.\nOn an Application Load Balancer target group the same job is done by the deregistration delay."
+    facts: [classic-draining]
 ---
 Load balancer metrics distinguish waiting work, rejected requests, failed connections, and target health. ALB routing and health check settings control target selection and response deadlines.
 
@@ -70,6 +77,7 @@ Load balancer metrics distinguish waiting work, rejected requests, failed connec
 
 ### Remember
 
+- Classic Load Balancer connection draining: 1 to 3,600 seconds, 300 by default.
 - Classic Load Balancer `BackendConnectionErrors` includes health check connection errors.
 - ALB `ActiveConnectionCount` includes concurrent TCP connections on both sides of the load balancer.
 - ALB target deregistration lowers `HealthyHostCount` without raising `UnHealthyHostCount`.

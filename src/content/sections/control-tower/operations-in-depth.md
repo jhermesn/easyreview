@@ -1,5 +1,5 @@
 ---
-title: Landing zone integrations and Config scope
+title: Landing zone integrations, Config scope and account retirement
 level: professional
 order: 60
 facts:
@@ -27,6 +27,15 @@ facts:
   - id: config-scope
     text: In landing zone 4.0, landing-zone Config integration configures service integration accounts; member accounts require the Config baseline enabled on their managed OU.
     source: https://docs.aws.amazon.com/controltower/latest/userguide/key-changes-lz-v4.html#key-changes-lz-v4
+  - id: account-lifecycle
+    text: "Accounts made with Account Factory can be updated, moved to another OU, unenrolled and closed."
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/account-factory.html
+  - id: unenroll-first
+    text: "Unenrolling and closing are separate actions: unenroll an account before you close it. A member account can also be closed through AWS Organizations."
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/delete-account.html
+  - id: stacksets
+    text: "Control Tower sets up resources in the accounts with CloudFormation StackSets by default, with one stack instance for each account and Region; changing or deleting those resources can leave controls in an unknown state."
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/how-control-tower-works.html
 cards:
   - id: control-tower-002
     q: What environment does AWS Control Tower set up, and how does its landing zone 4.0 structure differ from earlier versions?
@@ -53,6 +62,15 @@ cards:
     q: "A security team uses AWS Control Tower landing zone 4.0 with CloudTrail and Config integrations. Which accounts hold the two log collections?"
     a: "The CloudTrail administrator account holds centralized CloudTrail files; the Config aggregator account holds Config files in its own bucket."
     facts: [new-buckets]
+  - id: control-tower-044
+    q: "A team no longer needs an account that AWS Control Tower Account Factory created. What is the order for retiring it?"
+    a: "**Unenroll** it from Control Tower, then **close** it, from Account Factory or AWS Organizations.\nUnenrolling alone does not close the account."
+    facts: [account-lifecycle, unenroll-first]
+  - id: control-tower-042
+    q: "An administrator finds CloudFormation stacks in a member account that nobody on the team created. The account is enrolled in AWS Control Tower. Can they be deleted?"
+    a: "No. Control Tower deploys its resources with **CloudFormation StackSets**.\nChanging or deleting them can leave controls in an unknown state."
+    trap: true
+    facts: [stacksets]
 ---
 AWS Control Tower orchestrates AWS Organizations, AWS Service Catalog, and AWS IAM Identity Center to set up and govern a multi-account landing zone. Landing zone versions differ in their account structure and service integrations.
 
@@ -68,11 +86,15 @@ AWS Control Tower orchestrates AWS Organizations, AWS Service Catalog, and AWS I
 - If the question says a team needs its own organizational structure, think landing zone 4.0, because it does not require a Security OU.
 - If the question says to locate CloudTrail logs and Config data, think the CloudTrail administrator and Config aggregator accounts, because version 4.0 uses dedicated Config log storage and an aggregator.
 - If the question says member accounts lack Config recorders after landing-zone integration is enabled, think the Config baseline on their managed OU, because the landing-zone integration configures service integration accounts.
+- If the question says unknown stacks appear in an enrolled account, think Control Tower StackSets, because it sets up its resources that way. Do not change or delete them.
+- If the question says retire an Account Factory account, think unenroll and then close, because they are separate actions.
 
 ### Remember
 
 - Versions 3.3 and earlier place Log Archive and Audit in a Security OU.
 - Version 4.0 makes the listed service integrations optional and does not require a Security OU.
 - The Config aggregator collects configuration data across accounts; Config logs and CloudTrail logs use separate buckets in version 4.0.
+- Control Tower StackSets keep one stack instance for each account and Region.
+- A member account can be closed from Account Factory or AWS Organizations.
 
 > **Trap:** Enabling landing-zone Config integration alone does not configure member accounts. Enable the Config baseline on their managed OU as well.

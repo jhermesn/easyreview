@@ -72,6 +72,9 @@ facts:
   - id: request-billing
     text: "Every Amazon SQS API action counts as a request for billing, including a receive that returns no messages."
     source: https://aws.amazon.com/sqs/pricing/#How_are_Amazon_SQS_charges_metered.3F
+  - id: visibility-no-guarantee
+    text: "The visibility timeout does not guarantee a single delivery: with at-least-once delivery, a message can arrive more than once even inside the timeout."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
 diagrams:
   - id: sqs-message-visibility-lifecycle
     title: Receiving hides a message until deletion or visibility expiry
@@ -184,6 +187,11 @@ cards:
     q: "An Amazon SQS worker repeatedly receives empty short-poll responses. Why can long polling reduce request charges?"
     a: "It reduces empty receive calls. Each API action counts as a request even when a receive returns no messages; long polling waits for available work."
     facts: [request-billing, short-poll, long-poll]
+  - id: sqs-042
+    q: "Every Amazon SQS standard queue consumer finishes well inside the visibility timeout. Can the team then drop its duplicate handling?"
+    a: "No. Standard queues deliver at least once, so a second copy can arrive even during the visibility timeout.\nKeep the processing idempotent, so a repeat has no extra effect."
+    trap: true
+    facts: [visibility-no-guarantee]
 ---
 SQS separates when a message becomes available, how long a consumer can process it while hidden, and when it expires. Delay is the wait before the first receive. Visibility timeout is the processing window after a receive. Retention is the message's lifetime in the queue.
 
@@ -211,6 +219,7 @@ SQS separates when a message becomes available, how long a consumer can process 
 - If the question says reduce empty receive calls and their request charges, think long polling, because it waits and queries all servers.
 - If the question says postpone a new message, think delay, because visibility only starts after receiving it.
 - If the question says long polling returns nothing while many messages are in flight, think the in-flight limit and the deletion rate, because at that limit long polling stops returning work without an OverLimit error.
+- If the question says duplicates appear although the visibility timeout is long enough, think idempotent processing, because a standard queue delivers at least once.
 
 ### Remember
 
@@ -218,5 +227,6 @@ SQS separates when a message becomes available, how long a consumer can process 
 - `WaitTimeSeconds > 0` enables long polling. The queue default `ReceiveMessageWaitTimeSeconds` is 0.
 - `ReceiveMessage` returns up to 10 messages. Individual message maximum: 1 MiB (1,048,576 bytes).
 - Changing queue delay applies to already queued FIFO messages, but not to already queued standard messages.
+- A longer visibility timeout makes duplicates less likely; it does not rule them out.
 
 > **Trap:** Receiving a message does not delete it. Visibility hides it temporarily, and an undeleted message becomes available again when visibility expires.

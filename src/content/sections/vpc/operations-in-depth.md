@@ -35,6 +35,9 @@ facts:
   - id: nat-instance-ami
     text: "The old AWS NAT AMI lost maintenance support in December 2023. A customer that needs a NAT instance can build its own NAT AMI using a current Amazon Linux version."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_NAT_Instance.html
+  - id: sg-on-interface
+    text: "Security groups are associated with network interfaces. Changing the security groups of an instance changes those of its primary network interface; secondary interfaces can have their own."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/changing-security-group.html
 cards:
   - id: vpc-023
     q: A VPC Flow Log shows NODATA for one interval and SKIPDATA for another. Do both mean there was no
@@ -76,6 +79,11 @@ cards:
     q: "An Amazon VPC workload requires a NAT instance despite the old AWS NAT AMI reaching end of maintenance support. What image strategy is supported?"
     a: "Build a NAT AMI from a current Amazon Linux version and maintain the instance. The old AWS NAT AMI lost maintenance support in December 2023."
     facts: [nat-instance-ami]
+  - id: vpc-268
+    q: "An EC2 instance has two network interfaces. An administrator changes the security groups of the instance. Does the change apply to both interfaces?"
+    a: "No. It changes the **primary network interface**. Security groups belong to interfaces, so the secondary one is changed separately."
+    trap: true
+    facts: [sg-on-interface]
 ---
 VPC operations require interpreting flow log status, restricting where EC2 role credentials are used, and knowing which platform traffic bypasses network filters. These checks help distinguish missing records from idle traffic and identify the right control for DNS requests.
 
@@ -94,6 +102,7 @@ For NAT gateway port allocation failures, monitor `ErrorPortAllocation` in Cloud
 - If the question says a flow log reports `SKIPDATA`, think skipped records, because capacity constraints or errors can prevent some records from being captured.
 - If the question says EC2 role credentials must be used through an endpoint in their original VPC, think `aws:Ec2InstanceSourceVpc` and `aws:SourceVpc`, because the policy can compare the credential's VPC with the endpoint request's VPC.
 - If the question says filter DNS requests through the VPC Resolver, think Route 53 Resolver DNS Firewall, because security groups and network ACLs do not filter Amazon DNS traffic.
+- If the question says a security group change on an instance does not reach a second interface, think the interface setting, because the change applies to the primary network interface.
 
 ### Remember
 
@@ -103,5 +112,6 @@ For NAT gateway port allocation failures, monitor `ErrorPortAllocation` in Cloud
 - `OK` means normal logging; `NODATA` means no traffic during the interval; `SKIPDATA` means some records were skipped.
 - `aws:SourceVpc` applies to requests through a VPC endpoint. Account for AWS service calls on the role's behalf when restricting EC2 role credentials.
 - Security groups and network ACLs do not filter the listed AWS platform traffic.
+- Each network interface has its own security groups.
 
 > **Trap:** `SKIPDATA` does not mean the interval had no traffic. It means some flow log records were skipped.

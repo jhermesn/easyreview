@@ -5,4 +5,4 @@ summary: Cloud contact center for customer service, with AI-powered routing and 
 icon: connect
 category: end-user-and-business
 ---
-Amazon Connect is AWS's contact center service; the product is now named Amazon Connect Customer.
+Amazon Connect Customer, formerly Amazon Connect, is the AWS contact center service.

@@ -48,6 +48,15 @@ facts:
   - id: replicated-fleet-data
     text: "Instance store also suits temporary data copied among instances in a fleet, for example web servers in a load-balanced pool."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html
+  - id: nvme-iops
+    text: On storage optimized types, NVMe instance store can reach millions of random read IOPS in total, for example up to 7.2 million on i7i.48xlarge.
+    source: https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html
+  - id: ebs-iops-max
+    text: The highest IOPS a single EBS volume can reach is 256,000, on a Provisioned IOPS SSD (io2a or io2) volume.
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+  - id: no-charge
+    text: Instance store volumes have no additional charge; they are part of the usage cost of the instance.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html
 cards:
   - id: ec2-013
     q: An EC2 application keeps disposable cache files on instance store. Does a normal instance reboot erase the files?
@@ -77,6 +86,14 @@ cards:
     q: "A load-balanced web fleet keeps a cache that every instance can rebuild from its peers. Is EC2 instance store a reasonable place for it?"
     a: "Yes. Instance store suits temporary data replicated across a fleet; losing one instance's copy does not lose the data."
     facts: [replicated-fleet-data]
+  - id: ec2-264
+    q: A self-managed distributed database on EC2 replicates its own data and needs over a million random read IOPS on each node. Which storage fits?
+    a: "NVMe instance store on a storage optimized instance type.\nOne EBS volume stops at 256,000 IOPS. The replicas protect the data, because instance store is lost when an instance stops."
+    facts: [nvme-iops, ebs-iops-max, stop-loss, replicated-fleet-data]
+  - id: ec2-265
+    q: An EC2 instance type already includes instance store, and its job writes only scratch files. What is the lowest cost place for them?
+    a: "The included instance store. It has no additional charge, while an extra EBS volume is billed.\nThis holds only while the files can be lost."
+    facts: [no-charge, stop-loss]
 ---
 Instance store is temporary disk storage on the physical computer, or host, running an EC2 instance. It suits caches, which hold replaceable copies of data, and scratch files, which hold temporary working data. Think of it as storage tied to that instance's local disks.
 
@@ -100,6 +117,7 @@ Instance store is temporary disk storage on the physical computer, or host, runn
 ### Exam cues
 
 - If the question says replaceable cache or temporary working files, think instance store, because its disks provide temporary storage on the instance's host.
+- If the question says millions of random IOPS on one instance, think NVMe instance store on a storage optimized type, because a single EBS volume reaches at most 256,000.
 - If the question says local files must survive a stop or replacement, think copying to persistent storage, because instance store cannot preserve them through those events.
 - If the question says an AMI will back up every attached disk, think instance store exclusion, because an EBS-backed AMI does not include local instance store data.
 
@@ -109,6 +127,7 @@ Instance store is temporary disk storage on the physical computer, or host, runn
 - Reboot preserves the data. Stop, hibernation and termination erase it.
 - Instance store capacity depends on the instance type and size.
 - Instance store: host-attached disks, included in the instance price.
+- NVMe instance store: up to millions of random read IOPS on storage optimized types. One EBS volume: at most 256,000.
 - Instance store also fits temporary data replicated across a fleet.
 
 > **Trap:** Automatic recovery can look like a reboot to the operating system, but CloudWatch action based recovery loses instance store data. Ordinary reboot persistence does not imply recovery persistence.

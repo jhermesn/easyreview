@@ -72,6 +72,12 @@ facts:
     text: AppSpec is the deployment instruction file used to describe deployment resources or file
       installation and hooks.
     source: https://docs.aws.amazon.com/codedeploy/latest/userguide/application-specification-files.html#application-specification-files
+  - id: app-content
+    text: CodeDeploy deploys application content, such as code, packages, scripts and configuration files, to EC2 instances, on-premises servers, Lambda functions and ECS services.
+    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html
+  - id: cfn-resources
+    text: AWS CloudFormation provisions and configures the AWS resources described in a template.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
 cards:
   - id: codedeploy-075
     q: How can new EC2 instances install the CodeDeploy agent at startup?
@@ -114,6 +120,11 @@ cards:
       their instance tags.
     facts:
       - instance-targets
+  - id: codedeploy-078
+    q: A team wants one tool to create its VPC, database and EC2 fleet for a new environment, and picks AWS CodeDeploy. Is that the right service?
+    a: "No. CodeDeploy releases application content onto compute targets.\nUse AWS CloudFormation to create the infrastructure, then CodeDeploy to release the application on it."
+    trap: true
+    facts: [app-content, cfn-resources]
 ---
 CodeDeploy uses an application to keep release resources together. A revision is a version to deploy; a deployment group identifies where it goes; a deployment configuration defines the rollout rules.
 
@@ -123,6 +134,8 @@ CodeDeploy uses an application to keep release resources together. A revision is
 2. Supply a revision. For EC2/On-Premises, this is an archive with application files and an AppSpec file, the deployment instructions.
 3. Select a deployment group and its targets. Use the platform table below to distinguish them.
 4. Give CodeDeploy a service role, an IAM role that authorizes the service to act on AWS resources, and choose a deployment configuration.
+
+CodeDeploy releases the application, not the environment. Networks, databases and the fleet itself come from a service such as CloudFormation.
 
 | Platform | Deployment targets | Deployment type | CodeDeploy agent |
 |---|---|---|---|
@@ -135,6 +148,7 @@ In-place updates existing servers. Blue/green moves traffic from an original env
 ### Exam cues
 
 - If the question says install the CodeDeploy agent on new instances, think launch template user data, because startup commands can install the agent.
+- If the question says create or change infrastructure, think CloudFormation, because CodeDeploy releases application content.
 - If the question says locate an S3 revision without a version ID, think an ordinary revision location, because the ID is optional.
 - If the question says instances must match several independent tag conditions, think separate tag groups, because a match is required in every group.
 - If the question says deploy to an Auto Scaling group, think group name, because CodeDeploy identifies that group by name.

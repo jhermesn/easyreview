@@ -49,6 +49,15 @@ facts:
     text: S3 Standard stores objects across at least three AZs; S3 One Zone-IA stores objects within one
       AZ.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html#DataDurability
+  - id: spare-formula
+    text: "To keep N instances running after the loss of one zone without launching new ones, the remaining zones must already hold N. With z zones, each needs N / (z - 1) instances, rounded up."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html
+  - id: spare-three
+    text: "With three Availability Zones, AWS services overprovision by 50 percent, so each zone runs at about 66 percent of its tested load."
+    source: https://aws.amazon.com/builders-library/static-stability-using-availability-zones/
+  - id: spare-more-zones
+    text: "Adding more zones reduces the extra compute that static stability needs."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html
 cards:
   - id: availability-targets-018
     q: An EC2 failover cannot create replacement instances because inaccessible instances still consume
@@ -81,6 +90,15 @@ cards:
       - route-repair
       - replace-capacity
       - static-capacity
+  - id: availability-targets-045
+    q: "An EC2 fleet needs 12 instances at all times, even when one Availability Zone is lost, without waiting for new launches. How many are needed over two, three and four zones?"
+    a: "- Two zones: 12 per zone, 24 in total.\n- Three zones: 6 per zone, 18 in total.\n- Four zones: 4 per zone, 16 in total.\nDivide the required number by the zones that remain."
+    facts: [spare-formula, spare-more-zones]
+  - id: availability-targets-046
+    q: "An EC2 fleet needs 8 instances after the loss of one of three Availability Zones. A team runs 3 in each zone, 9 in total. Is that enough?"
+    a: "No. Two zones would hold only 6.\nEach zone needs 8 / 2 = 4 instances, 12 in total."
+    trap: true
+    facts: [spare-formula]
 revised:
   - date: 2026-12-03
     note: EBS defaults to one AZ, but multi-AZ volumes replicate across two AZs and support standby failover.
@@ -173,14 +191,26 @@ A failure domain is a location whose resources can fail together, such as an Ava
 
 Block storage · File system types · Object storage
 
+Instances needed to keep N after losing one zone:
+
+| Zones used | Per zone | Total |
+|---|---|---|
+| 2 | N | 200% of N |
+| 3 | N / 2 | 150% of N |
+| 4 | N / 3 | 133% of N |
+
+To tolerate the loss of two zones, divide by the number of zones minus two.
+
 ### Exam cues
 
 - If the question says replacement launches hit quotas during failover, think overlap headroom, because inaccessible instances may still consume quota.
 - If the question says compute spans AZs but storage remains in one, think a storage failure domain, because default single-AZ EBS storage does not provide standby AZ failover.
+- If the question says keep full capacity during a zone outage at the lowest cost, think more zones, because each one then holds less spare capacity.
 - If the question says survive a Region failure, think an explicit multi-Region design, because EC2 does not automatically replicate resources between Regions.
 
 ### Remember
 
+- Per zone: required instances divided by the zones that remain, rounded up.
 - Check surviving capacity, storage placement, quotas, and free network addresses together.
 - EBS defaults to one AZ; multi-AZ volumes synchronously replicate across two AZs and support standby failover.
 - S3 Standard spans at least three AZs; S3 One Zone-IA uses one.

@@ -53,6 +53,21 @@ facts:
     text: Lambda can use EFS through a cross-account VPC path when routing, security groups, IAM
       permissions, access-point access, and file permissions permit it.
     source: https://aws.amazon.com/blogs/aws/new-a-shared-file-system-for-your-lambda-functions/
+  - id: policy-options
+    text: "An EFS file system policy can prevent root access, enforce read-only access, prevent anonymous access and require encryption in transit for all clients."
+    source: https://docs.aws.amazon.com/efs/latest/ug/create-file-system-policy.html
+  - id: policy-tls
+    text: "The aws:SecureTransport condition key in an EFS file system policy requires clients to connect with TLS."
+    source: https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html
+  - id: helper-fstab
+    text: "The EFS mount helper, installed with amazon-efs-utils, can mount a file system with TLS and can mount it at every boot through an entry in /etc/fstab on EC2 Linux."
+    source: https://docs.aws.amazon.com/efs/latest/ug/efs-mount-helper.html
+  - id: launch-mount
+    text: "The EC2 launch wizard can generate user data that mounts an EFS file system at first launch and at every restart of the instance."
+    source: https://docs.aws.amazon.com/efs/latest/ug/mount-fs-auto-mount-on-creation.html
+  - id: netdev
+    text: "AWS says to use the _netdev option in automatic EFS mounts, because without it the EC2 instance might stop responding when the mount starts before the network."
+    source: https://docs.aws.amazon.com/efs/latest/ug/mount-fs-auto-mount-update-fstab.html
 cards:
   - id: efs-003
     q: What controls can an EFS access point enforce, and does it replace the mount target?
@@ -93,6 +108,19 @@ cards:
     facts:
       - cross-account-lambda
       - lambda-ap
+  - id: efs-040
+    q: "Every NFS client of an Amazon EFS file system must encrypt data in transit, whatever its mount options. How is that enforced?"
+    a: "With a **file system policy** that denies clients without TLS, using `aws:SecureTransport`.\nMounting with the `tls` option encrypts one client; it does not stop others from connecting without it."
+    trap: true
+    facts: [policy-options, policy-tls, helper-fstab]
+  - id: efs-041
+    q: "EC2 Linux instances mount Amazon EFS by hand and lose the mount after a reboot. What makes the mount persistent?"
+    a: "An `/etc/fstab` entry that uses the EFS mount helper from amazon-efs-utils, with the `_netdev` option.\nFor new instances, put the mount commands in user data."
+    facts: [helper-fstab, netdev, launch-mount]
+  - id: efs-042
+    q: "By default, any client that reaches an Amazon EFS mount target can mount the file system anonymously. Which control prevents that and can also remove root access?"
+    a: "An EFS **file system policy**. It can prevent anonymous access, remove root access and enforce read-only access.\nA security group limits the network path, not what a client may do."
+    facts: [policy-options, default-policy, target-port]
 ---
 
 An EFS mount target provides network connectivity; an access point defines how an application sees and identifies itself to the shared file system. A root directory is the top folder visible through that mount. A POSIX identity is a Unix-style user and group used for file operations.
@@ -104,6 +132,8 @@ An EFS mount target provides network connectivity; an access point defines how a
 3. Configure the access point's root directory and optional enforced user and group.
 4. Mount using the EFS helper with `tls` and `accesspoint=`. TLS encrypts the connection in transit. IAM authorization also uses the helper.
 5. Evaluate identity and file system policies, then file permissions. Require the intended access point with `elasticfilesystem:AccessPointArn` when applications must not bypass that entry point.
+6. Use the file system policy to block anonymous clients, remove root access, enforce read-only access or require TLS for everyone.
+7. For a mount that survives reboots, add an `/etc/fstab` entry for the mount helper with `_netdev`, so the mount waits for the network. Put the mount in user data for new instances.
 
 | Control | What it controls |
 |---|---|
@@ -116,6 +146,7 @@ An EFS mount target provides network connectivity; an access point defines how a
 
 - If the question says applications share EFS but need different visible directories, think access points plus IAM enforcement, because each mount can expose its own root and identity.
 - If the question says mounting times out despite permissions, think the mount target's private network path and TCP 2049, because authorization cannot create connectivity.
+- If the question says every client must encrypt in transit, think a file system policy with `aws:SecureTransport`, because a mount option covers only the client that uses it.
 - If the question says a Lambda function needs shared persistent files across a connected account, think EFS access-point configuration plus network and permission checks, because each layer is required.
 
 ### Remember

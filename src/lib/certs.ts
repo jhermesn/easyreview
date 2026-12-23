@@ -125,7 +125,22 @@ export const certs: Cert[] = [
       { id: 'd6', name: 'Security and Compliance', weight: 17 },
     ],
   },
-  { id: 'sap-c03', code: 'SAP-C03', name: 'Solutions Architect - Professional', level: 'professional', page: awsCert('certified-solutions-architect-professional'), domains: [] },
+  {
+    id: 'sap-c03',
+    code: 'SAP-C03',
+    name: 'Solutions Architect - Professional',
+    level: 'professional',
+    page: awsCert('certified-solutions-architect-professional'),
+    guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html',
+    draft: true,
+    domains: [
+      { id: 'd1', name: 'Architecture Design and Implementation Built for the Cloud', weight: 25 },
+      { id: 'd2', name: 'Security, Compliance, and Governance', weight: 25 },
+      { id: 'd3', name: 'Cost-Optimized Architecture Design', weight: 15 },
+      { id: 'd4', name: 'Resilience, Migration, and Business Continuity', weight: 15 },
+      { id: 'd5', name: 'Operational Excellence and Automation', weight: 20 },
+    ],
+  },
   { id: 'aip-c01', code: 'AIP-C01', name: 'Generative AI Developer - Professional', level: 'professional', page: awsCert('certified-generative-ai-developer-professional'), domains: [] },
   {
     id: 'scs-c03',

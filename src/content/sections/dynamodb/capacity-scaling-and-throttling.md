@@ -163,6 +163,11 @@
       "id": "provisioned-overload",
       "text": "Burst capacity can absorb brief DynamoDB traffic spikes, but sustained demand above provisioned table or index capacity causes throttling, even when auto scaling is enabled.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-provisioned-capacity-exceeded-mitigation.html"
+    },
+    {
+      "id": "unit-per-second",
+      "text": "In provisioned mode, one read capacity unit gives one strongly consistent read per second, or two eventually consistent reads, of an item up to 4 KB; one write capacity unit gives one write per second of an item up to 1 KB.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
     }
   ],
   "cards": [
@@ -295,6 +300,15 @@
         "delay",
         "provisioned"
       ]
+    },
+    {
+      "id": "dynamodb-150",
+      "q": "A provisioned DynamoDB table must serve 100 eventually consistent reads per second of 6 KB items. How many read capacity units does it need?",
+      "a": "100. Each 6 KB item rounds up to 8 KB, two 4 KB blocks, and an eventually consistent read uses half a unit per block.\nStrongly consistent reads would need 200.",
+      "facts": [
+        "unit-per-second",
+        "reads"
+      ]
     }
   ],
   "diagrams": [
@@ -399,6 +413,7 @@ DynamoDB capacity controls how much read and write work a table can accept. On-d
 - Auto scaling utilization target: 20 to 90 percent, within capacity bounds.
 - Scale-out triggers after two consecutive minutes above target, followed by alarm and update delay.
 - An 8 KB item read uses 2 strong, 1 eventual, or 4 transactional read units.
+- One RCU is one strong read per second, or two eventual reads, up to 4 KB. One WCU is one write per second up to 1 KB.
 - Index metrics use TableName and GlobalSecondaryIndexName.
 - Each Query rounds its total item size up to 4 KB independently. Several small queries can repeat that rounding. Scan counts every item evaluated, filtered or not.
 - DynamoDB hashes the partition key to locate an item; many distinct key values help distribute data.

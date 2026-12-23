@@ -24,6 +24,12 @@ facts:
   - id: redrive-kms
     text: Redrive of KMS-encrypted messages needs kms:Decrypt on the keys used to encrypt them; an encrypted destination also needs kms:GenerateDataKey and kms:Decrypt.
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html#sqs-configure-dead-letter-queue-redrive-permissions
+  - id: cross-account-policy
+    text: "Access to an SQS queue from another account needs a queue policy that allows the principal of that account; IAM identity-based policies alone are not sufficient."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-overview-of-managing-access.html
+  - id: cross-account-excluded
+    text: "Cross-account permissions do not apply to SQS management actions such as CreateQueue, DeleteQueue, SetQueueAttributes, ListQueues and StartMessageMoveTask; the caller must belong to the account that owns the queue."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-overview-of-managing-access.html
 cards:
   - id: sqs-013
     q: An SQS delete request succeeds, yet the message remains after several receives. Which identifier should the consumer check?
@@ -49,6 +55,16 @@ cards:
     facts:
       - redrive-permissions
       - redrive-kms
+  - id: sqs-043
+    q: "A role in account B has an IAM policy that allows sqs:SendMessage on a queue in account A, but its calls are denied. What is missing?"
+    a: "A queue policy in account A that allows the role to send.\nFor cross-account access, the identity policy alone is not sufficient."
+    trap: true
+    facts: [cross-account-policy]
+  - id: sqs-044
+    q: "A central tool in one account must call `SetQueueAttributes` on Amazon SQS queues that other accounts own. Can a queue policy allow this?"
+    a: "No. Cross-account permissions do not apply to SetQueueAttributes, DeleteQueue and other management actions.\nThe tool must assume a role in the account that owns the queue."
+    trap: true
+    facts: [cross-account-excluded]
 ---
 SQS message handling depends on how producers identify and delay messages and how consumers delete them. These choices also affect how to investigate a queue that stops returning work.
 
@@ -65,6 +81,8 @@ SQS message handling depends on how producers identify and delay messages and ho
 - If the question says a FIFO message needs its own initial delay, think queue-level delay instead, because FIFO does not support individual message timers.
 - If the question says a successful delete leaves a message in the queue, think the latest receipt handle, because an old handle can succeed without deleting it.
 - If the question says long polling returns no work without `OverLimit`, think in-flight count and deletion rate, because the queue may have reached its in-flight limit.
+- If the question says another account must send to or receive from the queue, think the queue policy, because an identity policy alone is not sufficient.
+- If the question says another account must manage the queue itself, think a role in the owning account, because queue policies do not cover management actions.
 
 ### Remember
 
@@ -74,5 +92,6 @@ SQS message handling depends on how producers identify and delay messages and ho
 - A DLQ `RedriveAllowPolicy` selects which source queues may use it: `allowAll`, `byQueue` or `denyAll`.
 - Redrive gives messages new IDs and enqueue times and cannot filter or rewrite them.
 - Starting a redrive needs `sqs:StartMessageMoveTask`, receive, delete and attribute permissions on the DLQ, `sqs:SendMessage` on the destination, and KMS permissions for encrypted queues.
+- Cross-account messages: queue policy plus the identity policy of the caller. Cross-account management: assume a role in the owning account.
 
 > **Trap:** Different message attributes do not make content-based FIFO deduplication treat identical bodies as different. Use explicit deduplication IDs when the messages need distinct identities.

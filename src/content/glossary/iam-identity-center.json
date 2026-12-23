@@ -40,5 +40,17 @@
     "aliases": [],
     "definition": "An attribute passed to an AWS session for use in access policies.",
     "source": "https://docs.aws.amazon.com/singlesignon/latest/userguide/attributesforaccesscontrol.html"
+  },
+  {
+    "term": "Identity context",
+    "aliases": [],
+    "definition": "Information about the signed-in user that AWS services use to authorize a request and record it.",
+    "source": "https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html"
+  },
+  {
+    "term": "Trusted token issuer",
+    "aliases": [],
+    "definition": "An OAuth 2.0 authorization server whose tokens IAM Identity Center accepts in exchange for its own.",
+    "source": "https://docs.aws.amazon.com/singlesignon/latest/userguide/using-apps-with-trusted-token-issuer.html"
   }
 ]

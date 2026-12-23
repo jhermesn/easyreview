@@ -66,6 +66,15 @@ facts:
     text: A sink resource policy grants selected accounts or an organization permission to create links
       and can restrict shared resource types.
     source: https://docs.aws.amazon.com/OAM/latest/APIReference/API_PutSinkPolicy.html#API_PutSinkPolicy
+  - id: view-not-copy
+    text: "With cross-account observability, a monitoring account can view and analyze logs of other accounts at no extra cost. Log centralization is a different feature that makes copies of logs, with storage charges for each copy."
+    source: https://aws.amazon.com/cloudwatch/pricing/
+  - id: traces-copied
+    text: "X-Ray traces are the exception: each source account sends copies to its monitoring accounts, five at most, and the first copy is free."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-console-crossaccount.html
+  - id: stackset-links
+    text: "To link a whole organization or an organizational unit, deploy the template that CloudWatch provides as a CloudFormation StackSet from the management account, and choose the Regions to cover."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account-Setup.html
 cards:
   - id: cloudwatch-023
     q: A company needs one account to investigate CloudWatch metrics, logs, and traces from several
@@ -121,6 +130,14 @@ cards:
     trap: true
     facts:
       - cross-no-relay
+  - id: cloudwatch-250
+    q: "A central team must query logs of many accounts with Amazon CloudWatch, without paying to store a second copy. Cross-account observability or log centralization?"
+    a: "**Cross-account observability**. The monitoring account views the logs of the source accounts at no extra cost.\nLog centralization copies logs, and each copy is charged for storage."
+    facts: [view-not-copy]
+  - id: cloudwatch-251
+    q: "CloudWatch cross-account observability must cover every account of an organization in three Regions. How should the links be deployed?"
+    a: "With a **CloudFormation StackSet** from the management account, using the template that CloudWatch provides, in all three Regions.\nSinks and links work within one Region, so each Region needs its own sink."
+    facts: [stackset-links, cross-sink, cross-limits, cross-purpose]
 diagrams:
   - id: cloudwatch-observability-links
     title: Source links meet a monitoring account sink in one Region
@@ -221,5 +238,6 @@ CloudWatch cross-account observability lets a monitoring account investigate ope
 - Source-selected telemetry types must be accepted by the monitoring account.
 - An account that is both source and monitor does not relay its sources' data onward.
 - Cross-account observability adds no extra sharing cost for logs, metrics, or Application Signals; the first trace copy is free.
+- Logs and metrics are viewed in place; X-Ray traces are copied, and the first copy is free.
 
 > **Trap:** The cross-account cross-Region console and cross-account observability have different capabilities. The console's remote alarm restriction does not prevent observability monitoring accounts from creating alarms on shared source metrics within a Region.

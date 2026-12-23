@@ -34,6 +34,12 @@ facts:
   - id: disable-controls
     text: The CloudFormation execution role must not be allowed to disable external compliance controls.
     source: https://docs.aws.amazon.com/cdk/v2/guide/cdk-pipeline.html#cdk-pipeline-security
+  - id: warning
+    text: "A warning annotation is only displayed when the app is synthesized; it fails the command when the CDK CLI runs with --strict."
+    source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Annotations.html
+  - id: acknowledge
+    text: "A warning added with addWarningV2 can be acknowledged by its id, and an acknowledged warning does not make --strict fail."
+    source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Annotations.html
 cards:
   - id: cdk-018
     q: An AWS CDK team wants synthesis to fail when an S3 bucket lacks versioning. What should it use?
@@ -67,6 +73,11 @@ cards:
     facts:
       - register
       - visit
+  - id: cdk-057
+    q: "An AWS CDK Aspect adds a warning to buckets without encryption, yet the pipeline still deploys them. What are the two ways to block this?"
+    a: "Replace the warning with an error annotation, which fails synthesis, or run the CDK CLI with `--strict`, which also fails on warnings.\nWithout strict mode a warning is only displayed."
+    trap: true
+    facts: [warning, error]
 ---
 An Aspect applies a rule across a CDK construct tree, such as requiring bucket versioning or adding tags. It visits constructs during synthesis so a shared rule can inspect resources without being repeated in each definition.
 
@@ -81,11 +92,13 @@ An Aspect applies a rule across a CDK construct tree, such as requiring bucket v
 
 - If the question says bucket versioning must be checked during synthesis, think an Aspect with an error annotation, because the annotation prevents producing a deployable assembly.
 - If the question says developers must not bypass infrastructure policy, think external CloudFormation Hooks or AWS Config, because developers control code inside the CDK Pipeline.
+- If the question says a CDK check only prints a message and the deployment continues, think a warning annotation, because it blocks only in strict mode.
 
 ### Remember
 
 - Aspects run during preparation and visit parent before children.
 - Aspects do not cross `Stage` boundaries.
 - Hooks provide preventive checks; AWS Config provides reactive checks. The execution role must not be able to disable these controls.
+- Error annotation: fails synthesis. Warning annotation: displayed, and fails only with `--strict`.
 
 > **Trap:** An Aspect is code in the app. It cannot enforce a security boundary against someone who can change that code.

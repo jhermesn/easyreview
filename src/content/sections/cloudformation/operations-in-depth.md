@@ -1,5 +1,5 @@
 ---
-title: Configuration order and creation signals
+title: Configuration order, creation signals and SNS subscriptions
 level: professional
 order: 240
 facts:
@@ -26,6 +26,12 @@ facts:
     text: A WaitConditionHandle provides a presigned S3 URL for wait-condition signals, so the signal
       sender needs access to the CloudFormation-specific S3 bucket.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-waitcondition.html#using-cfn-waitcondition
+  - id: sns-subscription-property
+    text: "The Subscription property of AWS::SNS::Topic creates the subscriptions of the topic. Each one has a Protocol, such as sqs, and an Endpoint, which can come from Fn::GetAtt when the endpoint is a resource of the same template."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sns-topic.html
+  - id: getatt
+    text: Fn::GetAtt returns a named resource attribute documented for that resource type.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getatt.html#getatt-parameters
 cards:
   - id: cloudformation-012
     q: Which CloudFormation resource types support CreationPolicy, and how can an Auto Scaling group set
@@ -56,8 +62,12 @@ cards:
     trap: true
     facts:
       - wait-handle
+  - id: cloudformation-257
+    q: "One CloudFormation template creates an Amazon SNS topic and an Amazon SQS queue. How can it subscribe the queue without a hardcoded ARN?"
+    a: "Set the topic's `Subscription` property with protocol `sqs` and an endpoint from `Fn::GetAtt` on the queue's `Arn`."
+    facts: [sns-subscription-property, getatt]
 ---
-CloudFormation can order bootstrap configuration and control creation signals for supported resources. Configuration keys define the work, while creation policies and wait-condition handles provide ways to coordinate signals.
+CloudFormation can order bootstrap configuration and control creation signals for supported resources. Configuration keys define the work, while creation policies and wait-condition handles provide ways to coordinate signals. Attribute references connect resources of one template, such as a topic and the queue that subscribes to it.
 
 ### How it works
 
@@ -72,6 +82,7 @@ CloudFormation can order bootstrap configuration and control creation signals fo
 - If the question says install packages and then run a separate application configuration, think `configSets`, because it orders config keys.
 - If the question says encode EC2 user data, think `Fn::Base64`, because it encodes the `UserData` string.
 - If the question says a wait-condition signal from a private instance does not arrive, think S3 bucket access, because the handle uses a presigned S3 URL.
+- If the question says subscribe a queue to a topic created in the same template, think the topic `Subscription` property with `Fn::GetAtt`, because the endpoint can come from the queue resource.
 
 ### Remember
 

@@ -28,6 +28,18 @@ facts:
     text: Vault Lock retention bounds reject new backup and copy jobs with incompatible retention, but
       do not change existing recovery point lifecycles.
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html#lock-backup-vault-console
+  - id: vault-access-policy
+    text: "A vault access policy is a resource-based policy on an AWS Backup vault that can, for example, deny backup:DeleteRecoveryPoint. From another account, only backup:CopyIntoBackupVault can be allowed."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault-access-policy.html
+  - id: vault-policy-scope
+    text: "A vault access policy controls only the AWS Backup APIs. EBS and RDS snapshots can still be reached through the APIs of those services, which IAM policies must control."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault-access-policy.html
+  - id: vault-lock-compliance
+    text: "AWS Backup Vault Lock in compliance mode becomes permanent when its grace time ends: neither users nor AWS can alter or delete it."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html
+  - id: vault-policy-edit
+    text: "The DeleteBackupVaultAccessPolicy operation deletes the access policy of a vault, so a user allowed to call it can remove the deny rules."
+    source: https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_DeleteBackupVaultAccessPolicy.html
 cards:
   - id: backup-023
     q: An AWS Backup copy reached a new account, but restoring a resource from a service never used
@@ -63,6 +75,16 @@ cards:
     trap: true
     facts:
       - retention-check
+  - id: backup-068
+    q: "An AWS Backup vault access policy denies deletion of recovery points. An auditor asks if a privileged administrator could still delete them. What is the answer?"
+    a: "Yes. A user allowed to delete the vault access policy can remove the deny first.\nUse Vault Lock in compliance mode when nobody may shorten retention."
+    trap: true
+    facts: [vault-access-policy, vault-policy-edit, vault-lock-compliance]
+  - id: backup-069
+    q: "A policy on an AWS Backup vault denies deletion of recovery points, but a user removed an EBS snapshot with the EC2 API. Why was that possible?"
+    a: "The vault access policy covers only AWS Backup APIs.\nRestrict the snapshot APIs of EC2 and RDS with IAM policies too."
+    trap: true
+    facts: [vault-policy-scope]
 ---
 AWS Backup operations depend on resource selection, rule settings, permissions, and retention bounds. Check each setting against the job or restore that failed.
 
@@ -79,6 +101,7 @@ AWS Backup operations depend on resource selection, rule settings, permissions, 
 - If the question says tagged resources are missing from a tag-only assignment, think service opt-in, because that setting still applies.
 - If the question says a database PITR copy leaves an expired source recovery point, think `rds:DeleteDBSnapshot`, because AWS Backup needs it to clean up the temporary snapshot.
 - If the question says a copy reached a new account but restore fails, think service-linked role, because the destination needs the role for the resource's service.
+- If the question says block deletion of backups but allow administrators to change the rule, think a vault access policy. If nobody may change it, think Vault Lock in compliance mode, because it cannot be altered after the grace time.
 - If the question says jobs fail after Vault Lock retention bounds are set, think retention mismatch, because new jobs must meet those bounds.
 
 ### Remember

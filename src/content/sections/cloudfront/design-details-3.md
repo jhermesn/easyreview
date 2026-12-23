@@ -12,6 +12,12 @@ facts:
   - id: distribution-domain
     text: "CloudFront assigns a distribution a domain name ending in cloudfront.net; an alternate domain name lets an application use its own hostname."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html
+  - id: default-certificate
+    text: "For the assigned cloudfront.net domain name, CloudFront provides the TLS certificate, so requiring HTTPS only needs a change of the viewer protocol policy; an alternate domain name needs a certificate from ACM or one that you import."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html
+  - id: proxy-methods
+    text: "PUT, POST, PATCH, OPTIONS and DELETE requests go from the edge location straight to the origin and skip regional edge caches."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html#CloudFrontRegionaledgecaches
 cards:
   - id: cloudfront-104
     q: "How can Amazon CloudFront reduce the size of eligible files delivered to viewers that accept compressed content?"
@@ -25,6 +31,11 @@ cards:
     q: "What hostname can an application use to request content from a new Amazon CloudFront distribution before configuring its own domain?"
     a: "The assigned cloudfront.net hostname. An alternate domain name allows a custom application hostname."
     facts: [distribution-domain]
+  - id: cloudfront-156
+    q: "An application uses only the assigned `cloudfront.net` domain name of an Amazon CloudFront distribution and must accept HTTPS only. Does it need an ACM certificate?"
+    a: "**No.** CloudFront supplies the certificate for that name.\nSet the viewer protocol policy to redirect HTTP or to HTTPS only. A certificate of your own is needed for an alternate domain name."
+    trap: true
+    facts: [default-certificate]
 ---
 A CloudFront distribution gets its own hostname, can compress files for viewers that accept it, and adds a regional cache layer between edge locations and the origin.
 
@@ -40,10 +51,12 @@ A CloudFront distribution gets its own hostname, can compress files for viewers 
 - If the question asks how to shrink eligible files for viewers without changing the origin, think automatic compression on the cache behavior.
 - If the question asks whether every edge miss reaches the origin, the answer is no for cacheable content, because a regional edge cache can serve it.
 - If the question asks which hostname works before a custom domain is set up, think the `cloudfront.net` domain of the distribution.
+- If the question says require HTTPS on the default `cloudfront.net` name, think viewer protocol policy only, because CloudFront supplies that certificate.
 
 ### Remember
 
 - Compression needs both the cache behavior setting and a viewer that accepts compressed content.
 - Regional edge caches only help cacheable requests.
+- `PUT`, `POST`, `PATCH`, `OPTIONS` and `DELETE` also skip regional edge caches.
 
 > **Trap:** Dynamic requests do not use regional edge caches, so adding one does not reduce origin load for them.

@@ -1,0 +1,20 @@
+[
+  {
+    "term": "hyperparameter",
+    "aliases": ["hyperparameters"],
+    "definition": "A setting chosen before training starts, such as the learning rate, that controls how the model learns.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html"
+  },
+  {
+    "term": "epoch",
+    "aliases": ["epochs"],
+    "definition": "One full pass over the training dataset.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html"
+  },
+  {
+    "term": "checkpoint",
+    "aliases": ["checkpoints"],
+    "definition": "A saved snapshot of the model during training, from which training can continue.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-checkpoints.html"
+  }
+]

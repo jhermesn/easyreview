@@ -1,5 +1,5 @@
 ---
-title: AMI controls and recovery exceptions
+title: AMI controls, recovery and placement exceptions
 level: professional
 order: 90
 facts:
@@ -30,6 +30,9 @@ facts:
   - id: missing-data
     text: AWS recommends treating missing data as missing and triggering EC2 action alarms only in ALARM state.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/UsingAlarmActions.html#UsingAlarmActions
+  - id: dedicated-instance-limits
+    text: Spread placement groups do not support Dedicated Instances, and a partition placement group with Dedicated Instances can have at most two partitions.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html#placement-groups-spread
 cards:
   - id: ec2-006
     q: A team can launch from a shared EBS-backed EC2 AMI but cannot copy it. Which additional resource permission should it check?
@@ -54,12 +57,17 @@ cards:
     q: How should missing data be handled for a CloudWatch alarm configured to recover an EC2 instance?
     a: Treat missing data as missing and trigger the action only in ALARM state. AWS recommends this configuration for EC2 action alarms.
     facts: [missing-data]
+  - id: ec2-261
+    q: EC2 instances must be Dedicated Instances and must also sit in a rack-level spread placement group. Is that combination possible?
+    a: "No. Spread placement groups do not support Dedicated Instances.\nA partition group does, but with at most two partitions."
+    trap: true
+    facts: [dedicated-instance-limits]
 revised:
   - date: 2026-12-14
     note: "AMI launch approval and AWS Config allowlist cards moved to AMI scope and sharing."
     cards: []
 ---
-EC2 operations can require control over how Amazon Machine Images (AMIs) are distributed and used, as well as attention to recovery limits. Sharing, copying and distribution have different permission requirements, while recovery depends on the instance configuration and alarm settings.
+EC2 operations can require control over how Amazon Machine Images (AMIs) are distributed and used, as well as attention to recovery and placement limits. Sharing, copying and distribution have different permission requirements, while recovery depends on the instance configuration and alarm settings.
 
 ### How it works
 
@@ -73,11 +81,13 @@ EC2 operations can require control over how Amazon Machine Images (AMIs) are dis
 - If the question says a shared AMI launches but cannot be copied, think backing snapshot read permission, because copying needs access that launching does not.
 - If the question says encrypted images must reach other accounts through Image Builder, think source and destination KMS key access, because distribution re-encrypts with the destination Region key.
 - If the question says an instance uses EFA, think recovery exclusion, because neither recovery mechanism supports it.
+- If the question says Dedicated Instances on separate racks, think a partition placement group with at most two partitions, because spread groups do not support them.
 
 ### Remember
 
 - Shared AMI launch does not require separate snapshot sharing; copying requires snapshot read permission.
 - AMI copies have new IDs and need their own launch permissions.
 - For EC2 action alarms, treat missing data as `missing` and trigger actions only in `ALARM` state.
+- Dedicated Instances: no spread placement groups, and at most two partitions in a partition group.
 
 > **Trap:** Permission to launch a shared AMI does not supply the snapshot read permission needed to copy it. A copy also does not inherit the source AMI's launch permissions.

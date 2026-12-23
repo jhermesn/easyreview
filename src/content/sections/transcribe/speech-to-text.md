@@ -16,7 +16,7 @@ facts:
     text: "Amazon Transcribe can identify the languages spoken in media without a language code, including all languages in multilingual media."
     source: https://docs.aws.amazon.com/transcribe/latest/dg/lang-id.html#lang-id
   - id: custom-vocabulary
-    text: "Custom vocabularies improve recognition of specific words such as brand names, acronyms and proper nouns, using hints such as pronunciations."
+    text: "Custom vocabularies improve recognition of specific words such as brand names, acronyms and proper nouns, and set how each term is displayed."
     source: https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html#custom-vocabulary
   - id: custom-language-models
     text: "Custom language models are trained on domain-specific text so Transcribe learns the context in which words are used; they improve accuracy for specialized speech beyond what custom vocabularies do."

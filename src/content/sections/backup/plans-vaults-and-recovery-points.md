@@ -74,6 +74,12 @@ facts:
   - id: organization-policies
     text: "AWS Organizations backup policies centrally create backup plans in accounts throughout an organization."
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/manage-cross-account.html#cross-account-management-overview
+  - id: pitr-resources
+    text: "AWS Backup lists the resource types that support continuous backup and point-in-time recovery, such as Amazon S3, Amazon RDS and Aurora. Amazon EFS is not on the list, so it gets periodic backups."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html
+  - id: ec2-restore
+    text: "One EC2 recovery point restores the whole instance: an AMI, the root and data EBS volumes and settings such as the instance type and key pair. User data is not backed up."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ec2.html
 cards:
   - id: backup-002
     q: What does an AWS Backup plan define, and how are resources selected?
@@ -130,6 +136,15 @@ cards:
     q: "How can an organization centrally define AWS Backup plans for multiple accounts?"
     a: "Use AWS Organizations backup policies to create plans in member accounts."
     facts: [organization-policies]
+  - id: backup-065
+    q: "A design needs an Amazon EFS file system restored to any second in the last week with AWS Backup. Does continuous backup provide this?"
+    a: "No. EFS is not a resource type with point-in-time recovery in AWS Backup.\nSchedule frequent periodic backups. The hourly minimum sets the best RPO."
+    trap: true
+    facts: [pitr-resources, frequency]
+  - id: backup-066
+    q: "An EC2 instance with several data volumes is lost. Must the team restore each EBS snapshot and rebuild the instance when AWS Backup protected the instance?"
+    a: "No. One EC2 recovery point restores the instance with its root and data volumes and main settings.\nReapply user data, because it is not in the backup."
+    facts: [ec2-restore]
 ---
 
 AWS Backup schedules and retains backups for assigned AWS resources. A plan is the timetable, a vault is the storage container, and a recovery point is the saved backup you can restore.
@@ -155,6 +170,8 @@ AWS Backup schedules and retains backups for assigned AWS resources. A plan is t
 
 - If the question says S3 recovery to a chosen time, think Versioning plus continuous AWS Backup, because S3 protection requires Versioning. Use periodic snapshots for longer retention.
 - If the question says recover selected S3 data, think item-level restore, because AWS Backup supports a subset of a bucket. Choose a versioned destination; existing objects are skipped.
+- If the question says point-in-time recovery for EFS, think periodic backups only, because AWS Backup does not support continuous backup for it.
+- If the question says recover a whole server with its disks, think an EC2 recovery point, because it restores the instance and its volumes together.
 - If the question says two backup rule start windows overlap, think longer retention, because AWS Backup optimizes overlapping backups under that rule.
 - If the question says a scheduled backup starts later than the cron minute, think start window, because the schedule sets when the window opens rather than an exact launch minute.
 - If the question says restore to a chosen time, think continuous backups, because snapshots only preserve captured states.

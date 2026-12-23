@@ -49,6 +49,15 @@ facts:
   - id: artifact-location
     text: Pipeline artifacts are passed through the pipeline artifact bucket.
     source: https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-artifacts
+  - id: stackset-action
+    text: "The CloudFormationStackSet action creates or updates a stack set from the template in the pipeline source and deploys it to the accounts and Regions that you name. When an update targets only some instances, the others become OUTDATED."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-StackSets.html
+  - id: stackinstances-action
+    text: "The CloudFormationStackInstances action creates stack instances or updates the outdated ones, so later stages can extend the rollout to more accounts, organizational units and Regions."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-StackSets.html
+  - id: stackset-permissions
+    text: "A stack set action uses self-managed permissions by default, with an administrator role and execution roles that you create; the service-managed model needs trusted access with AWS Organizations."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-StackSets.html#action-reference-StackSet-config
 diagrams:
   - id: pipeline-cross-account
     title: Cross-account deployment
@@ -182,6 +191,14 @@ cards:
       - cross-account-permissions
       - cross-account-bucket
       - cross-account-key
+  - id: codepipeline-084
+    q: "One AWS CodePipeline pipeline must deploy the same CloudFormation template to every account of an organizational unit, first to a test account and then to the rest. Which actions fit?"
+    a: "**CloudFormationStackSet for the first target, then CloudFormationStackInstances for the others.**\nThe first action creates or updates the stack set; the second one brings the remaining instances up to date."
+    facts: [stackset-action, stackinstances-action]
+  - id: codepipeline-085
+    q: "AWS CodePipeline updates a CloudFormation stack set in only two of ten accounts. What is the state of the other eight, and how does the pipeline finish?"
+    a: "**They become outdated.**\nA CloudFormationStackInstances action in a later stage updates them."
+    facts: [stackset-action, stackinstances-action]
 ---
 A cross-account action lets one CodePipeline release workflow deploy resources in another AWS account. The pipeline assumes an action role, an identity with temporary permissions, in the target account.
 
@@ -197,10 +214,12 @@ A cross-account action lets one CodePipeline release workflow deploy resources i
 
 - If the question says deployment runs in a separate account, think target action role plus artifact access, because identity trust and artifact permissions are separate requirements.
 - If the question says the role can be assumed but artifact decryption fails, think customer managed key permissions and bucket access, because assuming a role alone does not authorize artifact reads.
+- If the question says one template to many accounts from one pipeline, think the StackSets actions, because they need no separate deploy action and target role for each account.
 
 ### Remember
 
 - Use the full key ARN for cross-account clarity. An alias is recognized only in the account that owns it.
 - An action may consume an artifact when it is in the pipeline account, the artifact came from the pipeline account, or the producer is an earlier action in the same account.
+- StackSets actions use self-managed permissions unless you choose the service-managed model.
 
 > **Trap:** If A owns the pipeline, an artifact cannot pass directly from an action in B to an action in C. Both are outside A and the producer and consumer are in different accounts.

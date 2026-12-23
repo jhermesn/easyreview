@@ -5,13 +5,13 @@ order: 70
 facts:
   - id: fleets
     text: EC2 Fleet and Spot Fleet launch tens to thousands of instances in one operation from a launch template or launch parameters.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet.html
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Fleets.html
   - id: fleet-types-azs
     text: A fleet can mix instance types and Availability Zones, so it doesn't depend on one instance type's capacity, and picks zones for Spot based on price and interruption preferences.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet.html
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Fleets.html
   - id: fleet-replace
     text: A fleet that includes Spot Instances can automatically request replacements when Spot Instances are interrupted.
-    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet.html
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Fleets.html
   - id: one-time
     text: A one-time Spot request isn't resubmitted after its instance is interrupted, and it is the default request type.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html
@@ -54,6 +54,12 @@ facts:
   - id: spot-auto-scaling
     text: "Application Auto Scaling policies can increase or decrease a Spot Fleet target capacity."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet-automatic-scaling.html
+  - id: spot-fleet-legacy
+    text: The Spot Fleet API is legacy and AWS plans no further investment in it. AWS recommends EC2 Fleet or an Auto Scaling group in its place.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-spot-fleet.html
+  - id: on-demand-share
+    text: A fleet can set an On-Demand capacity next to its Spot capacity in the same request, and Reserved Instance and Savings Plans discounts can apply to the On-Demand part.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Fleets.html
 cards:
   - id: ec2-239
     q: "How can an EC2 Spot Fleet change its target capacity as demand changes?"
@@ -116,6 +122,15 @@ cards:
     q: "An Amazon EC2 Spot Instance has a custom maximum price below the new Spot price. What can cause interruption even when capacity is otherwise available?"
     a: "The Spot price exceeded the configured maximum."
     facts: [spot-max-price]
+  - id: ec2-262
+    q: A new design needs one request that launches EC2 On-Demand and Spot Instances of several types. Should it use Spot Fleet?
+    a: "No. Spot Fleet is a legacy API with no planned investment.\nUse an Auto Scaling group when the group must be scaled and managed for you, or EC2 Fleet when you manage the instances yourself."
+    trap: true
+    facts: [spot-fleet-legacy, on-demand-share]
+  - id: ec2-263
+    q: Part of an EC2 fleet must keep running when Spot capacity is reclaimed. How can the fleet request provide that?
+    a: "Set an On-Demand capacity in the fleet for the part that must stay, and fill the rest with Spot.\nA fleet can hold both purchase options."
+    facts: [on-demand-share, spot-reclaim-causes]
 revised:
   - date: 2026-12-14
     note: "Expanded Spot interruption handling and request prerequisites."
@@ -126,7 +141,7 @@ Fleets and Spot request types control how EC2 keeps cheap capacity running when 
 ### How it works
 
 1. Define a target capacity, a launch template and several instance types and AZs.
-2. The fleet launches a mix of On-Demand and Spot Instances to reach the target.
+2. The fleet launches Spot Instances and, when you set an On-Demand capacity, On-Demand Instances to reach the target.
 3. When Spot Instances are interrupted, the fleet requests replacements.
 4. Handle interruption signals from Amazon EventBridge or instance metadata. Delivery is best effort; hibernation begins immediately rather than allowing two minutes to prepare.
 5. Single Spot requests are one-time (default) or persistent (resubmitted after interruption).
@@ -147,6 +162,8 @@ A custom maximum price introduces another interruption condition: EC2 interrupts
 
 - If the question says adjust Spot Fleet capacity as demand changes, think Application Auto Scaling policies, because they change its target capacity.
 - If the question says keep a target capacity with Spot across many instance types, think EC2 Fleet or Spot Fleet (or an Auto Scaling group with mixed instances).
+- If the question offers Spot Fleet for a new design, prefer EC2 Fleet or an Auto Scaling group, because Spot Fleet is a legacy API.
+- If the question says a baseline must survive Spot interruptions, think an On-Demand capacity in the fleet, because EC2 reclaims only the Spot part.
 - If the question says relaunch after each Spot interruption for one request, think a persistent Spot request.
 - If the question says instances keep running after canceling a request, remember canceling doesn't terminate.
 
@@ -155,6 +172,7 @@ A custom maximum price introduces another interruption condition: EC2 interrupts
 - Interruption notices are best effort; a hibernation notice has no two-minute lead time.
 - Diversify instance types and AZs to lower interruption impact.
 - One-time is the default Spot request; persistent requests resubmit.
+- Spot Fleet is a legacy API; EC2 Fleet and Auto Scaling groups are the recommended replacements.
 - Cancel request and terminate instance are two separate steps.
 
 > **Trap:** A persistent Spot request keeps relaunching instances. To stop it for good, cancel the request and then terminate the instances.

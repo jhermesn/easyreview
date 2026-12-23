@@ -49,6 +49,15 @@ facts:
   - id: windows-ended
     text: "From August 7, 2026, ECS Anywhere no longer supports Windows Server 2022, 2019, 2016 or 20H2 on external instances."
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html#ecs-anywhere-supported-os
+  - id: fargate-usage-metric
+    text: "Fargate publishes the CloudWatch usage metric ResourceCount in the AWS/Usage namespace. It counts the vCPUs in use in the account, separately for On-Demand and Spot."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/monitoring-fargate-usage.html
+  - id: fargate-quota-alarm
+    text: "Fargate usage metrics correspond to service quotas, so an alarm can warn when usage approaches a Fargate quota."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/monitoring-fargate-usage.html
+  - id: service-cpu-metric
+    text: "The service-level CPUUtilization metric of ECS is the CPU units in use divided by the CPU units reserved for the tasks of that service."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/available-metrics.html
 cards:
   - id: ecs-015
     q: How does ECS managed scaling decide to add EC2 instances?
@@ -93,6 +102,11 @@ cards:
     a: "No. ECS Anywhere support for Windows Server 2022, 2019, 2016 and 20H2 on external instances ended on August 7, 2026."
     trap: true
     facts: [windows-ended]
+  - id: ecs-142
+    q: "A team wants a warning before new Fargate tasks fail because the account reaches its vCPU quota. Is an alarm on the CPUUtilization of each Amazon ECS service the right choice?"
+    a: "No. CPUUtilization compares used CPU with the CPU reserved for that service, and says nothing about the account quota.\nUse an alarm on the Fargate usage metric in `AWS/Usage`, which corresponds to the quota."
+    trap: true
+    facts: [service-cpu-metric, fargate-usage-metric, fargate-quota-alarm]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -113,11 +127,13 @@ Amazon ECS operations depend on capacity provider settings, external instance cr
 - If the question says managed scaling stopped after an Auto Scaling group change, check `AmazonECSManaged`, competing desired-capacity policies, and `MaxSize`, because each can prevent ECS from managing or adding capacity. Cluster auto scaling, Auto Scaling group capacity providers
 - If the question says a CLI strategy has no positive weights, set one above 0, because omitted CLI weights default to 0.
 - If the question says dynamic scale-out must pause during a deployment, think explicit suspension, because scale-out normally continues.
+- If the question says warn before the Fargate vCPU quota is reached, think the `AWS/Usage` metric with a quota alarm, because service CPU utilization is relative to the reserved CPU of one service.
 
 ### Remember
 
 - `targetCapacity` defaults to 100%, and the Auto Scaling group `MaxSize` must exceed 0 for scale-out. Cluster auto scaling, Auto Scaling group capacity providers
 - Managed termination protection requires instance scale-in protection and protects instances with non-daemon tasks from scale-in.
 - ECS Anywhere credentials rotate every 30 minutes.
+- Fargate usage metric: `ResourceCount` in `AWS/Usage`, with separate values for On-Demand and Spot vCPUs.
 
 > **Trap:** An omitted capacity provider weight does not have the same default everywhere: it is 1 in the console and 0 in the API or CLI. A strategy needs at least one positive weight. Auto Scaling group capacity providers, Strategy item

@@ -49,6 +49,9 @@ facts:
   - id: cfn-hup-interval
     text: "cfn-hup checks resource metadata for changes every 15 minutes by default; the interval setting in cfn-hup.conf changes it."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-hup.html
+  - id: init-declarative
+    text: "AWS::CloudFormation::Init metadata describes the wanted packages, files, commands and services in the template, and cfn-init applies it. All metadata types work on Linux; Windows supports them with some conditions."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-init.html
 cards:
   - id: cloudformation-011
     q: A CloudFormation stack must wait for EC2 software setup before creation completes. What should
@@ -97,6 +100,10 @@ cards:
       are not included in every image.
     facts:
       - helpers
+  - id: cloudformation-262
+    q: "A CloudFormation template configures EC2 instances with a long user data script. What does moving the setup to AWS::CloudFormation::Init change?"
+    a: "The template **declares** packages, files and services, and `cfn-init` applies them, instead of a script that lists each step.\nUser data then only has to call `cfn-init`."
+    facts: [init-declarative, init, helpers]
 diagrams:
   - id: cfn-bootstrap-signals
     title: Configure software before reporting readiness
@@ -166,5 +173,6 @@ CloudFormation bootstrap helpers configure EC2 software, while signals report wh
 ### Remember
 
 - `ResourceSignal.Count` defaults to 1; `Timeout` defaults to `PT5M`, maximum 12 hours, starting after stabilization.
+- `AWS::CloudFormation::Init` metadata works on Linux and, with some conditions, on Windows.
 
 > **Trap:** A WaitConditionHandle uses a presigned S3 URL, which is a URL authorized for a specific request. The sender needs S3 reachability. A WaitCondition using CreationPolicy can instead use SignalResource. Keep the two signaling paths separate.

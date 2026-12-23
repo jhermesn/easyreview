@@ -30,6 +30,12 @@ facts:
   - id: private-ip-vpn
     text: A private IP Site-to-Site VPN uses IPsec over Direct Connect without public IP addresses.
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html
+  - id: lag-members
+    text: "LAG members are dedicated connections of the same speed on the same AWS device, at most four below 100 Gbps or two at 100 or 400 Gbps, and all carry traffic at the same time."
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html
+  - id: lag-min
+    text: "A LAG has a minimum number of working connections, 0 by default; with fewer than that the whole LAG goes down, which protects the remaining links from overload."
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html
 cards:
   - id: direct-connect-026
     q: How can a company use IPsec over AWS Direct Connect without public IP addresses?
@@ -66,6 +72,15 @@ cards:
     a: "No. A LAG uses LACP to combine multiple Direct Connect connections at one location into a single logical connection."
     trap: true
     facts: [lag]
+  - id: direct-connect-067
+    q: "A company builds a four-link Direct Connect LAG and calls it highly available. What failure still takes everything down?"
+    a: "The failure of the AWS device or the location, because all members end on the **same device**.\nA LAG adds bandwidth. Add connections in another location for resilience."
+    trap: true
+    facts: [lag-members, lag]
+  - id: direct-connect-068
+    q: "A Direct Connect LAG of four links loses three and the last link is overloaded. Which setting makes traffic leave the LAG earlier?"
+    a: "The **minimum number of working connections**.\nBelow that number the whole LAG goes down, so routing can use another path."
+    facts: [lag-min]
 revised:
   - date: 2026-12-11
     note: "Private VIF prefix limits default to 100 per address family and can be configured up to 1,000 with prefix controls."
@@ -79,7 +94,7 @@ Direct Connect choices come down to speed, who provisions the link, and how far 
 ### How it works
 
 1. Order a dedicated connection from AWS (1, 10, 100, or 400 Gbps) or a hosted connection from a Direct Connect Partner (50 Mbps to 25 Gbps). A Partner can extend the office or data center network to the connection location.
-2. Bundle several connections at one location into a link aggregation group (LAG). It uses Link Aggregation Control Protocol (LACP) to combine them into one logical connection with more bandwidth.
+2. Bundle several connections at one location into a link aggregation group (LAG). It uses Link Aggregation Control Protocol (LACP) to combine them into one logical connection with more bandwidth. Members have the same speed, end on the same AWS device and all carry traffic.
 3. Use a Direct Connect gateway to reach VPCs through virtual private gateways or transit gateways in different Regions, except China Regions.
 
 | Need | Option |
@@ -98,12 +113,14 @@ Budget for provisioned port time and data transfer out of AWS. Connection capaci
 
 - If the question says less than 1 Gbps, think hosted connection, because dedicated connections start at 1 Gbps.
 - If the question says reach VPCs in several Regions over one Direct Connect connection, think Direct Connect gateway, because it is global and supports gateway associations across Regions except China Regions.
+- If the question says survive the loss of a device or location, think connections in another location, because every LAG member ends on one AWS device.
 - If the question says attached VPCs must talk to each other, think the Direct Connect gateway's routing restriction, because it does not route between its gateway associations.
 
 ### Remember
 
 - Dedicated: 1, 10, 100, 400 Gbps. Hosted: 50 Mbps to 25 Gbps.
-- LAG: same location, LACP.
+- LAG: same location, same AWS device, same speed, LACP. Four links below 100 Gbps, two at 100 or 400 Gbps.
+- LAG minimum working links: 0 by default.
 - Port time remains billable while a provisioned connection is idle.
 - Direct Connect gateway: global, but no VPC-to-VPC routing.
 

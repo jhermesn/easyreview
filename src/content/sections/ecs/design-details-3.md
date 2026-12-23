@@ -27,6 +27,9 @@ facts:
   - id: zone-rebalancing-eligibility
     text: "ECS Availability Zone rebalancing requires a REPLICA service with no placement strategy or Availability Zone spread first; it does not support maximumPercent of 100."
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html#service-rebalancing-configurations
+  - id: alb-zonal-shift
+    text: "For ECS services behind an ALB, a zonal shift on the load balancer stops traffic to tasks in that zone while they keep running; changing the service subnets stops new tasks there."
+    source: https://aws.amazon.com/blogs/architecture/running-multi-day-az-evacuation-drills-with-arc-zonal-shift/
 cards:
   - id: ecs-099
     q: "An Amazon ECS application listens inside a container. Where should its reachable application port be declared?"
@@ -48,6 +51,15 @@ cards:
     q: "An Amazon ECS REPLICA service uses maximumPercent 100 and cannot rebalance across Availability Zones. Which setting blocks it?"
     a: "maximumPercent 100 prevents Availability Zone rebalancing. The feature also requires no placement strategy or Availability Zone spread as the first strategy."
     facts: [zone-rebalancing-eligibility]
+  - id: ecs-147
+    q: "An Amazon ECS service with binpack as its first placement strategy stays uneven across Availability Zones after a zone recovers. Why does Availability Zone rebalancing not fix it?"
+    a: "The service is not eligible. Availability Zone spread must be the first strategy, or there must be none."
+    facts: [zone-rebalancing-eligibility]
+  - id: ecs-148
+    q: "A zonal shift on the Application Load Balancer of an Amazon ECS service stopped traffic to one Availability Zone, but tasks still run there. Is the shift failing?"
+    a: "No. A load balancer shift moves traffic only.\nChange the service subnets to stop new tasks in that zone."
+    trap: true
+    facts: [alb-zonal-shift]
 ---
 Task definitions describe containers, ports, and resources, while the service decides which revision runs and on what capacity. Availability Zone rebalancing keeps a replica service spread out after zones drift apart.
 
@@ -58,6 +70,7 @@ Task definitions describe containers, ports, and resources, while the service de
 3. A service picks capacity with either `launchType` or `capacityProviderStrategy`, never both. With neither, it falls back to the cluster default capacity provider strategy.
 4. Registering a task definition again in the same family creates the next revision. A service can point at `family:revision` or a full ARN; a family name alone resolves to the latest ACTIVE revision.
 5. Availability Zone rebalancing launches tasks in underrepresented zones, waits until they are healthy and running, and only then stops tasks in overrepresented zones. It needs a REPLICA service, no placement strategy or an Availability Zone spread as the first strategy, and a `maximumPercent` other than 100.
+6. To take a zone out of use, start a zonal shift on the load balancer. Traffic to its tasks stops, but the tasks keep running until you also change the service subnets.
 
 ### Exam cues
 
@@ -72,5 +85,6 @@ Task definitions describe containers, ports, and resources, while the service de
 - `launchType` and `capacityProviderStrategy` are mutually exclusive on a service.
 - A family name without a revision means the latest ACTIVE revision.
 - Rebalancing starts new tasks before it stops old ones.
+- A zonal shift on the load balancer moves traffic, not tasks.
 
 > **Trap:** `maximumPercent` of 100 leaves no room to start extra tasks, so Availability Zone rebalancing does not run.

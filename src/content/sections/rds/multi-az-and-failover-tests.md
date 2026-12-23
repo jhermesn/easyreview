@@ -57,6 +57,21 @@ facts:
   - id: multi-az-cost
     text: "An RDS Multi-AZ DB instance deployment costs more than Single-AZ because the standby adds instance and storage resources."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_OnDemandDBInstances.html#USER_OnDemandDBInstances.MultiAZ
+  - id: ebs-storage
+    text: "RDS DB instances use Amazon EBS volumes for database and log storage."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html
+  - id: aurora-shared-volume
+    text: "An Aurora cluster keeps its data in one shared cluster volume that is independent of its DB instances."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html
+  - id: modify-failover
+    text: "Besides outages, an operating system patch, a change to the DB instance or a reboot with failover can make a Multi-AZ DB instance fail over."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html
+  - id: cluster-nvme
+    text: "RDS Multi-AZ DB clusters use instance types with local NVMe storage together with Amazon EBS volumes for durable storage."
+    source: https://aws.amazon.com/blogs/database/amazon-rds-multi-az-with-two-readable-standbys-under-the-hood/
+  - id: cluster-write-latency
+    text: "Multi-AZ DB clusters typically have lower write latency than Multi-AZ DB instances. A commit needs an acknowledgment from at least one of the two readers."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html
 diagrams:
   - id: rds-instance-multi-az
     title: Multi-AZ DB instance connection and replication paths
@@ -154,6 +169,15 @@ cards:
     q: "Why does an Amazon RDS Multi-AZ DB instance deployment cost more than Single-AZ?"
     a: "The standby adds instance and storage resources."
     facts: [multi-az-cost]
+  - id: rds-181
+    q: "A Multi-AZ RDS DB instance failed over although no Availability Zone had a problem. Name planned actions that can cause this."
+    a: "An operating system patch in the maintenance window, a modification of the DB instance, or a reboot with failover.\nClients must reconnect, as after an outage."
+    trap: true
+    facts: [modify-failover, endpoint-reconnect]
+  - id: rds-182
+    q: "An Amazon RDS for MySQL workload needs lower write latency than a Multi-AZ DB instance and readable standbys, without moving to Aurora. Which option fits?"
+    a: "An RDS Multi-AZ DB cluster. It uses instance types with local NVMe storage, and one reader acknowledgment is enough for a commit.\nIts two readers also serve reads."
+    facts: [cluster-nvme, cluster-write-latency, cluster-topology]
 ---
 
 Multi-AZ keeps database copies in separate Availability Zones (AZs), which are isolated locations within an AWS Region. It lets RDS move database service to another AZ after an infrastructure failure. The RDS deployment models differ in whether their standby copies can serve reads.
@@ -173,11 +197,13 @@ Multi-AZ keeps database copies in separate Availability Zones (AZs), which are i
 - If the question says automatic recovery from an AZ failure, think Multi-AZ, because RDS manages a copy in another AZ and the failover.
 - If the question says reporting reads from a standby, think a Multi-AZ DB cluster or read replica, because the single standby of a Multi-AZ DB instance does not serve reads.
 - If the question says Java clients cannot reconnect after failover, think DNS cache settings, because an old cached address can hide the endpoint change.
+- If the question says a failover followed a planned change, think a DB instance modification or a patch, because both can trigger failover in a Multi-AZ DB instance.
 
 ### Remember
 
 - Multi-AZ DB instance: one standby. Multi-AZ DB cluster: two readable replicas across three AZs.
 - DB instance failover typically takes 60 to 120 seconds; large transactions can extend it.
 - AWS recommends a Java DNS cache time-to-live of no more than 60 seconds.
+- RDS Multi-AZ copies each have their own storage. The DB instances of an Aurora cluster share one volume.
 
 > **Trap:** A readable replica and a single Multi-AZ standby have different roles. The single standby provides failover without serving application reads.

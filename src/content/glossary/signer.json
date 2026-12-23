@@ -1,0 +1,8 @@
+[
+  {
+    "term": "Signing profile",
+    "aliases": [],
+    "definition": "The AWS Signer resource that sets the signing platform and signature validity used to sign artifacts.",
+    "source": "https://docs.aws.amazon.com/signer/latest/developerguide/signing-profiles.html"
+  }
+]

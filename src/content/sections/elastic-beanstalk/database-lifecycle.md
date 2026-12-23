@@ -33,6 +33,18 @@ facts:
   - id: separate-update-2
     text: Changes submitted with the decouple operation, including a new deletion policy, are ignored; apply them in a separate earlier update.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.db.html#using-features.decoupling.db
+  - id: rds-properties
+    text: "For a coupled database, Elastic Beanstalk gives the application the environment properties RDS_HOSTNAME, RDS_PORT, RDS_DB_NAME, RDS_USERNAME and RDS_PASSWORD."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create-deploy-python-rds.html
+  - id: external-properties
+    text: "For an external database you define the connection properties on the environment yourself; reusing the RDS_ names lets the same application code work with both kinds of database."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/rds-external-defaultvpc.html
+  - id: decouple-health
+    text: "Decoupling a database does not affect the health of the Elastic Beanstalk environment."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.db.html
+  - id: external-secret-source
+    text: "Elastic Beanstalk environment variables can take sensitive values, such as credentials, from AWS Secrets Manager or Systems Manager Parameter Store."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environments-cfg-softwaresettings.html
 diagrams:
   - id: beanstalk-retain-decouple
     title: Retain before decoupling
@@ -105,6 +117,11 @@ cards:
     a: The previously active policy. The pending deletion policy is ignored. Apply Retain first, then decouple in a separate update.
     trap: true
     facts: [separate-update-2]
+  - id: elastic-beanstalk-082
+    q: "An Elastic Beanstalk application read `RDS_HOSTNAME` from its coupled database. The team moves to an external RDS database. What must it do about the connection settings?"
+    a: "Define the connection properties on each environment itself. Elastic Beanstalk sets the `RDS_` properties only for a coupled database.\nKeep the same names so the code does not change, and take the password from Secrets Manager or Parameter Store."
+    trap: true
+    facts: [rds-properties, external-properties, external-secret-source]
 ---
 A database coupled to Elastic Beanstalk shares lifecycle management with its environment. Decoupling removes that management relationship. An external database lets environments be replaced while the same database stays available.
 
@@ -127,11 +144,13 @@ A database coupled to Elastic Beanstalk shares lifecycle management with its env
 - If the question says Retain was selected in the same update as decoupling, think the previous policy still applies, because other pending database changes are ignored.
 - If the question says only a recoverable backup is needed, think Snapshot, because it saves a backup before deleting the DB instance.
 - If the question says keep the database while removing it from the environment, think apply Retain first and decouple in a separate update, because a pending deletion policy is ignored when both change together.
+- If the question says the application lost its database settings after moving to an external database, think environment properties you define, because Beanstalk fills in the `RDS_` properties for a coupled database.
 
 ### Remember
 
 - `DBDeletionPolicy`: `Snapshot`, `Delete`, or `Retain`.
 - `HasCoupledDatabase: false` starts decoupling.
 - Change deletion policy and decouple in separate updates.
+- Coupled database: Beanstalk sets `RDS_HOSTNAME`, `RDS_PORT`, `RDS_DB_NAME`, `RDS_USERNAME` and `RDS_PASSWORD`. External database: you set them.
 
 > **Trap:** Decouple does not automatically mean keep the database. The active deletion policy can still delete it.

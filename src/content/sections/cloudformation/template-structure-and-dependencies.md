@@ -10,7 +10,7 @@ facts:
     text: "Resources created by CloudFormation incur their applicable service charges."
     source: https://aws.amazon.com/cloudformation/pricing/
   - id: template-version-control
-    text: "A version control system can track changes to CloudFormation templates."
+    text: "CloudFormation templates are text files, so a version control system can track changes to them, and an earlier version can be used to reverse a change to the infrastructure."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html#welcome-easily-control-and-trach-changes
   - id: template-stack
     text: CloudFormation provisions and manages a stack of resources from a JSON or YAML template.
@@ -50,7 +50,7 @@ facts:
     text: "DependsOn accepts one logical ID or a list of logical IDs; CloudFormation creates the dependent resource after all named prerequisites have been created."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-dependson.html#aws-attribute-dependson
   - id: infrastructure-composer
-    text: "AWS Infrastructure Composer visualizes and builds CloudFormation templates on a drag-and-drop canvas; its standalone console ends on December 21, 2026, leaving a visual editor in the console pages that embedded it and the full experience in the AWS Toolkit for VS Code."
+    text: "AWS Infrastructure Composer visualizes and builds CloudFormation templates on a drag-and-drop canvas; support for its standalone console ended on December 21, 2026. The full experience stays in the AWS Toolkit for VS Code, and a new visual editor replaced it on the console pages that embedded it."
     source: https://docs.aws.amazon.com/infrastructure-composer/latest/dg/what-is-composer.html#what-is-composer
   - id: generated-names
     text: "If a template omits a resource name, CloudFormation generates a unique physical ID; custom names must be unique across active stacks, so a reused template must change or drop them."
@@ -254,7 +254,7 @@ revised:
     note: "Expanded template resource identifiers, explicit dependencies, output fields, parameter presentation, and property reference guidance."
     cards: []
   - date: 2026-12-09
-    note: The standalone Infrastructure Composer console now ends on December 21, 2026, not December 7.
+    note: Support for the standalone Infrastructure Composer console ended on December 21, 2026, not December 7.
 ---
 CloudFormation turns a JSON or YAML template into a stack, a group of resources managed together. The template describes the resources; references tell CloudFormation which operations must happen first.
 

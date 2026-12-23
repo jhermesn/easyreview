@@ -71,6 +71,12 @@ facts:
   - id: imdsv2-scp
     text: A policy can deny requests signed with EC2 role credentials when ec2:RoleDelivery is below 2.0, which forces credentials to come from IMDSv2; in an SCP this applies across member accounts.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ExamplePolicies_EC2.html
+  - id: remove-call
+    text: "RemoveAccountFromOrganization can be called only from the management account and makes the account standalone; a member account leaves by itself with LeaveOrganization."
+    source: https://docs.aws.amazon.com/organizations/latest/APIReference/API_RemoveAccountFromOrganization.html
+  - id: move-call
+    text: "MoveAccount moves an account between the root and OUs of the same organization, and only the management account can call it."
+    source: https://docs.aws.amazon.com/organizations/latest/APIReference/API_MoveAccount.html
 cards:
   - id: organizations-015
     q: A consolidated-billing-only AWS organization needs SCPs. What migration must it complete?
@@ -131,6 +137,10 @@ cards:
     q: An organization must block use of instance role credentials obtained through IMDSv1 in every account. What fits?
     a: An SCP that denies requests when ec2:RoleDelivery is below 2.0, so only IMDSv2 credentials work.
     facts: [imdsv2-scp]
+  - id: organizations-072
+    q: "Which AWS Organizations API operation places an account in another OU, and which one takes it out of the organization?"
+    a: "`MoveAccount` changes the OU or root inside the same organization.\n`RemoveAccountFromOrganization`, called from the management account, makes the account standalone. A member account can leave by itself with `LeaveOrganization`."
+    facts: [move-call, remove-call]
 ---
 AWS Organizations feature settings, account transfers, and policies affect how accounts are managed. The feature set determines whether authorization policies are available, while policy conditions can restrict requests across member accounts.
 
@@ -144,6 +154,7 @@ AWS Organizations feature settings, account transfers, and policies affect how a
 6. A Region-deny SCP can use `aws:RequestedRegion` with `NotAction` exceptions for global services. The condition checks the endpoint called, not every cross-Region effect. An SCP can also deny requests signed with EC2 role credentials when `ec2:RoleDelivery` is below 2.0, requiring IMDSv2 credentials across member accounts.
 
 ### Exam cues
+- If the question says change the OU of an account, think `MoveAccount`. If it says take the account out, think `RemoveAccountFromOrganization` from the management account, or `LeaveOrganization` from the member account.
 
 - If the question says billing-only mode needs SCPs, think all-features migration, because billing-only mode does not support authorization policies.
 - If the question says an account transfer is blocked, think `organizations:LeaveOrganization`, because a source SCP can deny that action.

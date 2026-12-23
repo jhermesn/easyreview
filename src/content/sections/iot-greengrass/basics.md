@@ -27,6 +27,15 @@ facts:
   - id: core-role
     text: AWS IoT Core connects devices with the cloud and processes messages between them.
     source: https://docs.aws.amazon.com/iot/latest/developerguide/iot-gs.html#aws-iot-get-started
+  - id: component-types
+    text: "Greengrass components can be made from Lambda functions, Docker containers, native operating system processes or custom runtimes, and they run on a Greengrass core device."
+    source: https://docs.aws.amazon.com/greengrass/v2/developerguide/how-it-works.html
+  - id: client-devices
+    text: "Nearby client devices connect to a Greengrass core device over MQTT, and the core device can relay their messages to each other, to local components and to AWS IoT Core."
+    source: https://docs.aws.amazon.com/greengrass/v2/developerguide/how-it-works.html
+  - id: local-shadows
+    text: "The Greengrass shadow manager keeps device shadows locally on the core device and synchronizes them with the cloud shadows."
+    source: https://docs.aws.amazon.com/greengrass/v2/developerguide/interact-with-shadows.html
 cards:
   - id: iot-greengrass-001
     q: What does AWS IoT Greengrass run on edge devices?
@@ -49,6 +58,10 @@ cards:
     q: How do AWS IoT Greengrass and AWS IoT Core work together for device data?
     a: Greengrass runs software locally. Its devices can communicate with AWS IoT Core, which connects devices and the cloud.
     facts: [local-code, core, core-role]
+  - id: iot-greengrass-006
+    q: "Several sensors in one building must exchange MQTT messages with each other and with local code, even with a poor internet link. What should they connect to?"
+    a: "An AWS IoT **Greengrass core device**. It relays MQTT messages between client devices, local components and AWS IoT Core.\nLocal code can be a Lambda function, a container or a native process."
+    facts: [client-devices, component-types, offline]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -60,6 +73,7 @@ AWS IoT Greengrass runs IoT software on edge devices, close to where data is pro
 
 1. Run application software on a device. It can process local data and make predictions using a machine learning model.
 2. Software components can exchange messages locally. Components are modules of an application.
+   A component can be a Lambda function, a Docker container or a native process. Nearby client devices connect to the core device over MQTT.
 3. Components can keep collecting and processing data when the device is offline. Design the application to store needed data and send it after reconnection.
 4. A Greengrass device can communicate with AWS IoT Core, which connects devices with the cloud.
 
@@ -73,5 +87,6 @@ AWS IoT Greengrass runs IoT software on edge devices, close to where data is pro
 
 - Greengrass runs software locally and can communicate with AWS IoT Core.
 - Offline data forwarding needs application design and device storage.
+- A core device can keep device shadows locally and synchronize them with AWS IoT.
 
 > **Trap:** Offline processing does not guarantee that every application will send stored data after reconnection. Design the application to store and forward it.

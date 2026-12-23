@@ -27,6 +27,18 @@ facts:
   - id: security
     text: Amazon MQ encrypts messages at rest and in transit, and access can be limited to a private endpoint in your VPC.
     source: https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html#amazonmq-features
+  - id: jms
+    text: ActiveMQ provides the standard JMS features, including point-to-point queues and publish/subscribe topics on the same broker, plus JMS and distributed (XA) transactions.
+    source: https://aws.amazon.com/amazon-mq/features/
+  - id: rabbitmq-routing
+    text: RabbitMQ brokers route messages through exchanges to queues, with exchange types for common routing patterns.
+    source: https://aws.amazon.com/amazon-mq/features/
+  - id: mode-choice
+    text: AWS recommends a single-instance broker for evaluation and testing, and an active/standby broker or a cluster for production.
+    source: https://aws.amazon.com/amazon-mq/features/
+  - id: public-access
+    text: A broker created without public accessibility cannot be reached from outside your VPC, and AWS recommends that choice over a publicly accessible broker.
+    source: https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/using-amazon-mq-securely.html
 cards:
   - id: amazon-mq-001
     q: An on-premises application uses JMS over OpenWire and AMQP with an Apache ActiveMQ broker. The company wants a managed broker on AWS without changing application code. Which service fits?
@@ -49,13 +61,26 @@ cards:
     q: IoT devices publish with MQTT to a self-managed ActiveMQ broker that the company wants to replace with a managed service. Which AWS service keeps MQTT working?
     a: "Amazon MQ for ActiveMQ, which accepts MQTT (and MQTT over WebSocket)."
     facts: [activemq-protocols, migrate]
+  - id: amazon-mq-017
+    q: A JMS application uses both queues and topics, plus distributed transactions. Can one managed AWS broker cover all of it?
+    a: "Yes, Amazon MQ for ActiveMQ. One broker offers JMS queues, topics and XA transactions.\nThe move from an existing broker needs no rewrite of the messaging code."
+    facts: [jms, migrate]
+  - id: amazon-mq-018
+    q: A test environment needs an Amazon MQ broker at the lowest cost and can tolerate an outage. Which deployment mode fits?
+    a: "A single-instance broker, which AWS recommends for evaluation and testing.\nIt runs in one Availability Zone, so production should use active/standby or a cluster."
+    facts: [mode-choice, single-instance]
+  - id: amazon-mq-019
+    q: Is an Amazon MQ broker always private to a VPC?
+    a: "No. You choose public accessibility when you create it.\nAWS recommends brokers without it, which cannot be reached from outside the VPC."
+    trap: true
+    facts: [public-access]
 ---
 Amazon MQ is the "lift the broker" answer: applications built on ActiveMQ or RabbitMQ keep their protocols and client libraries, and AWS runs, patches and fails over the brokers.
 
 ### How it works
 
 1. Choose the engine (ActiveMQ Classic or RabbitMQ) and the deployment mode.
-2. Amazon MQ creates the brokers, optionally only reachable inside your VPC.
+2. Amazon MQ creates the brokers. Without public accessibility, which AWS recommends, they are reachable only inside your VPC.
 3. Applications connect with their usual protocol over TLS.
 4. Amazon MQ applies maintenance and upgrades in your maintenance window and fails over to a standby when needed.
 
@@ -69,11 +94,14 @@ Amazon MQ is the "lift the broker" answer: applications built on ActiveMQ or Rab
 - If the question says migrate an existing JMS, AMQP, MQTT, OpenWire or STOMP application without code changes, think Amazon MQ.
 - If the question says a new cloud-native app needs a queue or pub/sub, think Amazon SQS or Amazon SNS.
 - If the question says the broker must survive an AZ failure, think ActiveMQ active/standby or a RabbitMQ cluster.
+- If the question says JMS queues, topics and XA transactions on one broker, think Amazon MQ for ActiveMQ, because it provides the standard JMS features.
+- If the question says a cheap broker for tests, think single-instance, because AWS recommends it for evaluation and testing.
 
 ### Remember
 
 - Engines: ActiveMQ Classic and RabbitMQ.
 - ActiveMQ HA: active/standby on EFS. RabbitMQ HA: 3-node cluster.
+- Single-instance: evaluation and testing. Production: active/standby or cluster.
 - Encryption at rest and in transit; private VPC endpoint possible.
 
 > **Trap:** Amazon SQS and Amazon SNS have their own APIs. Moving a broker-based app to them means rewriting its messaging code, so when the requirement is "no code changes", pick Amazon MQ.

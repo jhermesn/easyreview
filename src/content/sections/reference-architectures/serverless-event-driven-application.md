@@ -48,6 +48,12 @@ facts:
   - id: video-input-output
     text: "An AWS video workflow can use separate S3 input and output prefixes for source videos and transcoded files."
     source: https://aws.amazon.com/blogs/networking-and-content-delivery/serverless-video-on-demand-vod-workflow/
+  - id: api-tracing
+    text: "An API Gateway REST API is traced only when an upstream service is, unless active tracing is on for the stage, which makes API Gateway sample requests itself."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-enabling-xray.html
+  - id: downstream-subsegments
+    text: "Lambda tracing records the invocation; calls from the function to other services appear when the code is instrumented, for example with OpenTelemetry, which AWS recommends over the X-Ray SDKs in maintenance mode since February 2026."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-services-lambda.html
 diagrams:
   - id: serverless-event-driven-application
     title: Serverless web front end, API and asynchronous event processing
@@ -60,7 +66,7 @@ diagrams:
       - { id: users, label: Users, x: 20, y: 300, w: 130, h: 72, tone: user, icon: res-users }
       - { id: cdn, label: CloudFront, sub: web front end, x: 200, y: 60, w: 150, h: 86, tone: network, icon: cloudfront }
       - { id: s3, label: S3 bucket, sub: "static site, OAC", x: 420, y: 60, w: 150, h: 86, tone: storage, icon: res-simple-storage-service-bucket, info: "Holds the single-page application. Only the distribution can read it." }
-      - { id: xray, label: X-Ray, sub: traces, x: 640, y: 60, w: 150, h: 86, tone: mgmt, icon: x-ray, info: "Active tracing on the functions follows each request through API Gateway, Lambda and DynamoDB." }
+      - { id: xray, label: X-Ray, sub: traces, x: 640, y: 60, w: 150, h: 86, tone: mgmt, icon: x-ray, info: "Active tracing on the API stage and the functions records sampled requests; instrumented code adds the calls to DynamoDB." }
       - { id: cognito, label: Cognito, sub: user pool, x: 200, y: 290, w: 150, h: 86, tone: security, icon: cognito, info: "Signs users in and issues the tokens the API checks." }
       - { id: waf, label: AWS WAF, sub: regional web ACL, x: 420, y: 290, w: 150, h: 86, tone: security, icon: waf }
       - { id: api, label: API Gateway, sub: REST API, x: 200, y: 520, w: 150, h: 86, tone: integration, icon: api-gateway, info: "Checks tokens with a **Cognito user pool authorizer** and throttles requests before they reach Lambda." }
@@ -99,7 +105,7 @@ diagrams:
       - "A worker Lambda function polls the queue and sends the confirmation email. Maximum concurrency caps how far it scales, and partial batch failure reporting retries only the failed messages."
       - "Messages that keep failing move to a dead-letter queue for investigation."
       - "A CloudWatch alarm on the dead-letter queue's visible message count tells the team as soon as anything lands there."
-      - "Active tracing sends each request's path through API Gateway, Lambda and DynamoDB to X-Ray, so slow or failing calls show up per request."
+      - "API Gateway and Lambda send sampled requests to X-Ray, and instrumented code adds the calls to DynamoDB, so slow or failing calls show up per request."
 cards:
   - id: reference-architectures-008
     q: A serverless REST API in API Gateway must accept only users who signed in to the company's web app, with no custom authorization code. Which option fits?
@@ -135,8 +141,8 @@ cards:
     facts: [dlq-alarm, dlq]
   - id: reference-architectures-075
     q: "Some requests through API Gateway and Lambda are slow, and the team must see which downstream call causes it, request by request. What fits?"
-    a: "**AWS X-Ray** with **Active tracing** on the Lambda functions, which records each sampled request's path and timing."
-    facts: [xray, active-tracing]
+    a: "**AWS X-Ray** with active tracing on the API stage and the Lambda functions, plus instrumentation in the function code.\nActive tracing records the invocations. The instrumentation adds each call to another service, with its timing."
+    facts: [xray, active-tracing, api-tracing, downstream-subsegments]
   - id: reference-architectures-076
     q: "A Lambda function processes SQS messages in batches of ten. When one message fails, all ten are retried. How can only the failed message be retried?"
     a: "Report **partial batch failures** from the function, returning only the failed message IDs, so successful messages are not processed again."
@@ -146,6 +152,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
     cards: [reference-architectures-013]
+  - date: 2026-12-23
+    note: "Active tracing on Lambda records the invocation; seeing the slow downstream call also needs instrumentation in the function code, and API Gateway stages have their own active tracing setting."
+    cards: [reference-architectures-075]
 ---
 A serverless design answers questions that ask for no servers to manage, cost that follows usage and components that scale on their own. The pieces fit in two halves: a synchronous path that serves the user, and an asynchronous path that does slower work after the response.
 
@@ -156,7 +165,7 @@ A serverless design answers questions that ask for no servers to manage, cost th
 3. A Lambda function writes to DynamoDB and publishes an event to EventBridge, then answers the user.
 4. EventBridge rules fan the event out: a Step Functions workflow coordinates multi-step work, and an SQS queue buffers simpler jobs.
 5. A worker function drains the queue at a capped concurrency and reports partial batch failures. Messages that keep failing land in a dead-letter queue, and a CloudWatch alarm on it notifies the team.
-6. X-Ray traces each request across API Gateway, Lambda and DynamoDB.
+6. X-Ray traces sampled requests across API Gateway and Lambda. Instrumentation in the function code adds its calls to DynamoDB and other services.
 
 | Need | Service | Why |
 |---|---|---|
@@ -168,7 +177,7 @@ A serverless design answers questions that ask for no servers to manage, cost th
 | Fan-out to many consumers | EventBridge | Rules per consumer; producer unchanged |
 | Buffer and protect a backend | SQS with maximum concurrency | Work waits in the queue |
 | Ordered multi-step process | Step Functions | Retries and visible state |
-| Find slow calls | X-Ray with Active tracing | Per-request path and timing |
+| Find slow calls | X-Ray with active tracing and instrumented code | Path and timing of each sampled request |
 
 ### Exam cues
 

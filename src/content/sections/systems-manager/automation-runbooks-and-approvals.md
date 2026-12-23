@@ -126,7 +126,7 @@ facts:
     text: SDK callers start runbooks with the StartAutomationExecution API.
     source: https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_StartAutomationExecution.html
   - id: custom-event-start
-    text: EventBridge can start Automation by targeting a runbook when a rule matches an event.
+    text: EventBridge can start Automation by targeting a runbook, either when a rule matches an event or on a schedule.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/running-automations-event-bridge.html
   - id: custom-assume-role
     text: A custom runbook's assumeRole field selects its execution role and can reference an input parameter.
@@ -335,6 +335,10 @@ cards:
     q: "What should operators check when many AWS Systems Manager Automation executions run together or for a long time?"
     a: "Check the Automation concurrency and execution duration quotas."
     facts: [automation-quotas]
+  - id: systems-manager-156
+    q: "A Systems Manager Automation runbook must run every night to stop idle resources, with no server and no script to host. What can start it?"
+    a: "An EventBridge schedule with the runbook as its target.\nEventBridge can also start a runbook when an AWS event occurs."
+    facts: [custom-event-start]
 ---
 Systems Manager Automation runs a runbook, an ordered set of maintenance or deployment actions. It can coordinate AWS resource operations and pause for a person to approve a step.
 
@@ -355,7 +359,7 @@ For lost Windows administrator access or Linux SSH keys, `AWSSupport-ResetAccess
 - If the question says many or long-running Automation executions, think service quotas, because both concurrency and duration are limited.
 - If the question says author a custom Systems Manager workflow, think JSON or YAML with schema `0.3`, `parameters`, and `mainSteps`, because Automation has its own document schema. Bind `AutomationAssumeRole` through `assumeRole` for role-based execution.
 - If the question says combine API calls, embedded code, node commands, and conditions, think `aws:executeAwsApi`, `aws:executeScript`, `aws:runCommand`, and `aws:branch`, because each action handles a different step. Named outputs carry results forward.
-- If the question says start a runbook after an event, think an EventBridge target, because a matching rule can initiate Automation. Manual callers use the console or CLI; SDK callers use `StartAutomationExecution`.
+- If the question says start a runbook after an event, think an EventBridge target, because a matching rule or a schedule can initiate Automation. Manual callers use the console or CLI; SDK callers use `StartAutomationExecution`.
 - If the question says diagnose or repair Linux SSH access through a runbook, think `AWSSupport-TroubleshootSSH`, because it runs EC2Rescue for Linux.
 - If the question says change an EC2 instance type with a reusable workflow, think `AWS-ResizeInstance`, because the runbook performs that change.
 - If the question says publish the new golden AMI ID, think Automation followed by a Parameter Store update, because the AWS tutorial connects those steps with Lambda.

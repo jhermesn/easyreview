@@ -38,6 +38,9 @@ facts:
     text: CloudFormation Guard evaluates templates and structured data against policy-as-code rules,
       whereas cfn-lint checks template syntax and allowed property types.
     source: https://docs.aws.amazon.com/cfn-guard/latest/ug/what-is-guard.html
+  - id: hook-scope
+    text: "A Guard Hook works only in the account and Region where it is activated, so each account and Region that needs the check has to activate it."
+    source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks.html
 cards:
   - id: cloudformation-022
     q: A team must reject noncompliant CloudFormation resource configurations before provisioning. What
@@ -79,6 +82,11 @@ cards:
       structure and property validation.
     facts:
       - guard-vs-lint
+  - id: cloudformation-258
+    q: "A CloudFormation Guard Hook blocks noncompliant stacks in one Region, but the same template deploys in a second Region without a check. Why?"
+    a: "Hooks are activated **per account and Region**. Activate the Guard Hook in the second Region too."
+    trap: true
+    facts: [hook-scope]
 ---
 A CloudFormation Hook checks a proposed configuration before an operation proceeds. It can enforce an organization's rules at the resource, stack, or change set boundary, and can also evaluate Cloud Control API operations.
 
@@ -105,5 +113,6 @@ A CloudFormation Hook checks a proposed configuration before an operation procee
 
 - `HookInvocationStatus` is `ENABLED` or `DISABLED`.
 - `WARN` permits progress; `FAIL` stops it and can trigger stack rollback.
+- Activate a Guard Hook in every account and Region that needs it.
 
 > **Trap:** Hooks are not limited to CloudFormation stack calls. CLOUD_CONTROL targets cover Cloud Control API operations too; coverage depends on the configured target and action.

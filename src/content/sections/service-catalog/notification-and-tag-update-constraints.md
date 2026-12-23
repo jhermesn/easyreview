@@ -27,6 +27,9 @@ facts:
   - id: tag-definition
     text: A tag is a key-value label attached to a resource.
     source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html#tagoptions
+  - id: autotag-version
+    text: "Service Catalog AutoTags also include the ID of the original provisioning artifact (product version), and they keep the original values when the provisioned product is updated."
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/autotags.html
 cards:
   - id: service-catalog-008
     q: Which AWS Service Catalog constraint sends CloudFormation stack events to an SNS topic?
@@ -53,8 +56,13 @@ cards:
     facts:
       - tag-update
       - update-time
+  - id: service-catalog-048
+    q: "A provisioned product in AWS Service Catalog was updated to a newer product version. Do its AutoTags show the new version?"
+    a: "No. AutoTags keep the values from the original provisioning.\nDo not use them to report the current version."
+    trap: true
+    facts: [autotag-version]
 ---
-Notification constraints deliver stack events to Amazon Simple Notification Service (SNS). Tag update constraints control whether tag changes can reach resources in an existing provisioned product. A tag is a key-value label attached to a resource.
+Notification constraints deliver stack events to Amazon Simple Notification Service (SNS). Tag update constraints control whether tag changes can reach resources in an existing provisioned product. A tag is a key-value label attached to a resource. AutoTags are different: Service Catalog adds them, and they keep the values of the first provisioning.
 
 ### How it works
 
@@ -67,6 +75,7 @@ Notification constraints deliver stack events to Amazon Simple Notification Serv
 
 - If the question says email the operations team about catalog stack events, think notification constraint and confirmed SNS subscription, because the constraint chooses the event destination.
 - If the question says new portfolio tags have not reached running resources, think tag update constraint and provisioned product update, because that update applies the new tags.
+- If the question says report the current product version from AutoTags, think stale value, because they keep the ID of the original version after an update.
 
 ### Remember
 

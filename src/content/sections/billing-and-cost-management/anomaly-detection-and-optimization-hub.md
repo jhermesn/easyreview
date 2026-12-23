@@ -18,6 +18,12 @@ facts:
   - id: cad-alert-frequency
     text: "AWS Cost Anomaly Detection subscriptions send individual alerts through an SNS topic or daily and weekly summaries by email."
     source: https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html#ad-create-a-subscription
+  - id: hub-delegated-admin
+    text: "The management account can name one member account as delegated administrator for Cost Optimization Hub, so that account works with the recommendations of the organization."
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/coh-delegated-admin.html
+  - id: hub-admin-limit
+    text: "The delegated administrator of Cost Optimization Hub cannot opt the management account in or out."
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/coh-delegated-admin.html
 cards:
   - id: billing-and-cost-management-060
     q: "A finance team wants each AWS Cost Anomaly Detection alert as soon as it is detected, while managers want a weekly summary. Which subscription frequencies and channels should they choose?"
@@ -36,6 +42,10 @@ cards:
     q: "AWS Cost Anomaly Detection must focus on a business team identified by a cost allocation tag. Which monitoring scope fits?"
     a: "Choose a cost allocation tag scope. Other choices analyze AWS services separately, selected member accounts, or cost categories."
     facts: [cad-monitor-scope]
+  - id: billing-and-cost-management-124
+    q: "A FinOps team must see AWS savings recommendations for the whole organization, but it may not use the management account. What should be set up?"
+    a: "Register its account as the delegated administrator for Cost Optimization Hub.\nAn organization has one delegated administrator for this service at a time."
+    facts: [hub-delegated-admin]
 ---
 AWS Cost Anomaly Detection helps investigate unusual spending. Cost Optimization Hub estimates savings from recommendations using your pricing and discounts.
 
@@ -53,10 +63,12 @@ AWS Cost Anomaly Detection helps investigate unusual spending. Cost Optimization
 - If the question says unexpected spend alerts may take up to a day to fire, think Cost Anomaly Detection, because Cost Explorer data can lag usage by up to 24 hours.
 - If the question says monitor a team identified by a cost allocation tag, think a Cost Anomaly Detection tag scope, because a monitor can focus on selected tags.
 - If the question says overlapping savings recommendations, think Cost Optimization Hub, because it deduplicates them.
+- If the question says organization-wide savings recommendations without management account access, think a delegated administrator for Cost Optimization Hub.
 
 ### Remember
 
 - Anomaly Detection runs about three times a day; Cost Explorer data can lag usage by up to 24 hours.
 - Cost Optimization Hub uses your pricing and discounts to estimate savings.
+- Cost Optimization Hub allows one delegated administrator per organization.
 
 > **Trap:** Cost Anomaly Detection relies on Cost Explorer data, so a spending spike may not appear immediately.

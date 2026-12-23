@@ -58,6 +58,15 @@ facts:
   - id: cache-add-disk
     text: "To add gateway cache capacity, create a new disk on the host and allocate it as cache."
     source: https://docs.aws.amazon.com/storagegateway/latest/vgw/ConfiguringLocalDiskStorage.html
+  - id: chap
+    text: "Volume Gateway uses CHAP credentials, set for each volume target, to authenticate iSCSI connections and protect them against playback attacks."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/GettingStartedConfigureChap.html
+  - id: private-activation
+    text: "A Volume or Tape Gateway can be activated through a VPC endpoint for Storage Gateway, so that it transfers data to AWS without using the public internet. The endpoint and the activation must be in the same Region."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/gateway-private-link.html
+  - id: ec2-gateway
+    text: "Volume and Tape Gateways can also run on an EC2 instance in AWS, for uses such as disaster recovery and data mirroring."
+    source: https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html
 cards:
   - id: storage-gateway-002
     q: How do AWS Volume Gateway cached and stored volumes differ?
@@ -115,6 +124,18 @@ cards:
     q: "How should Storage Gateway cache capacity be expanded?"
     a: "Add a new host disk and allocate it as cache."
     facts: [cache-add-disk]
+  - id: storage-gateway-036
+    q: "A data center uses AWS Volume Gateway. Security requires every server to prove its identity before it can use an iSCSI volume. What should be configured?"
+    a: "CHAP credentials on the volume target.\nCHAP authenticates the iSCSI connection. TLS and SSE protect the data between the gateway and AWS, which is a different need."
+    facts: [chap, gateway-tls]
+  - id: storage-gateway-037
+    q: "An AWS Volume Gateway must send its data to AWS over a private link, never the public internet. What does the gateway need?"
+    a: "Activation through a **VPC endpoint for Storage Gateway**.\nCreate the endpoint in the Region where you activate the gateway."
+    facts: [private-activation]
+  - id: storage-gateway-038
+    q: "A company closes its data center but must still restore from tapes in the AWS Tape Gateway archive. Where can the gateway run?"
+    a: "On an EC2 instance, next to the backup software.\nRetrieve the archived tape to that gateway, then restore."
+    facts: [ec2-gateway, tape-retrieve]
 diagrams:
   - id: storage-tape-archive
     title: Tape writes and archival
@@ -192,6 +213,9 @@ Volume Gateway gives existing servers block storage, which they access as disks.
 
 - If the question says recover a failed gateway VM, think activate a new gateway, because hypervisor snapshots and AMIs do not restore a gateway VM.
 
+- If the question says authenticate servers that connect to a volume, think CHAP, because it authenticates iSCSI connections.
+- If the question says gateway traffic must avoid the public internet, think a VPC endpoint for Storage Gateway, because the gateway can be activated through it.
+- If the question says restore tapes in AWS without a data center, think Tape Gateway on EC2, because the gateway does not have to be on premises.
 - If the question says all block data must remain local for low latency, think stored volumes, because only backups move to AWS asynchronously.
 - If the question says reduce local block storage while retaining fast hot-data reads, think cached volumes, because S3 holds the primary dataset.
 - If the question says preserve tape backup software while removing physical tapes, think Tape Gateway, because it presents a compatible virtual tape library.

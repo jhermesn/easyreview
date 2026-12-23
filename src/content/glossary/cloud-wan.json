@@ -1,0 +1,26 @@
+[
+  {
+    "term": "Core network",
+    "aliases": [],
+    "definition": "The part of a global network that AWS manages, with its Regional connection points and attachments.",
+    "source": "https://docs.aws.amazon.com/network-manager/latest/cloudwan/what-is-cloudwan.html"
+  },
+  {
+    "term": "Core network edge",
+    "aliases": ["CNE"],
+    "definition": "The Regional connection point that AWS manages for a core network.",
+    "source": "https://docs.aws.amazon.com/network-manager/latest/cloudwan/what-is-cloudwan.html"
+  },
+  {
+    "term": "Segment",
+    "aliases": [],
+    "definition": "A routing domain of a core network, similar to a route table that exists in every Region where it is available.",
+    "source": "https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-how-routing-works.html"
+  },
+  {
+    "term": "Network function group",
+    "aliases": [],
+    "definition": "A group of attachments that host network or security functions, used to steer traffic through them.",
+    "source": "https://docs.aws.amazon.com/network-manager/latest/cloudwan/what-is-cloudwan.html"
+  }
+]

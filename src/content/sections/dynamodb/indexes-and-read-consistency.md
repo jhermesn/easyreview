@@ -183,6 +183,16 @@
       "id": "mrsc-write-conflict",
       "text": "For a DynamoDB global table using multi-Region strong consistency (MRSC), a write that overlaps an item update in another Region fails with ReplicatedWriteConflictException and can be retried after the competing update finishes.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html#V2globaltables_HowItWorks.consistency-modes.mrsc"
+    },
+    {
+      "id": "gsi-quota",
+      "text": "A DynamoDB table can have up to 20 global secondary indexes by default, a quota AWS Support can raise.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html"
+    },
+    {
+      "id": "gsi-preferred",
+      "text": "AWS describes global secondary indexes as often the more useful type, although the application requirements decide, and a global secondary index has no size limit.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-general.html"
     }
   ],
   "cards": [
@@ -363,6 +373,17 @@
         "consistent-read-param",
         "gsi"
       ]
+    },
+    {
+      "id": "dynamodb-154",
+      "q": "A DynamoDB table needs a new query pattern on an alternate sort key. When is a local secondary index the right choice over a global one?",
+      "a": "When the queries need strongly consistent reads and the table is still to be created.\nOtherwise prefer a global secondary index: it can be added at any time and has no 10 GB limit per partition key value.",
+      "facts": [
+        "gsi-preferred",
+        "lsi",
+        "gsi",
+        "collection"
+      ]
     }
   ],
   "revised": [
@@ -426,6 +447,7 @@ DynamoDB stores items, or records, in tables. Each item contains attributes, or 
 - A GSI query returns only projected attributes; it cannot fetch others from the table.
 - GSI: partition key plus optional sort key, any schema. Fewer projected attributes cost less to store and write.
 - A table can have at most five LSIs, a fixed quota. LSIs are created and deleted with the table.
+- A table can have 20 GSIs by default, and that quota can be raised.
 
 > **Trap:** A filter does not make Scan cheaper. Reading happens before filtering.
 

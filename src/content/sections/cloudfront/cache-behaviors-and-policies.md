@@ -116,6 +116,9 @@ facts:
   - id: optimized-minimum-ttl
     text: "The CloudFront managed CachingOptimized policy has a one-second minimum TTL, so it can retain a response for that minimum even when the origin sends no-cache, no-store or private."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html#managed-cache-caching-optimized
+  - id: query-case-order
+    text: "When query strings are part of the cache key, CloudFront treats a different case or order of parameter names and values as different requests and stores a separate object for each."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.html#query-string-parameters-optimizing-caching
 cards:
   - id: cloudfront-001
     q: What decides which CloudFront origin and settings handle a request?
@@ -222,6 +225,11 @@ cards:
     q: "An Amazon CloudFront origin sends Cache-Control: private, but the distribution uses the managed CachingOptimized policy. Why can a response still be cached briefly?"
     a: "Its one-second minimum TTL takes precedence for that minimum duration, including when the origin sends private, no-cache or no-store."
     facts: [optimized-minimum-ttl]
+  - id: cloudfront-155
+    q: "Clients call the same Amazon CloudFront URL with `?Size=L&color=red` and `?color=red&size=L`. Both query strings are in the cache key. Why is the cache hit ratio low, and what helps?"
+    a: "**CloudFront caches each case and order as a separate object.**\nMake clients use one form, or normalize the query string in a viewer-request function when the origin treats the forms as equal."
+    trap: true
+    facts: [query-case-order, cache-vary]
 revised:
   - date: 2026-12-17
     note: "Cache policy notes now distinguish zero minimum TTL from disabled caching and explain compression, regional edge caches and the CachingOptimized minimum."
@@ -262,6 +270,7 @@ CloudFront maps viewer IP addresses to countries for its distribution-wide geogr
 - If the question says a tracing header must reach the origin without creating extra cached copies, think origin request policy, because forwarding and cache identity are separate.
 - If the question says forward `Authorization` to an origin that enforces access control, think including `Authorization` in the cache key or disabling caching, because forwarding it only in an origin request policy lets cached responses leak to unauthorized viewers.
 - If the question says authorize selected downloads by city, think application geolocation plus signed URLs and an S3 origin protected by OAC, because built-in geographic restrictions cover a whole distribution at country level.
+- If the question says the same query parameters arrive in different case or order and cache hits are low, think normalize them before the cache lookup, because CloudFront stores each form as a separate object.
 
 ### Remember
 
@@ -270,6 +279,7 @@ CloudFront maps viewer IP addresses to countries for its distribution-wide geogr
 - `CachingOptimized` has a one-second minimum TTL, even with origin `private`, `no-cache` or `no-store` directives.
 - Cache key values are forwarded automatically.
 - Standard logs (v2) go to S3, CloudWatch Logs or Data Firehose.
+- Case and order of query parameters matter in the cache key.
 
 > **Trap:** Adding `Cache-Control` with a response headers policy changes viewer caching. It does not set CloudFront's object TTL.
 > **Trap:** Forwarding `Authorization` only through an origin request policy while caching is enabled can serve an authorized user's cached response to unauthorized viewers. Include `Authorization` in the cache key or disable caching.

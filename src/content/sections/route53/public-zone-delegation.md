@@ -39,6 +39,15 @@ facts:
   - id: subdomain-delegation
     text: "To delegate a subdomain to its own Route 53 hosted zone, add the child zone name servers to an NS record in the parent zone."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/CreatingNewSubdomain.html
+  - id: recreated-zone
+    text: "Deleting a hosted zone cannot be undone. A new zone for the domain needs new name servers in the domain registration, which can take up to 48 hours to take effect."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DeleteHostedZone.html#delete-public-hosted-zone-stop-routing
+  - id: zone-price
+    text: "Each hosted zone has a monthly charge, and queries to public zones are charged, except alias A or AAAA queries to supported AWS resources. Queries to private zones have no charge in most cases."
+    source: https://aws.amazon.com/route53/pricing/
+  - id: registrar-only
+    text: "A domain registered with Route 53 can use another DNS service: replace the name servers in the domain registration with those of the other service."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-name-servers-glue-records.html#domain-name-servers-glue-records-considerations
 cards:
   - id: route53-048
     q: A company keeps its domain at an external registrar but wants Route 53 DNS hosting. Must it transfer registration?
@@ -70,6 +79,15 @@ cards:
     q: "How do you delegate a subdomain to a separate Amazon Route 53 public hosted zone?"
     a: "Add an NS record in the parent zone containing the child hosted zone name servers."
     facts: [subdomain-delegation]
+  - id: route53-120
+    q: "A script deleted a Route 53 public hosted zone and created it again with the same records, and the domain no longer resolves. What is left to do?"
+    a: "**Update the name servers of the domain registration to those of the new zone.**\nFor a subdomain zone, update the NS record in the parent zone. The change can take up to 48 hours."
+    trap: true
+    facts: [recreated-zone, delegate, subdomain-delegation]
+  - id: route53-121
+    q: "A company registers its domain with Amazon Route 53 but wants another provider to answer DNS queries. Must it move the registration?"
+    a: "**No.** Registration and DNS hosting are separate.\nPut the name servers of the other provider in the domain registration.\nDelete the unused hosted zone after the change, to stop its monthly charge."
+    facts: [registrar-only, zone-price]
 diagrams:
   - id: route53-public-delegation
     title: Delegate an externally registered domain to Route 53
@@ -137,10 +155,12 @@ A public hosted zone holds DNS records for a domain. You can host DNS with one p
 - If the question says a separate hosted zone must answer for a subdomain, think an NS record in the parent zone, because it delegates queries to the child name servers.
 - If the question says keep the current registrar and use Route 53 DNS, think update name-server delegation, because registration transfer is unnecessary.
 - If the question says the new zone has correct records but public DNS uses old answers from another provider, think delegation, because the registrar must point to the intended zone's servers.
+- If the question says a zone was recreated and the domain stopped resolving, think name servers, because the delegation still points to the deleted zone.
 
 ### Remember
 
 - Route 53 assigns four name servers to the hosted zone.
 - A uses IPv4; AAAA uses IPv6.
+- Every hosted zone has a monthly charge; alias queries to AWS resources are free.
 
 > **Trap:** Creating a public hosted zone for an externally registered domain does not update that registrar's name-server settings.

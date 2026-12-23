@@ -39,6 +39,15 @@ facts:
   - id: dx-vpn-consistency
     text: Combining Site-to-Site VPN with Direct Connect delivers lower latency and a more consistent network experience than an internet-based VPN connection.
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect-site-to-site-vpn.html
+  - id: private-ip-path
+    text: "A private IP Site-to-Site VPN runs over a transit virtual interface and a Direct Connect gateway, and ends on a transit gateway."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html
+  - id: macsec-keys
+    text: "To turn on MACsec you associate a CKN/CAK key pair with a dedicated connection or a LAG and configure the same pair on your router."
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
+  - id: macsec-speed
+    text: "MACsec provides confidentiality, integrity and proof of origin for frames, and because hardware does the encryption it runs at or near line rate, while IPsec usually delivers a fraction of the router throughput."
+    source: https://aws.amazon.com/blogs/networking-and-content-delivery/adding-macsec-security-to-aws-direct-connect-connections/
 cards:
   - id: direct-connect-001
     q: A company uses AWS Direct Connect and requires encryption in transit. What options should it consider?
@@ -78,6 +87,15 @@ cards:
     facts:
       - dx-vpn
       - dx-vpn-consistency
+  - id: direct-connect-074
+    q: "A private IP Site-to-Site VPN must run over Direct Connect. Can it use a private virtual interface and end on a virtual private gateway?"
+    a: "No. It uses a **transit virtual interface** with a Direct Connect gateway and ends on a **transit gateway**."
+    trap: true
+    facts: [private-ip-path]
+  - id: direct-connect-075
+    q: "A 100 Gbps Direct Connect link must be encrypted at close to full speed. Why choose MACsec over IPsec tunnels?"
+    a: "MACsec encrypts in hardware at or near **line rate**. IPsec usually delivers only a fraction of the router throughput.\nMACsec covers only the link to the AWS device."
+    facts: [macsec-speed, dx-macsec-scope]
 diagrams:
   - id: direct-connect-vpn-flow
     title: IPsec VPN over Direct Connect
@@ -109,7 +127,7 @@ Traffic over Direct Connect is not encrypted in transit by default.
 ### How it works
 
 1. If encryption is required, use Site-to-Site VPN tunnels, encrypted links using IPsec, over a public virtual interface, or MACsec, link-level encryption, on a supported connection. IPsec encrypts between VPN endpoints; MACsec encrypts the link between the customer device and the Direct Connect device.
-2. To encrypt traffic without public IP addresses, use private IP Site-to-Site VPN over Direct Connect. For active and passive private virtual interfaces, use local preference Border Gateway Protocol (BGP) communities to influence route selection.
+2. To encrypt traffic without public IP addresses, use private IP Site-to-Site VPN over Direct Connect. It needs a transit virtual interface, a Direct Connect gateway and a transit gateway. For active and passive private virtual interfaces, use local preference Border Gateway Protocol (BGP) communities to influence route selection.
 
 ### Exam cues
 
@@ -123,5 +141,7 @@ Traffic over Direct Connect is not encrypted in transit by default.
 - Traffic over Direct Connect is unencrypted by default.
 - MACsec supports dedicated 10, 100 and 400 Gbps connections at selected locations, not hosted connections.
 - New MACsec-enabled connections default to `should_encrypt`.
+- MACsec uses one CKN/CAK key pair on the connection or LAG and on your router.
+- MACsec runs at or near line rate. IPsec usually delivers less throughput but covers the path between VPN endpoints.
 
 > **Trap:** MACsec does not provide end-to-end encryption across multiple network segments. Use IPsec when protection between VPN endpoints is required.

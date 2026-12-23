@@ -39,6 +39,9 @@ facts:
   - id: parallelcluster
     text: AWS ParallelCluster is a cluster management tool for deploying and managing HPC clusters.
     source: https://docs.aws.amazon.com/parallelcluster/latest/ug/what-is-aws-parallelcluster.html
+  - id: change-stopped
+    text: You can add an existing instance to a placement group, move it to another group or remove it from one, but the instance must be in the stopped state first.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/change-instance-placement-group.html
 cards:
   - id: ec2-061
     q: A tightly coupled HPC job needs the lowest network latency and highest throughput between 16 EC2 instances. Which placement strategy fits?
@@ -78,6 +81,11 @@ cards:
     q: "A small Amazon EC2 fleet needs separate racks with independent network and power sources across two Availability Zones in one Region. Which placement strategy supports this?"
     a: "A rack-level spread placement group. It can span Availability Zones within one Region."
     facts: [spread]
+  - id: ec2-260
+    q: A running EC2 instance outside any placement group must join an existing one. Does it have to be terminated and launched again?
+    a: "No. Stop the instance, change its placement group and start it.\nThe same change moves an instance between groups or takes it out of one."
+    trap: true
+    facts: [change-stopped]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -93,6 +101,7 @@ Placement groups tell EC2 how to place instances on hardware: close together for
 1. Choose a placement strategy: cluster for proximity, partition or spread for hardware separation.
 2. Launch instances into it; EC2 places them on hardware that follows the strategy. For a partition group, EC2 attempts an even distribution.
 3. For HPC and ML traffic between instances, attach an Elastic Fabric Adapter (EFA).
+4. To change the group of an existing instance, stop it, modify its placement and start it. You do not have to replace it.
 
 | Strategy | Placement | Fits |
 |---|---|---|
@@ -115,5 +124,6 @@ Rack-level spread groups give instances separate racks with independent network 
 - Cluster: one AZ only; launch in one request with one instance type.
 - Partition: up to 7 partitions per AZ; can span AZs.
 - Spread: up to 7 running instances per AZ per group.
+- Dedicated Hosts: no placement groups.
 
 > **Trap:** A cluster placement group improves speed, not availability. It sits in one AZ, so an AZ outage takes all of it down.

@@ -54,6 +54,9 @@ facts:
   - id: zonal-services
     text: "Zonal services, such as Amazon EC2 and Amazon EBS, create resources in an Availability Zone you choose, and each zone fails independently."
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/zonal-services.html#zonal-services
+  - id: ebs-one-zone
+    text: "An EBS volume stores its data in one Availability Zone by default; a multi-AZ volume is replicated synchronously across two."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
   - id: regional-services
     text: "Regional services, such as Amazon S3, are built across several Availability Zones of one Region and spread data and requests over them."
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regional-services.html#regional-services
@@ -124,8 +127,8 @@ cards:
     facts: [multi-az]
   - id: global-infrastructure-021
     q: "Sort these by scope: IAM, CloudFront, Route 53, S3, EFS, AWS Batch, EC2, EBS."
-    a: "Global: IAM, CloudFront, Route 53. Regional: S3, EFS, AWS Batch. Zonal: EC2 instances and EBS volumes, which live in one Availability Zone."
-    facts: [global-services, regional-services, zonal-services]
+    a: "Global: IAM, CloudFront, Route 53. Regional: S3, EFS, AWS Batch. Zonal: EC2 instances and EBS volumes, which live in one Availability Zone by default."
+    facts: [global-services, regional-services, zonal-services, ebs-one-zone]
   - id: global-infrastructure-023
     q: "Why do Availability Zones in the same AWS Region not share single points of failure?"
     a: "Availability Zones are supplied by different power substations and do not share common points of failure such as generators and cooling equipment."
@@ -161,6 +164,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [global-infrastructure-023, global-infrastructure-024]
+  - date: 2026-12-23
+    note: An EBS volume is in one Availability Zone by default, because multi-AZ volumes now exist.
+    cards: [global-infrastructure-021]
 ---
 The AWS global infrastructure has three building blocks. A Region is a geographic area. Inside it, Availability Zones (AZs) are isolated groups of data centers. Edge locations, outside the Regions, deliver content close to users. Regions · Availability Zones
 

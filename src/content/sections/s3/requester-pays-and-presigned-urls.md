@@ -31,6 +31,12 @@ facts:
   - id: presign-restrict
     text: Because presigned URLs are bearer tokens, you can restrict them with policy conditions such as aws:SourceIp, aws:SourceVpce or s3:signatureAge.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html#PresignedUrlUploadObject-LimitCapabilities
+  - id: presign-multipart
+    text: "A backend can start a multipart upload and return one presigned URL per part, so a browser or mobile app uploads the parts of a large object straight to S3 in parallel without AWS credentials."
+    source: https://aws.amazon.com/blogs/compute/uploading-large-objects-to-amazon-s3-using-multipart-upload-and-transfer-acceleration/
+  - id: presign-accelerate
+    text: "When S3 Transfer Acceleration is active on the bucket, the backend can generate presigned part URLs that use it."
+    source: https://aws.amazon.com/blogs/compute/uploading-large-objects-to-amazon-s3-using-multipart-upload-and-transfer-acceleration/
 cards:
   - id: s3-139
     q: A research institute publishes a 300 TB public dataset in S3 and wants downloaders, not the institute, to pay for transfer. Which feature fits?
@@ -66,6 +72,10 @@ cards:
     q: "An Amazon S3 backend runs with an IAM role and must issue presigned upload URLs. Does it need long-term IAM user access keys?"
     a: "No. Sign with the IAM role temporary credentials. The role must permit the upload, and the URL cannot outlive those credentials."
     facts: [presign-creator, presign-expiry]
+  - id: s3-395
+    q: "Users far from the bucket Region upload multi-gigabyte videos to Amazon S3 from a browser. Files must not pass through the application servers, and a network error must not restart the whole file. What fits?"
+    a: "A multipart upload with a presigned URL for each part, using Transfer Acceleration.\nThe backend starts and completes the upload, and the browser sends the parts straight to S3."
+    facts: [presign-multipart, presign-accelerate]
 ---
 Two ways to share S3 data without opening the bucket: Requester Pays moves the bill to whoever downloads, and presigned URLs give one person temporary access to one object.
 
@@ -73,12 +83,14 @@ Two ways to share S3 data without opening the bucket: Requester Pays moves the b
 
 1. Requester Pays: the owner enables it on the bucket; requesters authenticate and send `x-amz-request-payer` to accept charges.
 2. Presigned URL: a backend can use temporary IAM role credentials to sign a URL for one object, one HTTP method and an expiry. Successful signing does not prove access; the signer must have permission when the URL is used.
-3. Anyone holding the URL can attempt its operation until it expires or the signing credentials stop being valid.
+3. For a large file, the backend starts a multipart upload and signs one URL per part. It can sign them for Transfer Acceleration when users are far away.
+4. Anyone holding the URL can attempt its operation until it expires or the signing credentials stop being valid.
 
 ### Exam cues
 
 - If the question says others should pay to download shared data, think Requester Pays.
 - If the question says temporary access to a private object for users without AWS credentials, think presigned URLs.
+- If the question says large uploads from browsers without passing through servers, think multipart upload with presigned part URLs, because the file goes straight to S3.
 - If the question says private content for many users through a CDN, think CloudFront signed URLs or cookies instead.
 
 ### Remember

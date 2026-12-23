@@ -21,6 +21,18 @@ facts:
   - id: predictable-path
     text: "Direct Connect avoids the public internet on the path to AWS resources, reducing exposure to bottlenecks and unexpected latency increases."
     source: https://aws.amazon.com/directconnect/
+  - id: vif-vlan
+    text: "Each virtual interface uses its own 802.1Q VLAN tag on the connection and its own BGP session, so several networks share one physical link."
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html#vif-prerequisites
+  - id: vif-propagation
+    text: "With route propagation on, the routes that a virtual private gateway learns are added to the VPC route tables automatically."
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/create-private-vif.html
+  - id: one-location
+    text: "Two connections on separate devices in one location survive a device failure but not the loss of the location, a model AWS describes for development, test and other non-critical workloads."
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html
+  - id: provider-diversity
+    text: "AWS recommends separate routers, switches and cabling, more than one telecommunications provider, and last-mile circuits on physically different paths."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/hybrid-networking-lens/hnrel04-bp02.html
 cards:
   - id: direct-connect-002
     q: Which AWS Direct Connect virtual interface types reach a VPC, public AWS services and transit gateways?
@@ -46,26 +58,44 @@ cards:
     q: "A company needs a network path to AWS with less exposure to public internet bottlenecks and unexpected latency increases. Which connectivity service fits?"
     a: "AWS Direct Connect. Its path to AWS resources bypasses the public internet."
     facts: [predictable-path]
+  - id: direct-connect-071
+    q: "Two Direct Connect connections end on separate AWS devices in one location. Is that enough for a critical workload?"
+    a: "No. The location is still a single point of failure.\nUse connections in at least two locations."
+    trap: true
+    facts: [one-location, maximum-resiliency]
+  - id: direct-connect-072
+    q: "Two Direct Connect circuits come from different locations, but one fiber cut takes both down. What did the design miss?"
+    a: "**Physically different last-mile paths**, and ideally more than one telecommunications provider."
+    facts: [provider-diversity]
+  - id: direct-connect-073
+    q: "How does one Direct Connect connection keep the traffic of several virtual interfaces apart?"
+    a: "Each interface has its own **802.1Q VLAN** tag and its own BGP session."
+    facts: [vif-vlan]
 ---
-AWS Direct Connect designs use virtual interfaces to reach different AWS destinations and backup paths to maintain connectivity when a connection fails. Virtual interface types and backup VPN
+AWS Direct Connect designs use virtual interfaces to reach different AWS destinations and backup paths to maintain connectivity when a connection fails.
 
 ### How it works
 
 1. Choose a virtual interface for the destination: private for a virtual private cloud (VPC), public for public AWS services, or transit for transit gateways through a Direct Connect gateway.
 2. Provide a second Direct Connect connection or configure a backup IPsec VPN to maintain VPC connectivity if the primary connection fails. Without either backup, the failure drops VPC traffic.
 3. For matching destination prefixes at a virtual private gateway, routes learned through Border Gateway Protocol (BGP) from Direct Connect take priority over Site-to-Site VPN routes, subject to endpoint health.
-4. For maximum resiliency, use separate connections on separate devices in more than one Direct Connect location. This protects against device, connection and full location failure.
+4. Turn on route propagation so that the VPC route tables receive the routes a virtual private gateway learns.
+5. For maximum resiliency, use separate connections on separate devices in more than one Direct Connect location. This protects against device, connection and full location failure.
+6. Check the part AWS does not control: separate routers at your site, more than one provider and different physical paths for the circuits.
 
 ### Exam cues
 
 - If the question says reach public AWS services, think public virtual interface, because each interface type reaches a different destination.
 - If the question says provide a backup path to a VPC, think a configured IPsec VPN, because it can provide connectivity if Direct Connect fails.
+- If the question says one cut took down both circuits, think diverse providers and physical paths, because two ports do not make two routes to the building.
 - If the question says survive the loss of a Direct Connect location, think maximum resiliency, because it uses separate connections across multiple locations.
 
 ### Remember
 
 - Private interface: VPC. Public interface: public AWS services. Transit interface: transit gateways through a Direct Connect gateway.
+- Each interface: one VLAN tag and its own BGP session.
 - Maximum resiliency uses more than one location and separate devices.
+- Two devices in one location: development, test and non-critical workloads.
 - A second connection or configured VPN provides a backup path.
 - Bypassing the public internet reduces exposure to bottlenecks and unexpected latency increases.
 

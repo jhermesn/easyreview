@@ -39,6 +39,12 @@ facts:
   - id: forbidden-responses
     text: "API Gateway defaults to status 403 for the ACCESS_DENIED gateway response when authorization fails and for WAF_FILTERED when AWS WAF blocks a request."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html
+  - id: execution-logs
+    text: REST API execution logs record the steps API Gateway takes to process a request, including errors and execution traces.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html
+  - id: access-logs
+    text: REST API access logs record who called the API and how, in a format you choose from $context variables; they are enabled separately from execution logs.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html
 cards:
   - id: api-gateway-040
     q: Which REST API integration type should you use to call a Lambda function with the least setup?
@@ -78,6 +84,11 @@ cards:
     a: "No. Request-parameter validation failures and request-body validation failures both default to 400."
     trap: true
     facts: [request-validation]
+  - id: api-gateway-134
+    q: Some calls to an API Gateway REST API end in errors and timeouts, and the backend logs show nothing. Which log explains what happened inside API Gateway?
+    a: "The execution log. It traces how API Gateway processed the request, including errors.\nThe access log only tells who called the API and how."
+    trap: true
+    facts: [execution-logs, access-logs]
 revised:
   - date: 2026-12-18
     note: "Clarified default validation failures and authorization or WAF denial responses."
@@ -95,6 +106,7 @@ An integration connects an API method to its backend. The integration type decid
 3. The backend has up to the integration timeout to answer (29 seconds by default).
 4. API Gateway returns the response. With HTTP API CORS configured, API Gateway also answers preflight OPTIONS requests automatically.
 5. Monitor `Latency`, the full time from request to response, beside `IntegrationLatency`, the backend's share of it. With caching on, the `Average` of `CacheHitCount` and `CacheMissCount` gives the hit and miss rates.
+6. To follow one request, turn on execution logs for the processing steps and access logs for who called and how. Each is enabled on its own.
 
 | Integration type | Backend | Mappings |
 |---|---|---|
@@ -112,6 +124,7 @@ An integration connects an API method to its backend. The integration type decid
 - If a browser fails an HTTP API preflight request, configure CORS so API Gateway answers OPTIONS requests automatically.
 - If the question says `Latency` is high but `IntegrationLatency` is low, think time spent in API Gateway rather than the backend, because `Latency` includes the integration time plus the gateway's own work.
 - If the question says measure how well an API cache works, think `CacheHitCount` and `CacheMissCount`, because their averages give the hit and miss rates.
+- If the question says find out why API Gateway failed or timed out on a request, think execution logs, because they trace each processing step.
 
 ### Remember
 

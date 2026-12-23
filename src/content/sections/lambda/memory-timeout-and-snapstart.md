@@ -33,6 +33,12 @@ facts:
   - id: no-user-state
     text: "Because execution environments are reused, AWS advises against keeping user data or other sensitive information in them between invocations."
     source: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html#function-code
+  - id: timeout-load-test
+    text: "AWS recommends load testing a Lambda function to find the best timeout value, and analyzing how long it runs to detect slow dependencies."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+  - id: package-cold-start
+    text: "The size of a Lambda function package, including imported libraries, dependencies and layers, affects how long initialization takes."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
 cards:
   - id: lambda-060
     q: A CPU-bound Lambda function at 512 MB runs slowly, and its memory use is low. Which setting speeds it up?
@@ -74,6 +80,15 @@ cards:
     q: "Can an AWS Lambda function pass required application state to a later invocation by leaving a file in /tmp?"
     a: "No. Files can survive in a reused environment, but later invocations are not guaranteed to use it. Pass required data explicitly or persist it outside the execution environment."
     facts: [cold-start]
+  - id: lambda-201
+    q: "An AWS Lambda function normally finishes in 4 seconds, and its timeout is set to the maximum to be safe. How should the timeout be chosen?"
+    a: "From load tests that show how long the function really runs, not from the maximum.\nMeasuring the duration also shows problems with a slow dependency."
+    trap: true
+    facts: [timeout-load-test]
+  - id: lambda-202
+    q: "An AWS Lambda function imports many libraries that it does not use and has slow cold starts. What should change first?"
+    a: "Remove unused libraries and layers.\nThe size of the imported libraries, dependencies and layers affects how long initialization takes."
+    facts: [package-cold-start]
 revised:
   - date: 2026-12-17
     note: SnapStart can reach subsecond startup, but that result is not guaranteed.
@@ -94,6 +109,7 @@ Lambda sizing has one main dial: memory, which also sets CPU. Timeout caps how l
 
 1. Set memory between 128 MB and 10,240 MB; CPU grows with it.
 2. Set an on-demand Event Function timeout up to 30 minutes.
+   Choose the value from load tests, not the maximum. Keep the package and layers small, because their size affects cold starts.
 3. For Java, Python or .NET, enable SnapStart on published versions: Lambda initializes once and resumes later cold starts from a snapshot.
 
 Treat `/tmp` as a local cache: a reused environment can retain its files. Pass required data to later invocations explicitly or persist it outside the execution environment, because reuse is not guaranteed.
@@ -103,6 +119,7 @@ Treat `/tmp` as a local cache: a reused environment can retain its files. Pass r
 - If the question says a later Lambda invocation needs state left in /tmp, think external persistence or explicit input, because the next invocation may use another environment.
 - If the question says a Lambda function is slow or CPU-bound, think more memory.
 - If the question says cold starts for Java functions, think SnapStart (or provisioned concurrency).
+- If the question says a dependency hangs and the function runs until a very long timeout, think a timeout based on load tests.
 
 ### Remember
 

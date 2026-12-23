@@ -15,6 +15,12 @@ facts:
   - id: third-party
     text: Security Lake can also hold data from third-party security solutions, other clouds and internal applications, provided it has been converted to OCSF.
     source: https://aws.amazon.com/security-lake/features/
+  - id: native-sources
+    text: "Native Security Lake sources are CloudTrail management and data events (S3 and Lambda), EKS audit logs, Route 53 Resolver query logs, VPC Flow Logs, AWS WAF logs and Security Hub CSPM findings."
+    source: https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html
+  - id: independent-stream
+    text: "Security Lake reads native sources through its own stream, so logging does not have to be set up in those services, except for CloudTrail management events."
+    source: https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html
 cards:
   - id: security-lake-001
     q: Which schema does Amazon Security Lake normalize AWS logs and security findings into?
@@ -33,6 +39,15 @@ cards:
     q: In which account and in what layout does Amazon Security Lake keep the normalized data it collects?
     a: In S3 buckets in your own AWS account, one bucket per Region.
     facts: [auto-convert]
+  - id: security-lake-013
+    q: "Findings from AWS Security Hub CSPM should be stored next to VPC Flow Logs in Amazon Security Lake. Is a custom source needed?"
+    a: "No. Security Hub CSPM findings are a **native source**, converted to OCSF automatically."
+    facts: [native-sources, auto-convert]
+  - id: security-lake-014
+    q: "Does Amazon Security Lake need VPC Flow Logs to be enabled in each VPC before it can collect them?"
+    a: "No. It reads them through its own stream, and existing flow log settings stay as they are.\nCloudTrail management events are the exception."
+    trap: true
+    facts: [independent-stream]
 ---
 Amazon Security Lake builds a security data lake from many sources and normalizes it, so one query works across them. Mental model: a purpose-built S3 lake where every record already speaks OCSF.
 
@@ -54,5 +69,6 @@ Amazon Security Lake builds a security data lake from many sources and normalize
 - OCSF is open source and shared by AWS and partners.
 - One S3 bucket per Region, in your account.
 - Custom sources: OCSF and Parquet.
+- Native sources: CloudTrail, EKS audit logs, Route 53 Resolver query logs, VPC Flow Logs, AWS WAF logs and Security Hub CSPM findings.
 
 > **Trap:** Security Lake is not a detection service. GuardDuty and Security Hub detect; Security Lake stores and normalizes.

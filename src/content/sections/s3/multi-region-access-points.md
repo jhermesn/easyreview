@@ -41,6 +41,15 @@ facts:
   - id: mrap-versions
     text: Replication requires versioning enabled on source and destination buckets.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html#replication-requirements
+  - id: mrap-privatelink
+    text: "Private access from a VPC to a Multi-Region Access Point needs an interface endpoint for com.amazonaws.s3-global.accesspoint; other endpoint types cannot reach it."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointsPrivateLink.html
+  - id: mrap-privatelink-policy
+    text: "The VPC endpoint policy must allow both the Multi-Region Access Point and each underlying bucket that should serve requests."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointsPrivateLink.html
+  - id: mrap-replica-sync
+    text: "Replication copies metadata changes only from source to replica by default. Replica modification sync, enabled on both buckets, also copies tag, ACL and Object Lock changes made on replicas back to the source."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-for-metadata-changes.html
 diagrams:
   - id: s3-mrap-routing-and-replication
     title: Routing and copying are separate paths
@@ -149,6 +158,16 @@ cards:
       - mrap-contents
       - mrap-replication
       - mrap-existing
+  - id: s3-392
+    q: "Private instances reach Amazon S3 through a gateway endpoint. They must now use an S3 Multi-Region Access Point without internet access. What do they need?"
+    a: "An interface endpoint for `com.amazonaws.s3-global.accesspoint`.\nIts policy must allow the Multi-Region Access Point and every bucket behind it."
+    trap: true
+    facts: [mrap-privatelink, mrap-privatelink-policy]
+  - id: s3-393
+    q: "Two S3 buckets behind a Multi-Region Access Point replicate both ways. A tag changed on a replica never appears on the source object. What is missing?"
+    a: "Replica modification sync, enabled on both buckets.\nBy default, replication copies metadata changes only from the source to the replica."
+    trap: true
+    facts: [mrap-replica-sync, mrap-two-way]
 ---
 An S3 Multi-Region Access Point gives applications one global endpoint for buckets in different Regions. It chooses where a request goes; separate replication rules maintain the copies at those destinations.
 
@@ -158,12 +177,15 @@ An S3 Multi-Region Access Point gives applications one global endpoint for bucke
 2. The endpoint sends each request to the closest active bucket. It does not search other buckets for the requested key.
 3. Configure Cross-Region Replication (CRR) between the buckets. Use two-way replication if writes can land in different Regions, and Batch Replication for data already stored.
 4. Use failover controls to change the Regions receiving requests while applications keep the same global endpoint.
+5. For private access, create the `s3-global.accesspoint` interface endpoint in the VPC. If tags or ACLs can change on either side, also enable replica modification sync.
 
 ### Exam cues
 
 - If the question says an S3 application needs one endpoint across Regions, think a Multi-Region Access Point, because it routes requests to an active regional bucket.
 - If the question says S3 recovery-region writes must return to the original Region, think two-way replication, because routing alone does not synchronize objects.
 - If the question says an S3 request returns 404 although another Region has the object, think missing regional copies, because routing does not inspect object contents.
+- If the question says a private subnet must use an S3 Multi-Region Access Point, think the `s3-global.accesspoint` interface endpoint, because other endpoint types cannot reach it.
+- If the question says tag or ACL edits on replicas must flow back, think replica modification sync, because default replication sends metadata one way.
 
 ### Remember
 

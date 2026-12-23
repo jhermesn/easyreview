@@ -91,6 +91,12 @@ facts:
   - id: efs-performance-immutable
     text: "An EFS file system performance mode cannot be changed after the file system becomes available."
     source: https://docs.aws.amazon.com/efs/latest/ug/creating-using-create-fs.html#creating-using-create-fs-part1
+  - id: read-metering
+    text: "Amazon EFS meters read operations at one-third the rate of other operations, so the same metered throughput carries more reads than writes."
+    source: https://docs.aws.amazon.com/efs/latest/ug/efs-metrics.html
+  - id: default-backup-plan
+    text: "The default EFS backup plan in AWS Backup takes daily backups and keeps them for 35 days; you set another frequency or retention in your own backup plan."
+    source: https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html
 cards:
   - id: efs-002
     q: How do EFS Regional and One Zone differ in data placement and AZ failure exposure?
@@ -171,6 +177,15 @@ cards:
     q: "Can a team change the performance mode of an available Amazon EFS file system?"
     a: "No. Create another file system with the desired mode and migrate its data."
     facts: [efs-performance-immutable]
+  - id: efs-038
+    q: "An Amazon EFS file system uses only its default automatic backups, but data loss must stay under a few hours. Is the default plan enough?"
+    a: "No. The default plan backs up once a day and keeps backups for 35 days.\nCreate an AWS Backup plan with a higher frequency."
+    trap: true
+    facts: [default-backup-plan]
+  - id: efs-039
+    q: "How does Amazon EFS count reads and writes against metered throughput?"
+    a: "Reads are metered at one-third the rate of other operations.\nA read-heavy workload therefore gets more data through the same throughput than a write-heavy one."
+    facts: [read-metering]
 diagrams:
   - id: efs-regional-clients
     title: Clients in different AZs share one Regional file system
@@ -227,6 +242,7 @@ Regional and One Zone EFS build on shared file storage with choices for data pla
 2. Create a mount target, the network address used to mount the file system, in each Regional client AZ. For One Zone, a single mount target resides in the storage AZ.
 3. Select a performance mode, which affects per-operation latency, and a throughput mode, which controls how much data the file system can move over time.
 4. EFS lifecycle policies apply across the file system and use an internal last-access timer rather than visible POSIX access attributes.
+5. The default backup plan runs daily with 35-day retention. For more frequent recovery points, configure a custom AWS Backup plan.
 
 | Setting | Behavior | Selection cue |
 |---|---|---|
@@ -259,6 +275,8 @@ Regional and One Zone EFS build on shared file storage with choices for data pla
 - Return to Standard on access is disabled by default. Configure `On first access` to return active files to Standard.
 - Encryption key: AWS owned `aws/elasticfilesystem` by default, or a customer managed KMS key.
 - Automatic AWS Backup: on by default from the console; from the CLI or API only for One Zone.
+- Default backup plan: daily, kept 35 days.
+- Reads are metered at one-third the rate of other operations.
 
 > **Trap:** A mount target in another AZ does not change One Zone's data placement. One Zone still keeps its copies in one AZ, where a disaster affecting those copies can cause data loss.
 

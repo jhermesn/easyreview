@@ -1,5 +1,5 @@
 ---
-title: Operational notifications and filter changes
+title: Operational notifications, filter changes and cross-Region delivery
 level: professional
 order: 40
 facts:
@@ -28,6 +28,12 @@ facts:
     text: Aurora event notifications use an SNS destination topic whose policy allows the RDS event service to
       publish.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Events.GrantingPermissions.html#USER_Events.GrantingPermissions
+  - id: cross-region
+    text: "An SNS topic can deliver to an SQS queue or a Lambda function in another Region. Create the subscription in the Region of the topic."
+    source: https://docs.aws.amazon.com/sns/latest/dg/sns-cross-region-delivery.html
+  - id: cross-region-opt-in
+    text: "For SNS delivery between a default Region and an opt-in Region, the SQS queue policy must name a Regional service principal, such as sns.ap-east-1.amazonaws.com, that uses the opt-in Region."
+    source: https://docs.aws.amazon.com/sns/latest/dg/sns-cross-region-delivery.html
 cards:
   - id: sns-016
     q: A new SNS subscription filter seems to behave inconsistently immediately after an update. What documented
@@ -61,6 +67,16 @@ cards:
     a: The SNS topic policy must allow the RDS event service to publish the database event notifications.
     facts:
       - database
+  - id: sns-041
+    q: "A design needs one Amazon SNS topic to feed SQS queues in three Regions. Must it add a topic in each Region or a forwarding function?"
+    a: "No. SNS delivers to SQS queues in other Regions directly.\nSubscribe each queue from the topic Region, and let its queue policy accept the topic."
+    trap: true
+    facts: [cross-region]
+  - id: sns-042
+    q: "An Amazon SNS topic in an opt-in Region cannot deliver to an SQS queue in US East (N. Virginia), although the queue policy allows `sns.amazonaws.com`. What is wrong?"
+    a: "The service principal.\nUse the one for the opt-in Region, in the form `sns.<opt-in-region>.amazonaws.com`."
+    trap: true
+    facts: [cross-region-opt-in]
 ---
 Amazon SNS can carry operational notifications from several AWS services. The configuration depends on the event source, and subscription filter changes need time to take effect.
 
@@ -78,12 +94,15 @@ Amazon SNS can carry operational notifications from several AWS services. The co
 
 2. When a subscription filter policy is added or changed, allow for eventual consistency: the change can take up to 15 minutes to fully take effect.
 
+3. To deliver to an SQS queue or Lambda function in another Region, create the subscription in the topic Region and allow the topic in the queue or function policy. When one of the Regions is opt-in, use the Regional SNS service principal in that policy.
+
 ### Exam cues
 
 - If the question says an Auto Scaling launch or termination failed, think notification types ending in `_ERROR`, because the types without that suffix report success.
 - If the question says a command failed on an individual node, think Systems Manager invocation status notifications on a Standard topic, because an invocation is the per-node command.
 - If the question says Organizations account activity or Trusted Advisor check changes need SNS notifications, think `us-east-1`, because the paths use an EventBridge rule or a CloudWatch alarm there, respectively.
 - If the question says Aurora event notifications need to reach SNS, think the destination topic policy, because it must allow the RDS event service to publish.
+- If the question says one topic must reach queues in several Regions, think direct cross-Region delivery, because SNS supports it for SQS and Lambda.
 - If the question says a filter behaves inconsistently just after an update, think eventual consistency, because the change may still be propagating.
 
 ### Remember

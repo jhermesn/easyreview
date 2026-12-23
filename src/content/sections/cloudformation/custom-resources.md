@@ -45,6 +45,9 @@ facts:
   - id: bucket-nonempty
     text: CloudFormation cannot delete a bucket unless its objects have been removed.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html#aws-attribute-deletionpolicy-options
+  - id: delete-order
+    text: "When resource A depends on resource B through a reference or DependsOn, CloudFormation deletes A before B."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-dependson.html
 cards:
   - id: cloudformation-162
     q: "Which CloudFormation feature can run a Lambda function to look up an AMI ID during stack creation?"
@@ -99,6 +102,10 @@ cards:
     a: Set ServiceTimeout between 1 and 3600 seconds. Its default is 3600 seconds.
     facts:
       - timeout
+  - id: cloudformation-259
+    q: "A CloudFormation custom resource empties an S3 bucket when the stack is deleted, but the bucket deletion sometimes runs first and fails. What makes the order certain?"
+    a: "Make the custom resource **depend on the bucket**, by a reference to it or with `DependsOn`.\nCloudFormation then deletes the custom resource first, its Delete handler empties the bucket, and the bucket goes last."
+    facts: [delete-order, bucket-nonempty, custom-logic]
 diagrams:
   - id: cfn-custom-response
     title: Complete a custom resource lifecycle request
@@ -164,5 +171,6 @@ A custom resource lets a CloudFormation template delegate provisioning work to c
 - `ServiceTimeout`: 1 to 3600 seconds, default 3600 seconds.
 - Every lifecycle request needs a response, including `Delete`.
 - The CDK deletion example uses `autoDeleteObjects: true` with `RemovalPolicy.DESTROY`.
+- The dependent resource is deleted first, so a cleanup custom resource must depend on the bucket it empties.
 
 > **Trap:** Successful execution of the provider does not complete the CloudFormation custom resource. The provider must send the lifecycle response to ResponseURL.

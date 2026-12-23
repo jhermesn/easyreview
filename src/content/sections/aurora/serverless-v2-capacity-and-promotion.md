@@ -45,6 +45,9 @@ facts:
   - id: scaling-load
     text: "Aurora Serverless v2 adjusts each instance's compute capacity using its CPU, memory and network utilization, including application activity and database background work."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html#aurora-serverless-v2.how-it-works.scaling
+  - id: use-cases
+    text: "AWS lists new applications of unknown database size and multi-tenant applications as use cases for Aurora serverless, because each database gets its capacity automatically."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html#aurora-serverless-v2.use-cases
 cards:
   - id: aurora-006
     q: An Aurora workload has unpredictable bursts. What does Serverless v2 scale, and does ordinary capacity scaling require idle connections?
@@ -82,6 +85,10 @@ cards:
     q: "An application uses Amazon Aurora Serverless v2 only during occasional processing windows and can tolerate resume latency. How can auto-pause reduce its idle-period cost?"
     a: "Pause unused instances to eliminate their instance-capacity charges during those periods. Storage and other cluster charges continue."
     facts: [pause-cost, resume]
+  - id: aurora-084
+    q: "A software provider runs one Amazon Aurora database per tenant, and nobody can predict which tenants will be busy. What avoids sizing each database by hand?"
+    a: "**Aurora Serverless v2 for each tenant database**, with a minimum and a maximum capacity.\nEach one scales on its own. The same reason makes it fit a new application of unknown size."
+    facts: [use-cases, compute]
 diagrams:
   - id: aurora-serverless-promotion-tiers
     title: Promotion tiers choose shared or independent capacity
@@ -147,6 +154,7 @@ Aurora Serverless v2 changes database compute capacity as load varies. Each writ
 - If the question says occasional database activity with idle periods and acceptable resume latency, think auto-pause, because it removes instance-capacity charges while an instance is paused.
 - If the question says a provisioned writer must move to Serverless with little downtime, think add or convert a Serverless reader and promote it through failover, because the cluster and data remain in place.
 - If the question says a Serverless reader must be ready to replace a provisioned writer, think tier 0 or 1, because its capacity floor uses the ACU equivalent of the writer's memory.
+- If the question says a new application of unknown size, or many tenant databases with different load, think Aurora Serverless v2, because capacity follows each database.
 
 ### Remember
 

@@ -39,6 +39,12 @@ facts:
   - id: peered-vpc-access
     text: "A VPC-connected Lambda function can access a resource in a peered VPC when routing and resource permissions allow it."
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-cross-account.html
+  - id: multi-az
+    text: "Lambda runs a function in multiple Availability Zones of the Region, so it can still process events when one zone has a service interruption."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/security-resilience.html
+  - id: vpc-multi-az
+    text: "For a function connected to a VPC, AWS says to specify subnets in multiple Availability Zones for high availability."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/security-resilience.html
 cards:
   - id: lambda-065
     q: "How fast can one Lambda function add concurrency during a sudden burst?"
@@ -77,6 +83,11 @@ cards:
     q: "How can a VPC-connected AWS Lambda function access a resource in a peered VPC?"
     a: "Configure VPC peering, routes and permissions for the resource."
     facts: [peered-vpc-access]
+  - id: lambda-203
+    q: "An AWS Lambda function connected to a VPC uses one private subnet. Lambda already runs in several Availability Zones, so is the function highly available?"
+    a: "No. Its VPC connection depends on one zone.\nSelect subnets in multiple Availability Zones. A function with no VPC connection needs no setup for this."
+    trap: true
+    facts: [multi-az, vpc-multi-az]
 ---
 Lambda scaling, shared storage, network access, and usage pricing each have distinct limits and requirements. Match the configuration to the workload rather than assuming capacity or permissions in one area provide the others.
 
@@ -88,6 +99,7 @@ Lambda scaling, shared storage, network access, and usage pricing each have dist
 4. Outbound IPv6 is disabled by default. Enable it with dual-stack subnets, then provide an IPv6 outbound route such as an egress-only internet gateway.
 5. To estimate on-demand Lambda Event Function and Amazon Data Firehose charges, compare Lambda request count and execution duration at configured memory with Firehose ingested data volume and optional features.
 6. If a VPC-connected function has network connectivity errors, check for exhausted subnet IP addresses and the VPC network interface quota. `ENILimitReachedException` indicates the interface quota was reached.
+7. Lambda runs functions across Availability Zones by itself. For a VPC-connected function, select subnets in several zones to keep that property.
 
 ### Exam cues
 
@@ -104,5 +116,6 @@ Lambda scaling, shared storage, network access, and usage pricing each have dist
 - EFS NFS traffic uses port 2049; the Lambda mount path begins with `/mnt/`.
 - Every selected Lambda subnet must be dual stack for outbound IPv6.
 - The default VPC network interface quota is 3,000.
+- A VPC-connected function needs subnets in more than one Availability Zone for high availability.
 
 > **Trap:** IAM permission alone does not provide cross-account network access to EFS. The function also needs a routed network path to the mount targets.

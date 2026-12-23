@@ -36,6 +36,9 @@ facts:
   - id: batch-errors
     text: SendMessageBatch can report individual failures even when its HTTP status is 200.
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessageBatch.html#API_SendMessageBatch
+  - id: billing-chunk
+    text: "SQS bills each 64 KB chunk of a payload as one request, so an API action with a 1 MiB payload counts as 16 requests."
+    source: https://aws.amazon.com/sqs/pricing/
 diagrams:
   - id: sqs-large-payload-reference-flow
     title: S3 stores the payload while SQS carries its reference
@@ -132,6 +135,10 @@ cards:
     facts:
       - extended-queues
       - extended-sync
+  - id: sqs-045
+    q: "A producer sends 1 MiB messages to Amazon SQS and the bill shows far more requests than messages. Why?"
+    a: "SQS counts one request for each 64 KB of payload, so one 1 MiB send counts as 16.\nKeep messages small, or store the data in S3 and send a reference."
+    facts: [billing-chunk, extended-storage]
 ---
 SQS carries messages up to 1 MiB. For a larger payload, the Extended Client Library stores the data in S3 and queues a reference, an address the consumer uses to retrieve the object. The queue carries the work notification while S3 holds the large content.
 
@@ -149,6 +156,7 @@ SQS carries messages up to 1 MiB. For a larger payload, the Extended Client Libr
 - If the question says the consumer reads SQS but cannot load the payload, think S3 object access, because queue permissions do not grant `s3:GetObject`.
 - If the question says a batch of individually valid messages exceeds the combined size limit, think smaller batches, because aggregate size also has a ceiling.
 - If the question says a successful batch request lost some messages, think per-entry failures, because HTTP success does not mean every entry succeeded.
+- If the question says the SQS bill grew after messages became larger, think 64 KB billing chunks, because one large call counts as several requests.
 
 ### Remember
 
@@ -156,5 +164,6 @@ SQS carries messages up to 1 MiB. For a larger payload, the Extended Client Libr
 - Offloaded payload: up to 2 GB in S3, with an SQS reference.
 - `SendMessageBatch`: at most 10 messages and 1 MiB total payload.
 - Extended clients support Java and Python, standard and FIFO queues, and synchronous clients.
+- Billing: one request per 64 KB of payload.
 
 > **Trap:** The Extended Client Library does not raise the size of an SQS message. It moves the large content to S3 and sends a reference that fits through SQS.

@@ -27,6 +27,36 @@ facts:
   - id: what
     text: AWS Transfer Family is a fully managed service for transferring files into and out of Amazon S3 or Amazon EFS over SFTP, FTPS, FTP, AS2 and web browser-based transfers.
     source: https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html#what-is-aws-transfer-family
+  - id: ftps-vpc-only
+    text: "A publicly accessible Transfer Family endpoint does not support FTPS or FTP; servers with those protocols need a VPC hosted endpoint."
+    source: https://docs.aws.amazon.com/transfer/latest/userguide/infrastructure-security.html
+  - id: ftp-internal
+    text: "FTP on Transfer Family works only with the internal access option of a VPC hosted endpoint; traffic over the public network must use SFTP or FTPS."
+    source: https://docs.aws.amazon.com/transfer/latest/userguide/create-server-ftp.html
+  - id: public-limits
+    text: "A Transfer Family endpoint of the public type cannot have fixed IP addresses; use an internet-facing VPC hosted endpoint with Elastic IP addresses."
+    source: https://aws.amazon.com/aws-transfer-family/faqs/
+  - id: public-no-sg
+    text: "A public Transfer Family endpoint cannot restrict traffic with security groups; the endpoint must be hosted in a VPC for that."
+    source: https://docs.aws.amazon.com/transfer/latest/userguide/create-server-sftp.html
+  - id: service-managed-sftp
+    text: "Service-managed users work only on Transfer Family servers enabled for SFTP only; FTPS and FTP servers use Directory Service or a custom identity provider."
+    source: https://aws.amazon.com/aws-transfer-family/faqs/
+  - id: pricing-protocol
+    text: "A Transfer Family server is billed for each hour each protocol is enabled, plus the data uploaded and downloaded."
+    source: https://aws.amazon.com/aws-transfer-family/pricing/
+  - id: stopped-billing
+    text: "A stopped Transfer Family server keeps accruing service charges until it is deleted."
+    source: https://docs.aws.amazon.com/transfer/latest/userguide/edit-server-config.html
+  - id: pgp-step
+    text: "Transfer Family managed workflows have a predefined decrypt step for PGP encrypted files uploaded over SFTP, FTPS or FTP. Users encrypt the files with the PGP key that matches your private key."
+    source: https://docs.aws.amazon.com/transfer/latest/userguide/nominal-steps-workflow.html
+  - id: pgp-keys
+    text: "The PGP private key and its passphrase for a Transfer Family decrypt step are stored in AWS Secrets Manager."
+    source: https://docs.aws.amazon.com/transfer/latest/userguide/manage-pgp-keys.html
+  - id: workflow-exceptions
+    text: "If a step of a Transfer Family workflow fails, the exception-handling steps defined for that workflow run, for example to notify an administrator."
+    source: https://docs.aws.amazon.com/transfer/latest/userguide/transfer-workflows.html
 cards:
   - id: transfer-family-001
     q: Must vendors replace their existing SFTP clients when a company moves its file transfer endpoint to AWS Transfer Family?
@@ -57,6 +87,29 @@ cards:
     q: "Which file transfer protocols and access method does AWS Transfer Family support?"
     a: "SFTP, FTPS, FTP, AS2 and web browser-based transfers."
     facts: [what]
+  - id: transfer-family-010
+    q: "Partners on the internet must send files to AWS Transfer Family over FTPS. Can the server use the publicly accessible endpoint type?"
+    a: "No. The public endpoint type supports SFTP, not FTPS or FTP.\nHost the endpoint in a VPC and make it internet-facing with Elastic IP addresses."
+    trap: true
+    facts: [ftps-vpc-only, vpc-endpoint]
+  - id: transfer-family-011
+    q: "A legacy client supports only plain FTP and must send files to AWS Transfer Family. Where can that server be reached from?"
+    a: "Only privately, through the **internal** access option of a VPC hosted endpoint.\nTransfers over the public network need SFTP or FTPS."
+    facts: [ftp-internal]
+  - id: transfer-family-012
+    q: "An AWS Transfer Family server must offer both SFTP and FTPS. Can it store its users as service-managed users?"
+    a: "No. Service-managed users work only when the server is enabled for SFTP only.\nUse Directory Service or a custom identity provider."
+    trap: true
+    facts: [service-managed-sftp]
+  - id: transfer-family-013
+    q: "Partners upload PGP encrypted files to AWS Transfer Family, and the files must be decrypted on arrival without custom code. What is needed?"
+    a: "A managed workflow with the predefined **decrypt** step.\nStore the PGP private key and passphrase in AWS Secrets Manager."
+    facts: [pgp-step, pgp-keys]
+  - id: transfer-family-014
+    q: "An AWS Transfer Family server is stopped between monthly file exchanges to save money. Does that stop its hourly charges?"
+    a: "No. A stopped server still accrues charges; only deleting it ends them.\nEach enabled protocol is billed per hour, so also turn off protocols nobody uses."
+    trap: true
+    facts: [stopped-billing, pricing-protocol]
 revised:
   - date: 2026-11-23
     note: The vendor transfer card now tests existing client compatibility.
@@ -70,17 +123,30 @@ AWS Transfer Family endpoints build on managed file transfers with endpoint netw
 ### How it works
 
 1. Choose the endpoint: public, VPC-only, or VPC internet-facing with Elastic IP addresses and security groups.
+
+| Endpoint | Protocols for clients | Fixed IP addresses | Security groups |
+|---|---|---|---|
+| Public | SFTP | No | No |
+| VPC, internet-facing | SFTP, FTPS | Elastic IP addresses | Yes |
+| VPC, internal | SFTP, FTPS, FTP | Private only | Yes |
+
 2. Give each user an IAM user role, and a session policy that limits them to their home folder.
 3. Optionally attach a managed workflow that processes each uploaded file.
+4. For PGP encrypted uploads, add the predefined decrypt step and keep the private key and passphrase in Secrets Manager. Add exception-handling steps to react when a step fails.
 
 ### Exam cues
 
 - If the question says allow only known partner IP addresses, think a VPC endpoint with Elastic IP addresses and a security group.
 - If the question says process each file right after upload with no servers, think a managed workflow (or S3 event notifications).
+- If the question says FTPS from the internet, think an internet-facing VPC endpoint, because the public endpoint type does not support FTPS.
+- If the question says plain FTP, think an internal VPC endpoint, because FTP cannot be exposed to the public network.
+- If the question says decrypt PGP files on arrival, think the workflow decrypt step with keys in Secrets Manager.
 
 ### Remember
 
 - Up to 3 Availability Zones.
 - A user role per user; a session policy can lock a user to their home folder.
+- Service-managed users: SFTP-only servers. FTPS and FTP need Directory Service or a custom identity provider.
+- Billing: hours per enabled protocol, plus data uploaded and downloaded. Stopping a server does not stop the charges.
 
 > **Trap:** To limit a user to a home folder, use a session policy with the user's role.

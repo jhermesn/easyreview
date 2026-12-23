@@ -93,6 +93,9 @@ facts:
   - id: cache-encryption
     text: "API Gateway REST API method cache settings can enable encryption for cached responses containing sensitive data."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html#override-api-gateway-stage-cache-for-method-cache
+  - id: stage-cache-sizes
+    text: "A REST API stage cache comes in fixed capacities: 0.5, 1.6, 6.1, 13.5, 28.4, 58.2, 118 or 237 GB."
+    source: https://docs.aws.amazon.com/apigateway/latest/api/API_Stage.html
 diagrams:
   - id: api-deployment-stage
     title: Publishing a REST API configuration
@@ -258,6 +261,7 @@ A REST API deployment is a fixed snapshot of the API configuration. A stage is t
 - Resource changes need deployment; stage configuration changes do not.
 - Keep credentials out of stage variables.
 - Cache TTL: 300 seconds by default, 3600 seconds maximum, 0 turns caching off.
+- Cache capacity: fixed sizes from 0.5 GB to 237 GB.
 - Encrypt cached responses that contain sensitive data.
 - Default method caching covers GET only; other methods need an override. Cross-account invalidation is unsupported.
 

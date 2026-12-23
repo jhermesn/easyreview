@@ -33,6 +33,12 @@ facts:
   - id: tls-client-compatibility
     text: "Application Load Balancer security policies can restrict TLS versions for compliance or allow deprecated ciphers needed by legacy clients."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html#tls-security-policies
+  - id: alb-certificate-sources
+    text: "An Application Load Balancer HTTPS listener can use a certificate from ACM, requested or imported, or one uploaded to IAM."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html
+  - id: acm-key-use
+    text: "When an ACM certificate is associated with a service such as a load balancer, ACM gives that service the certificate and an encrypted private key, which the service decrypts through a KMS grant to serve TLS."
+    source: https://docs.aws.amazon.com/acm/latest/userguide/data-protection.html
 cards:
   - id: elastic-load-balancing-088
     q: Where does an Application Load Balancer HTTPS listener decrypt client traffic?
@@ -63,6 +69,11 @@ cards:
     q: "An Application Load Balancer must meet a TLS compliance requirement while serving older clients. What should the team check before changing the policy?"
     a: "Check that the policy meets the required protocol restrictions and supports the ciphers those clients need."
     facts: [tls-client-compatibility]
+  - id: elastic-load-balancing-146
+    q: "Must a third-party TLS certificate be in ACM before an Application Load Balancer HTTPS listener can use it?"
+    a: "No. It can be imported into ACM or uploaded to IAM."
+    trap: true
+    facts: [alb-certificate-sources]
 ---
 An Application Load Balancer can do two jobs that apps often repeat: signing users in, and serving the right TLS certificate for each domain.
 
@@ -78,6 +89,7 @@ An Application Load Balancer can do two jobs that apps often repeat: signing use
 - If the question says require specific TLS versions and ciphers, think an HTTPS listener security policy, because it determines what clients can negotiate.
 - If the question says a stricter TLS policy breaks older clients, think protocol and cipher compatibility, because the selected policy must also support those clients.
 - If the question says an ALB must decrypt client HTTPS traffic, think an HTTPS listener, because it terminates the client connection.
+- If the question says instance administrators must not see the TLS private key, think an ACM certificate on the load balancer, because the key does not have to be on the instances.
 - If the question says add a domain to an ACM certificate, think request and validate a new certificate, because existing certificates cannot change their domain names.
 - If the question says sign users in at the load balancer, social or corporate identities, no app changes, think ALB authentication with Cognito or OIDC.
 - If the question says several HTTPS domains on one load balancer, think the certificate list with SNI.
@@ -88,5 +100,6 @@ An Application Load Balancer can do two jobs that apps often repeat: signing use
 - Authentication actions need an HTTPS listener.
 - Cognito user pools bring social and SAML identities; OIDC IdPs connect directly.
 - SNI lets one listener serve many certificates.
+- Listener certificates come from ACM or IAM.
 
 > **Trap:** Sign-in at the load balancer is an Application Load Balancer listener rule action, and only on HTTPS. An HTTP listener, or a load balancer type without listener rules for it, can't do it.

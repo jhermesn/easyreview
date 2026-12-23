@@ -43,6 +43,12 @@ facts:
   - id: glacier-restore
     text: "An S3 File Gateway client can read an object in S3 Glacier Flexible Retrieval after the object is restored."
     source: https://docs.aws.amazon.com/filegateway/latest/files3/troubleshooting-file-gateway-issues.html
+  - id: one-writer
+    text: "When several gateways or file shares write to the same S3 bucket, the results can be unpredictable. AWS advises one writing file share per bucket, enforced with a bucket policy, or a separate prefix for each share."
+    source: https://docs.aws.amazon.com/filegateway/latest/files3/best-practices.html
+  - id: share-class
+    text: "An S3 File Gateway file share has a storage class setting for its objects: S3 Standard, Standard-IA, One Zone-IA or Intelligent-Tiering. An S3 Lifecycle policy can later move them to Glacier Flexible Retrieval."
+    source: https://docs.aws.amazon.com/filegateway/latest/files3/storage-classes.html
 cards:
   - id: storage-gateway-004
     q: An on-premises application must keep using SMB while AWS applications read its files as S3
@@ -82,6 +88,15 @@ cards:
     q: "How can an S3 File Gateway client read an object moved to S3 Glacier Flexible Retrieval?"
     a: "Restore the object first, then read it through the file share."
     facts: [glacier-restore]
+  - id: storage-gateway-041
+    q: "Two offices each run an S3 File Gateway with a share on the same bucket, and users in both edit the same files. Changes get lost. What is the correct design?"
+    a: "Let only one share write to those objects, and make the other share read-only.\nIf both must write, give each share its own prefix. Shares do not coordinate their writes."
+    trap: true
+    facts: [one-writer]
+  - id: storage-gateway-042
+    q: "Files written through an S3 File Gateway should start in Standard-IA and move to Glacier Flexible Retrieval later. Which two settings do this?"
+    a: "The storage class of the file share for new objects, and an S3 Lifecycle rule on the bucket for the later move."
+    facts: [share-class]
 diagrams:
   - id: storage-file-upload
     title: Files become asynchronously uploaded S3 objects
@@ -151,6 +166,7 @@ S3 File Gateway lets existing applications use shared files while storing their 
 - If the question says cache size guarantees a fixed retention period, think least recently used eviction, because cached data can be removed as the workload changes.
 - If the question says retain NFS or SMB access while storing accessible S3 objects, think S3 File Gateway, because it maps files to objects.
 - If the question says Windows users need corporate logins for an SMB share, think Active Directory authentication, because the gateway can join the domain.
+- If the question says two sites write to one bucket through file gateways, think one writer or a prefix per share, because simultaneous writes give unpredictable results.
 - If the question says block volumes or virtual tape library, think Volume Gateway or Tape Gateway, because both expose iSCSI interfaces.
 
 ### Remember

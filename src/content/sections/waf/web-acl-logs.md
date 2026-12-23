@@ -13,11 +13,21 @@ facts:
   - id: log-best-effort
     text: "AWS WAF delivers request logs on a best-effort basis and may drop records under traffic throttling, so logs might not include every request."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-management.html
+  - id: log-filter
+    text: "AWS WAF log filters keep or drop records by rule action, such as Block, or by a label that a rule added to the request."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-management.html
+  - id: log-filter-default
+    text: "Without a log filter, AWS WAF logging covers all requests that the web ACL inspects."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-management-configure.html
 cards:
   - id: waf-041
     q: "A valid request was rejected by an AWS WAF web ACL, and the team must identify which rule stopped it. Which web ACL log fields show the deciding rule and final decision?"
     a: "Check `terminatingRuleId` for the rule (or `Default_Action`) that ended evaluation and `action` for the final decision such as `BLOCK`."
     facts: [log-terminating-fields, log-destinations]
+  - id: waf-044
+    q: "A security team pays to store AWS WAF logs of every request but reads only the blocked ones. What should it change?"
+    a: "Add a log filter that keeps requests with the Block action and drops the rest.\nThis cuts log volume and does not change which requests are blocked."
+    facts: [log-filter, log-filter-default]
 ---
 Web ACL logs record what AWS WAF decided for each inspected request. An operator reads them to find out why a valid request was blocked or why an attack got through.
 
@@ -33,10 +43,12 @@ Web ACL logs record what AWS WAF decided for each inspected request. An operator
 
 - If the question says find which AWS WAF rule blocked a legitimate request, think `terminatingRuleId` and `action` in the web ACL logs, because they record the deciding rule and the decision.
 - If the question says the logs show `Default_Action` for a blocked request, think the web ACL default action, because no rule ended evaluation.
+- If the question says store only blocked requests, think a log filter on the Block action, because without a filter all requests are logged.
 
 ### Remember
 
 - Log destinations: CloudWatch Logs, S3 or Data Firehose.
 - Log delivery is best effort; records can be dropped under throttling.
+- Log filters use rule actions and labels.
 
 > **Trap:** WAF logs are not a complete audit of every request: delivery is best effort.

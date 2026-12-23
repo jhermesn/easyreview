@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "pages": {
     "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html": "4276ea1330715917",
     "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html": "87a530e65cb0a13c",
@@ -59,6 +59,14 @@
     "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html": "3221ddb3c4c8f2fd",
     "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/dop-02-in-scope-services.html": "906b0a8eeee0dce0",
     "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/dop-technologies-concepts.html": "70ec7e6c1ba65554",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html": "e53bbe3581b3f02c",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-in-scope-services.html": "cf8642bb784e50e5",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html": "618676f132c18209",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html": "f7cca420082c1213",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html": "1697836047ddf14c",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html": "dd685779daada0b0",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.html": "f51c9cf9675ea377",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html": "6824d476850d83c1",
     "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/scs-02-in-scope-services.html": "d3d6da1d8ac23629",
     "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/scs-02-out-of-scope-services.html": "e6e518b906c8e67b",
     "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/scs-technologies-concepts.html": "4f4682e6cd4a8f5a",

@@ -1,5 +1,5 @@
 ---
-title: Activities, variables, and terminal states
+title: Activities, callbacks, variables, and terminal states
 level: professional
 order: 50
 facts:
@@ -20,6 +20,16 @@ facts:
   - id: fail-state
     text: Fail stops execution with failure unless enclosing error handling catches it.
     source: https://docs.aws.amazon.com/step-functions/latest/dg/state-fail.html#state-fail
+  - id: swf-signals
+    text: "An Amazon SWF signal lets any process add information to a running workflow execution, and the decider must be programmed to handle it."
+    source: https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-adv-signals.html
+  - id: callback-pattern
+    text: The .waitForTaskToken suffix waits for an external process to return its task token using
+      SendTaskSuccess or SendTaskFailure.
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token
+  - id: no-mturk
+    text: "Amazon Mechanical Turk is not in the list of services that Step Functions AWS SDK integrations support."
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html
 cards:
   - id: step-functions-014
     q: An on-premises worker must pull Step Functions work when it has capacity. How does an activity
@@ -42,8 +52,17 @@ cards:
       - pass-state
       - succeed-state
       - fail-state
+  - id: step-functions-101
+    q: "An external system must send data into a running workflow. What does Amazon SWF offer, and what is the closest pattern in Step Functions?"
+    a: "Amazon SWF has **signals**, which the decider must handle.\nIn Step Functions, use a `.waitForTaskToken` task: the external system returns the token with its result."
+    facts: [swf-signals, callback-pattern]
+  - id: step-functions-102
+    q: "A Step Functions Standard workflow must wait for people who do tasks in Amazon Mechanical Turk. Can a Task state call Mechanical Turk as an AWS SDK integration?"
+    a: "No. Mechanical Turk is not among the supported services.\nCall it from a component such as a Lambda function, and resume the workflow with a task token callback."
+    trap: true
+    facts: [no-mturk, callback-pattern]
 ---
-Step Functions can coordinate work pulled by an activity worker, retain values for later states, and control how a workflow ends. These features separate task execution, data handling, and completion.
+Step Functions can coordinate work pulled by an activity worker, wait for a callback from an outside system, retain values for later states, and control how a workflow ends. These features separate task execution, data handling, and completion.
 
 ### How it works
 
@@ -56,6 +75,8 @@ Step Functions can coordinate work pulled by an activity worker, retain values f
 - If the question says an on-premises worker pulls tasks when it has capacity, think activity, because the worker polls for input and reports the result with its task token.
 - If the question says keep an API result for a later step, think workflow variables, because intermediate states need not pass the value through their outputs.
 - If the question says transform data without external work, think Pass. If it says explicitly end successfully or signal failure, think Succeed or Fail, respectively.
+- If the question says an outside system sends data into a running workflow, think a `.waitForTaskToken` task, because the system returns the token with its result. The Amazon SWF equivalent is a signal.
+- If the question says call Amazon Mechanical Turk from a workflow, think your own component plus a task token, because the AWS SDK integrations do not support it.
 
 ### Remember
 

@@ -30,6 +30,12 @@ facts:
   - id: regional-routing
     text: ARC routing controls are switches linked to Route 53 health checks and DNS records to redirect traffic between application replicas in different Regions.
     source: https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html
+  - id: outcome-alarm
+    text: "A practice run for zonal autoshift needs at least one outcome alarm, a CloudWatch alarm that detects harm to the application. If it fires, ARC ends the run with the outcome FAILED."
+    source: https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-autoshift.how-it-works.alarms.html
+  - id: blocking-alarm
+    text: "An optional blocking alarm stops ARC practice runs from starting, and ends a run in progress, while it is in the ALARM state."
+    source: https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-autoshift.how-it-works.alarms.html
 cards:
   - id: application-recovery-controller-019
     q: One Availability Zone serving an Application Load Balancer is impaired. Which ARC action moves traffic to healthy zones in the same Region?
@@ -52,6 +58,10 @@ cards:
     q: How often does ARC zonal autoshift require practice runs, and how long do they shift traffic?
     a: Weekly, for about 30 minutes per tested resource.
     facts: [practice-required]
+  - id: application-recovery-controller-032
+    q: "ARC zonal autoshift practice runs must not start while another part of the system has an incident. Which alarm setting does this, and how is it different from the required one?"
+    a: "A blocking alarm.\nThe required outcome alarm watches the application during the run and marks the run FAILED if the application suffers."
+    facts: [outcome-alarm, blocking-alarm]
 ---
 Amazon Application Recovery Controller (ARC) helps operators redirect application traffic during failures. Zonal recovery keeps traffic in the same Region; routing controls support failover to another Regional application replica, a deployment that can serve the same workload.
 
@@ -78,6 +88,7 @@ Amazon Application Recovery Controller (ARC) helps operators redirect applicatio
 
 - Manual shift expiration initially ranges from one minute to 72 hours.
 - Autoshift requires weekly practice runs lasting about 30 minutes for a resource.
+- Practice run alarms: outcome alarm required, blocking alarm optional.
 - Preprovision capacity; autoshifts do not wait for auto scaling.
 
 > **Trap:** A zonal shift cannot move traffic to another Region. Use routing controls for Regional failover.

@@ -30,6 +30,12 @@ facts:
   - id: resolver-address
     text: "The Route 53 Resolver in a VPC answers at 169.254.169.253 (fd00:ec2::253 for IPv6) and at the VPC primary IPv4 CIDR base plus two."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/AmazonDNS-concepts.html
+  - id: fallback-tier
+    text: "Public DNS fallback for private hosted zones is a feature of the ADVANCED hosted zone tier, which has an additional cost. Choosing the tier is not enough: fallback starts only after you turn it on."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-tiers.html
+  - id: fallback-exceptions
+    text: "Public DNS fallback applies only to names that do not exist in the private zone. The zone apex always exists because of its SOA and NS records, and names that match a wildcard record exist too, so those queries never fall back."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-public-dns-fallback.html#hosted-zone-private-public-dns-fallback-how-it-works
 cards:
   - id: route53-020
     q: "A team needs DNS records that are available to resources in selected VPCs. What Route 53 feature fits?"
@@ -65,6 +71,10 @@ cards:
     q: "An EC2 instance has a public IPv4 address but no public DNS hostname. Which VPC settings used with Amazon Route 53 Resolver should be checked?"
     a: "Set both enableDnsSupport and enableDnsHostnames to true. A public IPv4 address alone does not enable a public DNS hostname."
     facts: [vpc-dns-attributes]
+  - id: route53-117
+    q: "A Route 53 private hosted zone overrides a few names of a public domain, and the team copies all the other public records into it. What removes the copies?"
+    a: "**Public DNS fallback on the private hosted zone**, which needs the ADVANCED tier.\nNames missing from the private zone then get the public answer."
+    facts: [fallback-tier, fallback-exceptions]
 revised:
   - date: 2026-11-21
     note: A private hosted zone can now enable public DNS fallback, so names missing from the zone are retried against public DNS instead of returning NXDOMAIN.
@@ -85,11 +95,13 @@ For public DNS hostnames on EC2 instances with public IPv4 addresses, both VPC D
 
 - If the question says a public name fails only inside a VPC with a matching private zone, think a missing private record, because Resolver does not fall back to public DNS unless public DNS fallback is enabled on the zone.
 - If the question says one hostname needs separate internal and external answers, think split-view DNS, because public and private zones can share the name.
+- If the question says keep public answers for names that a private zone does not have, think public DNS fallback on the ADVANCED tier, because it replaces copied records.
 
 ### Remember
 
 - Both VPC DNS attributes must be true for private zones and for public DNS hostname assignment.
 - The most specific matching private zone wins.
 - A forwarding rule for the same domain wins over a private zone.
+- Public DNS fallback: ADVANCED tier, off by default, never for the zone apex or names that match a wildcard.
 
 > **Trap:** Creating a public record does not repair a missing record in a matching private zone.

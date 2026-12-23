@@ -85,6 +85,13 @@ facts:
     text: ALB HTTP client keepalive defaults to 3600 seconds; existing connections retain their original
       value when the setting changes, and a lower duration can help clients reconnect after a zonal shift.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#http-client-keep-alive-duration
+  - id: cookie-renewal
+    text: "ALB renews the expiry of its stickiness cookies after every request. Once the cookie expires, the session is no longer sticky."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html
+  - id: sticky-failure
+    text: If the ALB duration-based cookie refers to an unhealthy or deregistered target, the load
+      balancer selects a new target and updates the cookie.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#duration-based-stickiness
 cards:
   - id: elastic-load-balancing-024
     q: Can an ALB target group combine disabled cross-zone balancing with sticky sessions or Lambda
@@ -182,6 +189,11 @@ cards:
     a: Set a lower HTTP client keepalive duration for new connections. Existing connections retain the value assigned when they connected.
     facts:
       - client-keepalive
+  - id: elastic-load-balancing-150
+    q: "An Application Load Balancer uses duration-based stickiness of 1 hour. A user is active for 3 hours without a long pause. Does the session change target after the first hour?"
+    a: "No. ALB renews the cookie expiry after every request.\nStickiness ends after an hour without requests, or if the target becomes unhealthy."
+    trap: true
+    facts: [cookie-renewal, sticky-failure]
 revised:
   - date: 2026-11-23
     note: The card now covers when a target response appears in an access log.
@@ -204,6 +216,7 @@ Application Load Balancer (ALB) and Network Load Balancer (NLB) settings have co
 - If the question says an NLB rule must distinguish IPv4 from IPv6 clients, think a dualstack NLB listener rule, because it matches the source address type.
 - If the question says an ALB health check fails on a name-based virtual host, check the Host header, because it contains the target private IP rather than the public domain name.
 - If the question says an NLB HTTPS check fails against a TLS 1.3-only target, enable an earlier TLS version on the target, because the check requires it.
+- If the question says an active user stays on one target longer than the stickiness duration, think cookie renewal, because ALB renews the expiry after every request.
 
 ### Remember
 
@@ -214,5 +227,6 @@ Application Load Balancer (ALB) and Network Load Balancer (NLB) settings have co
 - `TargetConnectionErrorCount` excludes health check connections; `TargetResponseTime` is seconds to the first response header.
 - ALB access logs need a same-Region S3 bucket with SSE-S3 and a policy granting the log delivery principal `s3:PutObject`.
 - Client keepalive (default 3600 seconds) limits persistent connections; lowering it helps clients leave a zone after a zonal shift.
+- ALB stickiness ends when the cookie expires without requests. An unhealthy or deregistered target makes ALB choose another one.
 
 > **Trap:** Enabling slow start does not make the first batch registered together in an empty ALB target group ramp up. A new target needs another healthy target outside slow start.

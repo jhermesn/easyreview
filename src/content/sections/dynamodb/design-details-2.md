@@ -45,6 +45,9 @@ facts:
   - id: dax-cache-propagation
     text: "An eventual-read cache miss fetches the item from DynamoDB and fills the primary cache; DAX synchronizes read replicas with that primary."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html#DAX.concepts.request-processing-read
+  - id: failed-condition-cost
+    text: "A conditional write whose condition is false still consumes write capacity, based on the existing item size with a minimum of 1 unit, and the error does not report how much was consumed."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.ConditionalWrites.ReturnConsumedCapacity
 cards:
   - id: dynamodb-062
     q: "An application team wants SQL-compatible statements for reading and modifying Amazon DynamoDB items. Which interface can it use?"
@@ -86,6 +89,11 @@ cards:
     q: "What client change does an application need to read Amazon DynamoDB data through DAX?"
     a: "Use the DAX client for the application language and adapt the code to send requests through it."
     facts: [dax-client-integration]
+  - id: dynamodb-144
+    q: "Many Amazon DynamoDB conditional writes fail their condition check. Do the failed writes consume write capacity?"
+    a: "Yes. A failed condition still consumes write units, based on the existing item size with a minimum of 1.\nThe error does not report the units consumed."
+    trap: true
+    facts: [failed-condition-cost]
 revised:
   - date: 2026-12-18
     note: "The request notes now include PartiQL support for SQL-compatible item operations."
@@ -117,5 +125,6 @@ DynamoDB offers different ways to write items, report consumed capacity, and mov
 - `ReturnConsumedCapacity`: `INDEXES`, `TOTAL`, or `NONE`.
 - `BatchWriteItem` can return unprocessed writes; handle them separately.
 - A conditional write succeeds only when the current item satisfies its condition.
+- A failed conditional write still consumes write capacity: the existing item size, minimum 1 unit.
 
 > **Trap:** `BatchWriteItem` is not a substitute for conditional updates. It supports neither updates nor conditions on individual writes.

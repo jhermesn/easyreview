@@ -39,6 +39,12 @@ facts:
   - id: private-endpoint
     text: An interface VPC endpoint provides private access to Rekognition without an internet gateway.
     source: https://docs.aws.amazon.com/rekognition/latest/dg/vpc.html
+  - id: moderation-review
+    text: "Rekognition moderation can send results to human reviewers through Amazon Augmented AI (A2I), with confidence thresholds that you define."
+    source: https://docs.aws.amazon.com/rekognition/latest/dg/a2i-rekognition.html
+  - id: a2i-closed
+    text: "Amazon Augmented AI (A2I) is no longer open to new customers."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
 
 cards:
   - id: rekognition-001
@@ -105,6 +111,7 @@ Amazon Rekognition analyzes images and videos: what objects and scenes appear, w
 - If the question says call Rekognition from a private VPC, think an interface VPC endpoint, because it provides access without an internet gateway.
 - If the question says search faces in a stored video, think a Rekognition face collection and an Amazon S3 video, because the video search compares detected faces with the collection.
 - If the question says detect objects, faces or inappropriate content in images or video, think Amazon Rekognition.
+- If the question says people must review doubtful images, think a human review step. Amazon A2I does this for Rekognition, but it no longer accepts new customers.
 - If the question says find your own logo or products, think Custom Labels; unsafe images, think content moderation; spoofed selfies, think Face Liveness; hard hats, think PPE detection.
 
 ### Remember

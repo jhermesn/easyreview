@@ -57,6 +57,9 @@ facts:
   - id: pipeline
     text: Service-side execution can be used to run Device Farm tests from a CI/CD pipeline.
     source: https://docs.aws.amazon.com/devicefarm/latest/developerguide/test-types.html#test-types
+  - id: device-state
+    text: "A Device Farm run can install additional apps, add extra data files and preset the device location. For Android native tests it can also set the radio states (Wi-Fi, Bluetooth, GPS, NFC) and the device locale."
+    source: https://docs.aws.amazon.com/devicefarm/latest/developerguide/how-to-create-test-run.html
 cards:
   - id: device-farm-001
     q: What does AWS Device Farm provide for mobile application testing?
@@ -91,6 +94,10 @@ cards:
     q: "A team wants to test an iOS app without writing test scripts. Which AWS Device Farm test can it use?"
     a: "Use the built-in fuzz test. It sends random user interface events and reports the results."
     facts: [fuzz, fuzz-events]
+  - id: device-farm-009
+    q: "An Android app must be tested on real phones with Wi-Fi off, in another language and at a given location. Can AWS Device Farm prepare the devices this way?"
+    a: "Yes. A run can preset the device location, and for Android native tests also the radio states and the locale.\nIt can install other apps that the test needs, too."
+    facts: [device-state]
 ---
 
 AWS Device Farm tests mobile and web applications on physical phones and tablets hosted by AWS. It also runs Selenium tests on hosted desktop browsers. Selenium is a framework for scripts that control a browser and simulate user actions.
@@ -108,6 +115,7 @@ AWS Device Farm tests mobile and web applications on physical phones and tablets
 - If the question says reproduce a mobile issue manually on a specific device, think Device Farm remote access, because it provides interactive access.
 - If the question says run Selenium tests across desktop browsers, think Device Farm desktop browser testing, because it hosts browser instances and records videos and logs.
 - If the question says test Android or iOS without writing scripts, think the Device Farm built-in fuzz test, because it sends random user interface events and reports results.
+- If the question says test with a radio off or with a preset location, think the device state settings of a Device Farm run.
 
 ### Remember
 
@@ -116,5 +124,6 @@ AWS Device Farm tests mobile and web applications on physical phones and tablets
 - The console's default per-device job timeout is 150 minutes.
 - Service-side test execution can be used from an automated software release pipeline.
 - Supported mobile frameworks include Appium and Android Instrumentation for Android, and Appium, XCTest and XCTest UI for iOS.
+- Radio states and locale can be set only for Android native tests.
 
 > **Trap:** A Device Farm job tests one app on one device. A run can contain multiple jobs and devices.

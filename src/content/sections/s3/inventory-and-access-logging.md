@@ -73,6 +73,12 @@ facts:
   - id: inventory-encryption-copy
     text: "S3 Batch Operations Copy can rewrite existing unencrypted objects as encrypted objects in the same bucket, processing the objects listed in a manifest."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-object.html
+  - id: access-log-ip
+    text: "S3 server access log records include the apparent IP address of the requester, which proxies and firewalls on the way can hide."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/LogFormat.html
+  - id: audit-source-ip
+    text: "A CloudTrail event record contains sourceIPAddress, the IP address the request came from."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
 cards:
   - id: s3-077
     q: An S3 team needs a weekly list of every version with encryption and replication metadata for SQL
@@ -129,6 +135,10 @@ cards:
     q: "A team needs to identify unencrypted Amazon S3 objects in a weekly report and analyze the results with SQL. Which features should it use?"
     a: "Configure S3 Inventory to include encryption status, then query the report with Amazon Athena."
     facts: [inventory-purpose, inventory-metadata, inventory-query]
+  - id: s3-390
+    q: "A security team must find the IP address behind each upload to an S3 bucket. Which two log sources can show it?"
+    a: "S3 server access logs, in the remote IP field, and CloudTrail S3 data events, in sourceIPAddress.\nS3 Inventory cannot help, because it lists objects and not requests."
+    facts: [access-log-ip, audit-source-ip, audit-data, inventory-purpose]
 revised:
   - date: 2026-12-14
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -140,7 +150,7 @@ S3 Inventory reports can include object versions and metadata such as encryption
 
 1. Configure Inventory to include current versions or all versions and metadata such as encryption and replication status.
 2. Choose an output format: CSV, ORC, or Parquet. Query reports with Athena when needed. To encrypt older unencrypted objects, select them from Inventory encryption metadata and supply a manifest to a Batch Operations Copy job that writes encrypted copies.
-3. Enable server access logging for request records with requester, time, operation, and response-status fields. A separate destination without access logging avoids a recursive stream of logs.
+3. Enable server access logging for request records with requester, remote IP address, time, operation, and response-status fields. A separate destination without access logging avoids a recursive stream of logs.
 4. Enable CloudTrail S3 data events on a trail for object-level API auditing. Select the required buckets; these events are not included in Event history.
 
 | Requirement | Feature |
@@ -154,6 +164,7 @@ S3 Inventory reports can include object versions and metadata such as encryption
 
 - If the question says an S3 audit needs object versions with encryption or replication metadata, think Inventory, because reports can include those details.
 - If the question says an S3 audit needs object read and write calls, think CloudTrail data events, because Inventory is not a request log.
+- If the question says find the IP address behind S3 uploads, think server access logs or CloudTrail data events, because both record where a request came from.
 - If the question says watching only upload ACLs misses public S3 objects, think bucket policies and separate ACL updates, because public access has multiple paths.
 - If the question says an S3 server access log is delayed or absent, think best-effort delivery, because completeness and timeliness are not guaranteed.
 

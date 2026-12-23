@@ -21,6 +21,18 @@ facts:
   - id: medical-detect-phi
     text: "Amazon Comprehend Medical DetectPHI identifies protected health information in clinical text."
     source: https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-phi.html
+  - id: sentiment-values
+    text: "Comprehend returns the most likely sentiment of a text (positive, negative, neutral or mixed) and a score for each of the four."
+    source: https://docs.aws.amazon.com/comprehend/latest/dg/how-sentiment.html
+  - id: topic-modeling
+    text: "Comprehend topic modeling finds the common themes of a document collection in an asynchronous job, and the documents do not need annotations."
+    source: https://docs.aws.amazon.com/comprehend/latest/dg/topic-modeling.html
+  - id: topic-modeling-closed
+    text: "Three Comprehend features are closed to new customers: topic modeling, event detection and prompt safety classification. AWS points to Amazon Bedrock models to identify topics and detect events."
+    source: https://docs.aws.amazon.com/comprehend/latest/dg/comprehend-availability-change.html
+  - id: medical-hipaa
+    text: "Amazon Comprehend Medical is a HIPAA eligible service."
+    source: https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-welcome.html
 cards:
   - id: comprehend-001
     q: A company wants to know whether customer reviews are positive or negative. Which AWS service fits?
@@ -47,6 +59,15 @@ cards:
     q: "Which AWS service can detect and redact personally identifiable information (PII) in text?"
     a: "Amazon Comprehend, which detects PII entities in English or Spanish text and can locate or redact them."
     facts: [pii-detection]
+  - id: comprehend-010
+    q: "A review praises a product and also complains about its price. Which sentiment can Amazon Comprehend return for it?"
+    a: "Mixed, the value for text with both positive and negative sentiment.\nIt also returns a score for each of positive, negative, neutral and mixed."
+    facts: [sentiment-values]
+  - id: comprehend-011
+    q: "A company that has never used Amazon Comprehend wants to group a set of unlabeled documents by theme. What is the catch with topic modeling?"
+    a: "Topic modeling does this job, but it is closed to new customers.\nAWS suggests Amazon Bedrock models to identify topics."
+    trap: true
+    facts: [topic-modeling, topic-modeling-closed]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -65,9 +86,11 @@ Amazon Comprehend uses natural language processing to extract insights from docu
 - If the question says identify protected health information in clinical text, think Amazon Comprehend Medical DetectPHI, because it detects that category of information.
 - If the question says sentiment, entities or key phrases in text, think Amazon Comprehend.
 - If the question says extract medical information from physician notes, think Amazon Comprehend Medical, because it analyzes clinical text.
+- If the question says find the themes in unlabeled documents, think Comprehend topic modeling in older questions and an Amazon Bedrock model today, because topic modeling is closed to new customers.
 
 ### Remember
 
 - Real-time for small workloads, asynchronous jobs for large sets.
+- Sentiment values: positive, negative, neutral and mixed, each with a score.
 
 > **Trap:** Do not confuse general PII detection with DetectPHI. Amazon Comprehend Medical DetectPHI identifies protected health information in clinical text.

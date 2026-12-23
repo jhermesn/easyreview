@@ -28,6 +28,9 @@ facts:
   - id: policy-sync
     text: Changes to custom patch baselines used by Quick Setup are synchronized once an hour.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-predefined-and-custom-patch-baselines.html#patch-manager-baselines-custom
+  - id: policy-management-account
+    text: "Organization patch policies must be created and maintained in the management account, because the Quick Setup delegated administrator does not support patch policies."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/quick-setup-delegated-administrator.html
 cards:
   - id: systems-manager-025
     q: A team wants one Systems Manager patch configuration across an AWS organization and several
@@ -58,6 +61,11 @@ cards:
     trap: true
     facts:
       - policy-sync
+  - id: systems-manager-157
+    q: "A security account is the delegated administrator for Systems Manager Quick Setup. It cannot create a patch policy for the whole organization. Why?"
+    a: "Quick Setup does not support patch policies from a delegated administrator.\nCreate and maintain the organization patch policy in the management account."
+    trap: true
+    facts: [policy-management-account]
 ---
 A Quick Setup patch policy is a central patch configuration for chosen accounts and Regions. It combines baseline selection with scan and install schedules so the organization can manage them together.
 
@@ -71,12 +79,14 @@ A Quick Setup patch policy is a central patch configuration for chosen accounts 
 ### Exam cues
 
 - If the question says central patch setup across an organization, think a Quick Setup patch policy, because it supports accounts, OUs and Regions in one configuration.
+- If the question says who creates an organization patch policy, think the management account, because the Quick Setup delegated administrator cannot manage this configuration type.
 - If the question says scan frequently but install less often, think separate policy schedules, because scan and install timing can differ.
 - If the question says a patch-group tag does not select the policy baseline, think the policy baseline settings, because policy operations do not use patch groups.
 
 ### Remember
 
 - Select baselines per operating system.
+- Organization patch policies live in the management account.
 - Compliance remains per account-Region pair.
 - Custom baseline synchronization: once an hour.
 - On-demand `Patch now` targets one account-Region pair at a time.

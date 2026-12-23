@@ -54,6 +54,9 @@ facts:
   - id: mixed
     text: The Mixed data source lets a panel query multiple data sources.
     source: https://docs.aws.amazon.com/grafana/latest/userguide/AMG-data-sources.html#AMG-data-sources-special
+  - id: import-dashboard
+    text: "A Managed Grafana workspace can import a dashboard from a JSON file, pasted JSON text or a grafana.com dashboard URL or ID, and the import lets you select the data source."
+    source: https://docs.aws.amazon.com/grafana/latest/userguide/v12-dash-importing.html
 diagrams:
   - id: grafana-vpc-outbound
     title: Workspace outbound VPC connection
@@ -102,6 +105,10 @@ cards:
     q: "Which AWS data sources can a team visualize with Amazon Managed Grafana?"
     a: "Examples include CloudWatch, Amazon OpenSearch Service, AWS X-Ray, and Amazon Managed Service for Prometheus."
     facts: [aws-sources, visualization]
+  - id: managed-grafana-009
+    q: "A team has dashboards in a self-managed Grafana server and moves to Amazon Managed Grafana. How can it reuse them without rebuilding each panel?"
+    a: "**Export each dashboard as JSON and import it in the workspace**, then select the data source that exists there.\nAn import does not create the data source or its permissions."
+    facts: [import-dashboard, add-source]
 ---
 
 Amazon Managed Grafana provides managed Grafana workspaces for viewing operational metrics, logs, and traces from multiple sources. A workspace is a logically isolated Grafana server; a data source is a storage backend that Grafana queries.
@@ -120,6 +127,7 @@ Amazon Managed Grafana provides managed Grafana workspaces for viewing operation
 - If the question says provision cross-account AWS data access automatically, think organization service-managed permissions, because Managed Grafana uses CloudFormation StackSets, which deploy stacks across accounts, to create member roles.
 - If the question says access a private data source, think an outbound VPC connection, because the workspace can reach private sources through the VPC.
 - If the question says data stops working after connecting a VPC, think network routing, because outbound data source traffic now uses that VPC.
+- If the question says move or reuse an existing Grafana dashboard, think JSON import, because a workspace accepts dashboard definitions as JSON.
 
 ### Remember
 

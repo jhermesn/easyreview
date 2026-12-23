@@ -1,0 +1,20 @@
+[
+  {
+    "term": "staging area subnet",
+    "aliases": ["staging area", "staging subnet"],
+    "definition": "The subnet in the target account where replication servers receive and store copied disk data.",
+    "source": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html"
+  },
+  {
+    "term": "cutover",
+    "aliases": [],
+    "definition": "The planned switch from the source server to the instance launched in AWS.",
+    "source": "https://docs.aws.amazon.com/mgn/latest/ug/migration-workflow-gs.html"
+  },
+  {
+    "term": "lag",
+    "aliases": [],
+    "definition": "The time since a source server was last in continuous data protection, with every change copied.",
+    "source": "https://docs.aws.amazon.com/mgn/latest/ug/Replication-Related-FAQ.html"
+  }
+]

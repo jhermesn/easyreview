@@ -1,0 +1,392 @@
+{
+  "cert": "sap-c03",
+  "stages": [
+    {
+      "id": "foundations",
+      "title": {
+        "en": "Foundations at professional depth",
+        "pt-br": "Fundamentos em nível profissional"
+      },
+      "goal": {
+        "en": "The Well-Architected ideas, scaling patterns and tenancy models every design question builds on.",
+        "pt-br": "As ideias do Well-Architected, os padrões de escala e os modelos multi-tenant que sustentam toda questão de design."
+      },
+      "units": [
+        "global-infrastructure",
+        "shared-responsibility",
+        "well-architected",
+        "scalable-architectures",
+        "availability-targets",
+        "multi-tenancy",
+        "modernization-patterns",
+        "service-quotas",
+        "sdks"
+      ]
+    },
+    {
+      "id": "organization",
+      "title": {
+        "en": "Accounts, governance and identity",
+        "pt-br": "Contas, governança e identidade"
+      },
+      "goal": {
+        "en": "Landing zones, organization policies, federation and least privilege across many accounts.",
+        "pt-br": "Landing zones, políticas da organização, federação e privilégio mínimo em muitas contas."
+      },
+      "units": [
+        "organizations",
+        "control-tower",
+        "multi-account-strategy",
+        "resource-access-manager",
+        "service-catalog",
+        "iam",
+        "iam-identity-center",
+        "directory-service",
+        "cognito",
+        "verified-permissions",
+        "verified-access"
+      ]
+    },
+    {
+      "id": "networking",
+      "title": {
+        "en": "Networks at scale",
+        "pt-br": "Redes em escala"
+      },
+      "goal": {
+        "en": "Multi-VPC and hybrid connectivity, inspection, DNS and global routing.",
+        "pt-br": "Conectividade multi-VPC e híbrida, inspeção, DNS e roteamento global."
+      },
+      "units": [
+        "vpc",
+        "transit-gateway",
+        "cloud-wan",
+        "privatelink",
+        "vpc-lattice",
+        "direct-connect",
+        "site-to-site-vpn",
+        "client-vpn",
+        "route53",
+        "cloudfront",
+        "global-accelerator",
+        "elastic-load-balancing",
+        "network-firewall"
+      ]
+    },
+    {
+      "id": "compute",
+      "title": {
+        "en": "Compute, containers and serverless",
+        "pt-br": "Computação, containers e serverless"
+      },
+      "goal": {
+        "en": "Choosing and scaling instances, containers and functions, on AWS and at the edge.",
+        "pt-br": "Escolher e escalar instâncias, containers e funções, na AWS e na borda."
+      },
+      "units": [
+        "ec2",
+        "ec2-auto-scaling",
+        "application-auto-scaling",
+        "batch",
+        "elastic-beanstalk",
+        "app-runner",
+        "ecs",
+        "ecr",
+        "fargate",
+        "eks",
+        "eks-distro",
+        "eks-anywhere",
+        "lambda",
+        "api-gateway",
+        "step-functions",
+        "appsync",
+        "outposts",
+        "wavelength",
+        "vmware-cloud-on-aws",
+        "workspaces",
+        "connect"
+      ]
+    },
+    {
+      "id": "events",
+      "title": {
+        "en": "Events and integration",
+        "pt-br": "Eventos e integração"
+      },
+      "goal": {
+        "en": "Messaging, event buses and the patterns that make processing safe to repeat.",
+        "pt-br": "Mensageria, barramentos de eventos e os padrões que tornam seguro repetir o processamento."
+      },
+      "units": [
+        "sqs",
+        "sns",
+        "ses",
+        "iot-core",
+        "iot-greengrass",
+        "eventbridge",
+        "event-processing-patterns",
+        "amazon-mq",
+        "appflow"
+      ]
+    },
+    {
+      "id": "storage-databases",
+      "title": {
+        "en": "Storage and databases",
+        "pt-br": "Armazenamento e bancos de dados"
+      },
+      "goal": {
+        "en": "Matching data to a store by access pattern, consistency, scale and cost.",
+        "pt-br": "Combinar dados e armazenamento por padrão de acesso, consistência, escala e custo."
+      },
+      "units": [
+        "s3",
+        "s3-tables",
+        "ebs",
+        "efs",
+        "fsx-for-windows",
+        "fsx-for-lustre",
+        "fsx-for-netapp-ontap",
+        "fsx-for-openzfs",
+        "storage-gateway",
+        "database-design",
+        "rds",
+        "aurora",
+        "dynamodb",
+        "elasticache",
+        "memorydb",
+        "documentdb",
+        "neptune",
+        "keyspaces",
+        "timestream"
+      ]
+    },
+    {
+      "id": "data",
+      "title": {
+        "en": "Data lakes, streaming and analytics",
+        "pt-br": "Data lakes, streaming e análise"
+      },
+      "goal": {
+        "en": "Pipelines, lakehouses and governed sharing of data across accounts.",
+        "pt-br": "Pipelines, lakehouses e compartilhamento governado de dados entre contas."
+      },
+      "units": [
+        "data-engineering",
+        "data-pipelines",
+        "data-preparation",
+        "glue",
+        "lake-formation",
+        "lakehouse",
+        "athena",
+        "emr",
+        "redshift",
+        "kinesis-data-streams",
+        "firehose",
+        "managed-service-for-apache-flink",
+        "kinesis-video-streams",
+        "msk",
+        "opensearch",
+        "quicksight",
+        "data-exchange",
+        "clean-rooms"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": {
+        "en": "AI and machine learning in architectures",
+        "pt-br": "IA e machine learning nas arquiteturas"
+      },
+      "goal": {
+        "en": "Generative AI, agents and inference as parts of a larger system, with their controls.",
+        "pt-br": "IA generativa, agentes e inferência como partes de um sistema maior, com seus controles."
+      },
+      "units": [
+        "generative-ai",
+        "bedrock",
+        "bedrock-knowledge-bases",
+        "bedrock-guardrails",
+        "bedrock-agentcore",
+        "agentic-ai",
+        "strands-agents",
+        "vector-search",
+        "kendra",
+        "genai-architecture",
+        "genai-application-integration",
+        "genai-cost-and-performance",
+        "genai-observability",
+        "fm-evaluation",
+        "ai-security-governance",
+        "sagemaker-ai",
+        "sagemaker-training",
+        "sagemaker-inference",
+        "sagemaker-mlops",
+        "sagemaker-unified-studio",
+        "comprehend",
+        "rekognition",
+        "textract",
+        "transcribe",
+        "translate",
+        "polly",
+        "lex",
+        "personalize"
+      ]
+    },
+    {
+      "id": "security",
+      "title": {
+        "en": "Security and compliance",
+        "pt-br": "Segurança e conformidade"
+      },
+      "goal": {
+        "en": "Encryption, detection, evidence and protection against web attacks across an organization.",
+        "pt-br": "Criptografia, detecção, evidências e proteção contra ataques web em toda a organização."
+      },
+      "units": [
+        "kms",
+        "cloudhsm",
+        "acm",
+        "private-ca",
+        "secrets-manager",
+        "signer",
+        "security-hub",
+        "guardduty",
+        "inspector",
+        "macie",
+        "detective",
+        "security-lake",
+        "security-agent",
+        "incident-response",
+        "config",
+        "cloudtrail",
+        "audit-manager",
+        "artifact",
+        "waf",
+        "shield",
+        "firewall-manager"
+      ]
+    },
+    {
+      "id": "migration",
+      "title": {
+        "en": "Migration and modernization",
+        "pt-br": "Migração e modernização"
+      },
+      "goal": {
+        "en": "Assessing a portfolio, then moving and modernizing servers, databases and data.",
+        "pt-br": "Avaliar o portfólio e depois mover e modernizar servidores, bancos e dados."
+      },
+      "units": [
+        "cloud-adoption",
+        "transform",
+        "opsworks",
+        "data-pipeline",
+        "transform-mgn",
+        "app2container",
+        "dms",
+        "datasync",
+        "snow-family",
+        "transfer-family"
+      ]
+    },
+    {
+      "id": "resilience",
+      "title": {
+        "en": "Resilience and disaster recovery",
+        "pt-br": "Resiliência e recuperação de desastres"
+      },
+      "goal": {
+        "en": "Recovery strategies, protected backups and proof that recovery works.",
+        "pt-br": "Estratégias de recuperação, backups protegidos e a prova de que a recuperação funciona."
+      },
+      "units": [
+        "disaster-recovery",
+        "backup",
+        "elastic-disaster-recovery",
+        "application-recovery-controller",
+        "resilience-hub",
+        "fis"
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": {
+        "en": "Infrastructure as code and delivery",
+        "pt-br": "Infraestrutura como código e entrega"
+      },
+      "goal": {
+        "en": "Templates, policy checks and pipelines that deploy safely to many accounts and Regions.",
+        "pt-br": "Templates, verificação de políticas e pipelines que implantam com segurança em muitas contas e regiões."
+      },
+      "units": [
+        "cloudformation",
+        "cdk",
+        "sam",
+        "codepipeline",
+        "codebuild",
+        "codeguru",
+        "device-farm",
+        "codedeploy",
+        "codeartifact",
+        "codecommit",
+        "testing-in-pipelines",
+        "deployment-strategies",
+        "appconfig",
+        "configuration-management"
+      ]
+    },
+    {
+      "id": "operations",
+      "title": {
+        "en": "Observability and operations",
+        "pt-br": "Observabilidade e operações"
+      },
+      "goal": {
+        "en": "Telemetry across accounts, service level objectives, automated remediation and capacity.",
+        "pt-br": "Telemetria entre contas, objetivos de nível de serviço, remediação automática e capacidade."
+      },
+      "units": [
+        "observability-strategy",
+        "cloudwatch",
+        "xray",
+        "adot",
+        "managed-prometheus",
+        "managed-grafana",
+        "systems-manager",
+        "health",
+        "support"
+      ]
+    },
+    {
+      "id": "cost",
+      "title": {
+        "en": "Cost optimization",
+        "pt-br": "Otimização de custos"
+      },
+      "goal": {
+        "en": "Commitments, rightsizing, allocation and alerts for a whole organization.",
+        "pt-br": "Compromissos de uso, dimensionamento, alocação e alertas para toda a organização."
+      },
+      "units": [
+        "billing-and-cost-management",
+        "compute-optimizer",
+        "trusted-advisor"
+      ]
+    },
+    {
+      "id": "reference-architectures",
+      "title": {
+        "en": "Reference architectures",
+        "pt-br": "Arquiteturas de referência"
+      },
+      "goal": {
+        "en": "Complete designs that combine the services above, as scenario questions describe them.",
+        "pt-br": "Arquiteturas completas que combinam os serviços acima, como as questões de cenário descrevem."
+      },
+      "units": [
+        "reference-architectures"
+      ]
+    }
+  ]
+}

@@ -36,6 +36,15 @@ facts:
   - id: ta-endpoint
     text: "Transfer Acceleration requires an enabled bucket with a DNS-compliant name without periods. Use bucket-name.s3-accelerate.amazonaws.com, or bucket-name.s3-accelerate.dualstack.amazonaws.com for IPv6."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html#transfer-acceleration-requirements
+  - id: replica-retention
+    text: "S3 Replication copies the Object Lock retention of a source object to its replica, overriding the default retention of the destination bucket. When the source object has no retention, the destination default applies to the replica."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-what-is-isnot-replicated.html
+  - id: acl-reenable
+    text: "Changing a bucket from Bucket owner enforced back to another Object Ownership setting re-enables ACLs and restores the bucket and object ACLs that existed before."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html
+  - id: acl-reenable-owner
+    text: "After ACLs are re-enabled, objects written while Bucket owner enforced applied stay owned by the bucket owner. With the Object writer setting, older objects uploaded by other accounts return to those accounts."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html
 cards:
   - id: s3-247
     q: "What happens when a client sends an HTTP request to an Amazon S3 access point?"
@@ -82,6 +91,16 @@ cards:
     a: "S3 Transfer Acceleration requires a DNS-compliant bucket name with no periods."
     trap: true
     facts: [ta-endpoint]
+  - id: s3-388
+    q: "An S3 source object has one year of compliance retention. Its replication destination bucket has a default retention of 90 days. Which retention does the replica get?"
+    a: "One year, copied from the source object.\nThe destination default applies only when the source object has no retention."
+    trap: true
+    facts: [replica-retention]
+  - id: s3-389
+    q: "An S3 bucket used Bucket owner enforced for a month and then goes back to Object writer. Who owns the objects that other accounts uploaded during that month, and those uploaded before it?"
+    a: "Uploaded during that month: the bucket owner, even after the change.\nUploaded before it: the uploading accounts again, and their old ACLs are back in force."
+    trap: true
+    facts: [acl-reenable, acl-reenable-owner]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -96,6 +115,8 @@ This section covers fine print that audit and security reviews of S3 depend on: 
 3. For legacy ACL workflows, the PutObjectAcl operation sets ACL permissions on an existing object. An ACL holds grants for a bucket or object, and an AWS account grantee is identified by its canonical user ID.
 4. If a general purpose bucket policy denies the owning account, the bucket owner's root principal still has a recovery exception for GetBucketPolicy, PutBucketPolicy, and DeleteBucketPolicy.
 5. For replication of objects encrypted with AWS KMS multi-Region keys, multi-Region key resolution selects the matching destination replica key automatically, so no single destination key is named. When an unencrypted source object is replicated to a bucket that uses SSE-KMS with an S3 Bucket Key, S3 encrypts the replica with the destination configuration, and its ETag differs from the source.
+6. Replication carries Object Lock retention with the object. The destination bucket default fills in only when the source object has none.
+7. Disabling ACLs is reversible. Leaving Bucket owner enforced brings the old ACLs back, but objects written in the meantime stay with the bucket owner.
 
 ### Exam cues
 
@@ -109,6 +130,8 @@ This section covers fine print that audit and security reviews of S3 depend on: 
 - If the question says a bucket policy locked out the owner, think the root principal recovery exception, because it covers only the three bucket policy operations.
 - If the question says replicated objects use different multi-Region KMS keys, think multi-Region key resolution, because S3 picks the matching destination key.
 - If the question says an unencrypted source object lands in an SSE-KMS Bucket Key destination, think destination encryption and a different ETag, because S3 encrypts the replica with that configuration.
+- If the question says source and destination have different retention, think the source retention, because replication overrides the destination default.
+- If the question says access changed after ACLs were enabled again, think restored ACLs and returned object ownership, because the earlier grants were kept.
 
 ### Remember
 

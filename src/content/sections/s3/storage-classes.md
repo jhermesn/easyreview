@@ -9,6 +9,9 @@ revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
     cards: [s3-212]
+  - date: 2026-12-23
+    note: S3 Storage Class Analysis shows its first data after 24 to 48 hours, but a result usually needs 30 days or more of observation.
+    cards: []
 facts:
   - id: standard
     text: S3 Standard is the bucket default unless configured otherwise, for frequently accessed data (more than once a month) with millisecond access, no minimum storage duration and 99.99% designed availability.
@@ -47,7 +50,7 @@ facts:
     text: "S3 Express One Zone stores objects in directory buckets in one Availability Zone you choose, so compute in that zone can be co-located with its storage for the lowest latency."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-high-performance.html#s3-express-one-zone
   - id: storage-class-analysis
-    text: "S3 Storage Class Analysis watches access patterns to help decide when to move data to STANDARD_IA; results appear after 24 to 48 hours and update daily, with optional daily export to a bucket."
+    text: "S3 Storage Class Analysis watches access patterns to help decide when to move data to STANDARD_IA; first data appears in the console after 24 to 48 hours, a result usually needs 30 days or more of observation, and daily export to a bucket is optional."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/analytics-storage-class.html#analytics-storage-class-contents
   - id: upload-class
     text: "An S3 object upload can specify the storage class; if omitted, a general purpose bucket uses its default storage class, which is S3 Standard unless configured otherwise."

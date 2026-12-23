@@ -36,6 +36,9 @@ facts:
   - id: route-based-interface
     text: "A customer gateway device using dynamically routed Site-to-Site VPN must bind its IPsec tunnel to a logical interface used for BGP peering."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/CGRequirements.html
+  - id: one-vgw
+    text: "A VPC can have only one virtual private gateway attached at a time; to share one VPN connection between several VPCs, use a transit gateway."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html
 cards:
   - id: site-to-site-vpn-002
     q: A company needs its Site-to-Site VPN to survive an AWS tunnel outage. What should it configure?
@@ -85,6 +88,11 @@ cards:
     q: "A company wants dynamic BGP routing over AWS Site-to-Site VPN. What must its on-premises customer gateway device support?"
     a: "Route-based VPN. The device must bind the IPsec tunnel to a logical interface used for BGP peering."
     facts: [route-based-interface]
+  - id: site-to-site-vpn-040
+    q: "A VPC needs VPN connections from two companies. Can it have a separate virtual private gateway for each?"
+    a: "No. A VPC takes **one** virtual private gateway at a time.\nCreate both connections on the same gateway or use a transit gateway."
+    trap: true
+    facts: [one-vgw]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -97,7 +105,7 @@ AWS Site-to-Site VPN design choices affect tunnel redundancy, routing and bandwi
 1. Configure both tunnels so traffic can use the available tunnel if one becomes unavailable.
 2. For protection against a customer device failure, add a second VPN connection with a second customer gateway device. This also lets you maintain one device while using the other.
 3. Choose static routing or dynamic routing with Border Gateway Protocol (BGP), which exchanges routes. A dynamically routed customer device must bind its IPsec tunnel to a logical interface for BGP peering. Cloud WAN VPN connections require BGP.
-4. To increase aggregate bandwidth beyond one tunnel, use Equal Cost Multi Path (ECMP) routing across multiple VPN connections. Transit Gateway can use ECMP on VPN attachments to spread traffic across tunnels. VPN scaling and Transit Gateway ECMP
+4. To increase aggregate bandwidth beyond one tunnel, use Equal Cost Multi Path (ECMP) routing across multiple VPN connections. Transit Gateway can use ECMP on VPN attachments to spread traffic across tunnels.
 
 ### Exam cues
 
@@ -112,6 +120,7 @@ AWS Site-to-Site VPN design choices affect tunnel redundancy, routing and bandwi
 - A security association defines parameters for protected traffic in one direction. Each tunnel supports one inbound and one outbound association.
 - Outside tunnel addresses can be public IPv4, private IPv4 or IPv6. Public IPv4 is the default.
 - A single connection cannot carry IPv4 and IPv6 traffic simultaneously. A virtual private gateway VPN does not support IPv6 traffic.
+- One virtual private gateway per VPC.
 - Large Bandwidth Tunnels require Transit Gateway or Cloud WAN. Both tunnels must use the same bandwidth, and accelerated VPN is not supported.
 
 > **Trap:** Two tunnels on one customer gateway device do not protect against that device failing. Add a second VPN connection with a second device.

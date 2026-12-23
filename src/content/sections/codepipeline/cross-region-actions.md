@@ -36,6 +36,9 @@ facts:
   - id: console-default-buckets
     text: "A pipeline created in the CodePipeline console gets default artifact buckets in the Regions that have actions; with the CLI, CloudFormation or an SDK you supply an artifact bucket for each of those Regions."
     source: https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-create-cross-region.html
+  - id: service-role-buckets
+    text: "The policy of the pipeline service role must allow it to read and write objects in the artifact buckets that the pipeline uses, so each new Region adds a bucket to that policy."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/how-to-custom-role.html#how-to-custom-role-policy
 diagrams:
   - id: pipeline-regional-artifacts
     title: CodePipeline copies inputs to the action Region
@@ -106,6 +109,10 @@ cards:
     q: "A team defines a CodePipeline pipeline with a cross-Region action in AWS CloudFormation. What must it provide that the console would have created for it?"
     a: "An artifact bucket in each Region where the pipeline has actions."
     facts: [console-default-buckets]
+  - id: codepipeline-086
+    q: "A cross-Region action is added to an AWS CodePipeline pipeline with an artifact bucket in the new Region, and the action fails with an S3 access error. What was forgotten?"
+    a: "**The pipeline service role policy.** It must allow read and write on the new artifact bucket too, plus use of the KMS key that encrypts it."
+    facts: [service-role-buckets, regional-owner]
 ---
 A cross-Region action lets a pipeline deploy or run other supported AWS actions outside its home Region. CodePipeline moves the required input files to a regional artifact store, the S3 location holding action files.
 
@@ -128,5 +135,6 @@ A cross-Region action lets a pipeline deploy or run other supported AWS actions 
 - Artifact storage: pipeline Region plus each action Region, in the pipeline account.
 - Only the cross-Region action's input artifacts are copied for that action.
 - Source, third-party, and custom actions cannot be cross-Region.
+- Add each new artifact bucket to the pipeline service role policy.
 
 > **Trap:** A bucket in the pipeline Region alone is insufficient for a deployment action in another Region. Adding that action also does not relocate the pipeline.

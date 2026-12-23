@@ -27,6 +27,12 @@ facts:
   - id: dotnet-windows
     text: "Elastic Beanstalk supports ASP.NET and .NET Core web applications on Windows."
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_NET.html
+  - id: runs-in-aws
+    text: "Elastic Beanstalk runs applications on resources it provisions in your AWS account: EC2 instances in Standard mode or an EKS cluster in Cluster mode."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html
+  - id: codedeploy-on-prem
+    text: "The EC2/On-Premises compute platform of AWS CodeDeploy deploys applications to EC2 instances, on-premises servers, or both."
+    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html
 cards:
   - id: elastic-beanstalk-063
     q: "Developers want to upload application code and have AWS create the servers, load balancer and scaling for them. Which service fits?"
@@ -47,6 +53,11 @@ cards:
     a: No. Elastic Beanstalk provisions and runs resources such as EC2 instances and load balancers, while you keep control of them.
     trap: true
     facts: [upload-code]
+  - id: elastic-beanstalk-078
+    q: "A team wants one AWS service to push releases to servers that already run in its own data center. Does Elastic Beanstalk or CodeDeploy fit?"
+    a: "CodeDeploy. Its EC2/On-Premises platform deploys to on-premises servers.\nElastic Beanstalk creates its own EC2 instances or EKS cluster in your AWS account."
+    trap: true
+    facts: [runs-in-aws, codedeploy-on-prem]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -65,9 +76,11 @@ AWS Elastic Beanstalk takes your application and builds the environment that run
 - If the question says deploy an ASP.NET or .NET Core Windows web application, think Elastic Beanstalk, because it supports these applications on Windows.
 - If the question says deploy a Go application with Elastic Beanstalk, think the Go platform, because Beanstalk supports Go applications on it.
 - If the question says deploy an app without setting up the infrastructure yourself, think Elastic Beanstalk.
+- If the question says deploy to existing on-premises servers, think CodeDeploy, because Elastic Beanstalk runs applications on resources it creates in your AWS account.
 
 ### Remember
 
 - Handles provisioning, load balancing, health and scaling.
+- Elastic Beanstalk compute: EC2 in Standard mode, EKS in Cluster mode.
 
 > **Trap:** You still own and can see the resources Elastic Beanstalk creates; it is not serverless.

@@ -33,6 +33,12 @@ facts:
   - id: instance-status-checks
     text: EC2 status checks report problems affecting individual instances and their underlying systems.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+  - id: shared-dependency
+    text: "A health check that also tests a shared dependency, such as a database, can make many servers fail together when that dependency has a short fault, although the servers are fine."
+    source: https://aws.amazon.com/blogs/networking-and-content-delivery/choosing-the-right-health-check-with-elastic-load-balancing-and-ec2-auto-scaling/
+  - id: local-checks
+    text: "Amazon teams tend to limit fast load balancer health checks to local checks of the server, and leave dependency checks to central systems that react with thresholds and rate limits."
+    source: https://aws.amazon.com/builders-library/implementing-health-checks/
 cards:
   - id: elastic-load-balancing-111
     q: Which metrics should a team use to check an ALB target group's health instead of the status of an individual EC2 instance?
@@ -77,6 +83,7 @@ An ALB health check evaluates a target's response against configured success cod
 ### Exam cues
 
 - If the question says compare EC2 instance status with ALB target health, think instance checks and target group metrics, because they cover different scopes.
+- If the question says instances are replaced whenever a shared database slows down, think a shallow health check, because a check that queries the database fails on every instance at once.
 - If the question says every registered target failed health checks, think fail open, because ALB still tries the targets.
 - If an NLB UDP service fails while its health endpoint still succeeds, make that endpoint report the UDP service state.
 

@@ -21,6 +21,9 @@ facts:
   - id: streams
     text: "Neptune Streams records every change to the graph, in order, so other systems can consume the changes."
     source: https://docs.aws.amazon.com/neptune/latest/userguide/streams.html#streams
+  - id: three-az-storage
+    text: "A Neptune cluster volume keeps copies of the data across three Availability Zones in one Region."
+    source: https://docs.aws.amazon.com/neptune/latest/userguide/feature-overview-storage.html
 cards:
   - id: neptune-001
     q: A social network must store and query relationships between billions of users quickly. Which AWS database fits?
@@ -43,6 +46,11 @@ cards:
     q: "Which AWS database service can support a recommendation engine using relationships between data?"
     a: "Amazon Neptune is a graph database used for recommendation engines and other connected-data applications."
     facts: [purpose, use-cases]
+  - id: neptune-029
+    q: "Does an Amazon Neptune cluster with a single instance keep its data in only one Availability Zone?"
+    a: "No. The cluster volume keeps copies across three Availability Zones.\nReplicas in other zones add read capacity and a failover target for the instance."
+    trap: true
+    facts: [three-az-storage, replicas]
 ---
 Amazon Neptune stores data as a graph: things and the relationships between them. That makes queries like "friends of friends" or "accounts linked to this device" fast, where a relational database would need many joins.
 
@@ -51,6 +59,7 @@ Amazon Neptune stores data as a graph: things and the relationships between them
 1. Load data as vertices (things) and edges (relationships).
 2. Query relationships with Gremlin, openCypher or SPARQL.
 3. Neptune manages replicas, backups and recovery.
+4. The cluster volume keeps copies of the data in three Availability Zones.
 
 ### Exam cues
 
@@ -59,5 +68,6 @@ Amazon Neptune stores data as a graph: things and the relationships between them
 ### Remember
 
 - Graph database; billions of relationships; millisecond queries.
+- Data is stored across three Availability Zones, even with one instance.
 
 > **Trap:** "Highly connected data" points to a graph database, not to DynamoDB or RDS.

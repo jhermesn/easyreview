@@ -21,6 +21,12 @@ facts:
   - id: endpoint-targets
     text: "AWS Verified Access endpoint types include load balancer, network interface, network CIDR, and Amazon RDS targets."
     source: https://docs.aws.amazon.com/verified-access/latest/ug/verified-access-endpoints.html#endpoint-types
+  - id: identity-providers
+    text: User identity comes from IAM Identity Center or from a provider that supports OpenID Connect. The IAM Identity Center instance must be an organization instance, not an account instance, in the same Region.
+    source: https://docs.aws.amazon.com/verified-access/latest/ug/user-trust.html
+  - id: device-providers
+    text: The device trust providers that integrate with Verified Access are CrowdStrike, Jamf and JumpCloud.
+    source: https://docs.aws.amazon.com/verified-access/latest/ug/device-trust.html
 cards:
   - id: verified-access-001
     q: Remote employees need access to internal web applications hosted in AWS based on their identity and device security state, without a VPN. Which service fits?
@@ -42,12 +48,21 @@ cards:
     q: "An AWS Verified Access application sits behind a load balancer, while another application uses a specific network interface. Which endpoint types fit?"
     a: "A load balancer endpoint for the first application and a network interface endpoint for the second. Verified Access also supports network CIDR and RDS endpoint types."
     facts: [endpoint-targets]
+  - id: verified-access-015
+    q: Employees sign in with an identity provider that supports OpenID Connect. Must the company move them to AWS IAM Identity Center before it can use AWS Verified Access?
+    a: No. Verified Access accepts an OpenID Connect compatible provider or IAM Identity Center as its identity trust provider.
+    facts: [identity-providers]
+  - id: verified-access-016
+    q: A standalone AWS account has an account instance of IAM Identity Center and wants it as the trust provider of AWS Verified Access. Why does this fail?
+    a: "Verified Access needs an organization instance of IAM Identity Center, in the same Region.\nAn OpenID Connect provider is the alternative."
+    trap: true
+    facts: [identity-providers]
 ---
 AWS Verified Access applies zero-trust checks to each request for a corporate application. Mental model: a per-request gate that asks who the user is and whether the device is healthy.
 
 ### How it works
 
-1. Create trust providers for users and, optionally, devices.
+1. Create trust providers. Users come from IAM Identity Center or an OpenID Connect provider. Device state, which is optional, comes from CrowdStrike, Jamf or JumpCloud.
 2. Create a Verified Access instance and attach the providers.
 3. Create a group with a group policy and an endpoint per application. Choose a load balancer or network interface target for those application designs; network CIDR and RDS endpoint types are also available.
 4. Each request is evaluated against the Cedar policy using the trust data.
@@ -62,6 +77,7 @@ AWS Verified Access applies zero-trust checks to each request for a corporate ap
 - Endpoint target types include load balancer, network interface, network CIDR, and RDS.
 - Instance, endpoint, group, policy, trust provider.
 - One identity provider, many device providers.
+- IAM Identity Center must be an organization instance.
 - Group policy is inherited by endpoints.
 
 > **Trap:** Client VPN grants network-level access. Verified Access decides per request and per application.

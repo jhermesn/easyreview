@@ -1,0 +1,14 @@
+[
+  {
+    "term": "span",
+    "aliases": ["spans"],
+    "definition": "The record of one operation inside a trace, with its start time, end time and attributes.",
+    "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html"
+  },
+  {
+    "term": "dimension",
+    "aliases": ["dimensions"],
+    "definition": "A name and value pair that is part of a metric's identity, such as the model ID.",
+    "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html"
+  }
+]

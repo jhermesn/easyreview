@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-22",
+  "retrieved": "2026-12-23",
   "exams": {
     "clf-c02": {
       "source": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
@@ -100,7 +100,12 @@
       "format": "75 questions, either multiple choice or multiple response",
       "cost": "300 USD. Visit Exam pricing for additional cost information, including foreign exchange rates",
       "testing": "Pearson VUE testing center or online proctored exam",
-      "languages": "English, Japanese, Korean, Portuguese (Brazil), Simplified Chinese, and Spanish (Latin America)"
+      "languages": "English, Japanese, Korean, Portuguese (Brazil), Simplified Chinese, and Spanish (Latin America)",
+      "guide": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html",
+      "passingScore": "750",
+      "scaledScore": "100–1,000",
+      "scoredQuestions": "65",
+      "unscoredQuestions": "10"
     },
     "aip-c01": {
       "source": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",

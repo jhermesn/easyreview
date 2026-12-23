@@ -56,6 +56,9 @@ facts:
   - id: stickiness-imbalance
     text: Network Load Balancer sticky sessions can distribute connections unevenly across targets.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html#sticky-sessions
+  - id: cookie-duration
+    text: "The stickiness duration of an ALB target group can be set from 1 second to 7 days and is 1 day by default."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-attributes
 cards:
   - id: elastic-load-balancing-006
     q: How can an ALB target finish active requests before it is removed during scale-in?
@@ -141,7 +144,7 @@ Session state is the application data retained between a user's requests. A shar
 - Deregistration delay: 300 seconds by default, configurable from 0 to 3600 seconds.
 - Slow start: disabled by default with value 0; enabled range 30 to 900 seconds.
 - Stickiness: disabled by default, enabled per target group.
-- Duration-based cookie: `AWSALB`.
+- Duration-based cookie: `AWSALB`, from 1 second to 7 days, 1 day by default.
 - NLB stickiness follows the client source IP; clients behind one NAT reach one target.
 
 > **Trap:** Stickiness does not keep a failed target available. ALB selects another target when the duration-based cookie points to an unhealthy or deregistered target.

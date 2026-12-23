@@ -53,6 +53,15 @@ facts:
     text: Parameter overrides applied to current target OU members do not apply to future members, which
       receive StackSet defaults.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-override.html#stackinstances-override-console
+  - id: opt-in-regions
+    text: "For Regions that are disabled by default, a StackSet can create stack instances only where the Region is enabled for the target account and also for the StackSet administrator or management account."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-opt-in-regions.html
+  - id: instance-without-stack
+    text: "A stack instance is a reference and can exist without a stack. If the stack could not be created, the stack instance shows the reason."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  - id: stack-instance
+    text: Each stack instance points to the stack that a StackSet manages in one target account and Region.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stacksets-concepts-stackinstances
 diagrams:
   - id: cfn-stacksets-deployment
     title: Deploy a service-managed StackSet to OU members
@@ -199,6 +208,15 @@ cards:
     trap: true
     facts:
       - override-membership
+  - id: cloudformation-260
+    q: "A CloudFormation StackSet deploys to several Regions, but the stack instances in a newer AWS Region fail in every account. What should the team check?"
+    a: "Whether the Region is **enabled**. Some Regions are disabled by default.\nThe target accounts and the administrator or management account must all have it enabled."
+    facts: [opt-in-regions]
+  - id: cloudformation-261
+    q: "A CloudFormation StackSet lists a stack instance for an account, but that account has no such stack. How is this possible?"
+    a: "A stack instance is only a reference. It stays when the stack **failed to create**, and it shows the reason for the failure."
+    trap: true
+    facts: [instance-without-stack, stack-instance]
 ---
 StackSets deploy a CloudFormation template as separate stacks across accounts and Regions. A stack instance is the association between the StackSet and one target account and Region.
 
@@ -225,5 +243,7 @@ StackSets deploy a CloudFormation template as separate stacks across accounts an
 - A delegated administrator can initiate service-managed operations; the management account performs them.
 - Service-managed StackSets do not support nested stacks, macros, or transforms, including `AWS::Serverless`.
 - Overrides applied to existing OU members do not carry to future members; they receive StackSet defaults.
+- Opt-in Regions: enable them in the target accounts and in the administrator account.
+- A stack instance is a reference. It can exist without a stack, and then it shows why the creation failed.
 
 > **Trap:** Targeting the whole organization still excludes the management account. Automatic deployment does not remove that exclusion.

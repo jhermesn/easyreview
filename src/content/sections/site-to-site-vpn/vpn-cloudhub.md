@@ -12,6 +12,9 @@ facts:
   - id: no-overlap
     text: Sites connected through VPN CloudHub must not have overlapping IP ranges, and each advertises its own prefix over BGP.
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPN_CloudHub.html#vpn-cloudhub-overview
+  - id: dx-sites
+    text: "Sites that reach the virtual private gateway through Direct Connect can take part in VPN CloudHub together with VPN sites."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPN_CloudHub.html
 cards:
   - id: site-to-site-vpn-012
     q: A company has six branch offices, each with a Site-to-Site VPN to AWS, and needs the branches to talk to each other cheaply over the existing VPNs. Which feature fits?
@@ -26,6 +29,10 @@ cards:
     a: "No. CloudHub sites must not have overlapping IP ranges."
     trap: true
     facts: [no-overlap]
+  - id: site-to-site-vpn-042
+    q: "Headquarters uses Direct Connect to a virtual private gateway, and branches use Site-to-Site VPN to the same gateway. Can they all talk to each other through AWS VPN CloudHub?"
+    a: "Yes. Direct Connect sites on the same virtual private gateway can be part of CloudHub."
+    facts: [dx-sites, what]
 ---
 AWS VPN CloudHub turns the virtual private gateway into a hub, so branch offices that already have VPNs to AWS can reach each other through it.
 
@@ -45,5 +52,6 @@ AWS VPN CloudHub turns the virtual private gateway into a hub, so branch offices
 
 - One virtual private gateway, BGP, unique ASN per site.
 - No overlapping site IP ranges.
+- Direct Connect sites on the same gateway can join.
 
 > **Trap:** Static VPN routes don't work for CloudHub. Each site needs a dynamically routed (BGP) connection so prefixes can be re-advertised.

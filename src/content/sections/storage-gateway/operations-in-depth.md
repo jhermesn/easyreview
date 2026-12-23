@@ -38,6 +38,12 @@ facts:
   - id: tape-limits
     text: "Virtual tapes range from 100 GiB to 15 TiB, and one Tape Gateway holds at most 1,500 of them, up to 1 PiB altogether."
     source: https://docs.aws.amazon.com/storagegateway/latest/tgw/resource-gateway-limits.html
+  - id: volume-totals
+    text: "The volumes of one gateway can total 1,024 TiB when cached and 512 TiB when stored."
+    source: https://docs.aws.amazon.com/storagegateway/latest/vgw/resource-gateway-limits.html
+  - id: tape-archive-limit
+    text: "The Tape Gateway archive has no limit on the number or total size of tapes; the 1,500 tapes and 1 PiB quotas apply only to tapes assigned to a gateway."
+    source: https://docs.aws.amazon.com/storagegateway/latest/tgw/resource-gateway-limits.html
 cards:
   - id: storage-gateway-005
     q: A workflow must run only after an AWS S3 File Gateway working file set reaches S3. What should it
@@ -85,6 +91,15 @@ cards:
     q: "For Tape Gateway in AWS Storage Gateway, what is the size range per virtual tape and the maximum tape count and total tape capacity per gateway?"
     a: "One gateway holds at most 1,500 virtual tapes and 1 PiB in total, so a larger archive needs more gateways. Each tape is 100 GiB to 15 TiB."
     facts: [tape-limits]
+  - id: storage-gateway-039
+    q: "An on-premises application needs 700 TiB of iSCSI storage from AWS Volume Gateway. Can one gateway serve it, and in which mode?"
+    a: "Yes, with cached volumes, which go up to 1,024 TiB per gateway.\nStored volumes stop at 512 TiB per gateway."
+    facts: [volume-totals, cached-limit, stored-limit]
+  - id: storage-gateway-040
+    q: "An AWS Tape Gateway library holds close to 1,500 virtual tapes. Is a second gateway the only way to keep adding tapes?"
+    a: "No. Eject tapes to the archive, which has no limit on number or size.\nOnly tapes assigned to the gateway count toward 1,500 tapes and 1 PiB."
+    trap: true
+    facts: [tape-archive-limit, tape-limits]
 revised:
   - date: 2026-11-23
     note: The card now covers virtual tape limits.
@@ -113,5 +128,7 @@ S3 File Gateway upload notifications and cache refreshes help coordinate file wo
 
 - Cached volumes: 1 GiB to 32 TiB per volume, up to 32 volumes per gateway.
 - Stored volumes: 1 GiB to 16 TiB per volume, up to 32 volumes per gateway.
+- Total per gateway: 1,024 TiB cached, 512 TiB stored.
+- Tapes: 1,500 and 1 PiB per gateway, no limit in the archive.
 
 > **Trap:** A `NotifyWhenUploaded` response is not upload completion. Wait for the EventBridge notification. TTL refresh also does not scan every directory: it refreshes only an accessed directory after its TTL expires, and access waits for the refresh.

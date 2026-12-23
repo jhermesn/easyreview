@@ -26,6 +26,9 @@ facts:
   - id: raid0
     text: "RAID 0 spreads I/O across EBS volumes, adding their IOPS and throughput; AWS advises against using EBS for RAID 5 or 6: parity writes consume 20 to 30 percent of usable IOPS."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html#raid-config
+  - id: sc1-throughput
+    text: "sc1 has lower throughput than st1: a baseline of 12 MiB/s per TiB, bursts of 80 MiB/s per TiB and a cap of 250 MiB/s per volume, against a cap of 500 MiB/s for st1."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html#SC1ThroughputBurst
 cards:
   - id: ebs-061
     q: What EBS volume type can suit a small, infrequently accessed dataset when performance is not a priority?
@@ -53,6 +56,10 @@ cards:
     q: "A database needs more IOPS than one EBS volume can give. What block-level approach adds performance across volumes?"
     a: "A RAID 0 stripe across several EBS volumes, up to the instance EBS bandwidth limit. Avoid RAID 5 or 6, which waste IOPS on parity."
     facts: [raid0]
+  - id: ebs-141
+    q: "A log archive is scanned in full once a month and needs 400 MiB/s from one HDD-based EBS volume. Can it be sc1?"
+    a: "**No.** sc1 is capped at 250 MiB/s per volume.\nst1 reaches 500 MiB/s. sc1 fits when the lowest cost matters more than speed."
+    facts: [sc1-throughput]
 ---
 Amazon EBS design choices include matching HDD storage to access patterns, keeping transaction I/O queues short, and connecting container storage through the right EKS driver identity. RAID 0 can combine performance across volumes.
 
@@ -76,5 +83,6 @@ Amazon EBS design choices include matching HDD storage to access patterns, keepi
 
 - RAID 0 spreads I/O across volumes, adding their IOPS and throughput.
 - Avoid RAID 5 or 6 for EBS because parity writes consume 20 to 30 percent of usable IOPS.
+- Throughput cap per volume: 250 MiB/s for sc1, 500 MiB/s for st1.
 
 > **Trap:** RAID 5 or 6 may look like an option for combining EBS volumes, but parity writes consume 20 to 30 percent of usable IOPS.

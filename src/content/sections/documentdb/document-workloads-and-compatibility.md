@@ -15,6 +15,12 @@ facts:
   - { id: recommendation, text: "AWS recommends the cluster endpoint in replica set mode with a suitable read preference.", source: "https://docs.aws.amazon.com/documentdb/latest/devguide/how-it-works.html#how-it-works.endpoints" }
   - { id: backup, text: "Continuous backups retain data for 1 to 35 days for point-in-time recovery.", source: "https://docs.aws.amazon.com/documentdb/latest/devguide/backup_restore.html#backup_restore" }
   - { id: encryption, text: "Encryption at rest uses AWS KMS keys and covers backups, snapshots and replicas in the cluster.", source: "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html#overview" }
+  - id: mongodb-api
+    text: "Amazon DocumentDB runs MongoDB-compatible databases: applications can keep the code, drivers and tools they use with MongoDB."
+    source: https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html
+  - id: mysql-aurora
+    text: "A MySQL application fits a MySQL-compatible engine such as Amazon Aurora MySQL, which works with the code, tools and applications used with MySQL databases."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
 cards:
   - id: documentdb-002
     q: "An instance-based Amazon DocumentDB cluster needs more read capacity and a failover target. What should the team add?"
@@ -37,6 +43,11 @@ cards:
     q: What consistency should a client expect when reading from an Amazon DocumentDB replica?
     a: Eventual consistency with the primary.
     facts: [eventual]
+  - id: documentdb-012
+    q: "An application uses MySQL tables and SQL joins, and the team wants a managed AWS database without code changes. Does Amazon DocumentDB fit?"
+    a: "No. DocumentDB is compatible with **MongoDB**, not MySQL.\nUse a MySQL-compatible engine such as Aurora MySQL."
+    trap: true
+    facts: [mongodb-api, mysql-aurora]
 
 diagrams:
   - id: documentdb-instance-topology
@@ -58,7 +69,7 @@ diagrams:
       - "Replicas read from the shared volume."
 ---
 
-A document stores data in key-value pairs that can be nested. Instance-based clusters use replicas and endpoints to support reads and failover.
+Amazon DocumentDB is a managed database for applications that use MongoDB. A document stores data in key-value pairs that can be nested. Instance-based clusters use replicas and endpoints to support reads and failover.
 
 ### How it works
 
@@ -68,6 +79,7 @@ A document stores data in key-value pairs that can be nested. Instance-based clu
 
 ### Exam cues
 
+- If the question says MongoDB application, think DocumentDB, because it keeps MongoDB drivers and tools. For MySQL, think Aurora MySQL or RDS.
 - If the question says more read capacity and a failover target, think replicas, because replicas serve reads and can be promoted.
 - If the question says a connection must follow the primary after failover, think cluster endpoint, because it connects to the current primary.
 

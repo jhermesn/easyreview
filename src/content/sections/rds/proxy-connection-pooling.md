@@ -49,6 +49,12 @@ facts:
   - id: mysql-connect-errors
     text: "In Aurora MySQL, max_connect_errors controls when a client host is blocked after successive interrupted connection attempts; it has no effect when skip_name_resolve is 1."
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/hyperscale-aurora-mysql/manage-connections.html
+  - id: proxy-read-only-endpoint
+    text: "For an Aurora cluster, an additional read-only endpoint of RDS Proxy spreads read queries across the reader instances; the default endpoint of the proxy is read/write."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy-endpoints.html
+  - id: proxy-require-tls
+    text: "The Require Transport Layer Security setting of an RDS Proxy enforces TLS/SSL for all client connections."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-creating.html
 diagrams:
   - id: rds-proxy-client-backend
     title: Client connections and shared database connections
@@ -142,6 +148,14 @@ cards:
     q: "An application repeatedly opens short-lived connections and exhausts its Amazon RDS connection budget. What should the operator configure?"
     a: "Point the application at RDS Proxy so it can share and reuse database connections."
     facts: ["pooling", "client-endpoint"]
+  - id: rds-176
+    q: "An application uses RDS Proxy with an Aurora cluster, but all reads land on the writer. How can the reads go to the readers and still use the proxy?"
+    a: "Create a read-only endpoint on the proxy and send the read queries to it. It spreads them across the reader instances.\nThe default proxy endpoint is read/write."
+    facts: [proxy-read-only-endpoint]
+  - id: rds-177
+    q: "A security team must refuse every unencrypted client connection that goes through RDS Proxy, whatever the clients choose. Which setting does this?"
+    a: "Require Transport Layer Security on the proxy. It enforces TLS for all client connections.\nA TLS option in the client protects only that client."
+    facts: [proxy-require-tls]
 ---
 
 RDS Proxy reduces connection pressure by keeping a shared pool of database connections. A connection pool is a set of open connections that clients can reuse. The RDS Proxy guide describes reuse, authentication, and recovery through a standby after database failure.
@@ -160,10 +174,12 @@ RDS Proxy reduces connection pressure by keeping a shared pool of database conne
 - If the question says does Aurora MySQL max_connect_errors set the concurrent connection limit, think no. It concerns successive interrupted requests from a client host and has no effect when skip_name_resolve is 1, because in Aurora MySQL, max_connect_errors controls when a client host is blocked after successive interrupted connection attempts; it has no effect when skip_name_resolve is 1.
 - If the question says bursts of short Lambda invocations exhaust RDS connections, think RDS Proxy, because it reuses connections across client requests.
 - If the question says repeated read queries consume database CPU, think query caching when stale results are acceptable, because a cache hit avoids another database query.
+- If the question says pooled connections and reads on Aurora replicas, think a read-only endpoint on RDS Proxy, because the default proxy endpoint is read/write.
 
 ### Remember
 
 - Session pinning ties one backend connection to a client session until it ends.
 - The proxy can queue or throttle requests and reject connections when configured limits are exceeded.
+- Require TLS on the proxy to enforce encryption for every client.
 
 > **Trap:** A proxy shares connections but still has capacity limits. It can reject demand, and pinning can reduce reuse. Query caching also needs a consistency decision: avoid it for reads that must always reflect the latest write.

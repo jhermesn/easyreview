@@ -1,0 +1,32 @@
+[
+  {
+    "term": "stop sequence",
+    "aliases": [
+      "stop sequences"
+    ],
+    "definition": "A string that makes the model stop generating as soon as it writes it.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+  },
+  {
+    "term": "time to first token",
+    "aliases": [
+      "TimeToFirstToken"
+    ],
+    "definition": "The wait between sending a request and receiving the first piece of a streamed answer.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-otps.html"
+  },
+  {
+    "term": "cache checkpoint",
+    "aliases": [
+      "cache checkpoints"
+    ],
+    "definition": "A marker in a request that says the content before it may be cached.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+  },
+  {
+    "term": "showback",
+    "aliases": [],
+    "definition": "Reporting to a team what its usage cost, to make it aware, without billing it.",
+    "source": "https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/building-a-cost-allocation-strategy.html"
+  }
+]

@@ -58,6 +58,15 @@ facts:
     text: "Patch repository: A source location from which an operating-system package manager obtains
       updates."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-alternative-source-repository.html#patch-manager-alternative-source-repository
+  - id: baseline-names
+    text: "Patch Manager has a predefined default baseline for each operating system, with names such as AWS-AmazonLinux2023DefaultPatchBaseline and AWS-UbuntuDefaultPatchBaseline."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-predefined-and-custom-patch-baselines.html
+  - id: baseline-linux-delay
+    text: "Predefined Linux baselines do not share one delay. Those for Amazon Linux and Red Hat Enterprise Linux approve patches after 7 days, while those for Ubuntu Server and Debian Server approve security patches immediately."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-predefined-and-custom-patch-baselines.html
+  - id: baseline-windows-apps
+    text: "AWS-DefaultPatchBaseline, the Windows Server default, approves only operating system updates. AWS-WindowsPredefinedPatchBaseline-OS has the same settings, and AWS-WindowsPredefinedPatchBaseline-OS-Applications also approves patches for applications released by Microsoft."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-predefined-and-custom-patch-baselines.html
 cards:
   - id: systems-manager-020
     q: How does a Systems Manager node select its patch baseline when using patch groups?
@@ -104,6 +113,16 @@ cards:
     facts:
       - baseline-tags
       - baseline-tags-metadata
+  - id: systems-manager-158
+    q: "Windows Server nodes are compliant with the default Systems Manager patch baseline, but their Microsoft applications stay unpatched. Which predefined baseline covers both?"
+    a: "`AWS-WindowsPredefinedPatchBaseline-OS-Applications`.\nThe default, `AWS-DefaultPatchBaseline`, covers only operating system updates."
+    trap: true
+    facts: [baseline-windows-apps]
+  - id: systems-manager-159
+    q: "Ubuntu nodes patched with the predefined Systems Manager baseline get a new security patch on its release day, but Amazon Linux nodes do not. Is a baseline misconfigured?"
+    a: "No. The predefined Ubuntu baseline approves security patches immediately.\nThe Amazon Linux one waits 7 days. Use custom baselines for one common delay."
+    trap: true
+    facts: [baseline-linux-delay, baseline-readonly]
 ---
 A Patch Manager baseline is the rulebook that decides which patches are approved. In patch-group operations, a node tag selects the baseline for that node and operating system.
 
@@ -123,11 +142,13 @@ A Patch Manager baseline is the rulebook that decides which patches are approved
 ### Exam cues
 
 - If the question says Windows updates must be approved sooner than seven days, think a custom baseline, because the predefined Windows delay is seven days.
+- If the question says Microsoft applications are also in scope, think the baseline that ends in `OS-Applications`, because the Windows default covers only the operating system.
 - If the question says test and production nodes need different approved patch sets, think patch groups mapped to baselines, because the node tag selects its baseline.
 - If the question says Linux updates come from a corporate repository, think custom baseline patch sources, because alternative repositories select the sources for that operation.
 
 ### Remember
 
+- Predefined approval delay: 7 days for Windows Server and Amazon Linux, none for Ubuntu Server and Debian Server.
 - One patch group per node; one baseline per operating system per patch group.
 - Use `PatchGroup` when instance metadata tags are enabled.
 - December 2022: patch-group console support became limited to account-Region pairs already using it before December 22.

@@ -19,8 +19,8 @@ facts:
     text: RCPs require all-features mode and the RCP policy type enabled.
     source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html
   - id: organizations-rcp-scope
-    text: RCP-supported services include S3, KMS, STS, SQS, and Secrets Manager; coverage is
-      service-specific.
+    text: RCP-supported services include S3, KMS, STS, SQS, Secrets Manager, DynamoDB, Amazon ECR and
+      CloudWatch Logs; coverage is service-specific, so check the list for each service.
     source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html
   - id: organizations-rcp-location
     text: RCPs can attach at the root, OU, or account and follow the resource-owning account hierarchy.
@@ -142,7 +142,7 @@ A resource control policy (RCP) limits access to supported resources in member a
 
 ### How it works
 
-1. Enable all features and RCPs. Confirm that the resource's service supports RCPs; documented examples include S3, KMS, STS, SQS, and Secrets Manager.
+1. Enable all features and RCPs. Confirm that the resource's service supports RCPs; documented examples include S3, KMS, STS, SQS, Secrets Manager, DynamoDB and Amazon ECR.
 2. `RCPFullAWSAccess` permits requests through RCP evaluation but grants no resource access.
 3. Attach RCPs where restrictions belong. A `Deny` anywhere on the resource account's path wins over a resource policy Allow.
 4. Evaluate actual access with the relevant IAM and resource policies. A resource policy attaches to a resource. An S3 bucket is one example. It can grant access only within applicable organization limits.

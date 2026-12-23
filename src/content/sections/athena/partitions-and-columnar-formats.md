@@ -61,6 +61,9 @@ facts:
   - id: sql-on-s3
     text: "Amazon Athena runs standard SQL queries directly on data stored in Amazon S3."
     source: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+  - id: gzip-text
+    text: "Athena reads compressed files directly, such as gzip text and JSON files. It does not support tar.gz files."
+    source: https://docs.aws.amazon.com/athena/latest/ug/compression-formats.html
 diagrams:
   - id: athena-log-conversion
     title: Convert raw logs for selective scans
@@ -168,6 +171,11 @@ cards:
     q: "Which AWS service runs SQL directly on data stored in Amazon S3?"
     a: "Amazon Athena."
     facts: [sql-on-s3]
+  - id: athena-077
+    q: "CSV files in Amazon S3 are compressed with gzip. Must they be decompressed before Amazon Athena can query them?"
+    a: "No. Athena reads gzip text files directly, but not tar.gz archives.\nParquet or ORC still reads less data when a query needs only some columns."
+    trap: true
+    facts: [gzip-text, columnar]
 ---
 Partitioning and columnar storage reduce the data Athena needs to read. A partition groups objects by a key such as date. A columnar file groups values by column so a query can read the fields it needs.
 
@@ -192,6 +200,7 @@ Partitioning and columnar storage reduce the data Athena needs to read. A partit
 - If the question says queries scan years of logs for a date range, think date partition filters, because only matching partition locations need reading.
 - If the question says Parquet queries remain slow with many tiny files, think compaction, because columnar storage still has per-file overhead.
 - If the question says convert JSON logs to Parquet with Athena, think CTAS, because it creates a table from query output in the chosen format.
+- If the question says query gzip CSV files in S3 with no conversion step, think Athena on the files as they are, because it reads that compression.
 
 ### Remember
 
@@ -201,5 +210,6 @@ Partitioning and columnar storage reduce the data Athena needs to read. A partit
 - Most compressed text files cannot be split across readers. Avoid consolidating into too few files that prevent parallel reading.
 - External table definitions describe existing S3 data for read-time queries without changing those source objects.
 - Workgroups separate teams, track query metrics and control costs.
+- Athena reads gzip files, but not tar.gz archives.
 
 > **Trap:** Partitioning does not automatically restrict a query to the dates you intended. Include conditions on the partition columns and inspect EXPLAIN when the scan is unexpectedly broad.

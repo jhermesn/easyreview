@@ -7,7 +7,7 @@ facts:
     text: "The Lambda InvokeAsync API is deprecated; AWS directs asynchronous callers to Invoke."
     source: https://docs.aws.amazon.com/lambda/latest/api/API_InvokeAsync.html
   - id: alb-last-query
-    text: "When ALB multi-value headers are disabled, a repeated query parameter is forwarded with its last value."
+    text: "When ALB multi-value headers are disabled, only the last value of a repeated header or query parameter is forwarded."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html#multi-value-headers
   - id: handler-core-logic
     text: "AWS recommends separating the Lambda handler from core application logic for easier unit testing."
@@ -53,7 +53,7 @@ Lambda integrations have details that affect how requests reach a function, how 
 ### How it works
 
 1. Use the Lambda `Invoke` API for asynchronous callers instead of the deprecated `InvokeAsync` API.
-2. With ALB multi-value headers disabled, repeated query parameters are forwarded using their last value.
+2. With ALB multi-value headers disabled, repeated headers and query parameters are forwarded using their last value.
 3. Keep the Lambda handler as the entry point and separate core application logic so it is easier to unit test.
 4. Manage temporary files in `/tmp`: files can remain after an invocation failure and an execution environment reset.
 5. `AWSLambdaDynamoDBExecutionRole` grants read actions for DynamoDB Streams and write actions for CloudWatch Logs.

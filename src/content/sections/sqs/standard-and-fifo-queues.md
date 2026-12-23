@@ -130,7 +130,7 @@ cards:
     facts: [queue-tag-case]
   - id: sqs-001
     q: How do SQS standard and FIFO queues differ in delivery, ordering, and baseline throughput?
-    a: Standard provides at-least-once delivery, best-effort order, and nearly unlimited API calls. FIFO orders within each MessageGroupId and deduplicates sends for five minutes. Non-high-throughput FIFO partitions allow 300 transactions per second per action, or up to 3,000 messages per second with batching.
+    a: Standard provides at-least-once delivery, best-effort order, and nearly unlimited API calls. FIFO orders within each MessageGroupId and deduplicates sends for five minutes. Non-high-throughput FIFO partitions allow 300 transactions per second per action; batches raise that to 3,000 messages per second.
     facts:
       - standard-delivery
       - fifo-order
@@ -234,7 +234,7 @@ Protect stored messages with SSE-SQS or SSE-KMS and API traffic with HTTPS (TLS)
 - Encryption at rest and HTTPS transport protect different parts of the message path. VPC endpoints provide private queue access.
 - FIFO queue name: `.fifo` suffix. Every FIFO send needs `MessageGroupId`.
 - Send deduplication interval: 5 minutes.
-- Non-high-throughput FIFO: 300 transactions per second per action per partition, up to 3,000 messages per second with batching.
+- Non-high-throughput FIFO: 300 transactions per second per action per partition; batches raise that to 3,000 messages per second.
 - High-throughput quotas vary by Region. Transactions per second count API requests; batching increases messages per request.
 - FIFO queues have no per-message timers; only a queue-level delay of up to 15 minutes.
 

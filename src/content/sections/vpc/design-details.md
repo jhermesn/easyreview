@@ -15,6 +15,9 @@ facts:
   - id: ftp-transfer-ports
     text: "For an AWS Transfer Family FTP server in a VPC, configure TCP port 21 for control and ports 8192 through 8200 for data."
     source: https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html#create-server-in-vpc
+  - id: appliance-src-dst
+    text: "An EC2 instance that works as a middlebox appliance in a VPC, forwarding traffic of other hosts, must have source/destination checking disabled."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html
 cards:
   - id: vpc-125
     q: "A security team wants to inspect traffic entering or leaving an Amazon VPC while excluding traffic within the VPC. What can it use?"
@@ -32,6 +35,10 @@ cards:
     q: "Which TCP ports should a security group allow for an AWS Transfer Family FTP server control and data channels?"
     a: "Port 21 for control and ports 8192 through 8200 for data."
     facts: [ftp-transfer-ports]
+  - id: vpc-267
+    q: "A VPC route table sends traffic to the network interface of an EC2 firewall appliance, but the appliance forwards nothing. Which EC2 setting should the team check?"
+    a: "Source/destination checking. It must be **disabled** on an appliance that forwards traffic for other hosts."
+    facts: [appliance-src-dst, local-route-replacement]
 ---
 VPC traffic inspection can use Traffic Mirroring filters and routes to security appliances. An AWS Transfer Family FTP server in a VPC also needs separate control and data ports.
 
@@ -53,5 +60,6 @@ VPC traffic inspection can use Traffic Mirroring filters and routes to security 
 
 - Traffic Mirroring rejects local VPC CIDR destinations on egress and local VPC CIDR sources on ingress before accepting the remaining traffic.
 - AWS Transfer Family FTP uses TCP 21 for control and 8192 through 8200 for data.
+- Disable source/destination checking on any EC2 appliance that forwards traffic.
 
 > **Trap:** FTP control and data use different ports. Allowing TCP 21 alone does not cover the data channel ports.

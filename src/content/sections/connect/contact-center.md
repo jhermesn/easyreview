@@ -15,6 +15,15 @@ facts:
   - id: chime-eos
     text: "AWS ended support for the Amazon Chime meetings and chat service on February 20, 2026; its console and application resources are no longer available."
     source: https://docs.aws.amazon.com/chime/latest/ag/what-is-chime.html#what-is-chime
+  - id: telephony
+    text: "Amazon Connect Customer handles inbound and outbound contacts by voice, chat and messaging, and AWS manages the telephone network, so you claim phone numbers instead of running contracts with phone vendors."
+    source: https://docs.aws.amazon.com/connect/latest/adminguide/connect-feature-overview.html
+  - id: softphone
+    text: "Agents take calls over the internet from a computer with the Amazon Connect Customer softphone."
+    source: https://docs.aws.amazon.com/connect/latest/adminguide/connect-feature-overview.html
+  - id: pay-per-use
+    text: "Amazon Connect Customer scales with demand without hardware for you to manage, and you pay for what you use."
+    source: https://docs.aws.amazon.com/connect/latest/adminguide/connect-feature-overview.html
 cards:
   - id: connect-001
     q: A company wants a cloud-based contact center where customers call or chat and are routed to agents. Which AWS service fits?
@@ -34,6 +43,10 @@ cards:
     a: "AWS ended support for Amazon Chime on February 20, 2026, so it is no longer an option. Amazon Connect remains the AWS contact-center service."
     trap: true
     facts: [chime-eos]
+  - id: connect-005
+    q: "A company replaces an on-premises call center. Which phone hardware does Amazon Connect need at its offices?"
+    a: "None that you manage. AWS runs the telephony, and agents take calls in a **softphone** on a computer with internet access.\nYou pay for what you use."
+    facts: [telephony, softphone, pay-per-use]
 ---
 Amazon Connect runs a contact center in the cloud: phone and chat with customers, routing to the right agent, and real-time performance tracking. The contact center product is now called Amazon Connect Customer.
 
@@ -50,5 +63,6 @@ Amazon Connect runs a contact center in the cloud: phone and chat with customers
 ### Remember
 
 - Business application service; renamed Amazon Connect Customer.
+- Managed telephony, a softphone for agents and pay for use.
 
 > **Trap:** Amazon Connect is not AWS Direct Connect. One is a contact center, the other a private network link.

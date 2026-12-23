@@ -52,6 +52,9 @@ facts:
   - id: rtc-automation
     text: AWS describes consuming replication failure events and automating retries of failed objects.
     source: https://aws.amazon.com/blogs/storage/how-bridgewater-maintains-data-consistency-across-regions-with-amazon-s3-replication/
+  - id: rtc-eventbridge
+    text: "The list of events that S3 sends to EventBridge has no replication events."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventBridge.html
 diagrams:
   - id: s3-replication-failure-retry
     title: Replication failure handling
@@ -148,6 +151,11 @@ cards:
       - rtc-sla
       - rtc-late-event
       - rtc-batch
+  - id: s3-391
+    q: "An S3 bucket already sends its events to EventBridge. An EventBridge rule meant to catch failed replication never matches. What should be configured?"
+    a: "An S3 event notification for `s3:Replication:OperationFailedReplication` with a Lambda, SNS or SQS destination, plus replication metrics on the rule.\nS3 does not send replication events to EventBridge."
+    trap: true
+    facts: [rtc-eventbridge, rtc-failure-event]
 ---
 S3 Replication Time Control (RTC) makes live replication timing measurable against a 15-minute threshold. A service-level agreement (SLA) sets the conditions for service credits; it does not make asynchronous replication instantaneous.
 
@@ -176,5 +184,6 @@ S3 Replication Time Control (RTC) makes live replication timing measurable again
 - The SLA service-credit threshold is 99.9% per Region pair per account per month.
 - `PENDING`, `COMPLETED`, and `FAILED` describe source replication; a replica normally reports `REPLICA`.
 - RTC does not cover Batch Replication.
+- S3 replication events do not reach EventBridge directly.
 
 > **Trap:** An alarm reports a problem; it does not repair missing bucket or KMS permissions. A retry must address the failure cause.

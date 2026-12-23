@@ -10,8 +10,8 @@ facts:
     text: EC2 Auto Scaling deregisters a terminating group instance from an attached load balancer.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html
   - id: supported-balancers
-    text: An Auto Scaling group can use target groups for Application Load Balancers and Network Load Balancers.
-    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/attach-load-balancer-asg.html
+    text: An Auto Scaling group registers its instances in target groups of Application, Network and Gateway Load Balancers, or directly with a Classic Load Balancer.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html
   - id: existing-instance-ami
     text: Creating a group from an existing instance can copy its AMI ID into the launch configuration.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-from-instance.html
@@ -134,7 +134,7 @@ diagrams:
 cards:
   - id: ec2-auto-scaling-110
     q: Which load balancer types can use target groups attached to an EC2 Auto Scaling group?
-    a: Application Load Balancers and Network Load Balancers.
+    a: "Application, Network and Gateway Load Balancers.\nA Classic Load Balancer has no target group; instances register with it directly."
     facts: [supported-balancers]
   - id: ec2-auto-scaling-107
     q: What happens to a terminating EC2 Auto Scaling instance registered with an attached load balancer?
@@ -176,6 +176,9 @@ cards:
     a: "Change desired capacity manually within the group minimum and maximum limits. The group attempts to maintain that desired capacity."
     facts: [capacity]
 revised:
+  - date: 2026-12-23
+    note: An Auto Scaling group also works with Gateway Load Balancers through target groups, and with Classic Load Balancers directly.
+    cards: [ec2-auto-scaling-110]
   - date: 2026-12-18
     note: "Clarified that scaling policies respect minimum capacity, including the minimum required for an empty worker fleet."
     cards: []
@@ -188,7 +191,7 @@ An Auto Scaling group uses a launch template as its versioned recipe for new EC2
 2. Point the Auto Scaling group at the default, the latest, or a specific version of its launch template for scale-out.
 3. Reference a Systems Manager parameter for the AMI ID in the launch template when you want to update the AMI without creating a new template version.
 4. Select subnets in the Availability Zones to use. An Availability Zone is an isolated location within a Region, and each subnet belongs to one zone. Balanced best effort and balanced only aim for an even instance distribution across enabled Availability Zones.
-5. Attach a load balancer to distribute application traffic among group instances; Auto Scaling registers newly launched instances with the attached load balancer automatically.
+5. Attach a load balancer to distribute application traffic among group instances. Application, Network and Gateway Load Balancers use target groups; a Classic Load Balancer takes the instances directly. Auto Scaling registers newly launched instances with the attached load balancer automatically.
 6. Updating a launch template applies only to new instances. Existing instances keep their original configuration until replaced, such as by an instance refresh. Instances marked unhealthy bypass termination policy evaluation.
 
 The group maintains desired capacity within its configured limits. Scale-in cannot go below the minimum: a worker fleet that should become empty needs a minimum of zero and a policy that reduces desired capacity when work drains.

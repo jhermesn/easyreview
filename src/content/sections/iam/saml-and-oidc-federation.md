@@ -49,6 +49,9 @@ facts:
   - id: federated-prefix
     text: "An S3 identity-based policy can use ${aws:userid}, which resolves to role-id:RoleSessionName for the federated role principal, to scope access to that principal's home prefix."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_federated-home-directory-console.html
+  - id: saml-console-flow
+    text: For console access, the browser posts the SAML assertion to the AWS sign-in endpoint, which calls AssumeRoleWithSAML for the user; when the assertion maps several roles, the user picks one.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html
 cards:
   - id: iam-134
     q: "How can Microsoft Active Directory Federation Services provide federated AWS access?"
@@ -149,9 +152,10 @@ Federation lets externally authenticated identities access AWS through roles wit
 ### How it works
 
 1. Configure the provider and a role trust policy. For direct IAM SAML federation, upload the provider metadata into IAM and create the trusted role with its permissions.
-2. Exchange an OIDC provider token for temporary role credentials through `AssumeRoleWithWebIdentity`. The caller does not need AWS security credentials.
-3. Restrict OIDC trust to the provider and appropriate claims, the fields in the token. `aud` is its intended audience; `sub` is its subject. For GitHub Actions, restrict `aud` to `sts.amazonaws.com` and `sub` to approved repositories or branches.
-4. For application users, including guests, a Cognito identity pool can provide credentials controlled by IAM roles. If an identity store does not support SAML, a custom identity broker can authenticate users and request temporary credentials from AWS STS.
+2. For console access, the browser posts the SAML assertion to the AWS sign-in endpoint, which calls `AssumeRoleWithSAML` for the user.
+3. Exchange an OIDC provider token for temporary role credentials through `AssumeRoleWithWebIdentity`. The caller does not need AWS security credentials.
+4. Restrict OIDC trust to the provider and appropriate claims, the fields in the token. `aud` is its intended audience; `sub` is its subject. For GitHub Actions, restrict `aud` to `sts.amazonaws.com` and `sub` to approved repositories or branches.
+5. For application users, including guests, a Cognito identity pool can provide credentials controlled by IAM roles. If an identity store does not support SAML, a custom identity broker can authenticate users and request temporary credentials from AWS STS.
 
 ### Exam cues
 

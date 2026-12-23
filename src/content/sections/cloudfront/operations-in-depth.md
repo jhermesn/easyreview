@@ -1,5 +1,5 @@
 ---
-title: Response and request operations
+title: Response, request and certificate operations
 level: professional
 order: 90
 facts:
@@ -33,6 +33,12 @@ facts:
     text: Cache-Control or Pragma headers in a viewer GET request do not force CloudFront to retrieve the object
       from the origin.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html#expiration-individual-objects
+  - id: delete-distribution
+    text: "A CloudFront distribution must be disabled, and that change deployed to the edge locations, before it can be deleted; a distribution on a flat-rate pricing plan must first leave the plan."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowToDeleteDistribution.html
+  - id: one-certificate
+    text: "A CloudFront distribution can have only one TLS certificate attached at a time, and that certificate must cover every alternate domain name, by name or with a wildcard."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html#alternate-domain-names-requirements
 cards:
   - id: cloudfront-030
     q: A team needs standard security headers on cached and uncached CloudFront responses without maintaining
@@ -66,8 +72,16 @@ cards:
     trap: true
     facts:
       - ttl-viewer-header
+  - id: cloudfront-159
+    q: "Automation calls delete on an active Amazon CloudFront distribution and fails. What is the right order?"
+    a: "**Disable it, wait until the change is deployed, then delete it.**\nA flat-rate pricing plan must be cancelled first."
+    facts: [delete-distribution]
+  - id: cloudfront-157
+    q: "One Amazon CloudFront distribution must serve three alternate domain names over HTTPS. How many certificates can it use?"
+    a: "**One.** The certificate must cover all the names, by listing them or with a wildcard.\nUse separate distributions when the names cannot share a certificate."
+    facts: [one-certificate]
 ---
-CloudFront provides settings for response headers, origin failover and field-level encryption. These settings control how responses reach viewers and how selected request fields are protected.
+CloudFront provides settings for response headers, origin failover, field-level encryption and the viewer certificate. These settings control how responses reach viewers and how selected request fields are protected.
 
 ### How it works
 
@@ -82,10 +96,13 @@ CloudFront provides settings for response headers, origin failover and field-lev
 - If the question says allowed `OPTIONS` requests do not fail over, think cached HTTP methods, because `OPTIONS` must be included there.
 - If the question says protect selected POST fields for a specific application, think field-level encryption, because only the holder of the private key can decrypt them.
 - If the question says a viewer sends `Cache-Control: no-cache` on a GET, think CloudFront may still serve a cached object, because the header does not force an origin fetch.
+- If the question says several custom domains on one distribution, think one certificate that covers every name, because a distribution takes only one at a time.
 
 ### Remember
 
 - A response headers policy can add `Strict-Transport-Security`, `Content-Security-Policy` and `X-Frame-Options`.
 - Field-level encryption requires an RSA 2048-bit key pair and `application/x-www-form-urlencoded` content.
+- Disable a distribution and wait for the deployment before you delete it.
+- One certificate per distribution. It covers each alternate domain name by name or with a wildcard.
 
 > **Trap:** Allowing `OPTIONS` is not enough for origin failover. The method must also be included in cached HTTP methods.

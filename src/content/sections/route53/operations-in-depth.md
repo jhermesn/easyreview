@@ -28,7 +28,7 @@ facts:
     text: If both checked failover records are unhealthy, Route 53 returns the primary.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html#health-checks-how-route-53-chooses-records
   - id: aggregate
-    text: For a public endpoint health check, For a public endpoint, Route 53 considers it healthy when more than 18% of checkers report healthy.
+    text: For a public endpoint health check, Route 53 considers it healthy when more than 18% of checkers report healthy.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html#dns-failover-determining-health-of-endpoints
   - id: consecutive
     text: The failure threshold is the number of consecutive successes or failures required to change a checker status.
@@ -135,6 +135,21 @@ facts:
   - id: resolver-query-sources
     text: "Route 53 Resolver query logging records DNS queries and responses for selected VPCs, including on-premises queries through inbound endpoints and recursive queries through outbound endpoints."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html
+  - id: domain-ipv4
+    text: "When an endpoint health check names a domain, Route 53 uses only IPv4 to reach it, so the check fails if the name has no A record; to check over IPv6, specify the IPv6 address."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html#health-checks-creating-values-endpoint
+  - id: https-tls
+    text: "An HTTPS health check needs an endpoint that supports TLS 1.0, 1.1 or 1.2."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html#health-checks-creating-values-endpoint
+  - id: fallback-exceptions
+    text: "Public DNS fallback applies only to names that do not exist in the private zone. The zone apex always exists because of its SOA and NS records, and names that match a wildcard record exist too, so those queries never fall back."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-public-dns-fallback.html#hosted-zone-private-public-dns-fallback-how-it-works
+  - id: cname-second-query
+    text: "When a DNS answer is a CNAME, the resolver must send another query for the target name to get an IP address, so in a hybrid design the target name must resolve too."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html#resource-record-sets-choosing-alias-non-alias-comparison
+  - id: inbound-forward
+    text: On-premises DNS forwards the AWS domain to inbound endpoint IP addresses; VPC Resolver returns the answer through the reverse path.
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html#resolver
 cards:
   - id: route53-026
     q: Can a Route 53 private hosted zone alias to CloudFront and evaluate its target health?
@@ -305,6 +320,26 @@ cards:
     q: "A security team needs DNS evidence from VPC workloads and on-premises clients using Route 53 Resolver inbound endpoints. Which logging feature covers both?"
     a: "Route 53 Resolver query logging for the selected VPCs. It also covers recursive queries through outbound Resolver endpoints."
     facts: [resolver-query-sources]
+  - id: route53-115
+    q: "An Amazon Route 53 health check names a domain that has only an AAAA record. The site works over IPv6, but the check fails with a DNS resolution error. Why?"
+    a: "**A health check by domain name uses only IPv4.**\nAdd an A record, or create the check with the IPv6 address of the endpoint."
+    trap: true
+    facts: [domain-ipv4]
+  - id: route53-116
+    q: "A server accepts only TLS 1.3 and its Amazon Route 53 HTTPS health check fails. What does the check need from the server?"
+    a: "**Support for TLS 1.0, 1.1 or 1.2.** AWS documents only these versions for HTTPS health checks."
+    trap: true
+    facts: [https-tls]
+  - id: route53-118
+    q: "Public DNS fallback is on for the private hosted zone `example.com`. VPC clients still get no address for `example.com` itself, although the public zone has an A record. Why?"
+    a: "**The zone apex always exists in the private zone**, so the query gets NODATA and never falls back.\nCreate the apex A record in the private zone too."
+    trap: true
+    facts: [fallback-exceptions]
+  - id: route53-119
+    q: "On-premises DNS forwards `app.corp.example` to a Route 53 Resolver inbound endpoint. The answer is a CNAME to a name in another private zone, and clients get no IP address. What is missing?"
+    a: "**Resolution of the target name.** After a CNAME, the resolver sends a second query for the target.\nForward the domain of the target to the inbound endpoint as well."
+    trap: true
+    facts: [cname-second-query, inbound-forward]
 ---
 Route 53 health checks, routing settings and Resolver DNS Firewall rules determine how DNS answers and queries behave during failures. Their operational details matter when a health signal, record weight or firewall rule produces an unexpected result.
 
@@ -337,6 +372,9 @@ For public signed names resolved through VPC Resolver, enable DNSSEC validation 
 - If the question says a protected VPC must keep resolving when DNS Firewall does not respond, think `FirewallFailOpen`, because the default fail-closed mode returns `SERVFAIL`.
 - If the question says a domain rule misses subdomains, think a wildcard entry such as `*.example.com`, because the parent entry does not include all subdomains.
 - If the question says all nonzero weighted records are unhealthy, think zero-weight records, because Route 53 considers them when health checks are configured.
+- If the question says a health check by domain name fails on an IPv6-only endpoint, think a missing A record, because these checks use only IPv4.
+- If the question says public DNS fallback does not work for the zone apex, think an apex record in the private zone, because the apex always exists there.
+- If the question says a forwarded name returns a CNAME but no address, think forwarding for the target domain too, because the target needs its own query.
 
 ### Remember
 
@@ -349,6 +387,8 @@ For public signed names resolved through VPC Resolver, enable DNSSEC validation 
 - For multivalue routing, the response includes at most eight healthy records, or every healthy record if there are eight or fewer. If all are unhealthy, it returns up to eight unhealthy records.
 - An alarm-based health check follows the metric data stream, not a state set with SetAlarmState; update the check after changing the alarm.
 - The Route 53 SLA covers authoritative DNS, not the API or console.
+- HTTPS health checks need TLS 1.0, 1.1 or 1.2 on the endpoint.
+- Names that match a wildcard record in the private zone never fall back to public DNS.
 - DNSSEC signing: a customer managed asymmetric KMS key backs each key-signing key, Route 53 manages the zone-signing key, and a DS record in the parent zone completes the chain of trust.
 
 > **Trap:** A healthy HTTPS check does not prove that the TLS certificate is valid. An expired or invalid certificate can still pass.

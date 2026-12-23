@@ -36,6 +36,9 @@ facts:
   - id: renamed
     text: "Amazon Managed Service for Apache Flink was previously named Amazon Kinesis Data Analytics for Apache Flink."
     source: https://docs.aws.amazon.com/managed-flink/latest/apiv2/Welcome.html#Welcome
+  - id: sql-discontinued
+    text: "Amazon Kinesis Data Analytics for SQL applications is discontinued: no new applications since October 15, 2025, and AWS deletes existing ones from January 27, 2026. AWS recommends Managed Service for Apache Flink or its Studio."
+    source: https://docs.aws.amazon.com/kinesisanalytics/latest/dev/discontinuation.html
 diagrams:
   - id: flink-stream-flow
     title: Process and deliver a stream
@@ -81,6 +84,11 @@ cards:
     q: "An exam answer mentions Amazon Kinesis Data Analytics for real-time analytics on a stream. What is that service called today?"
     a: "Amazon Managed Service for Apache Flink."
     facts: [renamed]
+  - id: managed-service-for-apache-flink-020
+    q: "An older design uses Amazon Kinesis Data Analytics for SQL applications to query a stream. What replaces it?"
+    a: "Managed Service for Apache Flink, or its Studio for interactive SQL.\nThe SQL applications were discontinued: AWS stopped new ones in October 2025 and deletes existing ones from January 27, 2026."
+    trap: true
+    facts: [sql-discontinued, flink-studio]
 ---
 
 Amazon Managed Service for Apache Flink runs applications that analyze streaming data, a continuous flow of records. Think of it as managed compute for processing records as they arrive.
@@ -96,11 +104,13 @@ Amazon Managed Service for Apache Flink runs applications that analyze streaming
 - If the question says aggregate streaming records over time, think Managed Service for Apache Flink, because an application can process records and send the results to Firehose.
 - If the question says explore a stream interactively, think Flink Studio, because it supports interactive queries.
 - If the question says recover from an unexpected failure, think checkpoints, because the application uses the newest checkpoint when checkpointing is enabled.
+- If the question offers Kinesis Data Analytics for SQL, think Managed Service for Apache Flink, because the SQL applications were discontinued in January 2026.
 
 ### Remember
 
 - Default checkpointing is enabled: the interval is 60 seconds and the minimum pause is 5 seconds.
 - A checkpoint is a backup used for failure recovery. A snapshot backs up application state for restoration.
 - One Kinesis Processing Unit provides one vCPU, 4 GB of memory, and 50 GB of running application storage.
+- Kinesis Data Analytics for SQL applications ended in January 2026.
 
 > **Trap:** Firehose is not limited to delivery without transformation. It can transform data before delivery; use Flink when the application needs stream processing.

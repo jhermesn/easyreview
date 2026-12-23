@@ -85,6 +85,12 @@ facts:
     text: A headless native blue/green service replaces blue tasks with green tasks without ECS-managed
       traffic shifting.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-blue-green.html
+  - id: ecs-traffic-test-header
+    text: "An Application Load Balancer listener rule can match an HTTP header or a path and forward only those test requests to the green target group."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/alb-resources-for-blue-green.html
+  - id: ecs-traffic-hook-failed
+    text: "A Lambda lifecycle hook reports SUCCEEDED, FAILED or IN_PROGRESS as hookStatus; on FAILED, or without a valid status, ECS rolls the deployment back."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/lambda-lifecycle-hooks.html
 diagrams:
   - id: ecs-native-blue-green-routing
     title: ALB routes requests between revisions
@@ -182,6 +188,14 @@ cards:
     facts:
       - ecs-traffic-codedeploy-nlb
       - ecs-traffic-routing
+  - id: ecs-143
+    q: "Testers must reach the green revision of an Amazon ECS blue/green deployment through the same Application Load Balancer, while users stay on blue. How can their requests be told apart?"
+    a: "Use a listener rule that matches an HTTP header, or a path, and forwards those requests to the green target group.\nAll other requests follow the production rule to blue."
+    facts: [ecs-traffic-test-header, ecs-traffic-alb]
+  - id: ecs-144
+    q: "A smoke test in a Lambda lifecycle hook finds a fault in the green revision of an Amazon ECS deployment. How does the function stop the release?"
+    a: "It returns `hookStatus` FAILED, and ECS rolls the deployment back to the last successful revision.\nReturning no valid status also causes a rollback. IN_PROGRESS makes ECS wait."
+    facts: [ecs-traffic-hook-failed]
 ---
 
 Native ECS traffic shifting runs an old revision, blue, beside a replacement revision, green. It lets you test green before moving production requests and retain blue for rollback.
@@ -208,11 +222,13 @@ Native blue/green launched in July 2025; native linear and canary followed in Oc
 - If the question says validate ECS green with test requests first, think blue/green and a test listener, because production can stay on blue during testing.
 - If the question says equal traffic increments, think linear, because each step increases exposure by the configured amount.
 - If the question says a small trial followed by the rest, think canary, because it has an initial production trial.
+- If the question says automated tests must stop a bad ECS release, think a Lambda lifecycle hook that returns `FAILED`, because ECS then rolls back.
 
 ### Remember
 
 - The canary configuration defaults to 5% and a 10-minute canary wait.
 - CloudFormation defaults native blue/green, linear, and canary deployment bake time to 15 minutes when omitted. `CODE_DEPLOY` and `EXTERNAL` do not support this property.
 - Running both revisions consumes overlapping capacity; linear deployments can temporarily double usage.
+- Hook status: `SUCCEEDED` continues, `IN_PROGRESS` waits, `FAILED` rolls back.
 
 > **Trap:** The NLB all-at-once restriction belongs to CodeDeploy ECS deployments. Native ECS has its own traffic-shifting strategies.

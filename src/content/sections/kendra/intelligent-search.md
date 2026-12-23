@@ -21,6 +21,12 @@ facts:
   - id: availability
     text: Amazon Kendra entered maintenance mode on June 30, 2026, with no new features, and closed to new customers on July 30, 2026; AWS recommends Amazon Bedrock Managed Knowledge Base for new search applications.
     source: https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html#kendra-availability-change-overview
+  - id: schedule
+    text: "Each Kendra data source can synchronize with the index on its own schedule, or be updated on demand."
+    source: https://docs.aws.amazon.com/kendra/latest/dg/data-source.html
+  - id: identity-center
+    text: "Kendra can take users and groups from AWS IAM Identity Center to filter search results by the access of each user."
+    source: https://docs.aws.amazon.com/kendra/latest/dg/getting-started-aws-sso.html
 cards:
   - id: kendra-001
     q: Employees need to ask "Where is the IT support desk?" and get an answer drawn from internal documents in S3 and SharePoint. Which AWS service was built for this?
@@ -45,6 +51,7 @@ Amazon Kendra searches an organization's documents and answers questions in natu
 ### How it works
 
 1. Create an index and connect data sources, such as Amazon S3 or Microsoft SharePoint, so Kendra crawls and ingests the documents.
+   Set a synchronization schedule for each data source to keep the index current.
 2. Users ask a question through the search API from a website or app.
 3. Kendra returns the most relevant phrase, passage or document, filtered by what that user may access.
 
@@ -56,6 +63,7 @@ Amazon Kendra searches an organization's documents and answers questions in natu
 ### Remember
 
 - Semantic search over connected repositories; answers factoid and descriptive questions.
+- Users and groups for access filtering can come from IAM Identity Center.
 - Maintenance mode since June 30, 2026; closed to new customers since July 30, 2026.
 
 > **Trap:** Kendra finds answers in your documents. Amazon Textract extracts text from scanned documents, and Amazon Comprehend analyzes text you give it.

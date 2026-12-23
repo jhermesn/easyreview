@@ -24,6 +24,9 @@ facts:
   - id: notification-configuration
     text: Service Quotas Automatic Management notifications can be configured in AWS User Notifications.
     source: https://docs.aws.amazon.com/servicequotas/latest/userguide/updating-automatic-management.html
+  - id: increase-size
+    text: "Smaller quota increases are usually approved automatically. Larger ones go to Support and take time to review, so request them before you need them."
+    source: https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html
 cards:
   - id: service-quotas-001
     q: A company hits the maximum number of EC2 instances allowed in its account. Where does it see the limit and ask for more?
@@ -50,6 +53,10 @@ cards:
     q: "Which Service Quotas feature monitors quota usage and can notify you or automatically request increases as usage approaches a limit?"
     a: "Service Quotas Automatic Management, which watches quota usage and alerts or requests increases based on its mode."
     facts: [automatic-management]
+  - id: service-quotas-023
+    q: "A company plans a launch that needs a much higher AWS service quota. When should it ask for the increase?"
+    a: "Well before the launch.\nLarge increases are reviewed by Support and take time. Small ones are usually approved automatically."
+    facts: [increase-size]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -72,6 +79,7 @@ Every AWS account has quotas, also called limits, on how many resources and acti
 ### Remember
 
 - Quotas are per account, and many are per Region.
+- Request large increases early.
 - Increases are available on every support plan, including Basic.
 
 > **Trap:** Some quotas are fixed. Not every limit can be raised, so check the Adjustable column first.

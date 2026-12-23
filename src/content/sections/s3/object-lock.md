@@ -53,6 +53,12 @@ facts:
   - id: retain-date
     text: "An individual S3 Object Lock fixed retention setting can specify a retain-until date for an object version."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html#object-lock-retention-periods
+  - id: lock-batch
+    text: "An S3 Batch Operations job can set Object Lock retention, in governance or compliance mode, on many existing objects listed in a manifest. Versioning and Object Lock must already be configured on the bucket."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-retention-date.html
+  - id: lock-batch-versions
+    text: "A Batch Operations retention job acts on the latest version of each object unless the manifest names a version ID. For versions in compliance mode it can only extend retention."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-retention-date.html
 cards:
   - id: s3-019
     q: What distinguishes S3 Object Lock governance and compliance retention modes?
@@ -101,6 +107,11 @@ cards:
     q: "An S3 bucket needs a default retention period, but one object version needs a specific expiry date. What settings fit?"
     a: "Set a bucket default in days or years and specify a retain-until date on the individual version."
     facts: [lock-default, retain-date]
+  - id: s3-387
+    q: "An S3 bucket has just enabled Object Lock with a default retention. Millions of versions, some noncurrent, were stored before that. How can they all get compliance retention?"
+    a: "Run an S3 Batch Operations retention job over a manifest that includes version IDs.\nThe bucket default covers new versions only, and without version IDs the job touches only the latest version."
+    trap: true
+    facts: [lock-batch, lock-batch-versions, lock-default]
 ---
 S3 Object Lock prevents protected object versions from being overwritten or deleted. Its write-once-read-many model means data can be read repeatedly while the saved version remains protected.
 
@@ -110,7 +121,8 @@ S3 Object Lock prevents protected object versions from being overwritten or dele
 2. Choose a retention mode. Governance allows an explicit authorized bypass; compliance protects the version even from the root user.
 3. Apply a bucket default in days or years, or explicit retention to individual versions. Individual settings override the default for that version.
 4. Use a legal hold when the release date is unknown. Removing a hold does not remove an independent retention period.
-5. Keep the version ID for recovery. A new write or ordinary delete can change what an ordinary read sees while leaving the locked version protected.
+5. For data stored before the default was set, run an S3 Batch Operations retention job over a manifest. Add version IDs to reach noncurrent versions.
+6. Keep the version ID for recovery. A new write or ordinary delete can change what an ordinary read sees while leaving the locked version protected.
 
 | Control | Release condition |
 |---|---|
@@ -124,6 +136,7 @@ S3 Object Lock prevents protected object versions from being overwritten or dele
 
 - If the question says even the S3 account root user must not delete a backup version during retention, think compliance mode, because it has no governance-style bypass.
 - If the question says S3 audit data must remain locked until an investigator releases it, think legal hold, because it has no expiry.
+- If the question says many existing objects need retention, think an S3 Batch Operations retention job, because a bucket default covers only new versions.
 - If the question says a successful S3 delete appears to defeat Object Lock, think delete marker, because hiding a key does not delete its protected version.
 
 ### Remember

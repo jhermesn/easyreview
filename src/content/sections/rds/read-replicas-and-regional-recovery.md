@@ -53,6 +53,24 @@ facts:
   - id: instance-class-capacity
     text: "The RDS DB instance class determines the compute and memory capacity of the instance."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html
+  - id: replica-endpoint
+    text: "Each RDS DB instance read replica has its own endpoint. With several replicas, the application decides how to spread the reads among them."
+    source: https://aws.amazon.com/rds/faqs/
+  - id: cluster-reader-endpoint
+    text: "An RDS Multi-AZ DB cluster has a reader endpoint that sends read-only connections to its reader instances."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts-connection-management.html
+  - id: replica-transit-encryption
+    text: "RDS encrypts the data that moves between a source DB instance and its read replicas, also across Regions."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+  - id: replica-secure-channel
+    text: "For a cross-Region read replica, RDS sets up the secure channel to the source and adds the security configuration that it needs."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+  - id: replica-chain
+    text: "RDS for MySQL, RDS for MariaDB and RDS for PostgreSQL 14.1 or later can create a read replica from another read replica; RDS for Oracle, SQL Server and Db2 cannot."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+  - id: replica-chain-load
+    text: "In a chain of RDS for PostgreSQL read replicas, each replica sends the changes to the next one, which takes that work off the source. A chain has at most three levels."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PostgreSQL.Replication.ReadReplicas.Cascading.html
 diagrams:
   - id: rds-regional-replica-promotion
     title: Cross-Region replica before and after promotion
@@ -159,6 +177,20 @@ cards:
     q: "How can a team give an Amazon RDS DB instance more compute and memory?"
     a: "Choose an instance class with greater compute and memory capacity."
     facts: [instance-class-capacity]
+  - id: rds-178
+    q: "A team adds three read replicas to an Amazon RDS for PostgreSQL DB instance, but the load on the source does not drop. What is the likely cause?"
+    a: "The application still connects to the source. Each read replica has its own endpoint, and the application must send reads there and spread them.\nA shared reader endpoint is a feature of RDS Multi-AZ DB clusters, not of DB instance replicas."
+    trap: true
+    facts: [replica-endpoint, cluster-reader-endpoint]
+  - id: rds-179
+    q: "Must a team build a VPN or VPC peering to encrypt replication to a cross-Region Amazon RDS read replica?"
+    a: "No. RDS sets up the secure channel and encrypts the data in transit between the source and the replica."
+    trap: true
+    facts: [replica-transit-encryption, replica-secure-channel]
+  - id: rds-180
+    q: "An RDS for PostgreSQL source is busy sending changes to many read replicas. How can the team add replicas with less load on it?"
+    a: "Create new replicas from an existing replica, in a chain of up to three levels.\nEach level is another asynchronous copy, so the last replica can be further behind the source."
+    facts: [replica-chain, replica-chain-load, async-reads]
 ---
 
 A read replica is a database copy used to move read queries away from an RDS source. Supported replicas can also provide a recovery copy in another Region. The RDS read-replica guide explains that replication is asynchronous: the source can commit a write before the replica receives it.
@@ -179,6 +211,8 @@ A read replica is a database copy used to move read queries away from an RDS sou
 - If the question says recover in another Region with a running database copy, think cross-Region read replica promotion, because the replica can become standalone. Account for recent writes that have not replicated.
 - If the question says the reporting replica also needs AZ failover, think Multi-AZ for that replica, because it can have its own standby.
 - If RDS for MySQL replication stops on a packet size error, compare `max_allowed_packet` on source and replica.
+- If the question says replicas exist but the source is still busy, think application connection settings, because each replica has its own endpoint.
+- If the question says replication itself loads the source, think a replica of a replica, because the replica sends the changes on.
 
 ### Remember
 
@@ -186,5 +220,6 @@ A read replica is a database copy used to move read queries away from an RDS sou
 - Promotion can take several minutes or longer and stops replication from the source.
 - Same-Region replication transfer is free. Cross-Region initial snapshot transfer and ongoing change transfer are billed.
 - Replica instances have their own standard DB instance charges.
+- Replication traffic to RDS read replicas is encrypted, also across Regions.
 
 > **Trap:** A cross-Region read replica is not a guarantee that every committed write survives a source outage. Asynchronous replication can leave the recovery copy behind.

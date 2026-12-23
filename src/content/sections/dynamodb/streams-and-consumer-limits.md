@@ -58,6 +58,16 @@
       "id": "kcl-adapter",
       "text": "The DynamoDB Streams Kinesis Adapter lets Kinesis Client Library applications process DynamoDB Streams records.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.KCLAdapter.html"
+    },
+    {
+      "id": "cdc-choice",
+      "text": "DynamoDB Streams and Kinesis Data Streams for DynamoDB are two separate change capture options, and one table can have both enabled.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streamsmain.html"
+    },
+    {
+      "id": "cdc-consumers",
+      "text": "DynamoDB Streams records are processed with Lambda or the DynamoDB Streams Kinesis Adapter; records captured in a Kinesis data stream can also go to Data Firehose, Managed Service for Apache Flink or AWS Glue streaming ETL.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streamsmain.html"
     }
   ],
   "cards": [
@@ -86,6 +96,16 @@
       "facts": [
         "order",
         "retry"
+      ],
+      "trap": true
+    },
+    {
+      "id": "dynamodb-143",
+      "q": "A team wants Amazon Data Firehose to deliver every DynamoDB item change to a destination without custom code. Which change capture option does it enable on the table?",
+      "a": "**Kinesis Data Streams for DynamoDB**. The table writes changes to a Kinesis data stream, which Firehose can read.\nDynamoDB Streams is read by Lambda or the Kinesis Adapter, not by Firehose.",
+      "facts": [
+        "cdc-choice",
+        "cdc-consumers"
       ],
       "trap": true
     }
@@ -156,6 +176,7 @@ DynamoDB Streams is a log of item changes for reacting to inserts, updates, and 
 2. DynamoDB records each change once and preserves order for the same item. Readers process parent shards before child shards after a split.
 3. A Lambda event source mapping, the connection that polls the stream and invokes a function, delivers records. Make the handler idempotent, meaning repeated processing has no additional business effect.
 4. For longer replay or independent readers, consider Kinesis Data Streams for DynamoDB. Enhanced fan-out provides dedicated consumer read throughput.
+5. To feed Data Firehose, Managed Service for Apache Flink or AWS Glue streaming, enable Kinesis Data Streams for DynamoDB on the table. It is its own capture path, not a reader of DynamoDB Streams.
 
 | StreamViewType | Recorded values |
 | --- | --- |
@@ -173,6 +194,7 @@ DynamoDB Streams is a log of item changes for reacting to inserts, updates, and 
 - If the question says react to each table modification, think Streams and Lambda, because the log captures item changes.
 - If the question says compare old and new values, think NEW_AND_OLD_IMAGES, because keys alone lack those values.
 - If the question says longer replay or independent stream readers, think Kinesis Data Streams for DynamoDB, because its retention and fan-out differ.
+- If the question says deliver table changes through Firehose, think Kinesis Data Streams for DynamoDB, because DynamoDB Streams is processed with Lambda or the Kinesis Adapter.
 
 ### Remember
 

@@ -92,12 +92,18 @@ facts:
   - id: open-method
     text: "An API Gateway REST API method can use authorization type NONE for open access without a method authorizer."
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-settings-method-request.html#setup-method-add-http-method
+  - id: rest-jwt
+    text: REST APIs support JWT authorizers; one authorizer can trust several OIDC issuers, needs no Lambda function, and each method can require its own scopes.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html
+  - id: rest-jwt-launch
+    text: "JWT authorizers for REST APIs launched in November 2026. Before that, a REST API needed a Lambda authorizer to validate tokens from an identity provider other than Amazon Cognito."
+    source: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-api-gateway-rest-jwt-authorizers/
 cards:
   - id: api-gateway-003
     q: Which API Gateway features authenticate or authorize callers, and what do API keys do?
-    a: REST APIs support IAM signed requests, Lambda authorizers and Cognito user pool authorizers. HTTP
-      APIs also support JWT authorizers. API keys identify usage-plan clients; they do not
-      authenticate or authorize callers.
+    a: REST APIs support IAM signed requests, Lambda authorizers, Cognito user pool authorizers and,
+      since November 2026, JWT authorizers. HTTP APIs support IAM, Lambda and JWT authorizers. API keys
+      identify usage-plan clients; they do not authenticate or authorize callers.
     trap: true
     facts:
       - iam
@@ -105,6 +111,8 @@ cards:
       - lambda
       - cognito
       - http
+      - rest-jwt
+      - rest-jwt-launch
       - keys
       - keys-not-auth
   - id: api-gateway-012
@@ -174,6 +182,9 @@ cards:
     a: "NONE. The method does not require an IAM, Lambda, or Cognito authorizer."
     facts: [open-method]
 revised:
+  - date: 2026-12-23
+    note: REST APIs support JWT authorizers since November 2026; before, only HTTP APIs did.
+    cards: [api-gateway-003]
   - date: 2026-12-18
     note: "Added the REST API method setting for open access without an authorizer."
     cards: []
@@ -184,7 +195,7 @@ API Gateway access controls decide who may invoke an API. Authentication checks 
 
 1. Choose an access mechanism for the API type and its callers. For a REST API method intended for open access, set authorization type `NONE` to omit a method authorizer.
 2. For a REST API using IAM, set `AWS_IAM` on the method. Give the caller `execute-api:Invoke` and require a signed request. Temporary STS credentials can sign it when the session token is included.
-3. Use a Lambda authorizer for custom access decisions or a Cognito user pool authorizer for REST API users. A REST Lambda authorizer returns a policy and can retrieve credentials from a database. On HTTP APIs, a Lambda authorizer evaluates the request's identity source and returns an authorization decision before API Gateway invokes the integration; HTTP APIs also support JWT authorizers, which validate a JSON Web Token, a signed token containing identity claims.
+3. Use a Lambda authorizer for custom access decisions or a Cognito user pool authorizer for REST API users. A REST Lambda authorizer returns a policy and can retrieve credentials from a database. On HTTP APIs, a Lambda authorizer evaluates the request's identity source and returns an authorization decision before API Gateway invokes the integration; both API types support JWT authorizers, which validate a JSON Web Token, a signed token containing identity claims.
 4. Separately associate client API keys and deployed stages with a usage plan when you need per-client request targets and quotas. For REST API IP filtering in a resource policy, use `aws:SourceIp` for public endpoints and `aws:VpcSourceIp` for private APIs called through a VPC endpoint.
 
 | Control | API type | Purpose |
@@ -193,7 +204,7 @@ API Gateway access controls decide who may invoke an API. Authentication checks 
 | IAM | REST and HTTP | Authorize calls with AWS identities |
 | Lambda authorizer | REST and HTTP | Run custom access logic |
 | Cognito user pool authorizer | REST | Control access for user pool users |
-| JWT authorizer | HTTP | Validate tokens and configured route scopes |
+| JWT authorizer | REST and HTTP | Validate JSON Web Tokens and required scopes without a function |
 | API key and usage plan | REST | Identify clients and apply request targets |
 
 ### Exam cues
@@ -210,6 +221,7 @@ API Gateway access controls decide who may invoke an API. Authentication checks 
 - REST API method authorization type `NONE` allows open access without a method authorizer.
 - REST IAM calls support SigV4 and SigV4a signatures. SigV4a support was added in August 2025.
 - A JWT route with scopes requires at least one matching token scope.
+- JWT authorizers work on HTTP APIs and, since November 2026, on REST APIs.
 - A key belongs to at most one usage plan for a given stage.
 - Usage plan quotas are best effort and can be exceeded.
 

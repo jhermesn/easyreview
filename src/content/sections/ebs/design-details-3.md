@@ -46,6 +46,9 @@ facts:
   - id: no-decrypt
     text: EBS cannot remove encryption when copying an encrypted snapshot or restoring a volume from it.
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html#new-encrypted-volumes
+  - id: control-tower
+    text: "AWS Control Tower has a strongly recommended detective control that reports unencrypted EBS volumes attached to EC2 instances; it is off by default, uses the `ENCRYPTED_VOLUMES` AWS Config check and does not encrypt anything."
+    source: https://docs.aws.amazon.com/controltower/latest/controlreference/strongly-recommended-detective-controls.html#ebs-enable-encryption
 cards:
   - id: ebs-002
     q: How can an EC2 workload recover an encrypted EBS volume in another AWS Region?
@@ -86,6 +89,11 @@ cards:
     q: "A team needs the data from an encrypted Amazon EBS volume on an unencrypted volume, and account settings allow unencrypted volumes. What approach is supported?"
     a: "Migrate the data to a separate unencrypted volume. The existing volume keeps its encryption status, and an encrypted snapshot cannot be restored without encryption."
     facts: [data-migration, no-decrypt]
+  - id: ebs-140
+    q: "An AWS Control Tower control reports unencrypted EBS volumes, yet a detached unencrypted volume never appears. Why, and does the control fix what it finds?"
+    a: "**It checks only volumes attached to EC2 instances, and it only detects.**\nReplace a reported volume with an encrypted one made from its snapshot.\nTurn on encryption by default for new volumes."
+    trap: true
+    facts: [control-tower, direct-encrypt]
 revised:
   - date: 2026-11-21
     note: A snapshot encrypted with the default AWS managed key can now be shared after associating a customer managed key with it; before, it had to be copied first.
@@ -117,5 +125,6 @@ EBS snapshots can create replacement volumes for recovery or encryption changes.
 - Copy a snapshot only in `completed` state; the copy gets its own resource ID.
 - Use a KMS key in the destination Region for cross-Region snapshot copies.
 - AES-256 encrypts volume data and disk I/O; the KMS key encrypts the stored data key.
+- The Control Tower and AWS Config encryption checks look at attached volumes only.
 
 > **Trap:** Snapshot permission alone does not let you share an encrypted snapshot that uses the default AWS managed key. Also, copying or restoring an encrypted snapshot does not remove its encryption.

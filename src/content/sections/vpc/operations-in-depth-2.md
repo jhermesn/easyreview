@@ -24,6 +24,24 @@ facts:
   - id: sg-untracked-rule-change
     text: "An EC2 flow without connection tracking stops immediately when a security group rule change removes its permission; tracked traffic can continue until its connection expires."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#untracked-connections
+  - id: mirror-nlb-target
+    text: "A Network Load Balancer can be a Traffic Mirroring target and spread mirrored traffic over a fleet of appliances. It needs UDP listeners on port 4789, and mirroring fails without an error if they are removed."
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-targets.html
+  - id: mirror-cross-zone
+    text: "AWS recommends cross-zone load balancing for a Network Load Balancer that receives mirrored traffic. Without it, a Network or Gateway Load Balancer cannot send that traffic to appliances in another Availability Zone when all targets of a zone are unhealthy."
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-targets.html
+  - id: mirror-connectivity
+    text: "A mirror source and its target can be in different VPCs, also in different accounts, connected by intra-Region VPC peering, a transit gateway or a Gateway Load Balancer endpoint."
+    source: https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-connection.html
+  - id: flow-parquet
+    text: "Flow logs sent to S3 can be written as Parquet instead of plain text. AWS states that queries on Parquet run 10 to 100 times faster and that Gzip-compressed Parquet takes 20 percent less space than Gzip-compressed text."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-s3-path.html
+  - id: flow-parquet-small
+    text: "When a flow log produces less than 100 KB of Gzip-compressed Parquet per aggregation period, Parquet can take more space than Gzip-compressed text."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-s3-path.html
+  - id: flow-s3-path
+    text: "The S3 path of flow log files includes the account ID, Region and date. Optional hourly partitions add the hour, and Hive-compatible prefixes use a name=value form."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-s3-path.html
 cards:
   - id: vpc-123
     q: "A team inspects VPC Flow Logs for traffic between a PrivateLink endpoint network interface and a Network Load Balancer network interface, but finds no records. Why?"
@@ -59,6 +77,27 @@ cards:
     a: "The connection stops immediately. Only tracked flows can continue under existing connection state after a rule change."
     trap: true
     facts: [sg-untracked-rule-change]
+  - id: vpc-262
+    q: "A VPC Traffic Mirroring design must keep inspecting packets when every appliance in one Availability Zone fails. Which target setup fits?"
+    a: "A Network Load Balancer or a Gateway Load Balancer endpoint in front of appliances in two or more zones, with **cross-zone load balancing** on.\nWithout it, mirrored traffic cannot go to healthy targets in another zone."
+    facts: [mirror-nlb-target, mirror-cross-zone]
+  - id: vpc-263
+    q: "VPC Traffic Mirroring to a Network Load Balancer stopped delivering packets, and no error appears. Which load balancer setting should be checked first?"
+    a: "The **UDP listeners on port 4789**. If they are removed, mirroring fails without an error indication."
+    facts: [mirror-nlb-target]
+  - id: vpc-264
+    q: "Traffic Mirroring sources sit in many VPCs and accounts, and the appliances sit in one security VPC. How can they connect?"
+    a: "With intra-Region VPC peering, a transit gateway or a Gateway Load Balancer endpoint. The target can belong to another account."
+    facts: [mirror-connectivity]
+  - id: vpc-265
+    q: "VPC Flow Logs in S3 are queried with Amazon Athena, usually for one specific hour. Which delivery options cut the data scanned?"
+    a: "**Parquet** files with **hourly partitions**, and Hive-compatible prefixes if the tool expects name=value paths.\nThe path also separates accounts, Regions and dates."
+    facts: [flow-parquet, flow-s3-path]
+  - id: vpc-266
+    q: "A quiet VPC writes very small VPC Flow Logs files to S3. Does Parquet always use less storage than compressed text?"
+    a: "No. Below 100 KB per aggregation period, Parquet can take more space than Gzip text. Its gain comes with larger volumes."
+    trap: true
+    facts: [flow-parquet-small, flow-parquet]
 ---
 Some VPC traffic never shows up in Flow Logs, and a few security group behaviors surprise teams during incidents. This section covers the blind spots of flow logging, which interfaces Traffic Mirroring accepts, and how connection tracking decides whether a rule change takes effect at once. A useful model: flow logs show most traffic, not all of it, so a missing record is not proof that nothing happened.
 
@@ -79,6 +118,8 @@ Some VPC traffic never shows up in Flow Logs, and a few security group behaviors
 - If the question says add or remove inbound security group rules by API, think `AuthorizeSecurityGroupIngress` and `RevokeSecurityGroupIngress`, because they add and remove inbound rules, respectively.
 - If the question says a public Application Load Balancer risks connection tracking exhaustion, think security group rules that allow untracked connections, because they help avoid exhausting the tracking table during high-volume traffic.
 - If the question says a removed rule must cut a connection right away, think an untracked flow, because it stops immediately.
+- If the question says cheaper and faster Athena queries on flow logs, think Parquet with hourly partitions, because queries read less data.
+- If the question says mirrored traffic must survive the loss of a zone, think a load balancer target with cross-zone load balancing, because it can reach healthy appliances elsewhere.
 
 ### Remember
 
@@ -88,5 +129,7 @@ Some VPC traffic never shows up in Flow Logs, and a few security group behaviors
 - Mirrored traffic is recorded at the target, not the source.
 - Requester-managed mirror sources: RDS or ElastiCache only.
 - Untracked flows end immediately on rule removal. Tracked flows can last until expiry.
+- Mirroring to a Network Load Balancer uses UDP port 4789.
+- Parquet can be larger than text below 100 KB per aggregation period.
 
 > **Trap:** An empty flow log search does not prove no traffic flowed. Check the exclusions first, and do not assume that removing a security group rule always ends an open connection, because tracked connections can outlast the change.

@@ -33,6 +33,9 @@ facts:
   - id: guardduty
     text: GuardDuty analyzes AWS logs using threat intelligence and machine learning to identify potentially malicious activity.
     source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#detective-related-services
+  - id: not-aggregator
+    text: "AWS Security Hub CSPM collects, organizes and prioritizes findings from several services and checks resources against security standards; Detective is for investigating the activity behind a finding."
+    source: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html#detective-related-services
 cards:
   - id: detective-001
     q: A security analyst sees a GuardDuty threat finding in GuardDuty or Security Hub CSPM and wants to investigate its root cause over time. Which service should they pivot to?
@@ -55,6 +58,11 @@ cards:
     q: "A security team needs an external AWS account to contribute data to its Amazon Detective organization behavior graph. How can it add the account?"
     a: "Invite the external account as a member of the organization behavior graph."
     facts: [accounts]
+  - id: detective-013
+    q: "A company wants one view of failed compliance checks and security findings from all its AWS accounts. Is Amazon Detective the right service?"
+    a: "**No. Use AWS Security Hub CSPM**, which gathers and prioritizes findings and checks security standards.\nUse Detective after that, to find the root cause of one finding."
+    trap: true
+    facts: [not-aggregator, purpose]
 diagrams:
   - id: detective-source-graph
     title: Core sources feed the behavior graph
@@ -96,6 +104,7 @@ Amazon Detective uses a behavior graph to connect activity and resources over ti
 - If the question says find potentially malicious activity in AWS logs, think GuardDuty, because it analyzes logs for threats; use Detective to investigate findings.
 - If the question says investigate related findings and entities together, think finding groups, because they bring them together for investigation.
 - If the question says investigate activity across accounts, think a behavior graph, because an administrator can invite member accounts to contribute data.
+- If the question says collect and prioritize findings or check compliance standards, think Security Hub CSPM, because Detective investigates a finding and does not run compliance checks.
 
 ### Remember
 

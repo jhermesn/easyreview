@@ -102,6 +102,9 @@ facts:
   - id: security-headers
     text: "A CloudFront response headers policy can add security headers to responses, such as HSTS (Strict-Transport-Security), a content security policy and X-Frame-Options."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/modifying-response-headers.html#modifying-response-headers
+  - id: log-fields
+    text: "AWS WAF log fields cover request metadata, headers, labels and the rules that matched; there is no field for the full request body."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html
 diagrams:
   - id: edge-protection
     title: Protect web traffic at the edge and restrict origin access
@@ -230,6 +233,11 @@ cards:
     a: "No. An S3 website endpoint is a custom origin and does not support OAC."
     trap: true
     facts: [website]
+  - id: reference-architectures-498
+    q: "Investigators want the complete POST bodies of blocked requests from AWS WAF logs. Will they find them?"
+    a: "No. The logs hold request metadata, headers, labels and matched rules, with no field for the full body.\nThe application must record bodies if they are needed."
+    trap: true
+    facts: [log-fields]
 ---
 Edge protection combines DNS, request filtering and DDoS response with restricted origins. CloudFront receives the web requests, while AWS WAF and Shield Advanced address different parts of the threat.
 
@@ -268,6 +276,7 @@ Edge protection combines DNS, request filtering and DDoS response with restricte
 ### Remember
 
 - Shield Advanced requires a subscription and explicit resource protection.
+- WAF logs: metadata, headers, labels and matched rules, not the full body.
 - Rate limiting is approximate. Test and tune rules before enforcement.
 - An S3 website endpoint does not support OAC.
 - CloudFront origin failover supports GET, HEAD and OPTIONS, not POST or PUT.

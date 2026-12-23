@@ -30,6 +30,9 @@ facts:
   - id: baseline-definition
     text: A baseline is a group of resources and configurations applied to a target.
     source: https://docs.aws.amazon.com/controltower/latest/userguide/types-of-baselines.html#types-of-baselines
+  - id: sandbox-ou
+    text: "Setup in the console can also create an optional Sandbox OU, a registered OU for the accounts in which users run their workloads."
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/how-control-tower-works.html
 diagrams:
   - id: control-tower-integration-accounts
     title: Landing zone 4.0 optional integration accounts
@@ -97,6 +100,7 @@ A landing zone contains the organizational units, accounts, identities, and reso
 
 1. Use the management account to launch and administer Control Tower.
 2. Choose optional service integrations. Accounts configured for service integrations must share a parent OU, except the management account.
+3. An optional Sandbox OU can hold workload accounts.
 
 ### Exam cues
 

@@ -33,6 +33,9 @@ facts:
   - id: pci-responsibility
     text: "AWS Artifact provides the PCI DSS Attestation of Compliance and Responsibility Summary on demand."
     source: https://aws.amazon.com/compliance/pci-faqs/
+  - id: third-party-tab
+    text: "The Reports page of AWS Artifact has separate tabs for AWS reports and for third-party reports, which come from independent software vendors on AWS Marketplace."
+    source: https://docs.aws.amazon.com/artifact/latest/ug/downloading-documents.html#artifact-download-report
 cards:
   - id: artifact-001
     q: An auditor asks for AWS's SOC 2 report. Where does the customer get it?
@@ -59,6 +62,10 @@ cards:
     q: "Where can a customer find the AWS PCI DSS Responsibility Summary?"
     a: "Download it from AWS Artifact."
     facts: [pci-responsibility]
+  - id: artifact-018
+    q: "A company evaluates a software product sold on AWS Marketplace and wants the compliance reports of its vendor. Where in AWS can it look first?"
+    a: "**The third-party reports in AWS Artifact.**\nThey come from independent software vendors on AWS Marketplace. The AWS reports there cover only AWS itself."
+    facts: [third-party-tab, isv]
 ---
 AWS Artifact is a free portal in the AWS console for compliance documents. It provides reports and certifications about AWS's own controls, which customers hand to auditors. It also manages legal agreements with AWS.
 
@@ -75,11 +82,12 @@ AWS Artifact is a free portal in the AWS console for compliance documents. It pr
 - If the question says download a SOC, ISO or PCI report about AWS, think AWS Artifact.
 - If the question says sign or accept a BAA or another agreement with AWS, think AWS Artifact.
 - If the question says evidence for an auditor about AWS's controls, think AWS Artifact.
+- If the question says compliance reports of an AWS Marketplace vendor, think third-party reports in AWS Artifact, because it also holds documents from independent software vendors.
 
 ### Remember
 
 - Free of charge.
-- Reports cover AWS; customers document their own compliance.
+- AWS reports cover AWS, and third-party reports cover AWS Marketplace vendors; customers document their own compliance.
 - Organization-level agreements cover future member accounts too.
 
 > **Trap:** AWS Artifact does not check your resources for compliance. Rule-based checks of your configuration are AWS Config; findings across accounts are AWS Security Hub.

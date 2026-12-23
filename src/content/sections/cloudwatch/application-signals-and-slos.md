@@ -79,6 +79,18 @@ facts:
   - id: term-rolling
     text: A rolling interval evaluates the recent time window as that window moves forward.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-ServiceLevelObjectives.html#CloudWatch-ServiceLevelObjectives-concepts
+  - id: app-runtimes
+    text: "Besides Amazon EKS, Application Signals collects data from applications that run on Amazon ECS, Amazon EC2 and AWS Lambda."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html
+  - id: app-ecs-setup
+    text: "For Application Signals on Amazon ECS, you set up the CloudWatch agent and AWS Distro for OpenTelemetry yourself. The agent runs as a sidecar in each task, or as a daemon service on EC2 capacity; Fargate supports only the sidecar."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Signals-Enable-ECSMain.html#CloudWatch-Application-Signals-Enable-ECS
+  - id: app-lambda-layer
+    text: "Application Signals instruments Lambda functions automatically through a Lambda layer that carries the AWS Distro for OpenTelemetry libraries."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Signals-Enable-LambdaMain.html
+  - id: xray-request
+    text: "X-Ray shows the details of a single traced request, including the calls that the application made to other AWS resources, services and databases."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
 cards:
   - id: cloudwatch-037
     q: Which CloudWatch feature provides application latency, error and fault metrics, a service map,
@@ -116,6 +128,15 @@ cards:
     a: The CloudWatch Observability add-on supports Application Signals instrumentation on EKS.
     facts:
       - app-eks
+  - id: cloudwatch-246
+    q: "Services run on Amazon ECS and AWS Lambda, and the team wants CloudWatch Application Signals without instrumenting the code by hand. Is EKS required?"
+    a: "No. Application Signals also covers ECS, EC2 and Lambda.\nOn ECS, you add the CloudWatch agent and the **AWS Distro for OpenTelemetry** yourself. On Lambda, a layer instruments the function."
+    trap: true
+    facts: [app-runtimes, app-ecs-setup, app-lambda-layer]
+  - id: cloudwatch-247
+    q: "A CloudWatch Application Signals SLO shows that a service misses its latency goal. Which tool shows why one particular request was slow?"
+    a: "The **X-Ray trace** of that request. Application Signals judges the health of the service against its goal; a trace shows the calls that one request made."
+    facts: [xray-request, slo-components, app-purpose]
 ---
 Application Signals connects application health measurements with a map of service dependencies, the other services an application calls. A service level objective (SLO) turns a performance expectation into a target that CloudWatch can track over time.
 
@@ -137,6 +158,7 @@ Application Signals connects application health measurements with a map of servi
 - If the question says a fraction of requests must meet a latency target, think request-based SLO, because requests determine attainment.
 - If the question says each time period must meet a target, think period-based SLO, because periods determine attainment.
 - If the question says alert before the error budget runs out, think burn-rate alarm, because burn rate measures budget consumption.
+- If the question says is the service meeting its objective, think Application Signals; if it says why did this request fail, think an X-Ray trace, because a trace follows one request.
 
 ### Remember
 

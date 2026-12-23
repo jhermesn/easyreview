@@ -24,6 +24,9 @@ facts:
   - id: columnar-storage
     text: "Amazon Redshift stores table values by column, reducing disk reads for analytical queries that need only some columns."
     source: https://docs.aws.amazon.com/redshift/latest/dg/c_columnar_storage_disk_mem_mgmnt.html
+  - id: copy-dynamodb
+    text: "COPY can load a Redshift table from one DynamoDB table, reading it in parallel and using the read throughput of that table."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/t_Loading-data-from-dynamodb.html
 cards:
   - id: redshift-002
     q: How can Amazon Redshift query external files in S3 directly?
@@ -45,6 +48,10 @@ cards:
     q: "An Amazon Redshift report scans millions of records but reads only a few columns. Which storage design reduces disk I/O?"
     a: "Columnar storage. Redshift reads the needed columns without loading every field in each row."
     facts: [columnar-storage]
+  - id: redshift-139
+    q: "A Redshift table needs a one-time load of a whole DynamoDB table, with no files in between. Which command does it?"
+    a: "**COPY** from the DynamoDB table. It reads the table in parallel."
+    facts: [copy-dynamodb]
 revised:
   - date: 2026-11-23
     note: The card now covers missing network paths with enhanced VPC routing.
@@ -56,7 +63,7 @@ Redshift stores values by column, so queries that use only some columns need few
 
 ### How it works
 
-1. Use COPY to load data from sources such as Amazon S3 into Redshift tables in parallel. Redshift needs permission to access the source.
+1. Use COPY to load data from sources such as Amazon S3 into Redshift tables in parallel. Redshift needs permission to access the source. COPY can also read one DynamoDB table directly.
 2. To query S3 files directly, use Redshift Spectrum. Give the cluster an IAM role for the external data catalog and S3 files, then create an external schema and external table before querying.
 3. Enable enhanced VPC routing to send COPY and UNLOAD traffic between the cluster and data repositories through its virtual private cloud (VPC). Configure a network path to the data resource so the commands can reach it.
 
@@ -69,6 +76,7 @@ Redshift stores values by column, so queries that use only some columns need few
 
 ### Remember
 
+- COPY from DynamoDB uses the read throughput of the table.
 - Spectrum needs an IAM role with access to the external catalog and S3 files.
 - Enhanced VPC routing allows VPC controls and flow logs, but COPY and UNLOAD can fail without a network path to the data resource.
 

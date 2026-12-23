@@ -30,6 +30,9 @@ facts:
   - id: independent
     text: Endpoint probes run periodically rather than when a DNS query arrives.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html#health-checks-how-route-53-chooses-records
+  - id: calculated-limit
+    text: "One calculated health check can monitor up to 256 other health checks."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html#health-checks-creating-values-calculated
 cards:
   - id: route53-006
     q: Which monitoring choices does the Route 53 health-check console provide?
@@ -78,5 +81,6 @@ Route 53 health checks supply a health signal for DNS routing. An endpoint check
 ### Remember
 
 - The health check probes its own configured target.
+- A calculated health check monitors at most 256 health checks.
 
 > **Trap:** Attaching a check to a record does not make the check probe the address in that record. It probes its own configured target.

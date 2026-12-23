@@ -1,0 +1,3573 @@
+{
+  "cert": "sap-c03",
+  "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html",
+  "retrieved": "2026-12-22",
+  "domains": [
+    {
+      "id": "d1",
+      "name": "Architecture Design and Implementation Built for the Cloud",
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": "Design architectures built for the cloud.",
+          "items": [
+            {
+              "id": "1.1.s1",
+              "kind": "skill",
+              "text": "Design event-driven architectures that use appropriate messaging patterns such as idempotency, ordering, and delivery guarantees (for example, by using Amazon EventBridge, Amazon SQS FIFO queues and standard queues, Amazon SNS, Amazon Kinesis with partition keys).",
+              "sections": [
+                "event-processing-patterns/routing-queuing-and-streaming",
+                "event-processing-patterns/durable-fan-out",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "event-processing-patterns/operations-in-depth",
+                "sqs/standard-and-fifo-queues",
+                "sqs/visibility-retention-and-polling",
+                "sqs/dead-letter-queues-and-redrive",
+                "sqs/operations-in-depth",
+                "sns/topics-subscriptions-and-fan-out",
+                "sns/subscription-filters",
+                "sns/sqs-delivery-policies-and-encryption",
+                "eventbridge/event-buses-and-patterns",
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "eventbridge/pipes-filtering-and-enrichment",
+                "eventbridge/archive-and-replay",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "kinesis-data-streams/operations-in-depth",
+                "kinesis-data-streams/enhanced-fan-out-and-checkpoints",
+                "lambda/queue-and-stream-event-sources",
+                "lambda/idempotent-automation",
+                "reference-architectures/serverless-event-driven-application",
+                "step-functions/saga-and-compensation",
+                "event-processing-patterns/idempotency-stores",
+                "event-processing-patterns/choreography-and-transactional-outbox",
+                "s3/event-notifications",
+                "dynamodb/streams-and-consumer-limits",
+                "elastic-beanstalk/worker-environments",
+                "sqs/large-payloads"
+              ]
+            },
+            {
+              "id": "1.1.s2",
+              "kind": "skill",
+              "text": "Design stateless applications that use externalized state management (for example, by using Amazon DynamoDB, Amazon S3, Amazon ElastiCache).",
+              "sections": [
+                "scalable-architectures/scaling-state-and-coupling",
+                "elasticache/use-cases-and-engine-choice",
+                "elasticache/engines-replicas-and-multi-az",
+                "dynamodb/time-to-live",
+                "elastic-load-balancing/draining-slow-start-and-stickiness",
+                "reference-architectures/three-tier-web-application",
+                "reference-architectures/container-microservices",
+                "scalable-architectures/externalizing-state",
+                "step-functions/redrive-and-payload-limits"
+              ]
+            },
+            {
+              "id": "1.1.s3",
+              "kind": "skill",
+              "text": "Design serverless data processing and analysis pipelines (for example, by using Amazon Kinesis Data Streams, AWS Glue, Amazon Athena, AWS Lambda).",
+              "sections": [
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "kinesis-data-streams/design-details",
+                "kinesis-data-streams/enhanced-fan-out-and-checkpoints",
+                "firehose/destinations-and-buffering",
+                "firehose/transformations-and-format-conversion",
+                "firehose/delivery-failures-and-backup",
+                "glue/data-integration-and-catalog",
+                "athena/partitions-and-columnar-formats",
+                "athena/operations-in-depth",
+                "lambda/queue-and-stream-event-sources",
+                "managed-service-for-apache-flink/stream-processing-workloads",
+                "reference-architectures/streaming-data-lake",
+                "glue/job-types-workers-and-cost",
+                "glue/job-bookmarks-and-reruns",
+                "glue/triggers-and-workflows",
+                "data-preparation/glue-data-quality-rules",
+                "data-pipelines/choosing-an-orchestrator",
+                "data-pipelines/replayable-and-idempotent-pipelines",
+                "data-pipelines/llm-enrichment-in-pipelines",
+                "athena/views-ctas-and-unload",
+                "step-functions/distributed-map",
+                "lambda/stream-batching-and-tumbling-windows",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse",
+                "eventbridge/event-buses-and-patterns",
+                "step-functions/service-integration-patterns",
+                "dynamodb/streams-and-consumer-limits",
+                "textract/document-text-extraction",
+                "batch/managed-batch-computing",
+                "batch/jobs-queues-and-compute-environments",
+                "firehose/device-data-and-unsupported-targets",
+                "textract/synchronous-and-asynchronous-operations"
+              ]
+            },
+            {
+              "id": "1.1.s4",
+              "kind": "skill",
+              "text": "Design multi-step workflows that have durable execution patterns (for example, by using AWS Step Functions, durable Lambda functions).",
+              "sections": [
+                "step-functions/standard-and-express",
+                "step-functions/service-integration-patterns",
+                "step-functions/task-token-callbacks",
+                "step-functions/retry-and-catch",
+                "step-functions/activities-and-heartbeats",
+                "step-functions/operations-in-depth",
+                "step-functions/design-details",
+                "step-functions/design-details-2",
+                "lambda/design-details-2",
+                "step-functions/distributed-map",
+                "step-functions/redrive-and-payload-limits",
+                "step-functions/distributed-map-tuning",
+                "step-functions/workflow-cost-and-nesting",
+                "step-functions/saga-and-compensation",
+                "lambda/durable-functions-in-depth",
+                "reference-architectures/incremental-modernization-of-a-monolith"
+              ]
+            },
+            {
+              "id": "1.1.s5",
+              "kind": "skill",
+              "text": "Implement cross-account and cross-Region event routing patterns that use event buses and event forwarding.",
+              "sections": [
+                "eventbridge/cross-account-routing",
+                "eventbridge/event-buses-and-patterns",
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "health/eventbridge-routing-and-region-coverage",
+                "reference-architectures/event-driven-operations",
+                "eventbridge/global-endpoints",
+                "eventbridge/bus-topologies-and-cross-region-forwarding"
+              ]
+            },
+            {
+              "id": "1.1.s6",
+              "kind": "skill",
+              "text": "Design container orchestration for microservices by using managed services (for example, Amazon EKS, Amazon ECS, AWS Fargate).",
+              "sections": [
+                "ecs/task-definitions-tasks-and-services",
+                "ecs/capacity-providers",
+                "ecs/task-and-execution-roles",
+                "ecs/rolling-deployments",
+                "ecs/native-traffic-shifting",
+                "ecs/deployment-circuit-breaker-and-alarms",
+                "ecs/design-details-2",
+                "fargate/compute-and-isolation",
+                "fargate/private-subnet-connectivity",
+                "eks/cluster-compute-options",
+                "eks/deployments-and-readiness",
+                "eks/pod-identity",
+                "eks/operations-in-depth",
+                "reference-architectures/container-microservices",
+                "eks/multi-tenancy-and-isolation",
+                "ecs/service-connect",
+                "ecs/choosing-an-orchestrator-and-compute",
+                "reference-architectures/multi-region-eks-platform",
+                "app-runner/web-application-deployment-and-availability",
+                "ecs/task-networking-modes",
+                "eks/control-plane-network-and-node-limits"
+              ]
+            },
+            {
+              "id": "1.1.s7",
+              "kind": "skill",
+              "text": "Design service mesh architectures that facilitate microservice communication and observability (for example, by using Amazon VPC Lattice, Amazon ECS Service Connect).",
+              "sections": [
+                "ecs/native-traffic-shifting",
+                "vpc-lattice/service-networks-and-services",
+                "vpc-lattice/auth-policies-and-cross-account-sharing",
+                "vpc-lattice/tcp-resources-costs-and-observability",
+                "eks/ingress-groups-and-gateway-api",
+                "ecs/service-connect"
+              ]
+            },
+            {
+              "id": "1.1.s8",
+              "kind": "skill",
+              "text": "Manage container images by configuring security scans and lifecycle policies (for example, by using Amazon ECR).",
+              "sections": [
+                "ecr/image-scanning",
+                "ecr/lifecycle-policies",
+                "ecr/repositories-and-image-tags",
+                "ecr/operations-in-depth",
+                "ecr/cross-account-access",
+                "ecr/image-replication",
+                "inspector/ec2-ecr-and-lambda-scanning",
+                "ecr/registry-governance",
+                "ecr/scan-gates-and-findings-export",
+                "signer/image-and-code-signing",
+                "codepipeline/security-scan-actions"
+              ]
+            },
+            {
+              "id": "1.1.s9",
+              "kind": "skill",
+              "text": "Design auto scaling patterns for serverless and containerized workloads (for example, by using Lambda concurrency, Horizontal Pod Autoscaler, Cluster Autoscaler, Amazon ECS service auto scaling, AWS Application Auto Scaling).",
+              "sections": [
+                "lambda/concurrency-controls",
+                "lambda/design-details-3",
+                "lambda/queue-and-stream-event-sources",
+                "application-auto-scaling/scalable-targets-and-policies",
+                "ecs/service-auto-scaling",
+                "ecs/capacity-providers",
+                "ecs/operations-in-depth",
+                "eks/pod-and-node-scaling",
+                "eks/operations-in-depth",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "eks/karpenter-and-event-driven-scaling"
+              ]
+            },
+            {
+              "id": "1.1.s10",
+              "kind": "skill",
+              "text": "Design ingress patterns and optimize resources for specific usage patterns (for example, Application Load Balancer, Network Load Balancer, AWS Load Balancer Controller, Amazon API Gateway).",
+              "sections": [
+                "elastic-load-balancing/load-balancer-types",
+                "elastic-load-balancing/design-details-4",
+                "elastic-load-balancing/design-details",
+                "elastic-load-balancing/design-details-2",
+                "elastic-load-balancing/cross-zone-balancing",
+                "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/operations-in-depth",
+                "eks/services-and-load-balancers",
+                "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/integrations-and-monitoring",
+                "api-gateway/design-details-2",
+                "lambda/design-details-4",
+                "api-gateway/private-integrations-and-vpc-links",
+                "api-gateway/choosing-an-ingress",
+                "eks/ingress-groups-and-gateway-api",
+                "reference-architectures/incremental-modernization-of-a-monolith",
+                "elastic-load-balancing/network-load-balancer-design"
+              ]
+            },
+            {
+              "id": "1.1.s11",
+              "kind": "skill",
+              "text": "Design edge architectures to meet latency requirements (for example, by using Amazon CloudFront Functions, Lambda@Edge).",
+              "sections": [
+                "cloudfront/functions-and-lambda-at-edge",
+                "cloudfront/design-details-2",
+                "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/origin-shield",
+                "cloudfront/origin-failover",
+                "cloudfront/design-details",
+                "global-accelerator/basics",
+                "reference-architectures/edge-protection",
+                "cloudfront/vpc-origins",
+                "cloudfront/keyvaluestore-and-function-limits"
+              ]
+            },
+            {
+              "id": "1.1.s12",
+              "kind": "skill",
+              "text": "Design architectures that support real-time data processing by using WebSocket and publish-subscribe patterns (for example, by using API Gateway WebSocket APIs).",
+              "sections": [
+                "api-gateway/endpoint-types-and-throttling",
+                "appsync/graphql-apis-and-real-time-data",
+                "appsync/basics",
+                "sns/topics-subscriptions-and-fan-out",
+                "api-gateway/websocket-apis",
+                "api-gateway/response-streaming-and-long-requests",
+                "appsync/events-api",
+                "iot-core/device-connectivity",
+                "elastic-load-balancing/basics",
+                "iot-core/certificates-shadows-and-rules"
+              ]
+            },
+            {
+              "id": "1.1.s13",
+              "kind": "skill",
+              "text": "Design multi-tenant architectures that use tenant isolation patterns (for example, siloed or pooled resources, Amazon Cognito tenant context, row-level security, tenant-specific encryption).",
+              "sections": [
+                "kms/key-policies-and-grants",
+                "kms/envelope-encryption-and-context",
+                "iam/rbac-and-abac",
+                "multi-tenancy/pooled-data-isolation",
+                "eks/multi-tenancy-and-isolation",
+                "multi-tenancy/isolation-models",
+                "multi-tenancy/tenant-identity-and-context",
+                "multi-tenancy/tenant-keys-throttling-and-metering",
+                "reference-architectures/multi-tenant-saas-application"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Integrate AI and ML services into architectures.",
+          "items": [
+            {
+              "id": "1.2.s1",
+              "kind": "skill",
+              "text": "Design generative AI integrations for applications, including for multi-account deployment patterns (for example, by using Amazon Bedrock).",
+              "sections": [
+                "bedrock/foundation-models-on-bedrock",
+                "bedrock/pricing-and-throughput",
+                "bedrock/invocation-permissions",
+                "bedrock/security-and-monitoring",
+                "bedrock/guardrails",
+                "bedrock/prompt-management-and-flows",
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock/inference-apis-and-request-formats",
+                "bedrock/inference-profiles-and-cost-attribution",
+                "bedrock/cross-region-inference-permissions",
+                "sagemaker-ai/cross-account-and-external-endpoint-access",
+                "reference-architectures/genai-gateway-across-accounts",
+                "bedrock-guardrails/organization-enforcement",
+                "ai-security-governance/model-access-policies",
+                "genai-architecture/integration-styles-for-model-calls",
+                "genai-architecture/genai-gateway-and-multi-account",
+                "genai-application-integration/asynchronous-processing-and-webhooks",
+                "genai-observability/centralized-ai-logging",
+                "bedrock/model-customization",
+                "connect/contact-center",
+                "lex/conversational-interfaces",
+                "connect/flows-and-integrations"
+              ]
+            },
+            {
+              "id": "1.2.s2",
+              "kind": "skill",
+              "text": "Design AI agent architectures that integrate with tools (for example, by using Amazon Bedrock AgentCore, Amazon Bedrock Knowledge Bases).",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "agentic-ai/agents-and-tools",
+                "agentic-ai/multi-agent-systems-and-memory",
+                "strands-agents/agent-sdk",
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/ai-agent-with-tools",
+                "bedrock/tool-use-loop",
+                "reference-architectures/governed-agent-platform",
+                "bedrock-agentcore/runtime-sessions-and-contract",
+                "bedrock-agentcore/memory-strategies-and-namespaces",
+                "bedrock-agentcore/gateway-targets-and-authorization",
+                "bedrock-agentcore/networking-and-multi-account",
+                "agentic-ai/choosing-agent-compute",
+                "bedrock-agentcore/harness-tools-and-approvals"
+              ]
+            },
+            {
+              "id": "1.2.s3",
+              "kind": "skill",
+              "text": "Design ML inference architectures (for example, Amazon SageMaker AI endpoints).",
+              "sections": [
+                "sagemaker-ai/inference-options",
+                "sagemaker-ai/build-train-and-deploy-models",
+                "sagemaker-ai/mlops-and-governance",
+                "sagemaker-inference/multi-model-and-pipeline-endpoints",
+                "sagemaker-inference/inference-components",
+                "sagemaker-inference/endpoint-auto-scaling",
+                "sagemaker-mlops/deployment-guardrails",
+                "sagemaker-mlops/production-variants-and-shadow-tests",
+                "sagemaker-ai/network-isolation-and-private-endpoints",
+                "sagemaker-ai/cross-account-and-external-endpoint-access",
+                "reference-architectures/real-time-inference-with-safe-rollout",
+                "textract/document-text-extraction",
+                "lex/conversational-interfaces",
+                "transcribe/speech-to-text",
+                "polly/text-to-speech",
+                "rekognition/image-and-video-analysis",
+                "personalize/recommendations",
+                "comprehend/text-analysis",
+                "translate/language-translation",
+                "transcribe/more-essentials",
+                "transcribe/call-analytics-and-content-filtering",
+                "textract/synchronous-and-asynchronous-operations",
+                "sagemaker-ai/domains-endpoint-limits-and-closed-services",
+                "rekognition/video-jobs-and-face-collections"
+              ]
+            },
+            {
+              "id": "1.2.s4",
+              "kind": "skill",
+              "text": "Design RAG architectures, including ingestion and retrieval strategies (for example, Amazon Bedrock knowledge bases that use vector stores).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "bedrock/model-evaluation",
+                "reference-architectures/rag-generative-ai-application",
+                "ai-security-governance/grounding-and-hallucinations",
+                "bedrock-knowledge-bases/chunking-strategies",
+                "bedrock-knowledge-bases/parsing-and-custom-transformations",
+                "bedrock-knowledge-bases/metadata-and-filtering",
+                "bedrock-knowledge-bases/retrieval-configuration",
+                "bedrock-knowledge-bases/connectors-and-document-access-control",
+                "bedrock-knowledge-bases/structured-data-and-graph-retrieval",
+                "bedrock-knowledge-bases/custom-retrieval-pipelines",
+                "vector-search/embedding-models",
+                "vector-search/choosing-a-vector-store",
+                "vector-search/s3-vectors",
+                "opensearch/serverless-collections-and-capacity",
+                "reference-architectures/advanced-rag-pipeline",
+                "bedrock/ingestion-and-vector-stores",
+                "kendra/intelligent-search"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Design hybrid cloud integration patterns.",
+          "items": [
+            {
+              "id": "1.3.s1",
+              "kind": "skill",
+              "text": "Design hybrid connectivity that provides redundancy and failover capabilities (for example, by using AWS Direct Connect, AWS VPN, AWS Transit Gateway).",
+              "sections": [
+                "direct-connect/design-details",
+                "direct-connect/connections-lags-and-gateways",
+                "direct-connect/private-connectivity-and-encryption",
+                "direct-connect/connection-troubleshooting",
+                "site-to-site-vpn/design-details",
+                "site-to-site-vpn/tunnels-connectivity-and-bandwidth",
+                "transit-gateway/attachments-route-tables-and-sharing",
+                "reference-architectures/hybrid-network-hub",
+                "transit-gateway/inter-region-peering-and-connect",
+                "cloud-wan/core-network-segments-and-policies",
+                "direct-connect/bgp-failover-design",
+                "direct-connect/sitelink-and-transfer-costs",
+                "client-vpn/remote-user-connectivity",
+                "direct-connect/ordering-and-physical-setup",
+                "direct-connect/gateway-associations-and-quotas",
+                "direct-connect/public-virtual-interfaces",
+                "site-to-site-vpn/accelerated-vpn",
+                "client-vpn/dns-portal-and-peered-networks",
+                "client-vpn/basics",
+                "site-to-site-vpn/basics",
+                "site-to-site-vpn/bgp-and-tunnel-details"
+              ]
+            },
+            {
+              "id": "1.3.s2",
+              "kind": "skill",
+              "text": "Design data synchronization strategies for hybrid workloads (for example, by using AWS DataSync, AWS Storage Gateway, AWS Transfer Family).",
+              "sections": [
+                "datasync/basics",
+                "datasync/online-data-transfer",
+                "storage-gateway/file-gateways",
+                "storage-gateway/volume-and-tape-gateways",
+                "storage-gateway/operations-in-depth",
+                "storage-gateway/design-details",
+                "transfer-family/managed-file-transfer-endpoints",
+                "dms/full-load-and-change-data-capture",
+                "fsx-for-netapp-ontap/multiprotocol-storage-and-availability",
+                "datasync/task-design-at-scale",
+                "datasync/choosing-a-data-movement-service"
+              ]
+            },
+            {
+              "id": "1.3.s3",
+              "kind": "skill",
+              "text": "Design integration patterns to modernize legacy systems by using data transformations (for example, by using API Gateway, Lambda, Amazon MQ).",
+              "sections": [
+                "amazon-mq/managed-message-brokers",
+                "api-gateway/integrations-and-monitoring",
+                "api-gateway/design-details",
+                "lambda/queue-and-stream-event-sources",
+                "eventbridge/pipes-filtering-and-enrichment",
+                "eventbridge/event-buses-and-patterns",
+                "appflow/saas-data-integration",
+                "api-gateway/service-integrations-and-mapping-templates",
+                "amazon-mq/bridging-and-broker-migration",
+                "modernization-patterns/strangler-fig-and-anti-corruption-layer",
+                "reference-architectures/incremental-modernization-of-a-monolith"
+              ]
+            },
+            {
+              "id": "1.3.s4",
+              "kind": "skill",
+              "text": "Design DNS solutions for hybrid environments (for example, by using Amazon Route 53 Resolver endpoints, Route 53 private hosted zones, split-horizon DNS, conditional forwarding).",
+              "sections": [
+                "route53/resolver-endpoints-and-rules",
+                "route53/private-hosted-zones",
+                "route53/cross-account-dns-sharing",
+                "route53/resolver-dns-firewall",
+                "route53/operations-in-depth",
+                "vpc/design-details-4",
+                "reference-architectures/hybrid-network-hub",
+                "privatelink/centralized-endpoints-and-costs",
+                "route53/profiles-and-centralized-dns",
+                "reference-architectures/centralized-inspection-and-egress",
+                "ec2/design-details-7",
+                "route53/resolver-query-logging",
+                "route53/public-zone-delegation"
+              ]
+            },
+            {
+              "id": "1.3.s5",
+              "kind": "skill",
+              "text": "Design hybrid compute patterns (for example, by using Amazon EKS Anywhere, Amazon ECS Anywhere, AWS Outposts, AWS Local Zones).",
+              "sections": [
+                "eks-anywhere/on-premises-kubernetes",
+                "ecs/ecs-anywhere",
+                "outposts/on-premises-aws-infrastructure",
+                "global-infrastructure/more-essentials",
+                "wavelength/carrier-edge-zones",
+                "systems-manager/managed-nodes-and-hybrid-activation",
+                "outposts/service-link-local-gateway-and-ha",
+                "outposts/s3-on-outposts-and-data-residency",
+                "global-infrastructure/local-zones-design",
+                "eks/hybrid-nodes",
+                "iot-greengrass/basics",
+                "eks-distro/self-managed-kubernetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Design network architectures.",
+          "items": [
+            {
+              "id": "1.4.s1",
+              "kind": "skill",
+              "text": "Design multi-VPC architectures that provide hybrid and multi-account connectivity (for example, VPC peering, AWS PrivateLink).",
+              "sections": [
+                "vpc/route-tables-and-peering",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/design-details-4",
+                "transit-gateway/attachments-route-tables-and-sharing",
+                "privatelink/interface-endpoints-and-private-access",
+                "resource-access-manager/resource-sharing-and-invitations",
+                "multi-account-strategy/account-boundaries-and-shared-services",
+                "site-to-site-vpn/vpn-cloudhub",
+                "reference-architectures/hybrid-network-hub",
+                "vpc/cidr-planning-and-overlap-remediation",
+                "privatelink/cross-region-and-resource-endpoints",
+                "privatelink/centralized-endpoints-and-costs",
+                "transit-gateway/inter-region-peering-and-connect",
+                "transit-gateway/choosing-multi-vpc-connectivity",
+                "cloud-wan/core-network-segments-and-policies",
+                "cloud-wan/inspection-migration-and-costs",
+                "vpc-lattice/service-networks-and-services",
+                "vpc-lattice/auth-policies-and-cross-account-sharing",
+                "reference-architectures/centralized-inspection-and-egress",
+                "elastic-load-balancing/design-details-3",
+                "privatelink/publishing-an-endpoint-service",
+                "ec2/multiple-network-interfaces",
+                "vpc/route-priority-and-shared-range-peers",
+                "direct-connect/gateway-associations-and-quotas",
+                "transit-gateway/default-routing-and-quotas"
+              ]
+            },
+            {
+              "id": "1.4.s2",
+              "kind": "skill",
+              "text": "Design VPC architectures by using subnet strategies, IP address management, and network segmentation (for example, by using Amazon VPC IP Address Manager [IPAM], public and private subnets).",
+              "sections": [
+                "vpc/subnets-and-gateways",
+                "vpc/ip-addressing-and-nat-instances",
+                "vpc/operations-in-depth-3",
+                "vpc/design-details-2",
+                "transit-gateway/attachments-route-tables-and-sharing",
+                "multi-account-strategy/account-boundaries-and-shared-services",
+                "vpc/ipam-pools-and-governance",
+                "vpc/cidr-planning-and-overlap-remediation",
+                "privatelink/cross-region-and-resource-endpoints",
+                "ec2/ip-addresses-and-network-interfaces",
+                "lambda/vpc-connectivity",
+                "vpc/operations-in-depth",
+                "transit-gateway/default-routing-and-quotas"
+              ]
+            },
+            {
+              "id": "1.4.s3",
+              "kind": "skill",
+              "text": "Design network security architectures that include traffic inspection, traffic filtering, and application layer protection (for example, by using AWS Network Firewall, AWS WAF, Gateway Load Balancers, security groups, network ACLs, VPC Flow Logs).",
+              "sections": [
+                "network-firewall/firewall-endpoints-and-routing",
+                "network-firewall/stateful-domain-and-suricata-rules",
+                "network-firewall/operations-in-depth",
+                "vpc/security-groups-and-network-acls",
+                "vpc/flow-logs",
+                "vpc/design-details",
+                "vpc/design-details-2",
+                "vpc/design-details-3",
+                "elastic-load-balancing/design-details-4",
+                "waf/web-acl-scope-and-rule-actions",
+                "waf/managed-and-rate-based-rules",
+                "firewall-manager/organization-policies-and-config-prerequisites",
+                "shield/standard-and-advanced-protection",
+                "route53/resolver-dns-firewall",
+                "reference-architectures/edge-protection",
+                "vpc/allowlisting-and-managed-prefix-lists",
+                "cloud-wan/inspection-migration-and-costs",
+                "elastic-load-balancing/gateway-load-balancer-design",
+                "network-firewall/centralized-inspection-architecture",
+                "reference-architectures/centralized-inspection-and-egress",
+                "ec2/hibernation-user-data-and-instance-connect",
+                "waf/operations-in-depth-2",
+                "waf/design-details",
+                "vpc/network-access-and-reachability-analyzers",
+                "vpc/operations-in-depth-2",
+                "waf/web-acl-logs",
+                "ecs/task-networking-modes",
+                "privatelink/publishing-an-endpoint-service",
+                "vpc/nat-traffic-in-flow-logs",
+                "vpc/more-essentials",
+                "vpc/security-basics",
+                "firewall-manager/waf-policies-and-scope",
+                "shield/basics"
+              ]
+            },
+            {
+              "id": "1.4.s4",
+              "kind": "skill",
+              "text": "Design IPv6 adoption and dual-stack migration strategies.",
+              "sections": [
+                "vpc/ip-addressing-and-nat-instances",
+                "vpc/route-tables-and-peering",
+                "vpc/subnets-and-gateways",
+                "privatelink/interface-endpoints-and-private-access",
+                "global-accelerator/regional-endpoint-routing",
+                "vpc/ipv6-adoption-strategy",
+                "vpc/ipv6-support-in-connected-services"
+              ]
+            },
+            {
+              "id": "1.4.s5",
+              "kind": "skill",
+              "text": "Design global traffic routing strategies for multi-Region applications (for example, by using Route 53 routing policies, AWS Global Accelerator).",
+              "sections": [
+                "route53/routing-policies",
+                "route53/alias-records-and-target-health",
+                "route53/endpoint-and-calculated-health-checks",
+                "route53/dns-failover-and-testing",
+                "route53/design-details",
+                "global-accelerator/basics",
+                "global-accelerator/regional-endpoint-routing",
+                "s3/multi-region-access-points",
+                "application-recovery-controller/routing-controls",
+                "reference-architectures/multi-region-automated-failover",
+                "s3/design-details-4",
+                "route53/public-zone-delegation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "Design data, storage, and database architectures.",
+          "items": [
+            {
+              "id": "1.5.s1",
+              "kind": "skill",
+              "text": "Design data lake and lakehouse architectures (for example, by using Amazon S3, AWS Lake Formation, Amazon Redshift Spectrum, Apache Iceberg).",
+              "sections": [
+                "lake-formation/data-lake-governance",
+                "glue/data-integration-and-catalog",
+                "athena/partitions-and-columnar-formats",
+                "redshift/design-details",
+                "s3/storage-classes",
+                "reference-architectures/streaming-data-lake",
+                "data-engineering/data-characteristics-and-stores",
+                "data-engineering/file-formats-and-compression",
+                "redshift/federated-queries-and-zero-etl",
+                "athena/federated-queries-and-drivers",
+                "lake-formation/permissions-model-and-location-registration",
+                "lake-formation/lf-tags",
+                "lake-formation/data-filters",
+                "lake-formation/hybrid-access-and-data-mesh",
+                "lakehouse/iceberg-fundamentals",
+                "lakehouse/iceberg-sql-operations",
+                "lakehouse/iceberg-table-maintenance",
+                "lakehouse/lakehouse-architecture",
+                "s3-tables/table-buckets-and-maintenance",
+                "s3-tables/access-integration-and-replication",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse",
+                "reference-architectures/change-data-capture-to-a-lakehouse",
+                "reference-architectures/governed-cross-account-data-sharing",
+                "sagemaker-unified-studio/domains-units-and-projects",
+                "redshift/operations-troubleshooting",
+                "redshift/basics"
+              ]
+            },
+            {
+              "id": "1.5.s2",
+              "kind": "skill",
+              "text": "Design real-time and batch analytics pipelines (for example, by using Amazon EMR, Amazon Redshift, Amazon Managed Streaming for Apache Kafka [Amazon MSK], Amazon AppFlow).",
+              "sections": [
+                "emr/distributed-processing-workloads",
+                "redshift/data-warehouse-workloads",
+                "redshift/design-details",
+                "msk/managed-kafka-clusters",
+                "appflow/saas-data-integration",
+                "kinesis-data-streams/retention-and-replay",
+                "firehose/destinations-and-buffering",
+                "managed-service-for-apache-flink/stream-processing-workloads",
+                "opensearch/log-ingestion-search-and-dashboards",
+                "quicksight/datasets-visuals-and-dashboards",
+                "reference-architectures/streaming-data-lake",
+                "data-engineering/stream-windows-and-state",
+                "data-pipelines/choosing-a-processing-engine",
+                "redshift/distribution-sort-keys-and-encodings",
+                "redshift/workload-management-and-concurrency-scaling",
+                "redshift/node-types-serverless-and-cost",
+                "redshift/streaming-ingestion",
+                "redshift/federated-queries-and-zero-etl",
+                "emr/instance-fleets-scaling-and-cost",
+                "quicksight/security-and-private-access",
+                "msk/topics-partitions-and-consumers",
+                "msk/broker-types-and-storage",
+                "msk/connect-and-delivery",
+                "msk/authentication-and-encryption",
+                "msk/choosing-kinesis-or-msk",
+                "msk/resilience-and-cross-account-design",
+                "managed-service-for-apache-flink/parallelism-scaling-and-operations",
+                "kinesis-data-streams/operations-in-depth",
+                "kinesis-data-streams/consumer-lag-and-throttling",
+                "dms/s3-and-redshift-targets",
+                "dynamodb/exports-and-ttl-archiving",
+                "reference-architectures/change-data-capture-to-a-lakehouse",
+                "dynamodb/design-details-2",
+                "kinesis-video-streams/video-ingestion-and-processing",
+                "quicksight/data-sources-and-reader-pricing",
+                "dms/redshift-setup-and-offline-loads"
+              ]
+            },
+            {
+              "id": "1.5.s3",
+              "kind": "skill",
+              "text": "Select appropriate database services based on workload requirements such as access patterns, consistency needs, and scalability (for example, Amazon RDS, Amazon Aurora, Amazon DynamoDB, Amazon Redshift).",
+              "sections": [
+                "rds/design-details",
+                "rds/more-essentials",
+                "aurora/design-details",
+                "aurora/storage-replicas-and-auto-scaling",
+                "dynamodb/basics",
+                "dynamodb/indexes-and-read-consistency",
+                "redshift/data-warehouse-workloads",
+                "documentdb/document-workloads-and-compatibility",
+                "keyspaces/serverless-cassandra-tables",
+                "neptune/graph-databases",
+                "memorydb/durable-in-memory-workloads",
+                "dynamodb/data-modeling-patterns",
+                "neptune/query-languages-and-bulk-loading",
+                "neptune/global-database-streams-and-search",
+                "database-design/purpose-built-database-selection",
+                "timestream/time-series-storage-and-ingestion",
+                "aurora/basics"
+              ]
+            },
+            {
+              "id": "1.5.s4",
+              "kind": "skill",
+              "text": "Design database scaling solutions to provide high availability (for example, by using read replicas, Amazon Aurora Global Database, Amazon DynamoDB global tables, Amazon RDS Multi-AZ deployments).",
+              "sections": [
+                "rds/multi-az-and-failover-tests",
+                "rds/read-replicas-and-regional-recovery",
+                "rds/proxy-connection-pooling",
+                "aurora/global-database-switchover-and-failover",
+                "aurora/operations-in-depth",
+                "aurora/storage-replicas-and-auto-scaling",
+                "aurora/serverless-v2-capacity-and-promotion",
+                "dynamodb/global-tables",
+                "dynamodb/capacity-scaling-and-throttling",
+                "elasticache/global-datastore",
+                "reference-architectures/multi-region-automated-failover",
+                "neptune/global-database-streams-and-search",
+                "database-design/purpose-built-database-selection",
+                "aurora/write-forwarding-and-write-scaling",
+                "dynamodb/operations-in-depth",
+                "aurora/basics"
+              ]
+            },
+            {
+              "id": "1.5.s5",
+              "kind": "skill",
+              "text": "Design storage architectures based on access patterns and performance requirements (for example, by using Amazon S3, Amazon EBS, Amazon EFS, Amazon FSx).",
+              "sections": [
+                "s3/storage-classes",
+                "s3/performance-and-large-uploads",
+                "s3/s3-files",
+                "ebs/volume-types",
+                "ebs/multi-attach",
+                "ebs/design-details-4",
+                "efs/regional-and-one-zone-file-systems",
+                "efs/replication-and-failover",
+                "fsx-for-lustre/parallel-storage-and-s3-integration",
+                "fsx-for-netapp-ontap/multiprotocol-storage-and-availability",
+                "fsx-for-openzfs/nfs-snapshots-and-clones",
+                "fsx-for-windows/smb-directory-integration-and-availability",
+                "ec2/instance-store-lifecycle",
+                "s3/choosing-block-file-and-object-storage",
+                "ebs/fast-snapshot-restore",
+                "efs/mount-targets-and-access-points",
+                "efs/basics",
+                "s3/buckets-objects-and-durability",
+                "fsx-for-windows/resizing-and-migration",
+                "fsx-for-lustre/basics",
+                "fsx-for-openzfs/basics",
+                "fsx-for-windows/basics",
+                "fsx-for-netapp-ontap/basics"
+              ]
+            },
+            {
+              "id": "1.5.s6",
+              "kind": "skill",
+              "text": "Design data caching strategies to optimize performance (for example, by using ElastiCache, DynamoDB Accelerator [DAX]).",
+              "sections": [
+                "elasticache/engines-replicas-and-multi-az",
+                "elasticache/use-cases-and-engine-choice",
+                "elasticache/operations-troubleshooting",
+                "elasticache/global-datastore",
+                "dynamodb/dax-read-caching",
+                "api-gateway/deployments-and-stages",
+                "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/ttl-stale-content-and-invalidation",
+                "memorydb/durable-in-memory-workloads",
+                "rds/proxy-connection-pooling",
+                "elasticache/hot-keys-stampedes-and-ttl-design",
+                "api-gateway/rest-api-structure-permissions-and-export"
+              ]
+            },
+            {
+              "id": "1.5.s7",
+              "kind": "skill",
+              "text": "Design data cataloging and cross-account data sharing patterns (for example, AWS Glue Data Catalog, Lake Formation, AWS Clean Rooms).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "lake-formation/data-lake-governance",
+                "data-exchange/third-party-data",
+                "glue/catalog-permissions-and-encryption",
+                "redshift/data-sharing",
+                "redshift/database-access-control",
+                "lake-formation/permissions-model-and-location-registration",
+                "lake-formation/lf-tags",
+                "lake-formation/engine-integration",
+                "lake-formation/cross-account-sharing-and-resource-links",
+                "lake-formation/hybrid-access-and-data-mesh",
+                "clean-rooms/collaborations-and-analysis-rules",
+                "lakehouse/lakehouse-architecture",
+                "s3-tables/access-integration-and-replication",
+                "data-exchange/product-types-and-delivery",
+                "iam-identity-center/trusted-identity-propagation",
+                "reference-architectures/governed-cross-account-data-sharing",
+                "sagemaker-unified-studio/catalog-publishing-and-subscriptions",
+                "s3/requester-pays-and-presigned-urls"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "name": "Security, Compliance, and Governance",
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": "Design identity security architectures.",
+          "items": [
+            {
+              "id": "2.1.s1",
+              "kind": "skill",
+              "text": "Implement identity federation by using standard protocols (for example, AWS IAM Identity Center, SAML 2.0, OpenID Connect, System for Cross-domain Identity Management [SCIM]).",
+              "sections": [
+                "iam-identity-center/identity-sources-permission-sets-and-sessions",
+                "iam/saml-and-oidc-federation",
+                "iam/design-details-2",
+                "iam/operations-in-depth",
+                "directory-service/managed-ad-ad-connector-and-simple-ad",
+                "reference-architectures/secure-multi-account-access",
+                "iam-identity-center/multi-account-administration",
+                "iam-identity-center/scim-provisioning-and-troubleshooting",
+                "iam-identity-center/trusted-identity-propagation",
+                "iam/oidc-workloads-and-outbound-federation",
+                "client-vpn/remote-user-connectivity",
+                "directory-service/sizing-resilience-and-trusts"
+              ]
+            },
+            {
+              "id": "2.1.s2",
+              "kind": "skill",
+              "text": "Design application authentication and authorization solutions (for example, by using Amazon Cognito user pools, identity pools, OAuth 2.0, Amazon EKS Pod Identity).",
+              "sections": [
+                "cognito/user-pools-and-identity-pools",
+                "cognito/design-details",
+                "cognito/operations-in-depth",
+                "cognito/operations-troubleshooting",
+                "eks/pod-identity",
+                "api-gateway/authentication-and-api-keys",
+                "api-gateway/design-details",
+                "elastic-load-balancing/alb-authentication-and-certificates",
+                "elastic-load-balancing/design-details",
+                "verified-permissions/policy-stores-and-cedar",
+                "lambda/design-details",
+                "cognito/oauth-flows-and-machine-to-machine",
+                "verified-permissions/cognito-and-api-gateway-integration",
+                "reference-architectures/multi-tenant-saas-application",
+                "cloudfront/signed-urls-and-cookies"
+              ]
+            },
+            {
+              "id": "2.1.s3",
+              "kind": "skill",
+              "text": "Design least-privilege access controls such as cross-account access and temporary credentials (for example, by using IAM roles, IAM policies, permissions boundaries, external IDs, session policies, attribute-based access control [ABAC]).",
+              "sections": [
+                "iam/cross-account-roles-and-resource-policies",
+                "iam/policy-evaluation",
+                "iam/permissions-boundaries-and-session-policies",
+                "iam/external-id-and-mfa-conditions",
+                "iam/rbac-and-abac",
+                "iam/sts-sessions-and-role-chaining",
+                "iam/passrole-and-service-linked-roles",
+                "iam/access-analyzer",
+                "iam/operations-in-depth",
+                "iam/operations-in-depth-3",
+                "iam/resource-policy-principal-edge-cases",
+                "reference-architectures/secure-multi-account-access",
+                "ec2/hibernation-user-data-and-instance-connect",
+                "s3/operations-in-depth-2",
+                "s3/access-points-and-cors",
+                "iam/credentials-and-mfa",
+                "iam/identities-roles-and-instance-profiles",
+                "lambda/execution-roles-and-resource-policies",
+                "iam/more-essentials",
+                "iam/design-details",
+                "efs/mount-targets-and-access-points"
+              ]
+            },
+            {
+              "id": "2.1.s4",
+              "kind": "skill",
+              "text": "Design data perimeter controls and external access validation solutions (for example, by using AWS Identity and Access Management Access Analyzer, VPC endpoint policies, AWS Verified Access).",
+              "sections": [
+                "iam/access-analyzer",
+                "iam/operations-in-depth",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/design-details-4",
+                "organizations/resource-control-policies",
+                "organizations/service-control-policies",
+                "organizations/declarative-policies",
+                "verified-access/zero-trust-app-access",
+                "verified-access/multi-account-and-non-http-access",
+                "multi-account-strategy/data-perimeters",
+                "s3/access-points-and-cors",
+                "vpc/operations-in-depth"
+              ]
+            },
+            {
+              "id": "2.1.s5",
+              "kind": "skill",
+              "text": "Design workload identities for hybrid and multi-cloud environments (for example, by using IAM Roles Anywhere).",
+              "sections": [
+                "iam/roles-anywhere",
+                "private-ca/private-certificates-and-trust",
+                "iam/saml-and-oidc-federation",
+                "systems-manager/managed-nodes-and-hybrid-activation",
+                "iam/roles-anywhere-in-depth",
+                "iam/oidc-workloads-and-outbound-federation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Design solutions to implement encryption and key management strategies.",
+          "items": [
+            {
+              "id": "2.2.s1",
+              "kind": "skill",
+              "text": "Implement encryption at rest by using customer managed keys and automatic key rotation (for example, by using AWS KMS).",
+              "sections": [
+                "kms/key-rotation",
+                "kms/key-policies-and-grants",
+                "kms/multi-region-keys",
+                "kms/envelope-encryption-and-context",
+                "kms/design-details",
+                "kms/design-details-2",
+                "kms/operations-in-depth",
+                "kms/operations-in-depth-2",
+                "kms/operations-in-depth-3",
+                "kms/imported-key-material",
+                "kms/key-disablement-and-deletion",
+                "kms/custom-key-stores",
+                "s3/encryption-and-bucket-keys",
+                "ebs/encryption-and-regional-copies",
+                "rds/encryption-authentication-and-maintenance",
+                "multi-tenancy/tenant-keys-throttling-and-metering",
+                "kms/organization-key-strategy",
+                "reference-architectures/multi-tenant-saas-application",
+                "s3/operations-in-depth-2",
+                "ebs/design-details-3",
+                "s3/operations-in-depth",
+                "ec2/nitro-enclaves",
+                "ec2/ami-scope-and-sharing"
+              ]
+            },
+            {
+              "id": "2.2.s2",
+              "kind": "skill",
+              "text": "Implement encryption in transit by using certificate management (for example, TLS 1.3, AWS Certificate Manager [ACM], AWS Private CA).",
+              "sections": [
+                "acm/public-certificates-and-domain-validation",
+                "acm/renewal-imports-and-exports",
+                "acm/operations-in-depth",
+                "private-ca/private-certificates-and-trust",
+                "cloudfront/tls-and-field-level-encryption",
+                "elastic-load-balancing/operations-in-depth-2",
+                "elastic-load-balancing/alb-authentication-and-certificates",
+                "elastic-load-balancing/load-balancer-types",
+                "network-firewall/firewall-endpoints-and-routing",
+                "direct-connect/private-connectivity-and-encryption",
+                "acm/end-to-end-tls-policies",
+                "private-ca/shared-cas-and-mutual-tls",
+                "s3/public-access-and-object-ownership",
+                "rds/design-details-4",
+                "rds/operations-troubleshooting",
+                "cloudfront/origin-settings"
+              ]
+            },
+            {
+              "id": "2.2.s3",
+              "kind": "skill",
+              "text": "Implement dedicated hardware security modules to comply with regulations (for example, AWS CloudHSM).",
+              "sections": [
+                "cloudhsm/dedicated-hsm-workloads",
+                "cloudhsm/operations-in-depth",
+                "cloudhsm/operations-troubleshooting",
+                "kms/custom-key-stores",
+                "kms/external-key-store-architecture",
+                "cloudhsm/multi-account-and-multi-region-recovery",
+                "kms/encryption-at-rest-and-in-transit"
+              ]
+            },
+            {
+              "id": "2.2.s4",
+              "kind": "skill",
+              "text": "Design post-quantum cryptography strategies (for example, by using AWS KMS with Module-Lattice Digital Signature Algorithm [ML-DSA], Module-Lattice-Based Key-Encapsulation Mechanism [ML-KEM]).",
+              "sections": [
+                "elastic-load-balancing/operations-in-depth-2",
+                "kms/imported-key-material",
+                "kms/post-quantum-migration-and-hybrid-tls",
+                "kms/ml-dsa-and-ml-kem-keys"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Design multi-account governance and compliance solutions.",
+          "items": [
+            {
+              "id": "2.3.s1",
+              "kind": "skill",
+              "text": "Design organizational structures that include features such as guardrails, landing zones, and automated account provisioning (for example, by using AWS Organizations, OUs, AWS Control Tower, AWS Control Tower Account Factory).",
+              "sections": [
+                "control-tower/landing-zone-and-shared-accounts",
+                "control-tower/control-behaviors-and-guidance",
+                "control-tower/account-factory-and-enrollment",
+                "control-tower/account-factory-for-terraform",
+                "control-tower/landing-zone-drift",
+                "control-tower/operations-in-depth",
+                "organizations/accounts-ous-and-consolidated-billing",
+                "organizations/operations-in-depth",
+                "organizations/declarative-policies",
+                "multi-account-strategy/account-boundaries-and-shared-services",
+                "multi-account-strategy/baseline-rollout-and-delegation",
+                "cloudformation/stackset-permissions-and-targeting",
+                "reference-architectures/governed-multi-account-landing-zone",
+                "control-tower/account-factory-basics"
+              ]
+            },
+            {
+              "id": "2.3.s2",
+              "kind": "skill",
+              "text": "Implement centralized logging and configuration management solutions, including solutions for AI model invocations and responses (for example, by using AWS CloudTrail organization trails, AWS Config aggregation, AWS GuardDuty, Amazon Security Lake, AWS Security Hub, Amazon CloudWatch Logs).",
+              "sections": [
+                "cloudtrail/organization-trails",
+                "cloudtrail/log-integrity-and-protection",
+                "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/lake",
+                "config/aggregators-and-advanced-queries",
+                "security-lake/ocsf-and-central-lake",
+                "security-hub/cross-account-and-region-aggregation",
+                "security-hub/central-configuration-policies",
+                "guardduty/organization-enablement-and-response",
+                "cloudwatch/subscription-filters-and-central-log-delivery",
+                "cloudwatch/cross-account-observability",
+                "bedrock/security-and-monitoring",
+                "multi-account-strategy/defense-in-depth-and-audit-architecture",
+                "reference-architectures/centralized-observability",
+                "reference-architectures/governed-multi-account-landing-zone",
+                "security-lake/subscribers-and-rollup-regions",
+                "reference-architectures/genai-gateway-across-accounts",
+                "bedrock-agentcore/networking-and-multi-account",
+                "genai-observability/invocation-logging",
+                "genai-observability/centralized-ai-logging",
+                "cloudtrail/event-history-and-event-types",
+                "route53/public-dns-query-logging",
+                "guardduty/data-sources-and-threat-findings",
+                "cloudtrail/insights",
+                "config/recorders-and-configuration-history",
+                "route53/resolver-query-logging",
+                "guardduty/operations-in-depth",
+                "waf/web-acl-logs",
+                "s3/inventory-and-access-logging",
+                "cloudtrail/basics"
+              ]
+            },
+            {
+              "id": "2.3.s3",
+              "kind": "skill",
+              "text": "Configure cross-account resource sharing (for example, AWS Resource Access Manager [AWS RAM], AWS Transit Gateway).",
+              "sections": [
+                "resource-access-manager/resource-sharing-and-invitations",
+                "resource-access-manager/operations-in-depth",
+                "transit-gateway/attachments-route-tables-and-sharing",
+                "multi-account-strategy/account-boundaries-and-shared-services",
+                "multi-account-strategy/operations-in-depth",
+                "route53/cross-account-dns-sharing",
+                "organizations/trusted-access-and-delegated-administration",
+                "vpc-lattice/auth-policies-and-cross-account-sharing",
+                "ec2/operations-in-depth"
+              ]
+            },
+            {
+              "id": "2.3.s4",
+              "kind": "skill",
+              "text": "Design policy enforcement by using SCPs and RCPs.",
+              "sections": [
+                "organizations/service-control-policies",
+                "organizations/resource-control-policies",
+                "organizations/operations-in-depth",
+                "organizations/declarative-policies",
+                "iam/policy-evaluation",
+                "multi-account-strategy/baseline-rollout-and-delegation",
+                "organizations/scp-and-rcp-rollout",
+                "multi-account-strategy/data-perimeters",
+                "ec2/design-details-6"
+              ]
+            },
+            {
+              "id": "2.3.s5",
+              "kind": "skill",
+              "text": "Implement automated compliance monitoring (for example, by using AWS Config rules, AWS Security Hub CSPM).",
+              "sections": [
+                "config/managed-custom-and-proactive-rules",
+                "config/conformance-packs-and-organization-rules",
+                "config/automation-remediation-and-retries",
+                "config/aggregators-and-advanced-queries",
+                "config/operations-in-depth",
+                "security-hub/findings-standards-and-config-dependency",
+                "security-hub/central-configuration-policies",
+                "security-hub/automation-rules-and-custom-actions",
+                "control-tower/control-behaviors-and-guidance",
+                "reference-architectures/automated-security-remediation",
+                "ec2/design-details-6",
+                "config/operations-in-depth-2",
+                "systems-manager/inventory-and-compliance-reporting",
+                "detective/finding-investigation",
+                "firewall-manager/waf-policies-and-scope",
+                "trusted-advisor/security-check-remediation"
+              ]
+            },
+            {
+              "id": "2.3.s6",
+              "kind": "skill",
+              "text": "Configure automated vulnerability scanning and patch management (for example, by using Amazon Inspector, AWS Systems Manager Patch Manager).",
+              "sections": [
+                "inspector/ec2-ecr-and-lambda-scanning",
+                "inspector/ami-scanning-and-finding-prioritization",
+                "inspector/findings-reports-and-remediation",
+                "inspector/operations-in-depth",
+                "systems-manager/patch-baselines-and-groups",
+                "systems-manager/patch-compliance-and-remediation",
+                "systems-manager/quick-setup-patch-policies",
+                "systems-manager/maintenance-windows",
+                "reference-architectures/fleet-patching-and-golden-images",
+                "inspector/organization-enablement",
+                "systems-manager/inventory-and-compliance-reporting"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Design architectures to meet compliance requirements.",
+          "items": [
+            {
+              "id": "2.4.s1",
+              "kind": "skill",
+              "text": "Design architectures to meet data protection requirements (for example, by implementing encryption, access controls, audit logging).",
+              "sections": [
+                "s3/object-lock",
+                "s3/public-access-and-object-ownership",
+                "s3/encryption-and-bucket-keys",
+                "macie/sensitive-data-discovery-and-jobs",
+                "macie/organization-administration",
+                "cloudwatch/log-encryption-and-data-protection",
+                "cloudtrail/log-integrity-and-protection",
+                "backup/vault-lock-and-air-gapped-vaults",
+                "sns/message-data-protection",
+                "reference-architectures/governed-multi-account-landing-zone",
+                "multi-account-strategy/regulated-workload-architecture",
+                "macie/design-details",
+                "ec2/nitro-enclaves",
+                "aurora/activity-audit-logs-and-upgrades"
+              ]
+            },
+            {
+              "id": "2.4.s2",
+              "kind": "skill",
+              "text": "Design solutions to meet regulatory requirements such as data sovereignty controls.",
+              "sections": [
+                "control-tower/control-behaviors-and-guidance",
+                "global-infrastructure/multi-region-use-cases",
+                "organizations/service-control-policies",
+                "ai-security-governance/data-governance",
+                "artifact/compliance-programs",
+                "outposts/service-link-local-gateway-and-ha",
+                "outposts/s3-on-outposts-and-data-residency",
+                "multi-account-strategy/digital-sovereignty"
+              ]
+            },
+            {
+              "id": "2.4.s3",
+              "kind": "skill",
+              "text": "Implement audit trail management for regulated workloads, including for AI services.",
+              "sections": [
+                "cloudtrail/organization-trails",
+                "cloudtrail/log-integrity-and-protection",
+                "cloudtrail/lake",
+                "cloudtrail/trails-and-event-selectors",
+                "audit-manager/assessments-and-evidence",
+                "backup/restore-testing-and-audit-evidence",
+                "bedrock/security-and-monitoring",
+                "ai-security-governance/ai-api-audit-events",
+                "genai-observability/centralized-ai-logging",
+                "config/recorders-and-configuration-history",
+                "s3/inventory-and-access-logging",
+                "cloudtrail/basics",
+                "aurora/activity-audit-logs-and-upgrades"
+              ]
+            },
+            {
+              "id": "2.4.s4",
+              "kind": "skill",
+              "text": "Design data residency controls such as AWS Region-specific deployments and transfer restrictions.",
+              "sections": [
+                "organizations/service-control-policies",
+                "iam/policy-evaluation",
+                "control-tower/control-behaviors-and-guidance",
+                "bedrock/pricing-and-throughput",
+                "global-infrastructure/more-essentials",
+                "bedrock/cross-region-inference-permissions",
+                "outposts/s3-on-outposts-and-data-residency",
+                "global-infrastructure/local-zones-design",
+                "multi-account-strategy/region-and-residency-controls",
+                "multi-account-strategy/digital-sovereignty",
+                "genai-architecture/residency-edge-and-hybrid"
+              ]
+            },
+            {
+              "id": "2.4.s5",
+              "kind": "skill",
+              "text": "Implement compliance evidence collection and reporting solutions (for example, by using AWS Artifact).",
+              "sections": [
+                "artifact/reports-and-agreements",
+                "artifact/compliance-programs",
+                "audit-manager/assessments-and-evidence",
+                "config/conformance-packs-and-organization-rules",
+                "security-hub/findings-standards-and-config-dependency",
+                "backup/restore-testing-and-audit-evidence",
+                "audit-manager/organization-evidence-collection"
+              ]
+            },
+            {
+              "id": "2.4.s6",
+              "kind": "skill",
+              "text": "Implement risk assessment solutions for cloud architectures such as threat modeling and mitigation strategies.",
+              "sections": [
+                "security-agent/basics",
+                "well-architected/well-architected-tool",
+                "shared-responsibility/threat-modeling-and-risk"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.5",
+          "title": "Design security and responsible AI controls.",
+          "items": [
+            {
+              "id": "2.5.s1",
+              "kind": "skill",
+              "text": "Implement content filtering and compliance controls for generative AI services (for example, by using Amazon Bedrock Guardrails).",
+              "sections": [
+                "bedrock/guardrails",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "ai-security-governance/grounding-and-hallucinations",
+                "bedrock/security-and-monitoring",
+                "reference-architectures/rag-generative-ai-application",
+                "reference-architectures/genai-gateway-across-accounts",
+                "bedrock-guardrails/policies-strengths-and-versions",
+                "bedrock-guardrails/runtime-application-and-streaming",
+                "bedrock-guardrails/organization-enforcement",
+                "bedrock-agentcore/policy-and-interceptors"
+              ]
+            },
+            {
+              "id": "2.5.s2",
+              "kind": "skill",
+              "text": "Implement access controls for generative and agentic AI applications (for example, by using Amazon Bedrock AgentCore Identity).",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "bedrock/invocation-permissions",
+                "verified-permissions/policy-stores-and-cedar",
+                "reference-architectures/ai-agent-with-tools",
+                "bedrock-knowledge-bases/connectors-and-document-access-control",
+                "reference-architectures/governed-agent-platform",
+                "ai-security-governance/governed-data-access-for-rag",
+                "bedrock-agentcore/identity-flows",
+                "bedrock-agentcore/policy-and-interceptors"
+              ]
+            },
+            {
+              "id": "2.5.s3",
+              "kind": "skill",
+              "text": "Design human oversight workflows that include approval mechanisms for AI operations (for example, by using AWS Step Functions).",
+              "sections": [
+                "step-functions/task-token-callbacks",
+                "agentic-ai/agents-and-tools",
+                "bedrock-agentcore/agentcore-services",
+                "systems-manager/automation-runbooks-and-approvals",
+                "reference-architectures/ai-agent-with-tools",
+                "reference-architectures/monitoring-and-automated-remediation",
+                "step-functions/human-approval-workflow",
+                "reference-architectures/governed-agent-platform",
+                "bedrock-agentcore/harness-tools-and-approvals"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "name": "Cost-Optimized Architecture Design",
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": "Design architectures based on AWS pricing models.",
+          "items": [
+            {
+              "id": "3.1.s1",
+              "kind": "skill",
+              "text": "Select appropriate purchase options based on usage patterns, including commitment-based and capacity-based options (for example, provisioned capacity, Reserved Instances, AWS Savings Plans, Spot Instances, On-Demand Instances).",
+              "sections": [
+                "ec2/purchasing-options",
+                "ec2/reserved-instance-flexibility-and-sharing",
+                "ec2/more-essentials-2",
+                "ec2/design-details",
+                "ec2/fleets-and-spot-requests",
+                "billing-and-cost-management/more-essentials",
+                "billing-and-cost-management/cost-explorer",
+                "ecs/capacity-providers",
+                "emr/distributed-processing-workloads",
+                "dynamodb/design-details",
+                "lambda/concurrency-controls",
+                "reference-architectures/cost-optimized-batch-processing",
+                "redshift/node-types-serverless-and-cost",
+                "rds/database-cost-levers",
+                "billing-and-cost-management/commitments-beyond-ec2",
+                "cloudfront/cost-levers",
+                "billing-and-cost-management/savings-plans-and-reservation-mechanics",
+                "ec2/capacity-reservations-and-capacity-blocks",
+                "ec2/reserved-instance-application"
+              ]
+            },
+            {
+              "id": "3.1.s2",
+              "kind": "skill",
+              "text": "Design cost-optimized architectures to meet workload requirements (for example, by using Graviton-based instances, AWS Step Functions Standard Workflows or Express Workflows, AWS Lambda functions).",
+              "sections": [
+                "step-functions/standard-and-express",
+                "step-functions/service-integration-patterns",
+                "lambda/memory-timeout-and-snapstart",
+                "lambda/design-details-2",
+                "lambda/design-details-3",
+                "ec2/design-details-5",
+                "ec2/design-details-3",
+                "fargate/compute-and-isolation",
+                "reference-architectures/cost-optimized-batch-processing",
+                "reference-architectures/serverless-event-driven-application",
+                "step-functions/workflow-cost-and-nesting",
+                "lambda/cost-and-power-tuning",
+                "ec2/graviton-migration-decisions",
+                "eventbridge/scheduler",
+                "batch/managed-batch-computing",
+                "batch/jobs-queues-and-compute-environments"
+              ]
+            },
+            {
+              "id": "3.1.s3",
+              "kind": "skill",
+              "text": "Implement rightsizing and scaling strategies based on performance metrics (for example, by using AWS Compute Optimizer, scheduled scaling, target tracking policies, AWS Fargate Spot).",
+              "sections": [
+                "compute-optimizer/basics",
+                "compute-optimizer/resource-rightsizing",
+                "compute-optimizer/operations-in-depth",
+                "application-auto-scaling/scalable-targets-and-policies",
+                "ec2-auto-scaling/scaling-policy-selection",
+                "ec2-auto-scaling/target-tracking-metrics-and-warmup",
+                "ec2-auto-scaling/operations-in-depth",
+                "ec2-auto-scaling/warm-pools",
+                "ecs/service-auto-scaling",
+                "ecs/capacity-providers",
+                "ecs/operations-in-depth",
+                "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "billing-and-cost-management/cost-explorer",
+                "trusted-advisor/basics",
+                "compute-optimizer/organization-recommendations-and-scheduling"
+              ]
+            },
+            {
+              "id": "3.1.s4",
+              "kind": "skill",
+              "text": "Optimize costs for AI/ML workloads by selecting the appropriate service tier, implementing batching strategies, and designing caching patterns (for example, by using Amazon Bedrock, Amazon SageMaker AI).",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "sagemaker-ai/inference-options",
+                "ec2/accelerated-computing-for-ai",
+                "generative-ai/lifecycle-and-model-selection",
+                "bedrock/choosing-capacity-and-service-tiers",
+                "bedrock/capacity-planning-and-token-quotas",
+                "bedrock/batch-inference-jobs",
+                "sagemaker-inference/asynchronous-and-batch-transform",
+                "sagemaker-inference/multi-model-and-pipeline-endpoints",
+                "sagemaker-inference/inference-components",
+                "genai-architecture/model-routing-and-cascades",
+                "genai-cost-and-performance/prompt-caching-in-depth",
+                "genai-cost-and-performance/semantic-and-response-caching",
+                "genai-cost-and-performance/price-performance-and-chargeback",
+                "sagemaker-training/spot-checkpoints-and-warm-pools",
+                "sagemaker-training/instances-and-reserved-capacity",
+                "bedrock/model-customization",
+                "sagemaker-ai/domains-endpoint-limits-and-closed-services"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Optimize data transfer and network costs.",
+          "items": [
+            {
+              "id": "3.2.s1",
+              "kind": "skill",
+              "text": "Design content delivery architectures, origin selection strategies, caching strategies, and failover patterns (for example, by using Amazon CloudFront, Amazon CloudFront Origin Shield).",
+              "sections": [
+                "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/ttl-stale-content-and-invalidation",
+                "cloudfront/origin-shield",
+                "cloudfront/origin-failover",
+                "cloudfront/design-details-3",
+                "cloudfront/functions-and-lambda-at-edge",
+                "cloudfront/origin-access-control",
+                "cloudfront/operations-in-depth",
+                "reference-architectures/edge-protection",
+                "reference-architectures/multi-region-automated-failover",
+                "disaster-recovery/data-plane-and-control-plane-failover",
+                "global-accelerator/regional-endpoint-routing",
+                "cloudfront/vpc-origins",
+                "cloudfront/cost-levers",
+                "s3/more-essentials",
+                "cloudfront/signed-urls-and-cookies",
+                "cloudfront/operations-troubleshooting",
+                "cloudfront/custom-error-pages",
+                "cloudfront/origin-settings",
+                "cloudfront/video-on-demand-delivery"
+              ]
+            },
+            {
+              "id": "3.2.s2",
+              "kind": "skill",
+              "text": "Optimize data transfer costs by using strategies such as private connectivity, Regional traffic patterns, and inter-Availability Zone/inter-Region strategies (for example, by using VPC endpoints, NAT gateways, Availability Zone-aware architectures).",
+              "sections": [
+                "billing-and-cost-management/data-transfer-costs",
+                "billing-and-cost-management/design-details-2",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/ip-addressing-and-nat-instances",
+                "vpc/design-details-4",
+                "privatelink/interface-endpoints-and-private-access",
+                "elastic-load-balancing/cross-zone-balancing",
+                "dynamodb/encryption-and-private-access",
+                "direct-connect/basics",
+                "direct-connect/connections-lags-and-gateways",
+                "fargate/private-subnet-connectivity",
+                "vpc/az-aware-traffic-and-nat-costs",
+                "privatelink/centralized-endpoints-and-costs",
+                "direct-connect/sitelink-and-transfer-costs",
+                "reference-architectures/centralized-inspection-and-egress",
+                "ec2/design-details-7",
+                "lambda/vpc-connectivity",
+                "s3/requester-pays-and-presigned-urls"
+              ]
+            },
+            {
+              "id": "3.2.s3",
+              "kind": "skill",
+              "text": "Configure cost-aware, multi-Region data replication (for example, by using Amazon S3 Cross-Region Replication, Amazon DynamoDB global tables).",
+              "sections": [
+                "s3/replication",
+                "s3/batch-replication",
+                "s3/replication-time-control-and-monitoring",
+                "dynamodb/global-tables",
+                "aurora/global-database-switchover-and-failover",
+                "ecr/image-replication",
+                "elasticache/global-datastore",
+                "secrets-manager/regional-replication",
+                "billing-and-cost-management/data-transfer-costs",
+                "s3/cost-aware-replication",
+                "s3/design-details-5"
+              ]
+            },
+            {
+              "id": "3.2.s4",
+              "kind": "skill",
+              "text": "Design cost-effective network architectures (for example, by using AWS Transit Gateway data processing charges, AWS PrivateLink pricing models).",
+              "sections": [
+                "transit-gateway/basics",
+                "transit-gateway/attachments-route-tables-and-sharing",
+                "vpc/route-tables-and-peering",
+                "vpc/ip-addressing-and-nat-instances",
+                "privatelink/basics",
+                "privatelink/interface-endpoints-and-private-access",
+                "resource-access-manager/resource-sharing-and-invitations",
+                "reference-architectures/hybrid-network-hub",
+                "privatelink/cross-region-and-resource-endpoints",
+                "privatelink/centralized-endpoints-and-costs",
+                "transit-gateway/choosing-multi-vpc-connectivity",
+                "cloud-wan/inspection-migration-and-costs",
+                "vpc-lattice/tcp-resources-costs-and-observability",
+                "network-firewall/centralized-inspection-architecture",
+                "reference-architectures/centralized-inspection-and-egress",
+                "elastic-load-balancing/network-load-balancer-design"
+              ]
+            },
+            {
+              "id": "3.2.s5",
+              "kind": "skill",
+              "text": "Optimize data transfer costs for AI/ML workloads by using strategies such as cross-Region inference routing.",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "bedrock/cross-region-inference-permissions"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Design cost allocation and visibility solutions.",
+          "items": [
+            {
+              "id": "3.3.s1",
+              "kind": "skill",
+              "text": "Design tagging strategies for cost allocation (for example, by using tags for business units, projects, and environments).",
+              "sections": [
+                "billing-and-cost-management/cost-allocation-tags",
+                "billing-and-cost-management/operations-troubleshooting",
+                "organizations/accounts-ous-and-consolidated-billing",
+                "cloudformation/stack-tags",
+                "service-catalog/template-constraints-and-tagoptions",
+                "service-catalog/notification-and-tag-update-constraints",
+                "billing-and-cost-management/tagging-strategy-and-backfill",
+                "service-catalog/operations-troubleshooting"
+              ]
+            },
+            {
+              "id": "3.3.s2",
+              "kind": "skill",
+              "text": "Configure cost reporting and analytics solutions that use detailed billing data (for example, by using AWS Cost Explorer, AWS Cost and Usage Reports).",
+              "sections": [
+                "billing-and-cost-management/cost-and-usage-reports",
+                "billing-and-cost-management/cost-explorer",
+                "billing-and-cost-management/design-details-2",
+                "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "athena/basics",
+                "athena/partitions-and-columnar-formats",
+                "quicksight/datasets-visuals-and-dashboards",
+                "athena/performance-and-cost-controls",
+                "billing-and-cost-management/cur-2-and-cost-explorer-at-scale"
+              ]
+            },
+            {
+              "id": "3.3.s3",
+              "kind": "skill",
+              "text": "Implement policy-based tagging enforcement for cost allocation (for example, by using SCPs, AWS Config rules, tag policies).",
+              "sections": [
+                "organizations/service-control-policies",
+                "organizations/accounts-ous-and-consolidated-billing",
+                "organizations/declarative-policies",
+                "config/managed-custom-and-proactive-rules",
+                "config/automation-remediation-and-retries",
+                "cloudformation/hooks",
+                "service-catalog/template-constraints-and-tagoptions",
+                "iam/rbac-and-abac",
+                "organizations/tag-policies-and-enforcement",
+                "service-catalog/operations-troubleshooting"
+              ]
+            },
+            {
+              "id": "3.3.s4",
+              "kind": "skill",
+              "text": "Implement chargeback and showback capabilities for cost allocation (for example, by using cost categories, split cost allocation, token usage monitoring for Amazon Bedrock).",
+              "sections": [
+                "billing-and-cost-management/cost-allocation-tags",
+                "billing-and-cost-management/more-essentials-2",
+                "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "bedrock/security-and-monitoring",
+                "s3/storage-lens",
+                "bedrock/inference-profiles-and-cost-attribution",
+                "billing-and-cost-management/cost-categories-and-split-charges",
+                "billing-and-cost-management/split-cost-allocation-for-containers",
+                "billing-and-cost-management/budget-actions-and-anomaly-monitors-at-scale",
+                "reference-architectures/multi-tenant-saas-application",
+                "reference-architectures/genai-gateway-across-accounts",
+                "genai-cost-and-performance/price-performance-and-chargeback",
+                "dynamodb/design-details-2"
+              ]
+            },
+            {
+              "id": "3.3.s5",
+              "kind": "skill",
+              "text": "Configure cost monitoring and alerting solutions that include budget thresholds and anomaly detection (for example, by using AWS Budgets, AWS Cost Anomaly Detection).",
+              "sections": [
+                "billing-and-cost-management/budgets",
+                "billing-and-cost-management/more-essentials",
+                "billing-and-cost-management/more-essentials-2",
+                "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "billing-and-cost-management/design-details",
+                "billing-and-cost-management/operations-troubleshooting",
+                "cloudwatch/basics",
+                "billing-and-cost-management/budget-actions-and-anomaly-monitors-at-scale"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Optimize storage and database costs.",
+          "items": [
+            {
+              "id": "3.4.s1",
+              "kind": "skill",
+              "text": "Implement intelligent storage tiering and lifecycle policies (for example, by using Amazon S3 Intelligent-Tiering, S3 Lifecycle policies, S3 Glacier storage classes, Amazon EFS lifecycle policies).",
+              "sections": [
+                "s3/storage-classes",
+                "s3/lifecycle-and-retention",
+                "s3/glacier-retrieval",
+                "s3/storage-lens",
+                "s3/design-details",
+                "efs/regional-and-one-zone-file-systems",
+                "ebs/snapshot-lifecycle-management",
+                "ecr/lifecycle-policies",
+                "reference-architectures/cost-optimized-batch-processing",
+                "s3/storage-class-analysis-and-tiering-economics",
+                "fsx-for-netapp-ontap/fsx-storage-tiering"
+              ]
+            },
+            {
+              "id": "3.4.s2",
+              "kind": "skill",
+              "text": "Optimize block storage costs by selecting appropriate volume types and provisioning appropriate input/output operations per second (IOPS) (for example, Amazon EBS gp3 volumes, EBS gp2 volumes, Provisioned IOPS).",
+              "sections": [
+                "ebs/volume-types",
+                "ebs/volume-types-basics",
+                "ebs/design-details-4",
+                "ebs/design-details-2",
+                "ebs/snapshot-lifecycle-management",
+                "compute-optimizer/resource-rightsizing",
+                "ebs/volume-cost-decisions-and-gp3-migration",
+                "ebs/basics"
+              ]
+            },
+            {
+              "id": "3.4.s3",
+              "kind": "skill",
+              "text": "Optimize database costs by selecting appropriate capacity modes and reserved capacity (for example, DynamoDB capacity modes, Amazon RDS reserved DB instances, Amazon Aurora serverless, Aurora I/O-Optimized, Database Savings Plans).",
+              "sections": [
+                "dynamodb/capacity-scaling-and-throttling",
+                "dynamodb/design-details",
+                "aurora/storage-configurations-and-babelfish",
+                "aurora/serverless-v2-capacity-and-promotion",
+                "aurora/operations-in-depth",
+                "rds/more-essentials",
+                "rds/design-details",
+                "billing-and-cost-management/more-essentials",
+                "ec2/more-essentials-2",
+                "dynamodb/dax-read-caching",
+                "elasticache/use-cases-and-engine-choice",
+                "redshift/node-types-serverless-and-cost",
+                "rds/database-cost-levers",
+                "billing-and-cost-management/commitments-beyond-ec2"
+              ]
+            },
+            {
+              "id": "3.4.s4",
+              "kind": "skill",
+              "text": "Implement backup and disaster recovery mechanisms that use cost-optimized retention policies (for example, by using AWS Backup, Amazon Data Lifecycle Manager).",
+              "sections": [
+                "backup/plans-vaults-and-recovery-points",
+                "backup/cross-region-copies-and-pitr-limits",
+                "backup/organization-backup-policies",
+                "backup/cross-account-copies",
+                "ebs/snapshot-lifecycle-management",
+                "rds/backups-and-point-in-time-recovery",
+                "disaster-recovery/recovery-strategy-selection",
+                "reference-architectures/backup-and-cross-region-restore",
+                "s3/lifecycle-and-retention",
+                "ebs/lifecycle-manager-cross-account-and-archiving",
+                "backup/retention-and-copy-costs"
+              ]
+            },
+            {
+              "id": "3.4.s5",
+              "kind": "skill",
+              "text": "Design cost-effective observability solutions that include features such as log filtering, metric aggregation, and retention optimization.",
+              "sections": [
+                "cloudwatch/log-groups-and-retention",
+                "cloudwatch/subscription-filters-and-central-log-delivery",
+                "cloudwatch/metric-filters-and-patterns",
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/s3-log-exports",
+                "cloudwatch/metric-streams",
+                "cloudtrail/design-details",
+                "cloudtrail/trails-and-event-selectors",
+                "vpc/flow-logs",
+                "vpc/design-details-3",
+                "xray/sampling-rules",
+                "waf/operations-in-depth",
+                "cloudwatch/observability-cost-design",
+                "lambda/test-events-and-structured-logs",
+                "opensearch/storage-tiers-mappings-and-migration"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "name": "Resilience, Migration, and Business Continuity",
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": "Design migration strategies by using AWS frameworks.",
+          "items": [
+            {
+              "id": "4.1.s1",
+              "kind": "skill",
+              "text": "Design discovery and portfolio assessment solutions to map dependencies and plan migration waves.",
+              "sections": [
+                "cloud-adoption/migration-planning-tools",
+                "cloud-adoption/migration-strategies",
+                "cloud-adoption/more-essentials",
+                "cloud-adoption/hybrid-images-and-discovery",
+                "cloud-adoption/migration-services",
+                "cloud-adoption/more-essentials-2",
+                "reference-architectures/data-center-migration",
+                "transform/agentic-modernization",
+                "transform/discovery-and-wave-planning",
+                "cloud-adoption/portfolio-assessment-and-business-case"
+              ]
+            },
+            {
+              "id": "4.1.s2",
+              "kind": "skill",
+              "text": "Implement rehosting strategies (for example, by using AWS Transform MGN [previously known as AWS Application Migration Service], AWS Transform).",
+              "sections": [
+                "cloud-adoption/migration-services",
+                "cloud-adoption/hybrid-images-and-discovery",
+                "cloud-adoption/more-essentials-2",
+                "reference-architectures/data-center-migration",
+                "vmware-cloud-on-aws/vmware-workloads-on-aws",
+                "transform-mgn/replication-and-network-design",
+                "transform-mgn/test-cutover-and-post-launch",
+                "transform/vmware-and-network-conversion"
+              ]
+            },
+            {
+              "id": "4.1.s3",
+              "kind": "skill",
+              "text": "Design database and data migration strategies (for example, by using AWS Database Migration Service, AWS DataSync).",
+              "sections": [
+                "dms/basics",
+                "dms/full-load-and-change-data-capture",
+                "dms/design-details",
+                "dms/operations-in-depth",
+                "dms/schema-conversion-tool",
+                "datasync/basics",
+                "datasync/online-data-transfer",
+                "snow-family/offline-transfer-and-edge-devices",
+                "snow-family/basics",
+                "transfer-family/managed-file-transfer-endpoints",
+                "storage-gateway/file-gateways",
+                "storage-gateway/volume-and-tape-gateways",
+                "s3/performance-and-large-uploads",
+                "direct-connect/private-connectivity-and-encryption",
+                "aurora/storage-replicas-and-auto-scaling",
+                "reference-architectures/data-center-migration",
+                "dms/cdc-sources-and-checkpoints",
+                "dms/mappings-lobs-and-validation",
+                "dms/migration-design-and-fallback",
+                "dms/native-migration-paths",
+                "datasync/task-design-at-scale",
+                "datasync/choosing-a-data-movement-service",
+                "reference-architectures/change-data-capture-to-a-lakehouse",
+                "opensearch/basics",
+                "opensearch/storage-tiers-mappings-and-migration",
+                "dms/redshift-setup-and-offline-loads",
+                "fsx-for-windows/resizing-and-migration"
+              ]
+            },
+            {
+              "id": "4.1.s4",
+              "kind": "skill",
+              "text": "Design replatforming strategies that use managed services to reduce operational overhead (for example, Amazon RDS, Amazon Aurora, Amazon ECS, AWS Lambda).",
+              "sections": [
+                "cloud-adoption/migration-strategies",
+                "rds/managed-vs-self-managed-databases",
+                "rds/more-essentials",
+                "rds/design-details-3",
+                "aurora/storage-configurations-and-babelfish",
+                "app2container/application-containerization-and-availability",
+                "app2container/operations-in-depth",
+                "elastic-beanstalk/basics",
+                "elastic-beanstalk/applications-environments-and-roles",
+                "ecs/task-definitions-tasks-and-services",
+                "amazon-mq/managed-message-brokers",
+                "msk/managed-kafka-clusters",
+                "fsx-for-windows/smb-directory-integration-and-availability",
+                "reference-architectures/container-microservices",
+                "reference-architectures/data-center-migration",
+                "rds/blue-green-deployments",
+                "dms/migration-design-and-fallback",
+                "dms/native-migration-paths",
+                "database-design/purpose-built-database-selection",
+                "ecs/choosing-an-orchestrator-and-compute",
+                "cloud-adoption/replatforming-decisions",
+                "workspaces/virtual-desktops-and-secure-browser",
+                "rds/design-details-7",
+                "elastic-beanstalk/database-lifecycle",
+                "codedeploy/agent-setup",
+                "elastic-beanstalk/worker-environments",
+                "connect/contact-center",
+                "app-runner/web-application-deployment-and-availability",
+                "elastic-beanstalk/design-details",
+                "connect/flows-and-integrations",
+                "workspaces/directories-networking-and-continuity",
+                "ses/email-authentication",
+                "ses/email-sending"
+              ]
+            },
+            {
+              "id": "4.1.s5",
+              "kind": "skill",
+              "text": "Implement refactor strategies such as microservices decomposition, serverless adoption, and incremental modernization patterns (for example, strangler fig pattern).",
+              "sections": [
+                "reference-architectures/container-microservices",
+                "reference-architectures/serverless-event-driven-application",
+                "event-processing-patterns/routing-queuing-and-streaming",
+                "event-processing-patterns/durable-fan-out",
+                "scalable-architectures/scaling-state-and-coupling",
+                "cloud-adoption/migration-strategies",
+                "amazon-mq/managed-message-brokers",
+                "api-gateway/design-details-2",
+                "elastic-load-balancing/load-balancer-types",
+                "step-functions/saga-and-compensation",
+                "event-processing-patterns/choreography-and-transactional-outbox",
+                "modernization-patterns/strangler-fig-and-anti-corruption-layer",
+                "modernization-patterns/decomposing-a-monolith",
+                "reference-architectures/incremental-modernization-of-a-monolith",
+                "lambda/packages-layers-and-extensions"
+              ]
+            },
+            {
+              "id": "4.1.s6",
+              "kind": "skill",
+              "text": "Modernize legacy workloads, including mainframes, applications, and databases.",
+              "sections": [
+                "transform/agentic-modernization",
+                "cloud-adoption/more-essentials-2",
+                "aurora/storage-configurations-and-babelfish",
+                "dms/schema-conversion-tool",
+                "dms/design-details",
+                "app2container/application-containerization-and-availability",
+                "dms/migration-design-and-fallback",
+                "database-design/purpose-built-database-selection",
+                "transform/mainframe-dotnet-and-sql-server",
+                "opsworks/retirement-and-migration",
+                "opsworks/legacy-stacks-and-lifecycle-events",
+                "data-pipeline/legacy-data-workflows"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Design disaster recovery architectures.",
+          "items": [
+            {
+              "id": "4.2.s1",
+              "kind": "skill",
+              "text": "Design disaster recovery solutions to meet business requirements (for example, RTO, RPO, costs).",
+              "sections": [
+                "disaster-recovery/rto-and-rpo",
+                "disaster-recovery/recovery-strategy-selection",
+                "disaster-recovery/availability-replication-and-backup",
+                "disaster-recovery/data-plane-and-control-plane-failover",
+                "reference-architectures/multi-region-warm-standby",
+                "reference-architectures/multi-region-automated-failover",
+                "reference-architectures/backup-and-cross-region-restore",
+                "aurora/global-database-switchover-and-failover",
+                "dynamodb/global-tables",
+                "rds/read-replicas-and-regional-recovery",
+                "elasticache/global-datastore",
+                "rds/design-details-5",
+                "ebs/snapshots-and-cross-az-recovery",
+                "ebs/fast-snapshot-restore",
+                "rds/operations-troubleshooting",
+                "redshift/snapshots-and-audit-logs"
+              ]
+            },
+            {
+              "id": "4.2.s2",
+              "kind": "skill",
+              "text": "Configure continuous replication to recover quickly from incidents (for example, by using AWS Elastic Disaster Recovery).",
+              "sections": [
+                "elastic-disaster-recovery/basics",
+                "elastic-disaster-recovery/replication-and-staging",
+                "elastic-disaster-recovery/drills-failover-and-failback",
+                "disaster-recovery/recovery-runbooks-and-failback",
+                "elastic-disaster-recovery/network-accounts-and-launch-settings"
+              ]
+            },
+            {
+              "id": "4.2.s3",
+              "kind": "skill",
+              "text": "Establish disaster recovery assessment and recovery procedures (for example, by using AWS Resilience Hub, AWS Systems Manager runbooks).",
+              "sections": [
+                "resilience-hub/application-models-and-resiliency-policies",
+                "resilience-hub/assessments-drift-and-pipeline-checks",
+                "disaster-recovery/recovery-runbooks-and-failback",
+                "systems-manager/automation-runbooks-and-approvals",
+                "systems-manager/cross-account-and-region-automation",
+                "application-recovery-controller/routing-controls",
+                "resilience-hub/sops-alarms-and-measured-recovery",
+                "disaster-recovery/automation-runbooks-from-the-recovery-region"
+              ]
+            },
+            {
+              "id": "4.2.s4",
+              "kind": "skill",
+              "text": "Implement multi-Region disaster recovery solutions that include features such as data replication and failover (for example, by using Amazon Route 53 health checks, AWS Global Accelerator, Amazon Application Recovery Controller).",
+              "sections": [
+                "route53/endpoint-and-calculated-health-checks",
+                "route53/alarm-based-health-checks",
+                "route53/dns-failover-and-testing",
+                "route53/alias-records-and-target-health",
+                "route53/routing-policies",
+                "route53/operations-in-depth",
+                "application-recovery-controller/routing-controls",
+                "global-accelerator/regional-endpoint-routing",
+                "aurora/global-database-switchover-and-failover",
+                "aurora/operations-in-depth",
+                "dynamodb/global-tables",
+                "s3/replication",
+                "s3/multi-region-access-points",
+                "s3/replication-time-control-and-monitoring",
+                "kms/multi-region-keys",
+                "secrets-manager/regional-replication",
+                "disaster-recovery/data-plane-and-control-plane-failover",
+                "reference-architectures/multi-region-automated-failover",
+                "reference-architectures/multi-region-warm-standby",
+                "cloudfront/origin-failover",
+                "ecr/image-replication",
+                "msk/resilience-and-cross-account-design",
+                "aurora/write-forwarding-and-write-scaling",
+                "eks/multi-cluster-and-regional-recovery",
+                "application-recovery-controller/region-switch",
+                "reference-architectures/multi-region-eks-platform",
+                "redshift/snapshots-and-audit-logs"
+              ]
+            },
+            {
+              "id": "4.2.s5",
+              "kind": "skill",
+              "text": "Establish disaster recovery testing and validation procedures (for example, by using AWS Resilience Hub).",
+              "sections": [
+                "disaster-recovery/recovery-drills-and-game-days",
+                "resilience-hub/assessments-drift-and-pipeline-checks",
+                "backup/restore-testing-and-audit-evidence",
+                "elastic-disaster-recovery/drills-failover-and-failback",
+                "testing-in-pipelines/failover-test-planning",
+                "fis/experiment-templates-and-targets",
+                "fis/stop-conditions-and-recovery",
+                "route53/dns-failover-and-testing",
+                "resilience-hub/sops-alarms-and-measured-recovery",
+                "disaster-recovery/recovery-time-budget"
+              ]
+            },
+            {
+              "id": "4.2.s6",
+              "kind": "skill",
+              "text": "Implement multi-cluster container strategies to provide high availability and disaster recovery (for example, by using Amazon EKS, Amazon ECS).",
+              "sections": [
+                "ecs/capacity-providers",
+                "ecs/design-details-3",
+                "eks/cluster-compute-options",
+                "eks/deployments-and-readiness",
+                "eks/pod-and-node-scaling",
+                "ecr/image-replication",
+                "reference-architectures/container-microservices",
+                "reference-architectures/multi-region-automated-failover",
+                "eks-anywhere/on-premises-kubernetes",
+                "eks/high-availability-settings",
+                "eks/multi-cluster-and-regional-recovery",
+                "reference-architectures/multi-region-eks-platform"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Design solutions to meet business continuity and resiliency requirements.",
+          "items": [
+            {
+              "id": "4.3.s1",
+              "kind": "skill",
+              "text": "Configure centralized backup governance and cross-account backup policies (for example, by using AWS Backup).",
+              "sections": [
+                "backup/organization-backup-policies",
+                "backup/cross-account-copies",
+                "backup/cross-region-copies-and-pitr-limits",
+                "backup/plans-vaults-and-recovery-points",
+                "backup/operations-in-depth",
+                "backup/restore-testing-and-audit-evidence",
+                "backup/vault-lock-and-air-gapped-vaults",
+                "multi-account-strategy/baseline-rollout-and-delegation",
+                "organizations/trusted-access-and-delegated-administration",
+                "reference-architectures/backup-and-cross-region-restore",
+                "backup/organization-governance-and-audit-manager"
+              ]
+            },
+            {
+              "id": "4.3.s2",
+              "kind": "skill",
+              "text": "Design failover tests and measure recovery times (for example, by using AWS Fault Injection Service, Amazon Route 53 health checks).",
+              "sections": [
+                "fis/experiment-templates-and-targets",
+                "fis/stop-conditions-and-recovery",
+                "fis/cross-account-experiments",
+                "testing-in-pipelines/failover-test-planning",
+                "disaster-recovery/recovery-drills-and-game-days",
+                "route53/dns-failover-and-testing",
+                "route53/operations-in-depth",
+                "route53/endpoint-and-calculated-health-checks",
+                "application-recovery-controller/zonal-shift-and-autoshift",
+                "rds/multi-az-and-failover-tests",
+                "resilience-hub/assessments-drift-and-pipeline-checks",
+                "disaster-recovery/recovery-time-budget",
+                "cloudwatch/synthetics-and-rum-in-depth"
+              ]
+            },
+            {
+              "id": "4.3.s3",
+              "kind": "skill",
+              "text": "Design technically resilient architectures that have features such as redundancy, fault tolerance, and self-healing capabilities.",
+              "sections": [
+                "availability-targets/dependency-and-redundancy-calculations",
+                "availability-targets/static-stability-basics",
+                "availability-targets/failure-domains-and-spare-capacity",
+                "reference-architectures/three-tier-web-application",
+                "reference-architectures/multi-region-automated-failover",
+                "ec2-auto-scaling/health-checks-and-grace-periods",
+                "elastic-load-balancing/target-health-and-fail-open",
+                "elastic-load-balancing/cross-zone-balancing",
+                "rds/multi-az-and-failover-tests",
+                "rds/proxy-connection-pooling",
+                "ec2/automatic-instance-recovery",
+                "ec2/placement-groups-and-efa",
+                "application-recovery-controller/zonal-shift-and-autoshift",
+                "application-recovery-controller/zonal-shift",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "route53/alias-records-and-target-health",
+                "elasticache/engines-replicas-and-multi-az",
+                "aurora/storage-replicas-and-auto-scaling",
+                "availability-targets/cells-and-shuffle-sharding",
+                "availability-targets/graceful-degradation-and-load-shedding",
+                "reference-architectures/multi-tenant-saas-application",
+                "ec2/ip-addresses-and-network-interfaces",
+                "ec2-auto-scaling/health-check-depth-and-replacement"
+              ]
+            },
+            {
+              "id": "4.3.s4",
+              "kind": "skill",
+              "text": "Protect data against ransomware and accidental deletion (for example, by using Amazon S3 Object Lock, Amazon EBS snapshot lock, AWS Backup Vault Lock).",
+              "sections": [
+                "s3/object-lock",
+                "s3/versioning-and-delete-markers",
+                "backup/vault-lock-and-air-gapped-vaults",
+                "backup/cross-account-copies",
+                "backup/restore-testing-and-audit-evidence",
+                "ebs/snapshot-lifecycle-management",
+                "dynamodb/backups-and-point-in-time-recovery",
+                "rds/backups-and-point-in-time-recovery",
+                "organizations/service-control-policies",
+                "organizations/resource-control-policies",
+                "reference-architectures/backup-and-cross-region-restore",
+                "ebs/snapshot-lock-and-public-access-block",
+                "backup/ransomware-recovery",
+                "s3/design-details-7",
+                "s3/operations-in-depth-3",
+                "s3/design-details-5",
+                "s3/operations-in-depth-4",
+                "s3/more-essentials"
+              ]
+            },
+            {
+              "id": "4.3.s5",
+              "kind": "skill",
+              "text": "Implement chaos engineering with controlled failure scenarios (for example, by using AWS Fault Injection Service experiment templates, steady-state hypotheses).",
+              "sections": [
+                "fis/experiment-templates-and-targets",
+                "fis/stop-conditions-and-recovery",
+                "fis/cross-account-experiments",
+                "disaster-recovery/recovery-drills-and-game-days",
+                "reference-architectures/multi-region-automated-failover",
+                "resilience-hub/assessments-drift-and-pipeline-checks",
+                "fis/experiment-design-and-steady-state",
+                "fis/scenario-library-and-workload-actions"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "name": "Operational Excellence and Automation",
+      "tasks": [
+        {
+          "id": "5.1",
+          "title": "Design infrastructure as code.",
+          "items": [
+            {
+              "id": "5.1.s1",
+              "kind": "skill",
+              "text": "Implement infrastructure as code by using declarative and imperative approaches (for example, AWS CloudFormation, AWS CDK).",
+              "sections": [
+                "cloudformation/change-sets-and-update-behavior",
+                "cloudformation/deletion-and-replacement-policies",
+                "cloudformation/nested-stacks",
+                "cloudformation/cross-stack-exports",
+                "cloudformation/cross-account-and-region-outputs",
+                "cloudformation/custom-resources",
+                "cloudformation/macros-and-transforms",
+                "cloudformation/reusable-modules",
+                "cloudformation/update-rollback-recovery",
+                "cloudformation/alarm-rollback-triggers",
+                "cloudformation/auto-scaling-update-policies",
+                "cloudformation/bootstrap-helpers-and-signals",
+                "cloudformation/service-roles-and-capabilities",
+                "cloudformation/stack-policies",
+                "cloudformation/creation-and-deletion-failures",
+                "cloudformation/operations-in-depth-2",
+                "cloudformation/parameters-mappings-and-conditions",
+                "cdk/apps-stacks-and-constructs",
+                "cdk/synthesis-and-deployment",
+                "cdk/bootstrap-resources-and-roles",
+                "cdk/context-and-lookups",
+                "cdk/assertions-and-snapshot-tests",
+                "cdk/development-and-resource-management-commands",
+                "cdk/operations-in-depth",
+                "configuration-management/provisioning-tool-selection",
+                "sam/build-package-and-deploy",
+                "sam/templates-and-globals",
+                "service-catalog/products-portfolios-and-versions",
+                "cloudformation/import-generate-and-refactor-stacks",
+                "s3/operations-in-depth-4",
+                "cloudformation/template-structure-and-dependencies",
+                "elastic-beanstalk/configuration-files-and-hooks",
+                "cloudformation/design-details-2",
+                "cloudformation/operations-in-depth",
+                "cloudformation/operations-troubleshooting"
+              ]
+            },
+            {
+              "id": "5.1.s2",
+              "kind": "skill",
+              "text": "Design policy as code to perform proactive validation, enforcement, and drift remediation (for example, by using AWS CloudFormation Hooks, AWS CDK aspects, AWS Config rules, SCPs).",
+              "sections": [
+                "cloudformation/hooks",
+                "cloudformation/drift-detection-and-remediation",
+                "cloudformation/stack-policies",
+                "cdk/aspects-and-synthesis-checks",
+                "cdk/assertions-and-snapshot-tests",
+                "config/managed-custom-and-proactive-rules",
+                "config/automation-remediation-and-retries",
+                "config/conformance-packs-and-organization-rules",
+                "config/operations-in-depth",
+                "organizations/service-control-policies",
+                "organizations/resource-control-policies",
+                "organizations/declarative-policies",
+                "control-tower/control-behaviors-and-guidance",
+                "iam/access-analyzer",
+                "iam/permissions-boundaries-and-session-policies",
+                "service-catalog/template-constraints-and-tagoptions",
+                "service-catalog/launch-constraints",
+                "reference-architectures/automated-security-remediation",
+                "cloudformation/guard-rules-and-hooks-in-pipelines"
+              ]
+            },
+            {
+              "id": "5.1.s3",
+              "kind": "skill",
+              "text": "Manage secrets in infrastructure code (for example, by using AWS Secrets Manager, AWS Systems Manager Parameter Store).",
+              "sections": [
+                "cloudformation/dynamic-references",
+                "codebuild/environment-variables-and-secrets",
+                "secrets-manager/managed-and-lambda-rotation",
+                "secrets-manager/secret-versions-and-runtime-access",
+                "secrets-manager/cross-account-access",
+                "secrets-manager/regional-replication",
+                "systems-manager/parameter-store-tiers-and-policies",
+                "systems-manager/securestring-encryption",
+                "systems-manager/cross-account-parameter-sharing",
+                "ecs/task-and-execution-roles",
+                "cdk/secrets-in-cdk-code",
+                "systems-manager/operations-in-depth-2",
+                "secrets-manager/rotation-failures-and-client-caching"
+              ]
+            },
+            {
+              "id": "5.1.s4",
+              "kind": "skill",
+              "text": "Design multi-account and multi-Region infrastructure deployments (for example, by using CloudFormation StackSets).",
+              "sections": [
+                "cloudformation/stacksets-basics",
+                "cloudformation/stackset-permissions-and-targeting",
+                "cloudformation/stackset-rollout-and-recovery",
+                "cloudformation/cross-account-and-region-outputs",
+                "cdk/cross-account-trust",
+                "cdk/bootstrap-resources-and-roles",
+                "cdk/pipelines-and-approval-steps",
+                "control-tower/account-factory-and-enrollment",
+                "control-tower/account-factory-for-terraform",
+                "multi-account-strategy/baseline-rollout-and-delegation",
+                "organizations/trusted-access-and-delegated-administration",
+                "service-catalog/stackset-constraints",
+                "service-catalog/portfolio-sharing-and-local-access",
+                "resource-access-manager/resource-sharing-and-invitations",
+                "resource-access-manager/operations-in-depth",
+                "reference-architectures/cross-account-deployment-pipeline",
+                "reference-architectures/governed-multi-account-landing-zone"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Design CI/CD and DevSecOps pipelines.",
+          "items": [
+            {
+              "id": "5.2.s1",
+              "kind": "skill",
+              "text": "Design CI/CD solutions to orchestrate automated build and deployment pipelines (for example, by using AWS CodePipeline, AWS CodeBuild, AWS CodeDeploy, AWS CodeCommit).",
+              "sections": [
+                "codepipeline/stages-actions-and-triggers",
+                "codepipeline/artifacts-and-variables",
+                "codepipeline/pipeline-types-and-execution-modes",
+                "codepipeline/cloudformation-actions",
+                "codepipeline/test-and-invoke-actions",
+                "codepipeline/manual-approvals",
+                "codepipeline/execution-recovery-and-notifications",
+                "codepipeline/container-deployment-artifacts",
+                "codebuild/buildspec-phases",
+                "codebuild/artifacts-and-exported-variables",
+                "codebuild/build-caching",
+                "codebuild/container-image-builds",
+                "codebuild/vpc-builds",
+                "codebuild/pull-request-builds",
+                "codebuild/exit-codes-and-failure-handling",
+                "codebuild/service-role-and-troubleshooting",
+                "codedeploy/applications-and-deployment-groups",
+                "codedeploy/lifecycle-hooks",
+                "codecommit/repository-events",
+                "codecommit/branch-protection",
+                "codecommit/pull-request-approvals",
+                "codeartifact/cross-account-access",
+                "reference-architectures/container-delivery-pipeline",
+                "reference-architectures/cross-account-deployment-pipeline",
+                "ecr/scan-gates-and-findings-export",
+                "codedeploy/agent-setup",
+                "device-farm/device-and-browser-tests",
+                "codedeploy/appspec-and-file-handling",
+                "codecommit/repositories-and-git-access",
+                "codebuild/basics",
+                "codebuild/operations-in-depth",
+                "codepipeline/pipeline-structure-and-providers"
+              ]
+            },
+            {
+              "id": "5.2.s2",
+              "kind": "skill",
+              "text": "Implement security scanning in pipelines to assess vulnerabilities and sign artifacts (for example, by using Amazon Inspector, Amazon ECR image scanning).",
+              "sections": [
+                "codepipeline/security-scan-actions",
+                "ecr/image-scanning",
+                "ecr/repositories-and-image-tags",
+                "inspector/ec2-ecr-and-lambda-scanning",
+                "inspector/ami-scanning-and-finding-prioritization",
+                "inspector/findings-reports-and-remediation",
+                "lambda/versions-and-aliases",
+                "testing-in-pipelines/quality-gates-and-evidence",
+                "testing-in-pipelines/test-types-and-stage-placement",
+                "reference-architectures/container-delivery-pipeline",
+                "ecr/scan-gates-and-findings-export",
+                "signer/image-and-code-signing",
+                "inspector/code-security-and-cicd-scans",
+                "codeguru/reviewer-profiler-and-availability"
+              ]
+            },
+            {
+              "id": "5.2.s3",
+              "kind": "skill",
+              "text": "Configure multi-account and multi-Region deployment pipelines that include features such as role delegation and artifact promotion (for example, by using CodePipeline cross-account deployments).",
+              "sections": [
+                "codepipeline/cross-account-deployments",
+                "codepipeline/cross-region-actions",
+                "codepipeline/cloudformation-actions",
+                "codebuild/artifacts-and-exported-variables",
+                "codeartifact/cross-account-access",
+                "ecr/cross-account-access",
+                "ecr/image-replication",
+                "ecr/repositories-and-image-tags",
+                "cdk/cross-account-trust",
+                "cdk/pipelines-and-approval-steps",
+                "cloudformation/stackset-rollout-and-recovery",
+                "reference-architectures/cross-account-deployment-pipeline",
+                "codepipeline/artifact-promotion-across-environments",
+                "reference-architectures/multi-region-eks-platform",
+                "ec2/operations-in-depth",
+                "ec2/ami-scope-and-sharing"
+              ]
+            },
+            {
+              "id": "5.2.s4",
+              "kind": "skill",
+              "text": "Evaluate AI/ML applications and validate outputs (for example, by using Amazon Bedrock Evaluations).",
+              "sections": [
+                "bedrock/model-evaluation",
+                "bedrock/prompt-management-and-flows",
+                "bedrock/guardrails",
+                "fm-evaluation/business-and-application-metrics",
+                "bedrock-agentcore/agentcore-services",
+                "ai-security-governance/grounding-and-hallucinations",
+                "bedrock/structured-outputs",
+                "reference-architectures/genai-evaluation-and-release-pipeline",
+                "bedrock-guardrails/moderation-pipelines",
+                "bedrock-agentcore/agent-evaluations",
+                "fm-evaluation/bedrock-evaluation-job-setup",
+                "fm-evaluation/evaluation-gates-in-pipelines"
+              ]
+            },
+            {
+              "id": "5.2.s5",
+              "kind": "skill",
+              "text": "Implement deployment strategies that provide rollback capabilities (for example, blue/green, canary, rolling deployments).",
+              "sections": [
+                "codedeploy/deployment-configurations",
+                "codedeploy/lambda-and-ecs-traffic-shifting",
+                "codedeploy/traffic-validation-hooks",
+                "codedeploy/rollbacks",
+                "codedeploy/ec2-blue-green",
+                "codedeploy/auto-scaling-integration",
+                "codedeploy/operations-in-depth",
+                "ecs/rolling-deployments",
+                "ecs/native-traffic-shifting",
+                "ecs/deployment-circuit-breaker-and-alarms",
+                "eks/canary-and-blue-green",
+                "elastic-beanstalk/rolling-deployment-policies",
+                "elastic-beanstalk/immutable-and-traffic-splitting",
+                "elastic-beanstalk/blue-green-environments",
+                "ec2-auto-scaling/instance-refresh",
+                "ec2-auto-scaling/refresh-checkpoints-and-rollback",
+                "deployment-strategies/traffic-shifting-and-health-gates",
+                "deployment-strategies/rollback-and-schema-compatibility",
+                "deployment-strategies/rollout-capacity-and-cost",
+                "deployment-strategies/mutable-and-immutable",
+                "api-gateway/canary-releases",
+                "sam/gradual-deployments",
+                "appconfig/deployment-strategies-and-alarm-rollback",
+                "rds/blue-green-deployments",
+                "cloudformation/alarm-rollback-triggers",
+                "cloudformation/auto-scaling-update-policies",
+                "reference-architectures/canary-release-with-automatic-rollback",
+                "reference-architectures/golden-image-pipeline",
+                "reference-architectures/real-time-inference-with-safe-rollout",
+                "elastic-beanstalk/configuration-files-and-hooks",
+                "elastic-beanstalk/database-lifecycle",
+                "elastic-beanstalk/operations-troubleshooting",
+                "elastic-beanstalk/operations-in-depth"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "Design observability and monitoring solutions.",
+          "items": [
+            {
+              "id": "5.3.s1",
+              "kind": "skill",
+              "text": "Implement observability by collecting metrics, logs, and distributed tracing by using standardized instrumentation (for example, by using Amazon CloudWatch, AWS X-Ray, AWS Distro for OpenTelemetry).",
+              "sections": [
+                "adot/instrumentation-collectors-and-exporters",
+                "adot/operations-in-depth",
+                "xray/traces-segments-and-propagation",
+                "xray/service-instrumentation",
+                "xray/sampling-rules",
+                "xray/annotations-metadata-and-groups",
+                "xray/operations-in-depth",
+                "xray/trace-analysis-and-retention",
+                "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/logs-insights",
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "cloudwatch/application-signals-and-slos",
+                "observability-strategy/signal-and-tool-selection",
+                "observability-strategy/incident-correlation-and-bottlenecks",
+                "managed-prometheus/workspaces-ingestion-and-promql",
+                "managed-prometheus/managed-collectors-and-remote-write",
+                "managed-grafana/workspaces-authentication-and-data-sources",
+                "reference-architectures/centralized-observability",
+                "cloudwatch/native-opentelemetry-ingestion",
+                "rds/storage-autoscaling-and-metrics",
+                "vpc/operations-in-depth-2",
+                "xray/design-details",
+                "elastic-load-balancing/error-metrics-and-access-logs",
+                "lambda/test-events-and-structured-logs",
+                "vpc/nat-traffic-in-flow-logs"
+              ]
+            },
+            {
+              "id": "5.3.s2",
+              "kind": "skill",
+              "text": "Implement monitoring for containerized applications (for example, by using Amazon ECS, Amazon EKS with Container Insights).",
+              "sections": [
+                "cloudwatch/container-insights",
+                "cloudwatch/application-signals-and-slos",
+                "ecs/task-troubleshooting",
+                "ecs/design-details",
+                "eks/pod-troubleshooting",
+                "adot/instrumentation-collectors-and-exporters",
+                "managed-prometheus/managed-collectors-and-remote-write",
+                "managed-prometheus/alerting-rules-and-sns",
+                "managed-grafana/workspaces-authentication-and-data-sources",
+                "reference-architectures/centralized-observability",
+                "reference-architectures/monitoring-and-automated-remediation",
+                "cloudwatch/container-observability-and-firelens"
+              ]
+            },
+            {
+              "id": "5.3.s3",
+              "kind": "skill",
+              "text": "Implement multi-account log aggregation with cross-account subscriptions and centralized archives (for example, by using Amazon CloudWatch Logs subscriptions, Amazon S3 archival storage tiers).",
+              "sections": [
+                "cloudwatch/subscription-filters-and-central-log-delivery",
+                "cloudwatch/cross-account-observability",
+                "cloudwatch/s3-log-exports",
+                "cloudwatch/log-groups-and-retention",
+                "cloudwatch/log-encryption-and-data-protection",
+                "cloudtrail/organization-trails",
+                "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/log-integrity-and-protection",
+                "cloudtrail/lake",
+                "s3/lifecycle-and-retention",
+                "s3/object-lock",
+                "security-lake/ocsf-and-central-lake",
+                "config/aggregators-and-advanced-queries",
+                "firehose/destinations-and-buffering",
+                "firehose/delivery-failures-and-backup",
+                "opensearch/log-ingestion-search-and-dashboards",
+                "opensearch/operations-in-depth",
+                "athena/s3-log-queries-and-permissions",
+                "reference-architectures/centralized-observability",
+                "opensearch/storage-tiers-mappings-and-migration"
+              ]
+            },
+            {
+              "id": "5.3.s4",
+              "kind": "skill",
+              "text": "Configure alerting solutions (for example, by using CloudWatch alarms, Amazon SNS, AWS Systems Manager).",
+              "sections": [
+                "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/alarm-evaluation-and-missing-data",
+                "cloudwatch/anomaly-detection",
+                "cloudwatch/metric-filters-and-patterns",
+                "cloudwatch/operations-in-depth",
+                "sns/topics-subscriptions-and-fan-out",
+                "sns/operations-in-depth",
+                "systems-manager/opscenter",
+                "systems-manager/incident-manager",
+                "eventbridge/event-buses-and-patterns",
+                "health/eventbridge-routing-and-region-coverage",
+                "cloudtrail/api-event-alerts",
+                "reference-architectures/monitoring-and-automated-remediation",
+                "reference-architectures/event-driven-operations",
+                "cloudtrail/insights",
+                "elastic-load-balancing/error-metrics-and-access-logs"
+              ]
+            },
+            {
+              "id": "5.3.s5",
+              "kind": "skill",
+              "text": "Monitor metrics for AI/ML workloads, including model performance, AI agent performance, inference latency, and model drift.",
+              "sections": [
+                "sagemaker-ai/mlops-and-governance",
+                "sagemaker-ai/inference-options",
+                "bedrock/security-and-monitoring",
+                "bedrock-agentcore/agentcore-services",
+                "reference-architectures/ai-agent-with-tools",
+                "sagemaker-mlops/drift-monitoring",
+                "bedrock-agentcore/observability-setup-and-metrics",
+                "bedrock-agentcore/agent-evaluations",
+                "genai-observability/runtime-metrics-and-alarms",
+                "genai-observability/tracing-and-dashboards"
+              ]
+            },
+            {
+              "id": "5.3.s6",
+              "kind": "skill",
+              "text": "Design monitoring solutions for the user experience by using strategies such as synthetic transactions and real user monitoring (for example, by using Amazon CloudWatch Synthetics, Amazon CloudWatch RUM).",
+              "sections": [
+                "cloudwatch/synthetics-and-release-diagnostics",
+                "cloudwatch/real-user-monitoring",
+                "cloudwatch/network-monitoring",
+                "route53/endpoint-and-calculated-health-checks",
+                "observability-strategy/signal-and-tool-selection",
+                "observability-strategy/incident-correlation-and-bottlenecks",
+                "cloudwatch/synthetics-and-rum-in-depth",
+                "route53/alarm-based-health-checks"
+              ]
+            },
+            {
+              "id": "5.3.s7",
+              "kind": "skill",
+              "text": "Design service-level objectives (SLOs) that have measurable indicators and alerts (for example, by using CloudWatch, CloudWatch Application Signals).",
+              "sections": [
+                "cloudwatch/application-signals-and-slos",
+                "availability-targets/downtime-budgets-and-nines",
+                "availability-targets/service-slas-and-workload-targets"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "Design operational automation and resilient systems.",
+          "items": [
+            {
+              "id": "5.4.s1",
+              "kind": "skill",
+              "text": "Implement health monitoring, capacity planning, and operational responses (for example, by using CloudWatch alarms, Amazon EventBridge, AWS Systems Manager, Service Quotas).",
+              "sections": [
+                "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/dashboards",
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "health/account-events-and-affected-resources",
+                "health/eventbridge-routing-and-region-coverage",
+                "health/operations-in-depth",
+                "eventbridge/event-buses-and-patterns",
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "eventbridge/cross-account-routing",
+                "service-quotas/quotas-and-increases",
+                "trusted-advisor/checks-and-event-notifications",
+                "systems-manager/opscenter",
+                "systems-manager/application-manager",
+                "ec2/design-details-5",
+                "ec2-auto-scaling/operations-in-depth",
+                "reference-architectures/event-driven-operations",
+                "reference-architectures/monitoring-and-automated-remediation",
+                "ec2/capacity-reservations-and-capacity-blocks",
+                "service-quotas/organization-quota-management",
+                "service-quotas/capacity-planning",
+                "ec2/placement-groups-and-efa",
+                "support/support-plans",
+                "elastic-beanstalk/health-and-deployment-troubleshooting"
+              ]
+            },
+            {
+              "id": "5.4.s2",
+              "kind": "skill",
+              "text": "Configure controlled remediation solutions that have safety constraints (for example, circuit breakers, rate limits, bulkhead patterns, retry patterns with exponential backoff).",
+              "sections": [
+                "systems-manager/rate-controls-and-error-thresholds",
+                "systems-manager/automation-runbooks-and-approvals",
+                "config/automation-remediation-and-retries",
+                "config/operations-in-depth",
+                "ecs/deployment-circuit-breaker-and-alarms",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "event-processing-patterns/operations-in-depth",
+                "lambda/concurrency-controls",
+                "lambda/idempotent-automation",
+                "step-functions/retry-and-catch",
+                "sdks/operations-in-depth",
+                "api-gateway/endpoint-types-and-throttling",
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "fis/stop-conditions-and-recovery",
+                "reference-architectures/automated-security-remediation",
+                "step-functions/circuit-breaker",
+                "availability-targets/cells-and-shuffle-sharding",
+                "availability-targets/graceful-degradation-and-load-shedding"
+              ]
+            },
+            {
+              "id": "5.4.s3",
+              "kind": "skill",
+              "text": "Configure auto scaling policies that are based on metrics and scheduled scaling policies (for example, target tracking scaling, predictive scaling for Auto Scaling groups).",
+              "sections": [
+                "ec2-auto-scaling/scaling-policy-selection",
+                "ec2-auto-scaling/target-tracking-metrics-and-warmup",
+                "ec2-auto-scaling/operations-in-depth",
+                "ec2-auto-scaling/warm-pools",
+                "ec2-auto-scaling/lifecycle-hooks",
+                "application-auto-scaling/scalable-targets-and-policies",
+                "ecs/service-auto-scaling",
+                "ecs/operations-in-depth",
+                "eks/pod-and-node-scaling",
+                "eks/operations-in-depth",
+                "dynamodb/capacity-scaling-and-throttling",
+                "aurora/storage-replicas-and-auto-scaling",
+                "lambda/concurrency-controls",
+                "ec2-auto-scaling/groups-launch-templates-and-az-balance",
+                "ec2-auto-scaling/design-details-2",
+                "dynamodb/operations-in-depth",
+                "ec2-auto-scaling/operations-troubleshooting",
+                "ec2-auto-scaling/mixed-purchases-and-capacity-rebalancing"
+              ]
+            },
+            {
+              "id": "5.4.s4",
+              "kind": "skill",
+              "text": "Design automated failure recovery solutions that use health checks and replacement strategies (for example, by using Auto Scaling health checks, Amazon ECS task replacement, AWS Lambda retry policies).",
+              "sections": [
+                "ec2-auto-scaling/health-checks-and-grace-periods",
+                "ec2-auto-scaling/design-details",
+                "ec2-auto-scaling/lifecycle-hooks",
+                "ec2-auto-scaling/instance-refresh",
+                "ec2/automatic-instance-recovery",
+                "elastic-load-balancing/target-health-and-fail-open",
+                "ecs/task-definitions-tasks-and-services",
+                "ecs/deployment-circuit-breaker-and-alarms",
+                "eks/deployments-and-readiness",
+                "lambda/invocation-and-retries",
+                "lambda/async-destinations-and-dead-letter-queues",
+                "lambda/queue-and-stream-event-sources",
+                "lambda/operations-in-depth",
+                "sqs/dead-letter-queues-and-redrive",
+                "route53/alias-records-and-target-health",
+                "rds/multi-az-and-failover-tests",
+                "reference-architectures/three-tier-web-application",
+                "ec2-auto-scaling/groups-launch-templates-and-az-balance",
+                "ec2-auto-scaling/health-check-depth-and-replacement"
+              ]
+            },
+            {
+              "id": "5.4.s5",
+              "kind": "skill",
+              "text": "Configure automated runbooks and incident response procedures for operational tasks such as patching, remediation, and scaling.",
+              "sections": [
+                "systems-manager/automation-runbooks-and-approvals",
+                "systems-manager/cross-account-and-region-automation",
+                "systems-manager/patch-baselines-and-groups",
+                "systems-manager/patch-compliance-and-remediation",
+                "systems-manager/quick-setup-patch-policies",
+                "systems-manager/maintenance-windows",
+                "systems-manager/run-command-and-remote-scripts",
+                "systems-manager/state-manager-associations",
+                "systems-manager/incident-manager",
+                "systems-manager/opscenter",
+                "systems-manager/rate-controls-and-error-thresholds",
+                "systems-manager/managed-nodes-and-hybrid-activation",
+                "systems-manager/session-manager",
+                "config/automation-remediation-and-retries",
+                "guardduty/organization-enablement-and-response",
+                "security-hub/automation-rules-and-custom-actions",
+                "incident-response/forensic-evidence-and-containment",
+                "reference-architectures/fleet-patching-and-golden-images",
+                "reference-architectures/incident-response-and-forensics",
+                "reference-architectures/automated-security-remediation",
+                "reference-architectures/event-driven-operations",
+                "guardduty/data-sources-and-threat-findings",
+                "guardduty/operations-in-depth",
+                "eventbridge/scheduler",
+                "detective/finding-investigation",
+                "systems-manager/operations-troubleshooting"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [],
+  "services": [
+    {
+      "category": "Analytics",
+      "services": [
+        {
+          "name": "Amazon AppFlow",
+          "unit": "appflow"
+        },
+        {
+          "name": "Amazon Athena",
+          "unit": "athena"
+        },
+        {
+          "name": "Amazon EMR",
+          "unit": "emr"
+        },
+        {
+          "name": "Amazon Kinesis Data Streams",
+          "unit": "kinesis-data-streams"
+        },
+        {
+          "name": "Amazon Managed Streaming for Apache Kafka (Amazon MSK)",
+          "unit": "msk"
+        },
+        {
+          "name": "Amazon OpenSearch Service",
+          "unit": "opensearch"
+        },
+        {
+          "name": "Amazon QuickSight",
+          "unit": "quicksight"
+        },
+        {
+          "name": "Amazon Redshift",
+          "unit": "redshift"
+        },
+        {
+          "name": "AWS Clean Rooms",
+          "unit": "clean-rooms"
+        },
+        {
+          "name": "AWS Glue",
+          "unit": "glue"
+        },
+        {
+          "name": "AWS Lake Formation",
+          "unit": "lake-formation"
+        }
+      ]
+    },
+    {
+      "category": "Application Integration",
+      "services": [
+        {
+          "name": "Amazon EventBridge",
+          "unit": "eventbridge"
+        },
+        {
+          "name": "Amazon MQ",
+          "unit": "amazon-mq"
+        },
+        {
+          "name": "Amazon SNS",
+          "unit": "sns"
+        },
+        {
+          "name": "Amazon SQS",
+          "unit": "sqs"
+        },
+        {
+          "name": "AWS Step Functions",
+          "unit": "step-functions"
+        }
+      ]
+    },
+    {
+      "category": "Cloud Financial Management",
+      "services": [
+        {
+          "name": "AWS Budgets",
+          "unit": "billing-and-cost-management"
+        },
+        {
+          "name": "AWS Cost and Usage Report",
+          "unit": "billing-and-cost-management"
+        },
+        {
+          "name": "AWS Cost Categories",
+          "sections": [
+            "billing-and-cost-management/cost-categories-and-split-charges"
+          ]
+        },
+        {
+          "name": "AWS Cost Explorer",
+          "unit": "billing-and-cost-management"
+        },
+        {
+          "name": "Reserved Instances",
+          "sections": [
+            "ec2/purchasing-options",
+            "ec2/reserved-instance-flexibility-and-sharing"
+          ]
+        },
+        {
+          "name": "Savings Plans",
+          "sections": [
+            "ec2/purchasing-options",
+            "billing-and-cost-management/savings-plans-and-reservation-mechanics"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Compute",
+      "services": [
+        {
+          "name": "Amazon EC2",
+          "unit": "ec2"
+        },
+        {
+          "name": "AWS Application Auto Scaling",
+          "unit": "application-auto-scaling"
+        },
+        {
+          "name": "AWS Elastic Beanstalk",
+          "unit": "elastic-beanstalk"
+        },
+        {
+          "name": "AWS Fargate",
+          "unit": "fargate"
+        },
+        {
+          "name": "AWS Lambda",
+          "unit": "lambda"
+        },
+        {
+          "name": "AWS Local Zones",
+          "sections": [
+            "global-infrastructure/more-essentials",
+            "global-infrastructure/local-zones-design"
+          ]
+        },
+        {
+          "name": "AWS Outposts",
+          "unit": "outposts"
+        }
+      ]
+    },
+    {
+      "category": "Containers",
+      "services": [
+        {
+          "name": "Amazon ECR",
+          "unit": "ecr"
+        },
+        {
+          "name": "Amazon ECS",
+          "unit": "ecs"
+        },
+        {
+          "name": "Amazon EKS",
+          "unit": "eks"
+        }
+      ]
+    },
+    {
+      "category": "Database",
+      "services": [
+        {
+          "name": "Amazon Aurora",
+          "unit": "aurora"
+        },
+        {
+          "name": "Amazon DocumentDB",
+          "unit": "documentdb"
+        },
+        {
+          "name": "Amazon DynamoDB",
+          "unit": "dynamodb"
+        },
+        {
+          "name": "Amazon ElastiCache",
+          "unit": "elasticache"
+        },
+        {
+          "name": "Amazon Keyspaces",
+          "unit": "keyspaces"
+        },
+        {
+          "name": "Amazon MemoryDB",
+          "unit": "memorydb"
+        },
+        {
+          "name": "Amazon Neptune",
+          "unit": "neptune"
+        },
+        {
+          "name": "Amazon RDS",
+          "unit": "rds"
+        },
+        {
+          "name": "Amazon Timestream",
+          "unit": "timestream"
+        }
+      ]
+    },
+    {
+      "category": "Developer Tools",
+      "services": [
+        {
+          "name": "AWS CDK",
+          "unit": "cdk"
+        },
+        {
+          "name": "AWS CloudFormation",
+          "unit": "cloudformation"
+        },
+        {
+          "name": "AWS CodeBuild",
+          "unit": "codebuild"
+        },
+        {
+          "name": "AWS CodeCommit",
+          "unit": "codecommit"
+        },
+        {
+          "name": "AWS CodeDeploy",
+          "unit": "codedeploy"
+        },
+        {
+          "name": "AWS CodePipeline",
+          "unit": "codepipeline"
+        },
+        {
+          "name": "AWS Distro for OpenTelemetry",
+          "unit": "adot"
+        },
+        {
+          "name": "AWS X-Ray",
+          "unit": "xray"
+        }
+      ]
+    },
+    {
+      "category": "Machine Learning and Artificial Intelligence",
+      "services": [
+        {
+          "name": "Amazon Bedrock",
+          "unit": "bedrock"
+        },
+        {
+          "name": "Amazon SageMaker AI",
+          "unit": "sagemaker-ai"
+        }
+      ]
+    },
+    {
+      "category": "Management and Governance",
+      "services": [
+        {
+          "name": "Amazon CloudWatch",
+          "unit": "cloudwatch"
+        },
+        {
+          "name": "AWS CloudTrail",
+          "unit": "cloudtrail"
+        },
+        {
+          "name": "AWS Compute Optimizer",
+          "unit": "compute-optimizer"
+        },
+        {
+          "name": "AWS Config",
+          "unit": "config"
+        },
+        {
+          "name": "AWS Control Tower",
+          "unit": "control-tower"
+        },
+        {
+          "name": "AWS Organizations",
+          "unit": "organizations"
+        },
+        {
+          "name": "AWS Resilience Hub",
+          "unit": "resilience-hub"
+        },
+        {
+          "name": "AWS Resource Access Manager (AWS RAM)",
+          "unit": "resource-access-manager"
+        },
+        {
+          "name": "AWS Systems Manager",
+          "unit": "systems-manager"
+        },
+        {
+          "name": "Service Quotas",
+          "unit": "service-quotas"
+        }
+      ]
+    },
+    {
+      "category": "Migration and Transfer",
+      "services": [
+        {
+          "name": "AWS Transform MGN (previously known as AWS Application Migration Service)",
+          "unit": "transform-mgn"
+        },
+        {
+          "name": "AWS Data Transfer Terminal",
+          "unit": "snow-family"
+        },
+        {
+          "name": "AWS DMS",
+          "unit": "dms"
+        },
+        {
+          "name": "AWS DataSync",
+          "unit": "datasync"
+        },
+        {
+          "name": "AWS SCT",
+          "sections": [
+            "dms/schema-conversion-tool"
+          ]
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "unit": "storage-gateway"
+        },
+        {
+          "name": "AWS Transfer Family",
+          "unit": "transfer-family"
+        },
+        {
+          "name": "AWS Transform",
+          "unit": "transform"
+        }
+      ]
+    },
+    {
+      "category": "Networking and Content Delivery",
+      "services": [
+        {
+          "name": "Amazon API Gateway",
+          "unit": "api-gateway"
+        },
+        {
+          "name": "Amazon CloudFront",
+          "unit": "cloudfront"
+        },
+        {
+          "name": "Amazon Route 53",
+          "unit": "route53"
+        },
+        {
+          "name": "Amazon VPC",
+          "unit": "vpc"
+        },
+        {
+          "name": "Amazon VPC Lattice",
+          "unit": "vpc-lattice"
+        },
+        {
+          "name": "AWS Cloud WAN",
+          "unit": "cloud-wan"
+        },
+        {
+          "name": "AWS Direct Connect",
+          "unit": "direct-connect"
+        },
+        {
+          "name": "AWS Global Accelerator",
+          "unit": "global-accelerator"
+        },
+        {
+          "name": "AWS Network Firewall",
+          "unit": "network-firewall"
+        },
+        {
+          "name": "AWS PrivateLink",
+          "unit": "privatelink"
+        },
+        {
+          "name": "AWS Transit Gateway",
+          "unit": "transit-gateway"
+        },
+        {
+          "name": "AWS VPN",
+          "sections": [
+            "site-to-site-vpn/basics",
+            "client-vpn/basics"
+          ]
+        },
+        {
+          "name": "Elastic Load Balancing (ELB)",
+          "unit": "elastic-load-balancing"
+        }
+      ]
+    },
+    {
+      "category": "Security, Identity, and Compliance",
+      "services": [
+        {
+          "name": "Amazon Cognito",
+          "unit": "cognito"
+        },
+        {
+          "name": "Amazon GuardDuty",
+          "unit": "guardduty"
+        },
+        {
+          "name": "Amazon Inspector",
+          "unit": "inspector"
+        },
+        {
+          "name": "Amazon Security Lake",
+          "unit": "security-lake"
+        },
+        {
+          "name": "Amazon Verified Permissions",
+          "unit": "verified-permissions"
+        },
+        {
+          "name": "AWS Certificate Manager (ACM)",
+          "unit": "acm"
+        },
+        {
+          "name": "AWS CloudHSM",
+          "unit": "cloudhsm"
+        },
+        {
+          "name": "AWS Directory Service",
+          "unit": "directory-service"
+        },
+        {
+          "name": "AWS KMS",
+          "unit": "kms"
+        },
+        {
+          "name": "AWS Secrets Manager",
+          "unit": "secrets-manager"
+        },
+        {
+          "name": "AWS Security Hub",
+          "unit": "security-hub"
+        },
+        {
+          "name": "AWS Shield",
+          "unit": "shield"
+        },
+        {
+          "name": "AWS Verified Access",
+          "unit": "verified-access"
+        },
+        {
+          "name": "AWS WAF",
+          "unit": "waf"
+        },
+        {
+          "name": "IAM",
+          "unit": "iam"
+        }
+      ]
+    },
+    {
+      "category": "Storage",
+      "services": [
+        {
+          "name": "Amazon Data Lifecycle Manager",
+          "sections": [
+            "ebs/snapshot-lifecycle-management",
+            "ebs/lifecycle-manager-cross-account-and-archiving"
+          ]
+        },
+        {
+          "name": "Amazon EBS",
+          "unit": "ebs"
+        },
+        {
+          "name": "Amazon EFS",
+          "unit": "efs"
+        },
+        {
+          "name": "Amazon FSx",
+          "sections": [
+            "fsx-for-lustre/basics",
+            "fsx-for-windows/basics",
+            "fsx-for-netapp-ontap/basics",
+            "fsx-for-openzfs/basics"
+          ]
+        },
+        {
+          "name": "Amazon S3",
+          "unit": "s3"
+        },
+        {
+          "name": "AWS Backup",
+          "unit": "backup"
+        },
+        {
+          "name": "AWS Elastic Disaster Recovery",
+          "unit": "elastic-disaster-recovery"
+        }
+      ]
+    },
+    {
+      "category": "Testing and Resilience",
+      "services": [
+        {
+          "name": "AWS Fault Injection Service",
+          "unit": "fis"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Serverless event-driven application",
+      "items": [
+        "1.1.s1",
+        "3.1.s2",
+        "4.1.s5"
+      ],
+      "section": "reference-architectures/serverless-event-driven-application"
+    },
+    {
+      "title": "Edge protection",
+      "items": [
+        "1.1.s11",
+        "1.4.s3",
+        "3.2.s1"
+      ],
+      "section": "reference-architectures/edge-protection"
+    },
+    {
+      "title": "Multi-tenant SaaS with pooled and siloed tiers",
+      "items": [
+        "1.1.s13",
+        "2.1.s2",
+        "2.2.s1",
+        "3.3.s4",
+        "4.3.s3"
+      ],
+      "section": "reference-architectures/multi-tenant-saas-application"
+    },
+    {
+      "title": "Highly available three-tier web application",
+      "items": [
+        "1.1.s2",
+        "4.3.s3",
+        "5.4.s4"
+      ],
+      "section": "reference-architectures/three-tier-web-application"
+    },
+    {
+      "title": "Container services that scale and recover",
+      "items": [
+        "1.1.s2",
+        "1.1.s6",
+        "4.1.s4",
+        "4.1.s5",
+        "4.2.s6"
+      ],
+      "section": "reference-architectures/container-microservices"
+    },
+    {
+      "title": "Streaming data lake",
+      "items": [
+        "1.1.s3",
+        "1.5.s1",
+        "1.5.s2"
+      ],
+      "section": "reference-architectures/streaming-data-lake"
+    },
+    {
+      "title": "Orchestrated batch ETL into Iceberg tables",
+      "items": [
+        "1.1.s3",
+        "1.5.s1"
+      ],
+      "section": "reference-architectures/orchestrated-batch-etl-to-a-lakehouse"
+    },
+    {
+      "title": "Strangling a monolith while it keeps running",
+      "items": [
+        "1.1.s4",
+        "1.1.s10",
+        "1.3.s3",
+        "4.1.s5"
+      ],
+      "section": "reference-architectures/incremental-modernization-of-a-monolith"
+    },
+    {
+      "title": "Event-driven operations",
+      "items": [
+        "1.1.s5",
+        "5.3.s4",
+        "5.4.s1",
+        "5.4.s5"
+      ],
+      "section": "reference-architectures/event-driven-operations"
+    },
+    {
+      "title": "EKS platform in two Regions with GitOps",
+      "items": [
+        "1.1.s6",
+        "4.2.s4",
+        "4.2.s6",
+        "5.2.s3"
+      ],
+      "section": "reference-architectures/multi-region-eks-platform"
+    },
+    {
+      "title": "Generative AI application with retrieval augmented generation",
+      "items": [
+        "1.2.s1",
+        "1.2.s4",
+        "2.5.s1"
+      ],
+      "section": "reference-architectures/rag-generative-ai-application"
+    },
+    {
+      "title": "A central GenAI gateway for many teams",
+      "items": [
+        "1.2.s1",
+        "2.3.s2",
+        "2.5.s1",
+        "3.3.s4"
+      ],
+      "section": "reference-architectures/genai-gateway-across-accounts"
+    },
+    {
+      "title": "AI agent with tools",
+      "items": [
+        "1.2.s2",
+        "2.5.s2",
+        "2.5.s3",
+        "5.3.s5"
+      ],
+      "section": "reference-architectures/ai-agent-with-tools"
+    },
+    {
+      "title": "Agents on AgentCore with identity, policy and human approval",
+      "items": [
+        "1.2.s2",
+        "2.5.s2",
+        "2.5.s3"
+      ],
+      "section": "reference-architectures/governed-agent-platform"
+    },
+    {
+      "title": "Real-time inference with autoscaling and safe rollout",
+      "items": [
+        "1.2.s3",
+        "5.2.s5"
+      ],
+      "section": "reference-architectures/real-time-inference-with-safe-rollout"
+    },
+    {
+      "title": "RAG with controlled ingestion, access and freshness",
+      "items": [
+        "1.2.s4"
+      ],
+      "section": "reference-architectures/advanced-rag-pipeline"
+    },
+    {
+      "title": "Hybrid routing and DNS between on premises and VPCs",
+      "items": [
+        "1.3.s1",
+        "1.3.s4",
+        "1.4.s1",
+        "3.2.s4"
+      ],
+      "section": "reference-architectures/hybrid-network-hub"
+    },
+    {
+      "title": "Centralized inspection, egress and endpoints for many accounts",
+      "items": [
+        "1.3.s4",
+        "1.4.s1",
+        "1.4.s3",
+        "3.2.s2",
+        "3.2.s4"
+      ],
+      "section": "reference-architectures/centralized-inspection-and-egress"
+    },
+    {
+      "title": "Multi-Region automated failover",
+      "items": [
+        "1.4.s5",
+        "1.5.s4",
+        "3.2.s1",
+        "4.2.s1",
+        "4.2.s4",
+        "4.2.s6",
+        "4.3.s3",
+        "4.3.s5"
+      ],
+      "section": "reference-architectures/multi-region-automated-failover"
+    },
+    {
+      "title": "Change data capture from databases to a lakehouse",
+      "items": [
+        "1.5.s1",
+        "1.5.s2",
+        "4.1.s3"
+      ],
+      "section": "reference-architectures/change-data-capture-to-a-lakehouse"
+    },
+    {
+      "title": "Sharing governed data across accounts",
+      "items": [
+        "1.5.s1",
+        "1.5.s7"
+      ],
+      "section": "reference-architectures/governed-cross-account-data-sharing"
+    },
+    {
+      "title": "Workforce and application access across accounts",
+      "items": [
+        "2.1.s1",
+        "2.1.s3"
+      ],
+      "section": "reference-architectures/secure-multi-account-access"
+    },
+    {
+      "title": "Governed multi-account landing zone",
+      "items": [
+        "2.3.s1",
+        "2.3.s2",
+        "2.4.s1",
+        "5.1.s4"
+      ],
+      "section": "reference-architectures/governed-multi-account-landing-zone"
+    },
+    {
+      "title": "Centralized multi-account observability",
+      "items": [
+        "2.3.s2",
+        "5.3.s1",
+        "5.3.s2",
+        "5.3.s3"
+      ],
+      "section": "reference-architectures/centralized-observability"
+    },
+    {
+      "title": "Automated security remediation",
+      "items": [
+        "2.3.s5",
+        "5.1.s2",
+        "5.4.s2",
+        "5.4.s5"
+      ],
+      "section": "reference-architectures/automated-security-remediation"
+    },
+    {
+      "title": "Fleet patching and golden images",
+      "items": [
+        "2.3.s6",
+        "5.4.s5"
+      ],
+      "section": "reference-architectures/fleet-patching-and-golden-images"
+    },
+    {
+      "title": "Fleet monitoring with alarms, dashboards and automated remediation",
+      "items": [
+        "2.5.s3",
+        "5.3.s2",
+        "5.3.s4",
+        "5.4.s1"
+      ],
+      "section": "reference-architectures/monitoring-and-automated-remediation"
+    },
+    {
+      "title": "Cost-optimized batch processing",
+      "items": [
+        "3.1.s1",
+        "3.1.s2",
+        "3.4.s1"
+      ],
+      "section": "reference-architectures/cost-optimized-batch-processing"
+    },
+    {
+      "title": "Centralized backups with cross-Region restore",
+      "items": [
+        "3.4.s4",
+        "4.2.s1",
+        "4.3.s1",
+        "4.3.s4"
+      ],
+      "section": "reference-architectures/backup-and-cross-region-restore"
+    },
+    {
+      "title": "Data center migration to AWS",
+      "items": [
+        "4.1.s1",
+        "4.1.s2",
+        "4.1.s3",
+        "4.1.s4"
+      ],
+      "section": "reference-architectures/data-center-migration"
+    },
+    {
+      "title": "Disaster recovery with warm standby",
+      "items": [
+        "4.2.s1",
+        "4.2.s4"
+      ],
+      "section": "reference-architectures/multi-region-warm-standby"
+    },
+    {
+      "title": "Cross-account deployment pipeline",
+      "items": [
+        "5.1.s4",
+        "5.2.s1",
+        "5.2.s3"
+      ],
+      "section": "reference-architectures/cross-account-deployment-pipeline"
+    },
+    {
+      "title": "Container delivery pipeline",
+      "items": [
+        "5.2.s1",
+        "5.2.s2"
+      ],
+      "section": "reference-architectures/container-delivery-pipeline"
+    },
+    {
+      "title": "Evaluating and releasing prompts, models and agents",
+      "items": [
+        "5.2.s4"
+      ],
+      "section": "reference-architectures/genai-evaluation-and-release-pipeline"
+    },
+    {
+      "title": "Canary release with automatic rollback",
+      "items": [
+        "5.2.s5"
+      ],
+      "section": "reference-architectures/canary-release-with-automatic-rollback"
+    },
+    {
+      "title": "Golden image pipeline for immutable infrastructure",
+      "items": [
+        "5.2.s5"
+      ],
+      "section": "reference-architectures/golden-image-pipeline"
+    },
+    {
+      "title": "Incident response and forensics",
+      "items": [
+        "5.4.s5"
+      ],
+      "section": "reference-architectures/incident-response-and-forensics"
+    }
+  ]
+}

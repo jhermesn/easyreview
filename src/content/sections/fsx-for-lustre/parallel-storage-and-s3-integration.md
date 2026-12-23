@@ -21,6 +21,9 @@ facts:
   - id: storage-classes
     text: SSD provides low-latency access to the full dataset, Intelligent-Tiering automatically tiers data and offers an optional SSD read cache, and HDD provides single-digit millisecond latency.
     source: https://docs.aws.amazon.com/fsx/latest/LustreGuide/using-fsx-lustre.html#lustre-storage-classes
+  - id: intelligent-tiering
+    text: "FSx for Lustre Intelligent-Tiering storage is fully elastic, moves data into cheaper tiers by last access time with no retrieval fees, and can have an optional SSD read cache."
+    source: https://docs.aws.amazon.com/fsx/latest/LustreGuide/using-fsx-lustre.html#lustre-storage-classes
   - id: s3-files
     text: A linked S3 data repository presents S3 objects as files on FSx for Lustre.
     source: https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html#s3-integration
@@ -51,6 +54,18 @@ facts:
   - id: hybrid-access
     text: "On-premises clients can mount FSx for Lustre over Direct Connect or Site-to-Site VPN."
     source: https://docs.aws.amazon.com/fsx/latest/LustreGuide/fsx-on-premises.html
+  - id: lustre-client
+    text: "A Linux instance needs the open-source Lustre client before it can mount FSx for Lustre."
+    source: https://docs.aws.amazon.com/fsx/latest/LustreGuide/install-lustre-client.html
+  - id: lustre-mount-type
+    text: "The mount command for FSx for Lustre uses the file system type lustre, not nfs."
+    source: https://docs.aws.amazon.com/fsx/latest/LustreGuide/mounting-ec2-instance.html
+  - id: speed
+    text: "FSx for Lustre provides sub-millisecond latencies and up to multiple TBps of throughput."
+    source: https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html
+  - id: throughput-per-tib
+    text: "With SSD or HDD storage, the throughput of an FSx for Lustre file system is proportional to its storage capacity. Credits collected below the baseline allow bursts of read throughput."
+    source: https://docs.aws.amazon.com/fsx/latest/LustreGuide/ssd-storage.html
 cards:
   - id: fsx-for-lustre-001
     q: How can an FSx for Lustre workload process S3 objects as files, and which deployment suits temporary or longer-lived work?
@@ -87,6 +102,19 @@ cards:
     a: "No. Backups work only on **persistent** file systems **not linked to S3**. Keep durable data in S3 or use a persistent deployment."
     trap: true
     facts: [backup-scope]
+  - id: fsx-for-lustre-013
+    q: "Existing servers can mount only NFS shares, and a team proposes Amazon FSx for Lustre as their shared storage. What is the problem?"
+    a: "FSx for Lustre needs the **Lustre client** on each Linux host and is not mounted as an NFS share. Choose a file system that offers NFS instead."
+    trap: true
+    facts: [lustre-client, lustre-mount-type]
+  - id: fsx-for-lustre-014
+    q: "An Amazon FSx for Lustre file system on SSD storage is too slow for its workload, although it has free space. Why can adding storage help?"
+    a: "Throughput is **proportional to storage capacity**, so a larger file system has a higher baseline. Burst credits only cover short peaks."
+    facts: [throughput-per-tib]
+  - id: fsx-for-lustre-015
+    q: "An FSx for Lustre dataset grows unpredictably, is often cold and the workload is cache friendly. Which storage class can lower cost without capacity planning?"
+    a: "**Intelligent-Tiering**, with an optional SSD read cache.\nYou pay for the data stored, and cold data moves to cheaper tiers."
+    facts: [intelligent-tiering]
 diagrams:
   - id: lustre-s3-transfer
     title: Transfer between S3 and Lustre
@@ -124,6 +152,7 @@ Linux applications can use the Amazon FSx for Lustre POSIX file interface, a sta
 - If the question says process S3 objects through a Linux file interface, think FSx for Lustre with an S3 association, because objects are presented as files.
 - If the question says results must reach S3, think automatic export or an export task, because linking alone does not ensure export.
 - If the question says an S3-linked file system must read a large dataset, think lazy loading, because file content loads from S3 on first access.
+- If the question says cold data and unpredictable growth on Lustre, think Intelligent-Tiering, because its storage is elastic and tiers data by last access.
 - If the question says an FSx for Lustre file system needs backups, think persistent without an S3 link, because scratch and S3-linked file systems do not support backups.
 
 ### Remember
@@ -133,5 +162,6 @@ Linux applications can use the Amazon FSx for Lustre POSIX file interface, a sta
 - New console-created repository associations enable automatic export by default; check the settings when using another creation method.
 - File content loads from S3 on first access; later reads come from the file system.
 - Backups are supported only on persistent file systems that are not linked to S3.
+- Throughput grows with storage capacity on SSD and HDD, up to multiple TBps.
 
 > **Trap:** A linked S3 bucket is not an immediate, conflict-free mirror. Configure export and coordinate concurrent writes to the same file in S3 and the file system.

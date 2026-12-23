@@ -1,0 +1,13 @@
+[
+  {
+    "term": "recall",
+    "definition": "The share of the true nearest neighbors that an approximate search actually returns.",
+    "source": "https://docs.aws.amazon.com/memorydb/latest/devguide/vector-search-overview.html"
+  },
+  {
+    "term": "quantization",
+    "aliases": ["quantized"],
+    "definition": "Storing each vector value with fewer bits to save memory, at some cost in precision.",
+    "source": "https://aws.amazon.com/blogs/big-data/cost-optimized-vector-database-introduction-to-amazon-opensearch-service-quantization-techniques/"
+  }
+]

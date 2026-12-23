@@ -9,6 +9,9 @@ facts:
   - id: power-user-access
     text: The PowerUserAccess AWS managed policy grants broad access across AWS services while excluding most IAM, Organizations, and Account management actions.
     source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/PowerUserAccess.html
+  - id: system-admin-passrole
+    text: SystemAdministrator allows iam:PassRole only for the role names that the policy lists.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_job-functions.html
 cards:
   - id: iam-135
     q: "When do changed IAM password length and character requirements affect existing user passwords?"

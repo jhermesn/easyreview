@@ -43,6 +43,15 @@ facts:
     text: Collector configuration wires receivers, processors, and exporters under service.pipelines and
       activates extensions under service.extensions.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPSimplesetup.html#CloudWatch-OTLPSimplesetupConfigureCollector
+  - id: lambda-wrapper
+    text: "To turn on automatic instrumentation in a Lambda function, add the AWS Lambda layer for OpenTelemetry and set the environment variable `AWS_LAMBDA_EXEC_WRAPPER` to `/opt/otel-instrument`."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Signals-Enable-LambdaMain.html#Enable-Lambda-Manually
+  - id: lambda-no-code
+    text: "The ADOT Lambda layer instruments a function without a change to its code."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/python-tracing.html#python-adot
+  - id: active-only
+    text: "Lambda active tracing records sampled invocations; to see the outgoing calls of the function, its code must be instrumented too."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-services-lambda.html
 cards:
   - id: adot-002
     q: Can an application use ADOT to send traces to X-Ray without a collector?
@@ -76,6 +85,15 @@ cards:
     facts:
       - collector-service-pipelines
       - collector-role
+  - id: adot-011
+    q: "The OpenTelemetry layer is attached to an AWS Lambda function, but no automatic instrumentation happens. Which setting is missing?"
+    a: "**The environment variable `AWS_LAMBDA_EXEC_WRAPPER=/opt/otel-instrument`.**\nThe wrapper starts the function with instrumentation, so the code does not change."
+    facts: [lambda-wrapper, lambda-no-code]
+  - id: adot-012
+    q: "An AWS Lambda function has active tracing on, and AWS X-Ray shows its invocations but not its calls to other services. What is missing?"
+    a: "**Instrumentation of the function**, for example with the ADOT Lambda layer.\nActive tracing alone records the invocation."
+    trap: true
+    facts: [active-only, lambda-no-code]
 revised:
   - date: 2026-12-22
     note: "Transaction Search is no longer required to send spans to the X-Ray OTLP endpoint."
@@ -96,11 +114,13 @@ ADOT can export telemetry directly from a supported SDK or through a collector. 
 - If the question says send spans directly without Transaction Search, think log group and log stream headers, because X-Ray then stores the spans in that log group.
 - If the question says a collector receives traces but its exporter is absent from the pipeline, think `service.pipelines`, because the receiver, processors, and exporter must be connected there.
 - If the question says Prometheus metrics need to reach a workspace, think Prometheus receiver and `prometheusremotewrite`, because one scrapes the metrics and the other exports them.
+- If the question says trace the downstream calls of a Lambda function with no code change, think the ADOT Lambda layer and its wrapper variable, because active tracing alone records only invocations.
 
 ### Remember
 
 - Collector sequence: receiver, processors, exporter.
 - X-Ray OTLP traces endpoint: `https://xray.<region>.amazonaws.com/v1/traces`.
 - AWS OTLP endpoints support HTTP, not gRPC.
+- Lambda wrapper: `AWS_LAMBDA_EXEC_WRAPPER=/opt/otel-instrument`.
 
 > **Trap:** Direct export removes the collector, but it still needs a destination for spans (log group headers or Transaction Search), credentials, and the documented permissions.

@@ -19,7 +19,7 @@ facts:
     text: Geolocation routing uses user location by continent, country or US state; the smallest overlapping location takes precedence.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html#routing-policy-geo
   - id: proximity
-    text: Geoproximity routing uses user and resource locations; a positive bias expands the area served by a resource and a negative bias shrinks it.
+    text: Geoproximity routing uses user and resource locations to send users to the closest available resource; a positive bias expands the area served by a resource and a negative bias shrinks it.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geoproximity.html#routing-policy-geoproximity
   - id: ip-routing
     text: IP-based routing maps user IP address ranges, called CIDR blocks, to chosen endpoints through CIDR collections.
@@ -48,6 +48,12 @@ facts:
   - id: latency-dns-selection
     text: "Route 53 latency routing chooses DNS answers using latency measurements to AWS Regions."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html
+  - id: health-needs-choice
+    text: "A health check on a record is useful only when Route 53 chooses between two or more records with the same name, type and routing policy, so a single simple record gets no failover from it."
+    source: https://docs.aws.amazon.com/Route53/latest/APIReference/API_ResourceRecordSet.html
+  - id: geo-not-nearest
+    text: "Geolocation routing answers only with the record of a location that contains the user, or with the default record; without either it returns no answer."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html
 cards:
   - id: route53-016
     q: How do Route 53 geolocation, geoproximity and IP-based routing differ?
@@ -87,6 +93,16 @@ cards:
     q: "Does Amazon Route 53 latency routing cache website content?"
     a: "No. It selects a DNS answer using latency measurements; content caching is a separate function."
     facts: [latency-dns-selection]
+  - id: route53-122
+    q: "A site has Route 53 geolocation records for France and Germany only. What answer does a user in Belgium get?"
+    a: "**No answer**, because no record covers Belgium and there is no default record.\nGeolocation does not pick the nearest country. Add a default record, or use geoproximity routing for the closest resource."
+    trap: true
+    facts: [geo-not-nearest, proximity]
+  - id: route53-123
+    q: "A web application has one simple Route 53 record with one IP address. Why does a health check on it not give failover?"
+    a: "**Route 53 has no second record to choose.**\nUse failover, weighted, latency or multivalue answer records, with a health check on each."
+    trap: true
+    facts: [health-needs-choice, multivalue]
 diagrams:
   - id: route53-regional-alias-tree
     title: Latency selection above regional weighted records
@@ -186,6 +202,7 @@ A bias expands or shrinks the geographic area served by a geoproximity resource.
 - If the question says gradually move DNS answers to a new stack, think weighted routing, because weights control relative answer shares.
 - If the question says route users by country, think geolocation routing, because it selects by user location.
 - If the question says shift traffic gradually between two environments with DNS, think weighted records for two separate endpoints, because each environment needs its own load balancer to weight.
+- If the question says users outside the listed countries get no answer, think a default geolocation record, because geolocation never uses the nearest match.
 
 ### Remember
 
@@ -194,5 +211,6 @@ A bias expands or shrinks the geographic area served by a geoproximity resource.
 - An unchecked record counts as healthy.
 - Multivalue answers are not a substitute for a load balancer.
 - Geolocation can localize content or enforce distribution rights.
+- Health checks matter only when there are two or more records to choose from.
 
 > **Trap:** Weighted DNS does not promise an exact percentage of application requests. Resolvers can serve a cached answer repeatedly.

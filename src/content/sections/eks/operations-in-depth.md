@@ -64,9 +64,12 @@ facts:
       being scaled down.
     source: https://docs.aws.amazon.com/eks/latest/best-practices/cas.html
   - id: zonal-ebs
-    text: EBS volumes are limited to one Availability Zone; AWS recommends balancing similar per-zone
-      node groups for these workloads with balance-similar-node-groups=true.
+    text: For workloads on EBS volumes that live in one Availability Zone, AWS recommends balancing similar
+      per-zone node groups with balance-similar-node-groups=true.
     source: https://docs.aws.amazon.com/eks/latest/best-practices/cas.html#_ebs_volumes
+  - id: ebs-one-zone
+    text: "An EBS volume stores its data in one Availability Zone by default; a multi-AZ volume is replicated synchronously across two."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
 cards:
   - id: eks-008
     q: EKS Fargate Pods remain Pending after a profile is created. What selection settings should the
@@ -145,9 +148,15 @@ cards:
     q: EKS stateful Pods use EBS volumes in different Availability Zones. What node-group design helps
       Cluster Autoscaler place them?
     a: Use similar node groups scoped to individual Availability Zones and enable
-      `balance-similar-node-groups=true`, because an EBS volume is tied to its zone.
+      `balance-similar-node-groups=true`, because an EBS volume is tied to one zone
+      by default.
     facts:
+      - ebs-one-zone
       - zonal-ebs
+revised:
+  - date: 2026-12-23
+    note: An EBS volume is in one Availability Zone by default, because multi-AZ volumes now exist.
+    cards: [eks-024]
 ---
 Amazon EKS operations involve choices about Pod placement, node updates, isolation and scaling. The right setting depends on the workload and on how much capacity is available during changes.
 
@@ -158,7 +167,7 @@ Amazon EKS operations involve choices about Pod placement, node updates, isolati
 3. Choose a managed node group update strategy. The default creates new nodes before terminating old ones. The minimal strategy terminates old nodes first, avoiding an increase in total capacity. A Pod disruption budget can block eviction; restrictive or overlapping budgets can cause `PodEvictionFailure`. A forced update deletes Pods that do not leave within the eviction period. Update strategies and eviction and disruption budgets
 4. For hardware isolation on supported EC2 instances, opt into isolated or confidential Pods with `runtimeClassName`. Each Pod uses its own Nitro Sandbox. In Auto Mode, a `SecurityGroupPolicy` assigns security groups to selected Pods; unmatched Pods use the node security groups. Auto Mode uses `eks.amazonaws.com/v1`, whose policy spec differs from the VPC CNI `vpcresources.k8s.aws/v1beta1` spec. Pod sandboxing, Auto Mode Pod security groups and policy comparison
 5. Supply the Horizontal Pod Autoscaler (HPA) with metrics. Metrics Server provides CPU and memory resource metrics; adapters can expose custom or external metrics.
-6. For Cluster Autoscaler scale-down, compare requested resources with node capacity. A node below the utilization threshold is a candidate, while a Pod marked `cluster-autoscaler.kubernetes.io/safe-to-evict=false` can prevent removal. For EBS workloads, use similar node groups per Availability Zone and enable `balance-similar-node-groups=true`, because an EBS volume is limited to one zone. Scale-down parameters, Cluster Autoscaler and EBS volumes
+6. For Cluster Autoscaler scale-down, compare requested resources with node capacity. A node below the utilization threshold is a candidate, while a Pod marked `cluster-autoscaler.kubernetes.io/safe-to-evict=false` can prevent removal. For EBS workloads, use similar node groups per Availability Zone and enable `balance-similar-node-groups=true`, because an EBS volume is in one zone by default. Scale-down parameters, Cluster Autoscaler and EBS volumes
 
 ### Exam cues
 
@@ -168,7 +177,7 @@ Amazon EKS operations involve choices about Pod placement, node updates, isolati
 - If the question says Pods on one node need hardware isolation, think isolated or confidential Pods, because each uses a Nitro Sandbox.
 - If the question says Pods on one Auto Mode node need different security groups, think `SecurityGroupPolicy`, because it assigns groups to selected Pods.
 - If the question says HPA must scale on queue depth, think an external metrics adapter, because resource metrics supply CPU and memory data.
-- If the question says stateful Pods use EBS in different zones, think similar per-zone node groups, because each volume is limited to one Availability Zone.
+- If the question says stateful Pods use EBS in different zones, think similar per-zone node groups, because each volume is in one Availability Zone by default.
 
 ### Remember
 

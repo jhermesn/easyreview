@@ -42,6 +42,9 @@ facts:
   - id: lambda-row-input
     text: An Aurora MySQL trigger can pass values from a new row as input to Lambda.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Integrating.ProcLambda.html
+  - id: instance-endpoint
+    text: "Each Aurora DB instance also has an instance endpoint that connects to that one instance, useful for diagnosis or tuning; it does not move to another instance after a failure, as the cluster and reader endpoints do."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html#Aurora.Overview.Endpoints.HA
 cards:
   - id: aurora-002
     q: Which predefined metrics can Aurora Auto Scaling use for reader target tracking?
@@ -76,6 +79,11 @@ cards:
     q: How can Aurora MySQL invoke AWS Lambda when a table row changes?
     a: Use a row trigger that calls a native Lambda function such as lambda_async and builds the input from row values.
     facts: [lambda-row-trigger, lambda-row-input, lambda-native]
+  - id: aurora-083
+    q: "An application connects to Amazon Aurora through the endpoint of one DB instance and stops working after a failover. Which endpoints should it use?"
+    a: "**The cluster endpoint for writes and the reader endpoint for reads.**\nAn instance endpoint always points to one instance. Keep it for diagnosis or tuning."
+    trap: true
+    facts: [instance-endpoint]
 revised:
   - date: 2026-11-23
     note: The Aurora Auto Scaling card now tests its predefined reader metrics.
@@ -97,6 +105,7 @@ Aurora offers separate controls for reader capacity and database connections, pl
 - If the question says many clients need a cap on database connections, think RDS Proxy and MaxConnectionsPercent, because the proxy reuses database connections.
 - If the question says create a fast, space-efficient test cluster from production data, think Aurora cloning, because the clone initially shares data pages.
 - If the question says Aurora MySQL must call Lambda from SQL, think `lambda_sync` or `lambda_async`, because these native functions invoke Lambda after the cluster has access.
+- If the question says examine one Aurora instance for diagnosis, think instance endpoint, because the other endpoints can connect to any suitable instance.
 
 ### Remember
 

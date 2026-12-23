@@ -74,6 +74,9 @@ facts:
   - id: service-pattern-matrix
     text: "Step Functions optimized integrations support request-response for Batch, DynamoDB, ECS, SNS, SQS, Glue and SageMaker AI; Standard also supports job waiting for Batch, ECS, Glue and SageMaker AI, and task-token callbacks for ECS, SNS and SQS."
     source: https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-to-services-integration-patterns
+  - id: iot-start
+    text: "An AWS IoT rule has a Step Functions action, so a device message can start a state machine execution through an IAM role."
+    source: https://docs.aws.amazon.com/iot/latest/developerguide/stepfunctions-rule-action.html
 cards:
   - id: step-functions-037
     q: "What role does AWS Batch play in a Step Functions workflow that submits batch work?"
@@ -134,6 +137,10 @@ cards:
     a: "No. ECS supports `.sync` job waiting. The optimized DynamoDB integration supports request-response, without job waiting or task-token callbacks."
     trap: true
     facts: [service-pattern-matrix]
+  - id: step-functions-103
+    q: "Messages that devices publish to AWS IoT Core must start a multi-step process. What starts the Step Functions workflow without custom code?"
+    a: "An AWS IoT rule with the Step Functions action. The rule uses an IAM role to start the state machine."
+    facts: [iot-start]
 diagrams:
   - id: sfn-job-before-next-step
     title: Wait for the job before continuing
@@ -222,6 +229,7 @@ Optimized integrations support different patterns by service:
 - If the question says repeat steps for each record, think Map; if it says run different checks together, think Parallel, because their units of concurrency differ.
 - If the question says wait until a future time, think Wait, because it delays workflow progress without invoking a worker.
 - If the question says coordinate remediation for an exposed IAM access key, think an EventBridge rule matching AWS Health `AWS_RISK_CREDENTIALS_EXPOSED` and targeting Step Functions, because service events can start a response workflow.
+- If the question says a device message must start a workflow, think an AWS IoT rule with the Step Functions action, because no function is needed in between.
 
 ### Remember
 

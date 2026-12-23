@@ -58,6 +58,9 @@ facts:
   - id: rotation-schedule
     text: "AWS::SecretsManager::RotationSchedule configures rotation for a secret, including a rotation Lambda function."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-secretsmanager-rotationschedule.html
+  - id: syntax
+    text: "A CloudFormation dynamic reference to a Parameter Store value has the form {{resolve:ssm:parameter-name:version}}, where the version is optional; without it, CloudFormation uses the latest version."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm.html
 cards:
   - id: cloudformation-033
     q: Does NoEcho prevent a CloudFormation parameter from appearing in Outputs or Metadata?
@@ -121,6 +124,10 @@ cards:
     q: "A CloudFormation template only attaches a Secrets Manager database secret with SecretTargetAttachment. Which resource must be added to configure automatic rotation?"
     a: "AWS::SecretsManager::RotationSchedule; the attachment only adds connection information."
     facts: [attachment-not-rotation, rotation-schedule]
+  - id: cloudformation-263
+    q: "In a CloudFormation template, what does the string `{{resolve:ssm:/app/ami-id:3}}` do?"
+    a: "It is a **dynamic reference**. CloudFormation reads version 3 of the Parameter Store parameter `/app/ami-id` during the stack operation."
+    facts: [syntax, ssm-plaintext]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -156,5 +163,6 @@ A dynamic reference tells CloudFormation where to retrieve a value from external
 - Secure dynamic references do not work in custom resources. Dynamic references do not work in `AWS::CloudFormation::Init` or EC2 `UserData`.
 - A dynamic reference ending with a backslash (`\`) cannot be resolved.
 - Keep secrets out of primary resource identifiers, where resolved plaintext can appear.
+- Parameter Store reference: `resolve:ssm:parameter-name:version` inside double braces; the version is optional.
 
 > **Trap:** NoEcho does not redact Outputs or Metadata. A SecretTargetAttachment supplies connection details but does not enable rotation by itself.

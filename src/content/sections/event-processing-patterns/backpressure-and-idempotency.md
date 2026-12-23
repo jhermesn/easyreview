@@ -52,6 +52,15 @@ facts:
     text: Reserved concurrency reserves a function-level execution allocation and sets its upper
       concurrency limit.
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html#configuration-concurrency
+  - id: pressure-smooth-writes
+    text: "A Lambda function with limited concurrency that drains an SQS queue into DynamoDB uses write capacity at a steady rate, at the cost of a longer time to work through the backlog."
+    source: https://aws.amazon.com/blogs/compute/operating-lambda-application-design-scaling-and-concurrency-part-2/
+  - id: pressure-autoscaling-lag
+    text: "DynamoDB auto scaling starts only after consumed capacity stays above the target for two consecutive minutes, and the CloudWatch alarm can add a delay of a few minutes."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html
+  - id: pressure-on-demand
+    text: "DynamoDB on-demand mode needs no provisioned capacity or auto scaling and greatly reduces the chance of throttling in sudden spikes."
+    source: https://aws.amazon.com/blogs/database/handle-traffic-spikes-with-amazon-dynamodb-provisioned-capacity/
 cards:
   - id: event-processing-patterns-013
     q: An SQS-triggered Lambda function overwhelms a downstream database during traffic bursts. Which
@@ -77,6 +86,15 @@ cards:
     facts:
       - pressure-idempotent
       - pressure-lambda-duplicates
+  - id: event-processing-patterns-038
+    q: "Short write bursts throttle a DynamoDB table with provisioned capacity, and the writes may finish later. How can the design absorb the bursts without more capacity?"
+    a: "Send the writes to an SQS queue and let a Lambda function with limited concurrency write them to the table.\nThe queue holds the burst and the table sees a steady rate. Auto scaling reacts minutes later, too late for a short burst."
+    facts: [pressure-smooth-writes, pressure-autoscaling-lag]
+  - id: event-processing-patterns-039
+    q: "Sudden spikes throttle an Amazon DynamoDB table, and the caller needs each write confirmed at once. Is an SQS buffer the right fix?"
+    a: "No. A buffer delays the write to the table. On-demand mode fits better, because it takes sudden spikes without capacity planning.\nUse the buffer when the writes can wait."
+    trap: true
+    facts: [pressure-on-demand, pressure-smooth-writes]
 ---
 
 Backpressure occurs when a producer consistently sends work faster than its consumer can process it. An SQS backlog holds waiting work while a Lambda event source concurrency limit controls simultaneous processing. Idempotency means repeated processing has no unintended extra effect.
@@ -94,11 +112,13 @@ Backpressure occurs when a producer consistently sends work faster than its cons
 - If the question says a queue-triggered function overwhelms its downstream service, think maximum concurrency on the mapping, because it caps simultaneous invocations from that queue.
 - If the question says repeated messages must not cause extra effects, think idempotent processing, because standard queues and Lambda SQS mappings can process messages more than once.
 - If the question says a payment succeeded before the handler crashed, think idempotent handling, because deleting or acknowledging work can fail after its side effect succeeds.
+- If the question says write bursts exceed the provisioned capacity of a DynamoDB table and the writes can wait, think SQS plus Lambda with limited concurrency, because the queue spreads the writes over time.
 
 ### Remember
 
 - FIFO order is per message group; different groups can be processed independently.
 - Reserved concurrency should cover the sum of maximum concurrency values for the function's SQS mappings.
 - `maxReceiveCount` controls SQS movement to a dead-letter queue.
+- DynamoDB auto scaling needs two minutes above the target before it acts, so it does not absorb short bursts.
 
 > **Trap:** FIFO deduplication removes repeated producer sends within a 5-minute interval. It does not make a Lambda handler's side effects execute exactly once: Lambda SQS mappings can process a message more than once.

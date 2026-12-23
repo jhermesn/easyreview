@@ -1,0 +1,32 @@
+[
+  {
+    "term": "production variant",
+    "aliases": ["production variants"],
+    "definition": "An entry of an endpoint configuration that sets a model and the compute that serves it.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+  },
+  {
+    "term": "cold start",
+    "aliases": ["cold starts"],
+    "definition": "The wait while compute is started or a model is loaded before the first response.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+  },
+  {
+    "term": "KV cache",
+    "aliases": [],
+    "definition": "Attention data kept in GPU memory for tokens already processed, so that they are not computed again.",
+    "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html"
+  },
+  {
+    "term": "tensor parallelism",
+    "aliases": [],
+    "definition": "Splitting each layer of one model across several GPUs that work on the same request.",
+    "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/system-optimizations.html"
+  },
+  {
+    "term": "LoRA",
+    "aliases": [],
+    "definition": "Low-Rank Adaptation, a fine-tuning method that adds small adapter weights to a base model.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-adapt.html"
+  }
+]

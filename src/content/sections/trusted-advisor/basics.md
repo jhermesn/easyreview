@@ -33,6 +33,12 @@ facts:
   - id: idle-load-balancers
     text: Trusted Advisor identifies idle Classic Load Balancers as a potential cost optimization opportunity.
     source: https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html#idle-load-balancers
+  - id: low-utilization-criteria
+    text: The original low utilization check for EC2 flags an instance whose daily CPU use was 10% or less and network traffic 5 MB or less on at least 4 of the last 14 days.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html#low-utilization-amazon-ec2-instances
+  - id: ec2-cost-check
+    text: AWS calls that check legacy and recommends its newer EC2 cost check, which shows recommendations from Cost Optimization Hub and needs Compute Optimizer turned on.
+    source: https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html
 cards:
   - id: trusted-advisor-016
     q: "Which AWS service recommends cost savings, security fixes and service limit warnings based on AWS best practices?"
@@ -59,6 +65,11 @@ cards:
     q: Which AWS Trusted Advisor check finds EBS volumes that are unattached or barely used?
     a: Underutilized Amazon EBS volumes, a cost optimization check.
     facts: [ebs-underutilized]
+  - id: trusted-advisor-028
+    q: AWS Trusted Advisor flags an EC2 instance for low utilization, but the application on it uses most of its memory. How can both be true?
+    a: "The low utilization check looks at CPU and network use, not at memory inside the instance.\nLook at memory separately before you choose a smaller type."
+    trap: true
+    facts: [low-utilization-criteria]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -82,5 +93,6 @@ AWS Trusted Advisor checks an account against AWS best practices and recommends 
 ### Remember
 
 - Basic Support: Service Limits checks plus selected Security and Fault Tolerance checks.
+- The low utilization check for EC2 uses CPU and network, not memory.
 
 > **Trap:** Trusted Advisor recommends; it does not fix resources by itself.

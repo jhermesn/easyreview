@@ -21,6 +21,9 @@ facts:
   - id: availability
     text: Multi-AZ file systems replicate data and support failover across Availability Zones in the same Region; Single-AZ HA uses a primary and standby in one Availability Zone.
     source: https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html#what-is-availability-durability
+  - id: storage-classes
+    text: "FSx for OpenZFS offers provisioned SSD storage or elastic Intelligent-Tiering storage, which is billed for the data stored and can have an SSD read cache."
+    source: https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html
 cards:
   - id: fsx-for-openzfs-001
     q: Which managed file service provides OpenZFS features and NFS access on AWS?
@@ -64,6 +67,7 @@ Amazon FSx for OpenZFS provides managed shared file storage for clients using Ne
 
 - NFS versions 3, 4.0, 4.1, and 4.2 are supported.
 - Multi-AZ replicates across Availability Zones; Single-AZ HA keeps its primary and standby in one zone.
+- Storage is provisioned SSD or elastic Intelligent-Tiering, which bills the data stored.
 - A snapshot is read-only; a clone is writable and initially consumes no additional capacity.
 
 > **Trap:** A snapshot is not a cross-Region backup. It is stored on the same file system.

@@ -27,6 +27,9 @@ facts:
   - id: upfront-payment-discount
     text: Reserved Instances generally offer greater savings when more is paid upfront.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
+  - id: paid-whole-term
+    text: A Reserved Instance is billed for every hour of the term you select, whether or not a matching instance is running.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts-reserved-instances-application.html
 cards:
   - id: ec2-045
     q: A company bought a regional Linux Reserved Instance for m5.xlarge and now runs two m5.large instances in the same Region. Does the discount still apply?
@@ -48,6 +51,11 @@ cards:
     q: How does the upfront payment generally affect the discount for an EC2 Reserved Instance?
     a: Paying more upfront generally increases the savings.
     facts: [upfront-payment-discount]
+  - id: ec2-266
+    q: A company stops the EC2 instance that matched its No Upfront Reserved Instance. Does the Reserved Instance charge stop too?
+    a: "No. A Reserved Instance is billed for every hour of the term, used or not.\nNo Upfront changes when you pay, not whether you pay."
+    trap: true
+    facts: [paid-whole-term, payment-options]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -79,6 +87,7 @@ Reserved Instances are discounts on EC2 usage that matches their attributes. The
 
 - Scope doesn't change the price.
 - Standard: modify only; Convertible: exchange.
+- You pay for the whole term, even when no instance matches the reservation.
 - RI payment: All Upfront, Partial Upfront, No Upfront.
 
 > **Trap:** Size flexibility applies only to regional RIs on Linux/Unix with default tenancy, not to Windows or zonal RIs.

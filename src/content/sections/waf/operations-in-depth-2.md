@@ -18,6 +18,15 @@ facts:
   - id: block
     text: "A Block match ends AWS WAF evaluation and prevents the request from reaching the protected resource."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-rule-actions.html
+  - id: geo-country
+    text: "A geo match statement can match a country of origin by itself. By default AWS WAF derives it from the IP address of the request, or from a header such as X-Forwarded-For with forwarded IP configuration."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html
+  - id: geo-region
+    text: "To match a region inside a country, use a geo match rule and then a label match rule on the region label. A geo match rule alone cannot match region codes."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html
+  - id: geo-logic
+    text: "AND, OR and NOT statements can combine a geo match with an IP set match, for example to block a country except for listed addresses."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html
 cards:
   - id: waf-032
     q: "Which AWS WAF request log fields identify the rule that stopped evaluation and the final action taken?"
@@ -31,8 +40,17 @@ cards:
     q: "An AWS WAF Count rule should add a classification header to requests that ultimately reach the application. How is the configured header named on the forwarded request?"
     a: "AWS WAF prefixes the configured name with x-amzn-waf-. Allow, Count, CAPTCHA and Challenge support custom request headers."
     facts: [custom-request-headers]
+  - id: waf-045
+    q: "An application must block a country with AWS WAF but still admit a partner office there with fixed IP addresses. How can one rule do this?"
+    a: "Use an AND statement: the geo match for the country, and NOT the IP set match for the office addresses. The action is Block.\nThe office then does not match the rule."
+    facts: [geo-logic, geo-country]
+  - id: waf-046
+    q: "An AWS WAF rule must act on requests from one state of a country, not on the whole country. Is a geo match statement enough?"
+    a: "No. A geo match rule alone cannot match region codes.\nIt adds a label with the region, and a later label match rule acts on that label."
+    trap: true
+    facts: [geo-region]
 ---
-AWS WAF gives you three controls that matter once a web ACL is running in production: request logs that show which rule decided each request, oversize handling for components larger than the inspection limit, and custom request headers that carry a verdict to the application. Think of them as the audit trail, the edge case and the hand-off.
+AWS WAF gives you four controls that matter once a web ACL is running in production: request logs that show which rule decided each request, oversize handling for components larger than the inspection limit, custom request headers that carry a verdict to the application, and geo match rules with exceptions.
 
 ### How it works
 
@@ -48,6 +66,8 @@ AWS WAF gives you three controls that matter once a web ACL is running in produc
 - If the question says find rules that matched but did not stop evaluation, think `nonTerminatingMatchingRules`, because counted matches are listed there.
 - If the question says block requests whose body is beyond the inspection limit, think Match oversize handling with a Block action, because Continue inspects only the available portion.
 - If the question says a Count rule must tag requests that still reach the application, think a custom request header, because Count supports them and WAF adds the `x-amzn-waf-` prefix.
+- If the question says block a country with exceptions, think a geo match combined with NOT and an IP set, because one rule can hold both conditions.
+- If the question says a state or province, think a label match rule after the geo match rule, because geo match alone works by country.
 
 ### Remember
 
@@ -55,5 +75,6 @@ AWS WAF gives you three controls that matter once a web ACL is running in produc
 - Counted matches appear in `nonTerminatingMatchingRules`.
 - Oversize handling options: Continue, Match, No match.
 - Custom request headers work with Allow, Count, CAPTCHA and Challenge, and get the `x-amzn-waf-` prefix.
+- Geo match alone matches countries. Regions need the label that it adds.
 
 > **Trap:** For a rule that must reject every oversized component, Continue inspects only the portion WAF can see. Use Match with Block; No match skips the statement match.

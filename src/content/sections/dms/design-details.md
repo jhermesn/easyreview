@@ -30,6 +30,15 @@ facts:
   - id: sct-babelfish-assessment
     text: AWS SCT supports Babelfish for Aurora PostgreSQL as an assessment-only target for Microsoft SQL Server.
     source: https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html
+  - id: endpoint-secret
+    text: "A DMS endpoint can read its database credentials from an AWS Secrets Manager secret through an IAM role, and the secret can rotate during a migration. With some database engine configurations the task must be restarted to pick up the new credentials."
+    source: https://docs.aws.amazon.com/dms/latest/userguide/security_iam_secretsmanager.html
+  - id: sct-report
+    text: "The AWS SCT assessment report lists action items for schema that cannot be converted automatically and estimates the effort to write the equivalent code for the target."
+    source: https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_AssessmentReport.html
+  - id: same-engine
+    text: "When source and target use the same database engine, native tools such as MySQL Workbench or pgAdmin can move the schema. Schema conversion is for a change of engine."
+    source: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_BestPractices.html#CHAP_BestPractices.SchemaConversion
 cards:
   - id: dms-022
     q: "What format does AWS DMS use by default for full load and change data capture files in an S3 target?"
@@ -60,6 +69,19 @@ cards:
     a: No. Babelfish is an assessment-only target for SQL Server in AWS SCT.
     trap: true
     facts: [sct-babelfish-assessment]
+  - id: dms-082
+    q: "A security rule forbids storing database passwords in AWS DMS endpoints. How can an endpoint authenticate?"
+    a: "With an **AWS Secrets Manager** secret. The endpoint names the secret and an IAM role that may read it, and the secret can rotate during the migration.\nIf the task does not pick up the new credentials, restart it."
+    facts: [endpoint-secret]
+  - id: dms-083
+    q: "A database moves from MySQL on a server to Amazon RDS for MySQL. Does it need AWS SCT or DMS Schema Conversion?"
+    a: "No. The engine stays the same, so native tools can move the schema and AWS DMS or native replication moves the data.\nSchema conversion is for a different target engine."
+    trap: true
+    facts: [same-engine]
+  - id: dms-084
+    q: "Before changing engines, a team must estimate the work for stored procedures that will not convert. What does the AWS Schema Conversion Tool offer?"
+    a: "The **assessment report**. It lists action items for objects that need manual conversion and estimates the effort."
+    facts: [sct-report]
 ---
 AWS Database Migration Service (AWS DMS) offers schema conversion and endpoint options for different migration needs. A schema describes the structure of a database; converting it helps when the target uses a different engine.
 
@@ -83,5 +105,6 @@ AWS Database Migration Service (AWS DMS) offers schema conversion and endpoint o
 
 - AWS Schema Conversion Tool is an alternative to DMS Schema Conversion.
 - An assessment identifies conversion work that needs manual attention.
+- Same engine on both sides: no schema conversion.
 
 > **Trap:** Schema conversion does not automatically handle every object. Review the assessment and convert unsupported objects manually.

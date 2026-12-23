@@ -21,6 +21,15 @@ facts:
   - id: mixed-scale-in
     text: In a group with mixed instance purchase options, scale-in first picks whether to terminate Spot or On-Demand capacity so the group trends toward the configured ratio over time, then applies Availability Zone balance and the termination policy within that purchase option.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html#default-termination-policy-mixed-instances-groups
+  - id: attach-capacity
+    text: Attaching a running instance to an Auto Scaling group raises the desired capacity by one, and the request fails if that exceeds the maximum size.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-detach-attach-instances.html
+  - id: attach-terminated
+    text: An attached instance is treated like one the group launched, so scale-in can terminate it.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-detach-attach-instances.html
+  - id: detach-replace
+    text: A detached instance keeps running and billing; the group launches a replacement unless you decrement the desired capacity.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-detach-attach-instances.html
 cards:
   - id: ec2-auto-scaling-031
     q: Which configuration order does the EC2 Auto Scaling default termination policy prefer in a launch-template group?
@@ -43,6 +52,11 @@ cards:
     q: In an Amazon EC2 Auto Scaling group with mixed Spot and On-Demand instances, what does scale-in choose before the Availability Zone and the instance to terminate?
     a: The purchase option, Spot or On-Demand, so the group trends toward its configured ratio over time. It then balances Availability Zones and applies the termination policy within that option.
     facts: [mixed-scale-in]
+  - id: ec2-auto-scaling-118
+    q: A manually launched EC2 instance uses the same launch template as an EC2 Auto Scaling group. Does the group manage it?
+    a: "Not until you attach it. Sharing a template does not make it a member.\nAttaching raises the desired capacity by one, and scale-in may later terminate the instance."
+    trap: true
+    facts: [attach-capacity, attach-terminated]
 ---
 EC2 Auto Scaling termination policies help choose which instances to remove during scale-in. The choice can follow configuration age or application state while accounting for the group’s capacity distribution.
 
@@ -52,6 +66,7 @@ EC2 Auto Scaling termination policies help choose which instances to remove duri
 2. Under balanced distribution, zone balance takes priority before a termination policy is applied to eligible instances.
 3. For a launch-template group, the default policy prioritizes instances using launch configurations, then other launch templates, then the oldest version of the current template. After configuration criteria, it selects instances closest to the next billing hour and resolves remaining ties randomly.
 4. Choose a policy to target older configurations or use a Lambda function to select instances based on application state. The function receives the capacity to terminate and suggested instances, then returns IDs ready for termination.
+5. An existing instance joins a group only when you attach it. It then counts toward desired capacity and can be selected at scale-in like any other member.
 
 | Policy | Selection rule |
 |---|---|
@@ -70,5 +85,6 @@ EC2 Auto Scaling termination policies help choose which instances to remove duri
 - Default configuration order for a launch-template group: launch configurations, other launch templates, then the oldest version of the current template.
 - After configuration criteria, the default policy considers proximity to the next billing hour, then breaks remaining ties randomly.
 - In a mixed purchase-option group, scale-in considers allocation, zone balance, then the termination policy.
+- Attach: desired capacity goes up. Detach: the instance keeps running, and the group replaces it unless you decrement.
 
 > **Trap:** A policy that targets an old launch template or configuration does not take priority over Availability Zone balance under balanced distribution.

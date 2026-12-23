@@ -21,6 +21,12 @@ facts:
   - id: tagoption-launch
     text: For supported product types, Service Catalog combines portfolio and product TagOptions at launch; Terraform Open Source and Terraform Cloud products do not support TagOptions.
     source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html
+  - id: autotag-version
+    text: "Service Catalog AutoTags also include the ID of the original provisioning artifact (product version), and they keep the original values when the provisioned product is updated."
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/autotags.html
+  - id: autotag-limits
+    text: "AutoTags do not count against the 50-tag limit and are not supported for Terraform Open Source products."
+    source: https://docs.aws.amazon.com/servicecatalog/latest/adminguide/autotags.html
 cards:
   - id: service-catalog-040
     q: "How can AWS Config remediate missing tags detected by its required-tags rule?"
@@ -42,6 +48,10 @@ cards:
     q: "An operator needs tags that identify the AWS Service Catalog provisioning source of supported resources. Which feature should the operator use?"
     a: "Use Service Catalog AutoTags. They attach identifiers linking supported resources to their provisioning source."
     facts: ["autotag-identifiers"]
+  - id: service-catalog-047
+    q: "Costs must be tracked by AWS Service Catalog portfolio and product without asking users to type tags. Which feature fits, and how does it differ from TagOptions?"
+    a: "**AutoTags**. Service Catalog applies them automatically with identifiers of the portfolio, product, version, provisioned product and user.\nTagOptions are key and value templates that you define yourself."
+    facts: [autotag-identifiers, autotag-version, tagoption-template]
 ---
 AWS Service Catalog operations include tag troubleshooting and portfolio cleanup. AWS Config can remediate tag errors, while Resource Groups Tagging API has a limit on which untagged resources it returns. TagOptions supply predefined tag choices, and AutoTags identify provisioning sources.
 
@@ -52,6 +62,7 @@ AWS Service Catalog operations include tag troubleshooting and portfolio cleanup
 3. When using GetResources, account for its exclusion of resources that have never been tagged.
 4. Associate TagOptions, managed key and value templates for tags, with a product or portfolio. Service Catalog combines both sets when the product launches.
 5. Use AutoTags on supported resources to identify the provisioning principal, portfolio, product and provisioned product by their ARNs.
+   They also carry the product version used at first launch and are not updated later.
 6. Remove an imported portfolio locally when the recipient no longer needs it. The recipient cannot delete it.
 
 ### Exam cues
@@ -68,6 +79,7 @@ AWS Service Catalog operations include tag troubleshooting and portfolio cleanup
 - required-tags can use a custom Systems Manager Automation runbook.
 - GetResources excludes resources that have never been tagged.
 - TagOptions are managed key and value templates combined at product launch.
+- AutoTags are applied automatically, keep their original values and do not count against the 50-tag limit.
 - A recipient can remove an imported portfolio but cannot delete it.
 
 > **Trap:** GetResources does not discover every resource without tags. Never-tagged resources are excluded.

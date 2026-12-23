@@ -34,6 +34,15 @@ facts:
     text: Cross-account Secrets Manager access is effective only for the documented supported actions,
       including GetSecretValue.
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html
+  - id: assume-role
+    text: "If a workload assumes a role in the account that owns the secret, the secret is read with the permissions of that role, so the secret needs no resource policy for cross-account sharing."
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating_ascp_assume_role.html
+  - id: assume-role-permissions
+    text: "For this pattern the calling role needs sts:AssumeRole on the target role, the trust policy of the target role must allow it, and the target role needs the permissions to read the secret and to use its customer managed key."
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating_ascp_assume_role.html
+  - id: ascp-assume-role
+    text: "For Amazon EKS Pods, the assumeRoleArn setting of a SecretProviderClass makes the AWS secrets provider (ASCP) retrieve secrets with a role in another account."
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating_ascp_assume_role.html
 cards:
   - id: secrets-manager-009
     q: How can a team prevent a Secrets Manager resource policy from granting public access?
@@ -66,6 +75,14 @@ cards:
     facts:
       - arn
     trap: true
+  - id: secrets-manager-043
+    q: "An application must read AWS Secrets Manager secrets in another account, and the owner does not want to add a resource policy to each secret. What is the alternative?"
+    a: "Assume a **role in the account that owns the secrets**. The read then uses the permissions of that role.\nThe calling role needs `sts:AssumeRole`, and the target role must trust it."
+    facts: [assume-role, assume-role-permissions]
+  - id: secrets-manager-044
+    q: "Pods in Amazon EKS mount AWS Secrets Manager secrets with the secrets provider (ASCP), and the secrets are in another account. Which setting avoids a cross-account secret policy?"
+    a: "`assumeRoleArn` in the `SecretProviderClass`, with a role in the account that owns the secrets.\nThe Pod role only needs permission to assume it."
+    facts: [ascp-assume-role, assume-role, assume-role-permissions]
 diagrams:
   - id: secret-cross-account
     title: Cross-account read of a secret
@@ -146,11 +163,19 @@ Cross-account secret access lets an application read a secret owned by another A
 5. Retrieve the secret using its ARN. AWS recommends the complete ARN, the identifier containing the service, Region, account, and resource.
 6. Protect policy changes with BlockPublicPolicy on PutResourcePolicy and review cross-account access with IAM Access Analyzer. Limit PutResourcePolicy permission because it can let a principal expand its own access.
 
+As an alternative, the reader assumes a role in the account that owns the secret. The request then comes from the owning account, so the secret needs no cross-account resource policy.
+
+| Approach | Policies needed |
+|---|---|
+| Direct cross-account read | Secret policy, key policy and identity policy of the reader |
+| Assume a role in the owning account | Trust policy of that role, `sts:AssumeRole` for the caller, and read permissions on the role |
+
 ### Exam cues
 
 - If the question says share a secret across accounts, think secret resource policy, reader identity policy, and customer managed KMS key, because both read and decryption permissions must cross the account boundary.
 - If the question says secret access is allowed but decryption fails, think key policy and identity permission for kms:Decrypt, because permission to read the secret is separate from permission to use its key.
 - If the question says prevent public secret policies, think BlockPublicPolicy, because it checks the resource policy being attached.
+- If the question says read secrets from another account without a policy on each secret, think assuming a role in the owning account, because that role reads its own secrets.
 
 ### Remember
 

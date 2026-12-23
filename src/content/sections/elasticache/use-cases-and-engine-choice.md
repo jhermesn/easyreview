@@ -36,6 +36,18 @@ facts:
   - id: create-node-type
     text: "CreateCacheCluster accepts CacheNodeType when creating an ElastiCache Memcached cluster."
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_CreateCacheCluster.html
+  - id: cache-cost
+    text: "In-memory caching can reduce database costs, because one cache node can serve a read rate that might otherwise need several database read replicas."
+    source: https://aws.amazon.com/caching/database-caching/
+  - id: cache-code
+    text: "With lazy loading, the application itself asks the cache first, reads the database on a miss and writes the result to the cache."
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+  - id: transactions
+    text: "Redis OSS transactions run a group of commands as one isolated and atomic operation. Memcached has no transactions."
+    source: https://aws.amazon.com/elasticache/redis-vs-memcached/
+  - id: serverless-az
+    text: "ElastiCache Serverless runs Valkey, Memcached or Redis OSS and replicates data across Availability Zones automatically, with a 99.99% availability SLA."
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.corecomponents.html
 revised:
   - date: 2026-12-17
     note: "Explained why reading cached query results reduces latency compared with repeating database queries."
@@ -90,6 +102,24 @@ cards:
     q: "Why can an application lower database read latency by keeping reusable query results in Amazon ElastiCache?"
     a: "Later requests read the stored result from memory instead of repeating the database query."
     facts: [cache-expensive-queries]
+  - id: elasticache-063
+    q: "A packaged application overloads its relational database with repeated reads, and its code cannot be changed. Is Amazon ElastiCache the right fix?"
+    a: "Usually not. The application must check the cache, load it on a miss and refresh it.\nLook for a change on the database side, such as a larger instance."
+    trap: true
+    facts: [cache-code]
+  - id: elasticache-064
+    q: "A database is scaled up mainly to answer the same product queries again and again. How can Amazon ElastiCache lower the cost?"
+    a: "It serves the repeated results from memory, so the database needs less read capacity.\nOne cache node can replace several read replicas for this traffic."
+    facts: [cache-cost, cache-expensive-queries]
+  - id: elasticache-065
+    q: "A cache must update several keys as one atomic group. Does Amazon ElastiCache for Memcached fit?"
+    a: "No. Memcached has no transactions.\nUse Redis OSS or Valkey."
+    trap: true
+    facts: [transactions]
+  - id: elasticache-066
+    q: "A team wants an ElastiCache cache that survives the loss of an Availability Zone and does not want to choose replicas or node types. What fits?"
+    a: "ElastiCache Serverless.\nIt replicates data across Availability Zones and manages capacity."
+    facts: [serverless-az]
 ---
 ElastiCache is more than a database cache. Valkey and Redis OSS add data structures, replication and pub/sub; Memcached stays a simple, multi-threaded object cache.
 
@@ -104,6 +134,7 @@ ElastiCache is more than a database cache. Valkey and Redis OSS add data structu
 | Leaderboards, counters, rich data types | Valkey or Redis OSS |
 | Replicas, Multi-AZ failover, backups | Valkey or Redis OSS |
 | Pub/sub messaging | Valkey or Redis OSS |
+| Transactions on several keys | Valkey or Redis OSS |
 | Simplest multi-threaded object cache | Memcached |
 
 ### Exam cues
@@ -113,6 +144,8 @@ ElastiCache is more than a database cache. Valkey and Redis OSS add data structu
 - If the question says Memcached evictions exceed the chosen threshold, think larger nodes or more nodes, because both increase cache capacity.
 - If the question says a Memcached node fails, think automatic replacement, because ElastiCache detects and replaces failed nodes.
 - If the question says an ElastiCache Memcached node is replaced, think an empty replacement, because cached data is not restored to it.
+- If the question says no application changes, rule out a cache in front of the database, because the application must read and fill it.
+- If the question says many repeated reads and lower cost, think ElastiCache, because the database then needs less read capacity.
 - If the question says leaderboard or ranking in real time, think ElastiCache with sorted sets.
 - If the question says high availability, replication or persistence for a cache, think Valkey or Redis OSS.
 - If the question says simple object caching on large multi-core nodes, think Memcached.

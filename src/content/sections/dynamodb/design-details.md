@@ -45,6 +45,12 @@ facts:
   - id: size
     text: "The item maximum is 400 KB including attribute names and values."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html
+  - id: class-tradeoff
+    text: "Compared with DynamoDB Standard, Standard-IA lowers storage cost and raises the cost of read and write throughput."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-time-series.html
+  - id: queue-buffer
+    text: "Buffering requests in a queue such as Amazon SQS flattens demand peaks, so the resources behind it can be provisioned for a lower rate; the work must tolerate a delay and duplicate requests."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost08-bp02.html
 cards:
   - id: dynamodb-045
     q: "A DynamoDB table holding orders must never be dropped by mistake during routine administration. Which table setting fits?"
@@ -113,6 +119,7 @@ DynamoDB tables allow items with different attributes and provide settings for d
 
 1. Define the primary key. Other attributes and their data types can differ between items, and nested attributes can represent document data in the same table.
 2. Choose a table class. Standard is the default; Standard-IA targets infrequently accessed data where storage dominates costs.
+   Standard-IA lowers storage cost but raises throughput cost, so a busy table belongs on Standard.
 3. Enable deletion protection to prevent table deletion until an authorized administrator turns it off.
 4. DynamoDB replicates data across three Availability Zones in the Region. For provisioned capacity, reserved capacity can discount read and write capacity for a commitment term.
 5. Compare on-demand charges for requests consumed with provisioned charges for capacity allocated each hour. Include table storage and enabled extra features in the budget.
@@ -125,6 +132,7 @@ DynamoDB tables allow items with different attributes and provide settings for d
 - If the question says items have different attributes, think DynamoDB, because only the primary key requires a fixed schema.
 - If the question says infrequent access and storage dominates costs, think Standard-IA, because it targets that usage.
 - If the question says prevent accidental table deletion, think deletion protection, because it blocks deletion until an authorized administrator disables it.
+- If the question says short write peaks and the writes can wait, think an SQS queue in front of the table, because consumers can write at a lower steady rate.
 - If the question says steady provisioned traffic and a one-year commitment, think reserved capacity, because it discounts provisioned read and write capacity.
 - If the question says a small Query response still costs the same, think item sizes, because selecting fewer attributes does not reduce read capacity.
 

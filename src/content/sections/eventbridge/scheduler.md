@@ -72,6 +72,12 @@ facts:
   - id: rds-snapshot-api
     text: "The RDS CreateDBSnapshot API creates a DB instance snapshot."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBSnapshot.html
+  - id: schedule-groups
+    text: A schedule group organizes EventBridge Scheduler schedules, carries the tags for them, and deletes all its schedules when it is deleted.
+    source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/managing-schedule-group.html
+  - id: group-fixed
+    text: A schedule joins a group only when the schedule is created; it cannot be moved to another group later.
+    source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/managing-schedule-group-delete.html
 cards:
   - id: eventbridge-058
     q: What is the shortest recurring rate supported by an Amazon EventBridge scheduled rule?
@@ -137,6 +143,15 @@ cards:
     q: "How can an EventBridge Scheduler schedule invoke a Lambda function repeatedly?"
     a: "Set the function as the target and choose a recurring cron or rate expression."
     facts: [scheduler-lambda-recurring]
+  - id: eventbridge-080
+    q: An application creates many Amazon EventBridge Scheduler schedules per environment. How can a team tag them and remove them together when the environment ends?
+    a: "Create the schedules in one schedule group per environment.\nTags go on the group, not on single schedules, and deleting the group deletes its schedules."
+    facts: [schedule-groups]
+  - id: eventbridge-081
+    q: EventBridge Scheduler schedules were created in the default schedule group. Can they be moved to a new group?
+    a: "No. The group is chosen when the schedule is created.\nCreate the schedules again in the new group."
+    trap: true
+    facts: [group-fixed]
 ---
 EventBridge Scheduler invokes a target at a chosen time or on a recurring schedule. It supports local time zones and flexible delivery windows, so a job can follow a calendar or run within an acceptable interval.
 
@@ -154,6 +169,7 @@ EventBridge Scheduler invokes a target at a chosen time or on a recurring schedu
 3. Set the flexible time window to `OFF` or choose a window within which invocation can occur.
 4. Provide an execution role, an IAM role assumed by `scheduler.amazonaws.com`, with permission to call the target.
 5. Configure retry age, retry count, and a standard SQS DLQ for failed invocations. Grant the execution role permission to send messages to the DLQ.
+6. Choose the schedule group when you create the schedule. Groups organize, tag and delete schedules together.
 
 Legacy scheduled rules use the default event bus, UTC, and at least one-minute precision. AWS recommends Scheduler for scheduled invocations. An existing rule can directly target the EBS `CreateSnapshot` API without a Lambda intermediary.
 
@@ -175,5 +191,6 @@ Legacy scheduled rules use the default event bus, UTC, and at least one-minute p
 - Retry configuration: 60 to 86400 seconds of event age and 0 to 185 retries; the first exhausted limit stops retries.
 - A rate day is 24 hours, including daylight saving transitions.
 - A schedule can pass an input payload to its target.
+- Schedule groups hold the tags. Deleting a group deletes its schedules, and a schedule cannot change group.
 
 > **Trap:** A rate day is always 24 hours, so it can shift relative to local wall-clock time when daylight saving time changes.

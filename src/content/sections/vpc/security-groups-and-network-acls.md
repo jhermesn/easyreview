@@ -163,5 +163,6 @@ For mixed client operating systems, the ACL return-port range can cover 1024 thr
 - Between subnets, allow source outbound and destination inbound traffic, then both reverse directions for replies.
 - The unremovable ACL asterisk rules deny unmatched traffic.
 - A new custom security group starts with no inbound rules and an allow-all outbound rule.
+- Security groups belong to network interfaces, not to subnets.
 
 > **Trap:** An inbound allow rule on a stateless ACL does not permit the response automatically. Choose return-path ports for the actual client, whose ephemeral range can vary.

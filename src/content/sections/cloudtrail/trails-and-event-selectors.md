@@ -53,6 +53,9 @@ facts:
   - id: org-delivery
     text: "An organization trail delivers selected activity from organization accounts to a shared S3 bucket."
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html#creating-trail-organization
+  - id: global-service-sources
+    text: "IAM, AWS STS and Amazon CloudFront produce global service events, which CloudTrail delivers only to trails that include them. For these services the events are recorded in us-east-1."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html#cloudtrail-concepts-global-service-events
 cards:
   - id: cloudtrail-004
     q: A CloudTrail trail existed before an S3 download, but S3 data events were disabled. Can its
@@ -108,6 +111,11 @@ cards:
     q: "How can AWS CloudTrail collect selected activity from organization member accounts in one S3 bucket?"
     a: "Create an organization trail that delivers the selected events to the shared bucket."
     facts: [org-delivery]
+  - id: cloudtrail-078
+    q: "A single-Region CloudTrail trail in eu-west-1 records EC2 changes but no IAM changes. Why, and what fixes it?"
+    a: "**IAM is a global service, and its events are recorded in us-east-1.**\nUse a multi-Region trail, which includes global service events."
+    trap: true
+    facts: [global-service-sources, console-multi-region]
 ---
 A trail is the CloudTrail configuration that sends selected events to S3 for an ongoing audit record. An event selector is a filter that decides which activity the trail records.
 
@@ -134,6 +142,7 @@ AWS data event selection · Advanced selector fields
 - If the question says audit one S3 prefix, think advanced data event selectors, because a resource ARN filter limits collection to that prefix.
 - If the question says audit a Lambda invocation, think data event selectors, because function invocations require explicit selection.
 - If the question says a trail was created in the console, think all enabled Regions, because console-created trails are multi-Region.
+- If the question says IAM, STS or CloudFront activity is missing from a trail, think global service events, because a trail must include them.
 
 ### Remember
 
@@ -144,5 +153,6 @@ AWS data event selection · Advanced selector fields
 - Single-Region trails can be updated in place from their home Region to apply to all enabled Regions (`--is-multi-region-trail`).
 - First copy of management events per Region: free. Duplicate trails for the same events: charged.
 - SNS can notify on each log file delivery (about every 5 minutes).
+- IAM, STS and CloudFront events are global service events, recorded in `us-east-1`.
 
 > **Trap:** An existing trail is not evidence that an S3 download was recorded. Its data event selection must have included that operation when it happened.

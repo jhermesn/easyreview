@@ -78,6 +78,9 @@ facts:
   - id: parallel-global
     text: "Aurora MySQL 5.7 supports using Parallel Query together with Aurora Global Database."
     source: https://aws.amazon.com/about-aws/whats-new/2020/09/announcing-aurora-parallel-query-region-expansion-and-mysql-5-7-compatibility/
+  - id: storage-impact
+    text: "Aurora Global Database replicates with the cluster storage and not with the database engine, so it has little performance impact on the primary cluster."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html#aurora-global-database.advantages
 cards:
   - id: aurora-059
     q: "Can region-restricted data remain inside an Aurora Global Database if a secondary Region is outside its allowed locations?"
@@ -146,6 +149,10 @@ cards:
     q: "After an Aurora Global Database completes a managed failover to a secondary Region, what happens to the other secondaries and the recovered old primary?"
     a: "Managed failover rebuilds the other secondary clusters and adds the recovered old primary back as a secondary.\nYou can later use switchover to return the primary role to the original Region."
     facts: [rebuild]
+  - id: aurora-085
+    q: "A busy Amazon Aurora cluster needs copies in other Regions without extra load on its writer. Why prefer Aurora Global Database to binlog replication?"
+    a: "**The storage layer replicates the data, not the database engine**, so the DB instances keep their resources for the application.\nIts lag is typically below one second, while binlog lag can grow without bound."
+    facts: [storage-impact, storage-latency, logical-lag]
 diagrams:
   - id: aurora-global-switchover
     title: Planned switchover synchronizes before changing the writer
@@ -249,5 +256,6 @@ For event notifications, configure an Aurora event subscription with resources, 
 - Switchover RPO: 0. Failover can lose unreplicated writes; --allow-data-loss accepts this.
 - Parameter groups, alarms and service integrations need regional alignment.
 - Unplanned failover RPO: typically seconds.
+- Global Database replication runs in the storage layer and has little impact on the primary cluster.
 
 > **Trap:** Global replication is asynchronous. An unchanged endpoint name does not remove replication loss or DNS propagation concerns during failover.

@@ -25,6 +25,12 @@ facts:
     text: Fn::Cidr splits an address block into a requested list of smaller CIDR blocks, with count from
       1 to 256.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-cidr.html#intrinsic-function-reference-cidr-parameters
+  - id: cidr-inputs
+    text: "Fn::Cidr takes only an address block, a count and the number of subnet bits. It has no input for ranges that are already in use."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-cidr.html
+  - id: vpc-ipam-pool
+    text: "AWS::EC2::VPC accepts an IPAM pool ID in Ipv4IpamPoolId instead of a fixed CidrBlock, and the VPC then gets its range from the pool."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-vpc.html
 cards:
   - id: cloudformation-099
     q: A CloudFormation network stack cannot be deleted because another stack imports an output. What
@@ -49,6 +55,11 @@ cards:
     a: Fn::Cidr. It returns a list of smaller CIDR blocks and accepts a count from 1 to 256.
     facts:
       - cidr
+  - id: cloudformation-264
+    q: "Many teams deploy one CloudFormation VPC template, and the VPC ranges must not overlap. Does Fn::Cidr solve this?"
+    a: "No. `Fn::Cidr` only splits the block you give it. Give the VPC an **IPAM pool** with `Ipv4IpamPoolId`, so that the range is allocated from the pool."
+    trap: true
+    facts: [cidr-inputs, vpc-ipam-pool, cidr]
 ---
 An imported CloudFormation export stays locked until its consumers remove their imports. `Fn::GetAZs` returns available Availability Zone names, `Fn::Select` chooses a list item, and `Fn::Cidr` splits an address block into smaller ranges.
 
@@ -71,5 +82,6 @@ An imported CloudFormation export stays locked until its consumers remove their 
 - `Fn::Select` indexes start at zero.
 - `Fn::Cidr` accepts a count from 1 to 256.
 - `Fn::GetAZs` result order can change, and default-subnet filtering can change which zones it returns.
+- `Fn::Cidr` only splits a block. An IPAM pool in `Ipv4IpamPoolId` allocates a range for the VPC.
 
 > **Trap:** Do not assume the same `Fn::GetAZs` position always refers to the same Availability Zone. Its result order can change, and `Fn::Select` also fails when the index is invalid or the selected value is null.

@@ -37,7 +37,7 @@ facts:
     text: "When an EC2 status check becomes impaired, Auto Scaling waits a few minutes for AWS to fix the issue before marking the instance unhealthy, and it never marks an instance unhealthy for insufficient-data."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html#instance-health-detection
   - id: replace-order
-    text: "By default, Auto Scaling replaces an unhealthy instance by terminating it first and then launching a new one in a separate scaling activity; an instance maintenance policy can make it launch the replacement first."
+    text: "By default, Auto Scaling starts to terminate an unhealthy instance and launches its replacement in another activity while the first one terminates; an instance maintenance policy can make it launch the replacement first."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/replace-unhealthy-instance.html#replace-unhealthy-instance
   - id: health-check-types
     text: "EC2 Auto Scaling supports EC2 status and scheduled-event checks, Elastic Load Balancing checks, VPC Lattice checks, EBS checks, and custom health checks."
@@ -48,6 +48,9 @@ facts:
   - id: custom-health-report
     text: "Application monitoring code can call EC2 Auto Scaling SetInstanceHealth to mark an instance Unhealthy, causing Auto Scaling to terminate and replace it."
     source: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_SetInstanceHealth.html#API_SetInstanceHealth_RequestParameters
+  - id: replacement-rate
+    text: For instances found unhealthy by checks, EC2 Auto Scaling replaces up to 10 percent of desired capacity at a time by default, or one at a time in a small group; an instance maintenance policy changes the rate.
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html
 cards:
   - id: ec2-auto-scaling-010
     q: An ALB marks an EC2 Auto Scaling instance unhealthy, but the group keeps it. What should be enabled?
@@ -87,7 +90,7 @@ cards:
     facts: [impaired-wait]
   - id: ec2-auto-scaling-082
     q: "In what order does Auto Scaling replace an unhealthy instance by default, and how does that differ from AZ rebalancing?"
-    a: "It terminates the unhealthy instance first, then launches a replacement. AZ rebalancing does the opposite: it launches new instances before terminating old ones."
+    a: "It starts terminating the unhealthy instance and launches the replacement while that happens, so capacity can dip. AZ rebalancing does the opposite: it launches new instances before terminating old ones."
     trap: true
     facts: [replace-order]
   - id: ec2-auto-scaling-113
@@ -95,6 +98,9 @@ cards:
     a: "Check the target group health-check path and success-code matcher. EC2 Auto Scaling uses the load balancer result only when ELB health checks are enabled."
     facts: [alb-health-response, elb]
 revised:
+  - date: 2026-12-23
+    note: By default, the replacement for an unhealthy instance launches while that instance is terminating, not only after it has terminated.
+    cards: [ec2-auto-scaling-082]
   - date: 2026-12-17
     note: "Health notes now cover supported signals, ALB response checks, custom health reporting, and preserved Standby status."
     cards: []
@@ -130,5 +136,6 @@ Health checks let EC2 Auto Scaling identify instances to replace. EC2 checks cov
 - Grace period defaults: console 300 seconds; CLI and SDK 0 seconds.
 - Impaired EC2 checks receive a short opportunity to recover; insufficient-data alone does not mark an instance unhealthy.
 - Leaving running state causes immediate replacement.
+- Unhealthy replacement: up to 10 percent of desired capacity at a time by default.
 
 > **Trap:** Grace is not a pause in load balancer checks and does not protect a stopped instance.

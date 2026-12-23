@@ -20,8 +20,7 @@ facts:
     text: AssumeRole session policies cannot add to the role identity-policy permissions.
     source: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html#API_AssumeRole
   - id: federated-overlap
-    text: GetFederationToken session permissions are limited by both the calling user policies and supplied
-      session policies.
+    text: "A GetFederationToken session gets the intersection of the IAM user's policies and the passed session policies. A resource-based policy that names the federated user session can grant access that the session policies do not limit."
     source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetFederationToken.html#API_GetFederationToken
   - id: resource-exception
     text: Direct same-account grants to user or session principals have different implicit-deny rules from grants
@@ -39,6 +38,12 @@ facts:
   - id: delegated-user-boundary
     text: "A delegated IAM user administrator can be limited to creating users with one approved boundary and setting existing users' boundaries only to that policy; the delegate also needs its own restricted permissions."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html#access_policies_boundaries-delegate
+  - id: boundary-entities
+    text: AWS supports permissions boundaries for IAM users and IAM roles, the IAM entities; a user group is not one of them.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html#access_policies_boundaries
+  - id: scp-account-cap
+    text: A service control policy sets the maximum available permissions for the IAM users and roles of the member accounts in an organization, and grants nothing.
+    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
 cards:
   - id: iam-004
     q: A team wants to cap the permissions identity policies can grant to an IAM role. Which IAM feature should it
@@ -74,10 +79,17 @@ cards:
     q: "An IAM delegate should create users only under an approved permissions boundary. What must the delegation enforce beyond attaching that boundary to new users?"
     a: "Require the approved boundary on creation and boundary updates, and restrict the delegate's own permissions. Protect the boundary policy from edits and removal."
     facts: [delegated-user-boundary, protect-boundary]
+  - id: iam-203
+    q: Every IAM user in one IAM user group must stay within a permissions ceiling. Can an administrator attach a permissions boundary to the group?
+    a: "No. A boundary goes on an IAM user or role, never on a group.\nSet it on each member, or on the role the members assume. A cap on whole member accounts is an SCP instead."
+    trap: true
+    facts: [boundary-entities, scp-account-cap]
 revised:
   - date: 2026-12-10
     note: Delegated administration must also protect the delegate's boundary and administrator identities.
     cards: [iam-023]
+  - date: 2026-12-22
+    note: A resource-based policy that names a federated user session can grant access beyond the session policies.
 ---
 
 Permissions boundaries let an administrator delegate IAM management while limiting what identity policies may grant. A session policy applies a further limit to a temporary session. Think of each as a filter on a grant.
@@ -93,10 +105,12 @@ Permissions boundaries let an administrator delegate IAM management while limiti
 
 - If the question says developers need to create roles within a central permission ceiling, think required boundary plus protection against removal and modification, because an editable ceiling can be escaped.
 - If the question says one role session should have fewer permissions, think session policy, because it narrows that session's identity-policy grants.
+- If the question says cap everybody in a user group, think a boundary on each user or on the role they assume, because a group cannot have one.
+- If the question says cap every user and role in whole member accounts, think service control policy, because it sets the ceiling for those accounts without editing each identity.
 
 ### Remember
 
-- A boundary can apply to a user or role, but not a service-linked role. It does not grant access.
+- A boundary can apply to a user or role, but not to a user group or a service-linked role. It does not grant access.
 - Session policies cannot add permissions to the role's identity policies.
 - Explicit denies still apply to direct resource-policy grants.
 

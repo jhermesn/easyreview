@@ -1,5 +1,5 @@
 ---
-title: Video jobs and face collections
+title: Video jobs, face collections and moderation confidence
 level: associate
 order: 20
 facts:
@@ -30,6 +30,9 @@ facts:
   - id: face-search-video
     text: StartFaceSearch compares people detected in a stored video with faces already indexed into a collection; streaming video uses a stream processor instead.
     source: https://docs.aws.amazon.com/rekognition/latest/dg/procedure-person-search-videos.html
+  - id: moderation-confidence
+    text: "In a Rekognition DetectModerationLabels request, MinConfidence sets the lowest confidence a label must have to be returned; each returned label carries its confidence, from 0 to 100."
+    source: https://docs.aws.amazon.com/rekognition/latest/dg/procedure-moderate-images.html
 cards:
   - id: rekognition-012
     q: An application starts Rekognition Video label detection on an S3 video. How does it learn that results are ready?
@@ -57,8 +60,12 @@ cards:
     q: A retry sends StartLabelDetection again with the same ClientRequestToken and inputs. Does the video get analyzed twice?
     a: No. Within 7 days the call returns the same JobId and the job does not run again.
     facts: [video-token]
+  - id: rekognition-018
+    q: "Amazon Rekognition moderation returns too many doubtful labels for harmless photos. Which request setting reduces them?"
+    a: "Raise `MinConfidence`.\nRekognition then returns only labels at or above that confidence."
+    facts: [moderation-confidence]
 ---
-Rekognition Video works on stored videos as background jobs: you start a job, wait for an SNS event, then fetch the results. Face collections add search for known people.
+Rekognition Video works on stored videos as background jobs: you start a job, wait for an SNS event, then fetch the results. Face collections add search for known people. For images, a moderation request can set the lowest confidence it accepts.
 
 ### How it works
 
@@ -73,11 +80,13 @@ Rekognition Video works on stored videos as background jobs: you start a job, wa
 - If the question says process a stored video and react when analysis finishes, think a Start operation with SNS notification, because Rekognition Video is asynchronous.
 - If the question says find known people in recorded video, think `IndexFaces` into a collection then `StartFaceSearch`, because the search compares video faces with indexed ones.
 - If the question says keep the original face photos, think S3 or another store, because collections hold vectors only.
+- If the question says ignore doubtful moderation labels, think `MinConfidence` in `DetectModerationLabels`, because labels below it are not returned.
 
 ### Remember
 
 - Results stay available for 7 days after the job.
 - A repeated `ClientRequestToken` within 7 days returns the same `JobId`.
 - Polling Get operations gets throttled; use the SNS completion event.
+- Each moderation label carries a confidence from 0 to 100.
 
 > **Trap:** A face collection is not a photo store. It keeps mathematical face vectors, not images.

@@ -24,6 +24,12 @@ facts:
   - id: terminal-equipment
     text: AWS Data Transfer Terminal customers must bring compatible equipment for their scheduled reservation.
     source: https://docs.aws.amazon.com/datatransferterminal/latest/userguide/tech-requirements.html
+  - id: parallel-writes
+    text: For Snowball Edge, AWS lists running several write operations at one time as the change that raises copy speed most, for example from several terminal windows.
+    source: https://docs.aws.amazon.com/snowball/latest/developer-guide/BestPractices.html#transferspeed
+  - id: batch-small-files
+    text: Encryption adds overhead to every copy to a Snowball Edge device, so files of 1 MB or less should be batched in an archive; batches of up to 100 GB can be extracted automatically on import to Amazon S3.
+    source: https://docs.aws.amazon.com/snowball/latest/developer-guide/batching-small-files.html
   - id: support-end
     text: "Snowball Edge support in commercial Regions ends on December 31, 2026."
     source: https://aws.amazon.com/snowball/
@@ -57,6 +63,10 @@ cards:
     q: Which AWS support customers can use AWS Data Transfer Terminal?
     a: Enterprise Support customers.
     facts: [dtt]
+  - id: snow-family-011
+    q: An existing AWS Snowball Edge job copies millions of very small files, and the copy to the device is slow although the network is idle. What two changes help most?
+    a: "Run several copy commands in parallel, and batch the small files into archives that Amazon S3 extracts on import.\nEach single copy has encryption overhead, so many tiny copies are slow."
+    facts: [parallel-writes, batch-small-files]
 revised:
   - date: 2026-11-23
     note: The transfer card now tests Snowball Edge network adapter speed.
@@ -71,7 +81,7 @@ Snowball Edge also supports local workloads and device clusters at disconnected 
 
 1. Create an import or export job in the AWS Snow Family console.
 2. Connect and unlock the device, then copy data or run EC2-compatible instances on it.
-3. The device data is encrypted at rest and during shipment.
+3. The device data is encrypted at rest and during shipment. That adds overhead to every copy, so copy in parallel and batch small files into archives.
 
 | Situation | Option |
 |---|---|

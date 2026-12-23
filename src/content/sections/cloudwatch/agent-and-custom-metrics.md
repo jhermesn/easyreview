@@ -95,6 +95,9 @@ facts:
   - id: agent-collection-interval
     text: "The CloudWatch agent collects metrics every 60 seconds by default; setting metrics_collection_interval below 60 seconds collects high-resolution metrics."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html#CloudWatch-Agent-Configuration-File-Agentsection
+  - id: agent-memory-names
+    text: "On Linux the CloudWatch agent reports memory use as mem_used_percent. On Windows Server the metrics follow Performance Monitor counters, so their names differ."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-collected-by-CloudWatch-agent.html
 cards:
   - id: cloudwatch-005
     q: An EC2 application needs memory use, disk space use, and application log files in CloudWatch.
@@ -178,6 +181,11 @@ cards:
     q: "What is the default CloudWatch agent metric collection interval, and how can an application collect high-resolution measurements?"
     a: "60 seconds. Set metrics_collection_interval below 60 seconds to collect high-resolution metrics."
     facts: [agent-collection-interval]
+  - id: cloudwatch-248
+    q: "A CloudWatch alarm on `mem_used_percent` works for Linux instances but has no data for Windows Server instances with the CloudWatch agent. Why?"
+    a: "The name is for Linux. On Windows the agent publishes **Performance Monitor counters**, with other metric names, so Windows needs its own alarm."
+    trap: true
+    facts: [agent-memory-names]
 revised:
   - date: 2026-12-17
     note: "Added direct log publishing, service delivery permissions, agent protocols, and collection and stream defaults."
@@ -216,5 +224,6 @@ The CloudWatch agent collects measurements and log files from inside a server. I
 - Cardinality means the number of distinct dimension combinations. Each EMF combination creates a custom metric.
 - AWS recommends OpenTelemetry metrics for most new workloads; EMF keeps measurements with their originating log details.
 - CloudWatchAgentServerPolicy reads agent configuration and publishes telemetry; CloudWatchAgentAdminPolicy can also write the configuration to Parameter Store.
+- Agent memory metric on Linux: `mem_used_percent`. Windows uses Performance Monitor names.
 
 > **Trap:** A request ID is useful in a log but costly as an EMF dimension when every request creates another metric.

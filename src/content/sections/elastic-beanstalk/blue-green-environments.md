@@ -24,6 +24,15 @@ facts:
   - id: termination-dependency
     text: References from another environment's security group to the retiring environment's group can prevent termination.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.terminating.html#using-features.terminating
+  - id: env-cname
+    text: "Each web environment gets a subdomain of elasticbeanstalk.com, and Elastic Beanstalk registers a CNAME record that points to the environment's load balancer."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customdomains.html
+  - id: custom-domain
+    text: "A domain you own can resolve to an Elastic Beanstalk environment through Amazon Route 53."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customdomains.html
+  - id: rollback-swap
+    text: "The rollback process for an Elastic Beanstalk blue/green deployment is another URL swap. An Immutable deployment rolls back by terminating the new instances, and Traffic splitting also reroutes the traffic."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploy-existing-version.html
 diagrams:
   - id: beanstalk-blue-green
     title: Environment URL swap with cached DNS
@@ -104,6 +113,14 @@ cards:
     trap: true
     facts:
       - dns-cache
+  - id: elastic-beanstalk-079
+    q: "A new version fails minutes after an Elastic Beanstalk environment URL swap, and the old environment still runs. What is the quickest rollback?"
+    a: "Swap the environment URLs again. The old environment still runs the previous version, so nothing is redeployed.\nClients follow as cached DNS records expire."
+    facts: [rollback-swap, blue-green, dns-cache]
+  - id: elastic-beanstalk-080
+    q: "How do users reach an Elastic Beanstalk web environment, and how can a company use its own domain?"
+    a: "Through the environment's own subdomain of elasticbeanstalk.com, a CNAME that points to its load balancer.\nUse Route 53 to resolve a domain you own to the environment."
+    facts: [env-cname, custom-domain]
 ---
 Elastic Beanstalk blue/green deployment tests a release in a separate environment before switching its public name. A CNAME is a DNS alias: swapping environment URLs changes where the environment names direct requests.
 
@@ -119,11 +136,14 @@ Elastic Beanstalk blue/green deployment tests a release in a separate environmen
 
 - If the question says an incompatible platform update needs separate testing, think a new environment and CNAME swap, because blue/green separates deployment from the traffic switch.
 - If the question says clients still reach the old environment after swapping URLs, think cached DNS, because the swap does not invalidate resolver caches.
+- If the question says the new version fails after a URL swap, think swap again while the old environment still runs, because no deployment is needed.
 
 ### Remember
 
 - Clone within a platform branch; create an environment manually for a different branch.
 - TTL means time to live, the intended cache lifetime; some DNS resolvers retain old records longer.
 - Blue/green needs a production database that survives independently.
+- Every web environment has its own CNAME under `elasticbeanstalk.com`. Route 53 can point your own domain to it.
+- Rollback after a swap: swap the URLs again.
 
 > **Trap:** A completed CNAME swap is not permission to immediately terminate the old environment. Cached DNS can still send users there.
