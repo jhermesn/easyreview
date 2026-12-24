@@ -37,8 +37,11 @@ facts:
     text: An application requires an assignment by default; when the requirement is turned off, all IAM Identity Center users have access to the application.
     source: https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_PutApplicationAssignmentConfiguration.html
   - id: emergency-access
-    text: AWS Well-Architected advises a documented and tested emergency access path for when federation fails, such as alternate federation or direct IAM users, with its use monitored and alerted.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_emergency_process.html
+    text: AWS recommends an emergency access configuration for an IAM Identity Center disruption, such as SAML federation from the identity provider directly to individual accounts. Create it before a disruption and test it periodically.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/emergency-access.html
+  - id: emergency-user
+    text: An IAM user for emergency access is one of the recommended reasons to create an IAM user; it opens the account when the identity provider is not reachable.
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-emergency-iam-user.html
   - id: ad-two-way
     text: "IAM Identity Center can use a self-managed Active Directory in two ways: through AWS Managed Microsoft AD with a two-way trust, or through AD Connector. One-way trusts do not work, because Identity Center must read user and group data."
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/connectonpremad.html
@@ -90,8 +93,8 @@ cards:
     facts: [assignment-required]
   - id: iam-identity-center-028
     q: All workforce access to AWS goes through IAM Identity Center and one identity provider. What should exist in case that path fails?
-    a: "A documented, tested emergency access path that does not rely only on it, with alerts on use.\nExamples are alternate federation or a few direct IAM users."
-    facts: [emergency-access]
+    a: "An emergency access path that is set up and tested before a failure.\nExamples are an IAM user for emergency access, or SAML federation directly to the accounts."
+    facts: [emergency-access, emergency-user]
   - id: iam-identity-center-049
     q: "AWS Managed Microsoft AD has a one-way trust with an on-premises Active Directory, and on-premises users do not appear in IAM Identity Center. What are the two valid setups?"
     a: "Make the trust **two-way**, or connect Identity Center through **AD Connector**.\nIdentity Center must read user and group data, which a one-way trust does not allow."

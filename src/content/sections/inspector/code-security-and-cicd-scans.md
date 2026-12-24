@@ -26,7 +26,7 @@ facts:
     source: https://docs.aws.amazon.com/inspector/latest/user/sbom-export.html
   - id: code-static-dynamic
     text: AWS recommends automated testing throughout development, complementing static analysis with dynamic testing to find issues static analysis cannot.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_appsec_automate_testing_throughout_lifecycle.html
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec11-bp03.html
   - id: code-codeguru-end
     text: AWS discontinued support for Amazon CodeGuru Security on November 20, 2025.
     source: https://docs.aws.amazon.com/cli/latest/reference/codeguru-security/index.html

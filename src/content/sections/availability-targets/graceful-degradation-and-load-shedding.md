@@ -23,7 +23,7 @@ facts:
     source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html#events-sqs-max-concurrency
   - id: timeouts
     text: Set both a connection timeout and a request timeout on calls across processes and do not rely on defaults. Too high wastes resources, and too low causes extra retries.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_client_timeouts.html
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp05.html
   - id: retries
     text: Retry idempotent calls with exponential backoff, jitter and a maximum count, at only one level of the stack, or compounded retries can cause a retry storm.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html

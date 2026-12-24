@@ -14,7 +14,7 @@ facts:
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html
   - id: one-layer
     text: Retries need backoff, jitter and a maximum count at only one level of the stack, or compounded retries can cause a retry storm.
-    source: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_limit_retries.html
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html
   - id: sfn-retry
     text: A Step Functions Retry can set MaxAttempts, BackoffRate, MaxDelaySeconds and JitterStrategy, and a Task state can have TimeoutSeconds.
     source: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
