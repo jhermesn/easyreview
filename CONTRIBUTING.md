@@ -23,7 +23,7 @@ Passed an AWS Certification exam? Add yourself to the [Who passed](https://jherm
    - your Credly profile links your GitHub profile;
    - Credly shows at least one active AWS Certification.
 
-   When your file is the only change, the pull request merges by itself once CI passes, and the page updates a few minutes later. If the check fails, fix what it reports and push again.
+   When your file is the only change, the pull request merges by itself once CI passes, and the page updates a few minutes later. On your first contribution, GitHub holds CI until the maintainer allows it to run. If the check fails, fix what it reports and push again.
 
 You don't list your exams. Each build reads them from your public Credly badges, and your name, description and photo from your GitHub profile, so the page stays current when you pass another exam or update your profile. The site rebuilds every week.
 

@@ -1,0 +1,85 @@
+name: Merge Who passed entry
+
+# Merges a pull request that only adds or changes its author's own "Who passed" entry, once CI passes on it.
+#
+# workflow_run can write to the repository, so nothing from the pull request ever runs here:
+# the scripts come from main, and the entry is read from git as data.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  verify:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      number: ${{ steps.scope.outputs.number }}
+      author: ${{ steps.scope.outputs.author }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find a pull request that only changes its author's entry
+        id: scope
+        run: |
+          pr=$(gh pr list --base main --limit 200 --json number,author,headRefOid,isDraft \
+            --jq '.[] | select(.headRefOid == env.HEAD_SHA and (.isDraft | not)) | "\(.number) \(.author.login)"')
+          read -r number author <<< "$pr"
+          git fetch --no-tags origin "$HEAD_SHA"
+          # One line per changed file: ":<old mode> <new mode> <old blob> <new blob> <status><tab><path>".
+          mapfile -t changes < <(git diff --raw --no-renames "HEAD...$HEAD_SHA")
+          if [ -z "$number" ] || [ "${#changes[@]}" -ne 1 ] ||
+            [[ "${changes[0]}" != :*" 100644 "*" "[AM]$'\t'"src/content/passed/$author.json" ]]; then
+            echo "Not a pull request with only its author's entry; it waits for the maintainer."
+            exit 0
+          fi
+          { echo "number=$number"; echo "author=$author"; } | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.scope.outputs.number
+        with:
+          node-version: 24
+      - if: steps.scope.outputs.number
+        run: npm ci
+      - name: Verify the entry
+        if: steps.scope.outputs.number
+        env:
+          PR_AUTHOR: ${{ steps.scope.outputs.author }}
+        run: |
+          entry="$RUNNER_TEMP/$PR_AUTHOR.json"
+          git show "$HEAD_SHA:src/content/passed/$PR_AUTHOR.json" > "$entry"
+          node scripts/verify-passed.mjs "$entry"
+
+  merge:
+    needs: verify
+    if: needs.verify.outputs.number
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # start the deploy
+      contents: write # merge
+      pull-requests: write # merge
+    env:
+      PR_NUMBER: ${{ needs.verify.outputs.number }}
+      PR_AUTHOR: ${{ needs.verify.outputs.author }}
+    steps:
+      - name: Merge
+        run: |
+          gh pr merge "$PR_NUMBER" --squash --match-head-commit "$HEAD_SHA" \
+            --subject "feat(passed): update $PR_AUTHOR (#$PR_NUMBER)" --body ""
+      - name: Deploy
+        # A merge made with the workflow token does not trigger the deploy workflow.
+        run: gh workflow run deploy.yml --ref main

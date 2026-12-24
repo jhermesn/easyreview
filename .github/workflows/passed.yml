@@ -1,93 +1,33 @@
 name: Who passed
 
 # Checks entries someone adds or changes on the "Who passed" wall: the entry belongs to the PR author,
-# their Credly profile links their GitHub profile, and Credly shows an active AWS Certification.
-# A pull request that changes only its author's own entry is then merged once CI passes.
-#
-# pull_request_target can write to the repository, so nothing from the pull request ever runs here:
-# the scripts come from main, and the entry is read from git as data.
+# their Credly profile links their GitHub profile, and Credly shows each claimed AWS Certification.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
-    branches: [main]
+  pull_request:
     paths:
       - 'src/content/passed/**'
 
 permissions:
   contents: read
 
-concurrency:
-  group: passed-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
-env:
-  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-  PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    outputs:
-      own-entry-only: ${{ steps.scope.outputs.own-entry-only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+          cache: npm
       - run: npm ci
       - name: Verify changed entries
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          git fetch --no-tags origin "$HEAD_SHA"
-          mapfile -t files < <(git diff --name-only --no-renames --diff-filter=AM "HEAD...$HEAD_SHA" -- 'src/content/passed/*.json')
+          mapfile -t files < <(git diff --name-only --diff-filter=AM "$BASE_SHA"...HEAD -- 'src/content/passed/*.json')
           if [ "${#files[@]}" -eq 0 ]; then echo "No added or changed entries."; exit 0; fi
-          entries=$(mktemp -d)
-          for file in "${files[@]}"; do git show "$HEAD_SHA:$file" > "$entries/$(basename "$file")"; done
-          node scripts/verify-passed.mjs "$entries"/*.json
-      - name: Check that only the author's entry changed
-        id: scope
-        run: |
-          # One line per changed file: ":<old mode> <new mode> <old blob> <new blob> <status><tab><path>".
-          mapfile -t changes < <(git diff --raw --no-renames "HEAD...$HEAD_SHA")
-          own=false
-          if [ "${#changes[@]}" -eq 1 ] &&
-            [[ "${changes[0]}" == :*" 100644 "*" "[AM]$'\t'"src/content/passed/$PR_AUTHOR.json" ]]; then own=true; fi
-          echo "own-entry-only=$own" | tee -a "$GITHUB_OUTPUT"
-
-  merge:
-    needs: verify
-    if: needs.verify.outputs.own-entry-only == 'true' && !github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      actions: write # release and watch CI, start the deploy
-      contents: write # merge
-      pull-requests: write # merge
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
-    steps:
-      - name: Wait for CI
-        run: |
-          ci() { gh run list --workflow ci.yml --event pull_request --commit "$HEAD_SHA" --limit 1 --json databaseId,conclusion --jq ".[0].$1 // empty"; }
-          for _ in {1..12}; do run=$(ci databaseId); [ -n "$run" ] && break; sleep 5; done
-          if [ -z "$run" ]; then echo "::error::CI did not start for this commit."; exit 1; fi
-          # GitHub holds CI on a first contribution until someone approves the run.
-          if [ "$(ci conclusion)" = action_required ]; then
-            gh api --method POST "repos/$GH_REPO/actions/runs/$run/approve" ||
-              { echo "::error::Approve the CI run by hand, then re-run this job."; exit 1; }
-            for _ in {1..12}; do [ "$(ci conclusion)" != action_required ] && break; sleep 5; done
-          fi
-          gh run watch "$run" --exit-status --interval 15 > /dev/null ||
-            { echo "::error::CI failed; see the CI check of this pull request."; exit 1; }
-      - name: Merge
-        run: |
-          gh pr merge "$PR_NUMBER" --squash --match-head-commit "$HEAD_SHA" \
-            --subject "feat(passed): update $PR_AUTHOR (#$PR_NUMBER)" --body ""
-      - name: Deploy
-        # A merge made with the workflow token does not trigger the deploy workflow.
-        run: gh workflow run deploy.yml --ref main
+          node scripts/verify-passed.mjs "${files[@]}"
