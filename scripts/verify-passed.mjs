@@ -24,6 +24,7 @@ async function verify(file) {
   if (entry.github.toLowerCase() !== login.toLowerCase()) return [`"github" must equal the file name (${login})`];
   if (process.env.PR_AUTHOR && process.env.PR_AUTHOR.toLowerCase() !== login.toLowerCase())
     return [`only @${login} can add or change this entry (this PR is from @${process.env.PR_AUTHOR})`];
+  if (process.env.PR_AUTHOR && process.env.PR_AUTHOR !== login) return [`name the file ${process.env.PR_AUTHOR}.json, with the same capital letters as the GitHub login`];
   if (!(await credlyLinksGithub(entry.credly, login)))
     return [`the Credly profile ${entry.credly} must link https://github.com/${login} (in its website or bio)`];
   const earned = await credlyAwsCerts(entry.credly);
