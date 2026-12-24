@@ -49,8 +49,8 @@ Um projeto de ML não é uma única execução de treinamento. É um ciclo: defi
 ### Dicas para a prova
 
 - Se a questão mencionar que uma regra fixa fornece a resposta exata, ou que há poucos dados, pense em "ML não é apropriado", pois o lens indica que regras podem superar o ML.
-- Se a questão mencionar para entender os dados com gráficos e estatísticas resumidas, pense em análise exploratória de dados.
-- Se a questão mencionar para criar, transformar ou selecionar variáveis de entrada, pense em engenharia de atributos.
+- Se a questão mencionar entender os dados com gráficos e estatísticas resumidas, pense em análise exploratória de dados.
+- Se a questão mencionar criar, transformar ou selecionar variáveis de entrada, pense em engenharia de atributos.
 
 ### Para lembrar
 

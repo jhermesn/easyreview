@@ -65,7 +65,7 @@ O LoRA segue a mesma ideia do transfer learning, em que a maior parte de uma red
 
 - Se a questão mencionar que exemplos de prompt e resposta ensinam uma tarefa ao modelo, pense em ajuste fino baseado em instruções.
 - Se a questão mencionar que humanos classificam respostas para melhorar o modelo, pense em RLHF.
-- Se a questão mencionar para reutilizar um modelo treinado em uma tarefa relacionada, pense em transfer learning.
+- Se a questão mencionar reutilizar um modelo treinado em uma tarefa relacionada, pense em transfer learning.
 - Se a questão mencionar que o modelo ajustado falha em casos ausentes dos dados de treinamento, pense em dados não representativos; adicione esses exemplos.
 
 ### Para lembrar

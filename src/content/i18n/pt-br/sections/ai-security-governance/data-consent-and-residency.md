@@ -37,7 +37,7 @@ Duas perguntas decidem se um projeto de IA pode usar um conjunto de dados: a per
 
 - Se a questão mencionar que os dados foram coletados para outro serviço, pense em finalidade e consentimento, pois a permissão não é transferida automaticamente.
 - Se a questão mencionar que o banco de dados principal está no país certo, pense em logs e cópias, pois a regra também pode abrangê-los.
-- Se a questão mencionar para manter o processamento do Amazon Bedrock dentro dos EUA ou da UE, pense em geographic cross-Region inference, pois ele permanece dentro desse limite.
+- Se a questão mencionar manter o processamento do Amazon Bedrock dentro dos EUA ou da UE, pense em geographic cross-Region inference, pois ele permanece dentro desse limite.
 
 ### Para lembrar
 

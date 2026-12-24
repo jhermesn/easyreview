@@ -22,8 +22,8 @@ O Amazon Macie encontra dados confidenciais, como informações pessoais, no Ama
 
 ### Dicas para a prova
 
-- Se a questão mencionar para processar descobertas do Macie com outro serviço, pense em EventBridge, pois o Macie publica descobertas como eventos.
-- Se a questão mencionar para encontrar PII ou dados confidenciais no S3, pense em Macie.
+- Se a questão mencionar processar descobertas do Macie com outro serviço, pense em EventBridge, pois o Macie publica descobertas como eventos.
+- Se a questão mencionar encontrar PII ou dados confidenciais no S3, pense em Macie.
 
 ### Para lembrar
 
