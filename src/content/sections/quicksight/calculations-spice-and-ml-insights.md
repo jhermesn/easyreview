@@ -48,6 +48,9 @@ facts:
   - id: generate-analysis
     text: "In Enterprise edition, an Author Pro user can describe an analysis in natural language and get sheets with visuals, filters and calculated fields, which can then be edited and published as a dashboard."
     source: https://docs.aws.amazon.com/quick/latest/userguide/generating-an-analysis.html
+  - id: q-name
+    text: "Natural language Q&A once needed the QuickSight Q add-on; with Amazon Q in QuickSight, generally available since April 2024, all Enterprise edition user roles have it."
+    source: https://aws.amazon.com/blogs/business-intelligence/amazon-q-is-now-generally-available-in-amazon-quicksight-bringing-generative-bi-capabilities-to-the-entire-organization/
 cards:
   - id: quicksight-027
     q: "Several AWS Quick Sight analyses need the same calculated business field. Where should it be created?"
@@ -104,6 +107,10 @@ cards:
     q: "An AWS Quick Sight author wants to build a full dashboard from a written description of it. What is needed?"
     a: "**Enterprise edition and an Author Pro user**, who generates an analysis from a prompt and one to three datasets.\nThe result is a normal analysis to edit and publish."
     facts: [generate-analysis]
+  - id: quicksight-067
+    q: "What replaced the QuickSight Q add-on for business users who type questions about their data in AWS Quick Sight?"
+    a: "**Natural language Q&A** over Topics, through Amazon Q in QuickSight.\nAll Enterprise edition user roles have it, with no separate add-on."
+    facts: [q-name, topics]
 ---
 Quick Sight calculations define what a metric means, while SPICE capacity and refresh determine the imported data available to it. Level-aware calculations specify the grouping or evaluation stage explicitly. ML insights add anomaly detection, forecasts and written explanations.
 
@@ -144,6 +151,7 @@ Quick Sight calculations define what a metric means, while SPICE capacity and re
 - Standard dataset limit is 25 million rows or 25 GB; Enterprise is 2 billion rows or 2 TB. Both boundaries apply.
 - Incremental refresh supports SQL sources in Enterprise edition.
 - ML insights include anomaly detection, forecasting and autonarratives.
+- QuickSight Q is an older name for natural language questions over Topics.
 - Pixel perfect report: PDF of up to 1,000 pages.
 
 > **Trap:** An incremental refresh revisits only its look-back window. Changes to older records require a refresh that includes those records.

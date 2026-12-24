@@ -39,6 +39,12 @@ facts:
   - id: transform
     text: SageMaker AI batch transform gets inferences for large datasets by starting compute instances, without a persistent endpoint.
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html
+  - id: embeddings
+    text: "Batch inference supports embedding models such as Amazon Titan Text Embeddings V2 and Titan Multimodal Embeddings G1."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-supported.html
+  - id: embed-rpm
+    text: "Titan Text Embeddings offers low-latency calls, recommended for the retrieval step, and batch jobs for faster indexing; embedding models are throttled by requests per minute."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html
 cards:
   - id: bedrock-126
     q: After an Amazon Bedrock batch inference job, a pipeline pairs outputs with inputs by line number and gets wrong matches. What should it do?
@@ -76,6 +82,10 @@ cards:
     a: "No. Tokens already processed are **charged**."
     trap: true
     facts: [stop]
+  - id: bedrock-149
+    q: "A team must embed millions of document chunks with Amazon Titan Text Embeddings V2, and one call per chunk is throttled. What fits better?"
+    a: "A **batch inference job** for the corpus.\nKeep real-time calls for embedding user queries, where latency matters."
+    facts: [embeddings, embed-rpm]
 ---
 Batch inference runs many prompts as one asynchronous job, for work where nobody waits on each answer: embedding a corpus, classifying or summarizing a backlog, enriching data in a pipeline. It costs less than on-demand for select models.
 
@@ -97,11 +107,13 @@ Batch inference runs many prompts as one asynchronous job, for work where nobody
 - If the question says react when the job finishes, think EventBridge, because it notifies you of the state change and no polling is needed.
 - If the question says access denied on data, think the service role and its KMS permissions, because Bedrock reads and writes the buckets with that role.
 - If the question says split a set larger than the quota, think several jobs, because records and size are limited per job.
+- If the question says embed a whole corpus, think batch inference, because one real-time call per chunk uses up the requests per minute quota.
 
 ### Remember
 
 - Input and output are JSONL in S3; output order can differ.
 - Quotas cover records and file and job sizes.
 - About 50% cheaper for select models.
+- Index in batch; embed queries in real time.
 
 > **Trap:** A batch job is not a real-time call with a discount. There is no immediate answer, and it does not run on provisioned models.

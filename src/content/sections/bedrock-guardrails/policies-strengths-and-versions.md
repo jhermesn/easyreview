@@ -39,6 +39,12 @@ facts:
   - id: charges
     text: "You pay only for the policies configured. A blocked prompt is charged for the guardrail evaluation but not for model inference. A blocked response is charged for both evaluations and for the inference."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html
+  - id: grounding
+    text: "Contextual grounding checks give a response a grounding score (is it supported by the source) and a relevance score (does it answer the query). A response that scores below the threshold set for either one is blocked. Thresholds go from 0 to 0.99, and a higher one blocks more."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  - id: reasoning-detect
+    text: "Automated Reasoning checks run in detect mode only: they return findings and feedback without blocking, and the application decides whether to serve, rewrite or clarify the answer."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html
 cards:
   - id: bedrock-guardrails-001
     q: An Amazon Bedrock guardrail must block hateful text even when the classifier has only low confidence. Which content filter strength is needed?
@@ -83,6 +89,20 @@ cards:
     q: An Amazon Bedrock guardrail blocks a user's prompt. Which charges apply to that request?
     a: "The guardrail evaluation only. The model inference is not charged."
     facts: [charges]
+  - id: bedrock-guardrails-046
+    q: "A RAG application still returns answers that its sources do not support, although an Amazon Bedrock guardrail checks contextual grounding. How should the threshold change?"
+    a: "**Raise the grounding threshold**. Responses that score below it are blocked, so a higher value blocks more.\nTest it on your own data, because good answers can be blocked too."
+    facts: [grounding]
+  - id: bedrock-guardrails-047
+    q: "A response is correct and supported by the source, but it answers another question. Which Amazon Bedrock guardrail score catches it?"
+    a: "The **relevance** score of contextual grounding.\nThe grounding score only checks support in the source."
+    trap: true
+    facts: [grounding]
+  - id: bedrock-147
+    q: "An Amazon Bedrock Guardrails Automated Reasoning check finds that an answer breaks a policy rule. Is the answer blocked?"
+    a: "No. These checks only **detect** and return findings.\nYour application must rewrite the answer, refuse it or ask the user to clarify."
+    trap: true
+    facts: [reasoning-detect]
 ---
 A guardrail is a set of policies applied to prompts and responses. Pick the policy by the kind of risk, then tune it and freeze it as a version.
 
@@ -108,6 +128,7 @@ A guardrail is a set of policies applied to prompts and responses. Pick the poli
 - If the question says refuse investment or medical advice, think denied topics, because it matches a subject.
 - If the question says block a competitor name exactly, think word filters, because they match whole words and phrases, not meaning.
 - If the question says redact account numbers with a known format, think sensitive information filters with regex, because regular expressions match a fixed pattern.
+- If the question says unsupported or off-topic answers in RAG, think contextual grounding, because it scores grounding and relevance against thresholds.
 - If the question says evaluate without impact, think detect mode, because it takes no action and reports findings in the trace.
 - If the question says more languages or prompt leakage, think Standard tier with cross-Region inference, because Classic covers three languages and has no leakage detection.
 
@@ -117,6 +138,8 @@ A guardrail is a set of policies applied to prompts and responses. Pick the poli
 - Up to 30 denied topics, five sample phrases each.
 - Masking is only for sensitive information.
 - Content filters also check PNG and JPEG images.
+- Grounding and relevance thresholds: 0 to 0.99. Higher blocks more.
+- Automated Reasoning checks report; they do not block.
 - A blocked prompt costs the guardrail, not the model.
 
 > **Trap:** A higher strength does not mean a higher confidence is required. It blocks more, including low confidence matches.

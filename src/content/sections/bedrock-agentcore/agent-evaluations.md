@@ -27,6 +27,9 @@ facts:
   - id: ground-truth
     text: "Ground truth for an evaluation can be an expected response, assertions or an expected tool trajectory."
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ground-truth-evaluations.html
+  - id: source
+    text: "An online evaluation reads traces either from an agent endpoint or from CloudWatch log groups, so it can also score an agent that runs outside AgentCore Runtime."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/create-online-evaluations.html
 cards:
   - id: bedrock-agentcore-069
     q: "An agent gives correct final answers but often calls the wrong tool first. Which AgentCore Evaluations level shows this?"
@@ -57,6 +60,11 @@ cards:
     q: "A test must confirm that an agent called the expected tools in the expected order. What should the AgentCore evaluation receive?"
     a: "Ground truth with the expected tool trajectory."
     facts: [ground-truth]
+  - id: bedrock-agentcore-097
+    q: "An agent runs on Amazon ECS and not on AgentCore Runtime. Can AgentCore online evaluation still score it?"
+    a: "**Yes**. Send its traces to CloudWatch Logs and choose the **log group** as the data source.\nAn agent endpoint is only one of the two sources."
+    trap: true
+    facts: [source]
 ---
 Testing an agent means judging what it did, not only what it said. AgentCore Evaluations scores sessions, answers and tool calls from the agent's traces, with model judges or your own code.
 
@@ -80,6 +88,7 @@ A release rule that works: run the test set against the new version's endpoint a
 - If the question says wrong tool or wrong arguments, think tool level evaluators, because they score tool selection and parameter accuracy.
 - If the question says exact rule that code can check, think code-based evaluator, because a model judge is not needed.
 - If the question says monitor production quality, think online evaluation with sampling, because it scores live traffic continuously.
+- If the question says the agent is hosted elsewhere, think CloudWatch log groups as the data source, because evaluation reads traces.
 - If the question says gate a release on test cases, think batch or on-demand with ground truth, because the expected answers or tool calls are known in advance.
 
 ### Remember

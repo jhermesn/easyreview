@@ -39,6 +39,12 @@ facts:
   - id: public
     text: S3 Block Public Access is always enabled for vector buckets and cannot be turned off.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html
+  - id: consistency
+    text: Writes to S3 Vectors are strongly consistent, so newly added vectors can be accessed immediately.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html
+  - id: limits
+    text: An S3 vector bucket holds up to 10,000 indexes, an index up to 2 billion vectors of 1 to 4,096 dimensions, and one index accepts up to 2,500 inserted and deleted vectors per second.
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html
 cards:
   - id: vector-search-035
     q: "A role on AWS has full s3:* permissions but cannot query an S3 vector index. Why?"
@@ -79,6 +85,15 @@ cards:
     q: "An application keeps using the OpenSearch API on AWS, but vector storage is its main cost and query volume is low. What helps?"
     a: "Use **S3 Vectors as the engine** of the vector field in a managed domain."
     facts: [engine]
+  - id: vector-search-047
+    q: "An application writes a vector to Amazon S3 Vectors and queries the index right away. Can the new vector be missing because of eventual consistency?"
+    a: "No. Writes are **strongly consistent**, so new vectors are available immediately."
+    trap: true
+    facts: [consistency]
+  - id: vector-search-048
+    q: "A workload must insert 10,000 new vectors per second into one Amazon S3 Vectors index. Does it fit?"
+    a: "No. One index accepts up to **2,500 vectors per second**.\n- Spread the vectors over several indexes, or use another vector store."
+    facts: [limits, tenants]
 ---
 Amazon S3 Vectors is S3 storage built for vectors. You write vectors and query them through an API, with no cluster or capacity to size.
 
@@ -110,5 +125,7 @@ A common tiering design keeps the full set in S3 Vectors and puts only the busy 
 - ENHANCED: 40 KB filterable metadata. CLASSIC: 2 KB.
 - As a knowledge base store: 1 KB custom metadata, 35 keys.
 - Block Public Access is always on.
+- Up to 2 billion vectors per index, 1 to 4,096 dimensions, 2,500 vectors written per second.
+- Writes are strongly consistent.
 
 > **Trap:** An export to OpenSearch Serverless is not replication. Later writes reach S3 Vectors only.

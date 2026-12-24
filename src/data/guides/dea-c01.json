@@ -1363,7 +1363,8 @@
                 "quicksight/sign-in-encryption-and-embedding",
                 "quicksight/refresh-timeouts-and-decimals",
                 "managed-grafana/built-in-sources-and-encryption",
-                "quicksight/data-sources-and-reader-pricing"
+                "quicksight/data-sources-and-reader-pricing",
+                "quicksight/choosing-a-chart"
               ]
             },
             {

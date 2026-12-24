@@ -39,6 +39,9 @@ facts:
   - id: gpu
     text: "GPU acceleration speeds up vector index builds by offloading them to GPU instances that OpenSearch Service manages; it needs OpenSearch 3.1 or later on domains and supports Faiss, not Lucene or IVF."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gpu-acceleration-vector-index.html
+  - id: kb-faiss
+    text: "The vector field of an OpenSearch Serverless index for a Bedrock knowledge base must use the faiss engine."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
 cards:
   - id: opensearch-031
     q: "What two things must an Amazon OpenSearch Service index definition have for k-NN search?"
@@ -79,6 +82,11 @@ cards:
     q: "Building a very large Faiss vector index in Amazon OpenSearch Service takes too long. Which feature speeds up the build without you running GPU servers?"
     a: "**GPU acceleration** for vector indexing.\nThe service assigns GPU instances to the index build."
     facts: [gpu]
+  - id: opensearch-085
+    q: "An Amazon Bedrock knowledge base will use your own Amazon OpenSearch Serverless index. Which vector engine must the field use, and what if it was created with another?"
+    a: "**faiss**.\nA mapping cannot change, so create a new index with faiss and load the vectors again."
+    trap: true
+    facts: [kb-faiss, static-mapping]
 ---
 A k-NN index stores embeddings, which are lists of numbers that capture meaning, and finds the nearest ones to a query vector. The engine, the distance metric and the memory available decide how well it works.
 
@@ -111,5 +119,6 @@ HNSW walks a graph of neighboring vectors. IVF groups vectors into buckets and s
 - Use the distance metric that the embedding model recommends.
 - Replicas 0 during a big reindex, then restore them.
 - GPU acceleration: Faiss, not Lucene or IVF.
+- Bedrock knowledge base on OpenSearch Serverless: faiss engine.
 
 > **Trap:** `k` alone does not limit the total hits. Set `size` as well.

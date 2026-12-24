@@ -1,0 +1,2274 @@
+{
+  "cert": "mla-c02",
+  "source": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html",
+  "retrieved": "2026-12-22",
+  "domains": [
+    {
+      "id": "d1",
+      "name": "Data Preparation for ML and AI",
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": "Collect and store data.",
+          "items": [
+            {
+              "id": "1.1.s1",
+              "kind": "skill",
+              "text": "Extract data from data sources (for example, Amazon S3, Amazon EBS, Amazon EFS, Amazon RDS, Amazon DynamoDB, Amazon OpenSearch Service).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "athena/basics",
+                "redshift/data-warehouse-workloads",
+                "redshift/design-details",
+                "dms/full-load-and-change-data-capture",
+                "datasync/basics",
+                "datasync/online-data-transfer",
+                "appflow/saas-data-integration",
+                "dynamodb/design-details-2",
+                "rds/design-details-6",
+                "reference-architectures/streaming-data-lake",
+                "glue/efficient-reads",
+                "glue/connections-and-vpc-access",
+                "redshift/federated-queries-and-zero-etl",
+                "athena/federated-queries-and-drivers",
+                "dynamodb/exports-and-ttl-archiving",
+                "opensearch/serverless-collections-and-capacity",
+                "sagemaker-training/training-jobs-and-input-modes",
+                "documentdb/basics",
+                "elasticache/basics",
+                "neptune/graph-databases",
+                "lake-formation/permissions-model-and-location-registration"
+              ]
+            },
+            {
+              "id": "1.1.s2",
+              "kind": "skill",
+              "text": "Make storage decisions and configure storage services based on cost, performance, data structure, and data compliance.",
+              "sections": [
+                "s3/storage-classes",
+                "s3/lifecycle-and-retention",
+                "s3/performance-and-large-uploads",
+                "s3/encryption-and-bucket-keys",
+                "s3/object-lock",
+                "ebs/volume-types",
+                "ebs/design-details-4",
+                "efs/basics",
+                "fsx-for-lustre/parallel-storage-and-s3-integration",
+                "fsx-for-netapp-ontap/basics",
+                "athena/partitions-and-columnar-formats",
+                "lake-formation/data-lake-governance",
+                "macie/sensitive-data-discovery-and-jobs",
+                "dynamodb/design-details",
+                "lakehouse/iceberg-fundamentals",
+                "s3-tables/table-buckets-and-maintenance",
+                "dynamodb/data-modeling-patterns",
+                "sagemaker-training/training-jobs-and-input-modes",
+                "s3/glacier-retrieval",
+                "storage-gateway/basics",
+                "storage-gateway/file-gateways",
+                "direct-connect/basics",
+                "s3/versioning-and-delete-markers",
+                "s3/replication",
+                "data-engineering/data-characteristics-and-stores"
+              ]
+            },
+            {
+              "id": "1.1.s3",
+              "kind": "skill",
+              "text": "Troubleshoot and debug data ingestion and storage issues that involve capacity and scalability.",
+              "sections": [
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "kinesis-data-streams/design-details",
+                "firehose/delivery-failures-and-backup",
+                "dynamodb/capacity-scaling-and-throttling",
+                "s3/performance-and-large-uploads",
+                "rds/storage-autoscaling-and-metrics",
+                "ebs/operations-troubleshooting",
+                "ebs/volume-types",
+                "efs/operations-troubleshooting",
+                "glue/job-types-workers-and-cost",
+                "glue/efficient-reads",
+                "data-engineering/joins-and-data-skew",
+                "emr/spark-tuning-and-troubleshooting",
+                "msk/topics-partitions-and-consumers",
+                "managed-service-for-apache-flink/parallelism-scaling-and-operations",
+                "kinesis-data-streams/operations-in-depth",
+                "kinesis-data-streams/consumer-lag-and-throttling",
+                "opensearch/shards-sizing-and-access",
+                "sagemaker-training/training-jobs-and-input-modes",
+                "efs/regional-and-one-zone-file-systems"
+              ]
+            },
+            {
+              "id": "1.1.s4",
+              "kind": "skill",
+              "text": "Use AWS streaming data sources to ingest data (for example, by using Amazon Kinesis, Apache Flink, Apache Kafka).",
+              "sections": [
+                "kinesis-data-streams/basics",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "kinesis-data-streams/design-details",
+                "kinesis-data-streams/enhanced-fan-out-and-checkpoints",
+                "kinesis-data-streams/retention-and-replay",
+                "firehose/basics",
+                "firehose/destinations-and-buffering",
+                "msk/managed-kafka-clusters",
+                "managed-service-for-apache-flink/stream-processing-workloads",
+                "glue/data-integration-and-catalog",
+                "lambda/queue-and-stream-event-sources",
+                "reference-architectures/streaming-data-lake",
+                "data-engineering/stream-windows-and-state",
+                "msk/topics-partitions-and-consumers",
+                "msk/connect-and-delivery",
+                "msk/choosing-kinesis-or-msk",
+                "managed-service-for-apache-flink/parallelism-scaling-and-operations"
+              ]
+            },
+            {
+              "id": "1.1.s5",
+              "kind": "skill",
+              "text": "Ingest from and write by using appropriate data formats (for example, Apache Parquet, JSON, CSV, ORC) based on data access patterns.",
+              "sections": [
+                "athena/partitions-and-columnar-formats",
+                "firehose/transformations-and-format-conversion",
+                "glue/data-integration-and-catalog",
+                "reference-architectures/streaming-data-lake",
+                "redshift/design-details",
+                "data-engineering/file-formats-and-compression",
+                "lakehouse/iceberg-fundamentals",
+                "sagemaker-training/training-jobs-and-input-modes"
+              ]
+            },
+            {
+              "id": "1.1.s6",
+              "kind": "skill",
+              "text": "Merge data from multiple sources (for example, by using programming techniques, AWS Glue, Apache Spark).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "emr/distributed-processing-workloads",
+                "athena/basics",
+                "redshift/data-warehouse-workloads",
+                "glue/dynamicframe-transforms",
+                "data-engineering/distributed-processing-with-spark",
+                "data-engineering/joins-and-data-skew",
+                "athena/federated-queries-and-drivers",
+                "sagemaker-ai/feature-store-groups-and-stores"
+              ]
+            },
+            {
+              "id": "1.1.s7",
+              "kind": "skill",
+              "text": "Configure scalable vector databases for AI applications (for example, OpenSearch Service, Amazon RDS with pgvector, Amazon S3) based on specifications.",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/rag-generative-ai-application",
+                "generative-ai/tokens-and-embeddings",
+                "opensearch/basics",
+                "vector-search/approximate-index-types",
+                "vector-search/pgvector-on-aurora-and-rds",
+                "vector-search/choosing-a-vector-store",
+                "vector-search/s3-vectors",
+                "opensearch/vector-indexes-and-queries",
+                "opensearch/serverless-collections-and-capacity"
+              ]
+            },
+            {
+              "id": "1.1.s8",
+              "kind": "skill",
+              "text": "Ingest and store diverse data types (for example, text, images, audio) for AI and ML applications.",
+              "sections": [
+                "ai-ml-fundamentals/types-of-data",
+                "s3/performance-and-large-uploads",
+                "kinesis-video-streams/video-ingestion-and-processing",
+                "textract/document-text-extraction",
+                "transcribe/speech-to-text",
+                "rekognition/image-and-video-analysis",
+                "bedrock-knowledge-bases/parsing-and-custom-transformations",
+                "bedrock-data-automation/projects-blueprints-and-output",
+                "sagemaker-training/training-jobs-and-input-modes",
+                "healthlake/fhir-data-stores"
+              ]
+            },
+            {
+              "id": "1.1.s9",
+              "kind": "skill",
+              "text": "Ingest data into SageMaker Feature Store.",
+              "sections": [
+                "sagemaker-ai/data-and-labeling-tools",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "sagemaker-ai/feature-store-groups-and-stores",
+                "sagemaker-ai/feature-store-ingestion-and-sharing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Perform data transformation, feature engineering, and pre-processing.",
+          "items": [
+            {
+              "id": "1.2.s1",
+              "kind": "skill",
+              "text": "Transform data by using AWS tools (for example, AWS Glue, AWS Glue DataBrew, Spark on Amazon EMR, SageMaker Data Wrangler).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "glue/databrew",
+                "emr/distributed-processing-workloads",
+                "emr/basics",
+                "sagemaker-ai/data-and-labeling-tools",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "glue/job-types-workers-and-cost",
+                "glue/dynamicframe-transforms",
+                "glue/notebooks-and-job-libraries",
+                "data-preparation/databrew-projects-recipes-and-jobs",
+                "data-pipelines/choosing-a-processing-engine",
+                "athena/apache-spark-notebooks",
+                "emr/instance-fleets-scaling-and-cost",
+                "emr/serverless-and-emr-on-eks",
+                "sagemaker-ai/data-wrangler-flows",
+                "sagemaker-ai/processing-jobs",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse"
+              ]
+            },
+            {
+              "id": "1.2.s2",
+              "kind": "skill",
+              "text": "Create and manage features by using AWS tools (for example, SageMaker Feature Store).",
+              "sections": [
+                "sagemaker-ai/data-and-labeling-tools",
+                "sagemaker-ai/mlops-and-governance",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "ml-lifecycle/lifecycle-phases",
+                "sagemaker-ai/feature-store-groups-and-stores",
+                "sagemaker-ai/feature-store-ingestion-and-sharing"
+              ]
+            },
+            {
+              "id": "1.2.s3",
+              "kind": "skill",
+              "text": "Transform streaming data (for example, by using AWS Lambda, Spark).",
+              "sections": [
+                "lambda/queue-and-stream-event-sources",
+                "firehose/transformations-and-format-conversion",
+                "managed-service-for-apache-flink/stream-processing-workloads",
+                "glue/data-integration-and-catalog",
+                "emr/basics",
+                "reference-architectures/streaming-data-lake",
+                "data-engineering/stream-windows-and-state",
+                "lambda/stream-batching-and-tumbling-windows",
+                "sagemaker-ai/feature-store-ingestion-and-sharing"
+              ]
+            },
+            {
+              "id": "1.2.s4",
+              "kind": "skill",
+              "text": "Perform feature engineering (for example, scaling, standardization, feature splitting, binning, log transformation, normalization).",
+              "sections": [
+                "ml-lifecycle/lifecycle-phases",
+                "glue/databrew",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "data-preparation/scaling-and-encoding-features"
+              ]
+            },
+            {
+              "id": "1.2.s5",
+              "kind": "skill",
+              "text": "Configure and use embedding models to transform text and image data into numerical representations.",
+              "sections": [
+                "generative-ai/tokens-and-embeddings",
+                "bedrock/knowledge-bases-and-rag",
+                "nova/nova-models",
+                "bedrock-knowledge-bases/chunking-strategies",
+                "vector-search/embedding-models",
+                "bedrock/batch-inference-jobs",
+                "titan/titan-models"
+              ]
+            },
+            {
+              "id": "1.2.s6",
+              "kind": "skill",
+              "text": "Apply advanced text pre-processing techniques (for example, tokenization, domain-specific augmentation).",
+              "sections": [
+                "generative-ai/tokens-and-embeddings",
+                "comprehend/text-analysis",
+                "data-preparation/text-preprocessing-and-augmentation",
+                "generative-ai/transformer-internals",
+                "ai-ml-fundamentals/algorithms-for-text-and-images"
+              ]
+            },
+            {
+              "id": "1.2.s7",
+              "kind": "skill",
+              "text": "Prepare documents for Retrieval Augmented Generation (RAG) applications (for example, chunking strategies, metadata extraction).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/rag-generative-ai-application",
+                "textract/document-text-extraction",
+                "bedrock-knowledge-bases/chunking-strategies",
+                "vector-search/embedding-models",
+                "bedrock-knowledge-bases/sync-and-ingestion-monitoring",
+                "bedrock-knowledge-bases/metadata-and-filtering",
+                "bedrock-knowledge-bases/parsing-and-custom-transformations",
+                "bedrock-knowledge-bases/source-curation-and-refresh-releases"
+              ]
+            },
+            {
+              "id": "1.2.s8",
+              "kind": "skill",
+              "text": "Mask, redact, and anonymize data.",
+              "sections": [
+                "macie/sensitive-data-discovery-and-jobs",
+                "macie/basics",
+                "comprehend/text-analysis",
+                "bedrock/guardrails",
+                "ai-security-governance/data-governance",
+                "transcribe/more-essentials",
+                "glue/databrew",
+                "cloudwatch/log-encryption-and-data-protection",
+                "data-governance/masking-tokenization-and-hashing",
+                "data-governance/pii-detection-in-pipelines",
+                "comprehend/pii-detection-and-redaction-jobs",
+                "comprehend/medical-entities-and-phi"
+              ]
+            },
+            {
+              "id": "1.2.s9",
+              "kind": "skill",
+              "text": "Prepare data for FM fine-tuning, continuous pre-training, and model distillation.",
+              "sections": [
+                "bedrock/model-customization",
+                "fm-customization/fine-tuning-and-data",
+                "fm-customization/choosing-a-customization-approach",
+                "fm-customization/datasets-for-tuning-and-distillation",
+                "sagemaker-ai/jumpstart-automl-and-customization"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Validate data quality and manage bias.",
+          "items": [
+            {
+              "id": "1.3.s1",
+              "kind": "skill",
+              "text": "Validate data quality (for example, by using DataBrew, AWS Glue Data Quality).",
+              "sections": [
+                "glue/databrew",
+                "data-preparation/databrew-profiles-and-rulesets",
+                "data-preparation/glue-data-quality-rules",
+                "quicksight/calculations-spice-and-ml-insights",
+                "sagemaker-ai/data-wrangler-flows"
+              ]
+            },
+            {
+              "id": "1.3.s2",
+              "kind": "skill",
+              "text": "Label and annotate data.",
+              "sections": [
+                "sagemaker-ai/data-and-labeling-tools",
+                "ai-ml-fundamentals/types-of-data",
+                "responsible-ai/bias-and-datasets",
+                "comprehend/custom-models-and-moderation",
+                "genai-application-integration/human-review-and-feedback",
+                "sagemaker-ai/labeling-workflows"
+              ]
+            },
+            {
+              "id": "1.3.s3",
+              "kind": "skill",
+              "text": "Identify and mitigate sources of bias in data by using AWS tools and techniques (for example, dataset splitting, shuffling, augmentation).",
+              "sections": [
+                "responsible-ai/bias-and-datasets",
+                "responsible-ai/transparency-and-explainability",
+                "ml-lifecycle/training-and-model-fit",
+                "data-preparation/sampling-and-dataset-splits",
+                "responsible-ai/bias-metrics-before-and-after-training",
+                "data-preparation/class-imbalance-and-resampling"
+              ]
+            },
+            {
+              "id": "1.3.s4",
+              "kind": "skill",
+              "text": "Optimize multimodal data distributions by applying bias metrics across numeric, text, and image assets.",
+              "sections": [
+                "responsible-ai/bias-and-datasets",
+                "ai-ml-fundamentals/types-of-data",
+                "data-preparation/class-imbalance-and-resampling",
+                "responsible-ai/bias-metrics-before-and-after-training"
+              ]
+            },
+            {
+              "id": "1.3.s5",
+              "kind": "skill",
+              "text": "Resolve class imbalance in numeric, text, and image datasets.",
+              "sections": [
+                "responsible-ai/bias-and-datasets",
+                "ml-lifecycle/model-metrics",
+                "data-preparation/sampling-and-dataset-splits",
+                "data-preparation/class-imbalance-and-resampling",
+                "sagemaker-ai/data-wrangler-flows",
+                "ai-ml-fundamentals/tuning-tabular-algorithms"
+              ]
+            },
+            {
+              "id": "1.3.s6",
+              "kind": "skill",
+              "text": "Validate AI training data integrity (for example, prompt-response pair validation, content safety screening).",
+              "sections": [
+                "bedrock/guardrails",
+                "fm-customization/fine-tuning-and-data",
+                "rekognition/image-and-video-analysis",
+                "comprehend/text-analysis",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "data-preparation/glue-data-quality-rules",
+                "comprehend/custom-models-and-moderation",
+                "fm-customization/datasets-for-tuning-and-distillation",
+                "sagemaker-mlops/lineage-tracking"
+              ]
+            },
+            {
+              "id": "1.3.s7",
+              "kind": "skill",
+              "text": "Clean data (for example, by detecting outliers, imputing missing data, deduplication).",
+              "sections": [
+                "glue/databrew",
+                "sagemaker-ai/data-and-labeling-tools",
+                "glue/data-integration-and-catalog",
+                "ml-lifecycle/lifecycle-phases",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "glue/dynamicframe-transforms",
+                "data-preparation/databrew-projects-recipes-and-jobs",
+                "data-preparation/databrew-profiles-and-rulesets",
+                "data-preparation/cleaning-missing-outliers-and-duplicates",
+                "sagemaker-ai/data-wrangler-flows",
+                "ai-ml-fundamentals/algorithms-for-forecasting-anomalies-and-recommendations",
+                "data-preparation/imputation-and-outlier-decisions"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "name": "ML Model and Foundation Model (FM) Development",
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": "Choose appropriate modeling approaches for ML and AI solutions.",
+          "items": [
+            {
+              "id": "2.1.s1",
+              "kind": "skill",
+              "text": "Evaluate and select appropriate FMs from Amazon Bedrock based on task requirements and performance criteria.",
+              "sections": [
+                "bedrock/foundation-models-on-bedrock",
+                "generative-ai/lifecycle-and-model-selection",
+                "nova/nova-models",
+                "bedrock/model-evaluation",
+                "bedrock/pricing-and-throughput",
+                "generative-ai/shortlisting-models-and-lifecycle",
+                "titan/titan-models"
+              ]
+            },
+            {
+              "id": "2.1.s2",
+              "kind": "skill",
+              "text": "Identify fine-tuning strategies for pre-trained FMs to meet business needs.",
+              "sections": [
+                "fm-customization/choosing-a-customization-approach",
+                "fm-customization/fine-tuning-and-data",
+                "bedrock/model-customization",
+                "sagemaker-ai/jumpstart-and-no-code-tools",
+                "fm-customization/peft-and-preference-tuning-methods",
+                "sagemaker-ai/jumpstart-automl-and-customization"
+              ]
+            },
+            {
+              "id": "2.1.s3",
+              "kind": "skill",
+              "text": "Compare and select appropriate ML models, generative AI (GenAI) models, algorithms, and solution templates to meet business needs (for example, interpretability, domain-specific performance, latency).",
+              "sections": [
+                "ai-ml-fundamentals/common-algorithms",
+                "ai-ml-fundamentals/learning-paradigms",
+                "responsible-ai/transparency-and-explainability",
+                "generative-ai/capabilities-and-limitations",
+                "generative-ai/lifecycle-and-model-selection",
+                "sagemaker-ai/jumpstart-and-no-code-tools",
+                "generative-ai/transformer-internals",
+                "ai-ml-fundamentals/neural-network-building-blocks",
+                "ai-ml-fundamentals/algorithms-for-tabular-data",
+                "ai-ml-fundamentals/algorithms-for-text-and-images",
+                "ai-ml-fundamentals/algorithms-for-forecasting-anomalies-and-recommendations",
+                "sagemaker-ai/jumpstart-automl-and-customization",
+                "sagemaker-ai/canvas-builds-and-costs",
+                "sagemaker-ai/autopilot-training-modes",
+                "ai-ml-fundamentals/topic-models-and-text-algorithm-details"
+              ]
+            },
+            {
+              "id": "2.1.s4",
+              "kind": "skill",
+              "text": "Evaluate tradeoffs between custom solutions, managed services, pre-trained models, and FMs to meet business needs.",
+              "sections": [
+                "generative-ai/choosing-aws-genai-services",
+                "sagemaker-ai/build-train-and-deploy-models",
+                "sagemaker-ai/jumpstart-and-no-code-tools",
+                "fm-customization/choosing-a-customization-approach",
+                "ml-lifecycle/lifecycle-phases",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "sagemaker-ai/studio-domains-and-notebooks",
+                "sagemaker-ai/canvas-builds-and-costs"
+              ]
+            },
+            {
+              "id": "2.1.s5",
+              "kind": "skill",
+              "text": "Select Retrieval Augmented Generation (RAG) architecture patterns based on use case requirements.",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock-knowledge-bases/structured-data-and-graph-retrieval"
+              ]
+            },
+            {
+              "id": "2.1.s6",
+              "kind": "skill",
+              "text": "Assess tradeoffs between ML model performance, training time, and cost.",
+              "sections": [
+                "ml-lifecycle/training-and-model-fit",
+                "ec2/accelerated-computing-for-ai",
+                "ai-ml-fundamentals/common-algorithms",
+                "ml-lifecycle/training-hyperparameters-and-convergence",
+                "sagemaker-training/spot-checkpoints-and-warm-pools",
+                "sagemaker-training/instances-and-reserved-capacity",
+                "sagemaker-training/compute-for-built-in-algorithms"
+              ]
+            },
+            {
+              "id": "2.1.s7",
+              "kind": "skill",
+              "text": "Assess tradeoffs between AI model performance, latency, and cost.",
+              "sections": [
+                "generative-ai/lifecycle-and-model-selection",
+                "bedrock/pricing-and-throughput",
+                "sagemaker-ai/inference-options",
+                "nova/nova-models",
+                "ec2/accelerated-computing-for-ai",
+                "bedrock/inference-apis-and-request-formats",
+                "bedrock/streaming-and-stop-reasons",
+                "bedrock/choosing-capacity-and-service-tiers",
+                "sagemaker-inference/hosting-large-models",
+                "ml-infrastructure/sagemaker-neo-and-edge"
+              ]
+            },
+            {
+              "id": "2.1.s8",
+              "kind": "skill",
+              "text": "Apply AWS AI services to solve specific business problems (for example, Amazon Textract, Amazon Rekognition, Amazon Comprehend, Amazon Transcribe).",
+              "sections": [
+                "textract/document-text-extraction",
+                "rekognition/image-and-video-analysis",
+                "rekognition/video-jobs-and-face-collections",
+                "comprehend/text-analysis",
+                "comprehend/more-essentials",
+                "transcribe/speech-to-text",
+                "transcribe/more-essentials",
+                "translate/language-translation",
+                "polly/text-to-speech",
+                "lex/conversational-interfaces",
+                "personalize/recommendations",
+                "kendra/intelligent-search",
+                "bedrock-data-automation/projects-blueprints-and-output",
+                "comprehend/medical-entities-and-phi",
+                "transcribe/vocabularies-and-streaming-options",
+                "textract/choosing-the-right-api",
+                "healthlake/fhir-data-stores"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Train, fine-tune, and customize models for ML and AI solutions.",
+          "items": [
+            {
+              "id": "2.2.s1",
+              "kind": "skill",
+              "text": "Apply Amazon SageMaker AI built-in algorithms and common ML libraries.",
+              "sections": [
+                "ai-ml-fundamentals/common-algorithms",
+                "ai-ml-fundamentals/algorithms-for-tabular-data",
+                "ai-ml-fundamentals/algorithms-for-text-and-images",
+                "ai-ml-fundamentals/algorithms-for-forecasting-anomalies-and-recommendations",
+                "sagemaker-training/script-mode-and-containers",
+                "sagemaker-training/compute-for-built-in-algorithms",
+                "ai-ml-fundamentals/tuning-tabular-algorithms",
+                "ai-ml-fundamentals/topic-models-and-text-algorithm-details"
+              ]
+            },
+            {
+              "id": "2.2.s2",
+              "kind": "skill",
+              "text": "Configure SageMaker AI script mode with supported frameworks for simplicity and performance.",
+              "sections": [
+                "sagemaker-ai/build-train-and-deploy-models",
+                "sagemaker-training/training-jobs-and-input-modes",
+                "sagemaker-training/script-mode-and-containers"
+              ]
+            },
+            {
+              "id": "2.2.s3",
+              "kind": "skill",
+              "text": "Implement hyperparameter optimization (for example, SageMaker AI automatic model tuning [AMT]).",
+              "sections": [
+                "ml-lifecycle/training-and-model-fit",
+                "sagemaker-training/automatic-model-tuning",
+                "sagemaker-ai/jumpstart-automl-and-customization",
+                "sagemaker-ai/autopilot-training-modes",
+                "ai-ml-fundamentals/tuning-tabular-algorithms"
+              ]
+            },
+            {
+              "id": "2.2.s4",
+              "kind": "skill",
+              "text": "Implement training time reduction techniques (for example, early stopping, distributed training).",
+              "sections": [
+                "ml-lifecycle/training-and-model-fit",
+                "sagemaker-ai/build-train-and-deploy-models",
+                "ec2/accelerated-computing-for-ai",
+                "ml-lifecycle/regularization-and-ensembles",
+                "sagemaker-training/training-jobs-and-input-modes",
+                "sagemaker-training/automatic-model-tuning",
+                "sagemaker-training/distributed-training",
+                "sagemaker-training/spot-checkpoints-and-warm-pools",
+                "sagemaker-training/distributed-training-libraries"
+              ]
+            },
+            {
+              "id": "2.2.s5",
+              "kind": "skill",
+              "text": "Prevent model overfitting, underfitting, and catastrophic forgetting.",
+              "sections": [
+                "ml-lifecycle/training-and-model-fit",
+                "fm-customization/fine-tuning-and-data",
+                "fm-customization/peft-and-preference-tuning-methods",
+                "ml-lifecycle/training-hyperparameters-and-convergence",
+                "ml-lifecycle/regularization-and-ensembles",
+                "ml-lifecycle/overfitting-and-validation"
+              ]
+            },
+            {
+              "id": "2.2.s6",
+              "kind": "skill",
+              "text": "Combine multiple ML models to improve performance or reduce cost.",
+              "sections": [
+                "ai-ml-fundamentals/common-algorithms",
+                "ml-lifecycle/training-and-model-fit",
+                "generative-ai/lifecycle-and-model-selection",
+                "genai-architecture/model-routing-and-cascades",
+                "ml-lifecycle/regularization-and-ensembles",
+                "sagemaker-inference/multi-model-and-pipeline-endpoints"
+              ]
+            },
+            {
+              "id": "2.2.s7",
+              "kind": "skill",
+              "text": "Adjust fundamental hyperparameters (for example, epoch, steps, batch size).",
+              "sections": [
+                "ml-lifecycle/training-and-model-fit",
+                "bedrock/model-customization",
+                "ml-lifecycle/training-hyperparameters-and-convergence"
+              ]
+            },
+            {
+              "id": "2.2.s8",
+              "kind": "skill",
+              "text": "Apply customization techniques for AI solutions (for example, task-specific prompt engineering, fine-tuning).",
+              "sections": [
+                "prompt-engineering/prompt-techniques",
+                "fm-customization/choosing-a-customization-approach",
+                "fm-customization/fine-tuning-and-data",
+                "bedrock/model-customization",
+                "generative-ai/inference-parameters",
+                "bedrock/prompt-management-and-flows",
+                "fm-customization/peft-and-preference-tuning-methods"
+              ]
+            },
+            {
+              "id": "2.2.s9",
+              "kind": "skill",
+              "text": "Optimize retrieval components and embedding models.",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "generative-ai/tokens-and-embeddings",
+                "nova/nova-models",
+                "bedrock-knowledge-bases/chunking-strategies",
+                "bedrock-knowledge-bases/retrieval-configuration",
+                "vector-search/embedding-models",
+                "fm-evaluation/rag-retrieval-evaluation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Analyze and evaluate the performance of ML and AI systems.",
+          "items": [
+            {
+              "id": "2.3.s1",
+              "kind": "skill",
+              "text": "Perform reproducible experiments (for example, by using MLflow on SageMaker AI, Amazon Bedrock evaluations, Amazon Bedrock Prompt Management).",
+              "sections": [
+                "bedrock/model-evaluation",
+                "bedrock/prompt-management-and-flows",
+                "sagemaker-ai/mlops-and-governance",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "prompt-engineering/prompt-versions-and-variables",
+                "prompt-engineering/prompt-regression-tests",
+                "sagemaker-mlops/mlflow-and-reproducibility",
+                "reference-architectures/mlops-retraining-pipeline"
+              ]
+            },
+            {
+              "id": "2.3.s2",
+              "kind": "skill",
+              "text": "Create model performance baselines and implement drift detection.",
+              "sections": [
+                "sagemaker-ai/mlops-and-governance",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "ml-lifecycle/model-metrics",
+                "ml-lifecycle/classification-and-regression-metrics",
+                "sagemaker-mlops/drift-monitoring"
+              ]
+            },
+            {
+              "id": "2.3.s3",
+              "kind": "skill",
+              "text": "Compare the performance of shadow variants to production variants.",
+              "sections": [
+                "sagemaker-ai/inference-options",
+                "sagemaker-mlops/production-variants-and-shadow-tests",
+                "reference-architectures/real-time-inference-with-safe-rollout"
+              ]
+            },
+            {
+              "id": "2.3.s4",
+              "kind": "skill",
+              "text": "Explain model outputs.",
+              "sections": [
+                "responsible-ai/transparency-and-explainability",
+                "responsible-ai/dimensions-of-responsible-ai",
+                "responsible-ai/explaining-predictions-with-shap",
+                "responsible-ai/citations-and-reasoning-displays"
+              ]
+            },
+            {
+              "id": "2.3.s5",
+              "kind": "skill",
+              "text": "Debug model convergence issues.",
+              "sections": [
+                "ml-lifecycle/training-and-model-fit",
+                "ai-ml-fundamentals/neural-network-building-blocks",
+                "ml-lifecycle/training-hyperparameters-and-convergence",
+                "sagemaker-training/training-diagnostics"
+              ]
+            },
+            {
+              "id": "2.3.s6",
+              "kind": "skill",
+              "text": "Apply comprehensive model evaluation techniques for traditional ML and GenAI models.",
+              "sections": [
+                "ml-lifecycle/model-metrics",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "fm-evaluation/business-and-application-metrics",
+                "bedrock/model-evaluation",
+                "ml-lifecycle/training-and-model-fit",
+                "ml-lifecycle/classification-and-regression-metrics",
+                "sagemaker-mlops/production-variants-and-shadow-tests"
+              ]
+            },
+            {
+              "id": "2.3.s7",
+              "kind": "skill",
+              "text": "Implement integrated human evaluation frameworks (for example, human-in-the-loop workflows, text generation quality assessment).",
+              "sections": [
+                "bedrock/model-evaluation",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "sagemaker-ai/data-and-labeling-tools",
+                "bedrock-agentcore/agentcore-services",
+                "fm-evaluation/bedrock-evaluation-job-setup",
+                "genai-application-integration/human-review-and-feedback"
+              ]
+            },
+            {
+              "id": "2.3.s8",
+              "kind": "skill",
+              "text": "Apply natural language processing (NLP) evaluation metrics (for example, bilingual evaluation understudy [BLEU], Recall-Oriented Understudy for Gisting Evaluation [ROUGE], BERTScore, semantic similarity).",
+              "sections": [
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "fm-evaluation/text-quality-metrics"
+              ]
+            },
+            {
+              "id": "2.3.s9",
+              "kind": "skill",
+              "text": "Perform AI evaluation (for example, model output assessment, content quality validation, bias detection, LLM-as-a-judge frameworks).",
+              "sections": [
+                "bedrock/model-evaluation",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock/guardrails",
+                "ai-security-governance/grounding-and-hallucinations",
+                "responsible-ai/bias-and-datasets",
+                "bedrock-agentcore/agentcore-services",
+                "responsible-ai/bias-metrics-before-and-after-training",
+                "fm-evaluation/bedrock-evaluation-job-setup",
+                "fm-evaluation/judge-rubrics-and-calibration"
+              ]
+            },
+            {
+              "id": "2.3.s10",
+              "kind": "skill",
+              "text": "Configure RAG system monitoring, including retrieval accuracy assessment.",
+              "sections": [
+                "bedrock/model-evaluation",
+                "bedrock/security-and-monitoring",
+                "bedrock/knowledge-bases-and-rag",
+                "bedrock-knowledge-bases/sync-and-ingestion-monitoring",
+                "fm-evaluation/rag-retrieval-evaluation",
+                "fm-evaluation/continuous-production-evaluation",
+                "genai-observability/runtime-metrics-and-alarms"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "name": "Deployment and Orchestration of ML and AI Workflows",
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": "Manage deployment infrastructure for ML and AI model types.",
+          "items": [
+            {
+              "id": "3.1.s1",
+              "kind": "skill",
+              "text": "Select appropriate compute environments and deployment targets.",
+              "sections": [
+                "sagemaker-ai/inference-options",
+                "ec2/accelerated-computing-for-ai",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "lambda/packages-layers-and-extensions",
+                "ecs/basics",
+                "eks/cluster-compute-options",
+                "fargate/compute-and-isolation",
+                "ml-infrastructure/choosing-a-hosting-target",
+                "ml-infrastructure/sagemaker-neo-and-edge",
+                "cloudfront/basics",
+                "eks/version-support-and-upgrades"
+              ]
+            },
+            {
+              "id": "3.1.s2",
+              "kind": "skill",
+              "text": "Select deployment orchestrators and multi-model or multi-container deployment strategies.",
+              "sections": [
+                "sagemaker-ai/mlops-and-governance",
+                "step-functions/basics",
+                "step-functions/service-integration-patterns",
+                "data-pipelines/choosing-an-orchestrator",
+                "mwaa/environments-dags-and-scaling",
+                "sagemaker-inference/multi-model-and-pipeline-endpoints",
+                "sagemaker-inference/inference-components",
+                "sagemaker-mlops/pipeline-steps-and-orchestrators",
+                "reference-architectures/real-time-inference-with-safe-rollout",
+                "sqs/basics",
+                "sqs/visibility-retention-and-polling",
+                "sns/basics",
+                "sns/topics-subscriptions-and-fan-out",
+                "data-pipeline/legacy-data-workflows",
+                "sagemaker-mlops/kubernetes-and-kubeflow"
+              ]
+            },
+            {
+              "id": "3.1.s3",
+              "kind": "skill",
+              "text": "Select model inference strategies (for example, real-time and batch processing).",
+              "sections": [
+                "sagemaker-ai/inference-options",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "bedrock/pricing-and-throughput",
+                "sagemaker-inference/real-time-and-serverless-limits",
+                "sagemaker-inference/asynchronous-and-batch-transform",
+                "reference-architectures/real-time-inference-with-safe-rollout"
+              ]
+            },
+            {
+              "id": "3.1.s4",
+              "kind": "skill",
+              "text": "Evaluate and select appropriate foundation model (FM) deployment options.",
+              "sections": [
+                "bedrock/foundation-models-on-bedrock",
+                "bedrock/pricing-and-throughput",
+                "bedrock/model-customization",
+                "sagemaker-ai/jumpstart-and-no-code-tools",
+                "generative-ai/choosing-aws-genai-services",
+                "ec2/accelerated-computing-for-ai",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "ml-infrastructure/choosing-a-hosting-target",
+                "sagemaker-ai/canvas-builds-and-costs"
+              ]
+            },
+            {
+              "id": "3.1.s5",
+              "kind": "skill",
+              "text": "Deploy models that were built outside of AWS into AWS environments (for example, Amazon SageMaker AI, Amazon Bedrock Custom Model Import).",
+              "sections": [
+                "bedrock/model-customization",
+                "sagemaker-ai/build-train-and-deploy-models",
+                "lambda/packages-layers-and-extensions",
+                "fm-customization/custom-model-import-and-deployment",
+                "sagemaker-inference/bring-your-own-model-and-container"
+              ]
+            },
+            {
+              "id": "3.1.s6",
+              "kind": "skill",
+              "text": "Deploy and configure agents for specific tasks, integration with other services and tools, and agent communication protocols.",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "agentic-ai/agents-and-tools",
+                "agentic-ai/multi-agent-systems-and-memory",
+                "strands-agents/agent-sdk",
+                "reference-architectures/ai-agent-with-tools",
+                "bedrock/tool-use-loop",
+                "bedrock-agentcore/runtime-sessions-and-contract",
+                "bedrock-agentcore/gateway-targets-and-authorization",
+                "agentic-ai/mcp-and-a2a-protocols",
+                "agentic-ai/workflow-patterns"
+              ]
+            },
+            {
+              "id": "3.1.s7",
+              "kind": "skill",
+              "text": "Configure FM deployment, model hosting, and resource allocation.",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "bedrock/model-customization",
+                "ec2/accelerated-computing-for-ai",
+                "sagemaker-ai/inference-options",
+                "sagemaker-inference/endpoint-resources-and-updates",
+                "sagemaker-inference/inference-components",
+                "sagemaker-inference/hosting-large-models"
+              ]
+            },
+            {
+              "id": "3.1.s8",
+              "kind": "skill",
+              "text": "Apply Retrieval Augmented Generation (RAG) system configurations (for example, retrieval strategies, reranking).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/rag-generative-ai-application",
+                "fm-customization/choosing-a-customization-approach",
+                "bedrock-knowledge-bases/chunking-strategies",
+                "bedrock-knowledge-bases/metadata-and-filtering",
+                "bedrock-knowledge-bases/retrieval-configuration"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Provision and configure resources for ML and AI workloads based on existing architecture and requirements.",
+          "items": [
+            {
+              "id": "3.2.s1",
+              "kind": "skill",
+              "text": "Optimize resource provisioning between on-demand and provisioned resources for performance and cost efficiency.",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "lambda/concurrency-controls",
+                "sagemaker-ai/inference-options",
+                "dynamodb/capacity-scaling-and-throttling",
+                "bedrock/choosing-capacity-and-service-tiers",
+                "sagemaker-training/instances-and-reserved-capacity",
+                "sagemaker-inference/real-time-and-serverless-limits",
+                "ec2/capacity-reservations-and-capacity-blocks"
+              ]
+            },
+            {
+              "id": "3.2.s2",
+              "kind": "skill",
+              "text": "Automate compute resource provisioning with integrated communication between stacks and orchestration services.",
+              "sections": [
+                "cloudformation/basics",
+                "cloudformation/cross-stack-exports",
+                "cloudformation/nested-stacks",
+                "cdk/basics",
+                "cdk/apps-stacks-and-constructs",
+                "step-functions/service-integration-patterns",
+                "codepipeline/cloudformation-actions",
+                "bedrock-agentcore/versions-endpoints-and-delivery",
+                "sagemaker-inference/endpoint-resources-and-updates",
+                "sagemaker-mlops/pipeline-steps-and-orchestrators",
+                "reference-architectures/mlops-retraining-pipeline",
+                "cloudformation/dynamic-references",
+                "service-catalog/basics",
+                "service-catalog/products-portfolios-and-versions",
+                "cloudformation/git-sync"
+              ]
+            },
+            {
+              "id": "3.2.s3",
+              "kind": "skill",
+              "text": "Build and maintain containers for ML and AI workloads.",
+              "sections": [
+                "ecr/basics",
+                "ecr/repositories-and-image-tags",
+                "ecr/image-scanning",
+                "codebuild/container-image-builds",
+                "ecr/lifecycle-policies",
+                "sagemaker-training/script-mode-and-containers",
+                "sagemaker-inference/bring-your-own-model-and-container"
+              ]
+            },
+            {
+              "id": "3.2.s4",
+              "kind": "skill",
+              "text": "Configure SageMaker AI endpoints within VPC network environments.",
+              "sections": [
+                "sagemaker-ai/build-train-and-deploy-models",
+                "privatelink/interface-endpoints-and-private-access",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/security-groups-and-network-acls",
+                "vpc/subnets-and-gateways",
+                "sagemaker-ai/network-isolation-and-private-endpoints",
+                "reference-architectures/real-time-inference-with-safe-rollout",
+                "reference-architectures/secure-ml-environment"
+              ]
+            },
+            {
+              "id": "3.2.s5",
+              "kind": "skill",
+              "text": "Deploy and host models programmatically (for example, by using the SageMaker AI SDK for Python, AWS CLI, Boto3).",
+              "sections": [
+                "sdks/basics",
+                "cli/basics",
+                "bedrock/inference-apis-and-request-formats",
+                "bedrock/streaming-and-stop-reasons",
+                "sagemaker-inference/endpoint-resources-and-updates"
+              ]
+            },
+            {
+              "id": "3.2.s6",
+              "kind": "skill",
+              "text": "Select specific metrics for auto scaling implementations.",
+              "sections": [
+                "application-auto-scaling/scalable-targets-and-policies",
+                "ecs/service-auto-scaling",
+                "eks/pod-and-node-scaling",
+                "lambda/concurrency-controls",
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "sagemaker-inference/endpoint-auto-scaling",
+                "sagemaker-mlops/endpoint-metrics-and-troubleshooting",
+                "reference-architectures/real-time-inference-with-safe-rollout"
+              ]
+            },
+            {
+              "id": "3.2.s7",
+              "kind": "skill",
+              "text": "Create and manage Amazon Bedrock knowledge bases with vector database configurations, document indexing, and retrieval optimization.",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/rag-generative-ai-application",
+                "opensearch/basics",
+                "bedrock-knowledge-bases/chunking-strategies",
+                "bedrock-knowledge-bases/sync-and-ingestion-monitoring",
+                "vector-search/embedding-models",
+                "vector-search/approximate-index-types",
+                "opensearch/vector-indexes-and-queries",
+                "bedrock-knowledge-bases/source-curation-and-refresh-releases"
+              ]
+            },
+            {
+              "id": "3.2.s8",
+              "kind": "skill",
+              "text": "Implement retrieval pipelines to meet business needs.",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock/prompt-management-and-flows",
+                "bedrock-knowledge-bases/metadata-and-filtering",
+                "bedrock-knowledge-bases/retrieval-configuration",
+                "bedrock-knowledge-bases/structured-data-and-graph-retrieval"
+              ]
+            },
+            {
+              "id": "3.2.s9",
+              "kind": "skill",
+              "text": "Implement agent state management systems.",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "agentic-ai/multi-agent-systems-and-memory",
+                "reference-architectures/ai-agent-with-tools",
+                "bedrock-agentcore/memory-strategies-and-namespaces"
+              ]
+            },
+            {
+              "id": "3.2.s10",
+              "kind": "skill",
+              "text": "Implement AI-specific resource scaling for GPU workloads.",
+              "sections": [
+                "ec2/accelerated-computing-for-ai",
+                "application-auto-scaling/scalable-targets-and-policies",
+                "eks/pod-and-node-scaling",
+                "ecs/capacity-providers",
+                "batch/managed-batch-computing",
+                "sagemaker-inference/inference-components",
+                "sagemaker-inference/endpoint-auto-scaling",
+                "ml-infrastructure/gpu-scheduling-on-containers"
+              ]
+            },
+            {
+              "id": "3.2.s11",
+              "kind": "skill",
+              "text": "Deploy agentic workflow infrastructure.",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "reference-architectures/ai-agent-with-tools",
+                "strands-agents/agent-sdk",
+                "step-functions/service-integration-patterns",
+                "bedrock-agentcore/runtime-sessions-and-contract",
+                "bedrock-agentcore/versions-endpoints-and-delivery",
+                "agentic-ai/workflow-patterns"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads.",
+          "items": [
+            {
+              "id": "3.3.s1",
+              "kind": "skill",
+              "text": "Implement automated deployment strategies and rollback actions.",
+              "sections": [
+                "codedeploy/lambda-and-ecs-traffic-shifting",
+                "codedeploy/rollbacks",
+                "codedeploy/deployment-configurations",
+                "reference-architectures/canary-release-with-automatic-rollback",
+                "deployment-strategies/traffic-shifting-and-health-gates",
+                "deployment-strategies/basics",
+                "sagemaker-mlops/deployment-guardrails",
+                "sagemaker-mlops/production-variants-and-shadow-tests",
+                "reference-architectures/mlops-retraining-pipeline",
+                "reference-architectures/real-time-inference-with-safe-rollout"
+              ]
+            },
+            {
+              "id": "3.3.s2",
+              "kind": "skill",
+              "text": "Configure and troubleshoot AWS CodeBuild, AWS CodeCommit, AWS CodeDeploy, AWS CodePipeline, and AWS CodeConnections.",
+              "sections": [
+                "codebuild/basics",
+                "codebuild/buildspec-phases",
+                "codebuild/service-role-and-troubleshooting",
+                "codebuild/vpc-builds",
+                "codebuild/environment-variables-and-secrets",
+                "codecommit/repositories-and-git-access",
+                "codecommit/repository-events",
+                "codedeploy/basics",
+                "codedeploy/appspec-and-file-handling",
+                "codedeploy/lifecycle-hooks",
+                "codepipeline/basics",
+                "codepipeline/stages-actions-and-triggers",
+                "codepipeline/artifacts-and-variables",
+                "codepipeline/codeconnections-and-failures",
+                "codeartifact/domains-and-repositories",
+                "cloudformation/git-sync"
+              ]
+            },
+            {
+              "id": "3.3.s3",
+              "kind": "skill",
+              "text": "Configure training and inference jobs.",
+              "sections": [
+                "sagemaker-ai/build-train-and-deploy-models",
+                "sagemaker-ai/inference-options",
+                "batch/managed-batch-computing",
+                "sagemaker-training/training-jobs-and-input-modes",
+                "sagemaker-training/automatic-model-tuning",
+                "sagemaker-training/distributed-training",
+                "sagemaker-training/spot-checkpoints-and-warm-pools",
+                "sagemaker-mlops/pipeline-steps-and-orchestrators",
+                "sagemaker-ai/processing-jobs",
+                "reference-architectures/mlops-retraining-pipeline",
+                "sagemaker-training/compute-for-built-in-algorithms",
+                "sagemaker-training/distributed-training-libraries"
+              ]
+            },
+            {
+              "id": "3.3.s4",
+              "kind": "skill",
+              "text": "Configure automated testing strategies within CI/CD pipelines for traditional ML and AI workloads.",
+              "sections": [
+                "testing-in-pipelines/test-types-and-stage-placement",
+                "testing-in-pipelines/quality-gates-and-evidence",
+                "codebuild/test-and-coverage-reports",
+                "codepipeline/test-and-invoke-actions",
+                "testing-in-pipelines/data-pipeline-releases",
+                "bedrock-agentcore/agent-evaluations",
+                "prompt-engineering/prompt-regression-tests",
+                "fm-evaluation/evaluation-gates-in-pipelines",
+                "sagemaker-mlops/pipeline-steps-and-orchestrators",
+                "sagemaker-mlops/retraining-triggers"
+              ]
+            },
+            {
+              "id": "3.3.s5",
+              "kind": "skill",
+              "text": "Build and integrate mechanisms to re-train models.",
+              "sections": [
+                "sagemaker-ai/mlops-and-governance",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "eventbridge/scheduler",
+                "eventbridge/event-buses-and-patterns",
+                "s3/event-notifications",
+                "step-functions/basics",
+                "sagemaker-mlops/retraining-triggers",
+                "reference-architectures/mlops-retraining-pipeline"
+              ]
+            },
+            {
+              "id": "3.3.s6",
+              "kind": "skill",
+              "text": "Manage model versions for repeatability and audits (for example, SageMaker Model Registry, MLflow on SageMaker AI).",
+              "sections": [
+                "sagemaker-ai/mlops-and-governance",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "sagemaker-mlops/model-registry",
+                "sagemaker-mlops/mlflow-and-reproducibility",
+                "sagemaker-mlops/lineage-tracking",
+                "reference-architectures/mlops-retraining-pipeline"
+              ]
+            },
+            {
+              "id": "3.3.s7",
+              "kind": "skill",
+              "text": "Manage prompts (for example, Amazon Bedrock Prompt Management).",
+              "sections": [
+                "bedrock/prompt-management-and-flows",
+                "prompt-engineering/prompt-attacks",
+                "ai-security-governance/ai-api-audit-events",
+                "prompt-engineering/prompt-versions-and-variables"
+              ]
+            },
+            {
+              "id": "3.3.s8",
+              "kind": "skill",
+              "text": "Implement automated agent deployment pipelines and agent version management.",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "codepipeline/basics",
+                "codepipeline/stages-actions-and-triggers",
+                "bedrock-agentcore/versions-endpoints-and-delivery",
+                "prompt-engineering/flows-nodes-versions-and-aliases"
+              ]
+            },
+            {
+              "id": "3.3.s9",
+              "kind": "skill",
+              "text": "Implement AI model testing frameworks, including prompt testing.",
+              "sections": [
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock/model-evaluation",
+                "bedrock/prompt-management-and-flows",
+                "bedrock-agentcore/agentcore-services",
+                "prompt-engineering/prompt-regression-tests",
+                "fm-evaluation/bedrock-evaluation-job-setup",
+                "fm-evaluation/evaluation-gates-in-pipelines"
+              ]
+            },
+            {
+              "id": "3.3.s10",
+              "kind": "skill",
+              "text": "Configure FM deployment automation with fine-tuned model versioning.",
+              "sections": [
+                "bedrock/model-customization",
+                "bedrock/pricing-and-throughput",
+                "sagemaker-ai/mlops-and-governance",
+                "fm-customization/fine-tuning-and-data",
+                "sagemaker-ai/jumpstart-and-no-code-tools",
+                "fm-customization/custom-model-import-and-deployment",
+                "sagemaker-inference/inference-components"
+              ]
+            },
+            {
+              "id": "3.3.s11",
+              "kind": "skill",
+              "text": "Configure AI-specific pipeline orchestration for RAG system updates and knowledge base refresh cycles.",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "eventbridge/scheduler",
+                "s3/event-notifications",
+                "step-functions/service-integration-patterns",
+                "bedrock-knowledge-bases/sync-and-ingestion-monitoring",
+                "vector-search/embedding-models",
+                "bedrock-knowledge-bases/source-curation-and-refresh-releases"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "name": "Operating, Monitoring, and Securing ML and AI Solutions",
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": "Monitor ML and AI model inference and performance.",
+          "items": [
+            {
+              "id": "4.1.s1",
+              "kind": "skill",
+              "text": "Monitor model performance in production by using Amazon CloudWatch generative AI observability, Amazon Bedrock Model Evaluation, and drift detection pipelines.",
+              "sections": [
+                "bedrock/model-evaluation",
+                "bedrock/security-and-monitoring",
+                "sagemaker-ai/mlops-and-governance",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "fm-evaluation/continuous-production-evaluation",
+                "genai-observability/runtime-metrics-and-alarms",
+                "genai-observability/tracing-and-dashboards",
+                "sagemaker-mlops/drift-monitoring"
+              ]
+            },
+            {
+              "id": "4.1.s2",
+              "kind": "skill",
+              "text": "Monitor workflows to detect anomalies or errors in data processing or model inference.",
+              "sections": [
+                "cloudwatch/anomaly-detection",
+                "cloudwatch/alarm-evaluation-and-missing-data",
+                "cloudwatch/logs-insights",
+                "cloudwatch/metric-filters-and-patterns",
+                "sagemaker-ai/mlops-and-governance",
+                "step-functions/retry-and-catch",
+                "data-pipelines/pipeline-monitoring-and-alerts",
+                "mwaa/troubleshooting-and-logs",
+                "sagemaker-mlops/drift-monitoring",
+                "sagemaker-mlops/endpoint-metrics-and-troubleshooting",
+                "devops-guru/insights-and-replacement",
+                "systems-manager/basics",
+                "cloudwatch/log-groups-and-retention",
+                "cloudwatch/alarm-actions-and-composite-alarms"
+              ]
+            },
+            {
+              "id": "4.1.s3",
+              "kind": "skill",
+              "text": "Detect changes in data distribution that can affect model performance.",
+              "sections": [
+                "sagemaker-ai/mlops-and-governance",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "responsible-ai/bias-and-datasets",
+                "fm-evaluation/continuous-production-evaluation",
+                "sagemaker-mlops/drift-monitoring",
+                "reference-architectures/mlops-retraining-pipeline",
+                "ai-security-governance/drift-signals-and-retraining"
+              ]
+            },
+            {
+              "id": "4.1.s4",
+              "kind": "skill",
+              "text": "Monitor model performance in production by using A/B testing.",
+              "sections": [
+                "sagemaker-ai/mlops-and-governance",
+                "api-gateway/canary-releases",
+                "lambda/versions-and-aliases",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "sagemaker-mlops/production-variants-and-shadow-tests",
+                "reference-architectures/real-time-inference-with-safe-rollout"
+              ]
+            },
+            {
+              "id": "4.1.s5",
+              "kind": "skill",
+              "text": "Monitor and automate the management of agent performance and coordination (for example, coordination failure detection, truncated streaming, tool failures).",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "fm-evaluation/business-and-application-metrics",
+                "agentic-ai/multi-agent-systems-and-memory",
+                "step-functions/retry-and-catch",
+                "xray/traces-segments-and-propagation",
+                "bedrock/streaming-and-stop-reasons",
+                "bedrock-agentcore/observability-setup-and-metrics",
+                "agentic-ai/agent-limits-and-failure-modes"
+              ]
+            },
+            {
+              "id": "4.1.s6",
+              "kind": "skill",
+              "text": "Configure AI-specific performance monitoring for foundation models (FMs), such as Amazon Bedrock evaluations.",
+              "sections": [
+                "bedrock/model-evaluation",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "fm-evaluation/business-and-application-metrics",
+                "bedrock/guardrails",
+                "ai-security-governance/grounding-and-hallucinations",
+                "bedrock-agentcore/agentcore-services",
+                "bedrock-agentcore/agent-evaluations",
+                "fm-evaluation/bedrock-evaluation-job-setup",
+                "fm-evaluation/continuous-production-evaluation",
+                "genai-observability/runtime-metrics-and-alarms"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Optimize and manage ML and AI infrastructure costs and performance.",
+          "items": [
+            {
+              "id": "4.2.s1",
+              "kind": "skill",
+              "text": "Select inference instance families to optimize performance and cost.",
+              "sections": [
+                "ec2/accelerated-computing-for-ai",
+                "ec2/instance-types",
+                "sagemaker-ai/inference-options",
+                "ml-infrastructure/accelerators-and-inference-recommender"
+              ]
+            },
+            {
+              "id": "4.2.s2",
+              "kind": "skill",
+              "text": "Configure and use tools to troubleshoot and analyze resources (for example, Amazon CloudWatch, Amazon Bedrock AgentCore Observability, AWS X-Ray).",
+              "sections": [
+                "cloudwatch/basics",
+                "cloudwatch/logs-insights",
+                "cloudwatch/container-insights",
+                "xray/basics",
+                "xray/traces-segments-and-propagation",
+                "adot/instrumentation-collectors-and-exporters",
+                "bedrock-agentcore/agentcore-services",
+                "cloudwatch/application-signals-and-slos",
+                "bedrock-agentcore/observability-setup-and-metrics",
+                "genai-observability/tracing-and-dashboards",
+                "sagemaker-mlops/endpoint-metrics-and-troubleshooting",
+                "devops-guru/insights-and-replacement",
+                "cloudwatch/metric-streams"
+              ]
+            },
+            {
+              "id": "4.2.s3",
+              "kind": "skill",
+              "text": "Set up dashboards to monitor performance metrics.",
+              "sections": [
+                "cloudwatch/dashboards",
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "managed-grafana/workspaces-authentication-and-data-sources",
+                "quicksight/datasets-visuals-and-dashboards",
+                "genai-observability/tracing-and-dashboards",
+                "sagemaker-mlops/endpoint-metrics-and-troubleshooting",
+                "quicksight/choosing-a-chart",
+                "quicksight/security-and-private-access"
+              ]
+            },
+            {
+              "id": "4.2.s4",
+              "kind": "skill",
+              "text": "Optimize capacity for cost, performance, and reliability.",
+              "sections": [
+                "sagemaker-ai/inference-options",
+                "application-auto-scaling/scalable-targets-and-policies",
+                "bedrock/pricing-and-throughput",
+                "lambda/concurrency-controls",
+                "compute-optimizer/resource-rightsizing",
+                "service-quotas/quotas-and-increases",
+                "sagemaker-inference/asynchronous-and-batch-transform",
+                "sagemaker-inference/multi-model-and-pipeline-endpoints",
+                "sagemaker-inference/inference-components",
+                "sagemaker-ai/network-isolation-and-private-endpoints",
+                "ml-infrastructure/accelerators-and-inference-recommender",
+                "sagemaker-ai/studio-domains-and-notebooks",
+                "ec2/automatic-instance-recovery"
+              ]
+            },
+            {
+              "id": "4.2.s5",
+              "kind": "skill",
+              "text": "Optimize costs and set cost quotas by using appropriate cost management tools.",
+              "sections": [
+                "billing-and-cost-management/budgets",
+                "billing-and-cost-management/more-essentials",
+                "billing-and-cost-management/cost-explorer",
+                "billing-and-cost-management/cost-allocation-tags",
+                "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "service-quotas/quotas-and-increases",
+                "trusted-advisor/basics",
+                "bedrock/inference-profiles-and-cost-attribution",
+                "genai-cost-and-performance/token-budgets-and-throttling",
+                "billing-and-cost-management/sagemaker-cost-tags"
+              ]
+            },
+            {
+              "id": "4.2.s6",
+              "kind": "skill",
+              "text": "Optimize infrastructure costs by selecting purchasing options.",
+              "sections": [
+                "ec2/purchasing-options",
+                "ec2/more-essentials-2",
+                "sagemaker-ai/build-train-and-deploy-models",
+                "bedrock/pricing-and-throughput",
+                "sagemaker-training/spot-checkpoints-and-warm-pools",
+                "sagemaker-training/instances-and-reserved-capacity",
+                "ec2/capacity-reservations-and-capacity-blocks"
+              ]
+            },
+            {
+              "id": "4.2.s7",
+              "kind": "skill",
+              "text": "Evaluate cost implications of using FMs for inference in production.",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "bedrock/model-customization",
+                "generative-ai/lifecycle-and-model-selection",
+                "generative-ai/inference-parameters",
+                "generative-ai/choosing-aws-genai-services",
+                "bedrock/choosing-capacity-and-service-tiers"
+              ]
+            },
+            {
+              "id": "4.2.s8",
+              "kind": "skill",
+              "text": "Monitor agent resource consumption patterns.",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "fm-evaluation/business-and-application-metrics",
+                "bedrock-agentcore/runtime-sessions-and-contract",
+                "bedrock-agentcore/observability-setup-and-metrics",
+                "agentic-ai/agent-limits-and-failure-modes",
+                "genai-cost-and-performance/token-efficiency"
+              ]
+            },
+            {
+              "id": "4.2.s9",
+              "kind": "skill",
+              "text": "Manage FM inference costs with usage optimization.",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "generative-ai/tokens-and-embeddings",
+                "generative-ai/inference-parameters",
+                "genai-cost-and-performance/token-efficiency",
+                "genai-cost-and-performance/prompt-caching-in-depth",
+                "genai-cost-and-performance/semantic-and-response-caching"
+              ]
+            },
+            {
+              "id": "4.2.s10",
+              "kind": "skill",
+              "text": "Monitor AI-specific cost patterns (for example, token usage optimization, embedding computation costs, vector database storage optimization).",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "bedrock/security-and-monitoring",
+                "bedrock/knowledge-bases-and-rag",
+                "generative-ai/tokens-and-embeddings",
+                "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "bedrock/inference-profiles-and-cost-attribution",
+                "bedrock/batch-inference-jobs",
+                "bedrock-knowledge-bases/sync-and-ingestion-monitoring",
+                "vector-search/embedding-models",
+                "vector-search/choosing-a-vector-store",
+                "vector-search/s3-vectors",
+                "opensearch/serverless-collections-and-capacity",
+                "genai-cost-and-performance/token-efficiency",
+                "genai-observability/runtime-metrics-and-alarms",
+                "bedrock-knowledge-bases/source-curation-and-refresh-releases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Secure ML and AI workloads and model endpoints.",
+          "items": [
+            {
+              "id": "4.3.s1",
+              "kind": "skill",
+              "text": "Secure continuous integration and continuous delivery (CI/CD) pipelines by checking for code and image vulnerabilities (for example, by using Amazon CodeGuru, Amazon Inspector).",
+              "sections": [
+                "codepipeline/security-scan-actions",
+                "ecr/image-scanning",
+                "inspector/ec2-ecr-and-lambda-scanning",
+                "codeguru/reviewer-profiler-and-availability",
+                "testing-in-pipelines/quality-gates-and-evidence",
+                "reference-architectures/secure-ml-environment"
+              ]
+            },
+            {
+              "id": "4.3.s2",
+              "kind": "skill",
+              "text": "Configure least privilege access to ML and AI artifacts.",
+              "sections": [
+                "iam/policy-evaluation",
+                "lake-formation/data-lake-governance",
+                "kms/key-policies-and-grants",
+                "s3/access-points-and-cors",
+                "bedrock/invocation-permissions",
+                "sagemaker-ai/mlops-and-governance",
+                "sagemaker-mlops/model-registry",
+                "sagemaker-ai/feature-store-ingestion-and-sharing",
+                "sagemaker-ai/execution-roles-and-condition-keys",
+                "reference-architectures/secure-ml-environment",
+                "sagemaker-ai/encryption-and-data-privacy",
+                "lake-formation/lf-tags",
+                "s3/public-access-and-object-ownership",
+                "ebs/design-details-3"
+              ]
+            },
+            {
+              "id": "4.3.s3",
+              "kind": "skill",
+              "text": "Configure IAM policies and roles for users and applications in ML and AI systems.",
+              "sections": [
+                "iam/roles-basics",
+                "iam/identities-roles-and-instance-profiles",
+                "iam/passrole-and-service-linked-roles",
+                "iam/cross-account-roles-and-resource-policies",
+                "bedrock/invocation-permissions",
+                "ecs/task-and-execution-roles",
+                "eks/pod-identity",
+                "sagemaker-ai/mlops-and-governance",
+                "ai-security-governance/bedrock-api-keys-and-credentials",
+                "sagemaker-ai/execution-roles-and-condition-keys",
+                "reference-architectures/secure-ml-environment",
+                "sagemaker-ai/studio-domains-and-notebooks",
+                "iam/rbac-and-abac"
+              ]
+            },
+            {
+              "id": "4.3.s4",
+              "kind": "skill",
+              "text": "Configure comprehensive monitoring, auditing, compliance, and logging for ML and AI systems (for example, AWS CloudTrail, AWS Config).",
+              "sections": [
+                "cloudtrail/basics",
+                "cloudtrail/trails-and-event-selectors",
+                "config/basics",
+                "config/managed-custom-and-proactive-rules",
+                "bedrock/security-and-monitoring",
+                "cloudwatch/log-encryption-and-data-protection",
+                "ai-security-governance/ai-api-audit-events",
+                "genai-observability/invocation-logging",
+                "sagemaker-ai/execution-roles-and-condition-keys",
+                "reference-architectures/secure-ml-environment",
+                "cloudtrail/api-event-alerts"
+              ]
+            },
+            {
+              "id": "4.3.s5",
+              "kind": "skill",
+              "text": "Troubleshoot and debug security issues in ML and AI systems.",
+              "sections": [
+                "iam/policy-evaluation",
+                "iam/operations-troubleshooting",
+                "iam/access-analyzer",
+                "cloudtrail/event-history-and-event-types",
+                "vpc/flow-logs",
+                "organizations/service-control-policies",
+                "sagemaker-ai/execution-roles-and-condition-keys",
+                "reference-architectures/secure-ml-environment"
+              ]
+            },
+            {
+              "id": "4.3.s6",
+              "kind": "skill",
+              "text": "Create VPCs, subnets, and security groups to securely isolate ML and AI systems.",
+              "sections": [
+                "vpc/subnets-and-gateways",
+                "vpc/security-groups-and-network-acls",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "privatelink/interface-endpoints-and-private-access",
+                "bedrock/security-and-monitoring",
+                "sagemaker-ai/build-train-and-deploy-models",
+                "ai-security-governance/private-access-and-encryption-for-bedrock",
+                "sagemaker-ai/network-isolation-and-private-endpoints",
+                "reference-architectures/secure-ml-environment",
+                "vpc/security-basics"
+              ]
+            },
+            {
+              "id": "4.3.s7",
+              "kind": "skill",
+              "text": "Identify and mitigate security risks and vulnerabilities in ML and AI systems.",
+              "sections": [
+                "ai-security-governance/securing-ai-workloads",
+                "prompt-engineering/prompt-attacks",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "ai-security-governance/data-governance",
+                "bedrock-agentcore/agentcore-services",
+                "ai-security-governance/excessive-agency-and-indirect-injection"
+              ]
+            },
+            {
+              "id": "4.3.s8",
+              "kind": "skill",
+              "text": "Select the appropriate credential type to access FMs (for example, Amazon Bedrock API keys, IAM credentials).",
+              "sections": [
+                "bedrock/invocation-permissions",
+                "iam/roles-basics",
+                "secrets-manager/basics",
+                "ai-security-governance/bedrock-api-keys-and-credentials",
+                "secrets-manager/managed-and-lambda-rotation"
+              ]
+            },
+            {
+              "id": "4.3.s9",
+              "kind": "skill",
+              "text": "Implement safeguards and sensitive data protection to meet application requirements and responsible AI policies (for example, by using Amazon Bedrock Guardrails).",
+              "sections": [
+                "bedrock/guardrails",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "macie/basics",
+                "macie/sensitive-data-discovery-and-jobs",
+                "comprehend/text-analysis",
+                "cloudwatch/log-encryption-and-data-protection",
+                "responsible-ai/dimensions-of-responsible-ai",
+                "comprehend/pii-detection-and-redaction-jobs",
+                "bedrock-guardrails/policies-strengths-and-versions",
+                "sagemaker-ai/encryption-and-data-privacy",
+                "bedrock-agentcore/policy-rules-and-modes"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [],
+  "services": [
+    {
+      "category": "Analytics",
+      "services": [
+        {
+          "name": "Amazon Athena",
+          "unit": "athena"
+        },
+        {
+          "name": "Amazon Data Firehose",
+          "unit": "firehose"
+        },
+        {
+          "name": "Amazon EMR",
+          "unit": "emr"
+        },
+        {
+          "name": "AWS Glue",
+          "unit": "glue"
+        },
+        {
+          "name": "AWS Glue DataBrew",
+          "sections": [
+            "glue/databrew",
+            "data-preparation/databrew-projects-recipes-and-jobs",
+            "data-preparation/databrew-profiles-and-rulesets"
+          ]
+        },
+        {
+          "name": "AWS Glue Data Quality",
+          "sections": [
+            "data-preparation/glue-data-quality-rules"
+          ]
+        },
+        {
+          "name": "Amazon Kinesis",
+          "sections": [
+            "kinesis-data-streams/basics"
+          ]
+        },
+        {
+          "name": "AWS Lake Formation",
+          "unit": "lake-formation"
+        },
+        {
+          "name": "Amazon Managed Service for Apache Flink",
+          "unit": "managed-service-for-apache-flink"
+        },
+        {
+          "name": "Amazon OpenSearch Service",
+          "unit": "opensearch"
+        },
+        {
+          "name": "AWS Quick",
+          "unit": "quicksight"
+        },
+        {
+          "name": "Amazon Redshift",
+          "unit": "redshift"
+        }
+      ]
+    },
+    {
+      "category": "Application Integration",
+      "services": [
+        {
+          "name": "Amazon EventBridge",
+          "unit": "eventbridge"
+        },
+        {
+          "name": "Amazon Managed Workflows for Apache Airflow (Amazon MWAA)",
+          "unit": "mwaa"
+        },
+        {
+          "name": "Amazon SNS",
+          "unit": "sns"
+        },
+        {
+          "name": "Amazon SQS",
+          "unit": "sqs"
+        },
+        {
+          "name": "AWS Step Functions",
+          "unit": "step-functions"
+        }
+      ]
+    },
+    {
+      "category": "Cloud Financial Management",
+      "services": [
+        {
+          "name": "AWS Billing and Cost Management",
+          "unit": "billing-and-cost-management"
+        },
+        {
+          "name": "AWS Budgets",
+          "unit": "billing-and-cost-management"
+        },
+        {
+          "name": "AWS Cost Explorer",
+          "unit": "billing-and-cost-management"
+        }
+      ]
+    },
+    {
+      "category": "Compute",
+      "services": [
+        {
+          "name": "AWS Batch",
+          "unit": "batch"
+        },
+        {
+          "name": "Amazon EC2",
+          "unit": "ec2"
+        },
+        {
+          "name": "AWS Lambda",
+          "unit": "lambda"
+        }
+      ]
+    },
+    {
+      "category": "Containers",
+      "services": [
+        {
+          "name": "Amazon ECR",
+          "unit": "ecr"
+        },
+        {
+          "name": "Amazon ECS",
+          "unit": "ecs"
+        },
+        {
+          "name": "Amazon EKS",
+          "unit": "eks"
+        }
+      ]
+    },
+    {
+      "category": "Database",
+      "services": [
+        {
+          "name": "Amazon DocumentDB",
+          "unit": "documentdb"
+        },
+        {
+          "name": "Amazon DynamoDB",
+          "unit": "dynamodb"
+        },
+        {
+          "name": "Amazon ElastiCache",
+          "unit": "elasticache"
+        },
+        {
+          "name": "Amazon Neptune",
+          "unit": "neptune"
+        },
+        {
+          "name": "Amazon RDS",
+          "unit": "rds"
+        }
+      ]
+    },
+    {
+      "category": "Developer Tools",
+      "services": [
+        {
+          "name": "AWS CDK",
+          "unit": "cdk"
+        },
+        {
+          "name": "AWS CodeArtifact",
+          "unit": "codeartifact"
+        },
+        {
+          "name": "AWS CodeBuild",
+          "unit": "codebuild"
+        },
+        {
+          "name": "AWS CodeCommit",
+          "unit": "codecommit"
+        },
+        {
+          "name": "AWS CodeConnections",
+          "sections": [
+            "codepipeline/codeconnections-and-failures"
+          ]
+        },
+        {
+          "name": "AWS CodeDeploy",
+          "unit": "codedeploy"
+        },
+        {
+          "name": "AWS CodePipeline",
+          "unit": "codepipeline"
+        },
+        {
+          "name": "AWS X-Ray",
+          "unit": "xray"
+        }
+      ]
+    },
+    {
+      "category": "Machine Learning and Artificial Intelligence",
+      "services": [
+        {
+          "name": "Amazon Bedrock",
+          "unit": "bedrock"
+        },
+        {
+          "name": "Amazon Bedrock AgentCore",
+          "unit": "bedrock-agentcore"
+        },
+        {
+          "name": "Amazon CodeGuru",
+          "unit": "codeguru"
+        },
+        {
+          "name": "Amazon Comprehend",
+          "unit": "comprehend"
+        },
+        {
+          "name": "Amazon Comprehend Medical",
+          "sections": [
+            "comprehend/medical-entities-and-phi"
+          ]
+        },
+        {
+          "name": "Amazon DevOps Guru",
+          "unit": "devops-guru"
+        },
+        {
+          "name": "AWS HealthLake",
+          "unit": "healthlake"
+        },
+        {
+          "name": "Amazon Lex",
+          "unit": "lex"
+        },
+        {
+          "name": "Amazon Personalize",
+          "unit": "personalize"
+        },
+        {
+          "name": "Amazon Polly",
+          "unit": "polly"
+        },
+        {
+          "name": "Amazon Rekognition",
+          "unit": "rekognition"
+        },
+        {
+          "name": "Amazon SageMaker AI",
+          "unit": "sagemaker-ai"
+        },
+        {
+          "name": "Amazon Textract",
+          "unit": "textract"
+        },
+        {
+          "name": "Amazon Transcribe",
+          "unit": "transcribe"
+        },
+        {
+          "name": "Amazon Translate",
+          "unit": "translate"
+        }
+      ]
+    },
+    {
+      "category": "Management and Governance",
+      "services": [
+        {
+          "name": "AWS Auto Scaling",
+          "unit": "application-auto-scaling"
+        },
+        {
+          "name": "AWS CloudFormation",
+          "unit": "cloudformation"
+        },
+        {
+          "name": "AWS CloudTrail",
+          "unit": "cloudtrail"
+        },
+        {
+          "name": "Amazon CloudWatch",
+          "unit": "cloudwatch"
+        },
+        {
+          "name": "AWS Compute Optimizer",
+          "unit": "compute-optimizer"
+        },
+        {
+          "name": "AWS Config",
+          "unit": "config"
+        },
+        {
+          "name": "AWS Organizations",
+          "unit": "organizations"
+        },
+        {
+          "name": "AWS Service Catalog",
+          "unit": "service-catalog"
+        },
+        {
+          "name": "AWS Systems Manager",
+          "unit": "systems-manager"
+        },
+        {
+          "name": "AWS Trusted Advisor",
+          "unit": "trusted-advisor"
+        }
+      ]
+    },
+    {
+      "category": "Media",
+      "services": [
+        {
+          "name": "Amazon Kinesis Video Streams",
+          "unit": "kinesis-video-streams"
+        }
+      ]
+    },
+    {
+      "category": "Migration and Transfer",
+      "services": [
+        {
+          "name": "AWS DataSync",
+          "unit": "datasync"
+        }
+      ]
+    },
+    {
+      "category": "Networking and Content Delivery",
+      "services": [
+        {
+          "name": "Amazon API Gateway",
+          "unit": "api-gateway"
+        },
+        {
+          "name": "Amazon CloudFront",
+          "unit": "cloudfront"
+        },
+        {
+          "name": "AWS Direct Connect",
+          "unit": "direct-connect"
+        },
+        {
+          "name": "Amazon VPC",
+          "unit": "vpc"
+        }
+      ]
+    },
+    {
+      "category": "Security, Identity, and Compliance",
+      "services": [
+        {
+          "name": "IAM",
+          "unit": "iam"
+        },
+        {
+          "name": "Amazon Inspector",
+          "unit": "inspector"
+        },
+        {
+          "name": "AWS KMS",
+          "unit": "kms"
+        },
+        {
+          "name": "Amazon Macie",
+          "unit": "macie"
+        },
+        {
+          "name": "AWS Secrets Manager",
+          "unit": "secrets-manager"
+        }
+      ]
+    },
+    {
+      "category": "Storage",
+      "services": [
+        {
+          "name": "Amazon EBS",
+          "unit": "ebs"
+        },
+        {
+          "name": "Amazon EFS",
+          "unit": "efs"
+        },
+        {
+          "name": "Amazon FSx",
+          "sections": [
+            "fsx-for-lustre/basics",
+            "fsx-for-windows/basics",
+            "fsx-for-netapp-ontap/basics",
+            "fsx-for-openzfs/basics"
+          ]
+        },
+        {
+          "name": "Amazon S3",
+          "unit": "s3"
+        },
+        {
+          "name": "Amazon S3 Glacier",
+          "unit": "s3"
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "unit": "storage-gateway"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Streaming data lake",
+      "items": [
+        "1.1.s1",
+        "1.1.s4",
+        "1.1.s5",
+        "1.2.s3"
+      ],
+      "section": "reference-architectures/streaming-data-lake"
+    },
+    {
+      "title": "Generative AI application with retrieval augmented generation",
+      "items": [
+        "1.1.s7",
+        "1.2.s7",
+        "2.1.s5",
+        "3.1.s8",
+        "3.2.s7",
+        "3.2.s8"
+      ],
+      "section": "reference-architectures/rag-generative-ai-application"
+    },
+    {
+      "title": "Machine learning lifecycle on SageMaker AI",
+      "items": [
+        "1.1.s9",
+        "1.2.s1",
+        "1.2.s2",
+        "1.2.s4",
+        "1.3.s7",
+        "2.1.s4",
+        "2.3.s1",
+        "2.3.s2",
+        "3.1.s1",
+        "3.1.s3",
+        "3.1.s4",
+        "3.3.s5",
+        "3.3.s6",
+        "4.1.s1",
+        "4.1.s3"
+      ],
+      "section": "reference-architectures/ml-lifecycle-on-sagemaker"
+    },
+    {
+      "title": "Orchestrated batch ETL into Iceberg tables",
+      "items": [
+        "1.2.s1"
+      ],
+      "section": "reference-architectures/orchestrated-batch-etl-to-a-lakehouse"
+    },
+    {
+      "title": "Training, registering and retraining a model",
+      "items": [
+        "2.3.s1",
+        "3.2.s2",
+        "3.3.s1",
+        "3.3.s3",
+        "3.3.s5",
+        "3.3.s6",
+        "4.1.s3"
+      ],
+      "section": "reference-architectures/mlops-retraining-pipeline"
+    },
+    {
+      "title": "Real-time inference with autoscaling and safe rollout",
+      "items": [
+        "2.3.s3",
+        "3.1.s2",
+        "3.1.s3",
+        "3.2.s4",
+        "3.2.s6",
+        "3.3.s1",
+        "4.1.s4"
+      ],
+      "section": "reference-architectures/real-time-inference-with-safe-rollout"
+    },
+    {
+      "title": "AI agent with tools",
+      "items": [
+        "3.1.s6",
+        "3.2.s9",
+        "3.2.s11"
+      ],
+      "section": "reference-architectures/ai-agent-with-tools"
+    },
+    {
+      "title": "An isolated environment for ML work",
+      "items": [
+        "3.2.s4",
+        "4.3.s1",
+        "4.3.s2",
+        "4.3.s3",
+        "4.3.s4",
+        "4.3.s5",
+        "4.3.s6"
+      ],
+      "section": "reference-architectures/secure-ml-environment"
+    },
+    {
+      "title": "Canary release with automatic rollback",
+      "items": [
+        "3.3.s1"
+      ],
+      "section": "reference-architectures/canary-release-with-automatic-rollback"
+    }
+  ]
+}

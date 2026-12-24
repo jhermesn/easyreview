@@ -36,6 +36,9 @@ facts:
   - id: scale
     text: The scale and speed at which generative AI operates make strong business controls essential.
     source: https://aws.amazon.com/blogs/security/enabling-ai-adoption-at-scale-through-enterprise-risk-management-framework-part-1/
+  - id: governance
+    text: "Governance builds best practices into how AI is provided and deployed, through committees, documentation, escalation paths and regular reviews."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html#governance
 cards:
   - id: responsible-ai-001
     q: Name the eight dimensions AWS uses to define responsible AI.
@@ -75,6 +78,10 @@ cards:
     q: Why can one design flaw in an AI system cause more harm than one mistake by an employee?
     a: The system repeats the flaw in every decision, at high speed. Harm grows with volume, so controls matter before scaling.
     facts: [scale]
+  - id: responsible-ai-107
+    q: "A company sets approval roles, required documentation and regular reviews for every AI system it builds or buys. Which responsible AI dimension is this?"
+    a: "**Governance**. It puts best practices into how AI is provided and used.\nControllability is about monitoring and steering one running system."
+    facts: [governance, controllability]
 ---
 Responsible AI weighs the benefits of an AI system against its risks, across eight dimensions, from the first decision about whether AI is needed to the system's retirement.
 
@@ -96,6 +103,7 @@ Responsible AI weighs the benefits of an AI system against its risks, across eig
 - If the question says equal treatment of groups, think fairness.
 - If the question says correct output despite adversarial or unexpected input, think veracity and robustness.
 - If the question says disclose AI use and its limits, think transparency.
+- If the question says roles, approvals, records or regular reviews, think governance.
 - If the question says monitor and steer or switch off, think controllability.
 
 ### Remember

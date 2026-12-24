@@ -39,6 +39,12 @@ facts:
   - id: fine-tunable-amazon-models
     text: "Amazon models that can be fine-tuned in Bedrock include Nova Micro, Nova Lite, Nova Pro, Nova 2 Lite, Nova Canvas, Titan Image Generator G1 v2 and Titan Multimodal Embeddings G1."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-supported.html#custom-model-supported
+  - id: fine-tunable-other-models
+    text: "Bedrock can also fine-tune models from other providers: several Meta Llama 3.1, 3.2 and 3.3 models and Anthropic Claude 3 Haiku."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-supported.html#custom-model-supported
+  - id: cpt-support
+    text: "Bedrock offers each customization method, including continued pre-training, only for supported models; support varies by method, model and Region."
+    source: https://docs.aws.amazon.com/decision-guides/latest/generative-ai-on-aws-how-to-choose/guide.html#understand
 cards:
   - id: bedrock-041
     q: A company has thousands of labeled examples of support tickets and ideal replies and wants a model to reply in that style. Which Amazon Bedrock customization fits?
@@ -86,6 +92,11 @@ cards:
     q: "A team wants to fine-tune an Amazon model in Bedrock that understands text, images and video. Which fits: Nova Micro, Nova Pro or Nova Reel?"
     a: "Nova Pro, a multimodal understanding model that Bedrock can fine-tune. Nova Micro is text only, and Nova Reel generates video and is not on the fine-tuning list."
     facts: [fine-tunable-amazon-models]
+  - id: bedrock-146
+    q: "Can Amazon Bedrock fine-tune only Amazon's own models?"
+    a: "No. The list also has several **Meta Llama** models and **Claude 3 Haiku**.\nCheck the model and Region first, because not every model in the catalog can be fine-tuned."
+    trap: true
+    facts: [fine-tunable-other-models, cpt-support]
 ---
 Customization changes the model itself, unlike prompts and RAG. Bedrock offers supervised fine-tuning, reinforcement fine-tuning, distillation and continued pre-training, and can import models trained elsewhere.
 
@@ -108,10 +119,12 @@ Customization changes the model itself, unlike prompts and RAG. Bedrock offers s
 - If the question says lots of unlabeled domain documents, think continued pre-training.
 - If the question says keep quality but cut cost and latency, think distillation (teacher to student).
 - If the question says bring a model trained elsewhere, think Custom Model Import.
+- If the question says customize a given model, check that the method supports that model and Region, because support differs for each method.
 
 ### Remember
 
 - Fine-tuning changes the model's weights; RAG doesn't.
 - Training cost = tokens processed (data tokens × epochs) + storage.
+- Continued pre-training works only on supported models.
 
 > **Trap:** Fine-tuning is the wrong fix for data that changes every week. Retraining is slow and costly; RAG serves fresh data at query time.

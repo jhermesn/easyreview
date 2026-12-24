@@ -39,6 +39,9 @@ facts:
   - id: classification-permissions
     text: Lake Formation evaluates LF-Tag permissions against catalog resource tags; columns inherit table tags unless overridden, and IAM tags are separate.
     source: https://docs.aws.amazon.com/lake-formation/latest/dg/tag-based-access-control.html
+  - id: wrangler-comprehend
+    text: "A custom transform in a SageMaker Data Wrangler flow can call Amazon Comprehend to find and redact personal data in a text column, as one step of data preparation."
+    source: https://aws.amazon.com/blogs/machine-learning/automatically-redact-pii-for-machine-learning-using-amazon-sagemaker-data-wrangler/
 cards:
   - id: data-governance-009
     q: An AWS Glue job must record personal entities found in each row without changing the values. Which Detect PII choices fit?
@@ -69,6 +72,10 @@ cards:
     q: A pipeline should invoke AWS Lambda when Amazon Macie reports sensitive S3 content. How should the finding reach the function?
     a: Route the Macie finding through Amazon EventBridge to Lambda.
     facts: [finding-events]
+  - id: data-governance-056
+    q: "A SageMaker Data Wrangler flow prepares a table for training, and one free-text column holds names and card numbers. How can the same flow remove them?"
+    a: "Add a **custom transform** that calls **Amazon Comprehend** and redacts what it finds.\nMacie reports sensitive data in S3 objects; it does not change a column."
+    facts: [wrangler-comprehend, discovery-scope]
 diagrams:
   - id: finding-processing
     title: Processing a sensitive-data finding
@@ -100,6 +107,7 @@ Personal-data detection locates values that need protection before a pipeline sh
 |---|---|---|
 | Sensitive content already in S3 | Macie discovery job | Findings for objects; one-time or recurring analysis |
 | Personal values inside an ETL job | Glue Detect PII | Detection and transformations on job data |
+| Text columns in a Data Wrangler flow | Custom transform calling Comprehend | Redaction as a preparation step |
 | Likely personal columns in a profile | DataBrew entity detection | Explicitly configured profile analysis |
 | Personal entities in English or Spanish documents | Comprehend | Detection or asynchronous redaction |
 | Identifying information in clinical text | Comprehend Medical DetectPHI | PHI detection with confidence evaluation |
@@ -110,6 +118,7 @@ Personal-data detection locates values that need protection before a pipeline sh
 - If the question says act when Macie finds sensitive content, think EventBridge and a Lambda handler, because findings are published as events.
 - If the question says a profile must identify personal columns, think DataBrew entity configuration, because detection is disabled without it.
 - If the question says clinical-text compliance, think DetectPHI with accuracy review, because detection confidence needs evaluation.
+- If the question says redact text columns inside a Data Wrangler flow, think a custom transform with Comprehend, because the data is cleaned before later steps use it.
 
 ### Remember
 

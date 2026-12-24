@@ -39,6 +39,9 @@ facts:
   - id: tune
     text: Guardrail settings should be judged on both harmful content they miss and harmless content they block, against acceptance criteria set for the use case.
     source: https://docs.aws.amazon.com/ai/responsible-ai/bedrock-guardrails/overview.html
+  - id: evaluation-role
+    text: "Amazon Bedrock evaluations compute scores for a model or knowledge base from a prompt dataset, to assess how well it performs."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
 cards:
   - id: bedrock-027
     q: A bank's chatbot must refuse to give investment advice. Which Amazon Bedrock Guardrails policy fits?
@@ -86,6 +89,11 @@ cards:
     a: Not by itself. Test it with labeled harmful and harmless examples. Choose the setting that meets the safety limit and blocks the least legitimate content.
     trap: true
     facts: [tune]
+  - id: bedrock-148
+    q: "A model did well in an Amazon Bedrock evaluation. Does the application still need Amazon Bedrock Guardrails?"
+    a: "Yes. An **evaluation** scores a dataset and does not screen live traffic.\nA **guardrail** checks each input and response at run time."
+    trap: true
+    facts: [evaluation-role, what, apply]
 ---
 Amazon Bedrock Guardrails screens what goes into and comes out of a model, with the same policies whatever model you use. Each policy targets a different risk: harmful content, off-limits topics, banned words, PII, ungrounded answers and attacks on the prompt.
 
@@ -113,6 +121,7 @@ Amazon Bedrock Guardrails screens what goes into and comes out of a model, with 
 - If the question says verify answers against formal policy rules, think Automated Reasoning checks.
 - If the question says a guardrail blocks legitimate requests, think testing with both harmful and harmless examples, because safety and usefulness must be measured together.
 - If the question says alert when a guardrail blocks content, think the InvocationsIntervened CloudWatch metric with an alarm.
+- If the question says compare or score models before release, think Bedrock evaluations; if it says stop bad content while users chat, think Guardrails, because only a guardrail acts on live requests.
 
 ### Remember
 

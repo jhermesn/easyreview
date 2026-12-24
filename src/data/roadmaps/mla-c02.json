@@ -1,0 +1,283 @@
+{
+  "cert": "mla-c02",
+  "stages": [
+    {
+      "id": "foundations",
+      "title": {
+        "en": "ML foundations",
+        "pt-br": "Fundamentos de ML"
+      },
+      "goal": {
+        "en": "Learning types, algorithms and the phases of an ML project.",
+        "pt-br": "Tipos de aprendizado, algoritmos e as fases de um projeto de ML."
+      },
+      "units": [
+        "ai-ml-fundamentals",
+        "ml-lifecycle",
+        "generative-ai",
+        "sdks",
+        "cli"
+      ]
+    },
+    {
+      "id": "data-stores",
+      "title": {
+        "en": "Data storage and ingestion",
+        "pt-br": "Armazenamento e ingestão de dados"
+      },
+      "goal": {
+        "en": "Where training data lives and how it arrives in batches and streams.",
+        "pt-br": "Onde ficam os dados de treino e como chegam em lotes e streams."
+      },
+      "units": [
+        "s3",
+        "s3-tables",
+        "lakehouse",
+        "ebs",
+        "efs",
+        "fsx-for-lustre",
+        "fsx-for-netapp-ontap",
+        "fsx-for-openzfs",
+        "fsx-for-windows",
+        "storage-gateway",
+        "datasync",
+        "dms",
+        "appflow",
+        "kinesis-data-streams",
+        "kinesis-video-streams",
+        "firehose",
+        "msk",
+        "managed-service-for-apache-flink",
+        "rds",
+        "dynamodb",
+        "documentdb",
+        "neptune",
+        "elasticache"
+      ]
+    },
+    {
+      "id": "data-preparation",
+      "title": {
+        "en": "Data preparation",
+        "pt-br": "Preparação de dados"
+      },
+      "goal": {
+        "en": "Cleaning, transforming, labeling and checking data before training.",
+        "pt-br": "Limpar, transformar, rotular e verificar dados antes do treino."
+      },
+      "units": [
+        "data-engineering",
+        "data-preparation",
+        "data-pipelines",
+        "glue",
+        "emr",
+        "athena",
+        "redshift",
+        "quicksight",
+        "lake-formation",
+        "data-governance"
+      ]
+    },
+    {
+      "id": "ai-services",
+      "title": {
+        "en": "AWS AI services",
+        "pt-br": "Serviços de IA da AWS"
+      },
+      "goal": {
+        "en": "Ready-made models for text, speech, images, documents and recommendations.",
+        "pt-br": "Modelos prontos para texto, fala, imagens, documentos e recomendações."
+      },
+      "units": [
+        "comprehend",
+        "rekognition",
+        "textract",
+        "transcribe",
+        "translate",
+        "polly",
+        "lex",
+        "personalize",
+        "kendra",
+        "healthlake",
+        "bedrock-data-automation"
+      ]
+    },
+    {
+      "id": "training",
+      "title": {
+        "en": "Training and tuning",
+        "pt-br": "Treinamento e ajuste"
+      },
+      "goal": {
+        "en": "SageMaker AI features, training jobs, tuning and infrastructure choices.",
+        "pt-br": "Recursos do SageMaker AI, jobs de treinamento, ajuste e escolha de infraestrutura."
+      },
+      "units": [
+        "sagemaker-ai",
+        "sagemaker-training",
+        "ml-infrastructure"
+      ]
+    },
+    {
+      "id": "foundation-models",
+      "title": {
+        "en": "Foundation models",
+        "pt-br": "Modelos de fundação"
+      },
+      "goal": {
+        "en": "Choosing, prompting, customizing and evaluating models on Amazon Bedrock.",
+        "pt-br": "Escolher, instruir, personalizar e avaliar modelos no Amazon Bedrock."
+      },
+      "units": [
+        "bedrock",
+        "nova",
+        "titan",
+        "prompt-engineering",
+        "fm-customization",
+        "fm-evaluation"
+      ]
+    },
+    {
+      "id": "rag-agents",
+      "title": {
+        "en": "RAG and agents",
+        "pt-br": "RAG e agentes"
+      },
+      "goal": {
+        "en": "Knowledge bases, vector stores and agents that act on data.",
+        "pt-br": "Bases de conhecimento, bancos vetoriais e agentes que agem sobre os dados."
+      },
+      "units": [
+        "bedrock-knowledge-bases",
+        "vector-search",
+        "opensearch",
+        "agentic-ai",
+        "bedrock-agentcore",
+        "strands-agents",
+        "genai-architecture",
+        "genai-application-integration"
+      ]
+    },
+    {
+      "id": "deployment",
+      "title": {
+        "en": "Deployment and inference",
+        "pt-br": "Implantação e inferência"
+      },
+      "goal": {
+        "en": "Endpoints, batch inference, containers and scaling.",
+        "pt-br": "Endpoints, inferência em lote, containers e escala."
+      },
+      "units": [
+        "sagemaker-inference",
+        "deployment-strategies",
+        "application-auto-scaling",
+        "ec2",
+        "ecs",
+        "ecr",
+        "eks",
+        "fargate",
+        "lambda",
+        "api-gateway",
+        "batch",
+        "cloudfront"
+      ]
+    },
+    {
+      "id": "mlops",
+      "title": {
+        "en": "Orchestration and MLOps",
+        "pt-br": "Orquestração e MLOps"
+      },
+      "goal": {
+        "en": "Pipelines, registries, infrastructure as code and automated retraining.",
+        "pt-br": "Pipelines, registros, infraestrutura como código e retreinamento automático."
+      },
+      "units": [
+        "sagemaker-mlops",
+        "data-pipeline",
+        "step-functions",
+        "mwaa",
+        "eventbridge",
+        "sqs",
+        "sns",
+        "codepipeline",
+        "codebuild",
+        "codedeploy",
+        "codecommit",
+        "codeartifact",
+        "codeguru",
+        "testing-in-pipelines",
+        "cloudformation",
+        "cdk",
+        "service-catalog"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": {
+        "en": "Monitoring and cost",
+        "pt-br": "Monitoramento e custo"
+      },
+      "goal": {
+        "en": "Drift, performance, logs and the cost of ML workloads.",
+        "pt-br": "Drift, desempenho, logs e o custo das cargas de ML."
+      },
+      "units": [
+        "cloudwatch",
+        "xray",
+        "adot",
+        "managed-grafana",
+        "genai-observability",
+        "genai-cost-and-performance",
+        "devops-guru",
+        "systems-manager",
+        "billing-and-cost-management",
+        "compute-optimizer",
+        "trusted-advisor",
+        "service-quotas"
+      ]
+    },
+    {
+      "id": "security",
+      "title": {
+        "en": "Security and responsible AI",
+        "pt-br": "Segurança e IA responsável"
+      },
+      "goal": {
+        "en": "Access, isolation, encryption, guardrails and fairness.",
+        "pt-br": "Acesso, isolamento, criptografia, guardrails e equidade."
+      },
+      "units": [
+        "iam",
+        "organizations",
+        "kms",
+        "secrets-manager",
+        "macie",
+        "inspector",
+        "config",
+        "cloudtrail",
+        "vpc",
+        "privatelink",
+        "direct-connect",
+        "ai-security-governance",
+        "bedrock-guardrails",
+        "responsible-ai"
+      ]
+    },
+    {
+      "id": "reference-architectures",
+      "title": {
+        "en": "Reference architectures",
+        "pt-br": "Arquiteturas de referência"
+      },
+      "goal": {
+        "en": "Complete designs that combine the services above, as scenario questions describe them.",
+        "pt-br": "Arquiteturas completas que combinam os serviços acima, como as questões de cenário descrevem."
+      },
+      "units": [
+        "reference-architectures"
+      ]
+    }
+  ]
+}

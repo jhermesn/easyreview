@@ -45,6 +45,21 @@ facts:
   - id: cloud9
     text: "AWS Cloud9, a browser-based development environment that can clone a CodeCommit repository, is no longer available to new customers."
     source: https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html
+  - id: large-files
+    text: "For large files that change often, AWS suggests Amazon S3 versioning instead of CodeCommit, because Git may have to rebuild long chains of differences."
+    source: https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html#welcome-alternate-services
+  - id: gitflow
+    text: "Gitflow merges feature branches into a develop branch and creates release branches from it; it suits scheduled releases."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-git-branch-approach/gitflow-branching-strategy.html
+  - id: gitflow-limits
+    text: "Gitflow is complex and does not fit teams that deploy to production many times in quick succession."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-git-branch-approach/advantages-and-disadvantages-of-the-gitflow-strategy.html
+  - id: github-flow
+    text: "GitHub Flow uses short-lived feature branches that are merged into main when they are ready and deployed as soon as they are merged."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-git-branch-approach/git-hub-flow-branching-strategy.html
+  - id: github-flow-fit
+    text: "GitHub Flow suits teams that want continuous delivery, and not teams with strict compliance or release processes."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-git-branch-approach/advantages-and-disadvantages-of-the-git-hub-flow-strategy.html
 diagrams:
   - id: codecommit-role-access
     title: Access a repository in another account
@@ -86,6 +101,15 @@ cards:
       Use HTTPS Git credentials for an IAM user, SSH with an IAM user's associated public key, or git-remote-codecommit / the AWS CLI credential helper for temporary or federated access.
       A federated identity receives its IAM role's permissions.
     facts: [git-credentials, ssh-authentication, temporary-authentication, role-permissions]
+  - id: codecommit-041
+    q: "A team wants to version large model files that change often. Is AWS CodeCommit the right store?"
+    a: "No. Keep the source code in CodeCommit and the large files in **Amazon S3 with versioning**.\nGit gets slow with big files that change often."
+    trap: true
+    facts: [large-files]
+  - id: codecommit-042
+    q: "A team using AWS CodePipeline deploys several times a day from one main branch. Which branching model fits, Gitflow or GitHub Flow?"
+    a: "**GitHub Flow**. Short-lived branches merge into main and deploy at once.\nGitflow suits scheduled releases with a develop branch and release branches."
+    facts: [github-flow, github-flow-fit, gitflow, gitflow-limits]
 ---
 CodeCommit hosts private Git repositories so a team can track file history without running a source control server. Git is the version control system; a repository is the collection of files and their history.
 
@@ -94,6 +118,11 @@ CodeCommit hosts private Git repositories so a team can track file history witho
 1. Create the repository in an AWS Region and use its regional Git endpoint.
 2. Choose an authentication method, which proves the caller's identity. An IAM role is an identity with permissions that a caller can assume; federation lets an external sign-in use that role. Temporary credentials authorize access for a limited lifetime.
 3. Clone the repository to make a local copy. Record local changes as commits, then push those commits to CodeCommit.
+
+| Branching model | Branches | Fits |
+|---|---|---|
+| GitHub Flow | main and short-lived feature branches | Continuous delivery |
+| Gitflow | develop, feature and release branches | Scheduled releases |
 
 | Git access method | Identity and credentials | Use when |
 |---|---|---|
@@ -104,6 +133,8 @@ CodeCommit hosts private Git repositories so a team can track file history witho
 
 ### Exam cues
 
+- If the question says version large binary files, think S3 versioning, because Git stores and rebuilds differences.
+- If the question says scheduled releases, think Gitflow; if it says deploy each merge, think GitHub Flow.
 - If the question says an IAM user signs in to the console but Git authentication fails, think separate Git credentials, because the console password is not the generated Git password.
 - If the question says deploy from a CodeCommit branch with the EB CLI, think eb codesource, because it selects a repository and branch.
 - If the question says a federated developer needs CodeCommit access, think git-remote-codecommit or the AWS CLI credential helper, because both support temporary credentials.

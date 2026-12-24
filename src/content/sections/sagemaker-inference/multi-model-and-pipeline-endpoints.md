@@ -33,6 +33,9 @@ facts:
   - id: ic
     text: Inference components give each model on a shared endpoint its own CPU, accelerator and memory allocation and copy count.
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html
+  - id: mme-gpu
+    text: "Multi-model endpoints support CPU and GPU backed models, and load a called model into the memory of the CPU or GPU."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html
 cards:
   - id: sagemaker-inference-033
     q: Thousands of small per-customer XGBoost models are each called rarely. Which SageMaker AI hosting design costs least to run?
@@ -63,6 +66,11 @@ cards:
     q: Two large models on one SageMaker AI endpoint each need their own GPU allocation and copy count. Multi-model endpoint or inference components?
     a: "**Inference components**, which set resources and copies per model."
     facts: [ic, mme]
+  - id: sagemaker-inference-064
+    q: "Many similar deep learning models need a GPU, and each is called only now and then. Can a SageMaker AI multi-model endpoint host them?"
+    a: "**Yes**. Multi-model endpoints support GPU backed models and load each one when it is called.\nSharing the GPU instances costs less than one endpoint per model."
+    trap: true
+    facts: [mme-gpu, mme]
 ---
 These designs put more than one model or step behind a single endpoint. They differ in who chooses what runs for a request.
 
@@ -91,5 +99,6 @@ These designs put more than one model or step behind a single endpoint. They dif
 - Multi-container: up to 15 containers.
 - Pipeline: 2 to 15 containers in sequence.
 - Multi-model: new model by S3 upload, new name for a new version.
+- Multi-model endpoints work on CPU and GPU.
 
 > **Trap:** A multi-model endpoint does not mix frameworks in its shared container.

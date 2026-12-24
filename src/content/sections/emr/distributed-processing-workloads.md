@@ -47,6 +47,12 @@ facts:
   - id: studio
     text: "EMR Studio is a web environment with managed Jupyter notebooks that run on EMR clusters; users sign in through IAM or IAM Identity Center."
     source: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-studio.html
+  - id: hdfs-aware
+    text: "HDFS is fast and has data awareness between the Hadoop nodes that manage the cluster and those that manage the individual steps."
+    source: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-file-systems.html
+  - id: notebook-storage
+    text: "EMR Studio saves notebook cells at regular intervals to the Amazon S3 location associated with the Studio."
+    source: https://docs.aws.amazon.com/emr/latest/ManagementGuide/how-emr-studio-works.html
 diagrams:
   - id: emr-node-roles
     title: EMR on EC2 node roles
@@ -132,6 +138,15 @@ cards:
     q: "Data scientists need notebooks on Amazon EMR clusters and must sign in with their company identities. Which feature fits?"
     a: "EMR Studio. It offers managed Jupyter notebooks on EMR clusters and works with IAM Identity Center."
     facts: [studio]
+  - id: emr-100
+    q: "Several steps of one Amazon EMR cluster reuse the same intermediate data. Why choose HDFS over Amazon S3 for it?"
+    a: "HDFS is **fast** and aware of which nodes hold the data, so work can run close to it.\nKeep final results in S3, because HDFS ends with the cluster."
+    facts: [hdfs-aware, hdfs-intermediate, hdfs-ephemeral]
+  - id: emr-101
+    q: "An Amazon EMR cluster used from EMR Studio is terminated. Is the notebook lost?"
+    a: "No. EMR Studio saves notebooks in **Amazon S3**, apart from the cluster.\nAttach the Workspace to another cluster."
+    trap: true
+    facts: [notebook-storage, studio]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -158,6 +173,7 @@ EMR Serverless runs big data frameworks without managing clusters or servers. EM
 
 ### Exam cues
 
+- If the question says fastest storage between steps, think HDFS, because processing can run near the data.
 - If the question says cache intermediate results for one cluster, think HDFS, because its storage is reclaimed when the cluster ends.
 - If the question says EMRFS must decrypt S3 data with a supplied key, think a custom client-side key provider, because the EMRFS client decrypts downloaded objects.
 - If the question says managed Spark processing over large datasets, think EMR, because it runs distributed processing frameworks.
@@ -175,6 +191,7 @@ EMR Serverless runs big data frameworks without managing clusters or servers. EM
 - EMR 7.10.0, released in August 2025, made S3A the default S3 connector. Earlier releases used EMRFS for `s3://` and `s3n://`; EMRFS remains configurable.
 - Spot Instances are interruptible EC2 capacity. A Spot task node can be lost without losing persistent HDFS data on that node, but running work may still be affected.
 - In EMR 6.x, YARN node labels are disabled by default. YARN manages application resources; enable labels and use the `CORE` expression to restrict application primary processes to core nodes.
+- EMR Studio notebooks are stored in S3, not on the cluster.
 - Instance fleets can mix instance types and On-Demand and Spot capacity.
 
 > **Trap:** Spot task nodes do not store HDFS data, but do not assume application primary processes always run on core nodes. EMR 6.x disables node labels by default.

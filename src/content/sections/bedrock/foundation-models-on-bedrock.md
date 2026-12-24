@@ -90,5 +90,6 @@ Amazon Bedrock is the managed way to use foundation models on AWS: one API, many
 
 - Serverless, single API, models from Amazon and other providers.
 - Inputs and outputs aren't shared with model providers.
+- OpenAI models are in the Bedrock catalog too.
 
 > **Trap:** Fine-tuning in Bedrock doesn't change the shared base model; it creates a private custom model in your account.

@@ -45,6 +45,9 @@ facts:
   - id: stratified-how
     text: "Stratified sampling divides the data by a chosen column and draws a random sample from each group in proportion to its size, so rare groups are represented."
     source: https://aws.amazon.com/blogs/machine-learning/create-random-and-stratified-samples-of-data-with-amazon-sagemaker-data-wrangler/
+  - id: shuffle
+    text: "SageMaker AI Linear Learner needs shuffled data for best results, and training on unshuffled data may fail."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/ll_how-it-works.html
 cards:
   - id: data-preparation-025
     q: A SageMaker Data Wrangler sample should preserve the source distribution of a chosen category. Which sampling method fits?
@@ -93,6 +96,10 @@ cards:
     q: "Fewer than one percent of the records belong to a class that a small SageMaker Data Wrangler sample must contain. Why is random sampling risky?"
     a: "Every record has the same chance, so the sample can hold **very few or none** of the rare class.\nStratify on the class column to draw from each group."
     facts: [random-rare, stratified-how]
+  - id: data-preparation-114
+    q: "Rows for a SageMaker AI Linear Learner job are sorted by label. What should happen before training?"
+    a: "**Shuffle** them, so the order carries no signal. Training may fail on unshuffled data.\nTime series is different: an ordered split keeps its sequence."
+    facts: [shuffle, split-methods]
 ---
 Sampling selects records for a smaller working dataset. Splitting assigns records to separate subsets for model development and evaluation. Choose each method according to the distribution, sequence and shared identifiers that must be preserved.
 
@@ -101,6 +108,7 @@ Sampling selects records for a smaller working dataset. Splitting assigns record
 1. Choose the sample method. Data Wrangler can take leading rows, random rows or a stratified sample.
 2. Remove duplicate records before separating training, validation and test data to reduce leakage.
 3. Choose randomized, ordered, stratified or key-based splitting to match the required separation.
+Shuffle training rows for models without a time order, so that the order of collection does not matter.
 4. Evaluate on data the model did not train on: a holdout set, or k-fold cross-validation when one split may be unrepresentative.
 5. Set a seed when a sample must be reproducible. In Data Wrangler splits, choose an error threshold appropriate to the required proportion accuracy.
 
@@ -115,6 +123,7 @@ Sampling selects records for a smaller working dataset. Splitting assigns record
 ### Exam cues
 
 - If the question says the same customer must never cross subsets, think split by key, because shared identifiers stay together.
+- If the question says the rows are sorted by class or collection order, think shuffling, because training batches would follow that order.
 - If the question says represent each target category proportionally, think stratification, because it preserves proportional representation.
 - If the question says Athena sampling must reduce scan work, inspect the method, because BERNOULLI still scans every physical block.
 - If the question says a sample misses a rare category, think stratified sampling, because it draws from every group.

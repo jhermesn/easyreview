@@ -33,6 +33,15 @@ facts:
   - id: moderation-confidence
     text: "In a Rekognition DetectModerationLabels request, MinConfidence sets the lowest confidence a label must have to be returned; each returned label carries its confidence, from 0 to 100."
     source: https://docs.aws.amazon.com/rekognition/latest/dg/procedure-moderate-images.html
+  - id: face-attributes
+    text: "DetectFaces returns the location, pose and quality of each face by default; attributes such as Emotions, EyesOpen and EyeDirection (pitch and yaw of the gaze) must be requested."
+    source: https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectFaces.html
+  - id: detect-versus-match
+    text: "Face detection tells whether and where there is a face; face comparison tells whether a face matches another face."
+    source: https://docs.aws.amazon.com/rekognition/latest/dg/face-feature-differences.html
+  - id: search-by-image
+    text: "SearchFacesByImage finds the faces in a collection that match the largest face in a supplied image."
+    source: https://docs.aws.amazon.com/rekognition/latest/dg/search-face-with-image-procedure.html
 cards:
   - id: rekognition-012
     q: An application starts Rekognition Video label detection on an S3 video. How does it learn that results are ready?
@@ -64,8 +73,22 @@ cards:
     q: "Amazon Rekognition moderation returns too many doubtful labels for harmless photos. Which request setting reduces them?"
     a: "Raise `MinConfidence`.\nRekognition then returns only labels at or above that confidence."
     facts: [moderation-confidence]
+  - id: rekognition-019
+    q: "An application must check in photos whether a person looks at the camera. Which Amazon Rekognition call and attribute help?"
+    a: "`DetectFaces` with the **EyeDirection** attribute, which gives pitch and yaw of the gaze.\nIt is not in the default response, so request it."
+    facts: [face-attributes]
+  - id: rekognition-020
+    q: "An access gate takes one photo and must find out which registered employee it shows. Is Amazon Rekognition DetectFaces enough?"
+    a: "No. DetectFaces finds a face but does not say **who** it is.\nUse `SearchFacesByImage` on a collection of indexed employee faces."
+    trap: true
+    facts: [detect-versus-match, search-by-image, index-faces]
+  - id: rekognition-021
+    q: "A photo sent to Amazon Rekognition SearchFacesByImage shows three people. Whose face is searched?"
+    a: "Only the **largest face** in the image.\nTo search for the others, send a cropped image of each face."
+    trap: true
+    facts: [search-by-image]
 ---
-Rekognition Video works on stored videos as background jobs: you start a job, wait for an SNS event, then fetch the results. Face collections add search for known people. For images, a moderation request can set the lowest confidence it accepts.
+Rekognition Video works on stored videos as background jobs: you start a job, wait for an SNS event, then fetch the results. Face collections add search for known people. For still images, detection describes a face and a collection search tells whose it is. A moderation request can set the lowest confidence it accepts.
 
 ### How it works
 
@@ -81,6 +104,8 @@ Rekognition Video works on stored videos as background jobs: you start a job, wa
 - If the question says find known people in recorded video, think `IndexFaces` into a collection then `StartFaceSearch`, because the search compares video faces with indexed ones.
 - If the question says keep the original face photos, think S3 or another store, because collections hold vectors only.
 - If the question says ignore doubtful moderation labels, think `MinConfidence` in `DetectModerationLabels`, because labels below it are not returned.
+- If the question says emotions, open eyes or gaze, think `DetectFaces` with those attributes, because the default response leaves them out.
+- If the question says who is in the photo, think `SearchFacesByImage` on a collection, because detection alone does not identify anyone.
 
 ### Remember
 
@@ -88,5 +113,6 @@ Rekognition Video works on stored videos as background jobs: you start a job, wa
 - A repeated `ClientRequestToken` within 7 days returns the same `JobId`.
 - Polling Get operations gets throttled; use the SNS completion event.
 - Each moderation label carries a confidence from 0 to 100.
+- `SearchFacesByImage` uses the largest face only.
 
 > **Trap:** A face collection is not a photo store. It keeps mathematical face vectors, not images.

@@ -1,29 +1,11 @@
 ---
-title: Policy and gateway interceptors
+title: Policy authoring and gateway interceptors
 level: professional
 order: 70
 facts:
-  - id: outside
-    text: "Policy in AgentCore intercepts agent traffic through AgentCore Gateway and evaluates it outside the agent's code, which reduces the risk of bypass through agent manipulation."
-    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html
-  - id: cedar
-    text: "A Cedar policy states which principal may or may not perform which action (a tool call) on which resource (the gateway) under what conditions."
-    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html
-  - id: principal
-    text: "With OAuth inbound authorization the principal comes from the token's sub claim and carries JWT claims as tags; with IAM it is the caller's IAM identity."
-    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html
-  - id: condition
-    text: "Policy conditions can test the tool's input parameters, for example context.input.amount < 500."
-    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-conditions.html
-  - id: default-deny
-    text: "The policy engine applies default deny and forbid wins: a call needs a matching permit, and any matching forbid blocks it."
-    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html
   - id: analysis
     text: "Policies can be written in natural language; candidates are validated against the tool schema, and automated reasoning flags overly permissive, overly restrictive or unsatisfiable rules."
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html
-  - id: modes
-    text: "LOG_ONLY mode evaluates and logs the decision without enforcing it; ENFORCE mode allows or denies the operation."
-    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-enforcement-modes.html
   - id: update-gateway
     text: "A principal with bedrock-agentcore:UpdateGateway can switch the engine to LOG_ONLY or remove it from the gateway."
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-enforcement-modes.html
@@ -40,23 +22,6 @@ facts:
     text: "A gateway can have at most one REQUEST and at most one RESPONSE interceptor."
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-interceptors.html
 cards:
-  - id: bedrock-agentcore-054
-    q: "A prompt injection may persuade an agent to call a payment tool it should not use. Why is Policy in AgentCore a stronger control than an instruction in the system prompt?"
-    a: "It evaluates the call at the gateway, outside the agent's code, so the model's output does not decide it."
-    facts: [outside]
-  - id: bedrock-agentcore-055
-    q: "Refunds through an AgentCore Gateway tool must be allowed only below 500. How can this be expressed?"
-    a: "A Cedar permit for that tool with a condition such as `context.input.amount < 500`."
-    facts: [cedar, condition, default-deny]
-  - id: bedrock-agentcore-056
-    q: "A policy engine in ENFORCE mode on an AgentCore Gateway has one permit for a search tool. Can the agent call a delete tool that no policy mentions?"
-    a: "No. The engine is default deny, so a call with no matching permit is refused."
-    trap: true
-    facts: [default-deny, modes]
-  - id: bedrock-agentcore-057
-    q: "A team wants to see what new AgentCore policies would block in production before they block anything. What should it do?"
-    a: "Run the policy engine in `LOG_ONLY`, review the decisions, then switch to `ENFORCE`."
-    facts: [modes]
   - id: bedrock-agentcore-058
     q: "Developers must not be able to weaken the policy enforcement of an AgentCore Gateway. Which IAM permission must be tightly held?"
     a: "`bedrock-agentcore:UpdateGateway`, which can change the mode or remove the engine."
@@ -69,12 +34,17 @@ cards:
     q: "A team wants three separate Lambda request interceptors chained on one AgentCore Gateway. Is that possible?"
     a: "No. A gateway takes one REQUEST and one RESPONSE interceptor.\nCombine the logic in one function."
     facts: [one-each]
-  - id: bedrock-agentcore-061
-    q: "Members of one group, identified by a JWT claim, may call a tool on an AgentCore Gateway and others may not. No data needs changing. What fits best?"
-    a: "A Cedar policy that tests the claim on the principal.\nIt is declarative, with no Lambda code."
-    facts: [principal, cedar]
+  - id: bedrock-agentcore-100
+    q: "A security team wants to write AgentCore policies in plain English. Can the text be enforced as it is, without review?"
+    a: "**No**. The text is turned into candidate Cedar policies.\nThey are validated against the tool schema and checked for rules that are too broad or too strict."
+    trap: true
+    facts: [analysis]
+  - id: bedrock-agentcore-101
+    q: "An AgentCore Gateway policy must block tool calls whose input looks like a prompt attack. What can the policy use to decide?"
+    a: "A **score from Guardrails**, used as an information provider in the policy condition."
+    facts: [guardrails]
 ---
-An agent decides which tool to call from text that anyone may have influenced. Policy in AgentCore and gateway interceptors put controls on the path to the tool, where the model cannot argue with them.
+Policy in AgentCore allows or denies tool calls at the gateway. This section covers how policies are written and protected, and when a gateway interceptor, your own Lambda code, is the better control.
 
 ### How it works
 
@@ -91,15 +61,12 @@ An agent decides which tool to call from text that anyone may have influenced. P
 
 ### Exam cues
 
-- If the question says enforce a business limit on a tool argument, think Cedar condition, because it is checked outside the model.
 - If the question says mask or rewrite a response, think response interceptor, because it runs before the reply and can redact or transform it.
-- If the question says try rules without breaking traffic, think `LOG_ONLY`, because it logs each decision without enforcing it.
 - If the question says natural language rules, think Cedar policies that you still test, because the text is only converted into candidates.
 
 ### Remember
 
-- Default deny, forbid wins.
 - One request and one response interceptor per gateway.
 - `UpdateGateway` can turn enforcement off.
 
-> **Trap:** An attached engine in `LOG_ONLY` blocks nothing, even with forbid rules.
+> **Trap:** A policy can allow or deny a call but does not rewrite data. Masking a result needs a response interceptor.

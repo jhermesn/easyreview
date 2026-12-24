@@ -483,7 +483,8 @@
                 "cdk/bootstrap-resources-and-roles",
                 "cdk/operations-in-depth",
                 "cdk/development-and-resource-management-commands",
-                "cloudformation/service-roles-and-capabilities"
+                "cloudformation/service-roles-and-capabilities",
+                "cloudformation/git-sync"
               ]
             },
             {

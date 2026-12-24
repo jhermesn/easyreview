@@ -39,6 +39,12 @@ facts:
   - id: ha
     text: "For availability, AWS recommends several instances per production endpoint and, in a VPC, at least two subnets in different Availability Zones."
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-best-practices.html
+  - id: domain-vpcs
+    text: "By default a SageMaker AI domain uses two VPCs: one managed by SageMaker AI that provides internet access, and the one you specify, which carries the encrypted traffic between the domain and its EFS volume."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/onboard-vpc.html
+  - id: notebook-internet
+    text: "A SageMaker notebook instance with direct internet access reaches the internet through a VPC managed by SageMaker AI. With that access disabled, it cannot train or host models unless your VPC has interface endpoints or a NAT gateway and the security groups allow outbound connections."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/appendix-notebook-and-internet-access.html
 cards:
   - id: sagemaker-ai-085
     q: "A SageMaker AI model must query a database in private subnets while serving predictions. What is configured?"
@@ -74,6 +80,15 @@ cards:
     q: "Model weights exchanged between instances of a SageMaker AI distributed training job must be encrypted. What is enabled, and what is the cost?"
     a: "**Inter-container traffic encryption**.\nTraining can take longer and cost more."
     facts: [encrypt]
+  - id: sagemaker-ai-144
+    q: "Direct internet access was disabled on a SageMaker notebook instance in a VPC, and it can no longer start training jobs. What is missing?"
+    a: "A path from the VPC to the SageMaker API: **interface endpoints** or a **NAT gateway**, with security groups that allow outbound connections."
+    facts: [notebook-internet]
+  - id: sagemaker-ai-145
+    q: "A SageMaker AI domain uses the default network access and you specify a VPC. Does all domain traffic go through that VPC?"
+    a: "No. By default it carries only the traffic to the **EFS volume**; the rest uses a VPC managed by SageMaker AI with internet access.\nChoose **VPC only** to send everything through yours."
+    trap: true
+    facts: [domain-vpcs, studio-mode]
 ---
 Private networking for SageMaker AI answers two separate questions: what the containers may reach, and how clients reach SageMaker AI.
 
@@ -86,6 +101,7 @@ Private networking for SageMaker AI answers two separate questions: what the con
 | Containers reach nothing at all | Network isolation |
 | Clients invoke or manage privately | Interface endpoints for Runtime and the API |
 | Studio and Canvas without managed internet | VPC only mode |
+| Notebook instance without managed internet | Direct internet access disabled, plus endpoints or a NAT gateway |
 | Protect traffic between training nodes | Inter-container encryption |
 
 ### Exam cues
@@ -93,12 +109,14 @@ Private networking for SageMaker AI answers two separate questions: what the con
 - If the question says no outbound access from the container, think network isolation.
 - If the question says invoke without the public internet, think a Runtime interface endpoint.
 - If the question says distributed training hangs inside a VPC, think a security group that allows its own members.
+- If the question says a notebook instance must not use the public internet, think disabling direct internet access and adding interface endpoints, because training and hosting calls still need a path.
 - If the question says survive an Availability Zone failure, think two or more instances and subnets in two zones.
 
 ### Remember
 
 - A model VPC configuration needs two subnets in different zones.
 - Studio NFS port: 2049.
+- Default domain network: your VPC carries only the EFS traffic.
 - Isolation removes AWS credentials from the container.
 
 > **Trap:** A security group on the model does not decide who may invoke the endpoint. That is IAM, and on a private path also the VPC endpoint policy.

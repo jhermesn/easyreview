@@ -39,6 +39,9 @@ facts:
   - id: rolling-excluded
     text: Rolling deployments also exclude serverless inference endpoints and multi-variant endpoints.
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-exclusions.html
+  - id: scope
+    text: "Deployment guardrails apply only to real-time and asynchronous inference endpoints."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html
 cards:
   - id: sagemaker-mlops-036
     q: A SageMaker AI endpoint update must expose only a small share of users to the new model first, then move everyone. Which traffic shifting mode fits?
@@ -74,6 +77,10 @@ cards:
     q: What does a multi-step blue/green update of a SageMaker AI endpoint cost compared with normal running?
     a: "**Both fleets** are billed for the duration of the update, whatever share of traffic each gets."
     facts: [billing]
+  - id: sagemaker-mlops-086
+    q: "Can a SageMaker AI asynchronous inference endpoint be updated with canary traffic shifting and auto-rollback?"
+    a: "**Yes**. Deployment guardrails cover real-time and asynchronous endpoints.\nServerless endpoints are outside their scope."
+    facts: [scope]
 ---
 Deployment guardrails control how a SageMaker AI endpoint moves from the current model to a new one, and undo the move when alarms fire. They limit how many requests a bad model version can affect.
 
@@ -105,5 +112,6 @@ Deployment guardrails control how a SageMaker AI endpoint moves from the current
 - Canary size at most 50%; linear steps 10% to 50%; rolling batches 5% to 50%.
 - No alarms, no auto-rollback.
 - Same variant name in old and new configurations.
+- Scope: real-time and asynchronous endpoints.
 
 > **Trap:** An endpoint with an excluded feature does not get the canary you asked for. It switches all at once without a final baking period.

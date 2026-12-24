@@ -39,6 +39,9 @@ facts:
   - id: invocation
     text: "Model invocation logging collects the request and response data of model calls."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  - id: domain-capacity
+    text: "With an OpenSearch Service managed cluster as the vector store, ingestion failures can mean that the domain lacks capacity; AWS advises higher IOPS and throughput settings. The Easy create option gives a domain with low throughput."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
 cards:
   - id: bedrock-knowledge-bases-033
     q: "You upload a file to the S3 data source of an Amazon Bedrock knowledge base, but answers ignore it. What is missing?"
@@ -75,6 +78,10 @@ cards:
     a: "No.\nIt records model requests and responses. Per-file status is in the knowledge base application logs."
     trap: true
     facts: [invocation, logs]
+  - id: bedrock-knowledge-bases-080
+    q: "Ingestion into an Amazon Bedrock knowledge base fails at higher volume, and the vector store is an OpenSearch Service domain made with Easy create. What is the likely fix?"
+    a: "**More domain capacity**: higher IOPS and throughput.\nEasy create gives a low throughput domain."
+    facts: [domain-capacity]
 ---
 A knowledge base is a copy of your sources. It is only as fresh as the last sync or direct ingestion, and a job can succeed while some files fail.
 
@@ -96,6 +103,7 @@ A knowledge base is a copy of your sources. It is only as fresh as the last sync
 
 - If the question says near real-time updates, think S3 events, a queue, Lambda and direct ingestion, because a queue keeps and retries work.
 - If the question says daily refresh, think a scheduled sync.
+- If the question says ingestion fails on an OpenSearch Service managed cluster, think domain capacity, because writing the vectors needs IOPS and throughput.
 - If the question says diagnose failed documents, think knowledge base logs.
 
 ### Remember

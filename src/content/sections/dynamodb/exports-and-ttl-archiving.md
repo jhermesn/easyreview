@@ -63,6 +63,21 @@
       "id": "before-image",
       "text": "OLD_IMAGE and NEW_AND_OLD_IMAGES include the item before modification, allowing a stream consumer to retain the values of a removed item.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html"
+    },
+    {
+      "id": "scan-cost",
+      "text": "A Scan reads the entire table or index, slows down as it grows, and can use up the provisioned throughput of a large table.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-query-scan.html"
+    },
+    {
+      "id": "boto3",
+      "text": "Python code can access DynamoDB tables directly with Boto3, the AWS SDK for Python.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/programming-with-python.html"
+    },
+    {
+      "id": "notebook-role",
+      "text": "The execution role of a SageMaker AI notebook instance needs DynamoDB permissions before code in the notebook can access a table.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html#sagemaker-roles-createnotebookinstance-perms"
     }
   ],
   "cards": [
@@ -124,6 +139,25 @@
         "athena-live"
       ],
       "trap": true
+    },
+    {
+      "id": "dynamodb-164",
+      "q": "A data scientist needs a few items from a DynamoDB table in a SageMaker AI notebook. Must the table first be exported to S3?",
+      "a": "No. Query the table with Boto3, and give the notebook execution role DynamoDB permissions.",
+      "facts": [
+        "boto3",
+        "notebook-role"
+      ],
+      "trap": true
+    },
+    {
+      "id": "dynamodb-165",
+      "q": "A model training job needs every item of a large, busy DynamoDB table. Should it use Scan or an export to S3?",
+      "a": "Export to S3. It uses no read capacity.\nA Scan reads the whole live table and can use up its throughput.",
+      "facts": [
+        "scan-cost",
+        "export-pitr"
+      ]
     }
   ],
   "diagrams": [
@@ -205,12 +239,15 @@ DynamoDB exports move analytical reads away from the operational table. TTL arch
 | Read path | Data source | Operational consideration |
 |---|---|---|
 | DynamoDB export | PITR data exported to S3 | No table read units consumed |
+| Boto3 from a notebook | Live Query or Scan calls | Fits a few items; the execution role needs DynamoDB permissions |
 | Glue ETL connector | DynamoDB table | Set the read-capacity percentage |
 | Athena DynamoDB connector | Live Query or Scan calls | Partition-key predicates avoid the scan path |
 
 ### Exam cues
 
 - If the question says analytics without affecting DynamoDB table performance, think export to S3, because it reads PITR data without consuming read units.
+- If the question says read the whole table for machine learning, think export to S3 and not Scan, because a Scan spends read capacity and slows as the table grows.
+- If the question says a few items in a SageMaker AI notebook, think Boto3 with permissions on the notebook role.
 - If the question says fewer archive invocations, think Lambda event filtering, because only TTL-marked removals need invoke the handler.
 - If the question says query the latest operational items with Athena, think the DynamoDB connector, because it issues live Query or Scan calls.
 

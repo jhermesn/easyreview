@@ -121,7 +121,22 @@ export const certs: Cert[] = [
       { id: 'd4', name: 'Data Security and Governance', weight: 18 },
     ],
   },
-  { id: 'mla-c02', code: 'MLA-C02', name: 'Machine Learning Engineer - Associate', level: 'associate', page: awsCert('certified-machine-learning-engineer-associate'), domains: [], note: 'MLA-C01 is being replaced by MLA-C02' },
+  {
+    id: 'mla-c02',
+    code: 'MLA-C02',
+    name: 'Machine Learning Engineer - Associate',
+    level: 'associate',
+    page: awsCert('certified-machine-learning-engineer-associate'),
+    guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html',
+    note: 'MLA-C01 is being replaced by MLA-C02',
+    draft: true,
+    domains: [
+      { id: 'd1', name: 'Data Preparation for ML and AI', weight: 28 },
+      { id: 'd2', name: 'ML Model and Foundation Model (FM) Development', weight: 24 },
+      { id: 'd3', name: 'Deployment and Orchestration of ML and AI Workflows', weight: 24 },
+      { id: 'd4', name: 'Operating, Monitoring, and Securing ML and AI Solutions', weight: 24 },
+    ],
+  },
   {
     id: 'dop-c02',
     code: 'DOP-C02',

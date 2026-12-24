@@ -34,6 +34,9 @@ facts:
     text: Parameter Store advanced parameter policies are Expiration, ExpirationNotification, and
       NoChangeNotification; they delete or notify rather than rotate database credentials.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-policies.html
+  - id: parameter-store
+    text: "AWS Systems Manager Parameter Store has no credential rotation, while Secrets Manager rotates automatically and has native database integrations."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
   - id: external-launch
     text: Secrets Manager managed external secrets launched in November 2025.
     source: https://aws.amazon.com/about-aws/whats-new/2025/11/aws-secrets-manager-managed-external-secrets/
@@ -89,6 +92,11 @@ cards:
     facts:
       - managed
       - managed-db
+  - id: secrets-manager-045
+    q: "An application keeps a database password as a SecureString in AWS Systems Manager Parameter Store. The password must now rotate automatically. What should change?"
+    a: "Move it to **AWS Secrets Manager**, which rotates credentials.\nParameter Store can encrypt the value but does not rotate it."
+    trap: true
+    facts: [parameter-store, rotation]
   - id: secrets-manager-032
     q: A CloudFormation database secret lacks host and connection fields needed for rotation. Which
       resource fills them in?
@@ -239,6 +247,7 @@ Managed external secrets launched in November 2025.
 
 - Single-user rotation keeps open database connections but can briefly affect new authentication.
 - Alternating users requires a separate privileged secret for cloning.
+- Parameter Store has no credential rotation, even for a SecureString.
 - Managed rotation for supported services and managed external secrets rotation do not require a Lambda function.
 
 > **Trap:** Saving a new password value is only one part of rotation. The target credential must also be updated.

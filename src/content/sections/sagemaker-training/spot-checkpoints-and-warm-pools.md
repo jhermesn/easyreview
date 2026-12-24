@@ -42,6 +42,18 @@ facts:
   - id: warm-no-spot
     text: "Managed warm pools cannot be used with Spot instances."
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/train-warm-pools.html
+  - id: checkpoint-config
+    text: "Checkpointing is turned on with a checkpoint configuration that names an S3 location. It can also set another local path, which must match the path the script writes to."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/model-checkpoints-enable.html
+  - id: warm-quota
+    text: "The default quota for warm pools is 0. Without an increase in Service Quotas, a job with a keep alive period leaves no warm pool behind."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/train-warm-pools-resource-limits.html
+  - id: warm-match
+    text: "A job reuses a warm pool only when values such as the role, instance type, instance count, volume size, subnets and security groups are identical."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/train-warm-pools.html#train-warm-pools-matching-criteria
+  - id: warm-cache
+    text: "A warm pool has a persistent cache directory where one job can leave Python packages or checkpoints for the next."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/train-warm-pools.html#train-warm-pools-persistent-cache
 cards:
   - id: sagemaker-training-039
     q: "A SageMaker training job can restart after interruptions and has no deadline. Which option lowers compute cost most without any commitment?"
@@ -82,6 +94,19 @@ cards:
     q: "A SageMaker training job ran for 10 hours and a team wants to inspect the model as it was at earlier stages. What had to be configured?"
     a: "**Checkpoints** saved to S3 during training."
     facts: [checkpoint-sync, checkpoint-uses]
+  - id: sagemaker-training-074
+    q: "A SageMaker training job sets `KeepAlivePeriodInSeconds`, but no warm pool is left when it completes. What is the likely cause in a new account?"
+    a: "The warm pool **quota is 0** by default.\nRequest an increase in Service Quotas for the instance type."
+    trap: true
+    facts: [warm-quota]
+  - id: sagemaker-training-075
+    q: "A SageMaker warm pool is available, but the next training job starts cold after its instance count was changed. Why?"
+    a: "The job **does not match** the pool.\nInstance type and count, role, volume size and network settings must be identical."
+    facts: [warm-match]
+  - id: sagemaker-training-076
+    q: "Repeated SageMaker training jobs on a warm pool download the same Python packages every time. How can the jobs avoid it?"
+    a: "Keep the packages in the warm pool's **persistent cache** directory.\nThe next job on the pool finds them there."
+    facts: [warm-cache]
 ---
 Three features change what a training job costs and how long you wait. Managed Spot Training lowers the price. Checkpoints keep progress. Warm pools shorten the start of the next job.
 
@@ -102,6 +127,7 @@ Three features change what a training job costs and how long you wait. Managed S
 
 - If the question says cheapest training that tolerates interruption, think managed Spot with checkpoints.
 - If the question says reduce startup time between similar jobs, think warm pool.
+- If the question says the keep alive period is set but the start is still slow, check the warm pool quota, then whether the two jobs match.
 - If the question says must finish at a fixed hour, avoid Spot, because capacity is not guaranteed and the job has no On-Demand fallback.
 
 ### Remember
@@ -110,5 +136,7 @@ Three features change what a training job costs and how long you wait. Managed S
 - Max wait is at least max runtime.
 - No checkpoints in a built-in algorithm: wait limit of 3600 seconds.
 - Warm pool: at most 3600 seconds keep alive, billed, no Spot.
+- Warm pool quota: 0 until you ask for more.
+- Checkpoints: name an S3 location in the job, and write to the matching local path.
 
 > **Trap:** Spot alone does not protect progress. Without checkpoints an interrupted job starts over.

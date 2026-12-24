@@ -42,6 +42,15 @@ facts:
   - id: more-sources
     text: "Data import in SageMaker Canvas also covers Amazon RDS, Amazon Aurora, Salesforce Data Cloud and databases reached through JDBC connectors, such as Databricks and SQL Server. It supports Amazon Redshift provisioned clusters, not Redshift Serverless."
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-importing-data.html
+  - id: analyses
+    text: "Data Wrangler has built-in visualizations such as histograms and scatter plots, and its Data Quality and Insights report detects anomalous samples with the isolation forest algorithm."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-analyses.html
+  - id: images
+    text: "Data Wrangler has built-in image transforms. Corrupt image adds noise to training images, which helps to make a model more robust when it later receives a corrupted image."
+    source: https://aws.amazon.com/blogs/machine-learning/prepare-image-data-with-amazon-sagemaker-data-wrangler/
+  - id: connections
+    text: "Through a direct connection, Data Wrangler can always import the latest data of the source. A cataloged connection is the result of a data transfer, so its data can be out of date until the next transfer."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler-import.html
 cards:
   - id: sagemaker-ai-044
     q: "Before any modeling, a team wants one SageMaker Data Wrangler output that lists missing values, outliers, duplicates and likely target leakage. What produces it?"
@@ -81,6 +90,19 @@ cards:
     a: "No. It supports provisioned clusters. Unload the table to Amazon S3 and import the files."
     trap: true
     facts: [more-sources, sources]
+  - id: sagemaker-ai-148
+    q: "Data in SageMaker Data Wrangler comes from a SaaS application through a cataloged connection, and recent changes are missing. Why?"
+    a: "A **cataloged connection** holds the result of a transfer. Run the transfer again.\nA **direct connection** always reaches the most recent data."
+    trap: true
+    facts: [connections]
+  - id: sagemaker-ai-149
+    q: "An image model works on clean training photos but fails on noisy ones in production. Which SageMaker Data Wrangler transform helps without code?"
+    a: "**Corrupt image**, which adds noise to training images.\nThe model then learns from clean and degraded images."
+    facts: [images]
+  - id: sagemaker-ai-150
+    q: "A data scientist wants to see distributions and relations between columns while preparing data in SageMaker Data Wrangler. Is a separate BI dashboard needed?"
+    a: "No. Data Wrangler has built-in **histograms and scatter plots**."
+    facts: [analyses]
 ---
 Data Wrangler is the visual data preparation tool of SageMaker AI. You build a flow of steps once, look at the data as you go, then run the flow on everything or reuse it elsewhere.
 
@@ -101,13 +123,15 @@ Data Wrangler is the visual data preparation tool of SageMaker AI. You build a f
 
 - If the question says visual preparation for ML with least code, think Data Wrangler.
 - If the question says find leakage, outliers or imbalance early, think the Data Quality and Insights report.
+- If the question says make an image model cope with noisy pictures, think the Corrupt image transform.
+- If the question says always the latest source data, think a direct connection, because a cataloged one waits for the next transfer.
 - If the question says fix a rare class, think the Balance data transform, because it needs no custom code.
 - If the question says identical preparation at inference, think a serial inference pipeline built from the flow.
 
 ### Remember
 
 - Redshift source: provisioned clusters, not Redshift Serverless.
-- Over 300 built-in transforms.
+- Over 300 built-in transforms, also for images.
 - Sampling: first K, random, stratified.
 - Over 5 GB, an S3 export uses EMR Serverless by default or a Processing job.
 

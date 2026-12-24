@@ -39,6 +39,12 @@ facts:
   - id: genai
     text: SageMaker AI generative model monitoring is separate from Model Monitor and scores a sample of an endpoint's traced responses against evaluation criteria.
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html
+  - id: outputs
+    text: "A monitoring job can sample training and live data and compare their distributions for model outputs as well as inputs, which shows sudden or gradual drift over time."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/monitoring.html
+  - id: schema-checks
+    text: "Besides distribution distance, the data quality checks of Model Monitor flag changed data types, too many null values, missing or extra columns, and unknown category values."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-interpreting-violations.html
 cards:
   - id: sagemaker-mlops-052
     q: A new AWS customer needs drift detection for a SageMaker AI endpoint. Should the design use SageMaker Model Monitor?
@@ -74,6 +80,14 @@ cards:
     q: A text generation model on a SageMaker AI real-time endpoint needs its answers judged against quality criteria on a schedule. Which capability fits?
     a: "**Generative AI model monitoring** in SageMaker AI.\nIt evaluates sampled traces; it is separate from Model Monitor."
     facts: [genai]
+  - id: sagemaker-mlops-077
+    q: "A SageMaker AI model scores requests whose true outcomes are known only months later. Which check on the model itself can run in the meantime?"
+    a: "Compare the **distribution of its predictions** with a baseline, next to the input checks.\nIt needs no labels. It signals change, not accuracy; confirm with labels when they arrive."
+    facts: [outputs, labels]
+  - id: sagemaker-mlops-078
+    q: "A client starts sending a numeric field as text and drops one column. Which kind of SageMaker Model Monitor check reports this?"
+    a: "**Data quality**. It checks types and columns against the baseline constraints.\nModel quality would need ground truth first."
+    facts: [schema-checks, inputs, labels]
 ---
 Drift detection compares what a model sees and does in production with a reference. On SageMaker AI that means capturing the traffic, computing statistics on a schedule and alarming on the result.
 
@@ -99,11 +113,14 @@ Drift detection compares what a model sees and does in production with a referen
 - If the question says a new customer needs monitoring, think data capture plus a scheduled job and CloudWatch alarms.
 - If the question says outcomes arrive later, think join by inference ID for model quality.
 - If the question says text prompts shifted, think embedding distance.
+- If the question says labels come late and an early warning is needed, think the distribution of predictions, because comparing outputs needs no true outcomes.
+- If the question says wrong types, nulls or missing columns, think data quality checks, because they test the schema as well as the distribution.
 
 ### Remember
 
 - Model Monitor: closed to new customers as of December 2026.
 - Numbers and categories can use different tests; distances stay comparable on large samples.
 - Small windows are noisy.
+- Prediction drift is a warning; only labels prove lost accuracy.
 
 > **Trap:** No data drift does not mean the model is still right. Concept drift can leave inputs unchanged.

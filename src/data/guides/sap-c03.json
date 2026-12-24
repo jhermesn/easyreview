@@ -1304,7 +1304,8 @@
                 "bedrock-guardrails/policies-strengths-and-versions",
                 "bedrock-guardrails/runtime-application-and-streaming",
                 "bedrock-guardrails/organization-enforcement",
-                "bedrock-agentcore/policy-and-interceptors"
+                "bedrock-agentcore/policy-and-interceptors",
+                "bedrock-agentcore/policy-rules-and-modes"
               ]
             },
             {
@@ -1320,7 +1321,8 @@
                 "reference-architectures/governed-agent-platform",
                 "ai-security-governance/governed-data-access-for-rag",
                 "bedrock-agentcore/identity-flows",
-                "bedrock-agentcore/policy-and-interceptors"
+                "bedrock-agentcore/policy-and-interceptors",
+                "bedrock-agentcore/policy-rules-and-modes"
               ]
             },
             {

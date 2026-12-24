@@ -39,6 +39,15 @@ facts:
   - id: billed
     text: For Claude models on Bedrock, tool use input tokens, including those in the tools parameter, count toward the price of the request.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-anthropic-claude-messages-tool-use.html
+  - id: required
+    text: "A tool's JSON input schema can list required properties, which marks the values that a call must contain."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-lambda.html
+  - id: ask-user
+    text: "When the user has not given a parameter, a model may make up a value for the call, so an agent should be set up to ask the user for the missing information."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-user-input.html
+  - id: session-only
+    text: "Data that an agent keeps in its AgentCore Runtime session, such as conversation history, lasts by default only as long as the session's compute; AgentCore Memory holds what must outlive it."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html
 cards:
   - id: bedrock-087
     q: A Converse request to Amazon Bedrock defines a tool that updates a database. The model returns a toolUse block. Has the database changed?
@@ -76,6 +85,15 @@ cards:
     a: "No. **Server-side tool use** is currently on the Responses API.\nWith Converse, the application runs the tool."
     trap: true
     facts: [server-side, who-runs]
+  - id: bedrock-143
+    q: "An Amazon Bedrock agent calls a booking tool with a date that the user never mentioned. What two changes reduce this?"
+    a: "Mark the date as **required** in the tool's input schema, and tell the agent to **ask the user** for missing values before the call.\nA schema alone does not stop a made-up value."
+    trap: true
+    facts: [required, ask-user, validate]
+  - id: bedrock-144
+    q: "An agent on Amazon Bedrock AgentCore collects form answers over several turns, and they must not be kept after the conversation. Session context or long-term memory?"
+    a: "**Session context**. By default it goes away with the session's compute.\nLong-term memory is for data needed in later conversations."
+    facts: [session-only]
 ---
 Tool use (function calling) lets a model ask for data or actions that it cannot produce itself. The mental model is: the model requests, your code acts.
 
@@ -99,11 +117,13 @@ Tool use (function calling) lets a model ask for data or actions that it cannot 
 - If the question says force a structured action, think `toolChoice`, because any or tool requires a call. Check first that the model supports it.
 - If the question says the model should recover from a tool failure, think an error `toolResult`, because an unhandled exception ends the loop.
 - If the question says costs and wrong picks grow with the tool list, think send fewer tools, because every tool uses context and lowers selection accuracy.
+- If the question says the agent guesses missing inputs, think required fields plus an instruction to ask the user, because a model may fill gaps with invented values.
 
 ### Remember
 
 - The `toolUseId` links each result to its request.
 - One response can ask for several tools.
 - `status` works on Amazon Nova and Claude 3 and 4 models only.
+- Partial answers for one conversation belong in the session.
 
 > **Trap:** A schema describes the input you expect. Your function must still validate it and be safe to call twice.

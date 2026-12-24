@@ -30,6 +30,9 @@ facts:
   - id: rlhf-steps
     text: "RLHF collects human prompts and ideal answers, fine-tunes a pretrained model, trains a separate reward model from human preferences between responses, and then uses that reward model to optimize the language model with reinforcement learning."
     source: https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/
+  - id: consistent
+    text: "AWS says a few hundred consistent, high-quality fine-tuning examples typically beat thousands of noisy or contradictory ones, and advises removing duplicates before training."
+    source: https://docs.aws.amazon.com/nova/latest/userguide/fine-tune-prepare-data-understanding.html
 cards:
   - id: fm-customization-008
     q: A team trains a model on prompt-and-response pairs that show how to follow instructions for its tasks. Which fine-tuning approach is this?
@@ -64,6 +67,10 @@ cards:
     q: "In RLHF, what turns human preferences into something reinforcement learning can optimize automatically?"
     a: "A separate reward model trained on human choices between responses. It then acts as the reward function that optimizes the language model."
     facts: [rlhf-steps]
+  - id: fm-customization-045
+    q: "A fine-tuning dataset has thousands of examples, but similar prompts have answers that contradict each other. Add more data or clean it?"
+    a: "**Clean it.** Remove duplicates and resolve contradictions.\nA smaller consistent set usually beats a larger noisy one."
+    facts: [consistent]
 ---
 Fine-tuning keeps training a pre-trained model on your data, so its weights change. The data decides the result: accurate, representative and varied examples matter more than volume.
 
@@ -77,9 +84,11 @@ Fine-tuning keeps training a pre-trained model on your data, so its weights chan
 | RLHF | Human rankings of responses | Align with human preferences |
 | LoRA | Same data, small adapters | Cheaper, faster tuning |
 
-1. Curate data: remove duplicates and errors, label consistently, remove PII, cover every case the model will see.
+1. Curate data: remove duplicates, contradictions and errors, label consistently, remove PII, cover every case the model will see.
 2. Split into training and validation sets.
 3. Train, evaluate against a baseline, and repeat.
+
+LoRA follows the same idea as transfer learning, where most of a pre-trained network is reused: the learned weights stay, and only a small part is trained.
 
 ### Exam cues
 

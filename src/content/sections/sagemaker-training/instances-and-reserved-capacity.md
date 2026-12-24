@@ -33,6 +33,12 @@ facts:
   - id: spot
     text: "Managed Spot Training can cut training cost by up to 90% over On-Demand, with possible interruptions."
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html
+  - id: start-small
+    text: "AWS advises starting a new model on a smaller training instance and moving up only when monitoring shows that the workload benefits. A simple model may not train faster on a larger instance."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp01.html
+  - id: energy
+    text: "Purpose-built ML chips, Trainium for training and Inferentia for inference, can lower the energy use and carbon footprint of a workload as well as its cost."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus05-bp02.html
 cards:
   - id: sagemaker-training-048
     q: "A SageMaker XGBoost training job runs on CPU and is short of memory. Which instance type family fits better, compute optimized or general purpose?"
@@ -73,6 +79,14 @@ cards:
     q: "A SageMaker training job fails to start because the account's limit for a GPU instance type is too low. Where is this fixed?"
     a: "Request a quota increase in **Service Quotas**, before the project starts."
     facts: [quota]
+  - id: sagemaker-training-079
+    q: "A team starts to experiment with a new model on SageMaker AI and does not know its resource needs. Which training instance size should it choose first?"
+    a: "A **small** one, then scale up when the metrics show a benefit.\nA large instance may not train a simple model faster."
+    facts: [start-small]
+  - id: sagemaker-training-080
+    q: "A company wants to cut the carbon footprint of its deep learning training on AWS without giving up performance. Which kind of instance should it evaluate?"
+    a: "Instances with purpose-built ML chips, such as **AWS Trainium**.\nThey can lower energy use and cost together."
+    facts: [energy, trainium]
 ---
 The instance decides the speed of a training job, and the buying option decides the price and whether capacity is certain.
 
@@ -93,6 +107,8 @@ The instance decides the speed of a training job, and the buying option decides 
 ### Exam cues
 
 - If the question says deep learning, think GPU or Trainium.
+- If the question says lower energy use or carbon footprint, think Trainium for training and Inferentia for inference.
+- If the question says experiments or tests with unknown needs, think a small instance first.
 - If the question says tree boosting on CPU, think general purpose memory over raw compute.
 - If the question says guarantee accelerators on given dates, think reservation, not a discount plan.
 

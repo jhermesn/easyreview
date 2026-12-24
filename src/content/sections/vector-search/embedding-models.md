@@ -42,6 +42,15 @@ facts:
   - id: titan-size
     text: "Amazon Titan Text Embeddings V2 returns 1,024 dimensions by default and can return 512 or 256; it accepts up to 8,192 tokens or 50,000 characters of text."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html
+  - id: multilingual
+    text: "Cohere Embed Multilingual on Amazon Bedrock is a text embedding model for more than 100 languages that supports search across languages."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-embed-multilingual.html
+  - id: kb-models
+    text: "The embedding models supported by Bedrock Knowledge Bases include Amazon Titan Text Embeddings V2, Cohere Embed English and Cohere Embed Multilingual."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-supported.html
+  - id: embedding-cost
+    text: "The on-demand cost of an Amazon Bedrock text embedding model depends on the number of input tokens. For the models that support it, batch inference costs 50% less than on-demand."
+    source: https://aws.amazon.com/bedrock/pricing/
 cards:
   - id: vector-search-001
     q: "An index on AWS holds 1,024-dimension vectors from one embedding model. A developer embeds queries with another model that also returns 1,024 dimensions. Will search work?"
@@ -90,6 +99,14 @@ cards:
     q: "Vectors from Amazon Titan Text Embeddings V2 take too much space in the vector store. Can the same model return smaller vectors?"
     a: "Yes. It returns 1,024 dimensions by default and can return **512 or 256**.\nThe index must use the same size, and the stored text must be embedded again."
     facts: [titan-size, same-model]
+  - id: vector-search-045
+    q: "An Amazon Bedrock knowledge base holds documents in several languages, and a question in one language must find passages in another. What should you choose?"
+    a: "A **multilingual embedding model**, such as Cohere Embed Multilingual.\n- It covers more than 100 languages."
+    facts: [multilingual, kb-models]
+  - id: vector-search-046
+    q: "The first embedding of a very large corpus with an Amazon Bedrock model is not urgent and must be cheap. What lowers its price?"
+    a: "**Batch inference**, at 50% less than on-demand for supported models.\n- You pay by input token, so later embed only what changed."
+    facts: [embedding-cost]
 ---
 An embedding model decides what "similar" means in your search. Picking it is a choice about language, content type, input size and cost, and it is expensive to undo.
 
@@ -102,6 +119,7 @@ An embedding model decides what "similar" means in your search. Picking it is a 
 | Need | Look for |
 |---|---|
 | Text passages for RAG | A text embedding model, such as Titan Text Embeddings or Cohere Embed |
+| Text in many languages | A multilingual text model, such as Cohere Embed Multilingual |
 | Text, images, video, audio together | A multimodal embedding model |
 | A model you host yourself | An embedding model from SageMaker JumpStart |
 | Word vectors from your own vocabulary | BlazingText Word2vec |
@@ -113,6 +131,8 @@ Also compare language coverage, performance on your domain words, maximum input 
 
 - If the question says queries and documents, think one model and one dimension, because vector spaces differ between models.
 - If the question says smaller or cheaper index, think fewer dimensions or binary vectors, because both cut storage.
+- If the question says documents or users in several languages, think a multilingual embedding model, because one vector space then covers them all.
+- If the question says embedding cost, think fewer tokens: embed only changed text, and use batch inference for a large corpus.
 - If the question says Cohere and poor relevance, think input type, because documents and queries are marked differently.
 - If the question says train vectors on our own words, think BlazingText, because it learns Word2vec from your text.
 
@@ -122,6 +142,7 @@ Also compare language coverage, performance on your domain words, maximum input 
 - Binary: 1 bit per dimension, against 32 for float32.
 - Cohere Embed v3: 512 tokens per text, end truncated by default.
 - Normalized vectors: cosine and inner product rank alike.
+- Embeddings are priced by input token; batch is 50% cheaper where supported.
 - Titan Text Embeddings V2: 1,024 dimensions by default, or 512 or 256.
 
 > **Trap:** Two models with the same dimension are still not compatible. Nothing fails, and the results are simply wrong.

@@ -51,6 +51,9 @@ facts:
   - id: output-files
     text: "When Spark writes a dataset, each partition can create a file in each table partition, so many Spark partitions can mean many small files; coalesce, or repartition on the table's partition columns, before the write reduces them."
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/tuning-aws-glue-for-apache-spark/parallelize-tasks.html
+  - id: mllib
+    text: "Spark MLlib is a library of algorithms for machine learning at scale, such as classification, regression and clustering; a trained model can be saved and used in another pipeline."
+    source: https://aws.amazon.com/what-is/apache-spark/
 diagrams:
   - id: spark-tasks
     title: The driver schedules partition work
@@ -122,6 +125,10 @@ cards:
     q: "One Amazon EMR application needs SQL queries, model training and graph analysis on the same data. Which engine has libraries for all three?"
     a: "Apache Spark: Spark SQL, MLlib and GraphX run on the same engine."
     facts: [libraries]
+  - id: data-engineering-108
+    q: "A clustering model must be trained on Amazon EMR with data far too large for one machine, and the team already uses Spark. Which library fits?"
+    a: "**Spark MLlib**. It includes clustering, classification and regression algorithms that run at scale.\nSpark SQL queries the data and GraphX is for graphs."
+    facts: [mllib, libraries]
 ---
 Spark divides datasets into partitions and runs their tasks across executors. The driver coordinates the work. A resilient distributed dataset, or RDD, is Spark's abstraction for a partitioned collection.
 

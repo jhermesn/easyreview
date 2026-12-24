@@ -39,6 +39,12 @@ facts:
   - id: workflow
     text: "AWS Step Functions runs workflows as state machines made of a series of event-driven steps."
     source: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  - id: state-ddb
+    text: "DynamoDB fits agent state that must survive failures: an agent can save a checkpoint after each step, resume from it, and let TTL clean up old checkpoints."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-langgraph-checkpoint.html
+  - id: state-cache
+    text: "ElastiCache fits session state that needs sub-millisecond reads and can be rebuilt if lost, with TTL to expire idle sessions."
+    source: https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/agent-memory-systems
 cards:
   - id: bedrock-agentcore-029
     q: "An agent sends an event to AgentCore Memory and searches long-term memory one moment later, but finds nothing new. Why?"
@@ -78,6 +84,14 @@ cards:
     q: "An agent's history is long, and only the facts related to the current question should reach the prompt. How does AgentCore Memory help?"
     a: "`RetrieveMemoryRecords` searches long-term records by meaning and returns the most relevant ones."
     facts: [retrieve]
+  - id: bedrock-agentcore-095
+    q: "A self-built agent runs a long multi-step task and must continue from the last completed step after a crash. Should its state live in Amazon ElastiCache or DynamoDB?"
+    a: "**DynamoDB**, with a checkpoint after each step.\nA cache fits state that can be rebuilt if it is lost."
+    facts: [state-ddb, state-cache]
+  - id: bedrock-agentcore-096
+    q: "A chat agent needs session state with sub-millisecond reads, and a lost session can simply be rebuilt. Which AWS store fits?"
+    a: "**Amazon ElastiCache**, with a TTL for idle sessions.\nDynamoDB is the choice when the state must survive failures."
+    facts: [state-cache, state-ddb]
 ---
 A model keeps nothing between calls, so an agent needs somewhere to store what was said and what it learned. AgentCore Memory keeps the raw conversation (short-term) and distills lasting knowledge from it (long-term).
 
@@ -99,8 +113,8 @@ Other stores are for other jobs.
 | Need | Use |
 |---|---|
 | Conversation and knowledge about a user | AgentCore Memory |
-| Exact session items with expiry that you manage | DynamoDB with TTL |
-| Very fast temporary data | ElastiCache |
+| Exact state that must survive a failure, such as checkpoints | DynamoDB with TTL |
+| Sub-millisecond session state that can be rebuilt | ElastiCache |
 | Steps and approvals of a process | Step Functions or a table |
 
 ### Exam cues
@@ -109,6 +123,7 @@ Other stores are for other jobs.
 - If the question says custom extraction logic on your own infrastructure, think self-managed, because you run your own pipeline.
 - If the question says isolate users or tenants, think namespaces plus IAM conditions, because condition keys can limit access to one namespace.
 - If the question says exact key and value state that expires, think DynamoDB, because you control what is written.
+- If the question says fastest reads and the state can be lost, think ElastiCache; if it says resume after a failure, think DynamoDB.
 
 ### Remember
 
