@@ -1,6 +1,9 @@
 name: CI
 
-# Every pull request: section lint, card ids kept, changed facts listed, unit tests, a full build and a browser smoke test.
+# Checks a pull request needs, by what it changes. The job always reports, because merging requires it.
+#   docs, Who passed entries, other workflows: none (Who passed entries have their own check)
+#   study content and exam data: section lint, types, card ids, changed facts, unit tests and a full build
+#   anything else: all of that plus the browser smoke test
 on:
   pull_request:
 
@@ -19,26 +22,46 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      - name: Pick the checks
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          light='docs/|[^/]+\.md$|src/content/passed/|\.github/(?!workflows/ci\.yml$)'
+          content='src/content/(sections|units|glossary)/|src/data/'
+          files=$(git diff --name-only --no-renames "$BASE_SHA"...HEAD)
+          build=false smoke=false
+          if grep -qvP "^($light)" <<< "$files"; then build=true; fi
+          if grep -qvP "^($light|$content)" <<< "$files"; then smoke=true; fi
+          { echo "build=$build"; echo "smoke=$smoke"; } | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.scope.outputs.build == 'true'
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - if: steps.scope.outputs.build == 'true'
+        run: npm ci
       - name: Section lint
+        if: steps.scope.outputs.build == 'true'
         run: npm run lint
       - name: Type check
+        if: steps.scope.outputs.build == 'true'
         run: npm run typecheck
       - name: Card ids kept
+        if: steps.scope.outputs.build == 'true'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node scripts/check-card-ids.mjs "$BASE_SHA"
       - name: Changed facts and cards
+        if: steps.scope.outputs.build == 'true'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node scripts/check-revisions.mjs "$BASE_SHA"
       - name: Unit tests
+        if: steps.scope.outputs.build == 'true'
         run: npm test
       - name: Build
+        if: steps.scope.outputs.build == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           # Draft certs are hidden from the deployed site but checked here like published ones.
@@ -46,6 +69,7 @@ jobs:
           STRICT_COVERAGE: '1'
         run: npm run build
       - name: Smoke test
+        if: steps.scope.outputs.smoke == 'true'
         run: |
           npx playwright install --with-deps chromium
           npm run test:e2e
