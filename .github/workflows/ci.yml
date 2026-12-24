@@ -2,7 +2,7 @@ name: CI
 
 # Checks a pull request needs, by what it changes. The job always reports, because merging requires it.
 #   docs, Who passed entries, other workflows: none (Who passed entries have their own check)
-#   study content and exam data: section lint, types, card ids, changed facts, unit tests and a full build
+#   study content, its translations and exam data: section lint, types, card ids, changed facts, unit tests and a full build
 #   anything else: all of that plus the browser smoke test
 on:
   pull_request:
@@ -28,7 +28,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           light='docs/|[^/]+\.md$|src/content/passed/|\.github/(?!workflows/ci\.yml$)'
-          content='src/content/(sections|units|glossary)/|src/data/'
+          content='src/content/(sections|units|glossary|i18n)/|src/data/'
           files=$(git diff --name-only --no-renames "$BASE_SHA"...HEAD)
           build=false smoke=false
           if grep -qvP "^($light)" <<< "$files"; then build=true; fi
