@@ -361,7 +361,7 @@
       "definition": "MD5 é um algoritmo de resumo criptográfico que produz um valor usado para comparar o conteúdo dos dados."
     },
     "Edge location": {
-      "term": "Local da borda",
+      "term": "Local de borda",
       "aliases": [
         "edge location"
       ],

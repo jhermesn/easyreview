@@ -54,7 +54,7 @@ cards:
     a: Não. As Regiões são isoladas e independentes, o que limita uma falha de serviço a uma Região.
   global-infrastructure-010:
     q: Zonas de Disponibilidade são a mesma coisa que locais de borda?
-    a: Não. AZs são data centers dentro de uma Região onde você executa recursos. Locais da borda são sites separados que armazenam em cache e entregam conteúdo, como conteúdo do CloudFront, perto dos usuários.
+    a: Não. AZs são data centers dentro de uma Região onde você executa recursos. Locais de borda são sites separados que armazenam em cache e entregam conteúdo, como conteúdo do CloudFront, perto dos usuários.
   global-infrastructure-016:
     q: "Quais destes serviços da AWS são globais em vez de Regionais: IAM, Amazon CloudFront, Amazon EC2, Amazon RDS, Amazon Route 53?"
     a: IAM, CloudFront e Route 53. EC2 e RDS são Regionais.
@@ -90,7 +90,7 @@ diagrams:
       az-c:
         label: Zona de Disponibilidade C
       edge:
-        label: Local da borda
+        label: Local de borda
         sub: cache do CloudFront
       users:
         label: Usuários
@@ -113,7 +113,7 @@ A infraestrutura global da AWS tem três blocos de construção. Uma Região é 
 |---|---|---|
 | Região | Área geográfica com pelo menos três AZs | Onde recursos e dados residem; latência, residência de dados |
 | Zona de Disponibilidade | Um ou mais data centers com energia e rede independentes | Alta disponibilidade dentro de uma Região |
-| Local da borda | Ponto de cache perto dos usuários | Entrega rápida de conteúdo com CloudFront |
+| Local de borda | Ponto de cache perto dos usuários | Entrega rápida de conteúdo com CloudFront |
 
 ### Dicas para a prova
 

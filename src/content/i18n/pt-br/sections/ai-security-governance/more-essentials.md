@@ -47,7 +47,7 @@ A matriz descreve cinco escopos:
 |---|---|
 | 1 | Aplicação pública para o consumidor |
 | 2 | Aplicação corporativa com IA generativa incorporada |
-| 3 | Seu app em modelo de terceiros pré-treinado |
+| 3 | Sua própria aplicação em um modelo de terceiros pré-treinado |
 | 4 | Modelo de terceiros com ajuste fino |
 | 5 | Modelo treinado do zero |
 
