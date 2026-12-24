@@ -3,6 +3,8 @@ import { withBase } from '../lib/format';
 
 export function GET() {
   const manifest = {
+    id: withBase('/'),
+    lang: 'en',
     name: 'Easy Review: AWS Certification study notes',
     short_name: 'Easy Review',
     description: 'Notes, diagrams and flashcards for AWS certification exams, from the AWS docs.',

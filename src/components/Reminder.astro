@@ -1,7 +1,7 @@
 ---
 // Daily study reminder. Two ways, because a static site has no push server:
 // 1. A notification through Periodic Background Sync (installed app on Chromium browsers; about once a day).
-// 2. A repeating calendar event (.ics), which works on every device.
+// 2. A repeating calendar event, prefilled in Google Calendar or as an .ics file for the other apps.
 import Icon from './Icon.astro';
 import { localeOf, useTranslations } from '../i18n';
 const t = useTranslations(localeOf(Astro.currentLocale));
@@ -11,9 +11,10 @@ const t = useTranslations(localeOf(Astro.currentLocale));
   <div class="panel">
     <p class="title">{t('remind.heading')}</p>
     <button type="button" data-remind-notify><Icon name="bell" size={15} /> <span data-remind-notify-label>{t('remind.turnOn')}</span></button>
-    <p class="note muted" data-remind-status>{t('remind.appNote')}</p>
+    <p class="note muted" role="status" data-remind-status>{t('remind.appNote')}</p>
     <div class="cal">
       <label>{t('remind.at')} <input type="time" name="reminder-time" value="19:00" data-remind-time /></label>
+      <button type="button" data-remind-google><Icon name="calendar" size={15} /> Google Calendar</button>
       <button type="button" data-remind-ics><Icon name="calendar" size={15} /> {t('remind.calendar')}</button>
     </div>
     <p class="note muted">{t('remind.calendarNote')}</p>

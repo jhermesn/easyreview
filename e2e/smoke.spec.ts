@@ -340,3 +340,43 @@ test('transfer panel shows a scannable QR code and imports progress from a #impo
   expect(known['ai-ml-fundamentals/ai-ml-and-deep-learning']).toBe(1000);
   expect(known['bedrock/guardrails']).toBe(500);
 });
+
+test('pages already opened work offline and the others say so in the reader language', async ({ page, context }) => {
+  const saved = (path: string) =>
+    expect.poll(() => page.evaluate(async (p) => !!(await caches.match(new URL(p, location.origin).href)), `/easyreview/${path}`)).toBe(true);
+
+  await page.goto('pt-br/clf-c02/');
+  await saved('pt-br/clf-c02/'); // the first visit, before the worker controlled the page
+  await saved('pt-br/offline/');
+  await page.locator('main a[href$="/pt-br/clf-c02/s3"]').first().dispatchEvent('click');
+  await expect(page.locator('h1')).toContainText('S3');
+  await saved('pt-br/clf-c02/s3/');
+
+  await context.setOffline(true);
+  await page.goto('pt-br/clf-c02/s3/');
+  await expect(page.locator('h1')).toContainText('S3');
+  await page.goto('pt-br/saa-c03/kms/');
+  await expect(page.getByRole('heading', { name: 'Você está sem conexão' })).toBeVisible();
+});
+
+test('turning the reminder on saves the notification text where the worker reads it, in the reader language', async ({ page, isMobile }) => {
+  // Browsers only allow this for an installed app, so the permission and the schedule are simulated.
+  await page.addInitScript(() => {
+    navigator.permissions.query = async () => ({ state: 'granted' }) as PermissionStatus;
+    Object.defineProperty(Notification, 'permission', { get: () => 'granted' });
+    Notification.requestPermission = async () => 'granted';
+    const tags = new Set<string>();
+    Object.defineProperty(ServiceWorkerRegistration.prototype, 'periodicSync', {
+      value: { register: async (t: string) => void tags.add(t), unregister: async (t: string) => void tags.delete(t), getTags: async () => [...tags] },
+    });
+  });
+  await page.goto('pt-br/clf-c02/');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  await page.locator('[data-remind] summary').click();
+  await page.locator('[data-remind-notify]').click();
+  await expect(page.locator('[data-remind-notify-label]')).toHaveText('Notificações ativas (desativar)');
+
+  const text = await page.evaluate(async () => (await caches.match(new URL('/easyreview/reminder-text', location.origin).href))?.json());
+  expect(text).toMatchObject({ title: 'Hora de uma revisão rápida', url: expect.stringMatching(/\/easyreview\/pt-br\/?$/) });
+});
