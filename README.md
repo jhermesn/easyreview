@@ -19,7 +19,7 @@ Free study notes for AWS Certification exams: short sections, step-by-step diagr
 
 Easy Review is for reviewing, not a course. To learn a service from scratch, use the official training on [AWS Skill Builder](https://skillbuilder.aws/), which has free exam prep courses and practice question sets. Verified higher education students can also join [AWS Student Rewards](https://builder.aws.com/student-rewards) for a year of Skill Builder, AWS credits and a certification exam voucher.
 
-Four exams are covered in full: **AWS Certified Cloud Practitioner (CLF-C02)**, **AWS Certified AI Practitioner (AIF-C01)**, **AWS Certified Solutions Architect - Associate (SAA-C03)** and **AWS Certified DevOps Engineer - Professional (DOP-C02)**. Every item of their exam guides and every in-scope service is mapped to a unit. Units are shared, so a topic marked as known counts in every exam that uses it. The other AWS Certifications show as coming soon and reuse the same units as they are added.
+All 12 current AWS Certification exams are covered: **CLF-C02**, **AIF-C01**, **SAA-C03**, **DVA-C03**, **SOA-C03**, **DEA-C01**, **MLA-C02**, **DOP-C02**, **SAP-C03**, **AIP-C01**, **SCS-C03** and **AIB-C01** (beta). Every item of their exam guides and every in-scope service is mapped to a unit. Units are shared, so a topic marked as known counts in every exam that uses it. Advanced Networking - Specialty (ANS-C01) is left out because AWS retires it after December 31, 2026.
 
 ## What's in it
 
@@ -73,7 +73,7 @@ Node 24 or later.
 
 ## Contributing
 
-Fixes to facts, new sections for exams that are coming soon, and site improvements are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). The rules, content model and formats are in [docs/](docs/), indexed by [AGENTS.md](AGENTS.md) for people and AI agents alike.
+Fixes to facts, new sections, and site improvements are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). The rules, content model and formats are in [docs/](docs/), indexed by [AGENTS.md](AGENTS.md) for people and AI agents alike.
 
 Found a wrong fact? [Open a content error issue](https://github.com/jhermesn/easyreview/issues/new?template=content-error.yml) with the AWS documentation link that shows the right answer.
 

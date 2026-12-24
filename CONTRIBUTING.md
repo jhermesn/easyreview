@@ -27,14 +27,14 @@ Passed an AWS Certification exam? Add yourself to the [Who passed](https://jherm
 
 You don't list your exams. Each build reads them from your public Credly badges, and your name, description and photo from your GitHub profile, so the page stays current when you pass another exam or update your profile. The site rebuilds every week.
 
-**Tiers** follow the Golden Jackets Brazil community, counted over the current non-beta AWS Certifications (12 today):
+**Tiers** follow the Golden Jackets Brazil community, counted over the current non-beta AWS Certifications (11 today):
 
 | Tier | Active certifications |
 |---|---|
 | Golden Jacket | All of them at once |
 | Alumni | All of them once, some expired since |
-| Challenger | 10 or 11 |
-| Rising | 7 to 9 |
+| Challenger | 9 or 10 |
+| Rising | 6 to 8 |
 | Certified | Any other number |
 
 "Most certified" groups people by tier. "Recently updated" lists everyone by their latest certification, with the tier shown as the frame around their card.

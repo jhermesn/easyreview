@@ -139,15 +139,6 @@
       "scoredQuestions": "50",
       "unscoredQuestions": "15"
     },
-    "ans-c01": {
-      "source": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/",
-      "category": "Specialty",
-      "duration": "170 minutes",
-      "format": "65 questions, either multiple choice or multiple response",
-      "cost": "300 USD. Visit Exam pricing for additional cost information, including foreign exchange rates",
-      "testing": "Pearson VUE testing center or online proctored exam",
-      "languages": "English, Japanese, Korean, and Simplified Chinese"
-    },
     "aib-c01": {
       "source": "https://aws.amazon.com/certification/certified-ai-business-strategist/",
       "category": "Business",

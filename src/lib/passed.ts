@@ -61,8 +61,8 @@ export async function credlyAwsCerts(credly: string): Promise<Earned[]> {
   return certs.flatMap((c) => (latest.has(c.id) ? [latest.get(c.id)!] : []));
 }
 
-// Tiers follow the Golden Jackets Brazil community, scaled to the current number of non-beta certs (12 today):
-// all of them active, all of them once (some expired), 10-11, 7-9, then everyone else.
+// Tiers follow the Golden Jackets Brazil community, scaled to the current number of non-beta certs (11 today):
+// all of them active, all of them once (some expired), 9-10, 6-8, then everyone else.
 // Names and notes are interface strings: tier.<id> and tier.<id>.note in src/i18n.
 export const TIERS = [{ id: 'golden' }, { id: 'alumni' }, { id: 'challenger' }, { id: 'rising' }, { id: 'certified' }] as const;
 export type TierId = (typeof TIERS)[number]['id'];

@@ -1,4 +1,4 @@
-// Every current AWS certification. Codes and names come from
+// Every current AWS certification, except ANS-C01, whose last exam day is December 31, 2026. Codes and names come from
 // https://aws.amazon.com/certification/exams/ (checked 2026-11-09).
 // A cert is "available" once it has domains and is not a draft; the rest show as Coming soon.
 export type Level = 'foundational' | 'associate' | 'professional' | 'specialty' | 'business';
@@ -198,7 +198,6 @@ export const certs: Cert[] = [
       { id: 'd6', name: 'Security Foundations and Governance', weight: 14 },
     ],
   },
-  { id: 'ans-c01', code: 'ANS-C01', name: 'Advanced Networking - Specialty', level: 'specialty', page: awsCert('certified-advanced-networking-specialty'), domains: [], note: 'Retires December 31, 2026' },
   {
     id: 'aib-c01',
     code: 'AIB-C01',
