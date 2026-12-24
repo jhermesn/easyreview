@@ -132,7 +132,6 @@ export const certs: Cert[] = [
     level: 'professional',
     page: awsCert('certified-solutions-architect-professional'),
     guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html',
-    draft: true,
     domains: [
       { id: 'd1', name: 'Architecture Design and Implementation Built for the Cloud', weight: 25 },
       { id: 'd2', name: 'Security, Compliance, and Governance', weight: 25 },

@@ -21,9 +21,6 @@ facts:
   - id: kendra-search
     text: "Amazon Lex V2 can use AMAZON.KendraSearchIntent to search documents indexed by Amazon Kendra."
     source: https://docs.aws.amazon.com/lexv2/latest/dg/built-in-intent-kendra-search.html
-  - id: context
-    text: In an English (US) bot, an intent can activate a context when it is fulfilled, and a later intent can require that context, so a follow-up question builds on the earlier request in the same session.
-    source: https://docs.aws.amazon.com/lexv2/latest/dg/context-mgmt-active-context.html
   - id: languages
     text: An Amazon Lex V2 bot can have one or more languages, and each language is configured separately.
     source: https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html
@@ -55,10 +52,6 @@ cards:
     q: "Where can a team deploy a chatbot built with Amazon Lex?"
     a: "To mobile devices, web applications and chat platforms."
     facts: [channels]
-  - id: lex-006
-    q: After an Amazon Lex bot books something for a user, the user asks "and what does it cost?". How does the bot know what "it" refers to?
-    a: Contexts. Fulfilling the first intent activates a context, and the follow-up intent is recognized only while that context is active.
-    facts: [context]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -72,15 +65,13 @@ Amazon Lex builds chatbots and voice bots. It understands what a user means, man
 2. Lex recognizes speech (ASR) and understands the request (NLU).
 3. Lex collects the required slot values, then invokes a Lambda function for fulfillment or returns the information to the client application to fulfill the intent.
 4. Publish the bot to web, mobile or chat platforms.
-5. Contexts link intents, so a later question can build on an intent that was already fulfilled in the session.
-6. In a contact center, call the bot from an Amazon Connect flow. Lex scales on its own with the number of conversations.
+5. In a contact center, call the bot from an Amazon Connect flow. Lex scales on its own with the number of conversations.
 
 ### Exam cues
 
 - If the question says a Lex bot must search indexed documents, think Amazon Kendra search intent, because it searches an Amazon Kendra index.
 - If the question says chatbot or conversational interface, think Amazon Lex.
 - If the question says self service by voice in a contact center, think Amazon Connect with Amazon Lex, because the flow uses the bot to understand callers.
-- If the question says follow-up questions, think Lex contexts, because they carry the earlier intent forward.
 - If the question says the bot must collect details before acting, think slots of an intent fulfilled by Lambda.
 
 ### Remember

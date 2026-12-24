@@ -58,6 +58,9 @@ facts:
   - id: service-cpu-metric
     text: "The service-level CPUUtilization metric of ECS is the CPU units in use divided by the CPU units reserved for the tasks of that service."
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/available-metrics.html
+  - id: alb-zonal-shift
+    text: "For ECS services behind an ALB, a zonal shift on the load balancer stops traffic to tasks in that zone while they keep running; changing the service subnets stops new tasks there."
+    source: https://aws.amazon.com/blogs/architecture/running-multi-day-az-evacuation-drills-with-arc-zonal-shift/
 cards:
   - id: ecs-015
     q: How does ECS managed scaling decide to add EC2 instances?
@@ -107,6 +110,11 @@ cards:
     a: "No. CPUUtilization compares used CPU with the CPU reserved for that service, and says nothing about the account quota.\nUse an alarm on the Fargate usage metric in `AWS/Usage`, which corresponds to the quota."
     trap: true
     facts: [service-cpu-metric, fargate-usage-metric, fargate-quota-alarm]
+  - id: ecs-148
+    q: "A zonal shift on the Application Load Balancer of an Amazon ECS service stopped traffic to one Availability Zone, but tasks still run there. Is the shift failing?"
+    a: "No. A load balancer shift moves traffic only.\nChange the service subnets to stop new tasks in that zone."
+    trap: true
+    facts: [alb-zonal-shift]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -120,6 +128,7 @@ Amazon ECS operations depend on capacity provider settings, external instance cr
 2. A capacity provider strategy distributes tasks by relative weight after meeting the base. At least one weight must be positive. An omitted weight defaults to 1 in the console but 0 in the API or CLI. Strategy item, Auto Scaling group capacity providers
 3. On an ECS Anywhere external instance, the Systems Manager Agent holds IAM credentials. They rotate every 30 minutes and refresh after a lost connection is restored.
 4. During an ECS deployment, service scale-in pauses while scale-out continues unless suspended. This behavior does not apply to `EXTERNAL` controllers. `RegisterScalableTarget` can suspend dynamic scale-in or scale-out using `DynamicScalingInSuspended` and `DynamicScalingOutSuspended`.
+5. To take a zone out of use, start a zonal shift on the load balancer. Traffic to its tasks stops, but the tasks keep running until you also change the service subnets.
 
 ### Exam cues
 
@@ -135,5 +144,6 @@ Amazon ECS operations depend on capacity provider settings, external instance cr
 - Managed termination protection requires instance scale-in protection and protects instances with non-daemon tasks from scale-in.
 - ECS Anywhere credentials rotate every 30 minutes.
 - Fargate usage metric: `ResourceCount` in `AWS/Usage`, with separate values for On-Demand and Spot vCPUs.
+- A zonal shift on the load balancer moves traffic, not tasks.
 
 > **Trap:** An omitted capacity provider weight does not have the same default everywhere: it is 1 in the console and 0 in the API or CLI. A strategy needs at least one positive weight. Auto Scaling group capacity providers, Strategy item

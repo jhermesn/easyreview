@@ -320,6 +320,7 @@
                 "bedrock/model-customization",
                 "connect/contact-center",
                 "lex/conversational-interfaces",
+                "lex/linking-intents-with-contexts",
                 "connect/flows-and-integrations"
               ]
             },
@@ -362,6 +363,7 @@
                 "reference-architectures/real-time-inference-with-safe-rollout",
                 "textract/document-text-extraction",
                 "lex/conversational-interfaces",
+                "lex/linking-intents-with-contexts",
                 "transcribe/speech-to-text",
                 "polly/text-to-speech",
                 "rekognition/image-and-video-analysis",
