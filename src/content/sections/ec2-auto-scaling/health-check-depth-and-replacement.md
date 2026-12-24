@@ -19,8 +19,8 @@ facts:
     text: EC2 status checks do not see application failures inside the instance, so a group that uses only them keeps an instance whose application has stopped.
     source: https://aws.amazon.com/blogs/networking-and-content-delivery/choosing-the-right-health-check-with-elastic-load-balancing-and-ec2-auto-scaling/
   - id: external-monitor
-    text: Dependency checks can run in a separate monitoring system that raises an alarm or calls an operator, with limits on how much it may terminate.
-    source: https://aws.amazon.com/builders-library/implementing-health-checks/
+    text: "Synthetic canaries follow real customer paths from outside the workload and find failures that internal telemetry misses; alarms belong on the signals that need action."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp01.html
   - id: heartbeat
     text: With deep checks on the load balancer only, instances can report local health to a table, and a watcher function marks a broken one with SetInstanceHealth.
     source: https://aws.amazon.com/blogs/networking-and-content-delivery/choosing-the-right-health-check-with-elastic-load-balancing-and-ec2-auto-scaling/

@@ -37,8 +37,8 @@ facts:
     text: "A health check that also tests a shared dependency, such as a database, can make many servers fail together when that dependency has a short fault, although the servers are fine."
     source: https://aws.amazon.com/blogs/networking-and-content-delivery/choosing-the-right-health-check-with-elastic-load-balancing-and-ec2-auto-scaling/
   - id: local-checks
-    text: "Amazon teams tend to limit fast load balancer health checks to local checks of the server, and leave dependency checks to central systems that react with thresholds and rate limits."
-    source: https://aws.amazon.com/builders-library/implementing-health-checks/
+    text: "Shallow load balancer health checks that test only the instance itself, not its dependencies, avoid replacing instances during a transient dependency error."
+    source: https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/reducing-mttr.html
 cards:
   - id: elastic-load-balancing-111
     q: Which metrics should a team use to check an ALB target group's health instead of the status of an individual EC2 instance?

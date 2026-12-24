@@ -34,8 +34,8 @@ facts:
     text: AWS guidance gates every release to production with an approval step before deployment.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-git-branch-approach/production-environment.html
   - id: regional-waves
-    text: Amazon pipelines deploy production in waves of Regions and keep a bake time, watching alarms, before promoting a change to the next stage.
-    source: https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/
+    text: "The Route 53 team deploys to production in waves that each cover part of the fleet, with a single location in the first wave at the edge, and lets a change bake while it verifies service metrics before the next wave."
+    source: https://aws.amazon.com/blogs/architecture/organizing-software-deployments-to-match-failure-conditions/
   - id: expiry
     text: ECR lifecycle policy rules can expire or archive images in a repository.
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html
@@ -95,7 +95,7 @@ cards:
     facts: [replicate-after-setup]
   - id: codepipeline-075
     q: A CodePipeline release must reach several Regions while keeping a faulty change from hitting them all. What rollout fits?
-    a: "Deploy in waves, starting small, with a bake time and alarms between waves.\nA slow problem can surface before the change is promoted further."
+    a: "Deploy in waves, starting small, with a bake time and a check of service metrics between waves.\nA slow problem can surface before the change is promoted further."
     facts: [regional-waves]
   - id: codepipeline-076
     q: A release can no longer be rolled back because the previous ECR image is gone or archived. What should have been designed differently?

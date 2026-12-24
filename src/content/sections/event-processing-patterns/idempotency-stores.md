@@ -4,8 +4,8 @@ level: professional
 order: 50
 facts:
   - id: idem-client-token
-    text: "Amazon prefers a unique identifier supplied by the caller, so requests from the same caller with the same identifier are treated as duplicates, rather than inferring duplicates from the parameters."
-    source: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+    text: "The client creates an idempotency token and sends it with the request; the service checks whether it already processed that token and, if so, returns the stored response."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html
   - id: idem-mismatch
     text: "When a client token is reused with different parameters, the Amazon EC2 API returns an IdempotentParameterMismatch error instead of repeating the request."
     source: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html

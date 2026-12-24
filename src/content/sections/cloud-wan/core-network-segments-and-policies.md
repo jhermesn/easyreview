@@ -39,6 +39,9 @@ facts:
   - id: dx-hairpin
     text: A Direct Connect gateway routes independently of segments, so a broad on-premises supernet can let VPCs in isolated segments reach each other through it.
     source: https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-dxattach-about.html
+  - id: multipath
+    text: "Multipath resilience in the core network policy copies packets over several AWS global network paths between edges in different supported Regions; no second party has to accept it, and edge sets can limit it to chosen Region pairs."
+    source: https://docs.aws.amazon.com/network-manager/latest/cloudwan/enable-multipath-resilience-cloudwan.html
 cards:
   - id: cloud-wan-001
     q: "In AWS Cloud WAN, what is created in each Region that the core network policy lists, and how are those objects connected?"
@@ -79,6 +82,10 @@ cards:
     q: "A new AWS Cloud WAN policy version was created and passed generation. Has the network changed?"
     a: "No. A version takes effect only when you apply its change set and it becomes LIVE."
     facts: [versions]
+  - id: cloud-wan-021
+    q: "A Cloud WAN core network needs packet replication over several paths, but only between two of its Regions to limit cost. Where is this set?"
+    a: "In the **core network policy**, as multipath resilience with an edge set for that Region pair.\nWithout edge sets it covers every eligible pair."
+    facts: [multipath]
 diagrams:
   - id: core-network-segments
     title: One policy, edges in two Regions

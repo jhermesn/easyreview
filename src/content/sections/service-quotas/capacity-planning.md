@@ -7,8 +7,8 @@ facts:
     text: AWS guidance recommends automated load testing in the deployment pipeline and comparing results with historical benchmarks to catch regressions.
     source: https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/qa.nt.2-validate-system-reliability-with-performance-testing.html
   - id: az-headroom
-    text: A statically stable service provisions enough in advance to lose an Availability Zone without launching instances; across three zones that means 50% extra, with each zone at about 66% of its load-tested level.
-    source: https://aws.amazon.com/builders-library/static-stability-using-availability-zones/
+    text: "To lose one Availability Zone without a scaling action, multiply the base capacity by zones / (zones - 1); across three zones that is 50% extra, so each zone normally runs at about two thirds of what it can carry."
+    source: https://aws.amazon.com/blogs/containers/best-practices-for-resilience-and-availability-on-amazon-ecs/
   - id: db-conn
     text: The maximum number of RDS database connections depends on the engine and on the memory of the DB instance class.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html

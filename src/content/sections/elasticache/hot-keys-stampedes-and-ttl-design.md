@@ -10,20 +10,26 @@ facts:
     text: "The same TTL on many keys can make them expire in the same window; adding randomness to the TTL spreads the expiry."
     source: https://aws.amazon.com/caching/best-practices/
   - id: coalescing
-    text: "Request coalescing lets only one pending request go downstream for a resource that is not cached, instead of one from every caller."
-    source: https://aws.amazon.com/builders-library/caching-challenges-and-strategies/
+    text: "With single-flight loading, one thread fetches an expired cache entry while the other threads that want it wait for that result, so the source gets one call."
+    source: https://aws.amazon.com/blogs/security/caching-kms-data-keys-in-multi-thread-environments-per-tenant-encryption-for-event-driven-systems-at-scale/
   - id: soft-ttl
-    text: "With a soft and a hard TTL, the client tries to refresh at the soft TTL and keeps serving the old value until the hard TTL if the source does not respond."
-    source: https://aws.amazon.com/builders-library/caching-challenges-and-strategies/
+    text: "A cache can have a second, longer limit for old data: with stale-if-error, CloudFront refreshes after max-age but may return the expired object for a further set time if the origin is down."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html
+  - id: stale-on-error
+    text: "An application cache can also serve old data on failure: the Secrets Manager Java cache refreshes a secret after its TTL and returns the stale copy if that refresh fails."
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_cache-java-ref_SecretCacheConfiguration.html
   - id: negative-cache
-    text: "A negative cache stores error responses with their own TTL, so callers do not keep asking the source for something it cannot return."
-    source: https://aws.amazon.com/builders-library/caching-challenges-and-strategies/
+    text: "A negative cache entry records that a request returned no items, and it can have a TTL of its own, different from the one for normal entries."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-elasticache-integration/design.html
   - id: cache-outage
-    text: "If a cache is unavailable and every request falls back to the source, the traffic spike can overload it; load shedding, a request rate cap or an in-memory fallback cache protects it."
-    source: https://aws.amazon.com/builders-library/caching-challenges-and-strategies/
+    text: "When the cache is unavailable, the application should carry on as if every read were a cache miss, so all of those reads go to the database."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-elasticache-integration/design.html
+  - id: throttle-source
+    text: "Throttling accepts requests up to a defined rate and rejects the excess, so a workload keeps processing the volume it supports during a spike."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp02.html
   - id: local-cache
-    text: "In-memory caches inside each application server can hold different values from one server to another."
-    source: https://aws.amazon.com/builders-library/caching-challenges-and-strategies/
+    text: "Client-side caches held separately by many clients drift out of sync, so one can return a value that another has already updated; a shared remote cache avoids this."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/perf03-bp05.html
   - id: hot-slot
     text: "Uneven requests per slot create a hot slot; ElastiCache Serverless supports up to 30,000 ECPUs per second on one slot, or 90,000 with read from replica, for simple GET and SET."
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/wwe-troubleshooting.html
@@ -42,7 +48,7 @@ facts:
 cards:
   - id: elasticache-051
     q: "A very popular ElastiCache entry expires and hundreds of requests run the same expensive database query at once. What change in the application stops this?"
-    a: "**Request coalescing**: one request rebuilds the entry.\nThe others wait for it instead of all querying the database."
+    a: "**Request coalescing**, or single-flight loading: one request rebuilds the entry.\nThe others wait for it instead of all querying the database."
     facts: [stampede, coalescing]
   - id: elasticache-052
     q: "Keys loaded into ElastiCache by one batch job all have a one-hour TTL, and the database spikes every hour. What is the smallest fix?"
@@ -50,11 +56,11 @@ cards:
     facts: [ttl-jitter, stampede]
   - id: elasticache-053
     q: "An application reads through ElastiCache from a database that sometimes stops responding. It can tolerate slightly old data. How should expiry work?"
-    a: "With a **soft and a hard TTL**.\nRefresh at the soft one, and keep the old value until the hard one if the database fails."
-    facts: [soft-ttl]
+    a: "With **two limits**: refresh after the first, and serve the old value until the second if the database fails.\nThese are often called a soft and a hard TTL."
+    facts: [soft-ttl, stale-on-error]
   - id: elasticache-054
     q: "Many requests ask for IDs that do not exist, and each one misses ElastiCache and reaches the database. What should the application do?"
-    a: "Cache the empty or error result for a short TTL of its own.\nThis is a negative cache."
+    a: "Cache the empty result, with a TTL of its own.\nThis is a negative cache."
     facts: [negative-cache]
   - id: elasticache-055
     q: "One key receives most of the reads of an ElastiCache cluster mode enabled cache. Will adding shards alone solve it?"
@@ -76,8 +82,8 @@ cards:
     facts: [evictions-size]
   - id: elasticache-059
     q: "If an ElastiCache cache fails, an application sends every read to its database, which cannot take that load. What should the design add?"
-    a: "A limit on what reaches the database: **load shedding** or a rate cap.\nA local fallback cache also helps."
-    facts: [cache-outage]
+    a: "A limit on what reaches the database: **throttling** at a rate the database can take.\nExcess requests are rejected, so the database keeps serving the rest."
+    facts: [cache-outage, throttle-source]
   - id: elasticache-060
     q: "A sale will multiply traffic to ElastiCache Serverless within a minute. Is automatic scaling enough on its own?"
     a: "Maybe not. It can take 10 to 12 minutes to double the request rate.\nExpect latency or throttling if the jump is faster."
@@ -97,7 +103,7 @@ A cache protects a database only while it answers. The hard cases are many misse
 |---|---|
 | Many keys expire together | TTL jitter |
 | One popular key expires | Request coalescing |
-| Source slow or down | Soft and hard TTL |
+| Source slow or down | Serve the old copy up to a second, longer limit |
 | Missing items asked again and again | Negative cache |
 | One key too hot | Replica reads, copies of the key, a local cache |
 | Cache lost | Warm it before use, cap database traffic |

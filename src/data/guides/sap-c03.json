@@ -134,7 +134,8 @@
                 "health/eventbridge-routing-and-region-coverage",
                 "reference-architectures/event-driven-operations",
                 "eventbridge/global-endpoints",
-                "eventbridge/bus-topologies-and-cross-region-forwarding"
+                "eventbridge/bus-topologies-and-cross-region-forwarding",
+                "eventbridge/custom-event-bus-subscribers"
               ]
             },
             {

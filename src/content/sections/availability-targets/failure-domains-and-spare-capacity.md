@@ -53,8 +53,8 @@ facts:
     text: "To keep N instances running after the loss of one zone without launching new ones, the remaining zones must already hold N. With z zones, each needs N / (z - 1) instances, rounded up."
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html
   - id: spare-three
-    text: "With three Availability Zones, AWS services overprovision by 50 percent, so each zone runs at about 66 percent of its tested load."
-    source: https://aws.amazon.com/builders-library/static-stability-using-availability-zones/
+    text: "To survive the loss of one of three Availability Zones, provision 3/2 of the base capacity: 15 tasks per zone where 10 would carry the normal load."
+    source: https://aws.amazon.com/blogs/containers/best-practices-for-resilience-and-availability-on-amazon-ecs/
   - id: spare-more-zones
     text: "Adding more zones reduces the extra compute that static stability needs."
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html

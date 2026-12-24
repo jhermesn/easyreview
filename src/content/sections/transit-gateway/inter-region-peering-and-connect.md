@@ -39,6 +39,12 @@ facts:
   - id: ecmp-flow
     text: Transit Gateway ECMP picks a path with a 5-tuple hash, so a single TCP or UDP flow stays on one VPN tunnel and cannot exceed that tunnel's bandwidth.
     source: https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-site-to-site-vpn-5-gbps-tunnels-to-support-high-throughput-workloads/
+  - id: multipath
+    text: "Multipath resilience copies each packet of a cross-Region peering attachment over several paths of the AWS global network and removes the duplicates in the destination Region."
+    source: https://docs.aws.amazon.com/vpc/latest/tgw/enable-multipath-resilience-tgw.html
+  - id: multipath-both
+    text: "Packet replication starts only when both the requester and the accepter have enabled multipath resilience; it applies to peering attachments between supported Regions, not to VPC or other attachments."
+    source: https://docs.aws.amazon.com/vpc/latest/tgw/enable-multipath-resilience-tgw.html
 cards:
   - id: transit-gateway-012
     q: "You create a transit gateway peering attachment between two Regions and the peer accepts it, but no traffic crosses. What is missing?"
@@ -81,6 +87,15 @@ cards:
     q: "Two transit gateways in one account are peered. A design asks to load balance across them with two static routes to the same CIDR, or with ECMP over peering. Is that possible?"
     a: "No. Peering attachments support neither ECMP nor dynamic routing, and the same static route cannot target two attachments."
     facts: [peer-static]
+  - id: transit-gateway-038
+    q: "Traffic between two peered transit gateways in different Regions must survive the loss of a network path without waiting for a failover. Which peering option helps?"
+    a: "**Multipath resilience**.\nEach packet travels over several paths, and the destination Region drops the extra copies."
+    facts: [multipath]
+  - id: transit-gateway-039
+    q: "You enable multipath resilience on your side of a cross-Region transit gateway peering attachment, but it stays in pending enablement. Why?"
+    a: "The **other side** has not enabled it.\nReplication starts only when requester and accepter both do."
+    trap: true
+    facts: [multipath-both]
 ---
 Transit Gateway reaches beyond one Regional hub in three ways: peering to another transit gateway, Connect attachments for SD-WAN appliances, and multicast domains. Each has its own routing and packet size rules.
 
@@ -104,6 +119,7 @@ Transit Gateway reaches beyond one Regional hub in three ways: peering to anothe
 - If the question says connect Regional hubs, think peering plus static routes, because no routes are learned across it.
 - If the question says integrate SD-WAN appliances with BGP and more bandwidth than IPsec tunnels give, think Connect, because each GRE peer carries up to 5 Gbps.
 - If the question says one flow is limited, think single-path hashing, because ECMP does not split a flow.
+- If the question says cross-Region peering must tolerate a path failure, think multipath resilience, because packets already travel over several paths.
 - If the question says multicast, think multicast domains inside attached VPCs, because other attachment types do not carry it.
 
 ### Remember
