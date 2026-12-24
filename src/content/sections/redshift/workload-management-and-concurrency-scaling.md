@@ -13,7 +13,7 @@ facts:
     text: "Manual WLM lets administrators specify queue memory and concurrent query counts."
     source: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-implementing-workload-management.html
   - id: sqa
-    text: "Short query acceleration runs selected short queries in dedicated space ahead of long queries; it is enabled in the default and new parameter groups."
+    text: "Short query acceleration predicts the run time of SELECT and CREATE TABLE AS queries with machine learning and runs the short ones in dedicated space ahead of long queries; it is enabled in the default and new parameter groups."
     source: https://docs.aws.amazon.com/redshift/latest/dg/wlm-short-query-acceleration.html
   - id: scaling
     text: "Concurrency scaling routes eligible queries from enabled WLM queues to additional clusters when capacity is needed, using current data."
@@ -39,6 +39,21 @@ facts:
   - id: usage-limit
     text: "A usage limit can cap concurrency scaling time on a cluster per day, week or month, and on breach can log, emit a metric or disable the feature."
     source: https://docs.aws.amazon.com/redshift/latest/APIReference/API_CreateUsageLimit.html
+  - id: scaling-mode
+    text: "Concurrency scaling is turned on per WLM queue by setting its Concurrency Scaling mode to auto; the default is off."
+    source: https://docs.aws.amazon.com/redshift/latest/mgmt/workload-mgmt-config.html
+  - id: scaling-max
+    text: "max_concurrency_scaling_clusters caps the number of concurrency scaling clusters, from 0 to 10 with a default of 1, once a queue has the feature on."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/r_max_concurrency_scaling_clusters.html
+  - id: auto-direction
+    text: "Automatic WLM runs fewer queries at once when heavy ones are present, such as hash joins of large tables, and more when queries are light, such as inserts, scans or simple aggregations."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/automatic-wlm.html
+  - id: manual-defaults
+    text: "Redshift starts with a superuser queue and one default queue that runs five queries at once; manual WLM can add queues up to eight user queues."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-defining-query-queues.html
+  - id: timeout-hop
+    text: "In manual WLM, a running SELECT or a CREATE TABLE AS that reaches the queue timeout can hop to the next matching queue and is canceled if none matches; INSERT, UPDATE, DELETE and UNLOAD are canceled at once."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/wlm-queue-hopping.html
 cards:
   - id: redshift-044
     q: "Amazon Redshift dashboard queries compete with ETL. How can WLM express their relative importance?"
@@ -84,6 +99,25 @@ cards:
     a: "No. Only static properties do. Dynamic ones apply without a reboot.\nSwitching between automatic and manual WLM is static."
     facts: [reboot]
     trap: true
+  - id: redshift-181
+    q: "Amazon Redshift queries wait in a WLM queue although `max_concurrency_scaling_clusters` is 3. No scaling cluster ever starts. What is likely missing?"
+    a: "The **Concurrency Scaling mode** of that queue is off, which is the default. Set it to auto.\nThe parameter only caps how many clusters may start."
+    trap: true
+    facts: [scaling-mode, scaling-max]
+  - id: redshift-182
+    q: "Amazon Redshift automatic WLM suddenly runs fewer queries at once. Is something broken?"
+    a: "Not necessarily. It lowers concurrency when heavy queries, such as hash joins of large tables, need more resources."
+    trap: true
+    facts: [auto-direction]
+  - id: redshift-183
+    q: "How many queries at once does the default queue of Amazon Redshift manual WLM run before anyone changes it?"
+    a: "**Five**. You can change its concurrency and add queues, up to eight user queues."
+    facts: [manual-defaults]
+  - id: redshift-184
+    q: "In Amazon Redshift manual WLM, a SELECT reaches the queue timeout. Is it always canceled?"
+    a: "No. It can hop to the next matching queue, and it is canceled only if no queue matches.\nAn INSERT, UPDATE or DELETE is canceled."
+    trap: true
+    facts: [timeout-hop]
 ---
 Amazon Redshift workload management (WLM) controls which queries receive resources. Separate queue waiting from query execution before choosing a remedy.
 
@@ -106,6 +140,7 @@ Amazon Redshift workload management (WLM) controls which queries receive resourc
 
 - If the question says many eligible queries are waiting, think concurrency scaling, because it adds capacity for concurrent work.
 - If the question says tiny queries wait behind large ones, think short query acceleration, because it gives selected short queries dedicated execution space.
+- If the question says concurrency scaling must be on for one group of users only, think the Concurrency Scaling mode of their queue, because it is set per queue.
 
 ### Remember
 
@@ -113,5 +148,8 @@ Amazon Redshift workload management (WLM) controls which queries receive resourc
 - Changing between automatic and manual WLM requires reboot; dynamic properties do not.
 - Concurrency scaling: one hour of free credit accumulates per 24 hours of a running cluster.
 - Queue time and execution time measure different parts of elapsed time.
+- Concurrency Scaling mode of a queue: off by default, auto turns it on.
+- Default queue in manual WLM: five queries at once.
+- `max_concurrency_scaling_clusters` defaults to 1.
 
 > **Trap:** Concurrency scaling targets concurrent demand. A long execution time alone does not establish that more concurrency is the remedy.

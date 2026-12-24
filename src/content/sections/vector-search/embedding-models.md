@@ -39,6 +39,9 @@ facts:
   - id: ingest-commitment
     text: Choices made at ingestion, such as parsing, chunking and the embedding model, can only be fixed by processing the corpus again, while query settings can be changed without touching storage.
     source: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf03-bp03.html
+  - id: titan-size
+    text: "Amazon Titan Text Embeddings V2 returns 1,024 dimensions by default and can return 512 or 256; it accepts up to 8,192 tokens or 50,000 characters of text."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html
 cards:
   - id: vector-search-001
     q: "An index on AWS holds 1,024-dimension vectors from one embedding model. A developer embeds queries with another model that also returns 1,024 dimensions. Will search work?"
@@ -83,6 +86,10 @@ cards:
     a: "**Query-time changes** and retrieval tests, such as filters, hybrid search and reranking.\n- A new model means processing the whole corpus again."
     trap: true
     facts: [ingest-commitment, upgrade-reembed]
+  - id: vector-search-044
+    q: "Vectors from Amazon Titan Text Embeddings V2 take too much space in the vector store. Can the same model return smaller vectors?"
+    a: "Yes. It returns 1,024 dimensions by default and can return **512 or 256**.\nThe index must use the same size, and the stored text must be embedded again."
+    facts: [titan-size, same-model]
 ---
 An embedding model decides what "similar" means in your search. Picking it is a choice about language, content type, input size and cost, and it is expensive to undo.
 
@@ -115,5 +122,6 @@ Also compare language coverage, performance on your domain words, maximum input 
 - Binary: 1 bit per dimension, against 32 for float32.
 - Cohere Embed v3: 512 tokens per text, end truncated by default.
 - Normalized vectors: cosine and inner product rank alike.
+- Titan Text Embeddings V2: 1,024 dimensions by default, or 512 or 256.
 
 > **Trap:** Two models with the same dimension are still not compatible. Nothing fails, and the results are simply wrong.

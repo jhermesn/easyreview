@@ -39,6 +39,21 @@ facts:
   - id: resize
     text: "Elastic resize typically takes minutes and is the recommended first option; classic resize takes longer and serves node count or type changes outside elastic bounds."
     source: https://docs.aws.amazon.com/redshift/latest/mgmt/resizing-cluster.html
+  - id: resize-type
+    text: "Elastic resize can change the node type as well as the node count; a type change copies data to a new cluster and drops running queries at the end, while a count change may drop some queries."
+    source: https://docs.aws.amazon.com/redshift/latest/mgmt/resizing-cluster.html
+  - id: resize-access
+    text: "An elastic resize that only changes the node count makes the cluster unavailable for a few minutes and then allows reads and writes; one that changes the node type leaves data read only during the transfer."
+    source: https://docs.aws.amazon.com/redshift/latest/mgmt/resizing-cluster.html
+  - id: serverless-fit
+    text: "AWS suggests Redshift Serverless for development and test environments, ad hoc analysis and workloads with varying, unpredictable or intermittent compute needs."
+    source: https://aws.amazon.com/redshift/faqs/
+  - id: serverless-managed
+    text: "Redshift Serverless has no nodes, no resize, no pause and resume, and no maintenance window; AWS applies updates and manages scaling and resources."
+    source: https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-console-comparison.html
+  - id: serverless-queues
+    text: "Redshift Serverless query queues have their own monitoring rules that log or abort, but no queue priorities, memory or concurrency settings."
+    source: https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-workgroup-query-queues.html
 cards:
   - id: redshift-052
     q: "Amazon Redshift data volume grows but daily processing stays similar. Must RA3 node count grow at the same rate?"
@@ -84,6 +99,24 @@ cards:
     q: "An Amazon Redshift Serverless workgroup must stop running user queries once a monthly RPU-hour budget is used. What should be set?"
     a: "A monthly usage limit with the turn off user queries action.\nLog and alert actions only inform."
     facts: [limit-actions]
+  - id: redshift-185
+    q: "An Amazon Redshift cluster moves from RA3 to RG nodes with elastic resize. What happens to writes and to running queries?"
+    a: "Data is **read only** while it moves to the new cluster, and running queries are dropped at the end.\nA resize that only changes the node count allows writes again after a few minutes."
+    facts: [resize-access, resize-type]
+  - id: redshift-186
+    q: "Can Amazon Redshift elastic resize change the node type, or is classic resize required?"
+    a: "Elastic resize can do it. Use classic only when the change falls outside the elastic limits."
+    trap: true
+    facts: [resize-type, resize]
+  - id: redshift-187
+    q: "An Amazon Redshift warehouse is used a few unpredictable hours per week for tests. Provisioned or Serverless?"
+    a: "**Serverless**. It suits intermittent work and bills only the workloads that run.\nA provisioned cluster bills until someone pauses it."
+    facts: [serverless-fit, billing, pause]
+  - id: redshift-188
+    q: "A team moves from a provisioned Amazon Redshift cluster to Serverless and wants to keep its WLM queue priorities. Does that work?"
+    a: "No. Serverless manages resources itself. Its query queues only separate workloads and apply monitoring rules that log or abort."
+    trap: true
+    facts: [serverless-queues, serverless-managed]
 ---
 Amazon Redshift capacity choices affect both query performance and billing. Managed storage separates stored bytes from compute, while Serverless capacity controls distinguish resources from accumulated usage.
 
@@ -106,6 +139,8 @@ Amazon Redshift capacity choices affect both query performance and billing. Mana
 
 - If the question says storage grows faster than processing needs, think managed storage, because RA3 and RG scale storage independently of compute.
 - If the question says predictable continuous usage, think reserved nodes, because discounts require a term commitment.
+- If the question says variable, occasional or unpredictable analytics, think Redshift Serverless, because it bills only running workloads and scales by itself.
+- If the question says control over node types, WLM priorities or a maintenance window, think a provisioned cluster, because Serverless manages these for you.
 
 ### Remember
 
@@ -114,5 +149,7 @@ Amazon Redshift capacity choices affect both query performance and billing. Mana
 - Elastic resize takes minutes; classic takes longer.
 - Configurable Serverless workgroups default to 128 base RPUs; express uses a fixed 64.
 - Reserved terms are one or three years and remain billable while unused.
+- A node type change leaves data read only during the transfer.
+- Serverless has no maintenance window, no resize and no pause.
 
 > **Trap:** A capacity cap and an RPU-hour cap limit different quantities. Neither makes reserved-node commitments disappear.

@@ -51,6 +51,18 @@ facts:
   - id: primary-spot
     text: If the primary node of an EMR cluster is on Spot and is reclaimed, the whole cluster ends.
     source: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-instances-guidelines.html
+  - id: billing
+    text: "EMR on EC2 adds a per-second charge, with a one-minute minimum, to the EC2 and EBS price of the nodes."
+    source: https://aws.amazon.com/emr/pricing/
+  - id: commitment
+    text: "The EC2 part of an EMR cluster can use On-Demand, Reserved Instances, Savings Plans or Spot prices."
+    source: https://aws.amazon.com/emr/pricing/
+  - id: spot-progress
+    text: "AWS recommends using the rebalance recommendation and the two-minute Spot interruption notice to trigger a checkpoint of a workload's progress."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html
+  - id: scaling-order
+    text: "With a maximum for core capacity, EMR managed scaling adds core nodes up to that limit and then task nodes; without node labels it removes task nodes first and core nodes after them."
+    source: https://docs.aws.amazon.com/emr/latest/ManagementGuide/managed-scaling-allocation-strategy.html
 cards:
   - id: emr-020
     q: "An Amazon EMR task tier must use several instance types within one capacity target. Should it use one instance group or a fleet?"
@@ -100,6 +112,18 @@ cards:
     q: A permanent Amazon EMR cluster has a steady daily load and short, predictable peaks. How should its nodes be bought?
     a: "On-Demand for the primary and core nodes, and Spot task nodes for the peaks.\nTask nodes hold no HDFS data, so losing one loses no stored data."
     facts: [steady-on-demand, core-nodes]
+  - id: emr-095
+    q: "An Amazon EMR cluster runs all year with a stable number of On-Demand core nodes. How can their EC2 cost drop without interruption risk?"
+    a: "Reserved Instances or Savings Plans for the steady EC2 capacity. Spot is cheaper for work that can be interrupted. The EMR charge is billed on top."
+    facts: [commitment, billing]
+  - id: emr-096
+    q: "Amazon EMR managed scaling, without node labels, must shrink a cluster. Which nodes does it remove first?"
+    a: "Task nodes, then core nodes until it reaches the target. Task nodes hold no HDFS data."
+    facts: [scaling-order, core-nodes]
+  - id: emr-097
+    q: "A long Spark job on Amazon EMR uses Spot task nodes. What makes an interruption cheap?"
+    a: "Checkpoints that save progress to durable storage, so only the work since the last one is repeated. EC2 gives a two-minute notice."
+    facts: [spot-progress]
 ---
 Amazon EMR capacity choices control how a cluster obtains machines and responds to demand. Keep durable data in Amazon S3 so compute can change independently of storage.
 
@@ -131,6 +155,7 @@ Amazon EMR capacity choices control how a cluster obtains machines and responds 
 - If the question says lowest cost and partial loss is acceptable, think Spot on every node of a transient cluster, because completion is not guaranteed.
 - If the question says a permanent cluster with peaks, think On-Demand primary and core nodes with Spot task nodes, because losing task nodes loses no HDFS data.
 - If the question says Presto-only scaling, think outside managed scaling, because its application support is based on YARN.
+- If the question says steady EMR cluster for a year or more, think Reserved Instances or Savings Plans, because they apply to the EC2 part of the price.
 
 ### Remember
 
@@ -139,5 +164,6 @@ Amazon EMR capacity choices control how a cluster obtains machines and responds 
 - AWS states up to 30% lower cost for Spark on Graviton2.
 - Managed scaling affects core and task capacity, not the primary node.
 - Several candidate subnets still produce a cluster in one Zone.
+- EMR price: EC2 plus EBS plus an EMR charge per second, one minute at least.
 
 > **Trap:** A Spot launch timeout's On-Demand fallback does not apply to a timeout while resizing.

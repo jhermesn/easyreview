@@ -39,6 +39,15 @@ facts:
   - id: managed-kafka
     text: "Amazon MSK runs open-source Apache Kafka, handles control-plane operations such as creating and updating clusters and replaces unhealthy brokers, which self-managed Kafka leaves to you."
     source: https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html
+  - id: graviton
+    text: "Aurora, RDS and EKS offer AWS Graviton instances for better price performance, as EC2 does."
+    source: https://aws.amazon.com/ec2/graviton/
+  - id: graviton-lambda
+    text: "Lambda functions can use the arm64 architecture, which runs on AWS Graviton processors; compiled code, layers and extensions must be built for arm64."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html
+  - id: batch-fit
+    text: "AWS Batch runs containerized batch jobs on Amazon ECS or Amazon EKS compute and provisions capacity for the quantity and scale of the submitted jobs."
+    source: https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html
 cards:
   - id: data-pipelines-009
     q: An Athena workload needs dedicated query capacity for reporting while exploratory SQL keeps per-scan billing. Must the whole workload move to Amazon Redshift?
@@ -78,6 +87,14 @@ cards:
     q: "A team runs Apache Kafka on Amazon EC2 and no longer wants to replace failed brokers itself, while keeping its Kafka clients. Which service fits?"
     a: "Amazon MSK. It runs open-source Kafka and replaces unhealthy brokers."
     facts: [managed-kafka]
+  - id: data-pipelines-071
+    q: "A nightly simulation is packaged as a container, does not use Spark and needs a chosen image and compute size. AWS Glue or AWS Batch?"
+    a: "AWS Batch. It runs containerized jobs and provisions their compute. Glue fits Spark or Python ETL that uses the Data Catalog and bookmarks."
+    facts: [batch-fit, glue-fit, glue-runtime]
+  - id: data-pipelines-072
+    q: "A data team wants better price performance from Amazon RDS, Amazon Aurora and AWS Lambda without changing services. Which hardware option do all three offer?"
+    a: "AWS Graviton processors: Graviton instance classes for the databases and the arm64 architecture for Lambda. Function code and libraries must work on Arm."
+    facts: [graviton, graviton-lambda]
 ---
 
 Choose a processing engine from the work it must perform, the code it must run and the infrastructure controls it needs. A deployment model such as serverless is a separate choice from SQL, batch ETL or stream processing.
@@ -97,6 +114,7 @@ Choose a processing engine from the work it must perform, the code it must run a
 | Hive or Spark without cluster operation | EMR Serverless | Choose a supported framework runtime |
 | Spark sharing an EKS cluster | EMR on EKS | Uses the EKS deployment model |
 | Bounded function execution | AWS Lambda | Check invocation duration and memory against quotas |
+| Any container job that runs to its end | AWS Batch | You supply the image; no Spark catalog features |
 | Warehouse SQL and BI | Amazon Redshift | Serverless is also available for warehouse capacity |
 | Stream aggregation and enrichment | Managed Service for Apache Flink | Write the processing operators |
 | Buffered stream delivery | Amazon Data Firehose | Configure delivery and optional transformation |
@@ -108,6 +126,8 @@ Choose a processing engine from the work it must perform, the code it must run a
 - If the question says control EC2 instance types and Spot task nodes, think EMR on EC2, because it exposes node and purchasing choices.
 - If the question says keep Hive with no cluster operation, think EMR Serverless, because Hive is a supported runtime.
 - If the question says isolate important Athena queries, think capacity reservations and workgroups, because reserved capacity is assigned to workgroups.
+- If the question says containerized batch job that is not Spark ETL, think AWS Batch, because you bring the image and choose the compute.
+- If the question says lower cost for the same managed service, think a Graviton option, because AWS offers it for better price performance.
 
 ### Remember
 

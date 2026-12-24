@@ -131,6 +131,9 @@ facts:
   - id: redshift-serverless-lake
     text: Amazon Redshift Serverless can query data in an S3 data lake without a provisioned Redshift cluster.
     source: https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-whatis.html
+  - id: error-fields
+    text: "CloudTrail fills errorCode and errorMessage only when the request returns an error, and some services put the error in responseElements instead."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
 diagrams:
   - id: athena-s3-query-results
     title: S3 log query with a customer-owned results bucket
@@ -273,6 +276,10 @@ cards:
     q: "A developer needs to investigate requests recorded in Classic Load Balancer and Network Load Balancer logs stored in Amazon S3. Which Amazon Athena capability fits?"
     a: "Query the load balancer log datasets with Athena. AWS documents queries for both Classic Load Balancer and Network Load Balancer logs."
     facts: [logs]
+  - id: athena-101
+    q: "An Amazon Athena query must list only the failed API calls in a CloudTrail log table. Which filter fits?"
+    a: "Rows where `errorCode` is not null. The field is filled only when the request returned an error."
+    facts: [error-fields]
 ---
 Athena runs SQL, the language used to select and aggregate table data, directly over logs stored in S3. It is serverless: you do not manage the query servers. A table supplies the schema, meaning field names and types, while the log objects stay in S3.
 
@@ -307,6 +314,7 @@ Federated queries use connectors to read supported sources outside S3 in place. 
 - If the question says access denied despite Athena permissions, think source data, catalog, results, and KMS permissions, because query permission alone does not grant those other accesses.
 - If the question says query supported databases outside S3 in place, think Federated Query, because its connectors access external sources.
 - If the question says cancel a query that scans too much, think per-query limit, because aggregate workgroup alerts only notify.
+- If the question says find failed or denied API calls in CloudTrail logs with Athena, think a filter on errorCode, because it is empty for successful calls.
 
 ### Remember
 

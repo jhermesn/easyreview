@@ -45,6 +45,12 @@ facts:
   - id: consolidate
     text: "Zero-ETL integrations from several RDS databases can share one target warehouse, so data of many applications is analyzed together."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/zero-etl.html
+  - id: read-only
+    text: "Federated queries only read the external database, and they do not let RDS or Aurora query Redshift; the source can charge for the I/O it serves, as Aurora does."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/federated-limitations.html
+  - id: filtering
+    text: "A data filter on an Aurora zero-ETL integration includes or excludes chosen databases and tables, so only relevant data is replicated; it cannot filter columns or rows."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/zero-etl.filtering.html
 cards:
   - id: redshift-076
     q: "An Amazon Redshift report needs occasional access to live RDS PostgreSQL rows without a replicated analytical copy. Which feature fits?"
@@ -99,6 +105,15 @@ cards:
     a: "**No**. SQL Server is a listed source only when it is self-managed.\nRDS for MySQL, PostgreSQL and Oracle are supported."
     trap: true
     facts: [rds-sources]
+  - id: redshift-200
+    q: "Can an Amazon Redshift federated query update rows in the Aurora database it reads?"
+    a: "No. Federated queries are **read only**. Writes go to Aurora directly."
+    trap: true
+    facts: [read-only]
+  - id: redshift-201
+    q: "An Aurora zero-ETL integration copies every table to Amazon Redshift, but analysts query only a few of them. How can the integration replicate less?"
+    a: "A **data filter** on the integration that includes only those tables.\nIt works on databases and tables, not on columns or rows."
+    facts: [filtering]
 ---
 Amazon Redshift federation reads live operational data during a query. Zero-ETL maintains an analytical copy through managed replication. Choose according to freshness needs and where query work should run.
 
@@ -120,6 +135,7 @@ Amazon Redshift federation reads live operational data during a query. Zero-ETL 
 
 - If the question says occasional queries on live operational rows, think federation, because rows are retrieved while the query runs.
 - If the question says analytics over a managed replicated copy, think zero-ETL, because it handles the load and subsequent replication.
+- If the question says replicate only some tables with zero-ETL, think a data filter on the integration, because it includes or excludes databases and tables.
 
 ### Remember
 
@@ -128,5 +144,6 @@ Amazon Redshift federation reads live operational data during a query. Zero-ETL 
 - A zero-ETL destination database is read-only; the target needs case sensitivity and, if provisioned, encryption.
 - DynamoDB incremental replication runs every 15 to 30 minutes.
 - DynamoDB requires point-in-time recovery and a same-Region target.
+- Federated queries are read only and go one way, from Redshift to the source.
 
 > **Trap:** Zero-ETL is not one latency guarantee. DynamoDB sends its changes in batches, every 15 to 30 minutes.

@@ -46,6 +46,9 @@ facts:
     text: PutRecords can partially succeed and does not guarantee record ordering; retry failed entries
       rather than assuming the whole request succeeded.
     source: https://docs.aws.amazon.com/kinesis/latest/APIReference/API_PutRecords.html#API_PutRecords
+  - id: agent-preprocess
+    text: "Kinesis Agent can preprocess records before it sends them: join multi-line records into one line and convert delimited or common log formats to JSON. It also handles file rotation, checkpointing and retries."
+    source: https://docs.aws.amazon.com/streams/latest/dev/writing-with-agents.html
 cards:
   - id: kinesis-data-streams-038
     q: Which destinations can receive monitored file data from Kinesis Agent?
@@ -79,6 +82,10 @@ cards:
     q: What should a Kinesis Data Streams producer retry after a PutRecords request partially succeeds?
     a: Retry the failed entries rather than assuming the entire request succeeded.
     facts: [shard-batch-order]
+  - id: kinesis-data-streams-072
+    q: "Server log files contain multi-line CSV-style entries that must arrive in Kinesis Data Streams as JSON. What does this without a custom producer?"
+    a: "Kinesis Agent with preprocessing. It joins multi-line records and converts delimited text to JSON before sending."
+    facts: [agent-preprocess]
 revised:
   - date: 2026-11-23
     note: The producer card now tests retries after partial success.
@@ -88,7 +95,7 @@ Kinesis producer and consumer behavior determines how records enter a stream and
 
 ### How it works
 
-1. Kinesis Agent watches log files on Linux servers and sends new lines to a Kinesis data stream or an Amazon Data Firehose delivery stream.
+1. Kinesis Agent watches log files on Linux servers and sends new lines to a Kinesis data stream or an Amazon Data Firehose delivery stream. It can first join multi-line records and convert CSV or log formats to JSON.
 2. In one KCL application, each shard lease has one worker owner, while a worker can hold multiple leases. If a worker stops or fails, KCL assigns its lease to another worker.
 3. To increase KCL processing parallelism, test larger workers or add workers up to the open shard count. More workers than shards can provide standby capacity, but extra workers need not process shards.
 4. A shard without write capacity can throttle `PutRecord` or individual `PutRecords` entries. AWS recommends exponential backoff and retries for throughput exceptions. Kinesis Producer Library buffers failed records for retry without backoff and limits each producer's throughput per shard.
@@ -105,6 +112,8 @@ Kinesis producer and consumer behavior determines how records enter a stream and
 - If the question says Kinesis Producer Library handles a failed record, think buffered retry and per-shard rate limiting, because KPL retries without backoff and limits producer throughput.
 - If the question says resharding completed but old records remain unread, think closed parent shards, because their records remain readable until retention expires.
 - If the question says some entries in `PutRecords` failed, think retry only those entries, because the request can partially succeed and does not guarantee ordering.
+
+- If the question says convert log lines to JSON at the source, think Kinesis Agent preprocessing, because it needs no producer code.
 
 ### Remember
 

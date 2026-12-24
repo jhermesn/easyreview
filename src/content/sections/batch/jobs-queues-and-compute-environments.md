@@ -39,6 +39,9 @@ facts:
   - id: job-events
     text: "AWS Batch sends job state changes to Amazon EventBridge at least once, so a rule can start a Lambda function or notify an SNS topic without polling Batch."
     source: https://docs.aws.amazon.com/batch/latest/userguide/cloudwatch_event_stream.html
+  - id: triggers
+    text: "EventBridge Scheduler submits AWS Batch jobs on a cron or rate schedule, and an EventBridge rule submits a job when an event matches, such as an upload to S3."
+    source: https://docs.aws.amazon.com/batch/latest/userguide/batch-cwe-target.html
 cards:
   - id: batch-007
     q: "Urgent and low-priority AWS Batch jobs share one compute environment. How can the urgent jobs be considered first?"
@@ -74,6 +77,10 @@ cards:
     q: "Where do you set the container image, the vCPUs, the memory and the IAM role of an AWS Batch job?"
     a: "In the job definition. Many of its values can be overridden for a single run, so similar jobs can share one definition."
     facts: [job-definition]
+  - id: batch-015
+    q: "An AWS Batch job must run every night, and another must run when a file arrives in Amazon S3. What starts each one?"
+    a: "EventBridge Scheduler for the nightly job, and an EventBridge rule that matches the upload event for the other."
+    facts: [triggers]
 ---
 An AWS Batch workload has three parts: a job definition that says what to run, a job queue that holds the work, and a compute environment that supplies the capacity. Most design choices are about which part to change.
 
@@ -99,6 +106,7 @@ An AWS Batch workload has three parts: a job definition that says what to run, a
 - If the question says the workflow also calls other services and must wait for the job, think Step Functions with `batch:submitJob.sync`, because the task holds the workflow until the job ends.
 - If the question says react to a finished or failed job, think an EventBridge rule, because it removes polling.
 - If the question says the instances sit in private subnets and jobs do not start, think NAT or VPC endpoints, because the instances must reach the ECS service.
+- If the question says start a Batch job on a schedule or an event, think EventBridge, because Batch jobs can be its targets.
 
 ### Remember
 

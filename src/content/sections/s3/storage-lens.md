@@ -21,6 +21,9 @@ facts:
   - id: cost-tag-activation
     text: Cost allocation tags must be activated before they are used to group costs in Cost Explorer.
     source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html
+  - id: waste-metrics
+    text: "S3 Storage Lens includes, in its free metrics, the bytes held by incomplete multipart uploads and by noncurrent versions."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_metrics_glossary.html
 cards:
   - id: s3-295
     q: How can a team group Amazon S3 storage costs for different buckets in Cost Explorer?
@@ -38,6 +41,10 @@ cards:
     q: "A company wants organization-wide insight into Amazon S3 usage and recommendations to reduce storage costs. Which feature fits?"
     a: "S3 Storage Lens provides storage usage and activity analytics with cost recommendations."
     facts: [what]
+  - id: s3-398
+    q: "Which Amazon S3 feature shows, across all buckets and at no extra charge, how many bytes sit in unfinished multipart uploads and old versions?"
+    a: "S3 Storage Lens free metrics. It only reports; an S3 Lifecycle rule in each bucket does the cleanup."
+    facts: [waste-metrics, tiers]
 ---
 S3 Storage Lens answers "what do we store, where, and are we following best practices?" across accounts and Regions, without scripts over S3 Inventory.
 
@@ -50,13 +57,13 @@ S3 Storage Lens answers "what do we store, where, and are we following best prac
 ### Exam cues
 
 - If the question says compare storage costs by S3 bucket, think activated cost allocation tags, because bucket tags can identify storage costs.
-
 - If the question says organization-wide view of S3 usage or best-practice gaps (versioning, encryption, lifecycle), think S3 Storage Lens.
 - If the question says a per-object list of keys and metadata, think S3 Inventory.
+- If the question says find space lost to incomplete multipart uploads or old versions in many buckets, think S3 Storage Lens, because both are free metrics in its dashboard.
 
 ### Remember
 
 - Default dashboard, daily updates.
 - Free and advanced metrics; advanced adds prefixes and recommendations.
 
-> **Trap:** S3 Storage Lens reports aggregates and trends. It doesn't change bucket settings; you still enable versioning or lifecycle rules yourself.
+> **Trap:** S3 Storage Lens reports aggregates and trends. It doesn't change bucket settings or move objects between storage classes; you still enable versioning or lifecycle rules yourself.

@@ -36,6 +36,15 @@ facts:
   - id: delete
     text: "Deleting an S3 table through the API or DROP TABLE with purge is permanent; DROP TABLE with purge=false is not supported."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-delete.html
+  - id: names
+    text: "A table bucket name must be unique only within the account and Region, and the bucket cannot be renamed; table and namespace names allow lowercase letters, numbers and underscores."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-naming.html
+  - id: access-tiers
+    text: "S3 Tables Intelligent-Tiering moves a file to Infrequent Access after 30 days without access and to Archive Instant Access after 90, and moves it back when it is used, with no retrieval fee."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-intelligent-tiering.html
+  - id: compaction-tier
+    text: "With S3 Tables Intelligent-Tiering, compaction skips files that left the Frequent Access tier, while snapshot management and unreferenced file removal cover every tier."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-intelligent-tiering.html
 cards:
   - id: s3-tables-001
     q: A new Iceberg dataset needs storage with built-in maintenance. Which Amazon S3 bucket type fits?
@@ -79,6 +88,19 @@ cards:
     q: "Some customer records must be removed from an Amazon S3 table while the table stays. How is that done?"
     a: "Delete the rows through an integrated query engine.\nDeleting the table would remove everything permanently."
     facts: [identity, delete]
+  - id: s3-tables-021
+    q: "Another AWS account already uses the Amazon S3 table bucket name you want in the same Region. Can you still use it?"
+    a: "Yes. Table bucket names are unique per account and Region, unlike general purpose buckets, which share a global namespace."
+    trap: true
+    facts: [names]
+  - id: s3-tables-022
+    q: "In Amazon S3 Tables Intelligent-Tiering, when does an unread file change tier, and what does it cost to read it again?"
+    a: "After 30 days it moves to Infrequent Access and after 90 to Archive Instant Access. Reading it moves it back to Frequent Access, with no retrieval fee."
+    facts: [access-tiers]
+  - id: s3-tables-023
+    q: "An Amazon S3 table in Intelligent-Tiering has old data with many small files that are never compacted. Why?"
+    a: "Compaction skips files outside the Frequent Access tier. Files that are used again return to that tier and can be compacted."
+    facts: [compaction-tier, access-tiers]
 ---
 Amazon S3 Tables provides dedicated storage for Iceberg analytics tables with automatic upkeep. A table bucket holds tables and their metadata; namespaces organize those tables.
 
@@ -110,5 +132,7 @@ Amazon S3 Tables provides dedicated storage for Iceberg analytics tables with au
 - Compaction incurs additional charges.
 - Costs cover storage, requests, object monitoring and compaction.
 - Deleting a table is permanent.
+- Intelligent-Tiering steps: 30 days to Infrequent Access, 90 days to Archive Instant Access.
+- Table bucket names are unique per account and Region.
 
 > **Trap:** Auto is the default compaction setting. It does not mean every table uses binpack; an existing sort order makes auto choose sort.

@@ -39,6 +39,15 @@ facts:
   - id: residency-macie
     text: Macie discovers sensitive data in S3 and reports findings.
     source: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  - id: residency-rds-copy
+    text: "For a cross-Region copy of an RDS snapshot, CopyDBSnapshot is called in the destination Region."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CopyDBSnapshot.html
+  - id: residency-impact
+    text: "aws:RequestedRegion controls which service endpoint is called, not the effect of the operation, and some services have cross-Region effects."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html
+  - id: residency-redshift
+    text: "Redshift EnableSnapshotCopy turns on automatic copies of cluster snapshots to a destination Region that the request names."
+    source: https://docs.aws.amazon.com/redshift/latest/APIReference/API_EnableSnapshotCopy.html
 cards:
   - id: multi-account-strategy-043
     q: In AWS Control Tower, one OU needs a different set of allowed Regions from the rest of the landing zone. Which Region deny control fits?
@@ -80,6 +89,15 @@ cards:
     q: "An AWS Control Tower team wants to prevent and also detect data being created, shared or copied outside its chosen Regions. Which controls does it turn on?"
     a: "The elective **data residency controls**.\nThey come with preventive and detective behavior."
     facts: [residency-ct-controls]
+  - id: multi-account-strategy-069
+    q: "Amazon RDS snapshots may be copied only to approved Regions, while all other actions stay allowed everywhere. Which IAM policy statement does this?"
+    a: "Deny `rds:CopyDBSnapshot` when `aws:RequestedRegion` is not in the approved list. The copy is called in the destination Region, so the condition sees it."
+    facts: [residency-rds-copy, residency-requested]
+  - id: multi-account-strategy-070
+    q: "An IAM policy blocks requests to other Regions, but Amazon Redshift snapshots still appear in one of them. Which action was missed?"
+    a: "`redshift:EnableSnapshotCopy`. It is called in the allowed source Region and names the destination, so the Region condition does not stop it. Deny the action itself."
+    trap: true
+    facts: [residency-redshift, residency-impact]
 ---
 
 Residency rules say data must stay in certain Regions. On AWS that needs two layers: stop requests to other Regions, and stop features in allowed Regions from sending copies elsewhere.
@@ -96,6 +114,7 @@ Residency rules say data must stay in certain Regions. On AWS that needs two lay
 | --- | --- | --- |
 | Region deny | Calls made to other Regions | Copies configured from an allowed Region |
 | Deny on replication setup | New S3 replication rules | Other copy paths, existing rules |
+| Deny on RDS snapshot copy with a Region condition | Copies to Regions outside the list | Copies set up in the source Region, such as Redshift snapshot copy |
 | Data residency controls | Selected networking, access and sharing paths | Anything outside their list |
 | KMS key design | Who can use a key | Services that re-encrypt while copying |
 
@@ -105,6 +124,8 @@ Residency rules say data must stay in certain Regions. On AWS that needs two lay
 - If the question says data is copied out despite a Region deny, think a source-side feature such as replication, because the call is made in an allowed Region.
 - If the question says a Bedrock profile fails under a Region deny, think destination Regions, because inference can be routed to any of them.
 - If the question says Region not available in a new account, think opt-in Region.
+- If the question says keep database snapshots in approved Regions, think a deny on the copy action with aws:RequestedRegion, because an RDS copy is requested in the destination Region.
+- If the question says Redshift backups must not leave the Region, think a deny on snapshot copy itself, because that setting is made in the source Region.
 
 ### Remember
 

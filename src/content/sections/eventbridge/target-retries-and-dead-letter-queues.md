@@ -59,6 +59,9 @@ facts:
   - id: api-http-retry
     text: EventBridge API destinations retry HTTP 401, 407, 409, 429 and 5xx responses, but not other 4xx responses.
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html#eb-api-destination-error-codes
+  - id: scheduler-dlq-details
+    text: "A DLQ message from EventBridge Scheduler holds the details of the failed invocation and any response of the target, with attributes such as ERROR_CODE, ERROR_MESSAGE and RETRY_ATTEMPTS."
+    source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/configuring-schedule-dlq.html
 diagrams:
   - id: eventbridge-target-recovery
     title: Failed target delivery ends at a configured DLQ
@@ -173,6 +176,10 @@ cards:
     trap: true
     facts:
       - sqs-owned-key
+  - id: eventbridge-083
+    q: "An Amazon EventBridge Scheduler schedule fails to invoke its target, and its DLQ holds a message. Where do you see why it failed?"
+    a: "In the attributes of the message, such as `ERROR_CODE` and `ERROR_MESSAGE`. The body has the details of the invocation."
+    facts: [scheduler-dlq-details]
 ---
 EventBridge retries failed delivery to a rule target and can preserve undelivered events in a dead-letter queue (DLQ), a queue for failures that need later attention. Configure this recovery path on the target.
 
@@ -193,6 +200,7 @@ The DLQ must be a standard SQS queue in the rule's Region. Its resource policy, 
 - If the question says preserve events after a target outage exceeds retries, think a target DLQ, because delivery attempts eventually stop.
 - If the question says an event went to the DLQ without waiting, think missing permissions or a missing target, because those failures can bypass retries.
 - If the question says the DLQ also loses deliveries, think its resource policy and `InvocationsFailedToBeSentToDLQ`, because EventBridge must be able to write failures there.
+- If the question says find out why a Scheduler invocation failed, think the DLQ message, because its attributes carry the error code and message.
 
 ### Remember
 

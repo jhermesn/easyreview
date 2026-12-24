@@ -83,6 +83,16 @@
       "id": "ledger-alternative",
       "text": "AWS published guidance on using Amazon Aurora PostgreSQL as the alternative to Amazon QLDB for audit use cases.",
       "source": "https://aws.amazon.com/blogs/database/category/database/amazon-quantum-ledger-database/"
+    },
+    {
+      "id": "no-joins",
+      "text": "AWS describes DynamoDB as a fit for applications that look up items by key and do not need joins, and relational databases as the fit for complex queries through joins.",
+      "source": "https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html"
+    },
+    {
+      "id": "blob-in-s3",
+      "text": "For large items, AWS guidance is to store only metadata in the DynamoDB table, save the blob in Amazon S3 and keep a reference to it in DynamoDB.",
+      "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-data-modeling/best-practices.html"
     }
   ],
   "cards": [
@@ -188,6 +198,24 @@
         "ledger-alternative"
       ],
       "trap": true
+    },
+    {
+      "id": "dynamodb-162",
+      "q": "A reporting application needs changing SQL queries that join many tables. Is DynamoDB a good primary store?",
+      "a": "No. DynamoDB fits lookups by known keys without joins. Use a relational database such as Amazon RDS or Amazon Aurora.",
+      "trap": true,
+      "facts": [
+        "no-joins",
+        "access-first"
+      ]
+    },
+    {
+      "id": "dynamodb-163",
+      "q": "An application keeps large documents that are rarely opened and small status records that are read all the time. Where does each belong?",
+      "a": "Documents in Amazon S3, status records and the S3 reference in DynamoDB.\nThe table then holds small items with fast key lookups.",
+      "facts": [
+        "blob-in-s3"
+      ]
     }
   ]
 }
@@ -196,7 +224,7 @@ DynamoDB data modeling starts with the queries an application must answer. Arran
 
 ### How it works
 
-1. List access patterns before choosing keys. Flexible, unplanned queries fit a relational model better.
+1. List access patterns before choosing keys. Flexible, unplanned queries and joins across tables fit a relational database such as Amazon RDS or Amazon Aurora better.
 2. Group related entities with a partition key. A sort key such as `COUNTRY#STATE#CITY` supports queries for different hierarchy prefixes.
 3. Use single-table design for entities queried together. Overload a global secondary index (GSI) by giving its generic attributes different meanings for different entity types.
 4. Represent a many-to-many relationship as an adjacency list: one item per edge under the source entity. Index the target identifier for reverse lookups.
@@ -213,6 +241,9 @@ DynamoDB data modeling starts with the queries an application must answer. Arran
 - If the question says complex real-time traversals across relationship levels, think Amazon Neptune, because AWS recommends it for those graph workflows.
 - If the question says high write volume for the current period and rarely used old data, think one table per period, because old tables can be scaled down or deleted as a whole.
 - If the question says immutable ledger, do not think Amazon QLDB, because the service was shut down on July 31, 2025. AWS guidance points to Aurora PostgreSQL for audit use cases.
+
+- If the question says join several tables in ad hoc SQL, rule out DynamoDB, because it serves lookups by key.
+- If the question says large files plus fast lookups of their details, think S3 for the files and DynamoDB for the metadata, because that keeps items small.
 
 ### Remember
 

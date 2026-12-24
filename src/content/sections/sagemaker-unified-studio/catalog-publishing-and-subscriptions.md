@@ -39,6 +39,9 @@ facts:
   - id: datashare
     text: Amazon Redshift data sharing gives read-only access to live data across clusters, accounts and Regions without copying or moving it.
     source: https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html
+  - id: sm-assets
+    text: "Amazon SageMaker Assets lets users in different accounts publish ML assets (feature groups, model groups) and data assets (AWS Glue and Amazon Redshift tables). Others search the metadata and request access, without extra administrator work."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/sm-assets.html
 cards:
   - id: sagemaker-unified-studio-009
     q: A data source run added a table to a project in SageMaker Unified Studio, but other teams cannot find it in the catalog. Why?
@@ -75,6 +78,10 @@ cards:
     q: Two Amazon Redshift warehouses need to read the same live tables, and nobody needs search or approval steps. Is SageMaker Catalog required?
     a: "No. **Redshift data sharing** does it without copying.\nThe catalog adds discovery and request approval on top of access."
     facts: [datashare, datazone]
+  - id: sagemaker-unified-studio-033
+    q: "Data scientists in two AWS accounts want to share feature groups, model groups and AWS Glue tables with a search and access request flow. Which SageMaker feature fits?"
+    a: "Amazon SageMaker Assets. Owners publish assets, and others find them by metadata and request access."
+    facts: [sm-assets]
 ---
 SageMaker Catalog puts business meaning on technical metadata and adds a request-and-approve step. The mental model: a producer project publishes, a consumer project subscribes.
 
@@ -99,6 +106,8 @@ SageMaker Catalog puts business meaning on technical metadata and adds a request
 - If the question says access for an asset type that is not managed, think EventBridge event and custom grant.
 - If the question says restrict rows or columns for one consumer, think subscription filters.
 - If the question says share live warehouse data without a copy and no workflow, think Redshift data sharing.
+
+- If the question says share models and feature groups as well as tables, think SageMaker Assets, because it covers ML assets and data assets.
 
 ### Remember
 

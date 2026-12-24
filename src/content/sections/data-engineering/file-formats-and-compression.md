@@ -36,6 +36,12 @@ facts:
   - id: firehose-convert
     text: "Data Firehose can convert JSON input to Parquet or ORC before writing to S3; other input such as CSV must first be turned into JSON, for example by Lambda."
     source: https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html
+  - id: orc-or-parquet
+    text: "Athena guidance favors ORC for complex types such as structs, maps and lists and for smaller files, and Parquet for complex queries, because it supports more query types."
+    source: https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html
+  - id: glue-xml
+    text: "AWS Glue for Spark can read XML from S3 but not write it, so a job reads XML and writes another format such as Parquet."
+    source: https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-xml-home.html
 cards:
   - id: data-engineering-009
     q: "An AWS Glue Spark job has one huge gzip text file and many idle workers. What input change enables more parallel reading?"
@@ -76,6 +82,14 @@ cards:
     q: "Pretty-printed multi-line JSON returns errors with the Amazon Athena OpenX JSON SerDe. What layout does it expect?"
     a: "One record per line. Rewrite the files as line-delimited JSON."
     facts: [text-records]
+  - id: data-engineering-102
+    q: "Amazon Athena will query data with many nested structs and maps, and storage size matters. Is ORC or Parquet the better first choice?"
+    a: "ORC. AWS points to it for complex types and smaller files, and to Parquet for a wider range of queries."
+    facts: [orc-or-parquet]
+  - id: data-engineering-103
+    q: "A partner sends XML files to Amazon S3, and analysts need Parquet. Can one AWS Glue Spark job do the conversion? Could it also produce XML?"
+    a: "Yes, Glue reads XML and can write Parquet. It does not write XML."
+    facts: [glue-xml]
 ---
 File layout controls how much work an engine can perform in parallel. Compression reduces bytes transferred, but a compressed text file can also become a single-reader bottleneck.
 
@@ -92,12 +106,14 @@ File layout controls how much work an engine can perform in parallel. Compressio
 | Line-oriented JSON | Hive and OpenX JSON SerDes read a record per line |
 | Avro | Row-based with the schema in the file; suits whole-record streams |
 | Parquet or ORC | Read column blocks selectively and in parallel |
+| XML | Glue reads it but does not write it |
 
 ### Exam cues
 
 - If the question says Firehose must store JSON as Parquet, think record format conversion, because no separate job is needed.
 - If the question says a Glue job waits on one large gzip text input, think change the input layout, because one worker decompresses that file.
 - If the question says gzip inside Parquet, think block parallelism, because compression is applied within independently readable blocks.
+- If the question says columnar files with many structs, maps and lists, think ORC, because AWS names complex types and smaller files as its strengths.
 
 ### Remember
 

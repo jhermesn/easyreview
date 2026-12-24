@@ -69,6 +69,9 @@ facts:
   - id: column-security
     text: "Quick Enterprise edition can restrict dataset columns to chosen users or groups with column-level security."
     source: https://docs.aws.amazon.com/quicksight/latest/user/restrict-access-to-a-data-set-using-column-level-security.html#restrict-access-to-a-data-set-using-column-level-security
+  - id: dashboard-read-only
+    text: "A dashboard is a read-only snapshot of the configuration of an analysis: viewers can filter and sort for themselves, but nothing they change is saved."
+    source: https://docs.aws.amazon.com/quick/latest/userguide/working-with-dashboards.html
 cards:
   - id: quicksight-001
     q: Analysts need a shared Quick Sight visual of archived S3 logs without listing each file in a manifest. What workflow can they use?
@@ -112,6 +115,10 @@ cards:
     q: "Only finance users may see the salary column in a shared dashboard dataset. What feature does that?"
     a: "Column-level security on the dataset (Enterprise edition)."
     facts: [column-security]
+  - id: quicksight-061
+    q: "Can a viewer of an AWS Quick Sight dashboard change it for other people by setting a filter?"
+    a: "No. A dashboard is **read-only** for viewers.\nTheir filters and sorting last only while they view it. An owner can edit it."
+    facts: [dashboard-read-only]
 ---
 AWS Quick Sight, formerly Amazon QuickSight, creates interactive business intelligence visualizations and dashboards from data sources. Think of a dataset as the data used by an analysis, and a dashboard as the published view.
 
@@ -141,5 +148,6 @@ AWS Quick Sight, formerly Amazon QuickSight, creates interactive business intell
 - A query-charging source can charge when a SPICE dataset is created and refreshed.
 - Refresh an S3 or database SPICE dataset manually or on a schedule to update imported data.
 - Dashboard users can see data used in the associated analysis.
+- A dashboard is read-only for viewers and always shows the current data of its datasets.
 
 > **Trap:** Publishing a dashboard does not automatically share it with colleagues. Grant access after publication.

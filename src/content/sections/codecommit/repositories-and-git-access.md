@@ -42,6 +42,9 @@ facts:
   - id: regional-endpoint
     text: A CodeCommit repository belongs to an AWS Region, and Git connections must use that Region's endpoint.
     source: https://docs.aws.amazon.com/codecommit/latest/userguide/regions.html#regions-git
+  - id: cloud9
+    text: "AWS Cloud9, a browser-based development environment that can clone a CodeCommit repository, is no longer available to new customers."
+    source: https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html
 diagrams:
   - id: codecommit-role-access
     title: Access a repository in another account
@@ -104,6 +107,7 @@ CodeCommit hosts private Git repositories so a team can track file history witho
 - If the question says an IAM user signs in to the console but Git authentication fails, think separate Git credentials, because the console password is not the generated Git password.
 - If the question says deploy from a CodeCommit branch with the EB CLI, think eb codesource, because it selects a repository and branch.
 - If the question says a federated developer needs CodeCommit access, think git-remote-codecommit or the AWS CLI credential helper, because both support temporary credentials.
+- If the question says a new AWS account needs a browser IDE and offers AWS Cloud9, think another tool, because Cloud9 is closed to new customers.
 
 ### Remember
 

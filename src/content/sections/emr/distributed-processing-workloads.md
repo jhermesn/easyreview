@@ -41,6 +41,12 @@ facts:
   - id: managed-scaling
     text: "Amazon EMR managed scaling adds or removes cluster instances automatically as the workload changes, using cluster metrics to balance cost and speed."
     source: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-managed-scaling.html#emr-managed-scaling-overview
+  - id: kinesis-spark
+    text: "EMR 7.1.0 and later include a Spark Structured Streaming connector that reads Kinesis Data Streams with shared-throughput or enhanced fan-out consumers."
+    source: https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-structured-streaming-kinesis.html
+  - id: studio
+    text: "EMR Studio is a web environment with managed Jupyter notebooks that run on EMR clusters; users sign in through IAM or IAM Identity Center."
+    source: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-studio.html
 diagrams:
   - id: emr-node-roles
     title: EMR on EC2 node roles
@@ -117,6 +123,15 @@ cards:
     q: "An Amazon EMR cluster runs Spark jobs whose load changes through the day. How can the cluster add and remove instances automatically to match the workload?"
     a: "Turn on Amazon EMR managed scaling. It resizes the cluster from cluster metrics to balance cost and speed."
     facts: [managed-scaling]
+  - id: emr-093
+    q: "A Spark Structured Streaming application on Amazon EMR reads from Apache Kafka and must read from Amazon Kinesis Data Streams. Is a move to another framework needed?"
+    a: "No. From EMR 7.1.0 the release includes a Kinesis Data Streams connector for Spark, so the source changes and the framework stays."
+    trap: true
+    facts: [kinesis-spark]
+  - id: emr-094
+    q: "Data scientists need notebooks on Amazon EMR clusters and must sign in with their company identities. Which feature fits?"
+    a: "EMR Studio. It offers managed Jupyter notebooks on EMR clusters and works with IAM Identity Center."
+    facts: [studio]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -150,6 +165,8 @@ EMR Serverless runs big data frameworks without managing clusters or servers. EM
 - If the question says data-critical HDFS with cheaper extra compute, think On-Demand primary and core nodes plus Spot task nodes, because task nodes do not store HDFS data.
 - If the question says tolerate a primary node failure, think three primary nodes, because EMR can fail over to a standby and replace the failed node.
 - If the question says install custom software before EMR applications, think bootstrap action, because it runs before application installation.
+- If the question says Spark on EMR must read a Kinesis stream, think the built-in connector of EMR 7.1.0 and later, because no custom consumer is needed.
+- If the question says notebooks for a team on EMR clusters, think EMR Studio, because it gives managed Jupyter notebooks with sign-in through IAM Identity Center.
 
 ### Remember
 

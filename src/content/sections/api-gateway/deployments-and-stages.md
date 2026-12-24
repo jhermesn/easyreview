@@ -96,6 +96,9 @@ facts:
   - id: stage-cache-sizes
     text: "A REST API stage cache comes in fixed capacities: 0.5, 1.6, 6.1, 13.5, 28.4, 58.2, 118 or 237 GB."
     source: https://docs.aws.amazon.com/apigateway/latest/api/API_Stage.html
+  - id: stage-versions
+    text: "Separate stages of one API can point to different deployments, which gives version control: a test version and a production version run side by side."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-deploy-api.html
 diagrams:
   - id: api-deployment-stage
     title: Publishing a REST API configuration
@@ -255,6 +258,7 @@ A REST API deployment is a fixed snapshot of the API configuration. A stage is t
 - If CloudFormation deploys a REST API before its methods exist, add deployment dependencies on the methods.
 - If the question says a client must bypass a stale cached response, think `Cache-Control: max-age=0` plus `execute-api:InvalidateCache` when authorization is required, because that refreshes the entry.
 - If the question says create a REST API from a definition kept in source control, think OpenAPI import, because API Gateway builds or updates the API from that file.
+- If the question says run two versions of a REST API side by side, think separate stages, because each stage refers to its own deployment.
 
 ### Remember
 

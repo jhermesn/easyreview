@@ -66,6 +66,9 @@ facts:
   - id: low-latency-block
     text: EBS provides block storage for workloads needing low-latency access.
     source: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html
+  - id: encryption-scope
+    text: "An encrypted EBS volume encrypts the data at rest on it, the data moving between the volume and the instance, its snapshots and the volumes created from those snapshots."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/how-ebs-encryption-works.html
 cards:
   - id: ebs-056
     q: What type of root volume does an EBS-backed EC2 instance use?
@@ -121,6 +124,10 @@ cards:
     q: "An application on Amazon EC2 must keep its Amazon EBS data volume while moving to another compatible instance in the same Availability Zone. Can it reuse the volume?"
     a: "Yes. Detach the retained volume and attach it to the replacement instance in the same Availability Zone."
     facts: [same-az, detach-reattach]
+  - id: ebs-143
+    q: "What does Amazon EBS encryption cover besides the data stored on the volume?"
+    a: "Data moving between the volume and the EC2 instance, snapshots of the volume, and volumes created from those snapshots."
+    facts: [encryption-scope]
 ---
 Amazon Elastic Block Store (Amazon EBS) gives EC2 instances network-attached disks (block storage) that keep data when the instance stops.
 
@@ -135,6 +142,8 @@ Amazon Elastic Block Store (Amazon EBS) gives EC2 instances network-attached dis
 - If the question says an EC2 database frequently updates data and needs low-latency block storage, think Amazon EBS, because its volumes suit that access pattern.
 - If the question says back up a volume that is in use, think an EBS snapshot, because the volume can remain in use while the snapshot is created.
 - If the question says a disk for one EC2 instance, think EBS.
+
+- If the question says EC2 disk data must be encrypted at rest and on its way to the instance, think EBS encryption, because it covers both, plus the snapshots.
 
 ### Remember
 

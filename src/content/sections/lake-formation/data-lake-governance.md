@@ -15,6 +15,9 @@ facts:
   - id: athena-data-access
     text: Athena users querying data registered with Lake Formation need IAM permission for lakeformation:GetDataAccess and Lake Formation permissions on the queried resources.
     source: https://docs.aws.amazon.com/athena/latest/ug/lf-athena-user-permissions.html
+  - id: no-charge
+    text: "Lake Formation permissions and cross-account sharing have no charge; standard rates apply for integrated services such as Amazon S3 and the AWS Glue Data Catalog."
+    source: https://aws.amazon.com/lake-formation/pricing/
 cards:
   - id: lake-formation-001
     q: A company must let its ML team read only certain columns of customer tables in an S3 data lake. Which AWS service fits?
@@ -37,6 +40,10 @@ cards:
     q: "How can AWS Lake Formation share AWS Glue Data Catalog tables and underlying Amazon S3 data with another AWS account while keeping fine-grained access control?"
     a: "Use AWS Lake Formation with AWS RAM to share Data Catalog resources across accounts or organizations with fine-grained permissions."
     facts: [cross-account]
+  - id: lake-formation-068
+    q: "Does AWS Lake Formation charge for each permission grant or shared table?"
+    a: "No. Permissions and cross-account sharing are free of charge. Integrated services such as Amazon S3 and the AWS Glue Data Catalog are billed at their own rates."
+    facts: [no-charge]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -59,6 +66,7 @@ Athena users querying registered data also need the IAM action `lakeformation:Ge
 
 ### Remember
 
+- Permissions and cross-account sharing are not charged.
 - Governs S3 data and Glue Data Catalog metadata.
 - Augments IAM with grant and revoke permissions.
 

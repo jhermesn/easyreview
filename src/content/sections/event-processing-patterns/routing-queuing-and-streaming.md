@@ -241,6 +241,7 @@ A shard is one ordered sequence within a Kinesis stream. A consumer is an applic
 - If the question says several applications must reread the original events independently, think Kinesis Data Streams, because each application can read retained records.
 - If the question says filter and enrich one source before sending to one target, think EventBridge Pipes, because that is its integration model.
 - If the question says distribute one notification but let each application work later, think SNS with SQS subscriptions, because SNS sends copies and SQS stores them.
+- If the question says process past records again after a bug fix, think Kinesis Data Streams within its retention, because SQS messages are deleted after processing and Firehose only delivers records.
 
 ### Remember
 

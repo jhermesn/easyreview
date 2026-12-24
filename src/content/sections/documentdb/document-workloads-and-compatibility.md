@@ -21,6 +21,12 @@ facts:
   - id: mysql-aurora
     text: "A MySQL application fits a MySQL-compatible engine such as Amazon Aurora MySQL, which works with the code, tools and applications used with MySQL databases."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
+  - id: use-cases
+    text: "AWS lists user profiles and content management among document database use cases, because documents can hold different attributes without a fixed schema."
+    source: https://docs.aws.amazon.com/documentdb/latest/devguide/document-database-use-cases.html
+  - id: field-queries
+    text: "A document database can be queried by field values, including values inside nested objects, and indexes can speed up those reads; a key-value database returns the whole value for a key."
+    source: https://aws.amazon.com/nosql/document/
 cards:
   - id: documentdb-002
     q: "An instance-based Amazon DocumentDB cluster needs more read capacity and a failover target. What should the team add?"
@@ -49,6 +55,10 @@ cards:
     trap: true
     facts: [mongodb-api, mysql-aurora]
 
+  - id: documentdb-013
+    q: "User profiles are stored as JSON with different attributes per user, and staff search them by many nested fields. Amazon DocumentDB or a key-value store?"
+    a: "DocumentDB. It can query and index fields inside the documents; a key-value store suits lookups by key."
+    facts: [use-cases, field-queries]
 diagrams:
   - id: documentdb-instance-topology
     title: Instance-based cluster
@@ -82,6 +92,7 @@ Amazon DocumentDB is a managed database for applications that use MongoDB. A doc
 - If the question says MongoDB application, think DocumentDB, because it keeps MongoDB drivers and tools. For MySQL, think Aurora MySQL or RDS.
 - If the question says more read capacity and a failover target, think replicas, because replicas serve reads and can be promoted.
 - If the question says a connection must follow the primary after failover, think cluster endpoint, because it connects to the current primary.
+- If the question says ad hoc queries on nested JSON fields, think DocumentDB, because it queries by field values and not only by key.
 
 ### Remember
 

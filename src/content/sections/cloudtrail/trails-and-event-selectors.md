@@ -56,6 +56,12 @@ facts:
   - id: global-service-sources
     text: "IAM, AWS STS and Amazon CloudFront produce global service events, which CloudTrail delivers only to trails that include them. For these services the events are recorded in us-east-1."
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html#cloudtrail-concepts-global-service-events
+  - id: kms-volume
+    text: "AWS KMS calls such as Encrypt, Decrypt and GenerateDataKey typically make up more than 99% of KMS events and are logged as read events; rare calls such as Disable, Delete and ScheduleKey are write events."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html
+  - id: sns-data-events
+    text: "SNS Publish and PublishBatch calls on a topic are CloudTrail data events, so they are logged only when the resource type AWS::SNS::Topic is selected."
+    source: https://docs.aws.amazon.com/sns/latest/dg/logging-using-cloudtrail.html
 cards:
   - id: cloudtrail-004
     q: A CloudTrail trail existed before an S3 download, but S3 data events were disabled. Can its
@@ -116,6 +122,15 @@ cards:
     a: "**IAM is a global service, and its events are recorded in us-east-1.**\nUse a multi-Region trail, which includes global service events."
     trap: true
     facts: [global-service-sources, console-multi-region]
+  - id: cloudtrail-079
+    q: "CloudTrail cost rises because a data lake decrypts many objects with AWS KMS. Which trail setting lowers it, and which KMS events are still useful to keep?"
+    a: "Exclude KMS events from the trail. To keep rare changes such as Disable, Delete and ScheduleKey, log only write management events instead, because Decrypt and GenerateDataKey are read events."
+    facts: [kms-volume, management-exclusions]
+  - id: cloudtrail-080
+    q: "An AWS CloudTrail trail logs all management events, but calls to Amazon SNS Publish are missing. Why?"
+    a: "Publish is a data event. Select the SNS topic resource type in the data event settings of the trail."
+    trap: true
+    facts: [sns-data-events, data-opt-in]
 ---
 A trail is the CloudTrail configuration that sends selected events to S3 for an ongoing audit record. An event selector is a filter that decides which activity the trail records.
 
@@ -143,6 +158,8 @@ AWS data event selection · Advanced selector fields
 - If the question says audit a Lambda invocation, think data event selectors, because function invocations require explicit selection.
 - If the question says a trail was created in the console, think all enabled Regions, because console-created trails are multi-Region.
 - If the question says IAM, STS or CloudFront activity is missing from a trail, think global service events, because a trail must include them.
+- If the question says CloudTrail cost jumped with heavy use of KMS keys, think excluding KMS events, because calls such as Decrypt are management events in very high volume.
+- If the question says who published to an SNS topic, think data events, because Publish is not a management event.
 
 ### Remember
 

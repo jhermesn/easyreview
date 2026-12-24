@@ -43,6 +43,18 @@ facts:
     text: Consumers should handle records more than once without unintended extra side effects; this is
       idempotent processing.
     source: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html#kinesis-record-processor-duplicates
+  - id: lease-table-name
+    text: "Each KCL application has its own lease table, named after the application by default. Application names must be unique so that two applications do not get the same table."
+    source: https://docs.aws.amazon.com/streams/latest/dev/kcl-dynamoDB.html#kcl-leasetable
+  - id: rebalance-restart
+    text: "Record processors also restart from the last checkpoint when workers are added or removed, because shards are spread over the workers again."
+    source: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html
+  - id: propagation-delay
+    text: "Records reach a shared-throughput consumer after about 200 ms on average with one consumer and about 1,000 ms with five. Enhanced fan-out averages about 70 ms with one or five."
+    source: https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html
+  - id: fan-out-cost
+    text: "Enhanced fan-out adds a charge for data retrieved and one for consumer-shard hours, which shared reads do not have."
+    source: https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html
 cards:
   - id: kinesis-data-streams-021
     q: A consumer uses enhanced fan-out and then restarts after a failed deployment. Does dedicated
@@ -74,6 +86,20 @@ cards:
       - consumer-restart
       - consumer-checkpoint
       - consumer-idempotent
+  - id: kinesis-data-streams-063
+    q: "Two different KCL applications read the same Kinesis data stream, and each one processes only some of the shards. What is the likely cause?"
+    a: "Both use the same application name, so they share one DynamoDB lease table and split the shards. Give each application a unique name."
+    trap: true
+    facts: [lease-table-name, consumer-lease]
+  - id: kinesis-data-streams-064
+    q: "One consumer reads a Kinesis data stream and a delay of about 200 ms is acceptable. Is enhanced fan-out worth it?"
+    a: "No. Shared reads fit and avoid the extra charges for data retrieved and consumer-shard hours. Choose enhanced fan-out for many consumers or lower delay."
+    trap: true
+    facts: [propagation-delay, fan-out-cost]
+  - id: kinesis-data-streams-065
+    q: "A KCL fleet for Kinesis Data Streams adds workers during a peak, and some records are processed twice although nothing failed. Why?"
+    a: "Shards move to the new workers, which restart from the last checkpoint. Work done after that checkpoint is repeated, so processing must be idempotent."
+    facts: [rebalance-restart, consumer-idempotent]
 diagrams:
   - id: kinesis-independent-consumers
     title: Independent consumers keep separate read progress
@@ -151,13 +177,23 @@ Enhanced fan-out gives each registered consumer its own shard read throughput. K
 4. Complete the processing side effect before checkpointing that progress. If the worker crashes between those operations, its replacement starts from the last checkpoint and can repeat the side effect.
 5. Make processing idempotent so a repeated record has no unintended extra effect.
 
+| | Shared reads | Enhanced fan-out |
+|---|---|---|
+| Throughput per shard | 2 MB/s for all consumers | Up to 2 MB/s for each consumer |
+| Average delay | About 200 ms with one consumer, 1,000 ms with five | About 70 ms |
+| Extra cost | None | Data retrieved and consumer-shard hours |
+
 ### Exam cues
 
+- If the question says several consumers need the lowest delay, think enhanced fan-out, because its delay stays near 70 ms as consumers are added.
+- If the question says few consumers and low cost, think shared reads, because enhanced fan-out adds charges.
 - If the question says readers compete for the same shard throughput, think enhanced fan-out, because each registered consumer has independent capacity.
 - If the question says processing completed before a worker crashed but checkpointing did not, think repeated processing after restart, because the saved position still points behind the completed work.
 
 ### Remember
 
+- One KCL application name, one lease table. Two applications need two names.
+- Repeats come from worker failure, scaling, resharding and deployments.
 - Shared reads: 2 MB/s total per shard. Enhanced fan-out: up to 2 MB/s per consumer per shard.
 - Standard and Provisioned: up to 20 registered enhanced fan-out consumers per stream.
 - November 2025: AWS announced up to 50 for On-demand Advantage in supported Regions.

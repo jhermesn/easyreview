@@ -39,6 +39,9 @@ facts:
   - id: bookmark-concurrency
     text: "Glue bookmarks do not support concurrent runs of a job: commits fail with a version mismatch, so set concurrency to 1."
     source: https://docs.aws.amazon.com/glue/latest/dg/glue-troubleshooting-errors.html
+  - id: jdbc-updates
+    text: "On a JDBC source, a job bookmark picks up new rows and misses updated ones, because it looks at primary keys and an updated row has a known key."
+    source: https://docs.aws.amazon.com/glue/latest/dg/glue-troubleshooting-errors.html#error-job-bookmarks-reprocess-data
 cards:
   - id: glue-022
     q: "An AWS Glue job uses the default bookmark setting. Will another run skip previously read input?"
@@ -85,6 +88,11 @@ cards:
     q: "Two concurrent runs of one bookmarked AWS Glue job fail at commit with a version mismatch. What is the fix?"
     a: "Set concurrency to 1. Bookmarks do not support concurrent runs of the job."
     facts: ["bookmark-concurrency"]
+  - id: glue-141
+    q: "An AWS Glue job with bookmarks copies a relational table, but rows edited later never reach the target. Why, and what fits better?"
+    a: "JDBC bookmarks find new keys, and an edited row keeps its old key. Use change data capture, such as AWS DMS, when updates must be copied."
+    trap: true
+    facts: [jdbc-updates]
 ---
 AWS Glue bookmarks store input progress between job runs. Rerunning input also requires an output strategy, because bookmark state does not remove files already written.
 
@@ -100,13 +108,15 @@ AWS Glue bookmarks store input progress between job runs. Rerunning input also r
 | Return to a previous run | Rewind | Moves the replay starting point |
 | Read a bounded historical range | Pause with from and to | Leaves the saved bookmark unchanged |
 
-A JDBC bookmark follows key progression. It is unsuitable for detecting an edit whose bookmark key stays behind the saved value. Keep concurrency at one for bookmarked jobs, because concurrent runs fail at commit; the setting defaults to one. Retry settings restart failed runs, but exclude timeouts.
+A JDBC bookmark follows key progression. It finds new rows and misses edits to rows it has already read, because their keys do not change. Copy updates with change data capture. Keep concurrency at one for bookmarked jobs, because concurrent runs fail at commit; the setting defaults to one. Retry settings restart failed runs, but exclude timeouts.
 
 ### Exam cues
 
 - If the question says a backfill must preserve production progress, think Pause, because it does not advance state.
 - If the question says overwritten S3 files must be reread, think modification time, because bookmarks compare object timestamps.
 - If the question says a source reprocesses everything, check initialization, context and commit, because bookmarking depends on all three.
+
+- If the question says updated database rows must be captured, think change data capture, because a JDBC bookmark follows new keys only.
 
 ### Remember
 

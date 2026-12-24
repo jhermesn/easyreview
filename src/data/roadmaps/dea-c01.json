@@ -1,0 +1,278 @@
+{
+  "cert": "dea-c01",
+  "stages": [
+    {
+      "id": "foundations",
+      "title": {
+        "en": "Foundations",
+        "pt-br": "Fundamentos"
+      },
+      "goal": {
+        "en": "Regions, accounts, networks and the command line tools every pipeline relies on.",
+        "pt-br": "Regiões, contas, redes e as ferramentas de linha de comando que todo pipeline usa."
+      },
+      "units": [
+        "well-architected",
+        "scalable-architectures",
+        "shared-responsibility",
+        "vpc",
+        "ec2",
+        "cli",
+        "sdks"
+      ]
+    },
+    {
+      "id": "data-concepts",
+      "title": {
+        "en": "Data engineering concepts",
+        "pt-br": "Conceitos de engenharia de dados"
+      },
+      "goal": {
+        "en": "Data types, file formats, distributed processing and choosing a store.",
+        "pt-br": "Tipos de dados, formatos de arquivo, processamento distribuído e escolha do armazenamento."
+      },
+      "units": [
+        "data-engineering",
+        "database-design",
+        "ai-ml-fundamentals"
+      ]
+    },
+    {
+      "id": "storage",
+      "title": {
+        "en": "Storage and lakehouses",
+        "pt-br": "Armazenamento e lakehouses"
+      },
+      "goal": {
+        "en": "Amazon S3, block and file storage, and Iceberg tables with their maintenance.",
+        "pt-br": "Amazon S3, armazenamento em bloco e arquivo, e tabelas Iceberg com sua manutenção."
+      },
+      "units": [
+        "s3",
+        "s3-tables",
+        "lakehouse",
+        "ebs",
+        "efs",
+        "backup"
+      ]
+    },
+    {
+      "id": "ingestion",
+      "title": {
+        "en": "Ingestion and migration",
+        "pt-br": "Ingestão e migração"
+      },
+      "goal": {
+        "en": "Moving data in from databases, files, applications and other companies.",
+        "pt-br": "Trazer dados de bancos, arquivos, aplicações e outras empresas."
+      },
+      "units": [
+        "dms",
+        "datasync",
+        "transfer-family",
+        "snow-family",
+        "appflow",
+        "data-exchange",
+        "api-gateway",
+        "appsync",
+        "cloud-adoption"
+      ]
+    },
+    {
+      "id": "streaming",
+      "title": {
+        "en": "Streaming",
+        "pt-br": "Streaming"
+      },
+      "goal": {
+        "en": "Collecting, buffering and processing records as they arrive.",
+        "pt-br": "Coletar, armazenar em buffer e processar registros conforme chegam."
+      },
+      "units": [
+        "kinesis-data-streams",
+        "firehose",
+        "msk",
+        "managed-service-for-apache-flink",
+        "iot-core"
+      ]
+    },
+    {
+      "id": "processing",
+      "title": {
+        "en": "Batch processing and preparation",
+        "pt-br": "Processamento em lote e preparação"
+      },
+      "goal": {
+        "en": "Spark, serverless ETL, visual preparation and data quality rules.",
+        "pt-br": "Spark, ETL serverless, preparação visual e regras de qualidade de dados."
+      },
+      "units": [
+        "glue",
+        "data-preparation",
+        "emr",
+        "lambda",
+        "batch",
+        "ecs",
+        "ecr",
+        "eks",
+        "fargate"
+      ]
+    },
+    {
+      "id": "orchestration",
+      "title": {
+        "en": "Orchestration and events",
+        "pt-br": "Orquestração e eventos"
+      },
+      "goal": {
+        "en": "Running steps in order, reacting to events and repeating work safely.",
+        "pt-br": "Executar etapas em ordem, reagir a eventos e repetir o trabalho com segurança."
+      },
+      "units": [
+        "data-pipelines",
+        "step-functions",
+        "mwaa",
+        "eventbridge",
+        "event-processing-patterns",
+        "sqs",
+        "sns",
+        "ses",
+        "data-pipeline"
+      ]
+    },
+    {
+      "id": "stores",
+      "title": {
+        "en": "Databases",
+        "pt-br": "Bancos de dados"
+      },
+      "goal": {
+        "en": "Relational, key-value, document, graph and in-memory stores for data workloads.",
+        "pt-br": "Bancos relacionais, chave-valor, documento, grafo e em memória para cargas de dados."
+      },
+      "units": [
+        "rds",
+        "aurora",
+        "dynamodb",
+        "documentdb",
+        "neptune",
+        "keyspaces",
+        "elasticache",
+        "memorydb"
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": {
+        "en": "Warehouse, queries and dashboards",
+        "pt-br": "Data warehouse, consultas e dashboards"
+      },
+      "goal": {
+        "en": "Amazon Redshift, Athena, search and business intelligence.",
+        "pt-br": "Amazon Redshift, Athena, busca e business intelligence."
+      },
+      "units": [
+        "redshift",
+        "athena",
+        "opensearch",
+        "quicksight"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": {
+        "en": "AI in data pipelines",
+        "pt-br": "IA em pipelines de dados"
+      },
+      "goal": {
+        "en": "Vectors, knowledge bases and models as sources and steps of a pipeline.",
+        "pt-br": "Vetores, bases de conhecimento e modelos como fontes e etapas de um pipeline."
+      },
+      "units": [
+        "generative-ai",
+        "bedrock",
+        "bedrock-knowledge-bases",
+        "vector-search",
+        "kendra",
+        "textract",
+        "fm-customization",
+        "amazon-q",
+        "sagemaker-ai",
+        "sagemaker-mlops",
+        "ai-security-governance"
+      ]
+    },
+    {
+      "id": "security",
+      "title": {
+        "en": "Security and governance",
+        "pt-br": "Segurança e governança"
+      },
+      "goal": {
+        "en": "Access, encryption, privacy, lineage and sharing with control.",
+        "pt-br": "Acesso, criptografia, privacidade, linhagem e compartilhamento com controle."
+      },
+      "units": [
+        "iam",
+        "iam-identity-center",
+        "cognito",
+        "lake-formation",
+        "data-governance",
+        "sagemaker-unified-studio",
+        "kms",
+        "secrets-manager",
+        "macie",
+        "organizations",
+        "multi-account-strategy",
+        "resource-access-manager",
+        "privatelink",
+        "waf",
+        "shield",
+        "route53",
+        "cloudfront"
+      ]
+    },
+    {
+      "id": "operations",
+      "title": {
+        "en": "Delivery, monitoring and cost",
+        "pt-br": "Entrega, monitoramento e custo"
+      },
+      "goal": {
+        "en": "Infrastructure as code, CI/CD, logs and audit for data pipelines.",
+        "pt-br": "Infraestrutura como código, CI/CD, logs e auditoria para pipelines de dados."
+      },
+      "units": [
+        "cloudformation",
+        "cdk",
+        "sam",
+        "codepipeline",
+        "codebuild",
+        "codedeploy",
+        "codecommit",
+        "testing-in-pipelines",
+        "cloudwatch",
+        "cloudtrail",
+        "config",
+        "adot",
+        "managed-grafana",
+        "systems-manager",
+        "billing-and-cost-management"
+      ]
+    },
+    {
+      "id": "reference-architectures",
+      "title": {
+        "en": "Reference architectures",
+        "pt-br": "Arquiteturas de referência"
+      },
+      "goal": {
+        "en": "Complete designs that combine the services above, as scenario questions describe them.",
+        "pt-br": "Arquiteturas completas que combinam os serviços acima, como as questões de cenário descrevem."
+      },
+      "units": [
+        "reference-architectures"
+      ]
+    }
+  ]
+}

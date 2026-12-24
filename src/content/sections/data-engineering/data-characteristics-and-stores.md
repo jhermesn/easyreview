@@ -39,6 +39,18 @@ facts:
   - id: star-scd
     text: "In a star schema, fact-table measures join to descriptive dimension tables; a type 1 slowly changing dimension keeps only the latest value, and type 2 keeps every version with dates and flags."
     source: https://aws.amazon.com/blogs/big-data/implement-a-slowly-changing-dimension-in-amazon-redshift/
+  - id: semi-structured
+    text: "Semi-structured data sits between the two other shapes: tags or keys, such as a date or topic, describe content that has no fixed relational schema."
+    source: https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/
+  - id: schema-on-read
+    text: "Athena uses schema-on-read: it applies the table schema when a query reads the data and does not change the files in S3."
+    source: https://docs.aws.amazon.com/athena/latest/ug/creating-tables.html
+  - id: stream-read
+    text: "Records in Kinesis Data Streams are typically available to consumers in less than one second, so applications can process them in real time."
+    source: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+  - id: stream-load
+    text: "Data Firehose buffers incoming records to a size or for a time before it delivers them to destinations such as S3."
+    source: https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html
 cards:
   - id: data-engineering-001
     q: "An Amazon Redshift pipeline receives JSON whose nested fields change. Which type allows SQL analysis without redefining each nested structure?"
@@ -78,8 +90,20 @@ cards:
     q: "An Amazon Redshift customer dimension must report old orders under the address the customer had then. Which slowly changing dimension type fits?"
     a: "Type 2. It adds a new version with dates and flags; type 1 keeps only the latest value."
     facts: [star-scd]
+  - id: data-engineering-097
+    q: "JSON events share some keys, but each event can carry extra ones. Is this structured, semi-structured or unstructured data?"
+    a: "Semi-structured. Keys describe the values, yet no fixed relational schema applies. A text document or video alone is unstructured."
+    facts: [semi-structured, shapes]
+  - id: data-engineering-098
+    q: "The columns of raw files in Amazon S3 are still being decided. Does schema-on-read in Amazon Athena or a predefined warehouse schema fit better?"
+    a: "Schema-on-read. Athena applies the table definition at query time and leaves the files as they are, so a new definition needs no reload."
+    facts: [schema-on-read, lakehouse]
+  - id: data-engineering-099
+    q: "Data must arrive in Amazon S3 within minutes and needs no custom consumer. Another application must react to each record within a second. Which streaming service fits each?"
+    a: "Amazon Data Firehose for the S3 load, because it buffers and then delivers.\nKinesis Data Streams for the application, because consumers can read records in under a second."
+    facts: [stream-load, stream-read]
 ---
-Volume, velocity, variety and access pattern guide storage choices. Tables with fixed schemas are structured data. Large text documents, audio and video are unstructured. Semi-structured JSON has nested fields that can vary between records.
+Volume, velocity, variety and access pattern guide storage choices. Tables with fixed schemas are structured data. Large text documents, audio and video are unstructured. Semi-structured data, such as JSON, has keys that describe its values but no fixed relational schema, so fields can vary between records.
 
 ### How it works
 
@@ -105,6 +129,9 @@ Volume, velocity, variety and access pattern guide storage choices. Tables with 
 - If the question says nested JSON changes without redefining warehouse columns, think SUPER, because its nested structure can vary.
 - If the question says transform before writing to the target, think ETL, because processing precedes loading.
 - If the question says load JSON and then reshape it with warehouse SQL, think ELT, because transformation follows loading.
+- If the question says schema-on-read, think data lake with Athena, because the schema applies when the query runs. Schema-on-write means the warehouse schema is defined before the load.
+- If the question says react to records as they arrive, think Kinesis Data Streams, because consumers read them within about a second.
+- If the question says load a stream into S3 without writing a consumer, think Data Firehose, because it buffers and delivers.
 
 ### Remember
 

@@ -36,6 +36,18 @@ facts:
   - id: lf-sharing
     text: "Lake Formation cross-account grants share Data Catalog databases and tables through AWS RAM, with table-level and column-level protections."
     source: https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html
+  - id: ancestors
+    text: "Every operation on a Glue Data Catalog resource needs permission on that resource and on all its ancestors: a table action covers the table, its database and the catalog."
+    source: https://docs.aws.amazon.com/glue/latest/dg/glue-specifying-resource-arns.html
+  - id: delete-children
+    text: "Delete operations in the Data Catalog also need permission on all children, so deleting a database covers its tables and user-defined functions as well."
+    source: https://docs.aws.amazon.com/glue/latest/dg/glue-specifying-resource-arns.html
+  - id: athena-level
+    text: "IAM policies on Glue actions can limit Athena users to chosen databases and tables, but not to single partitions in a table; column, row and cell limits belong to Lake Formation."
+    source: https://docs.aws.amazon.com/athena/latest/ug/fine-grained-access-to-glue-resources.html
+  - id: athena-drop
+    text: "Athena DROP TABLE needs glue:DeleteTable, plus glue:DeletePartition when the table is partitioned; DROP DATABASE needs glue:DeleteDatabase, and glue:DeleteTable for the tables inside."
+    source: https://docs.aws.amazon.com/athena/latest/ug/fine-grained-access-to-glue-resources.html
 cards:
   - id: glue-082
     q: "Does attaching AWSGlueServiceRole prove an AWS Glue job can read every required S3 input?"
@@ -83,6 +95,25 @@ cards:
     a: "Encrypt the catalog with a customer managed key. The AWS managed key does not work across accounts."
     facts: ["cross-key"]
     trap: true
+  - id: glue-117
+    q: "An IAM policy allows `glue:GetTable` only on a table ARN of the AWS Glue Data Catalog, and the call is denied. What is missing?"
+    a: "The database and catalog ARNs. A Data Catalog action needs permission on the resource and all its ancestors."
+    trap: true
+    facts: [ancestors]
+  - id: glue-118
+    q: "An IAM policy allows `glue:DeleteDatabase` on the catalog and database ARNs of the AWS Glue Data Catalog. Why can the delete still be denied?"
+    a: "Deletes also need permission on every child, so add the tables and user-defined functions of that database."
+    trap: true
+    facts: [delete-children]
+  - id: glue-119
+    q: "Athena analysts must be able to drop tables but never databases. How can IAM express that?"
+    a: "Allow `glue:DeleteTable` and leave out `glue:DeleteDatabase`. Athena DDL is authorized by the matching AWS Glue actions.\nPartitioned tables also need `glue:DeletePartition`."
+    facts: [athena-drop]
+  - id: glue-120
+    q: "Can an IAM policy on AWS Glue actions limit an Athena user to one partition or a few columns of a table?"
+    a: "No. IAM stops at databases and tables. Use Lake Formation for column, row or cell limits."
+    trap: true
+    facts: [athena-level]
 ---
 AWS Glue separates catalog metadata access from access to the files it describes. A usable shared table needs permissions for its catalog, storage and any encryption keys involved.
 
@@ -90,11 +121,14 @@ AWS Glue separates catalog metadata access from access to the files it describes
 
 1. Group table definitions in catalog databases.
 2. Scope catalog policy statements to the operations and resources they support. Give the execution role access to its actual S3 locations and required KMS keys.
+Name the whole path in the policy: table, database and catalog. A delete needs the children too.
 3. For resource-policy sharing, grant catalog access from the owner and receiving accounts, then grant access to the underlying S3 data.
 For sharing with table or column control, use Lake Formation grants, which share through AWS RAM.
 4. Select catalog metadata encryption separately from the security configuration for job output, logs and bookmarks.
 
 The catalog can also encrypt stored connection passwords. To let another account query an encrypted catalog through Athena, use a customer managed key.
+
+Athena statements follow the same rule. `DROP TABLE` and `DROP DATABASE` are separate Glue actions, so a policy can allow one without the other.
 
 | Permission or setting | Protects or enables | Additional requirement |
 |---|---|---|
@@ -109,9 +143,13 @@ The catalog can also encrypt stored connection passwords. To let another account
 - If the question says the wrong account catalog is queried, think CatalogId, because omission selects the caller account.
 - If the question says callers lack direct catalog key access, check delegated KMS operations, because Glue can use a configured role.
 
+- If the question says stop users from dropping databases in Athena, think `glue:DeleteDatabase`, because Athena DDL is authorized by Glue actions.
+- If the question says limit users to some columns or rows, think Lake Formation, because IAM on Glue actions stops at the table.
+
 ### Remember
 
 - The documented table-read policy includes catalog, database and table ARNs.
+- Any catalog action: the resource plus its ancestors. Delete: the children as well.
 - `iam:PassRole` allows the user to supply an execution role.
 - Cross-account `CatalogId` is the owner account ID.
 - Turning off catalog encryption does not decrypt existing objects.

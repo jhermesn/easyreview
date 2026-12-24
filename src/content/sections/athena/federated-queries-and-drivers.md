@@ -39,6 +39,21 @@ facts:
   - id: driver-idc
     text: "Athena JDBC and ODBC drivers support single sign-on through IAM Identity Center, propagating the user's identity and permissions to Athena from tools such as Power BI or Tableau."
     source: https://docs.aws.amazon.com/athena/latest/ug/jdbc-v3-driver.html
+  - id: jdbc-java
+    text: "The Athena JDBC driver is a set of Java .jar files that a custom Java application needs on its classpath."
+    source: https://docs.aws.amazon.com/athena/latest/ug/jdbc-v3-driver-getting-started.html
+  - id: odbc-dsn
+    text: "The Athena ODBC driver is installed on the client computer, where SQL tools connect through a configured data source name (DSN)."
+    source: https://docs.aws.amazon.com/athena/latest/ug/odbc-v2-driver-getting-started-windows.html
+  - id: fine-grained
+    text: "Connectors registered as a Glue Data Catalog, such as Redshift, DynamoDB, MySQL and Snowflake, can use Lake Formation fine-grained access control."
+    source: https://docs.aws.amazon.com/athena/latest/ug/register-connection-as-gdc.html
+  - id: cross-account
+    text: "A Lambda connector can be shared with another account, whose users need permission to invoke the function and read the spill bucket; sources registered in the Glue Data Catalog use its cross-account features instead."
+    source: https://docs.aws.amazon.com/athena/latest/ug/xacct-fed-query-enable.html
+  - id: passthrough
+    text: "A passthrough query sends a full query in the language of the source to run there; it is read only and works neither with sources registered as a Glue Data Catalog nor with Lake Formation fine-grained control."
+    source: https://docs.aws.amazon.com/athena/latest/ug/federated-query-passthrough.html
 cards:
   - id: athena-037
     q: An Athena analyst wants to combine S3 data with a supported relational source without first loading all source records into S3. Which capability fits?
@@ -82,6 +97,22 @@ cards:
     q: "Users of a BI tool must query Athena through JDBC with their own corporate identities and permissions. Which sign-in option avoids shared access keys?"
     a: "IAM Identity Center single sign-on in the driver, which propagates the user's identity to Athena. SAML 2.0 federation is also supported."
     facts: [driver-idc, driver-access]
+  - id: athena-097
+    q: "A desktop reporting tool that is not written in Java must connect to Amazon Athena. JDBC or ODBC, and what is configured?"
+    a: "**ODBC**. Install the driver on the computer and configure a data source name (DSN) that the tool uses.\nJDBC is for Java applications."
+    facts: [odbc-dsn, jdbc-java]
+  - id: athena-098
+    q: "Column and row permissions must also apply to a DynamoDB table queried through Amazon Athena federation. What is needed?"
+    a: "Register the connector as a **Glue Data Catalog** and manage access with Lake Formation."
+    facts: [fine-grained]
+  - id: athena-099
+    q: "An Amazon Athena federated aggregation on MySQL is slow because too many rows leave the source. How can the whole query run in MySQL?"
+    a: "Use a **passthrough query**. It sends the query in the language of the source to run there."
+    facts: [passthrough]
+  - id: athena-100
+    q: "Analysts in another account must use a Lambda-based Amazon Athena connector. Which two permissions do they need from its owner?"
+    a: "To **invoke the Lambda function** and to read its **spill bucket**."
+    facts: [cross-account]
 ---
 Athena Federated Query reads supported sources where they live. A connector translates Athena's requests into source operations, while JDBC drivers let applications submit queries and retrieve results.
 
@@ -106,6 +137,8 @@ Athena Federated Query reads supported sources where they live. A connector tran
 - If the question says DynamoDB costs rise during Athena exploration, think source read capacity, because connector scans consume DynamoDB resources.
 - If the question says preserve Hive metadata, think external Hive connector, because it accesses the existing metastore through Lambda.
 - If the question says JDBC federation metadata configuration, think ProxyAPI, because the driver needs that retrieval method.
+- If the question says run the complete query in the source database from Athena, think a passthrough query, because it pushes the full query down.
+- If the question says fine-grained permissions on federated sources, think a connector registered in the Glue Data Catalog with Lake Formation, because passthrough does not support them.
 
 ### Remember
 
@@ -114,6 +147,8 @@ Athena Federated Query reads supported sources where they live. A connector tran
 - Federated view definitions live in Glue.
 - JDBC 3.x supports reading results directly from S3.
 - JDBC 4.x covers engine version 3 and DuckDB workgroups.
+- JDBC: Java classpath. ODBC: driver and DSN on the client.
+- Passthrough queries are read only.
 
 > **Trap:** A selective SQL filter does not guarantee a DynamoDB key lookup. The connector uses scans for predicate scenarios that do not qualify for hash-key Query calls.
 

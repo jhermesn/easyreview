@@ -116,6 +116,9 @@ facts:
   - id: adaptive-volumes
     text: "gp3a and io2a are EBS Adaptive Volumes: General Purpose and Provisioned IOPS SSD types that bill for the data stored, not the provisioned size."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+  - id: no-shrink
+    text: "A volume modification can increase the size of an EBS volume but not decrease it. To get a smaller one, create a new volume and copy the data to it."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html
 cards:
   - id: ebs-101
     q: "How can an operator preserve the root EBS volume of a running EC2 instance when it terminates?"
@@ -192,6 +195,11 @@ cards:
     q: "An Amazon EC2 database needs Amazon EBS storage with a provisioned IOPS rate and consistent low latency for critical I/O. Which volume family fits?"
     a: "Provisioned IOPS SSD, such as io1 or io2 Block Express. io2 Block Express also targets higher durability than General Purpose SSD."
     facts: [io1, io2]
+  - id: ebs-142
+    q: "An Amazon EBS volume is far larger than its data. Can the team modify it to a smaller size?"
+    a: "No. An EBS volume can grow but not shrink. Create a smaller volume, copy the data and remove the old one."
+    trap: true
+    facts: [no-shrink]
 ---
 Amazon EBS provides block storage through volumes that attach to EC2 instances. It offers solid-state drive (SSD) and hard disk drive (HDD) volume types.
 
@@ -227,6 +235,7 @@ EKS Auto Mode manages block storage without installing the standard EBS CSI cont
 - If the question says a small gp2 disk slows after sustained I/O, think BurstBalance, because its above-baseline performance consumes credits.
 - If the question says storage size is sufficient but performance must increase, think gp3, because IOPS and throughput can be provisioned independently of size.
 - If the question says EKS EBS provisioning fails with UnauthorizedOperation, think CSI controller permissions, because the driver calls AWS APIs.
+- If the question says reduce the size of an EBS volume, think a new volume and a data copy, because modification only increases size.
 
 ### Remember
 

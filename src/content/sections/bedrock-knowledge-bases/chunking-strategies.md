@@ -36,6 +36,9 @@ facts:
   - id: evaluate
     text: "AWS advises keeping a fixed set of test queries labeled with the expected passages and running it after every significant change, including a chunking change."
     source: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf03-bp03.html
+  - id: buffer
+    text: "In semantic chunking, a buffer size of 1 embeds each sentence together with the one before and the one after; a larger buffer captures more context but can add noise, and a smaller one is more precise but can miss context."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
 cards:
   - id: bedrock-knowledge-bases-001
     q: "You create an Amazon Bedrock knowledge base data source and set no chunking option. How is the text split?"
@@ -71,6 +74,10 @@ cards:
     q: "A team wants to know whether a new chunking strategy in its Amazon Bedrock knowledge base is better. What should it do?"
     a: "Run the same labeled test queries before and after the change.\nThe labels show whether the expected passages still come back."
     facts: [evaluate]
+  - id: bedrock-knowledge-bases-072
+    q: "How many sentences does Amazon Bedrock Knowledge Bases semantic chunking embed together with a buffer size of 1, and what does a larger buffer change?"
+    a: "**Three**: the current sentence, the previous one and the next one.\nA larger buffer adds context but also noise."
+    facts: [buffer]
 ---
 Chunking decides which piece of a document can be found and how much of it reaches the model. It is one of the few choices you make before any question arrives, and undoing it means ingesting again.
 
@@ -95,11 +102,13 @@ Chunking decides which piece of a document can be found and how much of it reach
 - If the question says topics change inside one document, think semantic chunking, because it splits by meaning.
 - If the question says documents are pre-split, think no chunking, because each file stays whole.
 - If the question says change the chunking of existing data, think new data source, because the setting is locked.
+- If the question says semantic chunks miss context between neighboring sentences, think a larger buffer size, because more surrounding sentences are embedded together.
 
 ### Remember
 
 - Default: about 300 tokens on sentence boundaries.
 - Semantic settings: maximum tokens, buffer size, breakpoint threshold.
 - Judge a change with the same labeled queries.
+- Buffer size 1: three sentences embedded together.
 
 > **Trap:** A short result list with hierarchical chunking is expected. Several matching children can collapse into one parent.

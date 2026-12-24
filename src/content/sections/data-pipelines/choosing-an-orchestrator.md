@@ -30,6 +30,21 @@ facts:
   - id: arrival-trigger
     text: An EventBridge event can start a Glue workflow when an S3 object arrives, allowing processing to follow irregular arrival times.
     source: https://docs.aws.amazon.com/glue/latest/dg/starting-workflow-eventbridge.html
+  - id: glue-workflow-scope
+    text: "A Glue workflow shows several crawlers, jobs and triggers as one graph, runs and monitors them together, and its triggers can start a job or crawler when another completes."
+    source: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  - id: athena-states
+    text: "Athena GetQueryExecution takes a query execution ID and reports the state of that query as QUEUED, RUNNING, SUCCEEDED, FAILED or CANCELLED."
+    source: https://docs.aws.amazon.com/cli/latest/reference/athena/get-query-execution.html
+  - id: athena-start
+    text: "Athena StartQueryExecution returns only a QueryExecutionId, the unique ID of the query it started."
+    source: https://docs.aws.amazon.com/athena/latest/APIReference/API_StartQueryExecution.html
+  - id: lambda-payload
+    text: "The Step Functions Lambda integration returns the output of the function in the Payload field of the task result, so later states can use it."
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html
+  - id: glue-run-result
+    text: "A Glue job run is described by details such as its arguments, state, error message and execution time."
+    source: https://docs.aws.amazon.com/glue/latest/webapi/API_JobRun.html
 cards:
   - id: data-pipelines-001
     q: A pipeline must run AWS Glue, wait for an Athena query, then choose a publish step based on the result. Which orchestrator fits?
@@ -65,6 +80,19 @@ cards:
     a: No. Keep Scheduler as the timed invocation and use Step Functions to coordinate dependent tasks and recovery branches.
     trap: true
     facts: [scheduled-invocation, cross-service-control]
+  - id: data-pipelines-061
+    q: "An ETL process uses only AWS Glue crawlers and jobs, and the jobs read Amazon S3, Amazon RDS and Amazon Redshift. Does it need Step Functions to run in order?"
+    a: "No. The data sources do not matter: a Glue workflow orders the crawlers and jobs with triggers and monitors them in one graph. Step Functions fits when other AWS services are steps."
+    trap: true
+    facts: [glue-workflow-scope, cross-service-control]
+  - id: data-pipelines-062
+    q: "Code calls Amazon Athena StartQueryExecution and reads the results at once, but the call fails. What is missing?"
+    a: "A check with GetQueryExecution until the state is SUCCEEDED. StartQueryExecution returns only an ID while the query can still be queued or running."
+    facts: [athena-states, athena-start]
+  - id: data-pipelines-063
+    q: "A Step Functions workflow must branch on a row count computed in a task. Is a Lambda task or an AWS Glue job task easier to use for that value?"
+    a: "Lambda. Its return value arrives in the task result. A Glue job run reports run details such as state and errors, so its script would have to store the value elsewhere."
+    facts: [lambda-payload, glue-run-result]
 ---
 
 An orchestrator tracks which processing step can run next. Choose it from the pipeline's dependencies and existing workflow code, then choose a timer or arrival event to start it.
@@ -89,6 +117,8 @@ An orchestrator tracks which processing step can run next. Choose it from the pi
 - If the question says keep Python Airflow DAGs with little rewriting, think provisioned MWAA, because it supports that definition format directly.
 - If the question says coordinate Glue and Athena with conditional publication, think Step Functions Standard, because it combines service tasks and query completion waits.
 - If the question says files arrive irregularly, think an EventBridge arrival trigger, because Glue can start processing when an object arrives.
+- If the question says every step is a Glue job or crawler, think Glue workflow, because it needs no separate orchestrator.
+- If the question says an Athena query is started from code, think the query ID and its state, because the start call does not wait for the result.
 
 ### Remember
 

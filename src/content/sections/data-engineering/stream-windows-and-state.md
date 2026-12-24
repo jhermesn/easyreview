@@ -39,6 +39,9 @@ facts:
   - id: flink-fit
     text: "Apache Flink is streaming-first and strong at low-latency stateful computation, while Spark started as a batch-first framework."
     source: https://aws.amazon.com/blogs/big-data/a-side-by-side-comparison-of-apache-spark-and-apache-flink-for-common-streaming-use-cases/
+  - id: shared-code
+    text: "Spark Streaming takes in data as mini-batches and lets the same application code serve batch and streaming analytics."
+    source: https://aws.amazon.com/what-is/apache-spark/
 diagrams:
   - id: lambda-window-state
     title: Lambda carries state within a window
@@ -95,6 +98,10 @@ cards:
     q: "A team must reprocess the stream in an AWS Glue streaming job, but restarting it resumes where it stopped. What holds that position?"
     a: "The S3 checkpoint. Deleting the checkpoint folder makes the job reprocess the data."
     facts: [checkpoint-location]
+  - id: data-engineering-107
+    q: "A team already has batch logic in Apache Spark on AWS Glue and must apply it to a stream. Why can Spark be preferred over a second framework?"
+    a: "The same application code can serve batch and streaming. Choose Flink instead when low-latency stateful processing matters most."
+    facts: [shared-code, flink-fit]
 ---
 State lets a stream operation remember earlier records. A filter can handle a record alone; a running count or duplicate check depends on prior data. Windows bound the records included in an aggregation.
 
@@ -122,6 +129,7 @@ Tumbling windows do not overlap, sliding windows can, and session windows end af
 - If the question says Lambda partial totals across batches, think tumbling-window state, because invocations share the current window's aggregate.
 - If the question says Glue windowed deduplication with Kinesis, think micro-batches, because real-time mode excludes that source and stateful work.
 - If the question says recover a running Flink application after failure, think checkpoint, because it backs up running progress.
+- If the question says reuse batch code for a stream, think Spark, because one code base serves both.
 
 ### Remember
 

@@ -63,6 +63,12 @@ facts:
   - id: pod-namespace
     text: A Kubernetes namespace groups resources within a cluster.
     source: https://docs.aws.amazon.com/eks/latest/userguide/sample-deployment.html#sample-deployment
+  - id: pod-node-cordon
+    text: "Cordoning an EKS worker node tells the scheduler not to place Pods on it, so the node can be examined without disrupting other workloads."
+    source: https://docs.aws.amazon.com/eks/latest/best-practices/incident-response-and-forensics.html#_cordon_the_worker_node
+  - id: pod-node-taint
+    text: "A NoSchedule taint on a node keeps new Pods from being scheduled on it."
+    source: https://docs.aws.amazon.com/eks/latest/userguide/migrate-stack.html
 cards:
   - id: eks-031
     q: Which diagnostic views help investigate an EKS Pod that does not start?
@@ -118,6 +124,10 @@ cards:
       - pod-auth-log
       - pod-logs-opt-in
       - pod-api-log
+  - id: eks-135
+    q: "One Amazon EKS worker node behaves badly and new Pods keep landing on it. How can a team investigate it first, without terminating it?"
+    a: "Cordon the node, or give it a `NoSchedule` taint. New Pods go elsewhere while the node stays available for inspection."
+    facts: [pod-node-cordon, pod-node-taint]
 ---
 EKS Pod troubleshooting separates placement failures, image retrieval failures, and container startup failures. A Pod is the unit Kubernetes places on a node, the machine that runs it. Start with its state and events, then inspect the component responsible for the failure.
 
@@ -143,7 +153,7 @@ EKS Pod troubleshooting separates placement failures, image retrieval failures, 
 | `controllerManager` | Core reconciliation loops, which maintain desired state |
 | `scheduler` | When and where Pods are placed |
 
-For node-level diagnostics, the EKS log collector gathers logs at `/etc/eks/log-collector-script/eks-log-collector.sh` when installed.
+If the evidence points to one node, cordon it so that no new Pods land there while you look. For node-level diagnostics, the EKS log collector gathers logs at `/etc/eks/log-collector-script/eks-log-collector.sh` when installed.
 
 ### Exam cues
 
@@ -151,6 +161,8 @@ For node-level diagnostics, the EKS log collector gathers logs at `/etc/eks/log-
 - If the question says an image cannot be pulled, think the image path, registry connectivity, and pulling role, because application code cannot start without its image.
 - If the question says find who changed a cluster resource, think `audit`, because it records the responsible users and components.
 - If the question says diagnose IAM authentication, think `authenticator`, because that component handles IAM credential authentication.
+
+- If the question says a node is suspect and must be examined, think cordon, because it stops new placement and keeps the node.
 
 ### Remember
 

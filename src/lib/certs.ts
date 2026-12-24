@@ -107,7 +107,21 @@ export const certs: Cert[] = [
       { id: 'd5', name: 'Networking and Content Delivery', weight: 18 },
     ],
   },
-  { id: 'dea-c01', code: 'DEA-C01', name: 'Data Engineer - Associate', level: 'associate', page: awsCert('certified-data-engineer-associate'), domains: [] },
+  {
+    id: 'dea-c01',
+    code: 'DEA-C01',
+    name: 'Data Engineer - Associate',
+    level: 'associate',
+    page: awsCert('certified-data-engineer-associate'),
+    guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html',
+    draft: true,
+    domains: [
+      { id: 'd1', name: 'Data Ingestion and Transformation', weight: 34 },
+      { id: 'd2', name: 'Data Store Management', weight: 26 },
+      { id: 'd3', name: 'Data Operations and Support', weight: 22 },
+      { id: 'd4', name: 'Data Security and Governance', weight: 18 },
+    ],
+  },
   { id: 'mla-c02', code: 'MLA-C02', name: 'Machine Learning Engineer - Associate', level: 'associate', page: awsCert('certified-machine-learning-engineer-associate'), domains: [], note: 'MLA-C01 is being replaced by MLA-C02' },
   {
     id: 'dop-c02',

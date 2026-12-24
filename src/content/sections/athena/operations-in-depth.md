@@ -43,6 +43,9 @@ facts:
   - id: crawler-schema
     text: "A Glue crawler uses classifiers to infer the format and schema of data and writes the table metadata to the Data Catalog."
     source: https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html
+  - id: partition-api
+    text: "The Glue API has a CreatePartition action that adds one partition to the Data Catalog and a BatchCreatePartition action that adds one or more in a batch, so the program that writes the files can register them."
+    source: https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-partitions.html
 cards:
   - id: athena-015
     q: An Athena administrator runs MSCK REPAIR TABLE against non-Hive date paths and finds
@@ -94,6 +97,10 @@ cards:
     q: "New S3 data for Athena arrives in an unknown format with no table definition. Should the team start with ALTER TABLE ADD PARTITION or an AWS Glue crawler?"
     a: "A crawler. It infers the format and schema and creates the table metadata; ADD PARTITION only registers partitions of a table that already exists."
     facts: [crawler-schema, partition-visibility]
+  - id: athena-096
+    q: "A custom program writes a new S3 partition every few minutes, and Amazon Athena must see it immediately. What is better than a scheduled crawler?"
+    a: "Let the program call the Glue `CreatePartition` or `BatchCreatePartition` API after each write. No crawl or repair has to run."
+    facts: [partition-api, partition-visibility]
 ---
 Athena needs partition locations and a serializer and deserializer, or SerDe, matched to the data format. Partition registration tells it where data lives; projection calculates those locations from rules.
 
@@ -121,6 +128,7 @@ Athena needs partition locations and a serializer and deserializer, or SerDe, ma
 - If the question says MSCK adds nothing despite Hive paths, think `glue:BatchCreatePartition`, because the caller must be authorized to register partitions.
 - If the question says predictable dates with no repeated registration, think projection, because Athena computes paths from configured rules.
 - If the question says reuse projection in Spectrum, think standard partition metadata, because projection applies to Athena queries.
+- If the question says a new partition must be visible right after a program writes it, think the Glue CreatePartition API, because the catalog then does not wait for a crawler.
 
 ### Remember
 
@@ -129,6 +137,7 @@ Athena needs partition locations and a serializer and deserializer, or SerDe, ma
 - MSCK can time out with many partitions and leave registration incomplete; add routine new partitions with ADD PARTITION.
 - Projection types: enum, integer, date, injected.
 - A SerDe parses the table's data format.
+- CreatePartition and BatchCreatePartition register partitions from code.
 
 > **Trap:** MSCK does not discover non-Hive date paths. Register explicit locations or configure projection.
 

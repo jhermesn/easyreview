@@ -144,6 +144,9 @@ facts:
   - id: kms-imported-material
     text: "A customer can import key material into a KMS key and let AWS KMS use a copy of that material."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html
+  - id: dsse-two-layers
+    text: "DSSE-KMS encrypts an object twice on the server side with AES-256, for compliance standards that demand multilayer encryption, while SSE-KMS encrypts it once; DSSE-KMS costs more."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html
 cards:
   - id: s3-014
     q: What encryption does S3 apply to a new upload with no encryption settings?
@@ -279,6 +282,10 @@ cards:
     q: "Can S3 SSE-KMS use customer-provided key material?"
     a: "Yes. Import the material into a customer managed KMS key; KMS uses a copy."
     facts: [kms-imported-material, kms-control]
+  - id: s3-399
+    q: "A standard demands two layers of encryption for objects at rest in Amazon S3, with keys in AWS KMS. Which server-side option fits?"
+    a: "DSSE-KMS. SSE-KMS applies a single layer. DSSE-KMS costs more and cannot use S3 Bucket Keys."
+    facts: [dsse-two-layers, bucket-key-dsse]
 ---
 S3 server-side encryption protects object data at rest, meaning while stored on disk. S3 encrypts data during storage and decrypts it for authorized reads; the encryption option determines who controls the keys.
 
@@ -314,6 +321,7 @@ S3 server-side encryption protects object data at rest, meaning while stored on 
 - If the question says S3 KMS request costs are high, think Bucket Keys, because a short-lived bucket-level key reduces calls to KMS.
 - If the question says S3 uploads must explicitly request KMS encryption, think a bucket-policy deny for a missing or different encryption header, because a default is overridable.
 - If the question says S3 encrypted objects must be shared across accounts, think a customer managed KMS key, because the AWS managed S3 key cannot support that sharing.
+- If the question says multilayer or dual-layer encryption on the S3 side, think DSSE-KMS, because the other server-side options do not add a second layer.
 
 ### Remember
 

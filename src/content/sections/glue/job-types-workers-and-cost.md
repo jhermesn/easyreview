@@ -42,6 +42,15 @@ facts:
   - id: findmatches
     text: "The FindMatches machine learning transform of AWS Glue finds duplicate or matching records even when they share no unique identifier and no field matches exactly. You teach it by labeling example records."
     source: https://docs.aws.amazon.com/glue/latest/dg/machine-learning.html
+  - id: flex-spark
+    text: "Only Spark ETL jobs can use the flexible execution class; it fits time-insensitive work because start and completion times may vary."
+    source: https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html
+  - id: billing
+    text: "Glue bills ETL jobs by the second for the DPUs they use, with a one-minute minimum for Spark jobs on Glue 2.0 or later and for Python shell jobs. Startup and shutdown time is not charged."
+    source: https://aws.amazon.com/glue/pricing/
+  - id: catalog-cost
+    text: "The Data Catalog stores the first million metadata objects and serves the first million requests free each month; tables, table versions and partitions all count as objects."
+    source: https://aws.amazon.com/glue/pricing/
 cards:
   - id: glue-014
     q: "An AWS Glue task runs a small Python script without distributed processing. Which job type and smallest capacity fit?"
@@ -89,6 +98,20 @@ cards:
     q: "Two customer datasets hold the same people with different spellings and no common ID. Which AWS Glue feature can link the duplicate records without custom matching code?"
     a: "The **FindMatches** machine learning transform. You label some example records, and it groups the rows that match.\nJob bookmarks only skip data that was already processed; they do not find duplicates."
     facts: [findmatches, read-less]
+  - id: glue-130
+    q: "Can an AWS Glue Python shell job use Flex execution to lower its price?"
+    a: "No. Flex is offered only for Spark ETL jobs. Python shell saves money by running at 0.0625 DPU."
+    trap: true
+    facts: [flex-spark, python-size]
+  - id: glue-131
+    q: "An AWS Glue 5.0 Spark job runs for 20 seconds. How much time is billed?"
+    a: "One minute. Billing is by the second, with a one-minute minimum on Glue 2.0 or later."
+    facts: [billing]
+  - id: glue-132
+    q: "AWS Glue Data Catalog storage charges grow although the number of tables stays the same. What else counts?"
+    a: "Partitions and table versions. Each one is a metadata object, and storage is billed above the first million objects."
+    trap: true
+    facts: [catalog-cost]
 ---
 AWS Glue job sizing starts with the execution engine and the resource that limits the workload. A processing unit measures compute and memory; worker size determines how much each node receives.
 
@@ -105,19 +128,24 @@ A job that is slow with busy executors and many waiting tasks can scale out. A j
 | Python shell | Small Python scripts | No job bookmarks |
 | G workers | General Spark transformations and joins | Compute and memory grow together |
 | R workers | Memory-intensive Spark jobs | Higher memory-to-CPU ratio |
-| Flex | Tests and loads without urgent deadlines | Lower DPU-hour price; G.1X or G.2X, Glue 3.0 or later |
+| Flex | Tests and loads without urgent deadlines | Spark ETL only; lower DPU-hour price; G.1X or G.2X, Glue 3.0 or later |
+
+Jobs pay for DPU time by the second. The Data Catalog is priced apart from jobs, by stored metadata objects and requests.
 
 ### Exam cues
 
 - If the question says a small Python script needs no Spark, think Python shell, because it offers fractional capacity.
 - If the question says frequent memory failures, think R workers, because each M-DPU provides more memory.
 - If the question says fast startup is essential, think Standard, because Flex targets non-urgent work.
+- If the question says a job must finish by a fixed time, rule out Flex, because its start and completion times may vary.
 - If the question says duplicate records without a shared key, think FindMatches, because it learns from labeled examples.
 
 ### Remember
 
 - Standard DPU: 4 vCPUs and 16 GB; R M-DPU: 32 GB.
 - Python shell capacity: 0.0625 or 1 DPU.
+- Minimum billing: one minute for Spark jobs on Glue 2.0 or later.
+- Data Catalog free tier: one million objects stored and one million requests a month.
 - In December 2026, Glue 6.0 supports the managed balanced scaling profile for Spark ETL.
 - Spark timeout defaults depend on version: 2880 minutes through Glue 4.0, 480 minutes from Glue 5.0.
 - Streaming job timeout stays under seven days.

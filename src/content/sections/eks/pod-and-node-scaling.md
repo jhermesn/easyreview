@@ -43,6 +43,9 @@ facts:
   - id: hpa-kubectl
     text: "The Amazon EKS Horizontal Pod Autoscaler walkthrough requires a kubectl client configured to communicate with the cluster."
     source: https://docs.aws.amazon.com/eks/latest/userguide/horizontal-pod-autoscaler.html#hpa-sample-app
+  - id: keda-events
+    text: "KEDA is an event-driven autoscaler for Kubernetes that scales containers by the number of events to process and works with the Horizontal Pod Autoscaler."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/event-driven-auto-scaling-with-eks-pod-identity-and-keda.html
 diagrams:
   - id: eks-scaling-layers
     title: Replica demand and node capacity are separate
@@ -141,10 +144,11 @@ EKS scaling has separate workload and compute decisions. The Horizontal Pod Auto
 
 1. Give Pods resource requests, the CPU and memory reservations used for placement. Configure HPA with a metric target.
 2. HPA adjusts the replica count to meet its metric target.
-3. When replicas cannot be scheduled, use a compute scaling mechanism.
+3. When load is a backlog of events, use KEDA to drive the replica count. When replicas cannot be scheduled, use a compute scaling mechanism.
 
-| Mechanism | Scaling action | Capacity model |
+| Mechanism | Scaling action | Scope |
 |---|---|---|
+| KEDA | Changes Pod replicas by events waiting, such as messages in a queue | Pods only; pair it with a node scaler |
 | Cluster Autoscaler | Simulates placement and adjusts desired capacity | Existing EC2 Auto Scaling groups |
 | Karpenter | Provisions compute for workload requirements | Instance selection from workload constraints |
 | EKS Auto Mode | Provisions, consolidates, and removes nodes | Managed compute scaling built on Karpenter |
@@ -156,6 +160,8 @@ EKS scaling has separate workload and compute decisions. The Horizontal Pod Auto
 - If the question says install HPA on EKS, think the built-in Kubernetes API resource, because HPA needs a metrics source but no separate HPA installation. Configure kubectl to reach the cluster for the AWS walkthrough.
 - If the question says adjust Pod CPU and memory reservations, think Vertical Pod Autoscaler, because HPA changes replica counts.
 - If the question says HPA increased replicas but they cannot be scheduled, think node capacity and placement constraints, because HPA changes replicas without provisioning nodes.
+
+- If the question says scale Pods on queue depth or stream backlog, think KEDA, because CPU and memory do not show the waiting events.
 
 ### Remember
 

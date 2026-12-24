@@ -39,6 +39,18 @@ facts:
   - id: account-quota
     text: "Athena query quotas are shared by all workgroups in an account and count running plus queued queries; exceeding the active DML quota returns TooManyRequestsException."
     source: https://docs.aws.amazon.com/athena/latest/ug/service-limits.html
+  - id: scan-price
+    text: "With per TB scanned pricing, Athena engine version 3 bills the bytes each query scans, rounded up to the next megabyte, with a 10 MB minimum per query."
+    source: https://aws.amazon.com/athena/pricing/
+  - id: free-statements
+    text: "Per TB scanned pricing does not charge for failed queries or for DDL statements such as CREATE, ALTER and DROP TABLE; a canceled query is billed for the data scanned until then."
+    source: https://aws.amazon.com/athena/pricing/
+  - id: limit-count
+    text: "An Athena workgroup has only one per-query limit but can have several workgroup-wide limits, each a threshold on the data scanned per hour or per day."
+    source: https://docs.aws.amazon.com/athena/latest/ug/workgroups-setting-control-limits-cloudwatch.html
+  - id: cross-region
+    text: "Athena can query S3 data in another Region, but S3 data transfer charges apply and one query can transfer more data than the dataset holds."
+    source: https://docs.aws.amazon.com/athena/latest/ug/querying-across-regions.html
 cards:
   - id: athena-054
     q: An Athena dashboard repeats the same eligible query in one workgroup and tolerates a short freshness delay. Which feature avoids executing it again?
@@ -82,6 +94,19 @@ cards:
     q: "Athena queries look up single customers by ID inside daily partitions. The ID has millions of evenly spread values. Which layout reduces files read?"
     a: "Bucket by customer ID. Bucketing suits high-cardinality, evenly spread columns, and Athena reads only the files of the matching bucket."
     facts: [bucketing]
+  - id: athena-093
+    q: "An Amazon Athena query fails with a syntax error, and another is canceled halfway. Which one is billed under per TB scanned pricing?"
+    a: "Only the **canceled** one, for the data scanned until then. Failed queries and DDL statements are free."
+    trap: true
+    facts: [free-statements]
+  - id: athena-094
+    q: "A team wants one alert on the data its Amazon Athena queries scan each hour, another on the daily total, and a hard stop for any oversized query. Can one workgroup hold all three limits?"
+    a: "Yes. It can have several workgroup-wide limits per hour or day, plus **one** per-query limit."
+    facts: [limit-count]
+  - id: athena-095
+    q: "Amazon Athena in one Region queries a large dataset in a bucket of another Region every day. What drives the cost up, and what fixes it?"
+    a: "S3 **data transfer** between Regions, which can exceed the size of the dataset. Run the queries in the Region of the data."
+    facts: [cross-region]
 ---
 Athena performance depends on the work each query performs and the capacity available to perform it. Distinguish repeated execution, memory pressure and capacity waits before choosing a control.
 
@@ -112,6 +137,7 @@ Athena performance depends on the work each query performs and the capacity avai
 - If the question says dedicated query compute, think a capacity reservation, because it assigns DPUs to selected workgroups.
 - If the question says a large equality join exhausts resources, think smaller right-hand build input, because it must fit across worker memory and can suffer from skew.
 - If the question says a full sort returns only a few rows, think ORDER BY with LIMIT, because Athena has dedicated top-N operations.
+- If the question says Athena costs include unexpected data transfer, think a bucket in another Region, because cross-Region queries pay S3 transfer.
 
 ### Remember
 
@@ -121,6 +147,8 @@ Athena performance depends on the work each query performs and the capacity avai
 - Prepared statements are workgroup specific.
 - Column statistics inform execution plans.
 - Large window functions can exhaust memory; reduce their scope.
+- Per TB scanned: 10 MB minimum per query. DDL and failed queries are free.
+- One per-query limit per workgroup, several workgroup-wide limits.
 
 > **Trap:** Reserving capacity does not remove waits when that capacity is already occupied.
 

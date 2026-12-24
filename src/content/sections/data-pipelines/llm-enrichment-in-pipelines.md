@@ -39,6 +39,12 @@ facts:
   - id: aurora-sql
     text: "Aurora PostgreSQL machine learning provides aws_bedrock.invoke_model to call Bedrock models from SQL code."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/postgresql-ml.html
+  - id: bda
+    text: "Amazon Bedrock Data Automation turns unstructured documents, images, video and audio into structured output without you building the classification and extraction steps."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/bda.html
+  - id: blueprint
+    text: "A Bedrock Data Automation blueprint lists the fields expected in custom output; custom output works for documents, images and audio, while video has standard output."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/bda-how-it-works.html
 cards:
   - id: data-pipelines-033
     q: A Bedrock batch enrichment pipeline must join responses back to source rows. Can it rely on output line positions?
@@ -78,6 +84,10 @@ cards:
     q: "Rows stored in Amazon Aurora PostgreSQL must be classified by an Amazon Bedrock model from within a SQL statement. What provides this?"
     a: "Aurora machine learning, through `aws_bedrock.invoke_model`."
     facts: [aurora-sql]
+  - id: data-pipelines-067
+    q: "A pipeline must extract a fixed set of fields from scanned forms and call recordings with one managed service. What fits in Amazon Bedrock?"
+    a: "Bedrock Data Automation with blueprints. Each blueprint lists the fields to return, and the service handles documents, images and audio."
+    facts: [bda, blueprint]
 ---
 
 A language model can enrich text during a pipeline, for example by translating a field or extracting a structured record. Choose the invocation method from the required response time, then control throughput and the output format before passing results downstream.
@@ -96,6 +106,7 @@ A language model can enrich text during a pipeline, for example by translating a
 | SQL-driven text enrichment | Redshift ML external model | Warehouse IAM role needs Bedrock permissions |
 | SQL call from an operational database | Aurora PostgreSQL `aws_bedrock.invoke_model` | Runs from SQL in the database |
 | Fields extracted into JSON | Bedrock structured outputs | Use a supported model and schema |
+| Fields from documents, images or audio | Bedrock Data Automation blueprint | Video supports standard output only |
 | Input screening before inference | ApplyGuardrail | Configure safeguards appropriate to the text |
 
 ### Exam cues
@@ -103,6 +114,7 @@ A language model can enrich text during a pipeline, for example by translating a
 - If the question says batch output must match original rows, think explicit record IDs, because output order is not guaranteed.
 - If the question says SQL inference is throttled, think Bedrock runtime limits, because a Redshift function does not bypass them.
 - If the question says avoid a wrapper around a workflow model call, think the Step Functions Bedrock integration, because it can invoke the model directly.
+- If the question says structured fields from documents, images, video or audio with little code, think Bedrock Data Automation, because it runs the extraction steps for you.
 
 ### Remember
 

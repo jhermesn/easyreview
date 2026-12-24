@@ -93,6 +93,9 @@ facts:
   - id: replication-source-owner-access
     text: "If the source bucket account does not own an object, the object owner must grant that account READ and READ_ACP through the object ACL before S3 can replicate it."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html
+  - id: mrap-needs-crr
+    text: "An S3 Multi-Region Access Point routes requests for one global endpoint to the closest active bucket; it does not copy data, so Cross-Region Replication must be configured or a read can return a 404 error."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointBucketReplication.html
 diagrams:
   - id: s3-cross-region-replication
     title: Cross-account replication for recovery
@@ -272,6 +275,7 @@ When another account owns an object in the source bucket, obtain `READ` and `REA
 - If the question says a replication time target and CloudWatch visibility are required, think S3 Replication Time Control, because it enables replication metrics and replicates within 15 minutes for 99.9 percent of uploaded objects.
 - If the question says an SSE-KMS replica must be readable in another account, think a destination-owned customer managed KMS key and key policy access for the replication role.
 - If the question says copy every new object to buckets in several Regions, think S3 Replication to multiple destinations, because one source bucket can replicate to many.
+- If the question says one endpoint for buckets in several Regions with the same data, think a Multi-Region Access Point plus CRR, because the access point only routes requests.
 
 ### Remember
 

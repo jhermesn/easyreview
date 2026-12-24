@@ -1,0 +1,2644 @@
+{
+  "cert": "dea-c01",
+  "source": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html",
+  "retrieved": "2026-12-22",
+  "domains": [
+    {
+      "id": "d1",
+      "name": "Data Ingestion and Transformation",
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": "Perform data ingestion.",
+          "items": [
+            {
+              "id": "1.1.s1",
+              "kind": "skill",
+              "text": "Read data from streaming sources (for example, Amazon Kinesis, Amazon Managed Streaming for Apache Kafka [Amazon MSK], Amazon DynamoDB Streams, AWS DMS, AWS Glue, Amazon Redshift).",
+              "sections": [
+                "kinesis-data-streams/basics",
+                "kinesis-data-streams/design-details",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "kinesis-data-streams/enhanced-fan-out-and-checkpoints",
+                "kinesis-data-streams/retention-and-replay",
+                "msk/managed-kafka-clusters",
+                "dynamodb/streams-and-consumer-limits",
+                "dms/basics",
+                "dms/full-load-and-change-data-capture",
+                "dms/design-details",
+                "glue/data-integration-and-catalog",
+                "redshift/basics",
+                "firehose/basics",
+                "firehose/destinations-and-buffering",
+                "managed-service-for-apache-flink/stream-processing-workloads",
+                "reference-architectures/streaming-data-lake",
+                "redshift/streaming-ingestion",
+                "msk/topics-partitions-and-consumers",
+                "msk/connect-and-delivery",
+                "kinesis-data-streams/operations-in-depth",
+                "dms/cdc-sources-and-checkpoints",
+                "event-processing-patterns/durable-fan-out",
+                "reference-architectures/change-data-capture-to-a-lakehouse",
+                "kinesis-data-streams/resharding",
+                "iot-core/certificates-shadows-and-rules"
+              ]
+            },
+            {
+              "id": "1.1.s2",
+              "kind": "skill",
+              "text": "Read data from batch sources (for example, Amazon S3, AWS Glue, Amazon EMR, AWS DMS, Amazon Redshift, AWS Lambda, Amazon AppFlow).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "glue/databrew",
+                "emr/basics",
+                "emr/distributed-processing-workloads",
+                "dms/basics",
+                "dms/full-load-and-change-data-capture",
+                "dms/design-details",
+                "appflow/saas-data-integration",
+                "redshift/design-details",
+                "datasync/basics",
+                "datasync/online-data-transfer",
+                "transfer-family/basics",
+                "transfer-family/managed-file-transfer-endpoints",
+                "data-exchange/third-party-data",
+                "reference-architectures/cost-optimized-batch-processing",
+                "glue/job-bookmarks-and-reruns",
+                "redshift/copy-and-unload",
+                "dms/s3-and-redshift-targets",
+                "dynamodb/exports-and-ttl-archiving",
+                "rds/design-details-6",
+                "redshift/load-formats-credentials-and-spark",
+                "opensearch/s3-ingestion-traces-and-anomalies",
+                "dms/assessments-schema-scope-and-placement"
+              ]
+            },
+            {
+              "id": "1.1.s3",
+              "kind": "skill",
+              "text": "Implement appropriate configuration options for batch ingestion.",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "appflow/saas-data-integration",
+                "firehose/destinations-and-buffering",
+                "firehose/transformations-and-format-conversion",
+                "dms/full-load-and-change-data-capture",
+                "dms/design-details",
+                "redshift/design-details",
+                "datasync/online-data-transfer",
+                "emr/distributed-processing-workloads",
+                "s3/performance-and-large-uploads",
+                "lambda/queue-and-stream-event-sources",
+                "glue/job-types-workers-and-cost",
+                "glue/job-bookmarks-and-reruns",
+                "glue/efficient-reads",
+                "redshift/copy-and-unload",
+                "dms/mappings-lobs-and-validation",
+                "redshift/load-formats-credentials-and-spark",
+                "dms/assessments-schema-scope-and-placement"
+              ]
+            },
+            {
+              "id": "1.1.s4",
+              "kind": "skill",
+              "text": "Consume data APIs.",
+              "sections": [
+                "api-gateway/basics",
+                "api-gateway/design-details",
+                "api-gateway/authentication-and-api-keys",
+                "appflow/saas-data-integration",
+                "data-exchange/third-party-data",
+                "sdks/credential-providers-pagination-and-retries",
+                "cli/pagination-and-error-handling",
+                "appsync/basics",
+                "data-pipelines/data-apis-over-aws-stores",
+                "data-exchange/product-types-and-delivery",
+                "lambda/consuming-external-apis"
+              ]
+            },
+            {
+              "id": "1.1.s5",
+              "kind": "skill",
+              "text": "Set up schedulers by using Amazon EventBridge, Apache Airflow, or time-based schedules for jobs and crawlers.",
+              "sections": [
+                "eventbridge/scheduler",
+                "glue/data-integration-and-catalog",
+                "datasync/basics",
+                "appflow/saas-data-integration",
+                "glue/triggers-and-workflows",
+                "glue/crawlers-and-classifiers",
+                "data-pipelines/choosing-an-orchestrator",
+                "mwaa/environments-dags-and-scaling",
+                "glue/crawler-targets-permissions-and-run-time"
+              ]
+            },
+            {
+              "id": "1.1.s6",
+              "kind": "skill",
+              "text": "Set up event triggers (for example, Amazon S3 Event Notifications, EventBridge).",
+              "sections": [
+                "s3/event-notifications",
+                "eventbridge/basics",
+                "eventbridge/event-buses-and-patterns",
+                "eventbridge/pipes-filtering-and-enrichment",
+                "glue/data-integration-and-catalog",
+                "codepipeline/stages-actions-and-triggers",
+                "reference-architectures/serverless-event-driven-application",
+                "glue/triggers-and-workflows",
+                "glue/crawlers-and-classifiers"
+              ]
+            },
+            {
+              "id": "1.1.s7",
+              "kind": "skill",
+              "text": "Call a Lambda function from Kinesis.",
+              "sections": [
+                "lambda/queue-and-stream-event-sources",
+                "kinesis-data-streams/enhanced-fan-out-and-checkpoints",
+                "kinesis-data-streams/basics",
+                "reference-architectures/streaming-data-lake",
+                "eventbridge/pipes-filtering-and-enrichment",
+                "firehose/transformations-and-format-conversion",
+                "lambda/stream-batching-and-tumbling-windows",
+                "reference-architectures/change-data-capture-to-a-lakehouse"
+              ]
+            },
+            {
+              "id": "1.1.s8",
+              "kind": "skill",
+              "text": "Create allowlists for IP addresses to allow connections to data sources.",
+              "sections": [
+                "vpc/security-groups-and-network-acls",
+                "vpc/ip-addressing-and-nat-instances",
+                "transfer-family/managed-file-transfer-endpoints",
+                "opensearch/log-ingestion-search-and-dashboards",
+                "quicksight/security-and-private-access",
+                "vpc/allowlisting-and-managed-prefix-lists",
+                "waf/web-acl-scope-and-rule-actions"
+              ]
+            },
+            {
+              "id": "1.1.s9",
+              "kind": "skill",
+              "text": "Implement throttling and overcoming rate limits (for example, DynamoDB, Amazon RDS, Kinesis).",
+              "sections": [
+                "dynamodb/capacity-scaling-and-throttling",
+                "dynamodb/dax-read-caching",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "kinesis-data-streams/design-details",
+                "rds/proxy-connection-pooling",
+                "lambda/concurrency-controls",
+                "api-gateway/endpoint-types-and-throttling",
+                "sdks/credential-providers-pagination-and-retries",
+                "s3/performance-and-large-uploads",
+                "step-functions/retry-and-catch",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "data-pipelines/data-apis-over-aws-stores",
+                "msk/topics-partitions-and-consumers",
+                "kinesis-data-streams/operations-in-depth",
+                "kinesis-data-streams/consumer-lag-and-throttling",
+                "firehose/encryption-private-access-and-record-size",
+                "dynamodb/traffic-peaks-scans-and-bulk-deletes",
+                "kinesis-data-streams/resharding"
+              ]
+            },
+            {
+              "id": "1.1.s10",
+              "kind": "skill",
+              "text": "Manage fan-in and fan-out for streaming data distribution.",
+              "sections": [
+                "kinesis-data-streams/enhanced-fan-out-and-checkpoints",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "sns/topics-subscriptions-and-fan-out",
+                "event-processing-patterns/durable-fan-out",
+                "event-processing-patterns/routing-queuing-and-streaming",
+                "eventbridge/event-buses-and-patterns",
+                "firehose/destinations-and-buffering",
+                "dynamodb/streams-and-consumer-limits",
+                "reference-architectures/streaming-data-lake",
+                "msk/connect-and-delivery",
+                "kinesis-data-streams/operations-in-depth"
+              ]
+            },
+            {
+              "id": "1.1.s11",
+              "kind": "skill",
+              "text": "Describe replayability of data ingestion pipelines.",
+              "sections": [
+                "kinesis-data-streams/retention-and-replay",
+                "kinesis-data-streams/enhanced-fan-out-and-checkpoints",
+                "eventbridge/archive-and-replay",
+                "sqs/dead-letter-queues-and-redrive",
+                "s3/versioning-and-delete-markers",
+                "event-processing-patterns/routing-queuing-and-streaming",
+                "glue/job-bookmarks-and-reruns",
+                "data-pipelines/replayable-and-idempotent-pipelines",
+                "msk/topics-partitions-and-consumers",
+                "msk/broker-types-and-storage",
+                "dms/cdc-sources-and-checkpoints",
+                "reference-architectures/change-data-capture-to-a-lakehouse"
+              ]
+            },
+            {
+              "id": "1.1.s12",
+              "kind": "skill",
+              "text": "Define stateful and stateless data transactions.",
+              "sections": [
+                "managed-service-for-apache-flink/stream-processing-workloads",
+                "scalable-architectures/scaling-state-and-coupling",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "data-engineering/stream-windows-and-state",
+                "managed-service-for-apache-flink/parallelism-scaling-and-operations",
+                "lambda/stream-batching-and-tumbling-windows"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Transform and process data.",
+          "items": [
+            {
+              "id": "1.2.s1",
+              "kind": "skill",
+              "text": "Optimize container usage for performance needs (for example, Amazon EKS, Amazon ECS).",
+              "sections": [
+                "ecs/task-definitions-tasks-and-services",
+                "ecs/service-auto-scaling",
+                "fargate/compute-and-isolation",
+                "eks/cluster-compute-options",
+                "eks/pod-and-node-scaling",
+                "emr/distributed-processing-workloads",
+                "batch/managed-batch-computing",
+                "emr/serverless-and-emr-on-eks",
+                "ecs/task-sizing-for-data-jobs",
+                "ecr/basics",
+                "ecr/repositories-and-image-tags",
+                "eks/shared-storage-and-node-capacity",
+                "eks/pod-troubleshooting"
+              ]
+            },
+            {
+              "id": "1.2.s2",
+              "kind": "skill",
+              "text": "Connect to different data sources (for example, Java Database Connectivity [JDBC], Open Database Connectivity [ODBC]).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "rds/proxy-connection-pooling",
+                "glue/connections-and-vpc-access",
+                "athena/federated-queries-and-drivers",
+                "redshift/cluster-architecture-and-availability",
+                "lambda/vpc-connectivity",
+                "glue/crawler-targets-permissions-and-run-time"
+              ]
+            },
+            {
+              "id": "1.2.s3",
+              "kind": "skill",
+              "text": "Integrate data from multiple sources.",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "appflow/saas-data-integration",
+                "redshift/design-details",
+                "athena/partitions-and-columnar-formats",
+                "emr/distributed-processing-workloads",
+                "managed-service-for-apache-flink/stream-processing-workloads",
+                "reference-architectures/streaming-data-lake",
+                "glue/dynamicframe-transforms",
+                "redshift/federated-queries-and-zero-etl",
+                "athena/federated-queries-and-drivers",
+                "reference-architectures/change-data-capture-to-a-lakehouse",
+                "sagemaker-ai/feature-store-and-training-data"
+              ]
+            },
+            {
+              "id": "1.2.s4",
+              "kind": "skill",
+              "text": "Optimize costs while processing data.",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "emr/distributed-processing-workloads",
+                "ec2/purchasing-options",
+                "ec2/fleets-and-spot-requests",
+                "batch/managed-batch-computing",
+                "athena/partitions-and-columnar-formats",
+                "reference-architectures/cost-optimized-batch-processing",
+                "glue/job-types-workers-and-cost",
+                "redshift/node-types-serverless-and-cost",
+                "athena/operations-in-depth",
+                "athena/performance-and-cost-controls",
+                "emr/instance-fleets-scaling-and-cost",
+                "emr/serverless-and-emr-on-eks",
+                "billing-and-cost-management/cost-explorer",
+                "billing-and-cost-management/budgets",
+                "billing-and-cost-management/cost-allocation-tags",
+                "billing-and-cost-management/data-transfer-costs",
+                "ec2/instance-types",
+                "ec2/instance-type-names"
+              ]
+            },
+            {
+              "id": "1.2.s5",
+              "kind": "skill",
+              "text": "Implement data transformation services based on requirements (for example, Amazon EMR, AWS Glue, Lambda, Amazon Redshift).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "glue/databrew",
+                "emr/basics",
+                "emr/distributed-processing-workloads",
+                "managed-service-for-apache-flink/stream-processing-workloads",
+                "firehose/transformations-and-format-conversion",
+                "redshift/basics",
+                "redshift/data-warehouse-workloads",
+                "lambda/memory-timeout-and-snapstart",
+                "batch/managed-batch-computing",
+                "data-pipeline/legacy-data-workflows",
+                "glue/job-types-workers-and-cost",
+                "data-preparation/databrew-projects-recipes-and-jobs",
+                "data-pipelines/choosing-a-processing-engine",
+                "redshift/upserts-procedures-and-maintenance",
+                "emr/serverless-and-emr-on-eks",
+                "ec2/instance-types",
+                "ec2/instance-type-names"
+              ]
+            },
+            {
+              "id": "1.2.s6",
+              "kind": "skill",
+              "text": "Transform data between formats (for example, from .csv to Apache Parquet).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "athena/partitions-and-columnar-formats",
+                "firehose/transformations-and-format-conversion",
+                "dms/design-details",
+                "data-engineering/file-formats-and-compression",
+                "athena/views-ctas-and-unload",
+                "dms/s3-and-redshift-targets",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse"
+              ]
+            },
+            {
+              "id": "1.2.s7",
+              "kind": "skill",
+              "text": "Troubleshoot and debug common transformation failures and performance issues.",
+              "sections": [
+                "emr/distributed-processing-workloads",
+                "athena/partitions-and-columnar-formats",
+                "firehose/delivery-failures-and-backup",
+                "lambda/operations-troubleshooting",
+                "lambda/queue-and-stream-event-sources",
+                "step-functions/retry-and-catch",
+                "kinesis-data-streams/operations-troubleshooting",
+                "cloudwatch/logs-insights",
+                "glue/job-monitoring-and-troubleshooting",
+                "redshift/workload-management-and-concurrency-scaling",
+                "redshift/query-tuning-and-system-views",
+                "emr/spark-tuning-and-troubleshooting",
+                "kinesis-data-streams/consumer-lag-and-throttling",
+                "redshift/slow-query-logs-and-metrics",
+                "eks/pod-troubleshooting"
+              ]
+            },
+            {
+              "id": "1.2.s8",
+              "kind": "skill",
+              "text": "Create data APIs to make data available to other systems by using AWS services.",
+              "sections": [
+                "api-gateway/basics",
+                "api-gateway/integrations-and-monitoring",
+                "api-gateway/design-details",
+                "api-gateway/authentication-and-api-keys",
+                "api-gateway/endpoint-types-and-throttling",
+                "appsync/basics",
+                "lambda/design-details",
+                "reference-architectures/serverless-event-driven-application",
+                "data-pipelines/data-apis-over-aws-stores",
+                "api-gateway/service-integrations-and-mapping-templates",
+                "waf/basics",
+                "shield/basics",
+                "cloudfront/basics",
+                "route53/basics",
+                "shield/standard-and-advanced-protection",
+                "route53/public-zone-delegation",
+                "cloudfront/ttl-stale-content-and-invalidation",
+                "api-gateway/deployments-and-stages"
+              ]
+            },
+            {
+              "id": "1.2.s9",
+              "kind": "skill",
+              "text": "Define volume, velocity, and variety of data (for example, structured data, unstructured data).",
+              "sections": [
+                "ai-ml-fundamentals/types-of-data",
+                "data-engineering/data-characteristics-and-stores"
+              ]
+            },
+            {
+              "id": "1.2.s10",
+              "kind": "skill",
+              "text": "Integrate large language models (LLMs) for data processing.",
+              "sections": [
+                "bedrock/foundation-models-on-bedrock",
+                "bedrock/pricing-and-throughput",
+                "bedrock/prompt-management-and-flows",
+                "bedrock/knowledge-bases-and-rag",
+                "generative-ai/tokens-and-embeddings",
+                "data-pipelines/llm-enrichment-in-pipelines",
+                "kendra/intelligent-search",
+                "amazon-q/generative-ai-assistant",
+                "generative-ai/inference-parameters",
+                "bedrock/inference-apis-and-request-formats",
+                "bedrock/invocation-permissions",
+                "sagemaker-ai/inference-options",
+                "textract/document-text-extraction",
+                "fm-customization/choosing-a-customization-approach",
+                "bedrock/batch-inference-jobs"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Orchestrate data pipelines.",
+          "items": [
+            {
+              "id": "1.3.s1",
+              "kind": "skill",
+              "text": "Use orchestration services to build workflows for data ETL pipelines (for example, Lambda, EventBridge, Amazon Managed Workflows for Apache Airflow [Amazon MWAA], AWS Step Functions, AWS Glue workflows).",
+              "sections": [
+                "step-functions/basics",
+                "step-functions/standard-and-express",
+                "step-functions/service-integration-patterns",
+                "step-functions/design-details-2",
+                "eventbridge/event-buses-and-patterns",
+                "eventbridge/scheduler",
+                "glue/data-integration-and-catalog",
+                "data-pipeline/legacy-data-workflows",
+                "glue/triggers-and-workflows",
+                "data-pipelines/choosing-an-orchestrator",
+                "mwaa/environments-dags-and-scaling",
+                "step-functions/distributed-map",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse",
+                "batch/jobs-queues-and-compute-environments"
+              ]
+            },
+            {
+              "id": "1.3.s2",
+              "kind": "skill",
+              "text": "Build data pipelines for performance, availability, scalability, resiliency, and fault tolerance.",
+              "sections": [
+                "step-functions/retry-and-catch",
+                "step-functions/standard-and-express",
+                "lambda/invocation-and-retries",
+                "lambda/async-destinations-and-dead-letter-queues",
+                "sqs/dead-letter-queues-and-redrive",
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "event-processing-patterns/durable-fan-out",
+                "emr/distributed-processing-workloads",
+                "firehose/delivery-failures-and-backup",
+                "reference-architectures/streaming-data-lake",
+                "reference-architectures/serverless-event-driven-application",
+                "glue/job-bookmarks-and-reruns",
+                "data-pipelines/replayable-and-idempotent-pipelines",
+                "mwaa/environments-dags-and-scaling",
+                "emr/instance-fleets-scaling-and-cost",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse",
+                "well-architected/framework-pillars",
+                "emr/cluster-storage-and-durability"
+              ]
+            },
+            {
+              "id": "1.3.s3",
+              "kind": "skill",
+              "text": "Implement and maintain serverless workflows.",
+              "sections": [
+                "step-functions/standard-and-express",
+                "step-functions/service-integration-patterns",
+                "step-functions/design-details-2",
+                "step-functions/retry-and-catch",
+                "sam/templates-and-globals",
+                "reference-architectures/serverless-event-driven-application"
+              ]
+            },
+            {
+              "id": "1.3.s4",
+              "kind": "skill",
+              "text": "Use notification services to send alerts (for example, Amazon SNS, Amazon SQS).",
+              "sections": [
+                "sns/topics-subscriptions-and-fan-out",
+                "sns/subscription-filters",
+                "sqs/basics",
+                "sqs/standard-and-fifo-queues",
+                "sqs/visibility-retention-and-polling",
+                "sqs/dead-letter-queues-and-redrive",
+                "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/metric-filters-and-patterns",
+                "eventbridge/event-buses-and-patterns",
+                "data-pipelines/pipeline-monitoring-and-alerts",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse",
+                "sqs/large-payloads",
+                "ses/email-sending"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Apply programming concepts.",
+          "items": [
+            {
+              "id": "1.4.s1",
+              "kind": "skill",
+              "text": "Optimize code to reduce runtime for data ingestion and transformation.",
+              "sections": [
+                "athena/partitions-and-columnar-formats",
+                "lambda/memory-timeout-and-snapstart",
+                "emr/distributed-processing-workloads",
+                "kinesis-data-streams/design-details",
+                "s3/performance-and-large-uploads",
+                "dynamodb/indexes-and-read-consistency",
+                "glue/efficient-reads",
+                "data-engineering/distributed-processing-with-spark",
+                "data-engineering/joins-and-data-skew",
+                "data-engineering/sql-aggregation-windows-and-pivots",
+                "redshift/query-tuning-and-system-views",
+                "athena/performance-and-cost-controls",
+                "emr/spark-tuning-and-troubleshooting",
+                "kinesis-data-streams/operations-in-depth",
+                "redshift/slow-query-logs-and-metrics"
+              ]
+            },
+            {
+              "id": "1.4.s2",
+              "kind": "skill",
+              "text": "Configure Lambda functions to meet concurrency and performance needs.",
+              "sections": [
+                "lambda/concurrency-controls",
+                "lambda/memory-timeout-and-snapstart",
+                "lambda/design-details-3",
+                "lambda/queue-and-stream-event-sources",
+                "lambda/invocation-and-retries"
+              ]
+            },
+            {
+              "id": "1.4.s3",
+              "kind": "skill",
+              "text": "Use programming languages and frameworks for data engineering (for example, Python, SQL, Scala, R, Java, Bash, PowerShell).",
+              "sections": [
+                "lambda/packages-layers-and-extensions",
+                "lambda/operations-troubleshooting",
+                "cdk/basics",
+                "redshift/basics",
+                "emr/distributed-processing-workloads",
+                "glue/data-integration-and-catalog",
+                "glue/dynamicframe-transforms",
+                "glue/notebooks-and-job-libraries",
+                "data-engineering/distributed-processing-with-spark",
+                "data-engineering/sql-aggregation-windows-and-pivots",
+                "redshift/upserts-procedures-and-maintenance",
+                "data-engineering/sql-joins-keys-and-text-filters"
+              ]
+            },
+            {
+              "id": "1.4.s4",
+              "kind": "skill",
+              "text": "Use software engineering best practices for data engineering (for example, version control, testing, logging, monitoring).",
+              "sections": [
+                "codecommit/repositories-and-git-access",
+                "testing-in-pipelines/test-types-and-stage-placement",
+                "lambda/test-events-and-structured-logs",
+                "cloudwatch/basics",
+                "cloudwatch/log-groups-and-retention",
+                "cloudwatch/logs-insights",
+                "sam/build-package-and-deploy",
+                "glue/notebooks-and-job-libraries",
+                "data-preparation/glue-data-quality-rules",
+                "testing-in-pipelines/data-pipeline-releases",
+                "codepipeline/codeconnections-and-failures",
+                "codecommit/git-branches-and-merging"
+              ]
+            },
+            {
+              "id": "1.4.s5",
+              "kind": "skill",
+              "text": "Use Infrastructure as Code (IaC) to deploy data engineering solutions.",
+              "sections": [
+                "cloudformation/basics",
+                "cloudformation/template-structure-and-dependencies",
+                "cdk/basics",
+                "cdk/synthesis-and-deployment",
+                "sam/templates-and-globals",
+                "sam/build-package-and-deploy",
+                "testing-in-pipelines/data-pipeline-releases"
+              ]
+            },
+            {
+              "id": "1.4.s6",
+              "kind": "skill",
+              "text": "Use AWS SAM to package and deploy serverless data pipelines (for example, Lambda functions, Step Functions, DynamoDB tables).",
+              "sections": [
+                "sam/templates-and-globals",
+                "sam/build-package-and-deploy",
+                "sam/gradual-deployments",
+                "sam/state-machines-and-event-sources"
+              ]
+            },
+            {
+              "id": "1.4.s7",
+              "kind": "skill",
+              "text": "Use and mount storage volumes from within Lambda functions.",
+              "sections": [
+                "lambda/design-details-3",
+                "lambda/design-details",
+                "lambda/memory-timeout-and-snapstart",
+                "efs/mount-targets-and-access-points",
+                "s3/s3-files"
+              ]
+            },
+            {
+              "id": "1.4.s8",
+              "kind": "skill",
+              "text": "Use infrastructure as code (IaC) for repeatable resource deployment (for example, AWS CloudFormation and AWS CDK).",
+              "sections": [
+                "cloudformation/basics",
+                "cloudformation/template-structure-and-dependencies",
+                "cloudformation/parameters-mappings-and-conditions",
+                "cloudformation/change-sets-and-update-behavior",
+                "cloudformation/deletion-and-replacement-policies",
+                "cloudformation/nested-stacks",
+                "cloudformation/stacksets-basics",
+                "cdk/basics",
+                "cdk/apps-stacks-and-constructs",
+                "cdk/synthesis-and-deployment",
+                "testing-in-pipelines/data-pipeline-releases"
+              ]
+            },
+            {
+              "id": "1.4.s9",
+              "kind": "skill",
+              "text": "Describe continuous integration and continuous delivery (CI/CD) (implementation, testing, and deployment of data pipelines).",
+              "sections": [
+                "codepipeline/basics",
+                "codepipeline/stages-actions-and-triggers",
+                "codepipeline/test-and-invoke-actions",
+                "codebuild/basics",
+                "codebuild/buildspec-phases",
+                "codedeploy/basics",
+                "testing-in-pipelines/test-types-and-stage-placement",
+                "cdk/assertions-and-snapshot-tests",
+                "sam/gradual-deployments",
+                "mwaa/environments-dags-and-scaling",
+                "testing-in-pipelines/data-pipeline-releases",
+                "codecommit/git-branches-and-merging"
+              ]
+            },
+            {
+              "id": "1.4.s10",
+              "kind": "skill",
+              "text": "Define distributed computing.",
+              "sections": [
+                "emr/distributed-processing-workloads",
+                "redshift/data-warehouse-workloads",
+                "data-engineering/distributed-processing-with-spark",
+                "redshift/cluster-architecture-and-availability"
+              ]
+            },
+            {
+              "id": "1.4.s11",
+              "kind": "skill",
+              "text": "Describe data structures and algorithms (for example, graph data structures and tree data structures).",
+              "sections": [
+                "neptune/graph-databases",
+                "dynamodb/indexes-and-read-consistency",
+                "neptune/query-languages-and-bulk-loading",
+                "database-design/relational-indexing"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "name": "Data Store Management",
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": "Choose a data store.",
+          "items": [
+            {
+              "id": "2.1.s1",
+              "kind": "skill",
+              "text": "Implement the appropriate storage services for specific cost and performance requirements (for example, Amazon Redshift, Amazon EMR, AWS Lake Formation, Amazon RDS, Amazon DynamoDB, Amazon Kinesis Data Streams, Amazon Managed Streaming for Apache Kafka [Amazon MSK]).",
+              "sections": [
+                "redshift/basics",
+                "redshift/data-warehouse-workloads",
+                "emr/distributed-processing-workloads",
+                "lake-formation/data-lake-governance",
+                "rds/design-details",
+                "rds/more-essentials",
+                "dynamodb/capacity-scaling-and-throttling",
+                "dynamodb/design-details",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "msk/managed-kafka-clusters",
+                "s3/storage-classes",
+                "reference-architectures/streaming-data-lake",
+                "data-pipelines/choosing-a-processing-engine",
+                "redshift/node-types-serverless-and-cost",
+                "emr/instance-fleets-scaling-and-cost",
+                "s3-tables/table-buckets-and-maintenance",
+                "msk/broker-types-and-storage",
+                "msk/choosing-kinesis-or-msk",
+                "opensearch/shards-sizing-and-access",
+                "ebs/basics",
+                "ebs/volume-types-basics",
+                "ebs/volume-types",
+                "opensearch/serverless-collections-and-capacity",
+                "emr/cluster-storage-and-durability",
+                "s3/storage-lens",
+                "dynamodb/traffic-peaks-scans-and-bulk-deletes",
+                "opensearch/storage-tiers-mappings-and-migration",
+                "documentdb/design-details"
+              ]
+            },
+            {
+              "id": "2.1.s2",
+              "kind": "skill",
+              "text": "Configure the appropriate storage services for specific access patterns and requirements (for example, Amazon Redshift, Amazon EMR, Lake Formation, Amazon RDS, DynamoDB).",
+              "sections": [
+                "redshift/data-warehouse-workloads",
+                "redshift/design-details",
+                "emr/distributed-processing-workloads",
+                "lake-formation/data-lake-governance",
+                "rds/read-replicas-and-regional-recovery",
+                "rds/proxy-connection-pooling",
+                "aurora/storage-replicas-and-auto-scaling",
+                "dynamodb/indexes-and-read-consistency",
+                "dynamodb/capacity-scaling-and-throttling",
+                "dynamodb/dax-read-caching",
+                "athena/partitions-and-columnar-formats",
+                "redshift/workload-management-and-concurrency-scaling",
+                "redshift/data-sharing",
+                "lake-formation/permissions-model-and-location-registration",
+                "lake-formation/data-filters",
+                "dynamodb/data-modeling-patterns",
+                "redshift/cluster-architecture-and-availability",
+                "dynamodb/design-details-2"
+              ]
+            },
+            {
+              "id": "2.1.s3",
+              "kind": "skill",
+              "text": "Apply storage services to appropriate use cases (for example, using indexing algorithms like Hierarchical Navigable Small Worlds [HNSW] with Amazon Aurora PostgreSQL and using Amazon MemoryDB for fast key/value pair access).",
+              "sections": [
+                "memorydb/basics",
+                "memorydb/durable-in-memory-workloads",
+                "elasticache/use-cases-and-engine-choice",
+                "dynamodb/basics",
+                "neptune/graph-databases",
+                "documentdb/basics",
+                "documentdb/document-workloads-and-compatibility",
+                "keyspaces/serverless-cassandra-tables",
+                "opensearch/basics",
+                "bedrock/knowledge-bases-and-rag",
+                "rds/managed-vs-self-managed-databases",
+                "neptune/query-languages-and-bulk-loading",
+                "vector-search/approximate-index-types",
+                "vector-search/pgvector-on-aurora-and-rds",
+                "vector-search/choosing-a-vector-store",
+                "vector-search/s3-vectors"
+              ]
+            },
+            {
+              "id": "2.1.s4",
+              "kind": "skill",
+              "text": "Integrate migration tools into data processing systems (for example, AWS Transfer Family).",
+              "sections": [
+                "transfer-family/basics",
+                "transfer-family/managed-file-transfer-endpoints",
+                "dms/basics",
+                "dms/design-details",
+                "dms/full-load-and-change-data-capture",
+                "datasync/basics",
+                "datasync/online-data-transfer",
+                "appflow/saas-data-integration",
+                "snow-family/basics",
+                "snow-family/offline-transfer-and-edge-devices",
+                "cloud-adoption/migration-services",
+                "reference-architectures/data-center-migration",
+                "dms/assessments-schema-scope-and-placement"
+              ]
+            },
+            {
+              "id": "2.1.s5",
+              "kind": "skill",
+              "text": "Implement data migration or remote access methods (for example, Amazon Redshift federated queries, Amazon Redshift materialized views, Amazon Redshift Spectrum).",
+              "sections": [
+                "redshift/basics",
+                "redshift/design-details",
+                "reference-architectures/streaming-data-lake",
+                "redshift/views-and-materialized-views",
+                "redshift/federated-queries-and-zero-etl",
+                "redshift/data-sharing",
+                "athena/federated-queries-and-drivers",
+                "dynamodb/exports-and-ttl-archiving",
+                "reference-architectures/change-data-capture-to-a-lakehouse",
+                "cloud-adoption/migration-services",
+                "redshift/spectrum-performance-and-access"
+              ]
+            },
+            {
+              "id": "2.1.s6",
+              "kind": "skill",
+              "text": "Manage locks to prevent access to data (for example, Amazon Redshift, Amazon RDS).",
+              "sections": [
+                "redshift/basics",
+                "dynamodb/indexes-and-read-consistency",
+                "database-design/locks-and-isolation"
+              ]
+            },
+            {
+              "id": "2.1.s7",
+              "kind": "skill",
+              "text": "Manage open table formats (for example Apache Iceberg).",
+              "sections": [
+                "firehose/destinations-and-buffering",
+                "lakehouse/iceberg-fundamentals",
+                "lakehouse/iceberg-sql-operations",
+                "lakehouse/iceberg-table-maintenance",
+                "s3-tables/table-buckets-and-maintenance",
+                "s3-tables/access-integration-and-replication",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse",
+                "reference-architectures/change-data-capture-to-a-lakehouse"
+              ]
+            },
+            {
+              "id": "2.1.s8",
+              "kind": "skill",
+              "text": "Describe vector index types (for example, HNSW, IVF).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "generative-ai/tokens-and-embeddings",
+                "vector-search/approximate-index-types",
+                "vector-search/pgvector-on-aurora-and-rds",
+                "opensearch/vector-indexes-and-queries",
+                "opensearch/neural-and-hybrid-search"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Understand data cataloging systems.",
+          "items": [
+            {
+              "id": "2.2.s1",
+              "kind": "skill",
+              "text": "Use data catalogs to consume data from the data's source.",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "athena/s3-log-queries-and-permissions",
+                "redshift/design-details",
+                "lake-formation/data-lake-governance",
+                "reference-architectures/streaming-data-lake",
+                "glue/catalog-permissions-and-encryption",
+                "emr/hive-metastore-and-glue-catalog",
+                "lake-formation/cross-account-sharing-and-resource-links",
+                "s3-tables/access-integration-and-replication",
+                "reference-architectures/governed-cross-account-data-sharing",
+                "redshift/spectrum-performance-and-access"
+              ]
+            },
+            {
+              "id": "2.2.s2",
+              "kind": "skill",
+              "text": "Build and reference a technical data catalog (for example, AWS Glue Data Catalog, Apache Hive metastore).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "athena/s3-log-queries-and-permissions",
+                "lake-formation/data-lake-governance",
+                "glue/catalog-permissions-and-encryption",
+                "athena/federated-queries-and-drivers",
+                "emr/hive-metastore-and-glue-catalog"
+              ]
+            },
+            {
+              "id": "2.2.s3",
+              "kind": "skill",
+              "text": "Discover schemas and use AWS Glue crawlers to populate data catalogs.",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "reference-architectures/streaming-data-lake",
+                "glue/crawlers-and-classifiers",
+                "data-engineering/schema-evolution-and-schema-registry",
+                "glue/crawler-targets-permissions-and-run-time"
+              ]
+            },
+            {
+              "id": "2.2.s4",
+              "kind": "skill",
+              "text": "Synchronize partitions with a data catalog.",
+              "sections": [
+                "athena/partitions-and-columnar-formats",
+                "reference-architectures/streaming-data-lake",
+                "glue/data-integration-and-catalog",
+                "glue/crawlers-and-classifiers",
+                "athena/operations-in-depth"
+              ]
+            },
+            {
+              "id": "2.2.s5",
+              "kind": "skill",
+              "text": "Create new source or target connections for cataloging (for example, AWS Glue).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "glue/connections-and-vpc-access"
+              ]
+            },
+            {
+              "id": "2.2.s6",
+              "kind": "skill",
+              "text": "Create and manage business data catalogs (for example, Amazon SageMaker Catalog).",
+              "sections": [
+                "sagemaker-unified-studio/catalog-publishing-and-subscriptions"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Manage the lifecycle of data.",
+          "items": [
+            {
+              "id": "2.3.s1",
+              "kind": "skill",
+              "text": "Perform load and unload operations to move data between Amazon S3 and Amazon Redshift.",
+              "sections": [
+                "redshift/design-details",
+                "redshift/data-warehouse-workloads",
+                "redshift/basics",
+                "redshift/copy-and-unload",
+                "redshift/upserts-procedures-and-maintenance",
+                "athena/views-ctas-and-unload",
+                "dms/s3-and-redshift-targets",
+                "redshift/load-formats-credentials-and-spark"
+              ]
+            },
+            {
+              "id": "2.3.s2",
+              "kind": "skill",
+              "text": "Manage S3 Lifecycle policies to change the storage tier of S3 data.",
+              "sections": [
+                "s3/lifecycle-basics",
+                "s3/lifecycle-and-retention",
+                "s3/storage-classes",
+                "s3/glacier-retrieval",
+                "s3/design-details",
+                "reference-architectures/cost-optimized-batch-processing",
+                "s3/storage-lens",
+                "opensearch/storage-tiers-mappings-and-migration"
+              ]
+            },
+            {
+              "id": "2.3.s3",
+              "kind": "skill",
+              "text": "Expire data when it reaches a specific age by using S3 Lifecycle policies.",
+              "sections": [
+                "s3/lifecycle-basics",
+                "s3/lifecycle-and-retention",
+                "s3/versioning-and-delete-markers",
+                "reference-architectures/cost-optimized-batch-processing",
+                "lakehouse/iceberg-table-maintenance",
+                "data-governance/deleting-and-expiring-data"
+              ]
+            },
+            {
+              "id": "2.3.s4",
+              "kind": "skill",
+              "text": "Manage S3 versioning and DynamoDB TTL.",
+              "sections": [
+                "s3/versioning-and-delete-markers",
+                "s3/lifecycle-and-retention",
+                "s3/design-details-7",
+                "dynamodb/time-to-live",
+                "dynamodb/streams-and-consumer-limits",
+                "dynamodb/exports-and-ttl-archiving"
+              ]
+            },
+            {
+              "id": "2.3.s5",
+              "kind": "skill",
+              "text": "Delete data to meet business and legal requirements.",
+              "sections": [
+                "s3/lifecycle-and-retention",
+                "s3/object-lock",
+                "s3/versioning-and-delete-markers",
+                "s3/design-details-5",
+                "s3/design-details",
+                "dynamodb/time-to-live",
+                "backup/plans-vaults-and-recovery-points",
+                "ai-security-governance/data-governance",
+                "cloudwatch/log-groups-and-retention",
+                "redshift/upserts-procedures-and-maintenance",
+                "lakehouse/iceberg-sql-operations",
+                "lakehouse/iceberg-table-maintenance",
+                "data-governance/deleting-and-expiring-data",
+                "dynamodb/exports-and-ttl-archiving"
+              ]
+            },
+            {
+              "id": "2.3.s6",
+              "kind": "skill",
+              "text": "Protect data with appropriate resiliency and availability.",
+              "sections": [
+                "backup/basics",
+                "backup/plans-vaults-and-recovery-points",
+                "backup/cross-region-copies-and-pitr-limits",
+                "s3/replication",
+                "s3/buckets-objects-and-durability",
+                "s3/versioning-and-delete-markers",
+                "dynamodb/backups-and-point-in-time-recovery",
+                "dynamodb/global-tables",
+                "rds/multi-az-and-failover-tests",
+                "rds/backups-and-point-in-time-recovery",
+                "rds/read-replicas-and-regional-recovery",
+                "aurora/storage-replicas-and-auto-scaling",
+                "redshift/data-warehouse-workloads",
+                "kinesis-data-streams/retention-and-replay",
+                "redshift/recovery-points-sharing-and-activity-logs",
+                "redshift/cluster-architecture-and-availability",
+                "rds/operational-guidelines",
+                "redshift/snapshots-and-audit-logs",
+                "opensearch/replication-snapshots-and-rollups",
+                "backup/vault-lock-and-air-gapped-vaults",
+                "ec2/automatic-instance-recovery",
+                "efs/replication-and-failover"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Design data models and schema evolution.",
+          "items": [
+            {
+              "id": "2.4.s1",
+              "kind": "skill",
+              "text": "Design schemas for Amazon Redshift, DynamoDB, and Lake Formation.",
+              "sections": [
+                "dynamodb/indexes-and-read-consistency",
+                "dynamodb/capacity-scaling-and-throttling",
+                "dynamodb/design-details",
+                "lake-formation/data-lake-governance",
+                "redshift/design-details",
+                "data-engineering/data-characteristics-and-stores",
+                "redshift/distribution-sort-keys-and-encodings",
+                "lake-formation/permissions-model-and-location-registration",
+                "data-governance/governance-frameworks-and-sharing-patterns",
+                "dynamodb/data-modeling-patterns"
+              ]
+            },
+            {
+              "id": "2.4.s2",
+              "kind": "skill",
+              "text": "Address changes to the characteristics of data.",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "dms/design-details",
+                "glue/dynamicframe-transforms",
+                "glue/crawlers-and-classifiers",
+                "data-engineering/schema-evolution-and-schema-registry",
+                "redshift/distribution-sort-keys-and-encodings",
+                "lakehouse/iceberg-fundamentals",
+                "dms/cdc-sources-and-checkpoints"
+              ]
+            },
+            {
+              "id": "2.4.s3",
+              "kind": "skill",
+              "text": "Perform schema conversion (for example, by using AWS SCT and AWS DMS Schema Conversion).",
+              "sections": [
+                "dms/schema-conversion-tool",
+                "dms/design-details",
+                "reference-architectures/data-center-migration",
+                "dms/s3-and-redshift-targets"
+              ]
+            },
+            {
+              "id": "2.4.s4",
+              "kind": "skill",
+              "text": "Establish data lineage by using AWS tools (for example, Amazon SageMaker ML Lineage Tracking and Amazon SageMaker Catalog).",
+              "sections": [
+                "ai-security-governance/more-essentials",
+                "sagemaker-ai/mlops-and-governance",
+                "sagemaker-unified-studio/catalog-lineage-and-quality",
+                "sagemaker-mlops/lineage-tracking"
+              ]
+            },
+            {
+              "id": "2.4.s5",
+              "kind": "skill",
+              "text": "Describe best practices for indexing, partitioning strategies, compression, and other data optimization techniques.",
+              "sections": [
+                "athena/partitions-and-columnar-formats",
+                "dynamodb/indexes-and-read-consistency",
+                "redshift/design-details",
+                "s3/performance-and-large-uploads",
+                "opensearch/operations-troubleshooting",
+                "data-engineering/file-formats-and-compression",
+                "redshift/distribution-sort-keys-and-encodings",
+                "athena/operations-in-depth",
+                "lakehouse/iceberg-fundamentals",
+                "dynamodb/data-modeling-patterns",
+                "database-design/relational-indexing",
+                "opensearch/shards-sizing-and-access",
+                "athena/table-locations-and-file-layout",
+                "opensearch/replication-snapshots-and-rollups"
+              ]
+            },
+            {
+              "id": "2.4.s6",
+              "kind": "skill",
+              "text": "Describe vectorization concepts (for example, Amazon Bedrock knowledge base).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "generative-ai/tokens-and-embeddings",
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock-knowledge-bases/chunking-strategies",
+                "vector-search/embedding-models",
+                "bedrock-knowledge-bases/sync-and-ingestion-monitoring",
+                "bedrock-knowledge-bases/metadata-and-filtering",
+                "bedrock-knowledge-bases/retrieval-configuration",
+                "opensearch/neural-and-hybrid-search"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "name": "Data Operations and Support",
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": "Automate data processing by using AWS services.",
+          "items": [
+            {
+              "id": "3.1.s1",
+              "kind": "skill",
+              "text": "Orchestrate data pipelines (for example, Amazon Managed Workflows for Apache Airflow [Amazon MWAA], AWS Step Functions).",
+              "sections": [
+                "step-functions/basics",
+                "step-functions/standard-and-express",
+                "step-functions/service-integration-patterns",
+                "step-functions/retry-and-catch",
+                "step-functions/design-details-2",
+                "glue/data-integration-and-catalog",
+                "eventbridge/event-buses-and-patterns",
+                "data-pipeline/legacy-data-workflows",
+                "reference-architectures/serverless-event-driven-application",
+                "glue/triggers-and-workflows",
+                "data-pipelines/choosing-an-orchestrator",
+                "mwaa/environments-dags-and-scaling",
+                "step-functions/distributed-map",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse"
+              ]
+            },
+            {
+              "id": "3.1.s2",
+              "kind": "skill",
+              "text": "Troubleshoot Amazon managed workflows.",
+              "sections": [
+                "step-functions/retry-and-catch",
+                "step-functions/standard-and-express",
+                "step-functions/service-integration-patterns",
+                "step-functions/activities-and-heartbeats",
+                "glue/triggers-and-workflows",
+                "mwaa/troubleshooting-and-logs",
+                "step-functions/redrive-and-payload-limits"
+              ]
+            },
+            {
+              "id": "3.1.s3",
+              "kind": "skill",
+              "text": "Call SDKs to access Amazon features from code.",
+              "sections": [
+                "sdks/basics",
+                "sdks/credential-providers-pagination-and-retries",
+                "data-pipelines/data-apis-over-aws-stores"
+              ]
+            },
+            {
+              "id": "3.1.s4",
+              "kind": "skill",
+              "text": "Use the features of AWS services to process data (for example, Amazon EMR, Amazon Redshift, AWS Glue).",
+              "sections": [
+                "emr/basics",
+                "emr/distributed-processing-workloads",
+                "glue/data-integration-and-catalog",
+                "glue/databrew",
+                "redshift/basics",
+                "redshift/data-warehouse-workloads",
+                "redshift/design-details",
+                "managed-service-for-apache-flink/stream-processing-workloads",
+                "batch/managed-batch-computing",
+                "reference-architectures/streaming-data-lake",
+                "reference-architectures/cost-optimized-batch-processing",
+                "glue/job-types-workers-and-cost",
+                "data-pipelines/choosing-a-processing-engine",
+                "redshift/copy-and-unload",
+                "redshift/upserts-procedures-and-maintenance",
+                "redshift/views-and-materialized-views",
+                "emr/instance-fleets-scaling-and-cost",
+                "msk/connect-and-delivery",
+                "managed-service-for-apache-flink/parallelism-scaling-and-operations"
+              ]
+            },
+            {
+              "id": "3.1.s5",
+              "kind": "skill",
+              "text": "Consume and maintain data APIs.",
+              "sections": [
+                "api-gateway/basics",
+                "api-gateway/design-details",
+                "api-gateway/integrations-and-monitoring",
+                "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/authentication-and-api-keys",
+                "appsync/basics",
+                "appsync/graphql-apis-and-real-time-data",
+                "data-pipelines/data-apis-over-aws-stores",
+                "data-exchange/product-types-and-delivery",
+                "lambda/consuming-external-apis",
+                "api-gateway/service-integrations-and-mapping-templates",
+                "api-gateway/deployments-and-stages"
+              ]
+            },
+            {
+              "id": "3.1.s6",
+              "kind": "skill",
+              "text": "Prepare data for transformation (for example, AWS Glue DataBrew and Amazon SageMaker Unified Studio).",
+              "sections": [
+                "glue/databrew",
+                "sagemaker-ai/data-and-labeling-tools",
+                "sagemaker-ai/jumpstart-and-no-code-tools",
+                "data-preparation/databrew-projects-recipes-and-jobs",
+                "sagemaker-unified-studio/data-preparation-tools",
+                "data-preparation/databrew-steps-file-types-and-encryption",
+                "sagemaker-ai/feature-store-and-training-data"
+              ]
+            },
+            {
+              "id": "3.1.s7",
+              "kind": "skill",
+              "text": "Query data (for example, Amazon Athena).",
+              "sections": [
+                "athena/basics",
+                "athena/partitions-and-columnar-formats",
+                "athena/s3-log-queries-and-permissions",
+                "redshift/basics",
+                "reference-architectures/streaming-data-lake",
+                "athena/operations-in-depth",
+                "athena/federated-queries-and-drivers",
+                "athena/performance-and-cost-controls",
+                "lakehouse/iceberg-sql-operations",
+                "athena/table-locations-and-file-layout",
+                "athena/query-results-encryption-and-bucket-access"
+              ]
+            },
+            {
+              "id": "3.1.s8",
+              "kind": "skill",
+              "text": "Use AWS Lambda to automate data processing.",
+              "sections": [
+                "lambda/basics",
+                "lambda/queue-and-stream-event-sources",
+                "lambda/invocation-and-retries",
+                "lambda/concurrency-controls",
+                "lambda/memory-timeout-and-snapstart",
+                "lambda/async-destinations-and-dead-letter-queues",
+                "s3/event-notifications",
+                "reference-architectures/serverless-event-driven-application",
+                "data-engineering/stream-windows-and-state",
+                "lambda/stream-batching-and-tumbling-windows",
+                "lambda/design-details-5"
+              ]
+            },
+            {
+              "id": "3.1.s9",
+              "kind": "skill",
+              "text": "Manage events and schedulers (for example, Amazon EventBridge).",
+              "sections": [
+                "eventbridge/basics",
+                "eventbridge/event-buses-and-patterns",
+                "eventbridge/scheduler",
+                "eventbridge/pipes-filtering-and-enrichment",
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "eventbridge/archive-and-replay",
+                "s3/event-notifications",
+                "glue/triggers-and-workflows",
+                "data-pipelines/choosing-an-orchestrator"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Analyze data by using AWS services.",
+          "items": [
+            {
+              "id": "3.2.s1",
+              "kind": "skill",
+              "text": "Visualize data by using AWS services and tools (for example, DataBrew, Amazon QuickSight).",
+              "sections": [
+                "quicksight/basics",
+                "quicksight/datasets-visuals-and-dashboards",
+                "glue/databrew",
+                "managed-grafana/workspaces-authentication-and-data-sources",
+                "reference-architectures/streaming-data-lake",
+                "data-preparation/databrew-profiles-and-rulesets",
+                "quicksight/security-and-private-access",
+                "quicksight/calculations-spice-and-ml-insights",
+                "quicksight/sign-in-encryption-and-embedding",
+                "quicksight/refresh-timeouts-and-decimals",
+                "managed-grafana/built-in-sources-and-encryption",
+                "quicksight/data-sources-and-reader-pricing"
+              ]
+            },
+            {
+              "id": "3.2.s2",
+              "kind": "skill",
+              "text": "Verify and clean data (for example, Lambda, Athena, QuickSight, Jupyter Notebooks, Amazon SageMaker Data Wrangler).",
+              "sections": [
+                "glue/databrew",
+                "sagemaker-ai/data-and-labeling-tools",
+                "firehose/transformations-and-format-conversion",
+                "glue/dynamicframe-transforms",
+                "glue/notebooks-and-job-libraries",
+                "data-preparation/databrew-projects-recipes-and-jobs",
+                "data-preparation/cleaning-missing-outliers-and-duplicates",
+                "data-engineering/sql-aggregation-windows-and-pivots",
+                "athena/views-ctas-and-unload",
+                "athena/apache-spark-notebooks",
+                "quicksight/calculations-spice-and-ml-insights",
+                "sagemaker-ai/data-wrangler-flows",
+                "quicksight/refresh-timeouts-and-decimals",
+                "data-preparation/databrew-steps-file-types-and-encryption",
+                "data-engineering/sql-joins-keys-and-text-filters"
+              ]
+            },
+            {
+              "id": "3.2.s3",
+              "kind": "skill",
+              "text": "Use SQL in Amazon Redshift and Athena to query data or to create views.",
+              "sections": [
+                "athena/basics",
+                "athena/partitions-and-columnar-formats",
+                "athena/s3-log-queries-and-permissions",
+                "redshift/basics",
+                "redshift/design-details",
+                "redshift/data-warehouse-workloads",
+                "redshift/distribution-sort-keys-and-encodings",
+                "redshift/views-and-materialized-views",
+                "athena/views-ctas-and-unload",
+                "data-engineering/sql-joins-keys-and-text-filters"
+              ]
+            },
+            {
+              "id": "3.2.s4",
+              "kind": "skill",
+              "text": "Use Athena notebooks that use Apache Spark to explore data.",
+              "sections": [
+                "athena/basics",
+                "athena/apache-spark-notebooks",
+                "sagemaker-unified-studio/data-preparation-tools"
+              ]
+            },
+            {
+              "id": "3.2.s5",
+              "kind": "skill",
+              "text": "Describe tradeoffs between provisioned services and serverless services.",
+              "sections": [
+                "emr/distributed-processing-workloads",
+                "redshift/data-warehouse-workloads",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "dynamodb/capacity-scaling-and-throttling",
+                "msk/managed-kafka-clusters",
+                "opensearch/basics",
+                "aurora/serverless-v2-capacity-and-promotion",
+                "data-pipelines/choosing-a-processing-engine",
+                "redshift/node-types-serverless-and-cost",
+                "athena/performance-and-cost-controls",
+                "emr/serverless-and-emr-on-eks",
+                "msk/broker-types-and-storage",
+                "msk/choosing-kinesis-or-msk",
+                "opensearch/serverless-collections-and-capacity"
+              ]
+            },
+            {
+              "id": "3.2.s6",
+              "kind": "skill",
+              "text": "Define data aggregation, rolling average, grouping, and pivoting.",
+              "sections": [
+                "managed-service-for-apache-flink/stream-processing-workloads",
+                "data-preparation/databrew-projects-recipes-and-jobs",
+                "data-engineering/stream-windows-and-state",
+                "data-engineering/sql-aggregation-windows-and-pivots",
+                "quicksight/calculations-spice-and-ml-insights"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Maintain and monitor data pipelines.",
+          "items": [
+            {
+              "id": "3.3.s1",
+              "kind": "skill",
+              "text": "Extract logs for audits.",
+              "sections": [
+                "cloudtrail/basics",
+                "cloudtrail/event-history-and-event-types",
+                "cloudtrail/trails-and-event-selectors",
+                "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/log-integrity-and-protection",
+                "cloudtrail/lake",
+                "cloudwatch/s3-log-exports",
+                "athena/s3-log-queries-and-permissions",
+                "redshift/recovery-points-sharing-and-activity-logs",
+                "redshift/snapshots-and-audit-logs",
+                "s3/inventory-and-access-logging",
+                "s3/design-details-2",
+                "aurora/operations-troubleshooting"
+              ]
+            },
+            {
+              "id": "3.3.s2",
+              "kind": "skill",
+              "text": "Deploy logging and monitoring solutions to facilitate auditing and traceability.",
+              "sections": [
+                "cloudwatch/basics",
+                "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/log-groups-and-retention",
+                "cloudwatch/dashboards",
+                "cloudtrail/trails-and-event-selectors",
+                "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/log-integrity-and-protection",
+                "config/basics",
+                "config/recorders-and-configuration-history",
+                "reference-architectures/monitoring-and-automated-remediation",
+                "glue/job-monitoring-and-troubleshooting",
+                "data-pipelines/pipeline-monitoring-and-alerts",
+                "mwaa/troubleshooting-and-logs",
+                "sagemaker-unified-studio/catalog-lineage-and-quality",
+                "msk/monitoring-and-broker-logs",
+                "adot/instrumentation-collectors-and-exporters",
+                "cloudwatch/container-insights"
+              ]
+            },
+            {
+              "id": "3.3.s3",
+              "kind": "skill",
+              "text": "Use notifications during monitoring to send alerts.",
+              "sections": [
+                "sns/basics",
+                "sns/topics-subscriptions-and-fan-out",
+                "cloudwatch/alarm-actions-and-composite-alarms",
+                "cloudwatch/alarm-evaluation-and-missing-data",
+                "cloudwatch/metric-filters-and-patterns",
+                "eventbridge/event-buses-and-patterns",
+                "cloudtrail/api-event-alerts",
+                "data-preparation/glue-data-quality-rules",
+                "data-pipelines/pipeline-monitoring-and-alerts",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse",
+                "cloudwatch/anomaly-detection"
+              ]
+            },
+            {
+              "id": "3.3.s4",
+              "kind": "skill",
+              "text": "Troubleshoot performance issues.",
+              "sections": [
+                "athena/partitions-and-columnar-formats",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "kinesis-data-streams/enhanced-fan-out-and-checkpoints",
+                "dynamodb/capacity-scaling-and-throttling",
+                "lambda/concurrency-controls",
+                "lambda/memory-timeout-and-snapstart",
+                "emr/distributed-processing-workloads",
+                "rds/performance-recommendations",
+                "glue/efficient-reads",
+                "glue/job-monitoring-and-troubleshooting",
+                "redshift/distribution-sort-keys-and-encodings",
+                "redshift/upserts-procedures-and-maintenance",
+                "redshift/workload-management-and-concurrency-scaling",
+                "redshift/query-tuning-and-system-views",
+                "athena/performance-and-cost-controls",
+                "emr/spark-tuning-and-troubleshooting",
+                "lakehouse/iceberg-table-maintenance",
+                "msk/topics-partitions-and-consumers",
+                "managed-service-for-apache-flink/parallelism-scaling-and-operations",
+                "kinesis-data-streams/consumer-lag-and-throttling",
+                "database-design/locks-and-isolation",
+                "lambda/queue-and-stream-event-sources",
+                "redshift/slow-query-logs-and-metrics",
+                "athena/table-locations-and-file-layout",
+                "rds/operational-guidelines",
+                "rds/storage-autoscaling-and-metrics",
+                "dynamodb/traffic-peaks-scans-and-bulk-deletes",
+                "kinesis-data-streams/resharding",
+                "redshift/operations-troubleshooting",
+                "s3/operations-troubleshooting"
+              ]
+            },
+            {
+              "id": "3.3.s5",
+              "kind": "skill",
+              "text": "Use AWS CloudTrail to track API calls.",
+              "sections": [
+                "cloudtrail/basics",
+                "cloudtrail/event-history-and-event-types",
+                "cloudtrail/trails-and-event-selectors",
+                "cloudtrail/lake",
+                "cloudtrail/insights"
+              ]
+            },
+            {
+              "id": "3.3.s6",
+              "kind": "skill",
+              "text": "Troubleshoot and maintain pipelines (for example, AWS Glue, Amazon EMR).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "emr/distributed-processing-workloads",
+                "firehose/delivery-failures-and-backup",
+                "lambda/queue-and-stream-event-sources",
+                "step-functions/retry-and-catch",
+                "sqs/dead-letter-queues-and-redrive",
+                "glue/job-bookmarks-and-reruns",
+                "glue/job-monitoring-and-troubleshooting",
+                "glue/connections-and-vpc-access",
+                "data-pipelines/replayable-and-idempotent-pipelines",
+                "mwaa/troubleshooting-and-logs",
+                "emr/instance-fleets-scaling-and-cost",
+                "emr/spark-tuning-and-troubleshooting"
+              ]
+            },
+            {
+              "id": "3.3.s7",
+              "kind": "skill",
+              "text": "Use Amazon CloudWatch Logs to log application data (with a focus on configuration and automation).",
+              "sections": [
+                "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/log-groups-and-retention",
+                "cloudwatch/log-encryption-and-data-protection",
+                "cloudwatch/metric-filters-and-patterns",
+                "lambda/test-events-and-structured-logs",
+                "glue/job-monitoring-and-troubleshooting",
+                "data-pipelines/pipeline-monitoring-and-alerts",
+                "mwaa/troubleshooting-and-logs",
+                "msk/monitoring-and-broker-logs"
+              ]
+            },
+            {
+              "id": "3.3.s8",
+              "kind": "skill",
+              "text": "Analyze logs with AWS services (for example, Athena, Amazon EMR, Amazon OpenSearch Service, CloudWatch Logs Insights, big data application logs).",
+              "sections": [
+                "athena/s3-log-queries-and-permissions",
+                "cloudwatch/logs-insights",
+                "cloudtrail/lake",
+                "opensearch/log-ingestion-search-and-dashboards",
+                "emr/spark-tuning-and-troubleshooting",
+                "emr/log-processing-at-scale",
+                "cloudwatch/log-queries-and-centralization",
+                "opensearch/s3-ingestion-traces-and-anomalies",
+                "vpc/flow-logs"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Ensure data quality.",
+          "items": [
+            {
+              "id": "3.4.s1",
+              "kind": "skill",
+              "text": "Run data quality checks while processing the data (for example, checking for empty fields).",
+              "sections": [
+                "glue/databrew",
+                "sagemaker-ai/data-and-labeling-tools",
+                "data-preparation/databrew-profiles-and-rulesets",
+                "data-preparation/glue-data-quality-rules",
+                "data-preparation/cleaning-missing-outliers-and-duplicates",
+                "reference-architectures/orchestrated-batch-etl-to-a-lakehouse",
+                "data-preparation/writing-dqdl-rules"
+              ]
+            },
+            {
+              "id": "3.4.s2",
+              "kind": "skill",
+              "text": "Define data quality rules (for example, DataBrew).",
+              "sections": [
+                "glue/databrew",
+                "data-preparation/databrew-profiles-and-rulesets",
+                "data-preparation/glue-data-quality-rules",
+                "data-preparation/writing-dqdl-rules"
+              ]
+            },
+            {
+              "id": "3.4.s3",
+              "kind": "skill",
+              "text": "Investigate data consistency (for example, DataBrew).",
+              "sections": [
+                "glue/databrew",
+                "data-preparation/databrew-profiles-and-rulesets",
+                "data-preparation/glue-data-quality-rules",
+                "data-preparation/cleaning-missing-outliers-and-duplicates",
+                "dms/mappings-lobs-and-validation",
+                "data-preparation/writing-dqdl-rules"
+              ]
+            },
+            {
+              "id": "3.4.s4",
+              "kind": "skill",
+              "text": "Describe data sampling techniques.",
+              "sections": [
+                "glue/databrew",
+                "data-preparation/sampling-and-dataset-splits"
+              ]
+            },
+            {
+              "id": "3.4.s5",
+              "kind": "skill",
+              "text": "Implement data skew mechanisms.",
+              "sections": [
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "dynamodb/capacity-scaling-and-throttling",
+                "glue/job-monitoring-and-troubleshooting",
+                "data-engineering/joins-and-data-skew",
+                "redshift/distribution-sort-keys-and-encodings",
+                "dynamodb/data-modeling-patterns"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "name": "Data Security and Governance",
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": "Apply authentication mechanisms.",
+          "items": [
+            {
+              "id": "4.1.s1",
+              "kind": "skill",
+              "text": "Update VPC security groups.",
+              "sections": [
+                "vpc/security-groups-and-network-acls",
+                "vpc/security-basics",
+                "vpc/more-essentials",
+                "glue/connections-and-vpc-access",
+                "emr/security-configurations-and-runtime-roles",
+                "quicksight/security-and-private-access",
+                "msk/authentication-and-encryption",
+                "data-governance/service-roles-and-network-ports",
+                "vpc/allowlisting-and-managed-prefix-lists",
+                "vpc/subnets-and-gateways",
+                "vpc/flow-logs",
+                "vpc/route-tables-and-peering"
+              ]
+            },
+            {
+              "id": "4.1.s2",
+              "kind": "skill",
+              "text": "Create and update IAM groups, roles, endpoints, and services.",
+              "sections": [
+                "iam/users-groups-and-policies",
+                "iam/identities-roles-and-instance-profiles",
+                "iam/roles-basics",
+                "iam/passrole-and-service-linked-roles",
+                "privatelink/basics",
+                "privatelink/interface-endpoints-and-private-access",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "data-governance/service-roles-and-network-ports",
+                "iam-identity-center/identity-sources-permission-sets-and-sessions"
+              ]
+            },
+            {
+              "id": "4.1.s3",
+              "kind": "skill",
+              "text": "Create and rotate credentials for password management (for example, AWS Secrets Manager).",
+              "sections": [
+                "secrets-manager/basics",
+                "secrets-manager/managed-and-lambda-rotation",
+                "secrets-manager/secret-versions-and-runtime-access",
+                "glue/connections-and-vpc-access",
+                "redshift/database-access-control",
+                "emr/security-configurations-and-runtime-roles"
+              ]
+            },
+            {
+              "id": "4.1.s4",
+              "kind": "skill",
+              "text": "Set up IAM roles for access (for example, AWS Lambda, Amazon API Gateway, AWS CLI, AWS CloudFormation).",
+              "sections": [
+                "iam/identities-roles-and-instance-profiles",
+                "iam/roles-basics",
+                "iam/passrole-and-service-linked-roles",
+                "lambda/execution-roles-and-resource-policies",
+                "api-gateway/authentication-and-api-keys",
+                "cloudformation/service-roles-and-capabilities",
+                "sdks/credential-providers-pagination-and-retries",
+                "cli/design-details",
+                "glue/catalog-permissions-and-encryption",
+                "redshift/copy-and-unload",
+                "mwaa/environments-dags-and-scaling",
+                "emr/security-configurations-and-runtime-roles",
+                "data-governance/service-roles-and-network-ports",
+                "redshift/spectrum-performance-and-access",
+                "redshift/load-formats-credentials-and-spark",
+                "cognito/user-pools-and-identity-pools"
+              ]
+            },
+            {
+              "id": "4.1.s5",
+              "kind": "skill",
+              "text": "Apply IAM policies to roles, endpoints, and services (for example, S3 Access Points, AWS PrivateLink).",
+              "sections": [
+                "iam/policy-evaluation",
+                "iam/cross-account-roles-and-resource-policies",
+                "s3/access-points-and-cors",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "vpc/design-details-4",
+                "privatelink/interface-endpoints-and-private-access",
+                "firehose/encryption-private-access-and-record-size",
+                "kinesis-data-streams/cross-account-access-and-private-connectivity"
+              ]
+            },
+            {
+              "id": "4.1.s6",
+              "kind": "skill",
+              "text": "Describe the differences between managed services and unmanaged services.",
+              "sections": [
+                "rds/managed-vs-self-managed-databases",
+                "shared-responsibility/security-of-and-in-the-cloud",
+                "msk/managed-kafka-clusters",
+                "data-pipelines/choosing-a-processing-engine",
+                "msk/choosing-kinesis-or-msk",
+                "systems-manager/basics"
+              ]
+            },
+            {
+              "id": "4.1.s7",
+              "kind": "skill",
+              "text": "Use domain, domain units, and projects for SageMaker Unified Studio.",
+              "sections": [
+                "sagemaker-unified-studio/domains-units-and-projects"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Apply authorization mechanisms.",
+          "items": [
+            {
+              "id": "4.2.s1",
+              "kind": "skill",
+              "text": "Create custom IAM policies when a managed policy does not meet the needs.",
+              "sections": [
+                "iam/users-groups-and-policies",
+                "iam/policy-evaluation",
+                "iam/access-analyzer",
+                "iam/more-essentials"
+              ]
+            },
+            {
+              "id": "4.2.s2",
+              "kind": "skill",
+              "text": "Store application and database credentials (for example, Secrets Manager, AWS Systems Manager Parameter Store).",
+              "sections": [
+                "secrets-manager/basics",
+                "secrets-manager/secret-versions-and-runtime-access",
+                "secrets-manager/managed-and-lambda-rotation",
+                "systems-manager/parameter-store-tiers-and-policies",
+                "systems-manager/securestring-encryption"
+              ]
+            },
+            {
+              "id": "4.2.s3",
+              "kind": "skill",
+              "text": "Provide database users, groups, and roles access and authority in a database (for example, for Amazon Redshift).",
+              "sections": [
+                "rds/encryption-authentication-and-maintenance",
+                "redshift/database-access-control",
+                "opensearch/shards-sizing-and-access",
+                "opensearch/serverless-collections-and-capacity"
+              ]
+            },
+            {
+              "id": "4.2.s4",
+              "kind": "skill",
+              "text": "Manage permissions through AWS Lake Formation (for Amazon Redshift, Amazon EMR, Amazon Athena, and Amazon S3).",
+              "sections": [
+                "lake-formation/data-lake-governance",
+                "athena/s3-log-queries-and-permissions",
+                "emr/security-configurations-and-runtime-roles",
+                "lake-formation/permissions-model-and-location-registration",
+                "lake-formation/lf-tags",
+                "lake-formation/data-filters",
+                "lake-formation/engine-integration",
+                "lake-formation/cross-account-sharing-and-resource-links",
+                "iam-identity-center/trusted-identity-propagation",
+                "reference-architectures/governed-cross-account-data-sharing"
+              ]
+            },
+            {
+              "id": "4.2.s5",
+              "kind": "skill",
+              "text": "Apply authorization methods that address business needs (role-based, tag-based, and attribute-based).",
+              "sections": [
+                "iam/rbac-and-abac",
+                "s3/access-points-and-cors",
+                "quicksight/datasets-visuals-and-dashboards",
+                "redshift/database-access-control",
+                "quicksight/security-and-private-access",
+                "lake-formation/lf-tags",
+                "lake-formation/engine-integration",
+                "iam-identity-center/trusted-identity-propagation",
+                "sagemaker-unified-studio/catalog-publishing-and-subscriptions",
+                "sagemaker-unified-studio/domains-units-and-projects"
+              ]
+            },
+            {
+              "id": "4.2.s6",
+              "kind": "skill",
+              "text": "Construct custom policies that meet the principle of least privilege.",
+              "sections": [
+                "iam/policy-evaluation",
+                "iam/access-analyzer",
+                "iam/permissions-boundaries-and-session-policies",
+                "iam/users-groups-and-policies",
+                "iam/passrole-and-service-linked-roles",
+                "glue/catalog-permissions-and-encryption",
+                "s3-tables/access-integration-and-replication",
+                "msk/authentication-and-encryption",
+                "data-governance/service-roles-and-network-ports"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Ensure data encryption and masking.",
+          "items": [
+            {
+              "id": "4.3.s1",
+              "kind": "skill",
+              "text": "Apply data masking and anonymization according to compliance laws or company policies.",
+              "sections": [
+                "cloudwatch/log-encryption-and-data-protection",
+                "sns/message-data-protection",
+                "ai-security-governance/data-governance",
+                "quicksight/datasets-visuals-and-dashboards",
+                "redshift/database-access-control",
+                "lake-formation/data-filters",
+                "data-governance/masking-tokenization-and-hashing",
+                "data-governance/pii-detection-in-pipelines"
+              ]
+            },
+            {
+              "id": "4.3.s2",
+              "kind": "skill",
+              "text": "Use encryption keys to encrypt or decrypt data (for example, AWS KMS).",
+              "sections": [
+                "kms/encryption-at-rest-and-in-transit",
+                "kms/more-essentials",
+                "kms/key-policies-and-grants",
+                "kms/envelope-encryption-and-context",
+                "kms/key-rotation",
+                "s3/encryption-and-bucket-keys",
+                "rds/encryption-authentication-and-maintenance",
+                "dynamodb/encryption-and-private-access",
+                "glue/catalog-permissions-and-encryption",
+                "redshift/recovery-points-sharing-and-activity-logs",
+                "emr/security-configurations-and-runtime-roles",
+                "msk/authentication-and-encryption",
+                "data-governance/analytics-encryption-settings",
+                "opensearch/shards-sizing-and-access",
+                "athena/query-results-encryption-and-bucket-access",
+                "redshift/snapshots-and-audit-logs",
+                "rds/design-details-4",
+                "firehose/encryption-private-access-and-record-size",
+                "quicksight/sign-in-encryption-and-embedding",
+                "data-preparation/databrew-steps-file-types-and-encryption",
+                "managed-grafana/built-in-sources-and-encryption",
+                "emr/cluster-storage-and-durability"
+              ]
+            },
+            {
+              "id": "4.3.s3",
+              "kind": "skill",
+              "text": "Configure encryption across AWS account boundaries.",
+              "sections": [
+                "kms/key-policies-and-grants",
+                "s3/encryption-and-bucket-keys",
+                "s3/replication",
+                "secrets-manager/secret-versions-and-runtime-access",
+                "systems-manager/securestring-encryption",
+                "rds/encryption-authentication-and-maintenance",
+                "reference-architectures/secure-multi-account-access",
+                "glue/catalog-permissions-and-encryption",
+                "redshift/data-sharing",
+                "redshift/recovery-points-sharing-and-activity-logs",
+                "redshift/snapshots-and-audit-logs",
+                "data-governance/analytics-encryption-settings",
+                "athena/query-results-encryption-and-bucket-access",
+                "kinesis-data-streams/cross-account-access-and-private-connectivity"
+              ]
+            },
+            {
+              "id": "4.3.s4",
+              "kind": "skill",
+              "text": "Enable encryption in transit or before transit for data.",
+              "sections": [
+                "kms/encryption-at-rest-and-in-transit",
+                "s3/public-access-and-object-ownership",
+                "s3/encryption-and-bucket-keys",
+                "rds/encryption-authentication-and-maintenance",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "glue/connections-and-vpc-access",
+                "redshift/recovery-points-sharing-and-activity-logs",
+                "emr/security-configurations-and-runtime-roles",
+                "msk/authentication-and-encryption",
+                "data-governance/analytics-encryption-settings",
+                "athena/query-results-encryption-and-bucket-access",
+                "kinesis-data-streams/cross-account-access-and-private-connectivity"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "Prepare logs for audit.",
+          "items": [
+            {
+              "id": "4.4.s1",
+              "kind": "skill",
+              "text": "Use AWS CloudTrail to track API calls.",
+              "sections": [
+                "cloudtrail/basics",
+                "cloudtrail/event-history-and-event-types",
+                "cloudtrail/trails-and-event-selectors",
+                "cloudtrail/log-delivery-and-encryption",
+                "cloudtrail/log-integrity-and-protection",
+                "cloudtrail/insights",
+                "lake-formation/engine-integration"
+              ]
+            },
+            {
+              "id": "4.4.s2",
+              "kind": "skill",
+              "text": "Use Amazon CloudWatch Logs to store application logs.",
+              "sections": [
+                "cloudwatch/agent-and-custom-metrics",
+                "cloudwatch/log-groups-and-retention",
+                "cloudwatch/log-encryption-and-data-protection",
+                "lambda/test-events-and-structured-logs"
+              ]
+            },
+            {
+              "id": "4.4.s3",
+              "kind": "skill",
+              "text": "Use AWS CloudTrail Lake for centralized logging queries.",
+              "sections": [
+                "cloudtrail/lake"
+              ]
+            },
+            {
+              "id": "4.4.s4",
+              "kind": "skill",
+              "text": "Analyze logs by using AWS services (for example, Athena, CloudWatch Logs Insights, Amazon OpenSearch Service).",
+              "sections": [
+                "athena/s3-log-queries-and-permissions",
+                "cloudwatch/logs-insights",
+                "opensearch/log-ingestion-search-and-dashboards",
+                "cloudtrail/lake",
+                "cloudwatch/log-queries-and-centralization"
+              ]
+            },
+            {
+              "id": "4.4.s5",
+              "kind": "skill",
+              "text": "Integrate various AWS services to perform logging (for example, Amazon EMR in cases of large volumes of log data).",
+              "sections": [
+                "cloudwatch/log-groups-and-retention",
+                "cloudwatch/s3-log-exports",
+                "firehose/destinations-and-buffering",
+                "firehose/transformations-and-format-conversion",
+                "opensearch/log-ingestion-search-and-dashboards",
+                "athena/partitions-and-columnar-formats",
+                "emr/distributed-processing-workloads",
+                "emr/log-processing-at-scale",
+                "kinesis-data-streams/operations-in-depth",
+                "cloudwatch/log-queries-and-centralization",
+                "opensearch/s3-ingestion-traces-and-anomalies",
+                "aurora/operations-troubleshooting"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.5",
+          "title": "Understand data privacy and governance.",
+          "items": [
+            {
+              "id": "4.5.s1",
+              "kind": "skill",
+              "text": "Grant permissions for data sharing (for example, data sharing for Amazon Redshift).",
+              "sections": [
+                "lake-formation/data-lake-governance",
+                "resource-access-manager/basics",
+                "data-exchange/third-party-data",
+                "iam/cross-account-roles-and-resource-policies",
+                "redshift/data-sharing",
+                "lake-formation/cross-account-sharing-and-resource-links",
+                "data-governance/governance-frameworks-and-sharing-patterns",
+                "reference-architectures/governed-cross-account-data-sharing"
+              ]
+            },
+            {
+              "id": "4.5.s2",
+              "kind": "skill",
+              "text": "Implement PII identification (for example, Amazon Macie with Lake Formation).",
+              "sections": [
+                "macie/basics",
+                "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
+                "lake-formation/lf-tags",
+                "data-governance/pii-detection-in-pipelines",
+                "reference-architectures/governed-cross-account-data-sharing"
+              ]
+            },
+            {
+              "id": "4.5.s3",
+              "kind": "skill",
+              "text": "Implement data privacy strategies to prevent backups or replications of data to disallowed AWS Regions.",
+              "sections": [
+                "organizations/service-control-policies",
+                "iam/policy-evaluation",
+                "redshift/snapshots-and-audit-logs",
+                "multi-account-strategy/region-and-residency-controls"
+              ]
+            },
+            {
+              "id": "4.5.s4",
+              "kind": "skill",
+              "text": "Viewing configuration changes that have occurred in an account (for example, AWS Config).",
+              "sections": [
+                "config/basics",
+                "config/recorders-and-configuration-history",
+                "config/managed-custom-and-proactive-rules"
+              ]
+            },
+            {
+              "id": "4.5.s5",
+              "kind": "skill",
+              "text": "Maintain data sovereignty.",
+              "sections": [
+                "organizations/service-control-policies",
+                "multi-account-strategy/region-and-residency-controls"
+              ]
+            },
+            {
+              "id": "4.5.s6",
+              "kind": "skill",
+              "text": "Manage data access through Amazon SageMaker Catalog projects.",
+              "sections": [
+                "sagemaker-unified-studio/catalog-publishing-and-subscriptions",
+                "sagemaker-unified-studio/catalog-lineage-and-quality",
+                "reference-architectures/governed-cross-account-data-sharing"
+              ]
+            },
+            {
+              "id": "4.5.s7",
+              "kind": "skill",
+              "text": "Describe governance data framework and data sharing patterns.",
+              "sections": [
+                "lake-formation/data-lake-governance",
+                "ai-security-governance/data-governance",
+                "redshift/data-sharing",
+                "lake-formation/cross-account-sharing-and-resource-links",
+                "data-exchange/product-types-and-delivery",
+                "data-governance/governance-frameworks-and-sharing-patterns",
+                "reference-architectures/governed-cross-account-data-sharing"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [],
+  "services": [
+    {
+      "category": "Analytics",
+      "services": [
+        {
+          "name": "Amazon Athena",
+          "unit": "athena"
+        },
+        {
+          "name": "Amazon EMR",
+          "unit": "emr"
+        },
+        {
+          "name": "AWS Glue",
+          "unit": "glue"
+        },
+        {
+          "name": "AWS Glue DataBrew",
+          "sections": [
+            "glue/databrew",
+            "data-preparation/databrew-projects-recipes-and-jobs",
+            "data-preparation/databrew-profiles-and-rulesets"
+          ]
+        },
+        {
+          "name": "AWS Lake Formation",
+          "unit": "lake-formation"
+        },
+        {
+          "name": "Amazon Kinesis Data Firehose",
+          "unit": "firehose"
+        },
+        {
+          "name": "Amazon Kinesis Data Streams",
+          "unit": "kinesis-data-streams"
+        },
+        {
+          "name": "Amazon Managed Service for Apache Flink",
+          "unit": "managed-service-for-apache-flink"
+        },
+        {
+          "name": "Amazon Managed Streaming for Apache Kafka (Amazon MSK)",
+          "unit": "msk"
+        },
+        {
+          "name": "Amazon OpenSearch Service",
+          "unit": "opensearch"
+        },
+        {
+          "name": "Amazon Quick",
+          "unit": "quicksight"
+        },
+        {
+          "name": "Amazon SageMaker AI",
+          "unit": "sagemaker-ai"
+        }
+      ]
+    },
+    {
+      "category": "Application Integration",
+      "services": [
+        {
+          "name": "Amazon AppFlow",
+          "unit": "appflow"
+        },
+        {
+          "name": "Amazon EventBridge",
+          "unit": "eventbridge"
+        },
+        {
+          "name": "Amazon Managed Workflows for Apache Airflow (Amazon MWAA)",
+          "unit": "mwaa"
+        },
+        {
+          "name": "Amazon SNS",
+          "unit": "sns"
+        },
+        {
+          "name": "Amazon SQS",
+          "unit": "sqs"
+        },
+        {
+          "name": "AWS Step Functions",
+          "unit": "step-functions"
+        }
+      ]
+    },
+    {
+      "category": "Cloud Financial Management",
+      "services": [
+        {
+          "name": "AWS Budgets",
+          "unit": "billing-and-cost-management"
+        },
+        {
+          "name": "AWS Cost Explorer",
+          "unit": "billing-and-cost-management"
+        }
+      ]
+    },
+    {
+      "category": "Compute",
+      "services": [
+        {
+          "name": "AWS Batch",
+          "unit": "batch"
+        },
+        {
+          "name": "Amazon EC2",
+          "unit": "ec2"
+        },
+        {
+          "name": "AWS Lambda",
+          "unit": "lambda"
+        },
+        {
+          "name": "AWS SAM",
+          "unit": "sam"
+        }
+      ]
+    },
+    {
+      "category": "Containers",
+      "services": [
+        {
+          "name": "Amazon ECR",
+          "unit": "ecr"
+        },
+        {
+          "name": "Amazon ECS",
+          "unit": "ecs"
+        },
+        {
+          "name": "Amazon EKS",
+          "unit": "eks"
+        }
+      ]
+    },
+    {
+      "category": "Database",
+      "services": [
+        {
+          "name": "Amazon DocumentDB",
+          "unit": "documentdb"
+        },
+        {
+          "name": "Amazon DynamoDB",
+          "unit": "dynamodb"
+        },
+        {
+          "name": "Amazon Keyspaces",
+          "unit": "keyspaces"
+        },
+        {
+          "name": "Amazon MemoryDB for Redis",
+          "unit": "memorydb"
+        },
+        {
+          "name": "Amazon Neptune",
+          "unit": "neptune"
+        },
+        {
+          "name": "Amazon RDS",
+          "unit": "rds"
+        },
+        {
+          "name": "Amazon Aurora",
+          "unit": "aurora"
+        },
+        {
+          "name": "Amazon Redshift",
+          "unit": "redshift"
+        }
+      ]
+    },
+    {
+      "category": "Developer Tools",
+      "services": [
+        {
+          "name": "AWS CLI",
+          "unit": "cli"
+        },
+        {
+          "name": "AWS CloudFormation",
+          "unit": "cloudformation"
+        },
+        {
+          "name": "AWS CDK",
+          "unit": "cdk"
+        },
+        {
+          "name": "AWS CodeBuild",
+          "unit": "codebuild"
+        },
+        {
+          "name": "AWS CodeDeploy",
+          "unit": "codedeploy"
+        },
+        {
+          "name": "AWS CodePipeline",
+          "unit": "codepipeline"
+        },
+        {
+          "name": "Amazon Q",
+          "unit": "amazon-q"
+        }
+      ]
+    },
+    {
+      "category": "Web and Mobile",
+      "services": [
+        {
+          "name": "Amazon API Gateway",
+          "unit": "api-gateway"
+        }
+      ]
+    },
+    {
+      "category": "Machine Learning",
+      "services": [
+        {
+          "name": "Amazon SageMaker AI",
+          "unit": "sagemaker-ai"
+        },
+        {
+          "name": "Amazon Bedrock",
+          "unit": "bedrock"
+        },
+        {
+          "name": "Amazon Kendra",
+          "unit": "kendra"
+        }
+      ]
+    },
+    {
+      "category": "Management and Governance",
+      "services": [
+        {
+          "name": "AWS CloudTrail",
+          "unit": "cloudtrail"
+        },
+        {
+          "name": "Amazon CloudWatch",
+          "unit": "cloudwatch"
+        },
+        {
+          "name": "Amazon CloudWatch Logs",
+          "unit": "cloudwatch"
+        },
+        {
+          "name": "AWS Config",
+          "unit": "config"
+        },
+        {
+          "name": "Amazon Managed Grafana",
+          "unit": "managed-grafana"
+        },
+        {
+          "name": "AWS Systems Manager",
+          "unit": "systems-manager"
+        },
+        {
+          "name": "AWS Well-Architected Tool",
+          "unit": "well-architected"
+        },
+        {
+          "name": "AWS Data Exchange",
+          "unit": "data-exchange"
+        }
+      ]
+    },
+    {
+      "category": "Migration and Transfer",
+      "services": [
+        {
+          "name": "AWS Application Discovery Service",
+          "sections": [
+            "cloud-adoption/migration-services"
+          ]
+        },
+        {
+          "name": "AWS Application Migration Service",
+          "sections": [
+            "cloud-adoption/migration-services"
+          ]
+        },
+        {
+          "name": "AWS DMS",
+          "unit": "dms"
+        },
+        {
+          "name": "AWS DataSync",
+          "unit": "datasync"
+        },
+        {
+          "name": "AWS Snow Family",
+          "unit": "snow-family"
+        },
+        {
+          "name": "AWS Transfer Family",
+          "unit": "transfer-family"
+        }
+      ]
+    },
+    {
+      "category": "Networking and Content Delivery",
+      "services": [
+        {
+          "name": "Amazon CloudFront",
+          "unit": "cloudfront"
+        },
+        {
+          "name": "AWS PrivateLink",
+          "unit": "privatelink"
+        },
+        {
+          "name": "Amazon Route 53",
+          "unit": "route53"
+        },
+        {
+          "name": "Amazon VPC",
+          "unit": "vpc"
+        }
+      ]
+    },
+    {
+      "category": "Security, Identity, and Compliance",
+      "services": [
+        {
+          "name": "IAM",
+          "unit": "iam"
+        },
+        {
+          "name": "AWS KMS",
+          "unit": "kms"
+        },
+        {
+          "name": "Amazon Macie",
+          "unit": "macie"
+        },
+        {
+          "name": "AWS Secrets Manager",
+          "unit": "secrets-manager"
+        },
+        {
+          "name": "AWS Shield",
+          "unit": "shield"
+        },
+        {
+          "name": "AWS WAF",
+          "unit": "waf"
+        }
+      ]
+    },
+    {
+      "category": "Storage",
+      "services": [
+        {
+          "name": "AWS Backup",
+          "unit": "backup"
+        },
+        {
+          "name": "Amazon EBS",
+          "unit": "ebs"
+        },
+        {
+          "name": "Amazon EFS",
+          "unit": "efs"
+        },
+        {
+          "name": "Amazon S3",
+          "unit": "s3"
+        },
+        {
+          "name": "Amazon S3 Tables",
+          "unit": "s3-tables"
+        },
+        {
+          "name": "Amazon S3 Glacier",
+          "unit": "s3"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Streaming data lake",
+      "items": [
+        "1.1.s1",
+        "1.1.s7",
+        "1.1.s10",
+        "1.2.s3",
+        "1.3.s2",
+        "2.1.s1",
+        "2.1.s5",
+        "2.2.s1",
+        "2.2.s3",
+        "2.2.s4",
+        "3.1.s4",
+        "3.1.s7",
+        "3.2.s1"
+      ],
+      "section": "reference-architectures/streaming-data-lake"
+    },
+    {
+      "title": "Change data capture from databases to a lakehouse",
+      "items": [
+        "1.1.s1",
+        "1.1.s7",
+        "1.1.s11",
+        "1.2.s3",
+        "2.1.s5",
+        "2.1.s7"
+      ],
+      "section": "reference-architectures/change-data-capture-to-a-lakehouse"
+    },
+    {
+      "title": "Cost-optimized batch processing",
+      "items": [
+        "1.1.s2",
+        "1.2.s4",
+        "2.3.s2",
+        "2.3.s3",
+        "3.1.s4"
+      ],
+      "section": "reference-architectures/cost-optimized-batch-processing"
+    },
+    {
+      "title": "Serverless event-driven application",
+      "items": [
+        "1.1.s6",
+        "1.2.s8",
+        "1.3.s2",
+        "1.3.s3",
+        "3.1.s1",
+        "3.1.s8"
+      ],
+      "section": "reference-architectures/serverless-event-driven-application"
+    },
+    {
+      "title": "Orchestrated batch ETL into Iceberg tables",
+      "items": [
+        "1.2.s6",
+        "1.3.s1",
+        "1.3.s2",
+        "1.3.s4",
+        "2.1.s7",
+        "3.1.s1",
+        "3.3.s3",
+        "3.4.s1"
+      ],
+      "section": "reference-architectures/orchestrated-batch-etl-to-a-lakehouse"
+    },
+    {
+      "title": "Data center migration to AWS",
+      "items": [
+        "2.1.s4",
+        "2.4.s3"
+      ],
+      "section": "reference-architectures/data-center-migration"
+    },
+    {
+      "title": "Sharing governed data across accounts",
+      "items": [
+        "2.2.s1",
+        "4.2.s4",
+        "4.5.s1",
+        "4.5.s2",
+        "4.5.s6",
+        "4.5.s7"
+      ],
+      "section": "reference-architectures/governed-cross-account-data-sharing"
+    },
+    {
+      "title": "Generative AI application with retrieval augmented generation",
+      "items": [
+        "2.4.s6"
+      ],
+      "section": "reference-architectures/rag-generative-ai-application"
+    },
+    {
+      "title": "Fleet monitoring with alarms, dashboards and automated remediation",
+      "items": [
+        "3.3.s2"
+      ],
+      "section": "reference-architectures/monitoring-and-automated-remediation"
+    },
+    {
+      "title": "Workforce and application access across accounts",
+      "items": [
+        "4.3.s3"
+      ],
+      "section": "reference-architectures/secure-multi-account-access"
+    }
+  ]
+}

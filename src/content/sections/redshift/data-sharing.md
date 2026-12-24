@@ -39,6 +39,21 @@ facts:
   - id: export
     text: "UNLOAD writes query results into S3 files for file-based consumption."
     source: https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html
+  - id: uses
+    text: "Common uses of Redshift data sharing are one ETL warehouse that feeds several BI warehouses, collaboration between business groups, and sharing data among development, test and production environments."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html
+  - id: grant-target
+    text: "GRANT USAGE ON DATASHARE names a NAMESPACE by its GUID for a consumer in the same account, or an ACCOUNT by its number for another AWS account; it cannot name users or groups."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/r_GRANT.html
+  - id: share-permission
+    text: "The SHARE permission on a datashare lets a user or role add consumers to it, and ALTER lets them change it; neither is the USAGE that gives a consumer access."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/r_GRANT.html
+  - id: same-account-encryption
+    text: "Producer and consumer in the same account must be both encrypted or both unencrypted; in every other case both must be encrypted. They do not need the same key."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/considerations-datashare-general.html
+  - id: write-compute
+    text: "Writing through a datashare needs Serverless workgroups or provisioned clusters with RG or RA3 nodes."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/considerations-datashare-reads-writes.html
 diagrams:
   - id: independent-consumer-compute
     title: Live data with separate compute
@@ -93,6 +108,24 @@ cards:
     q: "Does querying an Amazon Redshift datashare from another Region add charges, and where are they billed?"
     a: "Yes. Cross-Region data sharing is charged, billed in the consumer Region."
     facts: [cross-region]
+  - id: redshift-189
+    q: "An Amazon Redshift producer shares data with another AWS account. What does GRANT USAGE ON DATASHARE name?"
+    a: "`ACCOUNT` with the number of that account. `NAMESPACE` with a GUID is for a consumer warehouse in the same account."
+    facts: [grant-target]
+  - id: redshift-190
+    q: "An Amazon Redshift administrator grants SHARE on a datashare to a user. Can that user now read the shared tables as a consumer?"
+    a: "No. SHARE lets the user **add consumers** to the datashare. A consumer gets access through USAGE."
+    trap: true
+    facts: [share-permission]
+  - id: redshift-191
+    q: "An unencrypted Amazon Redshift producer shares data with an encrypted consumer in the same account. Does that work?"
+    a: "No. In one account both must have the same state, encrypted or not.\nAcross accounts both must be encrypted."
+    trap: true
+    facts: [same-account-encryption]
+  - id: redshift-192
+    q: "A test team needs current production data in its own Amazon Redshift warehouse without copying it. What fits?"
+    a: "A **datashare** from production to the test warehouse. It shows live data and uses the compute of the consumer."
+    facts: [uses, live]
 ---
 Amazon Redshift data sharing lets separate warehouses use live producer data. It suits ETL and BI isolation when consumers need warehouse access rather than exported files.
 
@@ -113,6 +146,8 @@ Amazon Redshift data sharing lets separate warehouses use live producer data. It
 
 - If the question says independent BI compute over live producer tables, think data sharing, because it avoids a manually maintained copy.
 - If the question says shared files for a reader outside warehouse access, think UNLOAD, because it exports results to S3.
+- If the question says teams or environments need the same live data with their own compute, think data sharing, because no copy has to be kept up to date.
+- If the question says let a user manage who receives a datashare, think the SHARE permission, because USAGE goes only to a namespace or an account.
 
 ### Remember
 
@@ -120,5 +155,8 @@ Amazon Redshift data sharing lets separate warehouses use live producer data. It
 - Cross-account sharing requires authorization and association.
 - Lake Formation-managed sharing does not support cross-Region access.
 - Cross-Region data sharing is charged in the consumer Region.
+- Same account: NAMESPACE. Other account: ACCOUNT.
+- Same account: both encrypted or both unencrypted.
+- Writes through a datashare need Serverless, RG or RA3.
 
 > **Trap:** Read access does not automatically permit writes. Exported files remain separate from live datashare access.

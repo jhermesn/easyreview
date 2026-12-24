@@ -13,7 +13,7 @@ facts:
     text: "UltraWarm needs dedicated master nodes and does not work with T2 or T3 data nodes."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ultrawarm.html
   - id: tier-cold
-    text: "Cold storage has the lowest storage cost for old indexes. To query a cold index, you first attach it to UltraWarm nodes again, so cold storage needs warm storage on the same domain."
+    text: "Cold storage has the lowest storage cost for old indexes and no compute attached. To query a cold index, you first attach it to UltraWarm nodes again, so cold storage needs warm storage on the same domain."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cold-storage.html
   - id: tier-ism
     text: "An Index State Management (ISM) policy can move an index from hot to UltraWarm to cold storage by age and delete it at the end."
@@ -39,6 +39,9 @@ facts:
   - id: move-dms-source
     text: "The AWS DMS list of source endpoints for data migration does not include Elasticsearch or OpenSearch."
     source: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Introduction.Sources.html
+  - id: data-streams
+    text: "A data stream suits append-only time-based data: it writes to its latest backing index, searches all of them, and an ISM policy can automate rollover."
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/data-streams.html
 cards:
   - id: opensearch-049
     q: "Logs in Amazon OpenSearch Service are searched daily for one week and only now and then for the next three months. How can the older logs cost less and stay searchable?"
@@ -70,13 +73,17 @@ cards:
     q: "A company already ships logs with Logstash and wants to replace its own cluster with Amazon OpenSearch Service. Must it replace Logstash too?"
     a: "No. Logstash OSS with the `logstash-output-opensearch` plugin can write to the domain, with basic authentication or IAM credentials."
     facts: [load-logstash]
+  - id: opensearch-027
+    q: "Old indexes in an Amazon OpenSearch Service domain are needed only for rare audits, and no compute should be paid for them meanwhile. Which tier fits?"
+    a: "**Cold storage**.\nIt has no compute attached. Attach the data to UltraWarm nodes when you need to query it."
+    facts: [tier-cold]
 ---
 An OpenSearch Service domain can keep new indexes on fast storage and old ones on cheaper tiers. The same planning covers how fields get their types and how data from an older cluster arrives.
 
 ### How it works
 
 1. New documents go to an index in hot storage. The mapping gives each field a type, either set in advance or taken from the first value.
-2. An Index State Management policy moves the index as it ages.
+2. An Index State Management policy moves the index as it ages. For append-only logs, a data stream with such a policy also automates rollover to a new backing index.
 3. UltraWarm serves searches from Amazon S3 through a cache. A cold index waits detached until someone needs it.
 4. An existing cluster arrives as an index snapshot in S3 that the new domain restores.
 

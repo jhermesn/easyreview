@@ -69,6 +69,9 @@ facts:
   - id: private-queue-access
     text: "Amazon SQS supports access through VPC endpoints; queue policies can restrict access to specific VPCs or VPC endpoints."
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-security-best-practices.html#consider-using-vpc-endpoints-access-sqs
+  - id: sse-scope
+    text: "SQS server-side encryption protects only the message body, not the queue name and attributes or the message ID, timestamp and attributes."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html
 diagrams:
   - id: sqs-fifo-independent-groups
     title: FIFO ordering is local to a message group
@@ -196,6 +199,11 @@ cards:
     q: "An application must reach Amazon SQS privately and limit queue access to its VPC endpoint. What should it configure?"
     a: "A VPC endpoint for SQS and a queue policy restricting access to that endpoint."
     facts: [private-queue-access]
+  - id: sqs-046
+    q: "An Amazon SQS queue uses SSE-KMS, and a producer puts a customer number in a message attribute. Is that number encrypted by the queue?"
+    a: "No. Server-side encryption covers the **message body** only. Put sensitive values in the body."
+    trap: true
+    facts: [sse-scope]
 revised:
   - date: 2026-12-14
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -228,6 +236,7 @@ Protect stored messages with SSE-SQS or SSE-KMS and API traffic with HTTPS (TLS)
 - If the question says maximum queue throughput and duplicates are acceptable, think standard, because strict ordering is unnecessary for that requirement.
 - If the question says FIFO throughput needs to grow, think independent groups and high-throughput mode, because a single ordered group limits parallel work.
 - If the question says FIFO messages with identical bodies but different attributes are dropped as duplicates, think an explicit `MessageDeduplicationId`, because content-based deduplication hashes only the body.
+- If the question says sensitive data in an SQS message, think the message body, because server-side encryption does not cover message attributes.
 
 ### Remember
 
@@ -237,5 +246,6 @@ Protect stored messages with SSE-SQS or SSE-KMS and API traffic with HTTPS (TLS)
 - Non-high-throughput FIFO: 300 transactions per second per action per partition; batches raise that to 3,000 messages per second.
 - High-throughput quotas vary by Region. Transactions per second count API requests; batching increases messages per request.
 - FIFO queues have no per-message timers; only a queue-level delay of up to 15 minutes.
+- Server-side encryption covers the message body, not attributes.
 
 > **Trap:** FIFO's duplicate-send suppression does not make an external payment or database update occur only once. A consumer can fail after its side effect and receive the message again.

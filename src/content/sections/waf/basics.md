@@ -24,6 +24,9 @@ facts:
   - id: application-layer
     text: "AWS WAF applies request filtering at the application layer (layer 7), where HTTP and HTTPS operate."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  - id: resource-types
+    text: "A web ACL can protect CloudFront distributions, Application Load Balancers, API Gateway REST APIs, AppSync GraphQL APIs, Cognito user pools and a few other resource types; EC2 instances are not on the list."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
 cards:
   - id: waf-025
     q: "Which AWS service filters HTTP(S) requests to protect an application from web attacks?"
@@ -49,6 +52,11 @@ cards:
     q: "Which network layer does AWS WAF inspect when filtering HTTP and HTTPS requests?"
     a: "Layer 7, the application layer."
     facts: [application-layer]
+  - id: waf-047
+    q: "A web application runs on one Amazon EC2 instance and needs AWS WAF. Can the web ACL attach to the instance?"
+    a: "No. EC2 instances are not a supported resource.\nPut an **Application Load Balancer** or a **CloudFront distribution** in front and attach the web ACL to it."
+    trap: true
+    facts: [resource-types]
 ---
 AWS WAF filters web requests before they reach an application.
 
@@ -64,9 +72,11 @@ AWS WAF filters web requests before they reach an application.
 - If the question says protect an EKS application behind an Application Load Balancer, think an AWS WAF web ACL, because WAF can inspect requests at the load balancer.
 - If the question says filter CloudFront requests by a header or URI path, think AWS WAF web ACL, because its rules inspect those request components.
 - If the question says block SQL injection, cross-site scripting or IP addresses at the web layer, think AWS WAF.
+- If the question says protect an application on EC2 with WAF, think a load balancer or CloudFront in front of it, because WAF cannot attach to an instance.
 
 ### Remember
 
 - Works on HTTP(S) requests.
+- Attaches to CloudFront, Application Load Balancers, API Gateway REST APIs, AppSync and Cognito user pools, not to EC2 instances.
 
 > **Trap:** WAF filters web requests; security groups filter network traffic to instances.

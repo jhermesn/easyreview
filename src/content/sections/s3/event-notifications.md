@@ -95,6 +95,12 @@ facts:
   - id: events-no-get
     text: "S3 Event Notifications do not include GetObject among the supported event types for Lambda, SNS or SQS."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html#supported-notification-event-types
+  - id: event-size
+    text: "The object events that S3 sends to EventBridge can carry the size of the object besides its bucket and key."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ev-events.html
+  - id: numeric-pattern
+    text: "EventBridge event patterns can match numeric values, for example values above a chosen number."
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-pattern-operators.html
 diagrams:
   - id: s3-eventbridge-fifo
     title: Routing S3 events to a FIFO queue
@@ -228,6 +234,10 @@ cards:
     q: "Can a native S3 Event Notification invoke Lambda when an object is read with GetObject?"
     a: "No. GetObject is not a supported notification event type."
     facts: [events-no-get]
+  - id: s3-397
+    q: "Only Amazon S3 uploads larger than a chosen size must start a workflow. Can this be filtered without code?"
+    a: "Yes, with EventBridge. The event carries the object size, and a rule can match a numeric range. Native S3 notifications filter by key name prefix and suffix."
+    facts: [event-size, numeric-pattern, events-filter]
 ---
 S3 event notifications start work when selected bucket events occur. They let a file arrival trigger processing without an application repeatedly listing the bucket.
 
@@ -252,6 +262,7 @@ S3 event notifications start work when selected bucket events occur. They let a 
 - If the question says an `s3:ObjectRemoved:Delete` notification arrived, think an object deletion, not an empty bucket, because the event describes the removed object.
 - If a notification must report S3 Lifecycle deletions, select lifecycle expiration events, because ObjectRemoved excludes automatic lifecycle deletions.
 - If the question says an S3 notification arrived a minute late, think expected behavior, because delivery usually takes seconds but can take a minute or longer.
+- If the question says react only to objects above a size, think an EventBridge rule with numeric matching, because native notifications filter by key name.
 
 ### Remember
 

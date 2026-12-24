@@ -39,6 +39,18 @@ facts:
   - id: sql-discontinued
     text: "Amazon Kinesis Data Analytics for SQL applications is discontinued: no new applications since October 15, 2025, and AWS deletes existing ones from January 27, 2026. AWS recommends Managed Service for Apache Flink or its Studio."
     source: https://docs.aws.amazon.com/kinesisanalytics/latest/dev/discontinuation.html
+  - id: flink-apis
+    text: "Flink applications mostly use the DataStream API, which applies operators to a stream of records, or the Table API, which treats a stream as a table and accepts SQL queries."
+    source: https://docs.aws.amazon.com/managed-flink/latest/java/how-it-works.html
+  - id: flink-code-s3
+    text: "You upload the application code to an Amazon S3 bucket and give the service the bucket and object name when you create the application."
+    source: https://docs.aws.amazon.com/managed-flink/latest/java/how-creating-apps.html
+  - id: flink-sinks
+    text: "Common sinks are Kinesis Data Streams, Apache Kafka or Amazon MSK, Amazon S3 and Firehose."
+    source: https://docs.aws.amazon.com/managed-flink/latest/java/how-sinks.html
+  - id: flink-uses
+    text: "Common uses are streaming ETL before a data lake or warehouse, continuous metrics such as a live leaderboard, real-time analytics and interactive queries."
+    source: https://aws.amazon.com/managed-service-apache-flink/faqs/
 diagrams:
   - id: flink-stream-flow
     title: Process and deliver a stream
@@ -89,13 +101,30 @@ cards:
     a: "Managed Service for Apache Flink, or its Studio for interactive SQL.\nThe SQL applications were discontinued: AWS stopped new ones in October 2025 and deletes existing ones from January 27, 2026."
     trap: true
     facts: [sql-discontinued, flink-studio]
+  - id: managed-service-for-apache-flink-021
+    q: "A team knows SQL and wants to write an Amazon Managed Service for Apache Flink application with it. Which Flink API fits?"
+    a: "The **Table API**.\nIt treats a stream as a table and accepts SQL. The DataStream API works with operators in code."
+    facts: [flink-apis]
+  - id: managed-service-for-apache-flink-022
+    q: "Where does Amazon Managed Service for Apache Flink get the code of an application?"
+    a: "From an **Amazon S3 bucket**.\nYou upload the packaged code there and name the object when you create the application."
+    facts: [flink-code-s3]
+  - id: managed-service-for-apache-flink-023
+    q: "Must an Amazon Managed Service for Apache Flink application send its output through Firehose to reach Amazon S3?"
+    a: "No. A Flink **file sink writes to S3** directly.\nOther common sinks are Kinesis Data Streams, Amazon MSK and Firehose."
+    trap: true
+    facts: [flink-sinks]
+  - id: managed-service-for-apache-flink-024
+    q: "A game needs the top players of each minute from a stream of scores. Which AWS service computes such continuous metrics?"
+    a: "**Amazon Managed Service for Apache Flink**.\nIt aggregates the stream over time windows and writes each result to a store."
+    facts: [flink-uses, flink-analytics]
 ---
 
 Amazon Managed Service for Apache Flink runs applications that analyze streaming data, a continuous flow of records. Think of it as managed compute for processing records as they arrive.
 
 ### How it works
 
-1. Write a Flink application that reads a source, such as a Kinesis stream or an Amazon MSK topic. A source connector reads external data.
+1. Write a Flink application with the DataStream API or the Table API, and upload its code to an S3 bucket. A source connector reads external data, such as a Kinesis stream or an Amazon MSK topic.
 2. Apply transformations, such as filtering, enrichment, or aggregation over time. A sink connector writes the results to an external destination, such as Firehose.
 3. The service provisions compute and manages scaling and availability zone failover resilience. It can checkpoint a running application and restore it after failure.
 
@@ -105,6 +134,7 @@ Amazon Managed Service for Apache Flink runs applications that analyze streaming
 - If the question says explore a stream interactively, think Flink Studio, because it supports interactive queries.
 - If the question says recover from an unexpected failure, think checkpoints, because the application uses the newest checkpoint when checkpointing is enabled.
 - If the question offers Kinesis Data Analytics for SQL, think Managed Service for Apache Flink, because the SQL applications were discontinued in January 2026.
+- If the question says clean and join a stream before it reaches the data lake, think streaming ETL with Managed Service for Apache Flink, because it transforms records as they arrive.
 
 ### Remember
 
@@ -112,5 +142,6 @@ Amazon Managed Service for Apache Flink runs applications that analyze streaming
 - A checkpoint is a backup used for failure recovery. A snapshot backs up application state for restoration.
 - One Kinesis Processing Unit provides one vCPU, 4 GB of memory, and 50 GB of running application storage.
 - Kinesis Data Analytics for SQL applications ended in January 2026.
+- DataStream API: operators in code. Table API: tables and SQL.
 
 > **Trap:** Firehose is not limited to delivery without transformation. It can transform data before delivery; use Flink when the application needs stream processing.

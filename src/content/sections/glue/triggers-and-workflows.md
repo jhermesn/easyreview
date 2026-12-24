@@ -39,6 +39,12 @@ facts:
   - id: step-functions
     text: "Step Functions can start a Glue job run as a task and, with the .sync pattern, wait for it to finish before the next state."
     source: https://docs.aws.amazon.com/step-functions/latest/dg/connect-glue.html
+  - id: blueprints
+    text: "A Glue blueprint is a parameterized template that generates workflows with their jobs and crawlers, so one blueprint serves many similar pipelines."
+    source: https://docs.aws.amazon.com/glue/latest/dg/blueprints-overview.html
+  - id: file-gateway
+    text: "S3 File Gateway can send an event when one file, or a whole working set, has finished uploading to S3; a CloudWatch Events (now Amazon EventBridge) rule routes it to a target."
+    source: https://docs.aws.amazon.com/filegateway/latest/files3/monitoring-file-gateway.html#get-notification
 cards:
   - id: glue-055
     q: "An AWS Glue downstream job should run after both upstream jobs succeed. How should its trigger be configured?"
@@ -84,6 +90,14 @@ cards:
     q: "A pipeline must run an AWS Glue job, wait for it and then call other AWS services. What can orchestrate it?"
     a: "Step Functions, with the Glue .sync task. Glue workflows chain Glue jobs and crawlers."
     facts: ["step-functions", "properties"]
+  - id: glue-142
+    q: "Many teams need almost the same AWS Glue workflow with different paths and tables. What avoids building each one by hand?"
+    a: "An AWS Glue blueprint. Each run with new parameters generates a workflow with its jobs and crawlers."
+    facts: [blueprints]
+  - id: glue-143
+    q: "An AWS Glue pipeline must start only after S3 File Gateway has uploaded a whole set of files. Which signal fits?"
+    a: "The working file set upload notification of the gateway, matched by an Amazon EventBridge rule.\nA notification for each file would fire before the set is complete."
+    facts: [file-gateway]
 ---
 AWS Glue workflows coordinate jobs and crawlers through triggers. Shared run properties carry values between jobs, and the run graph shows which nodes completed.
 
@@ -103,13 +117,17 @@ Glue workflows chain Glue jobs and crawlers. When the pipeline includes other se
 | Job or crawler completion | Conditional trigger | Any or all watched states |
 | Incoming events | EventBridge start trigger | Optional count and time batching |
 
-To start a workflow from S3 data events, configure a CloudTrail trail and an EventBridge rule whose target role can notify the workflow. Processing must tolerate duplicate notifications.
+To start a workflow from S3 data events, configure a CloudTrail trail and an EventBridge rule whose target role can notify the workflow. Processing must tolerate duplicate notifications. For files that arrive through S3 File Gateway, use its upload notifications, which can cover one file or a whole working set.
+
+When many workflows differ only in their inputs, write one blueprint and generate them from parameters.
 
 ### Exam cues
 
 - If the question says a manually started job does not continue a trigger chain, think trigger ancestry, because dependent jobs require a triggered predecessor.
 - If the question says many events should share one run, think event batching, because count or elapsed time starts the run.
 - If the question says repair only part of a workflow, think resume, because selected nodes and descendants rerun.
+
+- If the question says create many similar workflows, think blueprints, because parameters replace copies.
 
 ### Remember
 

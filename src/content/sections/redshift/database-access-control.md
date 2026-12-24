@@ -39,6 +39,15 @@ facts:
   - id: defaults
     text: "ALTER DEFAULT PRIVILEGES sets permissions for objects a given user creates later, database-wide or per schema, and does not change existing objects."
     source: https://docs.aws.amazon.com/redshift/latest/dg/r_ALTER_DEFAULT_PRIVILEGES.html
+  - id: schemas
+    text: "A schema groups tables and other objects inside one database, and a user with permissions on several schemas can use their objects in the same query."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/r_Schemas_and_tables.html
+  - id: explain-rls
+    text: "The EXPLAIN RLS permission lets a user see the row-level security filters in a query plan, to troubleshoot queries that the policies affect."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/t_rls_ownership.html
+  - id: single-sign-on
+    text: "Redshift integrates with IAM Identity Center, so workforce users sign in through their identity provider, for example to query editor v2 or a Quick dashboard, and get access based on their groups."
+    source: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-idp-connect.html
 cards:
   - id: redshift-092
     q: "An Amazon Redshift user has SELECT on a local table but lacks USAGE on its schema. What grant is missing?"
@@ -78,6 +87,18 @@ cards:
     a: "No. It covers only new objects, created by the specified user.\nGrant on existing tables separately, or use scoped permissions for current and future ones."
     facts: [defaults, scoped]
     trap: true
+  - id: redshift-193
+    q: "Two teams need private tables in one Amazon Redshift warehouse, and analysts must join tables of both. One schema per team or one database per team?"
+    a: "One **schema** per team in the same database. Permissions are granted per schema, and a user with both can join across them."
+    facts: [schemas, schema-table]
+  - id: redshift-194
+    q: "Row-level security hides rows from an Amazon Redshift query, and a developer must see which filters apply. What should be granted?"
+    a: "`EXPLAIN RLS`. It shows the policy filters in the query plan. Ordinary readers do not need it."
+    facts: [explain-rls]
+  - id: redshift-195
+    q: "Employees must open Amazon Redshift query editor v2 with their corporate login, with access that follows their groups. What fits?"
+    a: "The integration with **IAM Identity Center**, connected to the corporate identity provider. No database password per user is needed."
+    facts: [single-sign-on]
 ---
 Amazon Redshift separates database privileges from IAM access to AWS resources. Choose controls according to whether the boundary is a schema, table, row, visible value or external-service role.
 
@@ -101,6 +122,8 @@ Amazon Redshift separates database privileges from IAM access to AWS resources. 
 
 - If the question says only certain rows should be returned, think row-level security, because its policies filter records.
 - If the question says preserve stored data but hide sensitive values, think dynamic masking, because it changes query-time presentation.
+- If the question says corporate single sign-on to Redshift, think IAM Identity Center, because it passes the user and group identity to the warehouse.
+- If the question says separate team data that some users must join, think one schema per team, because a query can span schemas of a database.
 
 ### Remember
 
@@ -108,5 +131,6 @@ Amazon Redshift separates database privileges from IAM access to AWS resources. 
 - Scoped permissions cover current and future objects within their scope.
 - Default privileges do not change existing objects.
 - Managed admin secrets rotate every 30 days by default.
+- EXPLAIN RLS is for troubleshooting policies.
 
 > **Trap:** Database roles group SQL privileges. ASSUMEROLE controls use of AWS IAM roles for supported SQL commands.

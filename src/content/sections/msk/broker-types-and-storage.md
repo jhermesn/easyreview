@@ -39,6 +39,9 @@ facts:
   - id: graviton
     text: "M7g and M8g brokers run on AWS Graviton processors, which AWS describes as offering better price performance."
     source: https://docs.aws.amazon.com/msk/latest/developerguide/broker-instance-sizes.html
+  - id: broker-count
+    text: "You add brokers to an MSK cluster with the operation that raises the broker count, in a multiple of the number of Availability Zones; rebalancing the partitions is a separate step."
+    source: https://docs.aws.amazon.com/msk/latest/developerguide/msk-update-broker-count.html
 cards:
   - id: msk-014
     q: "An Amazon MSK workload needs Kafka storage to expand without volume sizing. Which Provisioned broker type fits?"
@@ -84,6 +87,11 @@ cards:
     q: "On a supported Kafka version, an Amazon MSK Standard broker reaches 90 percent data disk use. What happens to new produce requests sent to it?"
     a: "The broker stops accepting them and leadership moves to other in-sync replicas.\nWrites fail if every in-sync replica is on a protected broker."
     facts: ["disk-full"]
+  - id: msk-083
+    q: "A Provisioned Amazon MSK Standard cluster has a storage scaling policy, and its brokers now run out of CPU. Will the policy add brokers?"
+    a: "No. The policy only grows storage.\n**Raise the broker count** yourself and reassign partitions, or choose a larger broker size."
+    trap: true
+    facts: [broker-count, storage-growth, reassignment]
 ---
 Amazon MSK Provisioned separates broker compute from storage choices. Standard offers more configuration control; Express removes volume sizing. For Standard brokers, retention and partition placement also affect capacity planning.
 
@@ -106,6 +114,7 @@ Amazon MSK Provisioned separates broker compute from storage choices. Standard o
 - If the question says retain older Kafka data without more brokers, think tiered storage, because the lower-cost tier holds older records.
 - If the question says no volume sizing, think Express, because MSK manages its storage.
 - If the question says Standard scale-out left existing placement unchanged, think partition reassignment, because it moves partitions to the added brokers.
+- If the question says broker CPU is high on a Provisioned cluster, think a manual change of broker count or size, because the scaling policy only expands storage.
 
 ### Remember
 

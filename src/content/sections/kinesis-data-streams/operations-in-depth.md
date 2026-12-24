@@ -45,6 +45,15 @@ facts:
   - id: redshift-aggregation-parsing
     text: Redshift streaming ingestion stores KPL aggregates as binary protocol buffer data and does not parse the enclosed records.
     source: https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-streaming-ingestion.html
+  - id: kpl-async
+    text: "A put into the KPL returns at once, before the record is sent to the stream or confirmed, so the application is not blocked."
+    source: https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-kpl.html
+  - id: kpl-metrics
+    text: "The KPL sends throughput, error and other producer metrics to CloudWatch, at stream, shard or producer level."
+    source: https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-kpl.html
+  - id: kpl-retries
+    text: "The KPL retries failed writes automatically, in a way you can configure, and batches records into PutRecords calls."
+    source: https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-kpl.html
 cards:
   - id: kinesis-data-streams-020
     q: Are Kinesis Producer Library aggregation and collection enabled by default, and can they be configured separately?
@@ -97,6 +106,10 @@ cards:
     a: No. Lambda with enhanced fan-out decodes the aggregated event into individual events.
     trap: true
     facts: [lambda-deaggregation]
+  - id: kinesis-data-streams-071
+    q: "A producer needs high throughput to Kinesis Data Streams, automatic retries and producer metrics in CloudWatch without custom code. Which option fits?"
+    a: "The Kinesis Producer Library. It sends asynchronously, retries and publishes its own metrics.\nWith the AWS SDK you build batching and metrics yourself."
+    facts: [kpl-async, kpl-metrics, kpl-retries]
 revised:
   - date: 2026-11-23
     note: The producer card now tests batching defaults and configuration.
@@ -109,7 +122,7 @@ Kinesis Data Streams producer batching reduces request overhead when sending man
 
 ### How it works
 
-1. Use aggregation when small records exhaust the shard record rate before its byte rate. Collection reduces request overhead and can be configured separately. The KPL may hold a record for up to `RecordMaxBufferedTime`: raise it for packing efficiency, lower it for less delay.
+1. Use aggregation when small records exhaust the shard record rate before its byte rate. Collection reduces request overhead and can be configured separately. The KPL may hold a record for up to `RecordMaxBufferedTime`: raise it for packing efficiency, lower it for less delay. A put returns at once, so the application keeps running while the KPL sends and retries.
 2. Spread producer traffic across many partition keys. For SDK writes, keep each key below shard capacity. For strict ordering, send serial `PutRecord` calls with `SequenceNumberForOrdering`; sequence numbers do not order different shards.
 3. Match consumers to the producer format. KCL unpacks aggregates automatically. A direct `GetRecords` consumer must deaggregate them. Use a subsequence checkpoint when progress ends inside an aggregate.
 4. For cross-account log fan-in, configure a CloudWatch Logs destination with its stream-write role and sender policy, then subscription filters in the sending accounts.
@@ -127,6 +140,8 @@ Kinesis Data Streams producer batching reduces request overhead when sending man
 - If the question says the producer cannot wait for buffering, think the AWS SDK, because the KPL adds delay to fill batches.
 - If the question says centralized logs from several accounts, think a CloudWatch Logs destination policy and sender subscription filters, because these authorize and route cross-account delivery.
 - If the question says checkpoint inside an aggregate, think subsequence number, because its subrecords share a sequence number.
+
+- If the question says producer metrics and retries without extra code, think the KPL, because it sends throughput and error metrics to CloudWatch.
 
 ### Remember
 

@@ -47,6 +47,9 @@ facts:
   - id: transform-payload
     text: Each Firehose synchronous Lambda transformation request and response has a 6 MB payload limit.
     source: https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html#data-transformation-flow
+  - id: compression-redshift
+    text: "When the data is loaded from S3 into Amazon Redshift, GZIP is the only compression format that Firehose supports."
+    source: https://aws.amazon.com/firehose/faqs/
 cards:
   - id: firehose-001
     q: Logs already flow through Firehose to S3 and need extra fields before delivery. How can the team
@@ -87,6 +90,10 @@ cards:
       transformation.
     facts:
       - transform-compression
+  - id: firehose-034
+    q: "An Amazon Data Firehose stream delivers to Amazon Redshift, and the staged S3 files must be compressed. Which format do you choose?"
+    a: "**GZIP**.\nSnappy and ZIP work for delivery to S3, but not when the files go on to Redshift."
+    facts: [compression-redshift, transform-compression]
 diagrams:
   - id: firehose-transform-convert
     title: Transform content before S3 format conversion
@@ -163,6 +170,7 @@ Firehose transformation changes record content before delivery. Format conversio
 - If the question says CSV input must become Parquet, think Lambda to JSON followed by format conversion, because the built-in converter reads JSON.
 - If the question says output fields disappeared after conversion, think Glue schema, because output excludes fields absent from that schema.
 - If the question says compress S3 output without changing fields, think the S3 compression setting, because that feature does not require a Lambda transformation.
+- If the question says compress Firehose data that goes to Redshift, think GZIP, because the other formats serve only delivery to S3.
 
 ### Remember
 
@@ -171,5 +179,6 @@ Firehose transformation changes record content before delivery. Format conversio
 - Lambda transformation buffer size hint: 0.2 to 3 MB.
 - Conversion order: Lambda, data partitioning, format conversion, S3 delivery.
 - S3 compression options include GZIP, Snappy, Zip, Hadoop-Compatible Snappy, and none.
+- Data that goes on to Redshift: GZIP only.
 
 > **Trap:** Compression does not require a Lambda transformation. Configure it separately in the S3 destination settings.

@@ -135,6 +135,15 @@ facts:
   - id: default-bus-provided
     text: "Amazon EventBridge provides a default event bus in every AWS account; applications can create additional Custom Event Bus - Classic buses for their events."
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html
+  - id: firehose-target
+    text: "A rule can send matching events to a Firehose stream by adding the stream as a target."
+    source: https://docs.aws.amazon.com/firehose/latest/dev/writing-with-cloudwatch-events.html
+  - id: firehose-s3
+    text: "Data Firehose delivers the records it receives to destinations such as Amazon S3."
+    source: https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html
+  - id: glue-workflow-target
+    text: "An EventBridge event, such as the arrival of a new S3 object, can start an AWS Glue workflow."
+    source: https://docs.aws.amazon.com/glue/latest/dg/starting-workflow-eventbridge.html
 diagrams:
   - id: eventbridge-bus-routing
     title: "Classic bus: select events before invoking a target"
@@ -294,6 +303,10 @@ cards:
     q: "An application using Amazon EventBridge needs its own event bus alongside AWS service events. Must it first create the default bus?"
     a: "No. Every account already has a default bus. Create an additional Classic bus for the application's events."
     facts: [default-bus-provided]
+  - id: eventbridge-082
+    q: "Every matching Amazon EventBridge event must be stored in Amazon S3 without code. Should the rule target a Firehose stream or an AWS Glue workflow?"
+    a: "A **Firehose stream**. It receives the events and delivers them to S3.\nA Glue workflow target only starts the workflow."
+    facts: [firehose-target, firehose-s3, glue-workflow-target]
 ---
 An EventBridge event bus routes JSON events, which are messages describing something that happened, to matching targets. A target is the resource or endpoint that receives the event. Think of a Classic bus as a sorting desk: rules select events, then send them to the configured destinations.
 
@@ -319,6 +332,7 @@ The Custom Event Bus model uses subscribers instead of rules. Each subscriber fi
 - If the question says route GuardDuty or Security Hub findings to remediation, think a finding pattern with a Lambda, Step Functions, or Systems Manager Automation target.
 - If the question says reformat an event for a target without code, think an input transformer, because JSONPath variables fill a target template.
 - If the question says call a third-party HTTPS API with credentials, think an API destination with a connection, because it holds the authorization.
+- If the question says archive matching events in S3 without code, think a Firehose stream as the rule target, because Firehose delivers the event data itself.
 
 ### Remember
 

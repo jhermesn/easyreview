@@ -54,6 +54,18 @@ facts:
   - id: lake-query-integrity
     text: "CloudTrail can validate saved Lake query result files after delivery to detect modification or deletion."
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-query-results-validation.html#cloudtrail-query-results-validation-use-cases
+  - id: lake-pricing
+    text: "CloudTrail Lake charges for ingestion and for data scanned by queries; with one-year extendable retention pricing the first 366 days of storage come with the ingestion price, and longer storage is billed as used."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-manage-costs.html
+  - id: lake-exclude
+    text: "A Lake event data store can exclude AWS KMS and Amazon RDS Data API management events, and advanced event selectors can filter out other events before they are ingested."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/query-event-data-store-cloudtrail.html
+  - id: lake-channel
+    text: "A CloudTrail Lake integration uses a channel to bring activity events from partner applications or your own sources outside AWS into an event data store."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/query-event-data-store-integration.html
+  - id: lake-time-range
+    text: "A start and an end eventTime in a Lake query limit the data scanned, which limits its cost."
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-manage-costs.html
 cards:
   - id: cloudtrail-020
     q: An existing CloudTrail Lake customer needs SQL analysis over retained activity from multiple
@@ -98,6 +110,18 @@ cards:
     q: "An existing AWS CloudTrail Lake customer saves investigation query results and must detect later modification or deletion. What feature fits?"
     a: "CloudTrail query results integrity validation checks the saved result files after delivery."
     facts: [lake-query-integrity]
+  - id: cloudtrail-081
+    q: "An existing CloudTrail Lake customer wants lower Lake cost and does not analyze encryption calls. What should change in the event data store?"
+    a: "Exclude AWS KMS management events, so they are not ingested. Lake charges for ingestion as well as for scanned data."
+    facts: [lake-exclude, lake-pricing]
+  - id: cloudtrail-082
+    q: "An existing CloudTrail Lake customer must query user activity of an on-premises application together with AWS events. How do the events get in?"
+    a: "Through a Lake integration. Its channel delivers events from outside AWS into an event data store."
+    facts: [lake-channel]
+  - id: cloudtrail-083
+    q: "A CloudTrail Lake query over one week of activity scans years of events. What makes it cheaper?"
+    a: "A start and an end `eventTime` in the query. The price follows the data scanned."
+    facts: [lake-time-range, lake-scan-cost]
 ---
 CloudTrail Lake lets existing customers analyze retained audit events with SQL, a language for selecting and combining stored records. It stores selected events in an event data store, an immutable collection whose retained records cannot be changed.
 
@@ -115,6 +139,8 @@ Since May 31, 2026, Lake has been closed to new customers. Existing customers re
 - If the question says an existing Lake customer needs SQL over organization activity, think an organization event data store, because it collects across accounts and Regions.
 - If the question says account-level stores must cover newly added accounts, think organization store coverage, because account-level stores do not extend to those accounts after the availability change.
 - If the question says swap the KMS key associated with a store, think an immutable key association, because Lake does not allow removing or replacing that key.
+- If the question says reduce the cost of Lake queries, think a time range on eventTime, because the charge follows the data scanned.
+- If the question says audit events from outside AWS in Lake, think an integration with a channel, because the channel writes them into the event data store.
 
 ### Remember
 

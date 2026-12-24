@@ -36,6 +36,18 @@ facts:
   - id: lake-formation-grant
     text: "With Lake Formation and Athena, Enterprise edition grants fine-grained permissions to individual Quick users and groups, and Standard edition grants them to IAM roles."
     source: https://docs.aws.amazon.com/lake-formation/latest/dg/qs-integ-lf.html
+  - id: vpc-on-premises
+    text: "A VPC connection also reaches data on premises when the VPC is linked to that network by Direct Connect, a VPN or a proxy."
+    source: https://docs.aws.amazon.com/quick/latest/userguide/working-with-aws-vpc.html
+  - id: vpc-same-region
+    text: "A VPC connection works only with a VPC in the Region where you use Quick."
+    source: https://docs.aws.amazon.com/quick/latest/userguide/vpc-finding-setup-information.html
+  - id: vpc-peering
+    text: "VPC peering between the VPC of the connection and the VPC of the data source reaches a private database in another account or Region; the VPC connection needs Enterprise edition."
+    source: https://aws.amazon.com/blogs/big-data/amazon-quicksight-deployment-models-for-cross-account-and-cross-region-access-to-amazon-redshift-and-amazon-rds/
+  - id: redshift-rule
+    text: "To reach a Redshift cluster by its public address, its security group needs an inbound rule for the Quick IP range of the Region where Quick runs."
+    source: https://docs.aws.amazon.com/quick/latest/userguide/enabling-access-redshift.html
 cards:
   - id: quicksight-019
     q: "A shared AWS Quick Sight dashboard must show each reader only their assigned sales region. What dataset control fits?"
@@ -81,6 +93,15 @@ cards:
     q: "AWS Quick Sight Enterprise queries Lake Formation tables through Athena, and analysts need different fine-grained access. To which identities are permissions granted?"
     a: "To the individual Quick users and groups. Standard edition grants them to IAM roles instead."
     facts: [lake-formation-grant]
+  - id: quicksight-059
+    q: "AWS Quick Sight runs in one Region, and a private Amazon RDS database sits in another. Can a VPC connection point straight to that database VPC?"
+    a: "No. The VPC connection must use a VPC in the **Quick Region**.\nLink that VPC to the database VPC, for example with **VPC peering**."
+    trap: true
+    facts: [vpc-same-region, vpc-peering]
+  - id: quicksight-060
+    q: "A publicly accessible Amazon Redshift cluster refuses connections from AWS Quick Sight. Which rule is missing?"
+    a: "An **inbound security group rule** for the Quick IP range of the Region where Quick runs, on the cluster port.\nThe Region of the cluster does not decide the range."
+    facts: [redshift-rule, regional-ranges]
 ---
 Quick Sight dataset permissions determine which rows a reader sees. A VPC connection determines how Quick reaches private data. Network connectivity and row permissions need separate configuration.
 
@@ -97,6 +118,8 @@ Quick Sight dataset permissions determine which rows a reader sees. A VPC connec
 | --- | --- |
 | Different regional rows for readers | RLS permissions dataset |
 | Private database network path | VPC connection |
+| Database on premises | VPC connection plus Direct Connect or VPN |
+| Private database in another Region or account | VPC connection plus VPC peering |
 | Rows per tenant for anonymous embedded users | Tag-based RLS |
 | Data lake permissions in Athena | Lake Formation grants |
 | Identify outbound database traffic | Published regional IP ranges |
@@ -106,11 +129,13 @@ Quick Sight dataset permissions determine which rows a reader sees. A VPC connec
 - If the question says a shared dashboard needs different regional views, think RLS, because rules restrict rows for each user or group.
 - If the question says an owner sees everything despite RLS, think owner behavior, because reader restrictions do not hide rows from dataset owners.
 - If the question says a VPC connection exists but the source times out, think network controls, because the connection still obeys routes, ACLs and security groups.
+- If the question says a private database in another Region, think a VPC connection plus VPC peering, because the connection itself stays in the Quick Region.
 
 ### Remember
 
 - User-based RLS is an Enterprise feature and filters text fields.
 - A missing reader rule denies rows; blank restrictions for a named identity grant all rows.
 - RLS datasets do not support anomaly detection.
+- VPC connections need Enterprise edition and a VPC in the Quick Region.
 
 > **Trap:** A blank restriction value is different from a wholly empty permission row. Test the rules with the intended reader identity.

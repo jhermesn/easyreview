@@ -57,6 +57,12 @@ facts:
   - id: workflow-exceptions
     text: "If a step of a Transfer Family workflow fails, the exception-handling steps defined for that workflow run, for example to notify an administrator."
     source: https://docs.aws.amazon.com/transfer/latest/userguide/transfer-workflows.html
+  - id: security-policy
+    text: "The security policy of a Transfer Family server limits its cryptographic algorithms; FTPS servers use only the TLS cipher list of the policy and SFTP servers only the SSH lists."
+    source: https://docs.aws.amazon.com/transfer/latest/userguide/security-policies.html
+  - id: avoid-nlb
+    text: "AWS recommends against a Network Load Balancer in front of a Transfer Family server: it adds cost, and an FTPS server then sees only the load balancer address and is limited to 300 simultaneous connections instead of 10,000."
+    source: https://docs.aws.amazon.com/transfer/latest/userguide/infrastructure-security.html
 cards:
   - id: transfer-family-001
     q: Must vendors replace their existing SFTP clients when a company moves its file transfer endpoint to AWS Transfer Family?
@@ -110,6 +116,15 @@ cards:
     a: "No. A stopped server still accrues charges; only deleting it ends them.\nEach enabled protocol is billed per hour, so also turn off protocols nobody uses."
     trap: true
     facts: [stopped-billing, pricing-protocol]
+  - id: transfer-family-015
+    q: "An audit requires stronger ciphers on an AWS Transfer Family FTPS server. What is the smallest change?"
+    a: "Choose a newer security policy for the server. It sets the allowed algorithms, so no proxy or load balancer is needed."
+    facts: [security-policy]
+  - id: transfer-family-016
+    q: "Should a Network Load Balancer be placed in front of an AWS Transfer Family FTPS server to get fixed IP addresses?"
+    a: "No. Use a VPC endpoint with Elastic IP addresses. Behind a load balancer the server loses the client address and drops to 300 simultaneous connections."
+    trap: true
+    facts: [avoid-nlb]
 revised:
   - date: 2026-11-23
     note: The vendor transfer card now tests existing client compatibility.
@@ -141,6 +156,7 @@ AWS Transfer Family endpoints build on managed file transfers with endpoint netw
 - If the question says FTPS from the internet, think an internet-facing VPC endpoint, because the public endpoint type does not support FTPS.
 - If the question says plain FTP, think an internal VPC endpoint, because FTP cannot be exposed to the public network.
 - If the question says decrypt PGP files on arrival, think the workflow decrypt step with keys in Secrets Manager.
+- If the question says disallow weak ciphers on a file transfer server, think the server security policy, because it defines the accepted algorithms.
 
 ### Remember
 

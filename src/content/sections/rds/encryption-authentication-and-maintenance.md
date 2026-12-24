@@ -64,6 +64,9 @@ facts:
   - id: kerberos-authentication
     text: "Amazon RDS supports Kerberos with Active Directory for centralized database-user authentication and single sign-on. Documented integrations include SQL Server, Oracle and PostgreSQL; MariaDB does not support Kerberos authentication."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/kerberos-authentication.html
+  - id: audit-plugin
+    text: "On RDS for MySQL, the MariaDB Audit Plugin option records activity such as user logins and the queries they run in a log file; exporting to CloudWatch Logs does not replace the plugin."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.MySQL.Options.AuditPlugin.html
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
@@ -128,6 +131,11 @@ cards:
     q: "An application connecting to Amazon RDS for PostgreSQL must use existing Active Directory identities for database sign-on. Which authentication option fits?"
     a: "Kerberos authentication integrated with Active Directory. It provides centralized database-user authentication and single sign-on."
     facts: [kerberos-authentication]
+  - id: rds-190
+    q: "Audit log export to CloudWatch Logs is enabled on Amazon RDS for MySQL, but no audit events arrive. What is likely missing?"
+    a: "The **MariaDB Audit Plugin** in the option group. The plugin records logins and queries, and the export only forwards its log."
+    trap: true
+    facts: [audit-plugin, log-export]
 ---
 RDS security includes encryption at rest and SSL/TLS encryption for connections. Maintenance behavior on Multi-AZ is another common exam topic.
 
@@ -156,6 +164,7 @@ For IAM database authentication, grant the application role `rds-db:connect` on 
 - If the question says encrypt an existing unencrypted RDS database, think restore, same-Region read replica, or blue/green deployment with a KMS key.
 - If the question says share an encrypted snapshot across accounts, think a customer managed key.
 - If the question says encrypt connections to an RDS database, think SSL/TLS.
+- If the question says record who logged in and which queries ran on RDS for MySQL, think the MariaDB Audit Plugin, because it writes that activity to the audit log.
 
 ### Remember
 

@@ -18,6 +18,9 @@ facts:
   - id: converse-blocked
     text: Denying bedrock:InvokeModel also blocks Converse and StartAsyncInvoke calls for that model.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference
+  - id: model-access
+    text: "Access to many Amazon Bedrock models is on by default when the caller has the right AWS Marketplace permissions, and the first call to a third-party model starts its subscription in the background. Some models need additional account-level access."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html
 cards:
   - id: bedrock-067
     q: "What permission should code have to call one specific Amazon Bedrock foundation model with least privilege?"
@@ -37,6 +40,11 @@ cards:
     a: No. Denying InvokeModel also blocks Converse for that model.
     trap: true
     facts: [converse-blocked]
+  - id: bedrock-142
+    q: "Must a team request access to each Amazon Bedrock model before the first call?"
+    a: "For many models, no. Access is on by default with the right AWS Marketplace permissions, and the first call to a third-party model starts its subscription.\nMissing permissions lead to `AccessDeniedException`."
+    trap: true
+    facts: [model-access]
 ---
 Calling a model in Amazon Bedrock is an IAM-authorized API call like any other: the caller's role must allow the inference action on the model's ARN.
 
@@ -50,6 +58,7 @@ Calling a model in Amazon Bedrock is an IAM-authorized API call like any other: 
 
 - If the question says `AccessDeniedException` from Bedrock with least privilege, think allow `bedrock:InvokeModel` on the specific model ARN, because that is the only action and resource the call needs.
 - If the question says stream the response, think add `bedrock:InvokeModelWithResponseStream`, because streaming is a separate action.
+- If the question says the first call to a third-party model returns `AccessDeniedException`, think AWS Marketplace permissions, because that call starts the subscription.
 
 ### Remember
 

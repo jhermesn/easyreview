@@ -39,6 +39,9 @@ facts:
   - id: operator-ids
     text: "Set explicit, stable IDs on all operators: Flink uses them to match saved state, and an ID mismatch can stop a job from starting from a snapshot."
     source: https://docs.aws.amazon.com/managed-flink/latest/java/best-practices.html
+  - id: app-role
+    text: "Each application has an IAM role that it uses to reach its dependent resources, such as the S3 object with its code, its source streams and its sinks."
+    source: https://docs.aws.amazon.com/managed-flink/latest/java/get-started-exercise.html
 cards:
   - id: managed-service-for-apache-flink-008
     q: "A Managed Service for Apache Flink application has Parallelism=16 and ParallelismPerKPU=4. How many KPUs are allocated and charged?"
@@ -85,6 +88,10 @@ cards:
     q: "A Managed Service for Apache Flink application fails to start from its snapshot after a code change, with an operator ID mismatch. What prevents this?"
     a: "Set explicit, stable IDs on all operators so saved state maps to them."
     facts: ["operator-ids"]
+  - id: managed-service-for-apache-flink-025
+    q: "An Amazon Managed Service for Apache Flink application starts but gets access denied on its source stream. Which permissions do you check?"
+    a: "The policy of the **IAM role of the application**.\nThe application uses that role, not the permissions of the developer, to read sources and write to sinks."
+    facts: [app-role]
 ---
 Managed Service for Apache Flink scaling controls both task concurrency and available compute. Diagnose the bottleneck before changing either: a slow destination or growing state can limit throughput even when more tasks are available. State is data kept between records; time to live (TTL) limits how long that state remains useful.
 
@@ -108,6 +115,7 @@ Managed Service for Apache Flink scaling controls both task concurrency and avai
 - If the question says many tasks wait on I/O, think higher `ParallelismPerKPU`, because task sharing can improve utilization.
 - If the question says the sink is throttled, think dependency capacity, because downstream bottlenecks cause backpressure.
 - If the question says TTL did not immediately reduce checkpoint size, think RocksDB compaction, because incremental checkpoint cleanup can be delayed.
+- If the question says a Flink application cannot read its stream or S3 file, think the IAM role of the application, because it makes all calls to other services with that role.
 
 ### Remember
 
@@ -117,5 +125,6 @@ Managed Service for Apache Flink scaling controls both task concurrency and avai
 - `millisBehindLatest`: zero means caught up; -1 means no reported value.
 - Autoscaling never goes below the configured `Parallelism`.
 - Parallelism above the shard or partition count leaves source subtasks idle.
+- The application role needs access to the code in S3, the sources and the sinks.
 
 > **Trap:** Raising parallelism beyond an operator's `maxParallelism` cannot solve a throughput problem. A manual update above the job limit fails to start.

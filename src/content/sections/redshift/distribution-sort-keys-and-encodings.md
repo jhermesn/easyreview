@@ -39,6 +39,15 @@ facts:
   - id: alter
     text: "ALTER TABLE changes the distribution style, distribution key or sort key of an existing table, including to AUTO; ALTER DISTKEY is not supported on tables with interleaved sort keys."
     source: https://docs.aws.amazon.com/redshift/latest/dg/r_ALTER_TABLE.html
+  - id: aggregation
+    text: "Redshift redistributes rows for aggregations as well as joins, so the layout should already put rows where a frequent join or grouping needs them."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-best-dist-key.html
+  - id: even-fit
+    text: "EVEN distribution suits a table that does not take part in joins, or one with no clear choice between KEY and ALL."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html
+  - id: spatial
+    text: "Redshift stores spatial data in the GEOMETRY and GEOGRAPHY types and queries it with SQL functions; GEOMETRY works on a flat plane and GEOGRAPHY on a sphere-like surface."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/geospatial-overview.html
 cards:
   - id: redshift-020
     q: "An Amazon Redshift join repeatedly moves a large filtered dimension. How should its distribution align with the fact table?"
@@ -81,6 +90,14 @@ cards:
     a: "No. Change it with `ALTER TABLE ... ALTER DISTKEY`.\nSort keys and distribution style can be altered the same way."
     facts: [alter]
     trap: true
+  - id: redshift-179
+    q: "A large Amazon Redshift table is never joined. Which explicit distribution style fits, and why?"
+    a: "**EVEN**. It spreads rows round robin, so work stays balanced, and there is no join that needs matching rows together."
+    facts: [even-fit, styles]
+  - id: redshift-180
+    q: "An Amazon Redshift query has no join, only a GROUP BY on one column, and still redistributes rows. How can the distribution key help?"
+    a: "Aggregations redistribute rows too. A key on the grouping column keeps equal values on one slice.\nCheck skew first: a column with few values loads few slices."
+    facts: [aggregation, styles, skew]
 ---
 Amazon Redshift table layout controls where rows live and which blocks a query reads. Distribution reduces row movement; sorting reduces scanning.
 
@@ -96,13 +113,15 @@ Amazon Redshift table layout controls where rows live and which blocks a query r
 | --- | --- | --- |
 | AUTO | Delegate layout choices | Redshift selects the layout |
 | KEY | Collocate a frequent join | Poor filtered cardinality causes skew |
-| EVEN | No clear join key | Joins may move rows |
+| EVEN | Table without joins, or no clear choice of KEY or ALL | Joins may move rows |
 | ALL | Slowly changing dimension | Copies and writes on every node |
 
 ### Exam cues
 
 - If the question says a large join redistributes rows, think matching DISTKEY values, because matching rows can reside together.
 - If the question says time-range scans read too much data, think sort keys, because block minimum and maximum values enable skipping.
+- If the question says a large table that is not joined, think EVEN distribution, because it balances rows without a key.
+- If the question says the main cost is a GROUP BY that moves rows, think a distribution key on the grouping column, because equal values then share a slice.
 
 ### Remember
 
@@ -110,5 +129,6 @@ Amazon Redshift table layout controls where rows live and which blocks a query r
 - Compound uses leading columns; interleaved weights columns equally.
 - SVV_TABLE_INFO excludes empty tables.
 - ALTER DISTKEY is not supported with interleaved sort keys.
+- Spatial types: GEOMETRY and GEOGRAPHY.
 
 > **Trap:** A declared primary key does not reject duplicates. Invalid keys can also mislead the optimizer.

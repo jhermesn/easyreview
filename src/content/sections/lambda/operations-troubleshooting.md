@@ -24,6 +24,18 @@ facts:
   - id: create-errors
     text: "CreateFunction reports distinct errors for invalid parameters, exhausted code storage, resource conflicts, and service failures."
     source: https://docs.aws.amazon.com/lambda/latest/api/API_CreateFunction.html
+  - id: duration-metric
+    text: "The Lambda Duration metric is the time the function code spends on an event, without cold start time, while IteratorAge is the wait between a stream receiving a record and Lambda getting it."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html
+  - id: kinesis-discard
+    text: "When a function fails on a Kinesis batch, Lambda retries until the records expire or reach the maximum age or retry count of the mapping, then discards them and continues."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.html
+  - id: bisect-timeouts
+    text: "BisectBatchOnFunctionError splits a failed Kinesis batch in two, which isolates bad records and helps to avoid timeouts, and the split does not use up the retry quota."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.html
+  - id: memory-cpu
+    text: "Lambda allocates CPU in proportion to the configured memory, so more memory can shorten the run time of CPU-bound work."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
 cards:
   - id: lambda-102
     q: "How can AWS Lambda run Java and Go functions deployed as .zip file archives?"
@@ -57,6 +69,19 @@ cards:
     q: "Which language families have AWS Lambda managed runtimes, and why should a developer check the runtime support table before choosing a version?"
     a: "Java, Python, Node.js, .NET and Ruby. Supported versions and deprecation dates change over time."
     facts: [java-go-runtimes]
+  - id: lambda-204
+    q: "An alarm must fire when the code of an AWS Lambda function gets slower, not when its stream falls behind. Duration or IteratorAge?"
+    a: "**Duration**. It measures the time the code spends on an event.\nIteratorAge shows how long records waited in the stream."
+    facts: [duration-metric]
+  - id: lambda-205
+    q: "An AWS Lambda consumer times out on every Kinesis batch, and later some records are missing from the output. Why?"
+    a: "Lambda retried until the records expired or reached a retry or age limit, then **discarded** them.\nAdd an on-failure destination and make the batches finish in time."
+    trap: true
+    facts: [kinesis-discard]
+  - id: lambda-206
+    q: "An AWS Lambda function runs out of time on large Kinesis batches of CPU-heavy records. Which settings help?"
+    a: "More **memory**, which adds CPU, a smaller batch size, or `BisectBatchOnFunctionError`, which splits a failed batch."
+    facts: [memory-cpu, bisect-timeouts]
 revised:
   - date: 2026-12-17
     note: "Expanded the managed runtime families and clarified that version support changes over time."
@@ -73,6 +98,7 @@ Lambda operations include choosing runtime and packaging options and configuring
 A runtime supplies the language environment. Check the supported-runtime table when choosing a version, since language releases and deprecation dates change.
 
 ### Exam cues
+
 - If the question says calculate a Lambda function error rate, think Errors divided by Invocations, because these count function errors and function invocations.
 - If the question says Lambda cannot assume a newly created execution role, think role availability, because a short delay can occur after creation.
 - If the question says a Lambda function cannot be created, think the returned exception type, because parameter, storage, conflict, and service errors are distinct.
@@ -80,11 +106,14 @@ A runtime supplies the language environment. Check the supported-runtime table w
 - If the question says choose a Lambda runtime for Go, think OS-only runtime, because Lambda supports Go through that runtime option.
 - If the question says deploy a Go Lambda function as an image, think a compatible container image, because Lambda supports that packaging.
 - If the question says invoke Lambda for DynamoDB stream records, think enable Streams and configure an event source mapping, because Lambda polls the stream and invokes the function with batches.
+- If the question says detect slow function code, think the Duration metric, because IteratorAge measures the delay of the stream.
+- If the question says stream records vanish after repeated timeouts, think the retry and age limits of the mapping, because Lambda discards records that reach them.
 
 ### Remember
 
 - Managed runtime families include Java, Python, Node.js, .NET and Ruby; version support changes over time.
 - Java has managed runtimes; Go has an OS-only runtime option.
 - DynamoDB event source mappings invoke functions with record batches.
+- Duration leaves out cold start time.
 
 > **Trap:** A DynamoDB stream integration requires an event source mapping for Lambda to poll and batch the records.

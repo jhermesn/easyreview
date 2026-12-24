@@ -39,6 +39,12 @@ facts:
   - id: firehose
     text: "Data Firehose can stream records into S3 tables after the analytics integration is set up and its service role is granted permissions on the tables."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html
+  - id: replica-uses
+    text: "AWS lists lower read latency near users, compliance copies in chosen Regions or accounts, analytics gathered in one Region, and test copies as uses for S3 Tables replication."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-tables.html
+  - id: two-endpoints
+    text: "For access to S3 Tables from a VPC, AWS recommends two endpoints: a gateway or interface endpoint for S3, which carries reads and writes of data and metadata files, and an interface endpoint for S3 Tables, which carries bucket and table operations."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-VPC.html
 cards:
   - id: s3-tables-009
     q: An IAM policy allows s3 object actions but an Amazon S3 Tables client cannot read table data. Which permission namespace should be checked?
@@ -83,6 +89,14 @@ cards:
     q: "Events must stream into an Amazon S3 table without custom consumer code. What fits, and what must be in place?"
     a: "Amazon Data Firehose.\nIntegrate the table bucket with analytics services and grant the Firehose role access to the table."
     facts: [firehose]
+  - id: s3-tables-024
+    q: "Instances in a private subnet reach Amazon S3 through a gateway endpoint, but creating tables in Amazon S3 Tables fails. What is missing?"
+    a: "An interface endpoint for S3 Tables. The S3 endpoint carries only the file reads and writes; table operations use the S3 Tables endpoint."
+    facts: [two-endpoints]
+  - id: s3-tables-025
+    q: "Each Region writes to its own Amazon S3 table, and analysts need one report over all of them. What avoids queries across Regions?"
+    a: "S3 Tables replication into one central Region. The replicas are read-only and keep the order of source updates."
+    facts: [replica-uses, replicas]
 ---
 S3 Tables access combines table permissions with the catalog and query engine integration. Replication distributes read-only tables while preserving the order of table updates.
 
@@ -98,6 +112,7 @@ S3 Tables access combines table permissions with the catalog and query engine in
 | Integrated analytics engine | s3tablescatalog and engine permissions | IAM by default; Lake Formation is optional |
 | External Iceberg engine | REST endpoint or catalog integration | Table permissions still apply |
 | Replicated table | Destination access and retention | Read-only until disassociated |
+| Private access from a VPC | Endpoints for both S3 and S3 Tables | A gateway endpoint serves only S3 |
 
 ### Exam cues
 
@@ -105,6 +120,7 @@ S3 Tables access combines table permissions with the catalog and query engine in
 - If the question says access denied with Lake Formation integration, think both IAM permissions and Lake Formation grants, because both determine access in that mode.
 - If the question says distribute consistent read copies across Regions, think S3 Tables replication, because metadata, data and snapshots are committed in source order.
 - If the question says stream records into a table bucket, think Data Firehose with the analytics integration enabled.
+- If the question says private access to S3 Tables from a VPC, think two endpoints, because file traffic goes to S3 and table operations go to S3 Tables.
 
 ### Remember
 

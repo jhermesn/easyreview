@@ -42,6 +42,15 @@ facts:
   - id: private-access
     text: "An interface VPC endpoint (PrivateLink) keeps traffic between a VPC and Kinesis Data Streams on the Amazon network."
     source: https://docs.aws.amazon.com/streams/latest/dev/vpc.html
+  - id: serverless-billing
+    text: "MSK Serverless bills an hourly rate for each cluster and each partition, plus the storage used and each GB written and read, with no broker hours."
+    source: https://aws.amazon.com/msk/pricing/
+  - id: kinesis-reshard
+    text: "Kinesis shards can be split to add capacity and merged to reduce capacity and cost."
+    source: https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding.html
+  - id: kafka-add-partitions
+    text: "Kafka capacity for a topic is scaled by moving or adding partitions."
+    source: https://aws.amazon.com/blogs/startups/the-tale-of-two-messaging-platforms-apache-kafka-and-amazon-kinesis/
 cards:
   - id: msk-040
     q: "A Kafka application also needs managed database connectors. Which Amazon MSK capabilities preserve its client and connector model?"
@@ -82,6 +91,14 @@ cards:
     a: "No. Create an interface VPC endpoint for Kinesis Data Streams."
     facts: ["private-access"]
     trap: true
+  - id: msk-084
+    q: "What does Amazon MSK Serverless bill in place of the broker hours of a Provisioned cluster?"
+    a: "**Cluster hours and partition hours**, plus storage and the data written and read.\nMany idle partitions still cost money."
+    facts: [serverless-billing]
+  - id: msk-085
+    q: "Traffic has dropped for good, and the team wants to pay for less stream capacity. How does a provisioned Kinesis data stream allow this, compared with a topic in Amazon MSK?"
+    a: "**Merge shards** in Kinesis. Merging lowers capacity and cost.\nA Kafka topic scales by adding or moving partitions, so plan its partition count with care."
+    facts: [kinesis-reshard, kafka-add-partitions]
 ---
 Choose between Amazon MSK and Amazon Kinesis Data Streams using compatibility, capacity and retention requirements. Record size or work distribution alone does not settle the choice.
 
@@ -107,6 +124,7 @@ Choose between Amazon MSK and Amazon Kinesis Data Streams using compatibility, c
 - If the question says retained history beyond 365 days, think MSK retention options, because Kinesis stops at that boundary.
 - If the question says keep the latest value per key, think Kafka compaction, because the compact policy retains it.
 - If the question says Kafka transactions, think MSK, because Kinesis delivery is at least once.
+- If the question says stream capacity must go down as well as up, think Kinesis, because its shards can be merged as well as split.
 
 ### Remember
 
@@ -115,5 +133,6 @@ Choose between Amazon MSK and Amazon Kinesis Data Streams using compatibility, c
 - Kafka retention can be indefinite with the appropriate configuration.
 - MSK bills broker hours and storage; Kinesis bills shard hours and PUT payload units.
 - Kinesis queue consumers (November 2026, on-demand streams) provide at-least-once delivery without guaranteed order.
+- MSK Serverless bills cluster hours, partition hours, storage and data in and out.
 
 > **Trap:** A record larger than 1 MiB does not rule out Kinesis by itself. Check burst behavior as well as the payload maximum.

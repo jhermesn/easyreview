@@ -36,6 +36,9 @@ facts:
   - id: central-view
     text: Systems Manager gives a centralized view to see and manage EC2 instances, on-premises servers and other managed nodes across an organization's accounts.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html
+  - id: patch-fleet
+    text: "Patch Manager patches managed nodes on Linux, macOS and Windows Server with security and other updates, and after a scan it reports which nodes are missing patches."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
 cards:
   - id: systems-manager-114
     q: "Operations must patch hundreds of EC2 instances and on-premises servers from one place. Which AWS service fits?"
@@ -77,6 +80,11 @@ cards:
     q: "Which AWS Systems Manager tool tracks operational work items for investigation?"
     a: "OpsCenter manages OpsItems."
     facts: [opscenter-purpose]
+  - id: systems-manager-160
+    q: "Does AWS Systems Manager Patch Manager work only for Windows Server?"
+    a: "No. It patches **Linux, macOS and Windows Server** nodes.\nA scan also shows which nodes are out of compliance and which patches they miss."
+    trap: true
+    facts: [patch-fleet]
 revised:
   - date: 2026-11-23
     note: The managed node card now tests the agent and service connectivity requirements.
@@ -103,6 +111,7 @@ AWS Systems Manager is the operations hub for servers: it patches, runs commands
 - If the question says create an operational work item from a CloudWatch alarm, think OpsCenter, because the alarm can create an OpsItem.
 - If the question says manage or patch a fleet of servers, including on premises, think Systems Manager.
 - If the question says shell access without SSH or bastion hosts, think Session Manager.
+- If the question says patch a mixed fleet of Linux and Windows servers and report compliance, think Patch Manager, because it covers both and lists the missing patches.
 
 ### Remember
 

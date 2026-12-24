@@ -48,6 +48,9 @@ facts:
   - id: registrar-only
     text: "A domain registered with Route 53 can use another DNS service: replace the name servers in the domain registration with those of the other service."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-name-servers-glue-records.html#domain-name-servers-glue-records-considerations
+  - id: subdomain-record
+    text: "To route traffic for a subdomain, you usually create a record with the name of the subdomain in the hosted zone of the parent domain."
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-routing-traffic-for-subdomains.html
 cards:
   - id: route53-048
     q: A company keeps its domain at an external registrar but wants Route 53 DNS hosting. Must it transfer registration?
@@ -88,6 +91,11 @@ cards:
     q: "A company registers its domain with Amazon Route 53 but wants another provider to answer DNS queries. Must it move the registration?"
     a: "**No.** Registration and DNS hosting are separate.\nPut the name servers of the other provider in the domain registration.\nDelete the unused hosted zone after the change, to stop its monthly charge."
     facts: [registrar-only, zone-price]
+  - id: route53-124
+    q: "A company has a Route 53 hosted zone for `example.com` and wants `api.example.com` to reach a server. Does it need a second hosted zone?"
+    a: "No. Create a **record named `api.example.com`** in the hosted zone of `example.com`.\nA separate zone is an option when another team must manage the subdomain."
+    trap: true
+    facts: [subdomain-record]
 diagrams:
   - id: route53-public-delegation
     title: Delegate an externally registered domain to Route 53
@@ -156,6 +164,7 @@ A public hosted zone holds DNS records for a domain. You can host DNS with one p
 - If the question says keep the current registrar and use Route 53 DNS, think update name-server delegation, because registration transfer is unnecessary.
 - If the question says the new zone has correct records but public DNS uses old answers from another provider, think delegation, because the registrar must point to the intended zone's servers.
 - If the question says a zone was recreated and the domain stopped resolving, think name servers, because the delegation still points to the deleted zone.
+- If the question says send a subdomain to one resource, think a record in the existing hosted zone, because a subdomain needs no zone of its own.
 
 ### Remember
 
