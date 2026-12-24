@@ -38,7 +38,8 @@
                 "s3/inventory-and-access-logging",
                 "cloudwatch/operations-troubleshooting",
                 "cloudwatch/synthetics-and-release-diagnostics",
-                "bedrock/invocation-logs-and-runtime-metrics"
+                "bedrock/invocation-logs-and-runtime-metrics",
+                "cloudwatch/design-details-2"
               ]
             },
             {
@@ -282,7 +283,8 @@
                 "ebs/volume-types-basics",
                 "cloudwatch/operations-troubleshooting",
                 "cloudwatch/agent-units-network-metrics-and-traces",
-                "ec2/instance-access-permissions-and-key-pairs"
+                "ec2/instance-access-permissions-and-key-pairs",
+                "ec2/instance-type-names"
               ]
             }
           ]
@@ -898,7 +900,8 @@
                 "lambda/vpc-connectivity",
                 "lambda/design-details-3",
                 "rds/design-details",
-                "vpc/operations-troubleshooting"
+                "vpc/operations-troubleshooting",
+                "vpc/allowlisting-and-managed-prefix-lists"
               ]
             },
             {

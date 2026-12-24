@@ -192,7 +192,8 @@
                 "codeartifact/operations-in-depth",
                 "s3/artifact-and-log-bucket-management",
                 "s3/operations-in-depth-4",
-                "codepipeline/artifacts-and-variables"
+                "codepipeline/artifacts-and-variables",
+                "codepipeline/artifact-promotion-across-environments"
               ]
             },
             {
@@ -1087,7 +1088,8 @@
                 "api-gateway/design-details-2",
                 "reference-architectures/serverless-event-driven-application",
                 "appsync/basics",
-                "appsync/graphql-apis-and-real-time-data"
+                "appsync/graphql-apis-and-real-time-data",
+                "sam/state-machines-and-event-sources"
               ]
             }
           ]

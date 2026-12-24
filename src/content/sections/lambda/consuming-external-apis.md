@@ -14,10 +14,10 @@ facts:
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html
   - id: jitter
     text: "Jitter adds randomness to retry delays so that clients that failed together do not all retry at the same time."
-    source: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html
   - id: remote-timeouts
     text: "AWS recommends setting a timeout on any remote call, including both a connection timeout and a request timeout."
-    source: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp05.html
   - id: reserved-protects
     text: "Reserved concurrency can limit a function's concurrency so that it does not overwhelm downstream resources."
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html

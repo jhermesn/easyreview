@@ -60,7 +60,7 @@ cards:
     a: The prompt attack filter, which covers prompt injection, jailbreaks and prompt leakage.
     facts: [prompt-attacks]
   - id: bedrock-031
-    q: An HR assistant's answers must follow the company's written leave policy exactly. Which Amazon Bedrock Guardrails feature checks answers against those rules?
+    q: Which Amazon Bedrock Guardrails feature checks whether model answers follow the rules of a written policy?
     a: Automated Reasoning checks, which validate responses against logical rules built from the policy.
     facts: [automated-reasoning]
   - id: bedrock-032

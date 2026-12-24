@@ -370,7 +370,6 @@
   "https://aws.amazon.com/builders-library/implementing-health-checks/": "2509786361aec0aa",
   "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/": "05cd79d83821967c",
   "https://aws.amazon.com/builders-library/static-stability-using-availability-zones/": "d07039b39c52f62e",
-  "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/": "9da5422e02520499",
   "https://aws.amazon.com/caching/": "557688bdfb68beb4",
   "https://aws.amazon.com/caching/best-practices/": "ea0cdc8b45631134",
   "https://aws.amazon.com/caching/database-caching/": "04887b3e7d01bd11",

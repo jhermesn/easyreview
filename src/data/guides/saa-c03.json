@@ -218,7 +218,8 @@
                 "vpc/more-essentials",
                 "route53/resolver-dns-firewall",
                 "network-firewall/stateful-domain-and-suricata-rules",
-                "vpc/network-access-and-reachability-analyzers"
+                "vpc/network-access-and-reachability-analyzers",
+                "vpc/allowlisting-and-managed-prefix-lists"
               ]
             },
             {
@@ -2292,7 +2293,8 @@
                 "ec2/design-details-3",
                 "ec2/design-details-2",
                 "ec2/design-details",
-                "ec2/accelerated-computing-for-ai"
+                "ec2/accelerated-computing-for-ai",
+                "ec2/instance-type-names"
               ]
             },
             {

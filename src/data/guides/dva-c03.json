@@ -74,7 +74,8 @@
                 "rds/multi-az-and-failover-tests",
                 "event-processing-patterns/failing-dependencies",
                 "sdks/retry-modes-and-profiles",
-                "lambda/powertools-idempotency-and-masking"
+                "lambda/powertools-idempotency-and-masking",
+                "lambda/consuming-external-apis"
               ]
             },
             {
@@ -784,7 +785,8 @@
                 "cdk/apps-stacks-and-constructs",
                 "cloudformation/operations-troubleshooting",
                 "cloudformation/stacksets-basics",
-                "cloudformation/stack-operation-features"
+                "cloudformation/stack-operation-features",
+                "sam/state-machines-and-event-sources"
               ]
             },
             {

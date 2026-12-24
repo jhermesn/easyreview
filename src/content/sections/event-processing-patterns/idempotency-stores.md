@@ -7,8 +7,8 @@ facts:
     text: "Amazon prefers a unique identifier supplied by the caller, so requests from the same caller with the same identifier are treated as duplicates, rather than inferring duplicates from the parameters."
     source: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
   - id: idem-mismatch
-    text: "When a known client request token arrives with different parameters, Amazon returns a validation error for a parameter mismatch."
-    source: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+    text: "When a client token is reused with different parameters, the Amazon EC2 API returns an IdempotentParameterMismatch error instead of repeating the request."
+    source: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
   - id: idem-conditional
     text: "A DynamoDB PutItem with the condition attribute_not_exists on the key succeeds only if no item with that key exists."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html
@@ -56,7 +56,7 @@ cards:
     facts: [idem-inprogress-expiry]
   - id: event-processing-patterns-023
     q: "A client reuses a request token with a different amount in a payment API. Should the service return the stored result?"
-    a: "**No.** Reject it as a parameter mismatch, because the client may mean a different request."
+    a: "**No.** Reject it as a parameter mismatch, because the client may mean a different request.\nThe Amazon EC2 API does this with `IdempotentParameterMismatch`."
     facts: [idem-mismatch]
   - id: event-processing-patterns-024
     q: "A Lambda consumer uses Powertools idempotency with default settings, and events can be replayed a day later. What goes wrong?"
