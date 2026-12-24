@@ -84,6 +84,9 @@ facts:
   - id: deliver-zero-latency
     text: "For destinations that support zero buffering, setting the Amazon Data Firehose buffering interval to zero removes the buffering wait, with delivery taking a few seconds."
     source: https://docs.aws.amazon.com/firehose/latest/dev/create-configure-backup.html#buffering-hints
+  - id: deliver-s3-cross-account
+    text: "Firehose can deliver to an S3 bucket in another account; the bucket policy must allow the delivery role, and the role policy adds s3:PutObjectAcl so that the bucket owner gets full access to the objects."
+    source: https://docs.aws.amazon.com/firehose/latest/dev/controlling-access.html
 cards:
   - id: firehose-025
     q: How can Amazon Data Firehose receive changes from a DynamoDB table?
@@ -151,6 +154,10 @@ cards:
     a: "No. Zero disables the buffering wait; delivery still takes a few seconds."
     trap: true
     facts: [deliver-zero-latency]
+  - id: firehose-041
+    q: "An Amazon Data Firehose stream must deliver to an S3 bucket that another account owns. Which two policies are needed?"
+    a: "The delivery role needs S3 write permissions, including `s3:PutObjectAcl`.\nThe bucket policy, in the bucket owner's account, must allow that role."
+    facts: [deliver-s3-cross-account]
 diagrams:
   - id: firehose-redshift-staging
     title: Firehose stages Redshift loads in S3
@@ -238,5 +245,6 @@ Amazon Data Firehose delivers streaming records to storage and analytics destina
 - OpenSearch expects UTF-8 single-line JSON objects.
 - WAF request logs can use CloudWatch Logs, S3, or Firehose.
 - Snowflake closes to new Firehose customers on January 14, 2027, and support ends after December 15, 2027.
+- S3 delivery to another account: delivery role permissions plus the bucket policy.
 
 > **Trap:** The buffering range belongs to the selected destination. Do not apply the S3 destination range to HTTP delivery.

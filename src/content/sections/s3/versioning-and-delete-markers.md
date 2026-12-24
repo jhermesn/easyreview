@@ -72,6 +72,12 @@ facts:
   - id: legal-hold-status
     text: "S3 GetObjectLegalHold returns the current legal hold status of an object."
     source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLegalHold.html
+  - id: console-old-versions
+    text: "The S3 console shows and downloads earlier versions of an object; versions older than the latest 300 need the AWS CLI or the URL of the object."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetrievingObjectVersions.html
+  - id: enable-wait
+    text: "After S3 Versioning is enabled for the first time on a bucket, AWS recommends waiting 15 minutes before PUT or DELETE requests, because GET requests can return 404 NoSuchKey for new objects until then."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html
 diagrams:
   - id: s3-delete-marker-recovery
     title: Recovering from an ordinary versioned delete
@@ -168,6 +174,15 @@ cards:
     q: "What does the S3 GetObjectLegalHold operation return?"
     a: "The current legal hold status, not the object contents."
     facts: [legal-hold-status]
+  - id: s3-410
+    q: "S3 Versioning was just enabled on a bucket for the first time, and some new objects return 404 NoSuchKey. What does AWS recommend?"
+    a: "Wait 15 minutes after enabling it before you write or delete objects. The change needs time to spread through S3."
+    trap: true
+    facts: [enable-wait]
+  - id: s3-411
+    q: "A user must recover the text of an S3 object as it was last week, without changing the current version. What is the simplest way?"
+    a: "Open the object in the S3 console, choose Versions, and download the earlier version."
+    facts: [console-old-versions]
 revised:
   - date: 2026-12-17
     note: "Clarified suspended writes and retained non-null versions alongside the existing versioning notes."
@@ -209,5 +224,6 @@ Suspending versioning preserves stored versions but changes new writes: they use
 - A bucket default retention uses days or years. Fixed retention on a version can use a retain-until date.
 - Versioning starts disabled.
 - Every version incurs storage charges for a full object.
+- First enable of S3 Versioning: wait 15 minutes before writes.
 
 > **Trap:** Deleting a specific version permanently is different from placing a delete marker.

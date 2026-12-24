@@ -134,6 +134,15 @@ facts:
   - id: error-fields
     text: "CloudTrail fills errorCode and errorMessage only when the request returns an error, and some services put the error in responseElements instead."
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
+  - id: workgroup-iam
+    text: "An Athena workgroup is a resource with an ARN, so an IAM policy can limit users to running queries in chosen workgroups."
+    source: https://docs.aws.amazon.com/athena/latest/ug/workgroups-access.html
+  - id: no-transactions
+    text: "Athena SQL does not support the statements START TRANSACTION, COMMIT and ROLLBACK."
+    source: https://docs.aws.amazon.com/athena/latest/ug/unsupported-ddl.html
+  - id: interactive-service
+    text: "Athena is an interactive query service that uses standard SQL to analyze data directly in Amazon S3."
+    source: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
 diagrams:
   - id: athena-s3-query-results
     title: S3 log query with a customer-owned results bucket
@@ -280,6 +289,15 @@ cards:
     q: "An Amazon Athena query must list only the failed API calls in a CloudTrail log table. Which filter fits?"
     a: "Rows where `errorCode` is not null. The field is filled only when the request returned an error."
     facts: [error-fields]
+  - id: athena-102
+    q: "Two teams use Amazon Athena in one account, and each must run queries only with its own settings and result location. What enforces this?"
+    a: "One workgroup for each team, plus IAM policies that allow query actions only on the ARN of the team's workgroup."
+    facts: [workgroup-iam]
+  - id: athena-103
+    q: "Does Amazon Athena SQL support transactions with `COMMIT` and `ROLLBACK`?"
+    a: "No. Athena analyzes data in Amazon S3 and has no such statements.\nUse a relational database such as Amazon Aurora for transactions."
+    trap: true
+    facts: [no-transactions, interactive-service]
 ---
 Athena runs SQL, the language used to select and aggregate table data, directly over logs stored in S3. It is serverless: you do not manage the query servers. A table supplies the schema, meaning field names and types, while the log objects stay in S3.
 
@@ -325,5 +343,6 @@ Federated queries use connectors to read supported sources outside S3 in place. 
 - DuckDB preview SQL is billed by compute time; engine version 3 offers data-scanned pricing or Capacity Reservations.
 - DuckDB streaming uses GetQueryResultStream (singular Result), not GetQueryResultsStream.
 - Workgroup result settings override clients only when Override client-side settings is enabled.
+- Athena has no `START TRANSACTION`, `COMMIT` or `ROLLBACK`.
 
 > **Trap:** Denying GetQueryResults does not block direct access to customer-owned S3 result files. A user with S3 GetObject can still read those files.

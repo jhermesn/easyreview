@@ -27,6 +27,9 @@ facts:
   - id: resource-types
     text: "A web ACL can protect CloudFront distributions, Application Load Balancers, API Gateway REST APIs, AppSync GraphQL APIs, Cognito user pools and a few other resource types; EC2 instances are not on the list."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
+  - id: pricing-change
+    text: "AWS WAF charges for each web ACL, each rule and the requests inspected until January 31, 2027. From February 1, 2027 it charges for protected resources and requests, and web ACLs and rules are free."
+    source: https://aws.amazon.com/waf/pricing/
 cards:
   - id: waf-025
     q: "Which AWS service filters HTTP(S) requests to protect an application from web attacks?"
@@ -57,6 +60,10 @@ cards:
     a: "No. EC2 instances are not a supported resource.\nPut an **Application Load Balancer** or a **CloudFront distribution** in front and attach the web ACL to it."
     trap: true
     facts: [resource-types]
+  - id: waf-054
+    q: "What do you pay for with AWS WAF, and what changes on February 1, 2027?"
+    a: "- Until January 31, 2027: each web ACL, each rule and the requests inspected.\n- From February 1, 2027: each protected resource and the requests inspected. Web ACLs and rules have no charge."
+    facts: [pricing-change]
 ---
 AWS WAF filters web requests before they reach an application.
 
@@ -78,5 +85,6 @@ AWS WAF filters web requests before they reach an application.
 
 - Works on HTTP(S) requests.
 - Attaches to CloudFront, Application Load Balancers, API Gateway REST APIs, AppSync and Cognito user pools, not to EC2 instances.
+- AWS WAF is not free: it bills web ACLs, rules and requests, and from February 1, 2027 protected resources and requests.
 
 > **Trap:** WAF filters web requests; security groups filter network traffic to instances.

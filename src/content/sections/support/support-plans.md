@@ -63,6 +63,9 @@ facts:
   - id: billing-concierge
     text: Enterprise Support includes a billing concierge; Unified Operations provides a designated senior billing and account specialist.
     source: https://aws.amazon.com/premiumsupport/plans/
+  - id: support-api-legacy
+    text: Accounts still on Business, Enterprise On-Ramp or the earlier Enterprise plan keep AWS Support API access if they have not moved to a current plan or their Region does not offer one.
+    source: https://docs.aws.amazon.com/awssupport/latest/APIReference/Welcome.html
 cards:
   - id: support-001
     q: What are the current AWS Support plans?
@@ -129,6 +132,10 @@ cards:
     q: How does billing assistance differ between AWS Enterprise Support and AWS Unified Operations?
     a: Enterprise includes a billing concierge; Unified Operations has a designated senior billing and account specialist.
     facts: [billing-concierge]
+  - id: support-022
+    q: A company still has the older Business Support plan and has not moved yet. Can it use the AWS Support API?
+    a: "Yes. An account that has not moved yet keeps access.\nThe current paid plans include the API too. Basic does not."
+    facts: [support-api-legacy, support-api-plans]
 ---
 AWS Support plans set how much help a customer gets and how fast. Basic comes with every account. AWS has reorganized the plans: today they are Basic, Business Support+, Enterprise Support and Unified Operations. Developer, Business and Enterprise On-Ramp end on January 1, 2027.
 

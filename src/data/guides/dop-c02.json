@@ -171,7 +171,8 @@
               "sections": [
                 "codepipeline/test-and-invoke-actions",
                 "codebuild/vpc-builds",
-                "reference-architectures/container-delivery-pipeline"
+                "reference-architectures/container-delivery-pipeline",
+                "ecr/scan-gates-and-findings-export"
               ]
             }
           ]
@@ -337,7 +338,8 @@
               "sections": [
                 "deployment-strategies/mutable-and-immutable",
                 "ec2-image-builder/cross-account-and-region-distribution",
-                "reference-architectures/golden-image-pipeline"
+                "reference-architectures/golden-image-pipeline",
+                "codepipeline/pipeline-structure-and-providers"
               ]
             },
             {
@@ -411,7 +413,8 @@
                 "lambda/versions-and-aliases",
                 "lambda/design-details-4",
                 "sam/gradual-deployments",
-                "reference-architectures/canary-release-with-automatic-rollback"
+                "reference-architectures/canary-release-with-automatic-rollback",
+                "cloudformation/ecs-blue-green-with-codedeploy"
               ]
             }
           ]
@@ -484,6 +487,7 @@
                 "cdk/operations-in-depth",
                 "cdk/development-and-resource-management-commands",
                 "cloudformation/service-roles-and-capabilities",
+                "cloudformation/import-generate-and-refactor-stacks",
                 "cloudformation/git-sync"
               ]
             },
@@ -534,7 +538,8 @@
                 "serverless-application-repository/design-details",
                 "serverless-application-repository/operations-in-depth",
                 "service-catalog/notification-and-tag-update-constraints",
-                "cloudformation/reusable-modules"
+                "cloudformation/reusable-modules",
+                "cloudformation/guard-rules-and-hooks-in-pipelines"
               ]
             }
           ]
@@ -596,7 +601,9 @@
                 "iam/cross-account-roles-and-resource-policies",
                 "iam/design-details-3",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
-                "reference-architectures/governed-multi-account-landing-zone"
+                "reference-architectures/governed-multi-account-landing-zone",
+                "organizations/scp-and-rcp-rollout",
+                "iam-identity-center/multi-account-administration"
               ]
             },
             {
@@ -687,7 +694,9 @@
                 "sdks/credential-providers-pagination-and-retries",
                 "sdks/operations-in-depth",
                 "cloudformation/custom-resources",
-                "step-functions/task-token-callbacks"
+                "step-functions/task-token-callbacks",
+                "step-functions/distributed-map",
+                "step-functions/distributed-map-tuning"
               ]
             },
             {
@@ -802,7 +811,8 @@
                 "availability-targets/downtime-budgets-and-nines",
                 "disaster-recovery/rto-and-rpo",
                 "disaster-recovery/recovery-strategy-selection",
-                "resilience-hub/application-models-and-resiliency-policies"
+                "resilience-hub/application-models-and-resiliency-policies",
+                "resilience-hub/sops-alarms-and-measured-recovery"
               ]
             },
             {
@@ -842,7 +852,8 @@
                 "dynamodb/operations-in-depth",
                 "route53/public-zone-delegation",
                 "route53/design-details",
-                "reference-architectures/multi-region-automated-failover"
+                "reference-architectures/multi-region-automated-failover",
+                "opensearch/replication-snapshots-and-rollups"
               ]
             },
             {
@@ -1224,7 +1235,8 @@
                 "api-gateway/integrations-and-monitoring",
                 "api-gateway/design-details",
                 "api-gateway/operations-in-depth",
-                "reference-architectures/centralized-observability"
+                "reference-architectures/centralized-observability",
+                "cloudwatch/metric-queries-and-container-collectors"
               ]
             },
             {
@@ -1315,7 +1327,8 @@
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/design-details",
                 "cloudwatch/operations-in-depth-2",
-                "cloudwatch/operations-in-depth"
+                "cloudwatch/operations-in-depth",
+                "cloudwatch/agent-units-network-metrics-and-traces"
               ]
             },
             {
@@ -1388,7 +1401,9 @@
                 "rds/design-details-2",
                 "rds/operations-in-depth",
                 "elastic-load-balancing/error-metrics-and-access-logs",
-                "elastic-load-balancing/design-details-2"
+                "elastic-load-balancing/design-details-2",
+                "sqs/operations-troubleshooting",
+                "cloudwatch/metric-queries-and-container-collectors"
               ]
             },
             {
@@ -1482,7 +1497,9 @@
                 "cloudtrail/lake",
                 "emr/distributed-processing-workloads",
                 "opensearch/log-ingestion-search-and-dashboards",
-                "opensearch/operations-in-depth"
+                "opensearch/operations-in-depth",
+                "glue/data-integration-and-catalog",
+                "athena/views-ctas-and-unload"
               ]
             }
           ]
@@ -1616,7 +1633,8 @@
                 "eventbridge/event-buses-and-patterns",
                 "eventbridge/operations-in-depth",
                 "reference-architectures/automated-security-remediation",
-                "reference-architectures/event-driven-operations"
+                "reference-architectures/event-driven-operations",
+                "eventbridge/pattern-operators-and-target-input"
               ]
             },
             {
@@ -1629,7 +1647,8 @@
                 "cloudwatch/agent-and-custom-metrics",
                 "cloudwatch/design-details",
                 "cloudwatch/operations-in-depth-2",
-                "cloudwatch/operations-in-depth"
+                "cloudwatch/operations-in-depth",
+                "systems-manager/distributor-and-agent-updates"
               ]
             },
             {
@@ -1642,7 +1661,8 @@
                 "config/design-details",
                 "config/operations-in-depth-2",
                 "config/operations-in-depth",
-                "reference-architectures/automated-security-remediation"
+                "reference-architectures/automated-security-remediation",
+                "config/managed-rules-for-compute-and-network"
               ]
             },
             {
@@ -1712,7 +1732,8 @@
                 "cloudtrail/api-event-alerts",
                 "eventbridge/cross-account-routing",
                 "reference-architectures/event-driven-operations",
-                "health/event-notifications-basics"
+                "health/event-notifications-basics",
+                "eventbridge/rule-permissions-and-delivery-problems"
               ]
             },
             {
@@ -1943,7 +1964,8 @@
                 "iam/operations-in-depth-2",
                 "iam/operations-in-depth",
                 "iam-identity-center/identity-sources-permission-sets-and-sessions",
-                "directory-service/managed-ad-ad-connector-and-simple-ad"
+                "directory-service/managed-ad-ad-connector-and-simple-ad",
+                "iam-identity-center/scim-provisioning-and-troubleshooting"
               ]
             },
             {
@@ -1963,7 +1985,8 @@
                 "organizations/service-control-policies",
                 "organizations/basics",
                 "organizations/operations-in-depth",
-                "reference-architectures/governed-multi-account-landing-zone"
+                "reference-architectures/governed-multi-account-landing-zone",
+                "organizations/deny-conditions-for-tags-and-exceptions"
               ]
             },
             {
@@ -1993,7 +2016,8 @@
               "sections": [
                 "iam/rbac-and-abac",
                 "iam/design-details-2",
-                "iam/operations-in-depth"
+                "iam/operations-in-depth",
+                "iam/tag-conditions-and-missing-keys"
               ]
             },
             {
@@ -2086,7 +2110,8 @@
                 "acm/public-certificates-and-domain-validation",
                 "acm/renewal-imports-and-exports",
                 "acm/operations-in-depth",
-                "private-ca/private-certificates-and-trust"
+                "private-ca/private-certificates-and-trust",
+                "private-ca/shared-cas-and-mutual-tls"
               ]
             },
             {
@@ -2142,7 +2167,8 @@
               "kind": "skill",
               "text": "Combining security controls to apply defense in depth (for example, AWS Certificate Manager [ACM], AWS WAF, AWS Config, AWS Config rules, Security Hub, Amazon GuardDuty, security groups, network ACLs, Amazon Detective, Network Firewall)",
               "sections": [
-                "multi-account-strategy/defense-in-depth-and-audit-architecture"
+                "multi-account-strategy/defense-in-depth-and-audit-architecture",
+                "api-gateway/private-api-policies"
               ]
             },
             {
@@ -2186,7 +2212,8 @@
                 "rds/design-details-4",
                 "rds/design-details-2",
                 "elastic-load-balancing/alb-authentication-and-certificates",
-                "elastic-load-balancing/operations-in-depth-2"
+                "elastic-load-balancing/operations-in-depth-2",
+                "acm/end-to-end-tls-policies"
               ]
             }
           ]
@@ -2278,7 +2305,8 @@
                 "vpc/more-essentials",
                 "vpc/operations-in-depth",
                 "config/aggregators-and-advanced-queries",
-                "route53/public-dns-query-logging"
+                "route53/public-dns-query-logging",
+                "config/managed-rules-for-compute-and-network"
               ]
             },
             {
@@ -2290,7 +2318,8 @@
                 "security-hub/automation-rules-and-custom-actions",
                 "cloudtrail/api-event-alerts",
                 "cloudtrail/insights",
-                "cloudtrail/basics"
+                "cloudtrail/basics",
+                "guardduty/reading-and-answering-findings"
               ]
             },
             {

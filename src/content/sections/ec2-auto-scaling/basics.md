@@ -21,6 +21,15 @@ facts:
   - id: capacity-reservations
     text: "EC2 Auto Scaling can launch group instances into matching EC2 Capacity Reservations."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/use-ec2-capacity-reservations.html#how-to-use-capacity-reservations
+  - id: target-tracking-basic
+    text: "Target tracking keeps a metric, such as average CPU, near a value you choose, as a thermostat keeps a temperature."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+  - id: predictive-basic
+    text: "Predictive scaling studies past load to find daily or weekly patterns, and it adds capacity before the expected load arrives."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html
+  - id: predictive-cpu
+    text: "A predictive scaling policy has a metric and a target utilization, for example average CPU."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-create-policy.html#create-a-predictive-scaling-policy-in-the-console
 cards:
   - id: ec2-auto-scaling-109
     q: What resource does EC2 Auto Scaling add or remove when it scales a group?
@@ -48,6 +57,14 @@ cards:
     q: "How can an EC2 Auto Scaling group use reserved compute capacity?"
     a: "Launch matching instances into EC2 Capacity Reservations."
     facts: [capacity-reservations]
+  - id: ec2-auto-scaling-134
+    q: "An application on EC2 has high load every weekday morning. Which EC2 Auto Scaling option adds instances before the load arrives?"
+    a: "Predictive scaling. It learns daily and weekly patterns from past data.\nTarget tracking reacts only after the metric changes."
+    facts: [predictive-basic, target-tracking-basic]
+  - id: ec2-auto-scaling-135
+    q: "An EC2 Auto Scaling group should hold average CPU use at about 50 percent. Which policy type fits?"
+    a: "Target tracking.\nIt adds instances above the target and removes them below it, like a thermostat."
+    facts: [target-tracking-basic]
 revised:
   - date: 2026-12-17
     note: "Capacity notes now state that scaling policies are optional and manual changes respect group limits."
@@ -67,10 +84,12 @@ Amazon EC2 Auto Scaling adds and removes EC2 instances so capacity matches deman
 - If the question says an Auto Scaling group should use reserved EC2 capacity, think Capacity Reservations, because matching group instances can launch into them.
 - If the question says an EC2 Auto Scaling group must survive an Availability Zone failure, think multiple zones in one Region, because a group can span those zones.
 - If the question says match the number of EC2 instances to demand, think EC2 Auto Scaling.
+- If the question says keep a metric at a value, think target tracking; if it says a repeating daily pattern, think predictive scaling, because it acts before the load.
 
 ### Remember
 
 - Group sizes: minimum, desired, maximum. Desired capacity stays within those limits.
 - Scaling policies are optional; without them or scheduled changes, the group maintains its desired capacity.
+- Target tracking reacts. Predictive scaling prepares.
 
 > **Trap:** Auto Scaling changes how many instances run (horizontal scaling); it does not resize one instance.

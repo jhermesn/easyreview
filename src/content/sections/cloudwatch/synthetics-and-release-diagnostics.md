@@ -85,6 +85,9 @@ facts:
   - id: application-insights
     text: "CloudWatch Application Insights scans an application resources, sets up recommended metrics and logs for its components, and flags common problems."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-application-insights.html#cloudwatch-application-insights
+  - id: canary-vpc
+    text: A canary in a VPC without internet access needs an interface VPC endpoint for CloudWatch monitoring, to send metrics, and a gateway endpoint for Amazon S3, to store artifacts.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_VPC.html
 cards:
   - id: cloudwatch-025
     q: A team must detect a broken checkout flow before customers encounter it. Which CloudWatch feature
@@ -131,6 +134,10 @@ cards:
     q: "A team needs to detect a broken API flow after deployment without waiting for customers. Which CloudWatch feature fits?"
     a: "Use a Synthetics API canary to run scripted checks, including multiple API calls."
     facts: [canary-purpose, blue-api]
+  - id: cloudwatch-281
+    q: "A CloudWatch Synthetics canary in a VPC without internet access sends its metrics but stores no screenshots. What is missing?"
+    a: "A gateway endpoint for Amazon S3, where the artifacts go.\nThe metrics use a separate interface endpoint for CloudWatch monitoring."
+    facts: [canary-vpc]
 diagrams:
   - id: cloudwatch-canary-run-evidence
     title: A canary exercises an endpoint and records its run
@@ -213,6 +220,7 @@ CloudWatch Synthetics runs canaries, scripts that exercise endpoints, the addres
 - If the question says pages still respond but links are broken, think broken link checker, because it follows links and records their failures.
 - If the question says detect unexpected visual changes after a release, think visual monitoring, because screenshots are compared with a baseline.
 - If the question says a release broke one checkout step, think failed-run details and a successful-run comparison, because the artifacts show the failing action and requests.
+- If the question says a canary in an isolated VPC, think VPC endpoints for CloudWatch and for S3, because metrics and artifacts take different paths.
 
 ### Remember
 

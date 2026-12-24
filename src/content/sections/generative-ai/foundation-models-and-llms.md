@@ -18,6 +18,9 @@ facts:
   - id: llm
     text: Large language models (LLMs) are one class of FMs, focused on language tasks such as summarization, text generation, classification, conversation and information extraction.
     source: https://aws.amazon.com/what-is/generative-ai/
+  - id: multimodal-output
+    text: "Multimodal models differ in what they take in and give back. Some Amazon Nova models read text, images and video but answer only in text, while Nova Sonic takes speech and returns speech with a text transcript."
+    source: https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html
 cards:
   - id: generative-ai-001
     q: What makes a foundation model different from a traditional ML model built for one task?
@@ -36,6 +39,11 @@ cards:
     q: A startup wants a model for customer support summaries. Why start from a pre-trained foundation model instead of training one from scratch?
     a: Training an FM from scratch costs millions of dollars and months of compute; adapting a pre-trained FM is faster and cheaper.
     facts: [cost, adaptability]
+  - id: generative-ai-073
+    q: "Does a multimodal foundation model always produce several kinds of output?"
+    a: "No. Multimodal means that it works with more than one kind of data, and the output depends on the model.\nOne model may read images and answer only in text, while another returns speech and text. Check the output modalities of each model."
+    trap: true
+    facts: [multimodal-output]
 ---
 A foundation model (FM) is a large model pre-trained on broad data that you adapt to many tasks instead of training a new model per task. Large language models (LLMs) are the FMs that work with language.
 
@@ -54,5 +62,6 @@ A foundation model (FM) is a large model pre-trained on broad data that you adap
 
 - FMs learn with self-supervised learning on unlabeled data.
 - LLMs are a subset of FMs.
+- Check input and output modalities separately when you compare models.
 
 > **Trap:** Fine-tuning an FM uses labeled data, but pre-training it doesn't; don't answer "supervised learning" for how FMs are pre-trained.

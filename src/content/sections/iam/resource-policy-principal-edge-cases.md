@@ -69,6 +69,9 @@ facts:
   - id: kms-account-delegation
     text: A KMS key policy can authorize the account to delegate key access through IAM policies without naming each IAM principal.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#key-policy-default-allow-root-enable-iam
+  - id: federated-user-arn
+    text: "A GetFederationToken session appears in a policy as arn:aws:sts::account-id:federated-user/name, not as an assumed-role ARN. Its permissions are the intersection of the calling user and the session policies passed."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#sts-session-principals
 cards:
   - id: iam-005
     q: In one AWS account, an S3 bucket policy allows a specific role session ARN to read objects. The role
@@ -132,6 +135,10 @@ cards:
     a: No. The key policy must authorize access, though it can enable account delegation through IAM policies rather than name every principal.
     trap: true
     facts: [trust-key-exception, kms-account-delegation]
+  - id: iam-239
+    q: "A resource policy must allow one federated identity. How do you tell from the ARN which kind of STS session it has?"
+    a: "Look at the resource part of the STS ARN.\n- `assumed-role/role-name/session-name`: `AssumeRole`, SAML or OIDC federation.\n- `federated-user/name`: `GetFederationToken`.\nA policy that names one form does not match the other."
+    facts: [federated-user-arn, role-arn-example]
 ---
 
 A resource policy grants access to the principal it names. In one account, naming a role differs from naming a particular temporary session. An implicit deny means a policy has no matching Allow; an explicit deny is a matching Deny statement.
@@ -166,5 +173,6 @@ A resource policy grants access to the principal it names. In one account, namin
 - Applicable explicit denies still win.
 - An account root ARN in `Principal` delegates to the account; in `aws:PrincipalArn` it matches only the root user.
 - Partial wildcards and IAM groups cannot be used as principals.
+- `GetFederationToken` gives a `federated-user` ARN; an assumed role gives an `assumed-role` ARN.
 
 > **Trap:** The rule that a session ARN bypasses an implicit deny does not mean it bypasses an explicit deny.

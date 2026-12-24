@@ -42,6 +42,9 @@ facts:
   - id: rbac-mapping
     text: An IAM role gets Kubernetes permissions only after the cluster maps it, through an EKS access entry or the older aws-auth ConfigMap; without the mapping, kubectl returns Unauthorized even though AssumeRole worked.
     source: https://docs.aws.amazon.com/eks/latest/userguide/grant-k8s-access.html
+  - id: pdb-eviction
+    text: "A Pod disruption budget halts evictions, such as those of a node drain, while too few replicas are available. Autoscalers that remove nodes respect it."
+    source: https://docs.aws.amazon.com/eks/latest/best-practices/application.html#_protect_critical_workload_with_pod_disruption_budgets
 diagrams:
   - id: eks-readiness-flow
     title: Readiness gates Service traffic
@@ -144,6 +147,11 @@ cards:
     a: "A mapping of that IAM role to Kubernetes permissions: an EKS access entry (or the aws-auth ConfigMap)."
     trap: true
     facts: [rbac-mapping]
+  - id: eks-146
+    q: "Too many Pods of an EKS Deployment become unavailable during a rolling update, although a Pod disruption budget exists. What controls this?"
+    a: "`maxUnavailable` in the update strategy of the Deployment.\nA Pod disruption budget holds back evictions, for example when a node is drained."
+    trap: true
+    facts: [rollout-limits, pdb-eviction]
 ---
 A Kubernetes Deployment describes an application's desired replicas, meaning copies of its Pods, and updates their version. Health probes are checks that tell Kubernetes whether a container can serve requests or needs recovery. A Service provides traffic routing to the application Pods.
 
@@ -173,5 +181,6 @@ A Kubernetes Deployment describes an application's desired replicas, meaning cop
 - `maxUnavailable` defaults to 25%; choose a value compatible with required serving capacity.
 - `maxSurge` controls extra Pods, not a percentage of user traffic.
 - Readiness controls Service traffic; liveness controls recovery from a stuck application.
+- Rolling update: `maxUnavailable` and `maxSurge`. Node drain: Pod disruption budget.
 
 > **Trap:** A shared database outage can fail every replica's probe at once. Restarting those replicas does not repair the database; avoid that dependency in liveness probes.

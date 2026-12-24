@@ -160,7 +160,8 @@
                 "eventbridge/pipes-filtering-and-enrichment",
                 "firehose/transformations-and-format-conversion",
                 "lambda/stream-batching-and-tumbling-windows",
-                "reference-architectures/change-data-capture-to-a-lakehouse"
+                "reference-architectures/change-data-capture-to-a-lakehouse",
+                "lambda/batch-failures-and-event-filters"
               ]
             },
             {
@@ -920,7 +921,8 @@
                 "lake-formation/data-lake-governance",
                 "glue/catalog-permissions-and-encryption",
                 "athena/federated-queries-and-drivers",
-                "emr/hive-metastore-and-glue-catalog"
+                "emr/hive-metastore-and-glue-catalog",
+                "s3/object-metadata-and-tags"
               ]
             },
             {

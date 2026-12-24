@@ -33,6 +33,9 @@ facts:
   - id: zero-routing
     text: For asynchronous invocations, setting reserved concurrency to zero sends new events to the configured DLQ or on-failure destination without retries.
     source: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-retain-records
+  - id: async-max-age
+    text: "Lambda retries a throttled or system-failed asynchronous event for up to 6 hours by default, and discards an event that expires or fails every attempt."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html
 diagrams:
   - id: lambda-async-outcome-routing
     title: Route asynchronous outcomes to separate destinations
@@ -105,6 +108,11 @@ cards:
     facts:
       - dest-targets
       - dlq-targets
+  - id: lambda-234
+    q: "An application sends work to AWS Lambda with asynchronous invocations and assumes that no event is ever lost. What is wrong?"
+    a: "Lambda discards an event that expires or fails every attempt. For throttling and system errors it retries up to 6 hours by default.\nConfigure an on-failure destination or a dead-letter queue to keep discarded events."
+    trap: true
+    facts: [async-max-age]
 ---
 Asynchronous destinations retain invocation records so another service can act on a successful or failed execution. A dead-letter queue (DLQ) retains discarded events for later processing. Think of a destination as an execution report and a DLQ as the event to revisit.
 
@@ -132,5 +140,6 @@ Asynchronous destinations retain invocation records so another service can act o
 - Asynchronous destinations can be set on a function, version, or alias. The function DLQ is configured at function level and shared by versions.
 - SQS and SNS targets must be standard. S3 is an on-failure destination only.
 - Reserved concurrency of 0 sends new asynchronous events to the configured failure destination or DLQ without retries.
+- Asynchronous retries for throttling and system errors last up to 6 hours by default; then Lambda discards the event.
 
 > **Trap:** A function DLQ does not capture failed SQS-triggered batches. Configure the DLQ on the source SQS queue.

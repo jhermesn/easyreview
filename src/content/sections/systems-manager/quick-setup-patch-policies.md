@@ -31,6 +31,12 @@ facts:
   - id: policy-management-account
     text: "Organization patch policies must be created and maintained in the management account, because the Quick Setup delegated administrator does not support patch policies."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/quick-setup-delegated-administrator.html
+  - id: baseline-override
+    text: "The BaselineOverride parameter of AWS-RunPatchBaseline points to a JSON list of patch baselines in Amazon S3 and sets the patching preferences for that run only."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-baselineoverride-parameter.html
+  - id: baseline-override-compliance
+    text: "A patch run with BaselineOverride reports its result in the command output and does not overwrite the patch compliance data of the node."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-baselineoverride-parameter.html
 cards:
   - id: systems-manager-025
     q: A team wants one Systems Manager patch configuration across an AWS organization and several
@@ -66,6 +72,15 @@ cards:
     a: "Quick Setup does not support patch policies from a delegated administrator.\nCreate and maintain the organization patch policy in the management account."
     trap: true
     facts: [policy-management-account]
+  - id: systems-manager-171
+    q: "One Systems Manager patch run must use other approval rules without changing the registered patch baselines. What can the operator pass to `AWS-RunPatchBaseline`?"
+    a: "`BaselineOverride`, with the location of a JSON file of baselines in Amazon S3."
+    facts: [baseline-override]
+  - id: systems-manager-172
+    q: "A Systems Manager patch run used `BaselineOverride`, but the compliance page did not change. Why?"
+    a: "An override run does not overwrite the patch compliance data. Its result is in the command output."
+    trap: true
+    facts: [baseline-override-compliance]
 ---
 A Quick Setup patch policy is a central patch configuration for chosen accounts and Regions. It combines baseline selection with scan and install schedules so the organization can manage them together.
 
@@ -90,5 +105,6 @@ A Quick Setup patch policy is a central patch configuration for chosen accounts 
 - Compliance remains per account-Region pair.
 - Custom baseline synchronization: once an hour.
 - On-demand `Patch now` targets one account-Region pair at a time.
+- `BaselineOverride` affects one run and leaves patch compliance data unchanged.
 
 > **Trap:** An organization-wide configuration does not make every patching feature organization-wide. `Patch now` still has one account-Region scope.

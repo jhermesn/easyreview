@@ -55,6 +55,15 @@ facts:
   - id: patch-export-kms
     text: To export patch compliance data to an S3 bucket encrypted with a KMS key, the key policy must let AWS-SystemsManager-PatchSummaryExportRole call kms:GenerateDataKey.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-store-compliance-results-in-s3.html#patch-manager-store-compliance-results-in-s3
+  - id: patch-last-report
+    text: "Patch Manager compliance reports in Amazon S3 include a Last report time for each node, so old results can be recognized."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-store-compliance-results-in-s3.html
+  - id: patch-now-scope
+    text: "Patch now runs an on-demand operation in a single AWS account and Region pair; patch policies in Quick Setup can cover several accounts and Regions."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-patch-now-on-demand.html
+  - id: patch-config-rule
+    text: "The AWS Config managed rule ec2-managedinstance-patch-compliance-status-check checks whether Systems Manager patch compliance is COMPLIANT after patches are installed on an instance."
+    source: https://docs.aws.amazon.com/config/latest/developerguide/ec2-managedinstance-patch-compliance-status-check.html
 cards:
   - id: systems-manager-007
     q: A Systems Manager patch report shows MISSING and FAILED patches. How should an operator remediate
@@ -106,6 +115,19 @@ cards:
     facts:
       - patch-s3-reports
       - patch-export-kms
+  - id: systems-manager-164
+    q: "A Systems Manager patch compliance report says that a node is compliant. Which field shows whether that result is recent?"
+    a: "Last report time. An old value means that the node has not reported lately."
+    facts: [patch-last-report]
+  - id: systems-manager-165
+    q: "An urgent patch must reach managed nodes in ten AWS accounts. Is one Systems Manager Patch now operation enough?"
+    a: "No. Patch now covers one account and Region pair at a time.\nQuick Setup patch policies cover several accounts and Regions."
+    trap: true
+    facts: [patch-now-scope]
+  - id: systems-manager-166
+    q: "Which AWS Config managed rule evaluates the result of Systems Manager patching on instances?"
+    a: "`ec2-managedinstance-patch-compliance-status-check`. It is compliant when the patch compliance status is COMPLIANT."
+    facts: [patch-config-rule]
 ---
 Patch Manager compliance compares a node with its approved patch baseline. Scanning measures that state; installation changes the node toward the approved patch set.
 
@@ -135,6 +157,8 @@ Patch Manager compliance compares a node with its approved patch baseline. Scann
 - `NoReboot` prevents OS restarts by Patch Manager; services can still restart.
 - `INSTALLED_PENDING_REBOOT` is noncompliant.
 - A maintenance window supplies the patch snapshot ID automatically.
+- Patch now: one account and Region pair per operation.
+- AWS Config rule for patch status: `ec2-managedinstance-patch-compliance-status-check`.
 
 > **Trap:** A compliant scan means the node meets the selected baseline. Scan never installs patches.
 

@@ -27,6 +27,18 @@ facts:
   - id: adaptive-active-mfa
     text: "A Cognito user with activated MFA is prompted at sign-in regardless of adaptive authentication risk, except when device tracking is enabled and the device is trusted."
     source: https://docs.aws.amazon.com/botocore/latest/reference/services/cognito-idp/client/set_user_mfa_preference.html
+  - id: sync-streams
+    text: Amazon Cognito Streams sends changes of Cognito Sync datasets to a Kinesis stream.
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-streams.html
+  - id: m2m-token
+    text: With a client credentials grant, a Cognito app client with a client secret gets an access token for the application, not for a user. The token authorizes only custom scopes of a resource server.
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html
+  - id: groups-users
+    text: Cognito user pool groups are collections of users, and an IAM role on a group can set the permissions of its members.
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html
+  - id: password-length
+    text: A Cognito user pool password policy sets the minimum length that every password of a user in the pool must have, up to 99 characters.
+    source: https://docs.aws.amazon.com/cognito/latest/developerguide/managing-users-passwords.html
 cards:
   - id: cognito-023
     q: "Which Amazon Cognito user pool trigger can reject a sign-in attempt?"
@@ -48,6 +60,24 @@ cards:
     q: "Does Amazon Cognito challenge a user with activated MFA only when adaptive authentication detects risk?"
     a: "No. Activated MFA normally prompts on sign-in regardless of risk; a trusted device can bypass the challenge when device tracking is enabled."
     facts: [adaptive-active-mfa]
+  - id: cognito-041
+    q: "Whom does an Amazon Cognito access token from the client credentials grant represent?"
+    a: "The application, not a user. Nobody signs in, so the grant suits a background service.\nThe token carries only custom scopes of a resource server."
+    facts: [m2m-token]
+  - id: cognito-042
+    q: An API must accept calls from one partner application only. Can an Amazon Cognito user pool group represent that application?
+    a: "No. Groups hold users.\nGive the application its own app client and a custom scope."
+    trap: true
+    facts: [groups-users, m2m-token]
+  - id: cognito-043
+    q: A team wants every sign-in of an Amazon Cognito user pool in a Kinesis stream. Does Cognito Streams provide this?
+    a: "No. It sends changes of Cognito Sync datasets.\nA user pool Lambda trigger, such as post authentication, runs at sign-in."
+    trap: true
+    facts: [sync-streams, trigger-post-auth]
+  - id: cognito-044
+    q: Company rules require 14-character passwords for an Amazon Cognito user pool. Where is this set?
+    a: In the password policy of the user pool, as the minimum length.
+    facts: [password-length]
 ---
 Amazon Cognito invokes user-pool Lambda triggers during sign-in attempts and after authentication. It can connect users authenticated by an application backend to identity pool identities. IAM policy conditions can also limit details of DynamoDB requests made by an application.
 
@@ -65,6 +95,7 @@ Amazon Cognito invokes user-pool Lambda triggers during sign-in attempts and aft
 - If an application authenticates users with its own backend and needs identity pool identities, think developer-authenticated identities, because they associate backend-authenticated users with those identities.
 - If an identity pool role must limit DynamoDB attributes and request options, think `dynamodb:Attributes`, `dynamodb:Select` and `dynamodb:ReturnValues`, because each condition key evaluates a different part of a request.
 - If a user has activated MFA, do not assume a challenge occurs only when adaptive authentication detects risk, because MFA prompts at sign-in unless a tracked device is trusted.
+- If the question says service-to-service calls with Cognito, think client credentials with custom scopes, because there is no user to sign in.
 
 ### Remember
 

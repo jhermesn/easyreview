@@ -51,6 +51,9 @@ facts:
   - id: queue-step-alarm
     text: "A CloudWatch alarm on an SQS queue metric can invoke a step scaling policy for an EC2 Auto Scaling group."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html
+  - id: predictive-buffer
+    text: "Predictive scaling adds the capacity for an hour at the start of that hour. SchedulingBufferTime, or Pre-launch instances in the console, launches it earlier so slow instances are ready."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-policy-overview.html#how-predictive-scaling-works
 cards:
   - id: ec2-auto-scaling-003
     q: Which EC2 Auto Scaling policy keeps average CPU near a target without manually maintaining its alarms?
@@ -114,6 +117,10 @@ cards:
     q: "How can an SQS queue metric trigger EC2 Auto Scaling step scaling?"
     a: "Configure a CloudWatch alarm on the queue metric and attach the step scaling policy as its action."
     facts: [queue-step-alarm]
+  - id: ec2-auto-scaling-130
+    q: "Predictive scaling in EC2 Auto Scaling launches instances at 09:00, but they need ten minutes to start and the load begins at 09:00. What do you change?"
+    a: "Set `SchedulingBufferTime` so that instances launch before the hour.\nBy default, predictive scaling acts at the start of each hour."
+    facts: [predictive-buffer]
 ---
 Scaling policies change the desired capacity of an EC2 Auto Scaling group as demand changes. Scale-out adds capacity; scale-in removes it. Choose a policy based on whether the trigger is current utilization, a known time or a recurring demand pattern.
 
@@ -150,5 +157,6 @@ Scaling policies change the desired capacity of an EC2 Auto Scaling group as dem
 - Forecast-only is the initial mode.
 - Since November 2026, PromQL alarms support simple and step scaling, not target tracking.
 - Default cooldown: 300 seconds; a simple scaling policy can set its own.
+- Predictive scaling acts at the start of the hour unless a buffer time is set.
 
 > **Trap:** Enabling predictive scaling does not immediately enable scaling, and forecast-and-scale mode does not scale in.

@@ -48,6 +48,15 @@ facts:
   - id: step-metric-alarm
     text: "An EC2 Auto Scaling step scaling policy is invoked by a configured CloudWatch metric alarm and selects a capacity adjustment according to the size of the threshold breach."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html#as-scaling-simple-step
+  - id: backlog-math
+    text: "A target tracking policy can compute the backlog per instance with metric math, dividing ApproximateNumberOfMessagesVisible by GroupInServiceInstances, so nothing has to publish a custom metric."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-target-tracking-metric-math.html#metric-math-sqs-queue-backlog
+  - id: backlog-goal
+    text: "The target for backlog per instance is the longest delay the application accepts divided by the average time one instance needs for a message."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html#scale-sqs-queue-custom-metric
+  - id: group-metrics-first
+    text: "GroupInServiceInstances reaches CloudWatch only after group metrics are enabled for the Auto Scaling group."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-metrics.html
 cards:
   - id: ec2-auto-scaling-001
     q: Which EC2 Auto Scaling target tracking metrics work for web servers or queue workers?
@@ -109,6 +118,14 @@ cards:
     q: "An Amazon SQS worker fleet uses EC2 Auto Scaling. How do alarm-driven step scaling and target tracking use queue measurements differently?"
     a: "Step scaling uses a CloudWatch queue-metric alarm to invoke capacity adjustments. Target tracking needs backlog per instance; raw queue depth does not measure each worker's utilization."
     facts: [step-metric-alarm, queue]
+  - id: ec2-auto-scaling-132
+    q: "An EC2 Auto Scaling group works on an SQS queue. How can target tracking follow the work per instance without a script that publishes a metric?"
+    a: "Use metric math in the policy: visible messages divided by `GroupInServiceInstances`.\nEnable group metrics first, or the second value has no data."
+    facts: [backlog-math, group-metrics-first]
+  - id: ec2-auto-scaling-133
+    q: "An instance processes one SQS message in 0.5 seconds, and messages may wait 60 seconds. Which target for backlog per instance does target tracking use?"
+    a: "120 messages: 60 divided by 0.5."
+    facts: [backlog-goal]
 revised:
   - date: 2026-12-18
     note: "Added the distinction between queue-metric alarms for step scaling and per-instance backlog for target tracking."
@@ -143,5 +160,6 @@ For alarm-driven capacity adjustments, step scaling uses a CloudWatch metric ala
 
 - Basic EC2 monitoring publishes every 5 minutes; detailed monitoring publishes every minute.
 - Total RequestCount, Latency and raw SQS ApproximateNumberOfMessagesVisible are unsuitable target tracking metrics.
+- Backlog target = acceptable delay divided by processing time per message.
 
 > **Trap:** A load balancer's total requests are not requests per target. Use ALBRequestCountPerTarget with the target group's ResourceLabel.

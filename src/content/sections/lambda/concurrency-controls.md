@@ -54,6 +54,9 @@ facts:
   - id: environment-single-invocation
     text: "For Lambda Event Functions, each execution environment handles one invocation at a time; simultaneous requests use separate environments."
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html#understanding-concurrency
+  - id: claimed-concurrency
+    text: "The Lambda ClaimedAccountConcurrency metric is the concurrency unavailable for on-demand invocations: unreserved executions plus allocated reserved and provisioned concurrency."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-concurrency.html
 cards:
   - id: lambda-010
     q: How do reserved concurrency and provisioned concurrency differ for Lambda?
@@ -112,6 +115,11 @@ cards:
     a: "No. Each execution environment handles one invocation at a time. Lambda uses a separate environment for a concurrent request."
     trap: true
     facts: [environment-single-invocation]
+  - id: lambda-237
+    q: "AWS Lambda functions without reserved concurrency are throttled while `ConcurrentExecutions` is far below the account quota. Which metric explains it?"
+    a: "`ClaimedAccountConcurrency`. It also counts allocated reserved and provisioned concurrency, even when that capacity is idle."
+    trap: true
+    facts: [claimed-concurrency]
 revised:
   - date: 2026-12-18
     note: "Explained that concurrent Lambda Event Function invocations use separate execution environments."
@@ -143,5 +151,6 @@ Lambda concurrency is the number of requests a function handles at the same time
 - Each Event Function execution environment handles one invocation at a time.
 - Concurrency is simultaneous work; request rate is work arriving per second.
 - `ConcurrentExecutions` in CloudWatch shows how many function instances are processing events; alarm on it to catch runaway scaling.
+- `ClaimedAccountConcurrency` counts allocated reserved and provisioned concurrency, not only running requests.
 
 > **Trap:** Reserving concurrency does not prepare runtime environments. It cannot by itself remove cold starts.

@@ -45,6 +45,9 @@ facts:
   - id: pricing
     text: "DataSync charges a flat fee per GB copied, plus a fee per task execution for Enhanced mode tasks. There is no upfront cost and no minimum charge. Request and data transfer charges of other services come on top."
     source: https://aws.amazon.com/datasync/pricing/
+  - id: s3-versions
+    text: When DataSync writes to an S3 bucket with versioning, a changed source object becomes a new version, which adds storage cost; only the latest version of each source object is transferred.
+    source: https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html
   - id: posix
     text: "When DataSync copies from NFS to Amazon S3, it keeps timestamps, user and group IDs and POSIX permissions as S3 user metadata."
     source: https://docs.aws.amazon.com/datasync/latest/userguide/metadata-copied.html
@@ -97,6 +100,10 @@ cards:
     a: "No. DataSync stores them as **S3 user metadata**, with the timestamps and the user and group IDs."
     trap: true
     facts: [posix]
+  - id: datasync-033
+    q: A recurring AWS DataSync task writes to a versioned S3 bucket, and storage grows faster than the source. Why?
+    a: "Each changed source object creates a new version, and every version adds storage cost."
+    facts: [s3-versions]
 ---
 AWS DataSync copies files and objects over the network, fast and with checks, so you don't have to script `rsync` jobs and verify them yourself.
 

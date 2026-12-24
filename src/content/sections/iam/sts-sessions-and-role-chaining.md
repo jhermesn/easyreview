@@ -57,6 +57,9 @@ facts:
   - id: session-token-identity
     text: "STS GetSessionToken issues temporary credentials for an IAM user or root user without assuming a role."
     source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html
+  - id: session-token-duration
+    text: "GetSessionToken credentials last 12 hours by default and up to 36 hours for an IAM user. For the root user they last at most one hour."
+    source: https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html
 cards:
   - id: iam-014
     q: A pipeline uses role A credentials to assume role B and requests a four-hour STS session. What happens?
@@ -108,6 +111,11 @@ cards:
     q: "Which identity receives STS GetSessionToken credentials?"
     a: "The calling IAM user or root user; the operation does not assume a role."
     facts: [session-token-identity]
+  - id: iam-237
+    q: "A script of an IAM user must run for 24 hours on one set of AWS STS credentials. Can `AssumeRole` provide them?"
+    a: "No. An `AssumeRole` session lasts 12 hours at most.\n`GetSessionToken` gives an IAM user up to 36 hours, without assuming a role."
+    trap: true
+    facts: [assumerole-range, session-token-duration, session-token-identity]
 ---
 
 AWS Security Token Service (STS) issues temporary credentials for a session. Role chaining is the use of an existing role session to assume another role. Each session acts with its selected role permissions.
@@ -137,5 +145,6 @@ AWS Security Token Service (STS) issues temporary credentials for a session. Rol
 - A chained request above 3,600 seconds fails.
 - STS offers Regional endpoints; clients can choose an alternative if the original cannot be reached.
 - `aws:MultiFactorAuthAge` counts seconds since MFA and is present only in MFA-created temporary credentials.
+- `GetSessionToken`: 12 hours by default, 36 hours at most for an IAM user, one hour for the root user.
 
 > **Trap:** Raising the target role maximum does not raise the role-chaining limit.

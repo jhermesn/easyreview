@@ -33,6 +33,12 @@ facts:
   - id: support-end
     text: "Snowball Edge support in commercial Regions ends on December 31, 2026."
     source: https://aws.amazon.com/snowball/
+  - id: job-price
+    text: A Snowball Edge job costs a service fee, a fee for each day beyond the included days and return shipping.
+    source: https://aws.amazon.com/snowball/pricing/
+  - id: transfer-choice
+    text: For large transfers that go on all the time, AWS recommends Direct Connect for its bandwidth, cost and consistency; Site-to-Site VPN is for a need that cannot wait and has modest bandwidth.
+    source: https://docs.aws.amazon.com/whitepapers/latest/amazon-emr-migration-guide/data-migration.html
 cards:
   - id: snow-family-001
     q: What network adapter speed can a Snowball Edge device use for offline data transfers?
@@ -67,6 +73,14 @@ cards:
     q: An existing AWS Snowball Edge job copies millions of very small files, and the copy to the device is slow although the network is idle. What two changes help most?
     a: "Run several copy commands in parallel, and batch the small files into archives that Amazon S3 extracts on import.\nEach single copy has encryption overhead, so many tiny copies are slow."
     facts: [parallel-writes, batch-small-files]
+  - id: snow-family-012
+    q: How do you decide between a network transfer to AWS and shipping devices?
+    a: "Divide the data volume by the usable bandwidth to get the transfer time, then compare time and total cost.\nA Snowball Edge job costs a service fee, extra days and shipping, and only existing customers can order one."
+    facts: [job-price, support-end]
+  - id: snow-family-013
+    q: Data must flow from a data center to AWS in large volumes every day. Does this call for offline devices or a network link?
+    a: "A network link. For large ongoing transfers AWS recommends Direct Connect.\nIt offers high, consistent bandwidth at a lower cost."
+    facts: [transfer-choice]
 revised:
   - date: 2026-11-23
     note: The transfer card now tests Snowball Edge network adapter speed.

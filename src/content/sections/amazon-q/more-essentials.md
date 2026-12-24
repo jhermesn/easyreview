@@ -24,6 +24,9 @@ facts:
   - id: paid-end
     text: "Amazon Q Developer IDE plugins and paid subscriptions reach end of support on April 30, 2027, and AWS points to Kiro."
     source: https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
+  - id: business-rag
+    text: "Amazon Q Business finds relevant enterprise documents with a retriever and uses a large language model to write the answer, which is Retrieval Augmented Generation (RAG)."
+    source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/concepts-terms.html#retrieval-augmented-generation
   - id: q-apps
     text: Amazon Q Apps let Amazon Q Business Pro users turn a task or a conversation into a small reusable app made of cards, such as input, file upload and text output cards.
     source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/purpose-built-qapps.html
@@ -51,6 +54,10 @@ cards:
     q: "What pricing options are available for Amazon Q Developer?"
     a: "A Free tier and a paid Pro subscription, but **no new sign-ups** since May 15, 2026. Paid subscriptions end April 30, 2027; AWS points to Kiro."
     facts: [qdev-tiers, signups-closed, paid-end]
+  - id: amazon-q-019
+    q: "How does Amazon Q Business answer a question from a company's own documents?"
+    a: "With Retrieval Augmented Generation (RAG). It retrieves relevant documents first, and a large language model writes the answer from them."
+    facts: [business-rag]
   - id: amazon-q-017
     q: "A user of Amazon Q Business repeats the same request every week and wants to share it with colleagues, without writing code. Which feature fits?"
     a: "**Amazon Q Apps**. The user turns the task into a small app and publishes it to the library.\n- Q Business accepts no new customers since July 31, 2026."
@@ -85,5 +92,6 @@ Amazon Q Developer helps people understand, build, extend and operate AWS applic
 - Amazon Q Apps: small shareable apps made by Q Business Pro users, listed in a library.
 - Amazon Q Developer has a Free tier and a paid Pro subscription; no new sign-ups since May 15, 2026, and paid subscriptions end April 30, 2027.
 - Amazon Q Business stopped accepting new customers on July 31, 2026; AWS points to AWS Quick (earlier Amazon Quick Suite) for similar capabilities.
+- Amazon Q Business: retrieval plus a language model (RAG).
 
 > **Trap:** Amazon Q Business stopped accepting new customers, but existing customers can keep using it.

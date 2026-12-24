@@ -72,6 +72,12 @@ facts:
   - id: cross-account-topic-policy
     text: "An Amazon SNS topic access policy can authorize another AWS account to publish messages to that topic."
     source: https://docs.aws.amazon.com/sns/latest/dg/sns-access-policy-use-cases.html#sns-grant-aws-account-access-to-topic
+  - id: fifo-group-rate
+    text: "One message group of an SNS FIFO topic delivers at most 300 messages per second, and different groups are delivered in parallel."
+    source: https://docs.aws.amazon.com/sns/latest/dg/fifo-message-grouping.html
+  - id: consumer-idempotency
+    text: "An idempotent operation has the same effect when it receives an identical request many times, so clients can retry safely."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html
 cards:
   - id: sns-003
     q: What do an Amazon SNS topic and subscription represent?
@@ -169,6 +175,15 @@ cards:
     q: "A security response application in one AWS account must publish notifications to an Amazon SNS topic owned by another account. What should the topic owner configure?"
     a: "A topic access policy granting the publishing account `sns:Publish` on that topic."
     facts: [cross-account-topic-policy]
+  - id: sns-043
+    q: "An Amazon SNS FIFO topic uses one message group for all messages and can't deliver faster than 300 per second. How can throughput grow and keep the needed order?"
+    a: "Use many message group IDs, for example one for each customer.\nGroups are delivered in parallel, and order is kept inside each group."
+    facts: [fifo-group-rate]
+  - id: sns-044
+    q: "A publisher retries a message to an Amazon SNS FIFO topic ten minutes after the first attempt. Does the deduplication ID prevent a duplicate?"
+    a: "No. Deduplication covers five minutes.\nMake the consumer idempotent, for example by storing the IDs of processed messages."
+    trap: true
+    facts: [fifo-dedup, consumer-idempotency]
 diagrams:
   - id: sns-independent-queues
     title: One publication, separate subscriber queues
@@ -275,5 +290,6 @@ Amazon SNS is a publish/subscribe service: a publisher sends a message to a topi
 - FIFO topics store messages across multiple Availability Zones.
 - SSE encrypts message bodies only, with symmetric KMS keys.
 - Delivery status logs go to CloudWatch Logs for supported endpoints such as SQS, Lambda, Firehose and HTTPS.
+- SNS FIFO: 300 messages per second in each group, five-minute deduplication.
 
 > **Trap:** An SNS FIFO topic alone cannot preserve ordered processing through an SQS Standard queue. Choose a FIFO queue when consumer ordering matters.

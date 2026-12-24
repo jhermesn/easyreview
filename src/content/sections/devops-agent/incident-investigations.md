@@ -39,6 +39,15 @@ facts:
   - id: runbooks
     text: Ops Agent skills can package a team's runbooks as reusable operational procedures.
     source: https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent.html#production-intelligence
+  - id: events
+    text: AWS Ops Agent sends investigation and mitigation lifecycle events to the default EventBridge event bus with the source aws.aidevops.
+    source: https://docs.aws.amazon.com/devopsagent/latest/userguide/configuring-integrations-and-knowledge-integrating-devops-agent-into-event-driven-applications-using-amazon-eventbridge-index.html
+  - id: summary-api
+    text: An AWS Ops Agent completed event holds only identifiers; a consumer reads the summary text with ListJournalRecords, using the agent space ID and execution ID from the event.
+    source: https://docs.aws.amazon.com/devopsagent/latest/userguide/configuring-integrations-and-knowledge-integrating-devops-agent-into-event-driven-applications-using-amazon-eventbridge-index.html
+  - id: constellation
+    text: Connected Ops Agent Spaces, a constellation, let AWS Ops Agent coordinate one investigation across teams while each space keeps its own IAM role.
+    source: https://docs.aws.amazon.com/devopsagent/latest/userguide/configuring-integrations-and-knowledge-agent-space-constellations-index.html
 cards:
   - id: devops-agent-004
     q: A paging tool lacks a built-in AWS Ops Agent integration. How can it start an investigation automatically?
@@ -69,6 +78,18 @@ cards:
     q: Several related alerts reach AWS Ops Agent during an active investigation. Which capability can consolidate them?
     a: Incident triage can link related incidents to the active investigation.
     facts: [correlation]
+  - id: devops-agent-011
+    q: A workflow must start when AWS Ops Agent finishes an investigation. What does it listen to?
+    a: An Amazon EventBridge rule on the default event bus that matches source `aws.aidevops`.
+    facts: [events]
+  - id: devops-agent-012
+    q: An AWS Lambda function receives the completed event of an AWS Ops Agent investigation but finds no summary in it. How does it get the text?
+    a: It calls `ListJournalRecords` with the agent space ID and execution ID from the event.
+    facts: [summary-api]
+  - id: devops-agent-013
+    q: Two teams have separate AWS Ops Agent Spaces, and incidents cross both. Must they merge the spaces?
+    a: "No. Connect them in a constellation.\nOne investigation spans both, and each space keeps its own access."
+    facts: [constellation]
 ---
 AWS Ops Agent investigates from an incident signal and produces evidence for an operator's response.
 
@@ -83,6 +104,7 @@ AWS Ops Agent investigates from an incident signal and produces evidence for an 
 
 - If the question says automate investigation from a paging event, think webhook, because it accepts signals from external systems.
 - If the question says a runbook must be available for a specific task, think skills, because they load when relevant.
+- If the question says react when an investigation ends, think EventBridge with source `aws.aidevops`, because AWS Ops Agent publishes its lifecycle events there.
 
 ### Remember
 

@@ -21,6 +21,12 @@ facts:
   - id: dw-quality-report
     text: "The Data Wrangler Data Quality and Insights Report analyzes an imported dataset and shows issues such as missing values and outliers to guide cleaning."
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler-data-insights.html#data-wrangler-data-insights
+  - id: dw-transforms
+    text: Data Wrangler in SageMaker Canvas offers over 300 built-in transformations for data preparation.
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-prepare-data.html
+  - id: dw-balance
+    text: "Data Wrangler can balance a dataset in which one class is rare: oversampling adds samples of the rare class, undersampling removes samples of the common one, and SMOTE creates synthetic samples."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-transform.html
 cards:
   - id: sagemaker-ai-015
     q: A loan app built on Amazon Textract must send low-confidence extractions to a person to check. Which AWS service was built for this?
@@ -42,6 +48,14 @@ cards:
     q: How can Amazon SageMaker Ground Truth help prepare data for machine learning?
     a: "It helps build labeled training datasets using human workers and automated data labeling."
     facts: [ground-truth]
+  - id: sagemaker-ai-156
+    q: "What does the balance data transform of Amazon SageMaker Data Wrangler change in a dataset?"
+    a: "The ratio between a rare class and a common class.\nIt adds or synthesizes samples of the rare class, or removes samples of the common class."
+    facts: [dw-balance]
+  - id: sagemaker-ai-153
+    q: A team wants to clean and reshape ML data with ready-made steps and little code. Which SageMaker tool offers over 300 of them?
+    a: SageMaker Data Wrangler.
+    facts: [dw-transforms]
 ---
 Good models need prepared data and, often, people in the loop. SageMaker AI has tools to prepare and share data, to label it, and to send uncertain predictions to human reviewers.
 
@@ -60,6 +74,7 @@ Good models need prepared data and, often, people in the loop. SageMaker AI has 
 - If the question says label training data with a workforce, think SageMaker Ground Truth.
 - If the question says reuse features across teams, think SageMaker Feature Store.
 - If the question says visual data preparation, think Data Wrangler in SageMaker Canvas.
+- If the question says one class has too few examples, think balancing in Data Wrangler, because it evens out the classes before training.
 
 ### Remember
 

@@ -63,6 +63,15 @@ facts:
   - id: enhanced-charges
     text: Enhanced scanning incurs Amazon Inspector scanning charges.
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-enhanced.html#image-scanning-enhanced-considerations
+  - id: push-event
+    text: "Amazon ECR sends an ECR Image Action event with action type PUSH to EventBridge when an image push completes, and a rule can start a pipeline or other automation with it."
+    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/ecr-eventbridge.html
+  - id: basic-scan-event
+    text: "When a basic scan completes, Amazon ECR sends an ECR Image Scan event with the scan status, image digest and counts of findings by severity."
+    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/ecr-eventbridge.html
+  - id: enhanced-scan-event
+    text: "When the initial enhanced scan completes, Amazon Inspector sends an event with source aws.inspector2, detail type Inspector2 Scan and status INITIAL_SCAN_COMPLETE; it lists only severities that have findings."
+    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-enhanced-events.html
 diagrams:
   - id: ecr-continuous-findings
     title: Continuous vulnerability scanning
@@ -152,6 +161,20 @@ cards:
     a: Use enhanced scanning. It uses Amazon Inspector to scan both operating system and programming language packages.
     facts:
       - enhanced-packages
+  - id: ecr-056
+    q: "An automation must start each time an image is pushed to Amazon ECR, with no polling. What triggers it?"
+    a: "An EventBridge rule on the `ECR Image Action` event with action type `PUSH`."
+    facts: [push-event]
+  - id: ecr-057
+    q: "A deployment gate must read the scan result of a new Amazon ECR image. Which event should it wait for with basic scanning, and which with enhanced scanning?"
+    a: "Basic: `ECR Image Scan` from Amazon ECR.\nEnhanced: `Inspector2 Scan` with `INITIAL_SCAN_COMPLETE` from Amazon Inspector.\nThe push event arrives before the scan has finished."
+    trap: true
+    facts: [basic-scan-event, enhanced-scan-event]
+  - id: ecr-058
+    q: "A gate reads `finding-severity-counts` in the Amazon Inspector event of an ECR image, and `CRITICAL` is missing. What does this mean?"
+    a: "The scan found no critical findings. The event lists a severity only when it has findings.\nTreat a missing value as zero."
+    trap: true
+    facts: [enhanced-scan-event]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -178,6 +201,7 @@ ECR image scanning finds software vulnerabilities, flaws that may let software b
 - If the question says detect newly disclosed language-package vulnerabilities after image creation, think continuous enhanced scanning, because Inspector updates eligible image findings.
 - If the question says a repository matches both enhanced frequency filters, think continuous scanning, because it takes precedence over scan on push.
 - If the question says findings disappear after changing scan types, think switch back to view the earlier scans, because changing types makes them unavailable rather than permanently deleting them.
+- If the question says act on the scan result, think the scan completion event, because the push event comes too early.
 
 ### Remember
 
@@ -186,5 +210,6 @@ ECR image scanning finds software vulnerabilities, flaws that may let software b
 - For activations from October 15, 2026, default push-date and re-scan durations are 7 days, based on last use. Activations from May 16, 2024 through October 14, 2026 use 14 days; earlier activations use 90 days and last pull date.
 - AWS completed the migration from Clair to AWS native basic scanning in February 2026.
 - Enhanced scanning incurs Inspector charges.
+- Events: `ECR Image Action` for a push, `ECR Image Scan` for a basic scan, `Inspector2 Scan` for an enhanced scan.
 
 > **Trap:** A clean scan describes what was known at that scan. Continuous scanning can find later CVEs, but the image must remain eligible for scanning.

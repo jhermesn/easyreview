@@ -36,6 +36,9 @@ facts:
   - id: jenkins-access
     text: "AWS advises a dedicated IAM user or role for the permissions between Jenkins and CodePipeline; on EC2, an instance role does this."
     source: https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-four-stage-pipeline.html#tutorials-four-stage-pipeline-prerequisites
+  - id: eks-private
+    text: "The EKS deploy action works with public and private clusters. You can give it the subnets and security groups of the cluster VPC, and it installs a Helm chart or Kubernetes manifests."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-EKS.html
 cards:
   - id: codepipeline-077
     q: "A CodePipeline pipeline must fetch a second repository in the middle of the release. Can a source action go in the third stage?"
@@ -67,6 +70,11 @@ cards:
     q: "An older V1 CodePipeline pipeline must deploy manifests with the Amazon EKS deploy action. What has to change first?"
     a: "**The pipeline type.** The EKS and EC2 deploy actions need a V2 pipeline."
     facts: [v2-deploy, v2-ec2-deploy]
+  - id: codepipeline-092
+    q: "CodePipeline must deploy a Helm chart to an Amazon EKS cluster that has only a private endpoint. Do you need a public endpoint or a CodeBuild project?"
+    a: "No. The EKS deploy action supports private clusters.\nUse a V2 pipeline and give the action the subnets and security groups of the cluster VPC."
+    trap: true
+    facts: [eks-private, v2-deploy]
 ---
 A pipeline is a list of stages, and each stage holds actions. An action has a category, such as build or deploy, and a provider that does the work. Many releases need only the providers that CodePipeline already has.
 
@@ -97,5 +105,6 @@ A pipeline is a list of stages, and each stage holds actions. An action has a ca
 
 - At least two stages; source actions only in the first.
 - EC2 deploy, EKS deploy and Commands actions need a V2 pipeline.
+- The EKS deploy action reaches private clusters through the subnets and security groups you name.
 
 > **Trap:** Not every deployment needs CodeDeploy. CodePipeline deploys directly to S3, ECS, EKS, Elastic Beanstalk, Service Catalog and CloudFormation.

@@ -36,6 +36,9 @@ facts:
   - id: gateway-proxy
     text: An HTTP proxy in a VPC can forward on-premises S3 requests through an S3 gateway endpoint.
     source: https://aws.amazon.com/blogs/architecture/connect-amazon-s3-file-gateway-using-aws-privatelink-for-amazon-s3/
+  - id: aws-backbone
+    text: "Traffic between two AWS resources stays on the AWS global network even when they use public IP addresses, also across Regions. The exceptions are AWS China Regions and the AWS European Sovereign Cloud."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html#what-is-aws-global-network
 cards:
   - id: vpc-018
     q: On-premises clients need private access to S3 through the VPC. Can they use its S3 gateway
@@ -80,6 +83,11 @@ cards:
     q: How can an on-premises application use an Amazon S3 gateway endpoint indirectly?
     a: Send requests through a reachable HTTP proxy in the VPC. The proxy forwards the S3 requests through the gateway endpoint.
     facts: [gateway-boundary, gateway-proxy]
+  - id: vpc-277
+    q: "Two EC2 instances in different commercial AWS Regions talk through their public IP addresses. Does the traffic cross the public internet?"
+    a: "No. Traffic that starts and ends in AWS stays on the AWS global network.\nThe instances still need a public route and public addresses. Use peering or a transit gateway for private addressing."
+    trap: true
+    facts: [aws-backbone]
 ---
 Gateway and interface endpoints provide different paths to AWS services. Choose an endpoint based on where clients connect from, then use policy conditions that identify the source VPC or endpoint when needed.
 
@@ -113,5 +121,6 @@ Gateway and interface endpoints provide different paths to AWS services. Choose 
 - Use `aws:VpcSourceIp` with `aws:SourceVpc`, `aws:SourceVpce`, or `aws:SourceVpcArn`.
 - `aws:ResourceOrgID` identifies the resource owner's organization; `aws:PrincipalOrgID` identifies the caller's organization.
 - An S3 gateway endpoint policy can match a role ARN through `aws:PrincipalArn` while keeping `Principal` as `*`.
+- A public IP address does not mean a path over the internet when both ends are in AWS.
 
 > **Trap:** A private source IP address does not uniquely identify a VPC. Pair `aws:VpcSourceIp` with a VPC or endpoint condition key.

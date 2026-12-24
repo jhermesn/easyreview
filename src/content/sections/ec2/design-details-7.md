@@ -24,6 +24,15 @@ facts:
   - id: private-ipv4
     text: "An EC2 interface in an IPv4-only or dual-stack subnet has a primary private IPv4 address and can have secondary private IPv4 addresses from that subnet."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#eni-basics
+  - id: ena-express
+    text: "ENA Express uses the SRD protocol between two supported instances that both have it on. In one Region it raises the limit of a single flow from 5 to up to 25 Gbps, and it lowers tail latency inside an Availability Zone."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ena-express.html
+  - id: eip-allocate
+    text: "AllocateAddress reserves an Elastic IP address for the account. It does not attach the address to anything."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AllocateAddress.html
+  - id: eip-associate
+    text: "AssociateAddress attaches an allocated Elastic IP address to an instance or a network interface. If the address is in use on another instance, it moves."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AssociateAddress.html
 cards:
   - id: ec2-094
     q: "How many Elastic IP addresses can an account allocate per Region by default?"
@@ -57,6 +66,16 @@ cards:
     q: "An application needs extra private IPv4 addresses on an existing Amazon EC2 network interface. What kind of addresses can the operator assign?"
     a: "Secondary private IPv4 addresses from the interface's subnet."
     facts: [private-ipv4]
+  - id: ec2-297
+    q: "One TCP flow between two EC2 instances in the same Region stops at 5 Gbps, although the instances support more. The application cannot change. What can raise the limit?"
+    a: "ENA Express on both instances, if their types support it.\nIt raises a single flow to up to 25 Gbps, within the total limit of the instance."
+    trap: true
+    facts: [ena-express]
+  - id: ec2-298
+    q: "A failover script must move an existing Elastic IP address to a standby EC2 instance. Which API call does it use?"
+    a: "`AssociateAddress`, which moves the address to the new instance.\n`AllocateAddress` would reserve a new address and change nothing on the instances."
+    trap: true
+    facts: [eip-associate, eip-allocate]
 ---
 EC2 address behavior determines which addresses an instance uses and whether traffic stays within a VPC or can reach the internet. DNS answers depend on where a name is queried, while routing and security rules determine IPv6 reachability.
 
@@ -88,5 +107,7 @@ EC2 address behavior determines which addresses an instance uses and whether tra
 - Inside a VPC, a public hostname resolves to a private address; a private hostname resolves only in the VPC.
 - IPv6 reachability depends on routing and security rules.
 - Enhanced networking uses SR-IOV and has no additional charge.
+- Allocate reserves an Elastic IP address; associate attaches it.
+- ENA Express must be on at both ends.
 
 > **Trap:** A public hostname does not always resolve to a public address. Queries from within the VPC get a private address, so the name alone does not mean traffic leaves the VPC.

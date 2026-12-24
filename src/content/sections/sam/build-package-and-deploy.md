@@ -80,6 +80,15 @@ facts:
   - id: sam-pipeline
     text: "AWS CodePipeline can automate SAM application builds and deployments."
     source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/deploying-using-codepipeline.html
+  - id: local-start-lambda
+    text: "sam local start-lambda starts a local endpoint that imitates the Lambda service, so the AWS CLI and SDKs can invoke functions on your machine."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-start-lambda.html
+  - id: generate-event
+    text: "sam local generate-event creates a sample event for a supported service, in the structure of the real one. You can edit it and use it for local tests."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-generate-event.html
+  - id: remote-invoke
+    text: "sam remote invoke sends an event to a resource in the AWS Cloud, such as a deployed Lambda function, a Kinesis data stream or an SQS queue."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-remote-invoke.html
 cards:
   - id: sam-007
     q: A pipeline needs a packaged AWS SAM template before a separate deployment stage. What should it run?
@@ -155,6 +164,19 @@ cards:
     q: "When the built SAM template is absent, which application location does sam deploy use?"
     a: "It uses the original application template location. Deployment can upload local artifacts."
     facts: [sam-original-template, implicit-package]
+  - id: sam-039
+    q: "An integration test uses the AWS SDK to invoke a Lambda function and must run without the cloud. Which SAM CLI command gives it an endpoint?"
+    a: "`sam local start-lambda`, which imitates the Lambda service.\n`sam local start-api` serves the HTTP routes of an API instead."
+    trap: true
+    facts: [local-start-lambda, local-api]
+  - id: sam-040
+    q: "A developer needs a realistic S3 event to test a Lambda function on a laptop. Which SAM CLI commands help?"
+    a: "`sam local generate-event s3 put` to create the event, then `sam local invoke --event` with the saved file.\nThe event has the structure of the real one and can be edited."
+    facts: [generate-event, local-invoke]
+  - id: sam-041
+    q: "Which SAM CLI command tests a Lambda function that is already deployed: `sam local invoke` or `sam remote invoke`?"
+    a: "`sam remote invoke`, which works on resources in the AWS Cloud.\n`sam local invoke` runs the function on your machine."
+    facts: [remote-invoke, local-invoke]
 diagrams:
   - id: sam-build-deploy
     title: SAM artifact preparation and deployment
@@ -243,5 +265,6 @@ The SAM CLI prepares code, uploads deployment artifacts, and asks CloudFormation
 - ZIP artifacts use S3; image artifacts use ECR.
 - `sam deploy` already includes packaging.
 - Use `sam sync` for development; use `sam deploy` or a delivery pipeline for production.
+- `start-api`: HTTP routes. `start-lambda`: the Lambda endpoint. `remote invoke`: the cloud.
 
 > **Trap:** A successful build only prepares artifacts locally. The upload and CloudFormation deployment still need to happen.

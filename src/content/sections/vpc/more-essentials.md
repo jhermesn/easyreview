@@ -18,6 +18,9 @@ facts:
   - id: acl-cidr-ranges
     text: "A VPC network ACL rule identifies inbound sources and outbound destinations using CIDR address ranges."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html
+  - id: default-sg-outbound
+    text: "The default security group of a VPC starts with an outbound rule that allows all IPv4 traffic."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html#default-security-group-default-rules
 cards:
   - id: vpc-045
     q: "Which of these cannot be the source of a security group inbound rule: a CIDR block, a single IP, another security group, or an internet gateway ID?"
@@ -39,6 +42,10 @@ cards:
     q: "Can both security groups and network ACLs in Amazon VPC filter traffic using CIDR address ranges?"
     a: "Yes. Both accept CIDR ranges for inbound sources and outbound destinations."
     facts: [acl-cidr-ranges, sg-sources]
+  - id: vpc-278
+    q: "What outbound traffic does the default security group of a VPC allow before anyone edits it?"
+    a: "All outbound IPv4 traffic.\nOnly inbound traffic is limited, to resources in the same security group."
+    facts: [default-sg-outbound, default-sg-inbound]
 ---
 Every VPC comes with a default security group, and every subnet uses one network ACL. Knowing what valid security group rule sources look like, what the default security group allows, and how custom network ACLs take effect helps you avoid accidental access or rules that never apply.
 
@@ -63,5 +70,6 @@ Every VPC comes with a default security group, and every subnet uses one network
 - Valid security group rule sources and destinations: CIDR ranges, single `/32` or `/128` addresses, prefix list IDs, and security groups.
 - Default security group: attached when no security group is specified at launch; initially allows inbound traffic from the same security group.
 - Network ACLs: one ACL per subnet; one ACL can serve multiple subnets.
+- Default security group: inbound from its own members, outbound to anywhere.
 
 > **Trap:** Creating a custom network ACL does not apply its rules to any subnet. You must explicitly associate the custom ACL with a subnet for its rules to take effect.

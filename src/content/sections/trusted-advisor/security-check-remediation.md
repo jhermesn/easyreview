@@ -24,6 +24,12 @@ facts:
   - id: security-bucket-access
     text: Restrict unnecessary S3 public permissions and enable Block Public Access.
     source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#amazon-s3-bucket-permissions
+  - id: open-ports-check
+    text: "The check Security Groups - Specific Ports Unrestricted flags rules that open certain ports to 0.0.0.0/0. For SSH (22) and RDP (3389), AWS suggests Session Manager, which needs neither port open."
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#security-groups-specific-ports-unrestricted
+  - id: exposed-keys-check
+    text: "The Exposed Access Keys check looks in public code repositories for leaked keys and watches for irregular EC2 usage that a compromised key could cause."
+    source: https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#exposed-access-keys
 cards:
   - id: trusted-advisor-024
     q: Trusted Advisor flags root MFA. How does remediation differ for Organizations member accounts?
@@ -34,6 +40,15 @@ cards:
     a: "The check looks at bucket ACLs and bucket policies, not at the ACL of each object, and results appear only when checks refresh.\nBlock Public Access prevents the exposure instead of reporting it."
     trap: true
     facts: [s3-check-scope, metrics, security-bucket-access]
+  - id: trusted-advisor-031
+    q: "Trusted Advisor flags a security group that opens port 3389 to 0.0.0.0/0. What are two ways to fix it?"
+    a: "- Limit the source of the rule to known addresses.\n- Remove the rule and connect with Session Manager, which needs no open inbound port."
+    facts: [open-ports-check]
+  - id: trusted-advisor-032
+    q: "Trusted Advisor reports an exposed access key although no key was found in a public repository. What else does the check look at?"
+    a: "Irregular EC2 usage that a compromised key could cause.\nTreat it as an incident: replace the key and look for resources that you did not create."
+    trap: true
+    facts: [exposed-keys-check]
 ---
 Trusted Advisor root multi-factor authentication (MFA) warnings require a response based on the account's role. Standalone and management accounts need MFA activated. For AWS Organizations member accounts, centrally removing root credentials avoids having to manage root MFA for those accounts. Other security checks have limits in what they examine, so know the scope before you rely on a result.
 
@@ -51,6 +66,7 @@ Trusted Advisor root multi-factor authentication (MFA) warnings require a respon
 - If the question says choose the recommended approach for human access, think IAM Identity Center federation, because Trusted Advisor recommends it.
 - If the question says the specific ports check proves IPv6 rules are safe, think a coverage gap, because that check does not evaluate IPv6 traffic rules.
 - If the question says no S3 object may ever become public, think Block Public Access, because the Trusted Advisor check only reports, and it does not cover the ACLs of single objects.
+- If the question says an AWS service noticed a leaked access key, think the Trusted Advisor Exposed Access Keys check, because it reads public repositories and usage.
 
 ### Remember
 

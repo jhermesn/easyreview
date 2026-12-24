@@ -60,6 +60,9 @@ facts:
   - id: cross-stack-resources
     text: "A CDK stack can pass a resource reference to another stack; for resources in the same environment, CDK can synthesize CloudFormation exports in the producing stack and Fn::ImportValue in the consuming stack."
     source: https://docs.aws.amazon.com/cdk/v2/guide/resources.html#resource-stack
+  - id: tags-scope
+    text: "In the CDK, Tags.of(scope).add() applies a tag to a construct and to all of its taggable children, so a tag on the app reaches the stacks in it. Tags do not cross a Stage boundary, so tag each Stage on its own."
+    source: https://docs.aws.amazon.com/cdk/v2/guide/tagging.html
 cards:
   - id: cdk-003
     q: How do AWS CDK L1, L2 and L3 constructs differ?
@@ -110,6 +113,10 @@ cards:
     q: "An AWS CDK app has two stacks in the same account and Region, and one needs a resource defined by the other. How can the developer connect them?"
     a: "Pass the resource construct reference to the consuming stack. CDK can generate a CloudFormation export and Fn::ImportValue for the cross-stack reference."
     facts: [cross-stack-resources]
+  - id: cdk-061
+    q: "An AWS CDK app has several stacks and no `Stage` constructs. Every resource needs the same cost tag. What is the shortest way?"
+    a: "Call `Tags.of(app).add('key', 'value')`. A tag on a construct applies to all of its taggable children.\nWith `Stage` constructs, tag each stage, because tags do not cross a stage boundary."
+    facts: [tags-scope]
 ---
 AWS CDK defines infrastructure in a programming language and turns it into CloudFormation templates. A construct is a reusable component that describes resources; a stack groups constructs into a CloudFormation deployment.
 
@@ -139,5 +146,6 @@ Pass a resource construct reference to another stack when it needs that resource
 - Loops and conditionals run in the CDK app to define infrastructure.
 - Stacks in the same environment can share resources through generated CloudFormation references.
 - L1 names start with `Cfn`. L2 adds defaults and helpers. L3 combines resources.
+- `Tags.of(app).add()` tags the taggable resources of its stacks, but not inside a `Stage`.
 
 > **Trap:** CDK code produces CloudFormation templates. Choosing a higher construct level still leads to a CloudFormation deployment.

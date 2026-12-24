@@ -337,7 +337,8 @@
                 "detective/basics",
                 "detective/finding-investigation",
                 "security-lake/ocsf-and-central-lake",
-                "reference-architectures/incident-response-and-forensics"
+                "reference-architectures/incident-response-and-forensics",
+                "incident-response/exposed-keys-and-account-compromise"
               ]
             },
             {
@@ -351,7 +352,8 @@
                 "security-hub/findings-standards-and-config-dependency",
                 "detective/finding-investigation",
                 "inspector/ami-scanning-and-finding-prioritization",
-                "reference-architectures/incident-response-and-forensics"
+                "reference-architectures/incident-response-and-forensics",
+                "guardduty/reading-and-answering-findings"
               ]
             },
             {
@@ -371,7 +373,8 @@
                 "iam/credentials-and-mfa",
                 "iam/design-details",
                 "guardduty/organization-enablement-and-response",
-                "reference-architectures/incident-response-and-forensics"
+                "reference-architectures/incident-response-and-forensics",
+                "incident-response/exposed-keys-and-account-compromise"
               ]
             },
             {
@@ -431,7 +434,8 @@
                 "shield/response-team-and-proactive-engagement",
                 "api-gateway/endpoint-types-and-throttling",
                 "api-gateway/design-details-2",
-                "reference-architectures/edge-protection"
+                "reference-architectures/edge-protection",
+                "iot-core/certificates-shadows-and-rules"
               ]
             },
             {
@@ -538,7 +542,8 @@
                 "ec2/hibernation-user-data-and-instance-connect",
                 "ec2/design-details-6",
                 "ec2/operations-in-depth-2",
-                "systems-manager/managed-nodes-and-hybrid-activation"
+                "systems-manager/managed-nodes-and-hybrid-activation",
+                "ec2/instance-access-permissions-and-key-pairs"
               ]
             },
             {
@@ -593,7 +598,8 @@
                 "route53/resolver-dns-firewall",
                 "firewall-manager/basics",
                 "vpc/operations-in-depth",
-                "network-firewall/operations-in-depth"
+                "network-firewall/operations-in-depth",
+                "elastic-load-balancing/operations-troubleshooting"
               ]
             },
             {
@@ -758,7 +764,8 @@
               "text": "Design attribute-based access control (ABAC) and role-based access control (RBAC) strategies (for example, by configuring resource access based on tags or attributes).",
               "sections": [
                 "iam/rbac-and-abac",
-                "iam/design-details-2"
+                "iam/design-details-2",
+                "iam/tag-conditions-and-missing-keys"
               ]
             },
             {
@@ -777,7 +784,8 @@
                 "iam/more-essentials",
                 "iam/operations-in-depth-2",
                 "iam/access-analyzer",
-                "iam/operations-in-depth"
+                "iam/operations-in-depth",
+                "api-gateway/private-api-policies"
               ]
             },
             {
@@ -888,7 +896,8 @@
                 "rds/design-details-4",
                 "emr/distributed-processing-workloads",
                 "dynamodb/encryption-and-private-access",
-                "ec2/nitro-enclaves"
+                "ec2/nitro-enclaves",
+                "cloudhsm/multi-account-and-multi-region-recovery"
               ]
             },
             {
@@ -1069,7 +1078,8 @@
                 "organizations/resource-control-policies",
                 "organizations/declarative-policies",
                 "reference-architectures/governed-multi-account-landing-zone",
-                "organizations/operations-in-depth"
+                "organizations/operations-in-depth",
+                "organizations/deny-conditions-for-tags-and-exceptions"
               ]
             },
             {
@@ -1137,7 +1147,8 @@
                 "security-hub/central-configuration-policies",
                 "backup/organization-backup-policies",
                 "reference-architectures/governed-multi-account-landing-zone",
-                "reference-architectures/edge-protection"
+                "reference-architectures/edge-protection",
+                "service-catalog/catalog-access-and-direct-iam-access"
               ]
             },
             {
@@ -1171,7 +1182,8 @@
                 "config/operations-in-depth-2",
                 "config/aggregators-and-advanced-queries",
                 "security-hub/basics",
-                "reference-architectures/automated-security-remediation"
+                "reference-architectures/automated-security-remediation",
+                "config/managed-rules-for-compute-and-network"
               ]
             },
             {

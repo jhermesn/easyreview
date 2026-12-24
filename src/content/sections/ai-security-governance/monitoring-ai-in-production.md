@@ -42,6 +42,12 @@ facts:
   - id: rehearse
     text: A game day simulates an event to test how systems, processes and teams respond.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html
+  - id: model-monitor
+    text: "Amazon SageMaker Model Monitor compares a model in production with a baseline made from its training data and watches data quality, model quality and bias drift."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+  - id: model-monitor-closed
+    text: "Since July 30, 2026, new customers can no longer start using Amazon SageMaker Model Monitor; existing customers can continue to use it."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html
 cards:
   - id: ai-security-governance-040
     q: An AI assistant receives questions about a newly introduced product that was absent from its last evaluation. What should the team investigate first?
@@ -81,6 +87,10 @@ cards:
     q: An AI incident plan exists on paper. How can the business show that escalation and containment work within the required time?
     a: Rehearse it with a simulated incident, often called a game day. Measure the response and fix the gaps it exposes.
     facts: [rehearse, incident-plan]
+  - id: ai-security-governance-179
+    q: "Which Amazon SageMaker feature compares a deployed model with a baseline from its training data?"
+    a: "Amazon SageMaker Model Monitor. It watches data quality, model quality and bias.\nIt is closed to new customers, while existing customers can keep using it."
+    facts: [model-monitor, model-monitor-closed]
 diagrams:
   - id: production-monitoring-cycle
     title: From quality signals to corrective action
@@ -139,6 +149,7 @@ Grounding means supplying reference information for generated answers. Keep that
 - Review group outcomes as well as aggregate measures.
 - Connect alerts to responsible people and actions.
 - Write AI incident procedures and rehearse them.
+- Amazon SageMaker Model Monitor: drift from a baseline; closed to new customers.
 
 > **Trap:** A drift alert does not automatically mean retraining. Poor upstream data may need correction first.
 

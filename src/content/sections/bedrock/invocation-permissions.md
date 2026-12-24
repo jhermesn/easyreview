@@ -21,6 +21,21 @@ facts:
   - id: model-access
     text: "Access to many Amazon Bedrock models is on by default when the caller has the right AWS Marketplace permissions, and the first call to a third-party model starts its subscription in the background. Some models need additional account-level access."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html
+  - id: api-key-types
+    text: "Amazon Bedrock API keys come in two types: short-term keys last up to 12 hours or until the session that created them ends, and long-term keys last until a configured date. AWS recommends short-term keys for production and long-term keys only for exploration."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html
+  - id: api-key-bearer
+    text: An Amazon Bedrock API key authenticates a request with a bearer token instead of AWS credentials.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html
+  - id: api-key-env
+    text: Supported AWS SDKs read an Amazon Bedrock API key from the environment variable AWS_BEARER_TOKEN_BEDROCK.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys-use.html
+  - id: converse-stream
+    text: ConverseStream returns the response as a stream of events and needs the bedrock:InvokeModelWithResponseStream permission.
+    source: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html
+  - id: geo-permissions
+    text: To use a geographic cross-Region inference profile, a policy must allow the profile, the model in the source Region and the model in every destination Region of the profile.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html
 cards:
   - id: bedrock-067
     q: "What permission should code have to call one specific Amazon Bedrock foundation model with least privilege?"
@@ -45,6 +60,23 @@ cards:
     a: "For many models, no. Access is on by default with the right AWS Marketplace permissions, and the first call to a third-party model starts its subscription.\nMissing permissions lead to `AccessDeniedException`."
     trap: true
     facts: [model-access]
+  - id: bedrock-163
+    q: A developer needs an Amazon Bedrock API key for production. Which type does AWS recommend, and how long does it last?
+    a: "A short-term key.\nIt lasts up to 12 hours, or less if the session that created it ends first."
+    facts: [api-key-types]
+  - id: bedrock-164
+    q: How can code that uses an AWS SDK call Amazon Bedrock with an API key and no AWS credentials?
+    a: "Set the key in `AWS_BEARER_TOKEN_BEDROCK`.\nThe SDK sends it as a bearer token."
+    facts: [api-key-env, api-key-bearer]
+  - id: bedrock-165
+    q: A chat application must show Amazon Bedrock output while the model writes it, with one request format for all models. Which API fits, and which permission does it need?
+    a: "`ConverseStream`, with `bedrock:InvokeModelWithResponseStream`."
+    facts: [converse-stream]
+  - id: bedrock-166
+    q: "Which resources must an IAM policy allow for calls through an Amazon Bedrock geographic inference profile?"
+    a: "The inference profile, the model in the source Region and the model in every destination Region."
+    trap: true
+    facts: [geo-permissions]
 ---
 Calling a model in Amazon Bedrock is an IAM-authorized API call like any other: the caller's role must allow the inference action on the model's ARN.
 
@@ -59,6 +91,8 @@ Calling a model in Amazon Bedrock is an IAM-authorized API call like any other: 
 - If the question says `AccessDeniedException` from Bedrock with least privilege, think allow `bedrock:InvokeModel` on the specific model ARN, because that is the only action and resource the call needs.
 - If the question says stream the response, think add `bedrock:InvokeModelWithResponseStream`, because streaming is a separate action.
 - If the question says the first call to a third-party model returns `AccessDeniedException`, think AWS Marketplace permissions, because that call starts the subscription.
+- If the question says call Bedrock without AWS credentials, think a Bedrock API key, because it is sent as a bearer token.
+- If the question says access denied with a cross-Region profile, think the destination Regions, because the policy must cover the model in all of them.
 
 ### Remember
 

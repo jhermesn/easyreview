@@ -42,6 +42,12 @@ facts:
   - id: change-stopped
     text: You can add an existing instance to a placement group, move it to another group or remove it from one, but the instance must be in the stopped state first.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/change-instance-placement-group.html
+  - id: jumbo-frames
+    text: "Jumbo frames (MTU 9001) carry more data in each packet, so the same data needs fewer packets. They are a network setting."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html#jumbo_frame_instances
+  - id: efa-libfabric
+    text: "To use the OS bypass of EFA, an application goes through the Libfabric API, usually by way of MPI or NCCL. Traffic over the normal TCP/IP stack and the ENA device passes through the operating system."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html#efa-basics
 cards:
   - id: ec2-061
     q: A tightly coupled HPC job needs the lowest network latency and highest throughput between 16 EC2 instances. Which placement strategy fits?
@@ -86,6 +92,16 @@ cards:
     a: "No. Stop the instance, change its placement group and start it.\nThe same change moves an instance between groups or takes it out of one."
     trap: true
     facts: [change-stopped]
+  - id: ec2-299
+    q: "An application that uses ordinary TCP sockets runs on EC2 instances with an EFA. Does it get the OS bypass?"
+    a: "No. The bypass needs Libfabric, usually through MPI or NCCL.\nTCP traffic still goes through the operating system."
+    trap: true
+    facts: [efa-libfabric, efa-os-bypass]
+  - id: ec2-300
+    q: "What do jumbo frames change in the network traffic of EC2 instances?"
+    a: "Each packet carries more data (MTU 9001), so the same data needs fewer packets.\nThey do not change where the instances run."
+    trap: true
+    facts: [jumbo-frames]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -125,5 +141,6 @@ Rack-level spread groups give instances separate racks with independent network 
 - Partition: up to 7 partitions per AZ; can span AZs.
 - Spread: up to 7 running instances per AZ per group.
 - Dedicated Hosts: no placement groups.
+- Placement groups change where instances run. Jumbo frames change the packet size.
 
 > **Trap:** A cluster placement group improves speed, not availability. It sits in one AZ, so an AZ outage takes all of it down.

@@ -72,6 +72,12 @@ facts:
   - id: vpn-bgp-prefix-violation
     text: "AWS terminates a Site-to-Site VPN BGP session when the peer exceeds its prefix limit."
     source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html
+  - id: vpn-tunnel-dimension
+    text: "Site-to-Site VPN metrics in CloudWatch can be filtered by VpnId for the connection or by TunnelIpAddress for one tunnel."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-cloudwatch-vpn.html
+  - id: vpn-encrypts-tunnel
+    text: "Site-to-Site VPN encryption covers the tunnel, the encrypted link between the customer network and AWS; it uses IPsec."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html
 cards:
   - id: site-to-site-vpn-001
     q: What are the tunnel and bandwidth options for AWS Site-to-Site VPN?
@@ -123,6 +129,15 @@ cards:
     q: "A dynamically routed Site-to-Site VPN tunnel's BGP session drops from Established to Idle after the on-premises router advertises additional prefixes. What limit was likely exceeded?"
     a: "The BGP route advertisement quota: **100 routes** on a virtual private gateway or **1,000 routes** on a transit gateway. Summarize routes to stay within the limit."
     facts: [vpn-bgp-limits, vpn-bgp-prefix-violation]
+  - id: site-to-site-vpn-047
+    q: "One tunnel of an AWS Site-to-Site VPN connection goes down while the other still works. How can CloudWatch raise an alarm for that tunnel?"
+    a: "Create an alarm on `TunnelState` with the `TunnelIpAddress` dimension of the tunnel."
+    facts: [vpn-tunnel-dimension, vpn-tunnel-state-metric]
+  - id: site-to-site-vpn-048
+    q: "Traffic between an office and a VPC uses AWS Site-to-Site VPN. Does this also give the application HTTPS from client to server?"
+    a: "No. IPsec protects the traffic inside the tunnel only.\nFor TLS from client to server, configure a certificate and HTTPS on the application or its load balancer."
+    trap: true
+    facts: [vpn-encrypts-tunnel]
 diagrams:
   - id: vpn-two-tunnels
     title: Two VPN tunnels
@@ -183,5 +198,6 @@ Site-to-Site VPN connections use two encrypted tunnels for availability. A virtu
 - By default, Direct Connect traffic is not encrypted.
 - Pricing: per connection-hour (partial hours round up) plus data transfer.
 - `TunnelState`: `1` = up, `0` = down. BGP route limit: 100 (virtual private gateway) or 1,000 (transit gateway).
+- `TunnelIpAddress` dimension: metrics of a single tunnel.
 
 > **Trap:** A virtual private gateway cannot use Large Bandwidth Tunnels. Use Transit Gateway or Cloud WAN for that option.

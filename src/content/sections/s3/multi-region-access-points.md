@@ -50,6 +50,9 @@ facts:
   - id: mrap-replica-sync
     text: "Replication copies metadata changes only from source to replica by default. Replica modification sync, enabled on both buckets, also copies tag, ACL and Object Lock changes made on replicas back to the source."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-for-metadata-changes.html
+  - id: mrap-submit-routes
+    text: "SubmitMultiRegionAccessPointRoutes changes the routing status of Regions of an S3 Multi-Region Access Point: 100 is active, 0 is passive, and at least one Region must stay active."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_SubmitMultiRegionAccessPointRoutes.html
 diagrams:
   - id: s3-mrap-routing-and-replication
     title: Routing and copying are separate paths
@@ -168,6 +171,10 @@ cards:
     a: "Replica modification sync, enabled on both buckets.\nBy default, replication copies metadata changes only from the source to the replica."
     trap: true
     facts: [mrap-replica-sync, mrap-two-way]
+  - id: s3-414
+    q: "A runbook must fail over an S3 Multi-Region Access Point with an API call. Which operation and values does it use?"
+    a: "`SubmitMultiRegionAccessPointRoutes`, with 0 for the Region to make passive and 100 for the Region to make active."
+    facts: [mrap-submit-routes]
 ---
 An S3 Multi-Region Access Point gives applications one global endpoint for buckets in different Regions. It chooses where a request goes; separate replication rules maintain the copies at those destinations.
 
@@ -193,5 +200,6 @@ An S3 Multi-Region Access Point gives applications one global endpoint for bucke
 - Versioning is required for replication.
 - SSE-KMS replication needs explicit configuration and key permissions.
 - Backfill existing objects before relying on a recovery copy.
+- Failover API: `SubmitMultiRegionAccessPointRoutes`, 100 active and 0 passive.
 
 > **Trap:** A global endpoint does not guarantee that its chosen bucket already contains the requested object.

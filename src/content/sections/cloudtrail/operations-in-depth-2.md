@@ -47,6 +47,15 @@ facts:
       the matching public key verifies the signature. Each digest includes the previous digest
       signature when one exists.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html#cloudtrail-log-file-validation-intro-how-it-works
+  - id: creator-tagging
+    text: A CloudTrail record of a create call holds userIdentity, who called, and responseElements, what the service returned.
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
+  - id: api-call-events
+    text: CloudTrail sends API calls to the default EventBridge bus with the detail-type AWS API Call via CloudTrail, so a rule can react to one of them.
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event-cloudtrail.html
+  - id: state-change-fields
+    text: The detail of an EC2 instance state-change event holds only the instance ID and the state, not the caller.
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instance-state-changes.html
 cards:
   - id: cloudtrail-061
     q: A federated user assumed an IAM role and modified resources. How can investigators trace those
@@ -92,6 +101,11 @@ cards:
     q: "A forensic team must verify a CloudTrail digest signature from a particular AWS Region. Which key should its validator use?"
     a: "The public key matching CloudTrail's signing key for that Region. CloudTrail signs with the private key; validation uses the public key."
     facts: [digest-signature]
+  - id: cloudtrail-086
+    q: An automation must tag every new EC2 instance with the name of its creator. Why is the EC2 instance state-change event not enough?
+    a: "It holds only the instance ID and state.\nUse an EventBridge rule on the `RunInstances` call that CloudTrail records, which has `userIdentity` and `responseElements`."
+    trap: true
+    facts: [creator-tagging, api-call-events, state-change-fields]
 ---
 CloudTrail investigation depends on connecting session identities, request times and delivered files. Delivery and signature details help investigators interpret the evidence and diagnose missing events.
 

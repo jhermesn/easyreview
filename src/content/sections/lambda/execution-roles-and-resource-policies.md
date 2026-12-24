@@ -51,6 +51,12 @@ facts:
   - id: ec2-instance-state-actions
     text: "The EC2 IAM actions ec2:StartInstances and ec2:StopInstances authorize starting and stopping instances, respectively."
     source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonec2.html#list_ec2-action-StartInstances
+  - id: invoke-api-action
+    text: "The Lambda Invoke API operation is authorized by the lambda:InvokeFunction action."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html
+  - id: qualified-arn-match
+    text: "A policy that references an unqualified Lambda function ARN allows only unqualified requests; invoking a version or alias needs that qualified ARN, or a wildcard that covers it such as the function ARN with :*, in the policy."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html
 diagrams:
   - id: lambda-permission-directions
     title: Invocation permission and execution permission have different owners
@@ -142,6 +148,15 @@ cards:
     q: "An AWS Lambda function must start and stop Amazon EC2 instances. Which actions belong in its execution role?"
     a: "ec2:StartInstances and ec2:StopInstances on the intended instances. Lambda uses its execution role to call EC2."
     facts: [ec2-instance-state-actions, execution-role]
+  - id: lambda-232
+    q: "An application calls the AWS Lambda `Invoke` API operation. Which IAM action does its policy need?"
+    a: "`lambda:InvokeFunction`. The action name differs from the API operation name."
+    facts: [invoke-api-action]
+  - id: lambda-233
+    q: "A policy allows `lambda:InvokeFunction` on an AWS Lambda function ARN with no qualifier, but a call through the function's alias is denied. Why?"
+    a: "The unqualified ARN matches only unqualified requests.\nAllow the alias ARN, or the function ARN with `:*` for every version and alias."
+    trap: true
+    facts: [qualified-arn-match]
 revised:
   - date: 2026-12-17
     note: "Added the execution-role actions for starting and stopping EC2 instances."
@@ -174,6 +189,7 @@ For code that changes EC2 instance state, grant `ec2:StartInstances` and `ec2:St
 - If the question says Lambda can run but cannot write a table, think execution role, because it controls the function's AWS resource access.
 - If the question says another account cannot invoke Lambda, think caller permissions plus function resource policy, because cross-account access needs both sides.
 - If the question says collect several functions' logs in one group, think a shared custom logging configuration and role permissions, because log streams retain function identity.
+- If the question says invocation works on the function but fails on its alias, think a qualified ARN in the policy, because an unqualified ARN does not match alias requests.
 
 ### Remember
 
@@ -182,5 +198,6 @@ For code that changes EC2 instance state, grant `ec2:StartInstances` and `ec2:St
 - Code access: execution role. Caller access: resource policy, with caller permissions also required for cross-account invocation.
 - Logs need `logs:PutLogEvents`; changing the log-group name does not itself grant that permission.
 - S3 notifications need the function's resource-based policy to allow S3 to invoke it.
+- `Invoke` API operation: `lambda:InvokeFunction` action.
 
 > **Trap:** Giving the execution role permission to write to a service does not grant that service permission to invoke the function.

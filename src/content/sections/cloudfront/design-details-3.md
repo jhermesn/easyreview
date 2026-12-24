@@ -18,6 +18,9 @@ facts:
   - id: proxy-methods
     text: "PUT, POST, PATCH, OPTIONS and DELETE requests go from the edge location straight to the origin and skip regional edge caches."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html#CloudFrontRegionaledgecaches
+  - id: load-test-dns
+    text: "A CloudFront load test should send requests from several geographic regions, have each client make its own DNS request, and spread requests over all the IP addresses that DNS returns."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/load-testing.html
 cards:
   - id: cloudfront-104
     q: "How can Amazon CloudFront reduce the size of eligible files delivered to viewers that accept compressed content?"
@@ -36,6 +39,11 @@ cards:
     a: "**No.** CloudFront supplies the certificate for that name.\nSet the viewer protocol policy to redirect HTTP or to HTTPS only. A certificate of your own is needed for an alternate domain name."
     trap: true
     facts: [default-certificate]
+  - id: cloudfront-166
+    q: "A load test sends all its traffic to one IP address that DNS returned for an Amazon CloudFront distribution. Why is the result misleading?"
+    a: "It tests only a small part of the CloudFront resources.\nUse clients in several regions, with separate DNS requests, and spread the load over every returned address."
+    trap: true
+    facts: [load-test-dns]
 ---
 A CloudFront distribution gets its own hostname, can compress files for viewers that accept it, and adds a regional cache layer between edge locations and the origin.
 
@@ -58,5 +66,6 @@ A CloudFront distribution gets its own hostname, can compress files for viewers 
 - Compression needs both the cache behavior setting and a viewer that accepts compressed content.
 - Regional edge caches only help cacheable requests.
 - `PUT`, `POST`, `PATCH`, `OPTIONS` and `DELETE` also skip regional edge caches.
+- Load test CloudFront from several regions, with independent DNS requests.
 
 > **Trap:** Dynamic requests do not use regional edge caches, so adding one does not reduce origin load for them.

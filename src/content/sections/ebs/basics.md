@@ -69,6 +69,12 @@ facts:
   - id: encryption-scope
     text: "An encrypted EBS volume encrypts the data at rest on it, the data moving between the volume and the instance, its snapshots and the volumes created from those snapshots."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/how-ebs-encryption-works.html
+  - id: volume-one-instance-disk
+    text: "After you attach an EBS volume to an EC2 instance, you use it like a physical hard drive of that instance."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  - id: shared-file-storage
+    text: "Many EC2 instances can use one Amazon EFS file system at the same time, which gives them a common source of data."
+    source: https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html
 cards:
   - id: ebs-056
     q: What type of root volume does an EBS-backed EC2 instance use?
@@ -128,6 +134,11 @@ cards:
     q: "What does Amazon EBS encryption cover besides the data stored on the volume?"
     a: "Data moving between the volume and the EC2 instance, snapshots of the volume, and volumes created from those snapshots."
     facts: [encryption-scope]
+  - id: ebs-144
+    q: "Two web servers each save uploaded files on their own EBS volume, and users sometimes can't find a file. Why, and what fixes it?"
+    a: "Each volume is a separate disk, so a file saved on one server is not on the other.\nKeep the files in shared storage, such as Amazon EFS or Amazon S3."
+    trap: true
+    facts: [volume-one-instance-disk, shared-file-storage]
 ---
 Amazon Elastic Block Store (Amazon EBS) gives EC2 instances network-attached disks (block storage) that keep data when the instance stops.
 
@@ -150,5 +161,6 @@ Amazon Elastic Block Store (Amazon EBS) gives EC2 instances network-attached dis
 - Block storage for EC2.
 - Retained volumes can move between compatible instances in the same Availability Zone.
 - Snapshot storage follows written data and subsequent changes, not the volume's allocated capacity.
+- Two EBS volumes are two separate disks. Nothing copies files between them for you.
 
 > **Trap:** EBS is a disk for an instance; shared file storage across many instances is Amazon EFS.

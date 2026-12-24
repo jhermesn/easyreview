@@ -52,6 +52,9 @@ facts:
   - id: saml-console-flow
     text: For console access, the browser posts the SAML assertion to the AWS sign-in endpoint, which calls AssumeRoleWithSAML for the user; when the assertion maps several roles, the user picks one.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html
+  - id: federated-passwords
+    text: "When an external identity provider or Active Directory is the identity source, that system defines and enforces the password rules of the users, not IAM Identity Center."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/password-requirements.html
 cards:
   - id: iam-134
     q: "How can Microsoft Active Directory Federation Services provide federated AWS access?"
@@ -82,6 +85,11 @@ cards:
     q: "An on-premises LDAP directory does not support SAML, and users must still get access to AWS without IAM users. What pattern fits?"
     a: "A custom identity broker that authenticates users against LDAP and requests short-lived credentials from AWS STS for them."
     facts: [identity-broker]
+  - id: iam-238
+    q: "Employees sign in to AWS through an external identity provider. Security changes the IAM account password policy to require longer passwords, and nothing changes for them. Why?"
+    a: "The identity provider sets and enforces the password rules of its users.\nThe IAM account password policy is for the passwords of IAM users, so change the rule in the identity provider."
+    trap: true
+    facts: [federated-passwords]
 diagrams:
   - id: iam-federation-exchange
     title: Provider evidence becomes AWS role credentials
@@ -169,5 +177,6 @@ Federation lets externally authenticated identities access AWS through roles wit
 
 - For centrally managed workforce access to multiple accounts, consider IAM Identity Center.
 - IAM rejects GitHub trust policies whose `token.actions.githubusercontent.com:sub` is absent, null or solely a wildcard.
+- Federated users have no IAM password: set password rules in the identity provider.
 
 > **Trap:** A shared OIDC provider alone does not restrict access to your repository. Scope the audience and subject.

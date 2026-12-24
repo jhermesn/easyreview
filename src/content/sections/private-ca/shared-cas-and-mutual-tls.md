@@ -36,6 +36,9 @@ facts:
   - id: dr
     text: "For Region failure, you can create redundant root CAs in two Regions, or subordinate CAs in each Region under one root; the second keeps one root to distribute but leaves the root in one Region."
     source: https://docs.aws.amazon.com/privateca/latest/userguide/disaster-recovery-resilience.html
+  - id: truststore-content
+    text: The truststore of an API Gateway custom domain is a .pem text file in S3 with the CA certificates that you trust, including the full chain up to the root.
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-mutual-tls.html
 cards:
   - id: private-ca-010
     q: "An organization wants its AWS Private CA root protected from everyday issuance. How should the hierarchy be laid out?"
@@ -74,6 +77,10 @@ cards:
     q: "Certificate issuance from AWS Private CA must survive a Region outage, and clients should trust only one root. What design fits, and what is its limit?"
     a: "Subordinate CAs in each Region under one root.\nThe root itself still lives in a single Region."
     facts: [dr]
+  - id: private-ca-020
+    q: Which file does mutual TLS on an Amazon API Gateway custom domain need in S3?
+    a: "A `.pem` truststore with the CA certificates of the trusted issuers.\nClient private keys never go there."
+    facts: [truststore-content]
 ---
 A professional design spreads private certificate authorities across accounts and Regions and uses them to authenticate both ends of a connection. The mental model is a rarely used root that delegates daily work to subordinate CAs.
 

@@ -60,6 +60,15 @@ facts:
   - id: findings-metric
     text: "When a data protection policy finds sensitive data, CloudWatch Logs emits the LogEventsWithFindings metric in the AWS/Logs namespace, which can drive an alarm."
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html
+  - id: mask-account-scope
+    text: An account-level CloudWatch Logs data protection policy covers all current and future log groups of the account in the Region where you create it.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-accountlevel.html
+  - id: mask-managed-ids
+    text: CloudWatch Logs managed data identifiers detect standard types such as EmailAddress, credentials, financial data and health data.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data-types.html
+  - id: mask-custom-ids
+    text: A CloudWatch Logs custom data identifier is a name plus a regular expression that finds a format of your own, such as an employee ID.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL-custom-data-identifiers.html
 cards:
   - id: cloudwatch-019
     q: What key and policy does a CloudWatch Logs group need for customer managed KMS encryption?
@@ -123,6 +132,14 @@ cards:
     q: "A medical company must be alerted when any CloudWatch Logs log events contain protected health information. What should a CloudOps engineer set up?"
     a: "A CloudWatch Logs data protection policy, and a CloudWatch alarm on the LogEventsWithFindings metric that the policy emits."
     facts: [findings-metric]
+  - id: cloudwatch-285
+    q: Every log group of an account, including groups created later, must mask email addresses in CloudWatch Logs. What is the simplest setup?
+    a: "An account-level data protection policy with the managed `EmailAddress` identifier, in each Region used.\nA log group policy would have to be repeated for each new group."
+    facts: [mask-account-scope, mask-managed-ids]
+  - id: cloudwatch-286
+    q: CloudWatch Logs must mask an internal customer number that no managed data identifier knows. What do you add to the data protection policy?
+    a: A custom data identifier with a regular expression for the format.
+    facts: [mask-custom-ids]
 ---
 CloudWatch Logs encrypts stored events by default. A customer managed KMS key gives you control over the encryption key; a data protection policy controls which sensitive fields appear in output.
 
@@ -147,6 +164,8 @@ CloudWatch Logs encrypts stored events by default. A customer managed KMS key gi
 - If the question says use a customer managed key for stored logs, think KMS association and key policy, because the service needs permission to use that key.
 - If the question says hide sensitive output without changing the app, think data protection policy, because masking applies at egress.
 - If the question says encrypt before transmission to CloudWatch, think client-side envelope encryption, because storage encryption happens after receipt.
+- If the question says mask data in every existing and new log group, think an account-level data protection policy, because it needs no work for each group.
+- If the question says mask a company-specific format, think a custom data identifier, because managed identifiers cover only standard types.
 
 ### Remember
 

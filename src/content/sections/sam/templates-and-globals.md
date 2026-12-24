@@ -77,6 +77,9 @@ facts:
   - id: independent-codebuild
     text: "A CodeBuild project can be created in the console without a CloudFormation stack."
     source: https://docs.aws.amazon.com/codebuild/latest/userguide/create-project.html
+  - id: policy-template-bucket
+    text: "A SAM policy template takes placeholder values that limit it to your resource. S3ReadPolicy takes BucketName, so the role that SAM creates can read only that bucket."
+    source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-template-list.html#s3-read-policy
 cards:
   - id: sam-006
     q: A team has several event-driven Lambda functions with the same runtime. How should it define the
@@ -136,6 +139,10 @@ cards:
     q: "In an AWS SAM template, where can the `AWS::Serverless::Application` resource retrieve a nested serverless application from?"
     a: "Use AWS::Serverless::Application with a location in S3 or the AWS Serverless Application Repository."
     facts: [nested-application]
+  - id: sam-038
+    q: "A SAM function must only read objects from one S3 bucket. What goes into its `Policies` property with the least policy text?"
+    a: "`S3ReadPolicy` with `BucketName` set to that bucket.\nThe placeholder limits the template to that bucket, so you write no policy document."
+    facts: [policy-template-bucket, s3-read-policy]
 ---
 AWS Serverless Application Model (SAM) describes a serverless application using a CloudFormation template with shorter resource declarations. A transform is the instruction that expands those declarations into the CloudFormation resources deployed to AWS.
 
@@ -176,5 +183,6 @@ AWS Serverless Application Model (SAM) describes a serverless application using 
 - SimpleTable default key: String attribute `id`.
 - Omit `ProvisionedThroughput` for `PAY_PER_REQUEST` billing.
 - Only supported properties belong in `Globals`.
+- Policy templates take placeholder values, such as `BucketName`, that narrow the permission.
 
 > **Trap:** Resource-specific settings do not universally replace global settings. Maps merge, lists accumulate, and a resource cannot remove an inherited property.

@@ -39,6 +39,9 @@ facts:
   - id: fine-tunable-amazon-models
     text: "Amazon models that can be fine-tuned in Bedrock include Nova Micro, Nova Lite, Nova Pro, Nova 2 Lite, Nova Canvas, Titan Image Generator G1 v2 and Titan Multimodal Embeddings G1."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-supported.html#custom-model-supported
+  - id: custom-model-key
+    text: Amazon Bedrock encrypts a custom model at rest with an AWS owned key by default; you can choose a customer managed KMS key for the customization job instead.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/encryption-custom-job.html
   - id: fine-tunable-other-models
     text: "Bedrock can also fine-tune models from other providers: several Meta Llama 3.1, 3.2 and 3.3 models and Anthropic Claude 3 Haiku."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-supported.html#custom-model-supported
@@ -92,6 +95,10 @@ cards:
     q: "A team wants to fine-tune an Amazon model in Bedrock that understands text, images and video. Which fits: Nova Micro, Nova Pro or Nova Reel?"
     a: "Nova Pro, a multimodal understanding model that Bedrock can fine-tune. Nova Micro is text only, and Nova Reel generates video and is not on the fine-tuning list."
     facts: [fine-tunable-amazon-models]
+  - id: bedrock-170
+    q: A company must control the key that encrypts its fine-tuned Amazon Bedrock model. What does it choose for the customization job?
+    a: "A customer managed KMS key.\nWithout one, Bedrock uses an AWS owned key."
+    facts: [custom-model-key]
   - id: bedrock-146
     q: "Can Amazon Bedrock fine-tune only Amazon's own models?"
     a: "No. The list also has several **Meta Llama** models and **Claude 3 Haiku**.\nCheck the model and Region first, because not every model in the catalog can be fine-tuned."

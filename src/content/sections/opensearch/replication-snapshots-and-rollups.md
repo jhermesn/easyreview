@@ -39,6 +39,9 @@ facts:
   - id: transform
     text: "An index transform job writes a summarized view of an index, grouped and aggregated by the fields you choose, for a different kind of analysis."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/transforms.html
+  - id: standby-one-region
+    text: "Multi-AZ with Standby spreads a domain over three Availability Zones of a Region. Each zone has a full copy of the data, and one zone is the standby."
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-multiaz.html#managedomains-za-standby
 cards:
   - id: opensearch-064
     q: "A search application on Amazon OpenSearch Service must keep a copy of its indexes in a second Region, always close to the current data. Which feature fits?"
@@ -74,6 +77,11 @@ cards:
     q: "An Amazon OpenSearch Service index has one document per order, and analysts want one summary per customer. Rollup or transform?"
     a: "An **index transform**, grouped by customer.\nA rollup reduces the time detail of old data. A transform builds a new view around any chosen field."
     facts: [transform, rollup]
+  - id: opensearch-107
+    q: "An OpenSearch Service domain uses Multi-AZ with Standby. Is it protected if the whole Region fails?"
+    a: "No. All three Availability Zones are in one Region.\nReplicate the indexes to a domain in another Region with cross-cluster replication, or restore a manual snapshot there."
+    trap: true
+    facts: [standby-one-region, ccr, snap-manual]
 ---
 An OpenSearch Service domain holds data that you may need to copy, restore or shrink. The service has a separate feature for each of these jobs.
 
@@ -107,5 +115,6 @@ An OpenSearch Service domain holds data that you may need to copy, restore or sh
 - Automated snapshots: hourly, kept 14 days, no extra charge.
 - Replication is active-passive and needs fine-grained access control and node-to-node encryption.
 - A delete on the leader does not reach the follower.
+- Multi-AZ with Standby protects against the loss of a zone, not of a Region.
 
 > **Trap:** A rollup writes a new index next to the detailed one. Storage cost falls only after you remove the old detail, for example with an Index State Management policy.

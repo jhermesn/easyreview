@@ -39,6 +39,9 @@ facts:
   - id: launch-another-zone
     text: "For InsufficientInstanceCapacity, retry the EC2 launch without specifying an Availability Zone or use another zone."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshooting-launch.html#troubleshooting-launch-capacity
+  - id: event-windows
+    text: "An event window is a set of weekly time ranges for scheduled EC2 events that reboot, stop or terminate instances. AWS then runs a planned event for the associated instances inside the window. It applies to these events only."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/event-windows.html
 cards:
   - id: ec2-125
     q: "An EBS-backed EC2 instance has a scheduled retirement event for its degraded host. What simple action moves it to healthy hardware, and what changes?"
@@ -64,6 +67,11 @@ cards:
     q: "An operator must change the instance type of a compatible EBS-backed Amazon EC2 instance. What sequence and availability impact should be planned?"
     a: "Stop the instance, change its type and start it again. Plan a downtime window."
     facts: [resize-ebs]
+  - id: ec2-296
+    q: "What does an EC2 event window control?"
+    a: "The weekly times when scheduled AWS events may reboot, stop or terminate the associated instances.\nIt does not cover other events, such as a launch."
+    trap: true
+    facts: [event-windows]
 revised:
   - date: 2026-12-13
     note: A stop releases an automatic public IPv4 address, and restart replaces it only when the instance is eligible.
@@ -94,5 +102,6 @@ EC2 instance operations include managing status checks, changing instance types 
 - Application status checks are optional; EC2 managed checks cannot be disabled or deleted.
 - Stop a compatible EBS-backed instance before changing its type and allow for downtime.
 - A manual stop releases an automatically assigned public IPv4 address. A replacement depends on configuration and eligibility.
+- Event windows: when scheduled maintenance happens.
 
 > **Trap:** An instance quota error and `InsufficientInstanceCapacity` have different causes. The first means the request would exceed the account quota; the second means EC2 lacks available On-Demand capacity.

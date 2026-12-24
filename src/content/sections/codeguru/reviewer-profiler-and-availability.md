@@ -39,6 +39,9 @@ facts:
   - id: signups-closed
     text: "Since May 15, 2026, new Amazon Q Developer Free tier accounts and new Q Developer subscriptions are blocked; existing Pro subscriptions can still add users."
     source: https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
+  - id: profiler-views
+    text: The CodeGuru Profiler CPU view shows only threads that are runnable, blocked or in native code, while the latency view shows every thread state except idle, including waiting.
+    source: https://docs.aws.amazon.com/codeguru/latest/profiler-ug/working-with-visualizations-thread-states.html
 cards:
   - id: codeguru-007
     q: Which AWS developer tool can review a GitHub repository for exposed secrets?
@@ -72,6 +75,10 @@ cards:
     q: A team needs a new code review tool after CodeGuru Reviewer stopped accepting repository associations. What AWS option provides code review?
     a: "Amazon Inspector can scan GitHub and GitLab repositories. AWS also names Amazon Q Developer, but it takes no new sign-ups since May 15, 2026."
     facts: [reviewer-availability, alternatives, inspector, signups-closed]
+  - id: codeguru-008
+    q: A service is slow but uses little CPU, because it waits for other services. Which Amazon CodeGuru Profiler view shows where?
+    a: "The latency view.\nThe CPU view leaves out waiting time."
+    facts: [profiler-views]
 revised:
   - date: 2026-12-22
     note: "Amazon Q Developer, the named successor for code review, takes no new sign-ups since May 15, 2026."

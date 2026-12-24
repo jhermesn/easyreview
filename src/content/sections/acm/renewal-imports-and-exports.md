@@ -90,6 +90,12 @@ facts:
   - id: cloudfront-external-store
     text: CloudFront uses third-party viewer certificates stored in ACM or the IAM certificate store.
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-limits.html
+  - id: other-account
+    text: To use the same domain in another account or Region, request another public certificate there, or request an exportable certificate, export it and import it there.
+    source: https://aws.amazon.com/premiumsupport/knowledge-center/acm-export-certificate/
+  - id: scheduled-digest
+    text: One scheduled Lambda function can list all expiring ACM certificates of a Region in a single notification; a report for several Regions needs their results brought together, for example in Security Hub.
+    source: https://aws.amazon.com/blogs/security/how-to-monitor-expirations-of-imported-certificates-in-aws-certificate-manager-acm/
 diagrams:
   - id: acm-private-export-renewal
     title: Renewed private certificate export and installation
@@ -208,6 +214,15 @@ cards:
     q: "An imported AWS Certificate Manager certificate protects a load balancer. Which EventBridge event warns before expiration, and can its warning period be changed?"
     a: "Use `ACM Certificate Approaching Expiration`. It arrives daily from 45 days before an imported certificate expires by default; change the lead time with `PutAccountConfiguration`."
     facts: [expiration-event-timing]
+  - id: acm-041
+    q: A load balancer in account B needs a certificate for a domain that already has a non-exportable ACM certificate in account A. What do you do?
+    a: "Request a new ACM certificate in account B, in the Region of the load balancer, and validate the domain.\nOnly an exportable certificate can be exported from account A and imported."
+    trap: true
+    facts: [other-account]
+  - id: acm-042
+    q: ACM sends one event for each expiring certificate, but a team wants one weekly email with all of them. How?
+    a: "A scheduled Lambda function that lists the expiring certificates and sends one SNS message.\nIt covers one Region, so combine the results of several Regions."
+    facts: [scheduled-digest]
 ---
 ACM managed renewal replaces eligible certificates before expiration. Renewal and installation are separate steps: integrated services can receive replacements automatically, while exported certificates need deployment to their target hosts.
 

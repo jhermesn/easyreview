@@ -39,6 +39,9 @@ facts:
   - id: package-cold-start
     text: "The size of a Lambda function package, including imported libraries, dependencies and layers, affects how long initialization takes."
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  - id: power-tuning-method
+    text: "The AWS Lambda Power Tuning tool uses Step Functions to run a function at different memory settings in your account and measure its performance."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
 cards:
   - id: lambda-060
     q: A CPU-bound Lambda function at 512 MB runs slowly, and its memory use is low. Which setting speeds it up?
@@ -89,6 +92,10 @@ cards:
     q: "An AWS Lambda function imports many libraries that it does not use and has slow cold starts. What should change first?"
     a: "Remove unused libraries and layers.\nThe size of the imported libraries, dependencies and layers affects how long initialization takes."
     facts: [package-cold-start]
+  - id: lambda-235
+    q: "Which tool finds the right memory setting for an AWS Lambda function by measurement, without trying values by hand?"
+    a: "AWS Lambda Power Tuning. It runs the function at several memory settings and measures each one."
+    facts: [power-tuning-method]
 revised:
   - date: 2026-12-17
     note: SnapStart can reach subsecond startup, but that result is not guaranteed.
@@ -128,5 +135,6 @@ Treat `/tmp` as a local cache: a reused environment can retain its files. Pass r
 - On-demand Event Function timeout default 3 seconds, maximum 1,800 seconds (was 900 seconds until November 2026).
 - SnapStart: Java 11+, Python 3.12+, .NET 8+.
 - Cold start: new environment, code download, initialization. Environment reuse is possible, never guaranteed.
+- AWS Lambda Power Tuning compares memory settings by running the function at each of them.
 
 > **Trap:** Lambda has no separate CPU setting. To get more CPU, raise memory.

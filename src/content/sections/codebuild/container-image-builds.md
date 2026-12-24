@@ -29,6 +29,9 @@ facts:
   - id: windows-privilege
     text: Windows does not support privileged mode.
     source: https://docs.aws.amazon.com/codebuild/latest/userguide/caching-local.html
+  - id: multi-stage
+    text: "A multi-stage Dockerfile builds the application in one stage and copies only what it needs at run time into the final image. The build tools stay out of it."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/container-build-lens/cost-effective-resources.html
 diagrams:
   - id: codebuild-ecr-publish
     title: Authenticate, build, and publish an image
@@ -99,6 +102,11 @@ cards:
       `ecr:UploadLayerPart`, `ecr:CompleteLayerUpload`, and `ecr:PutImage`."
     facts:
       - ecr-permissions
+  - id: codebuild-071
+    q: "A container image built in CodeBuild is large because it contains the compiler and build tools. What makes it smaller?"
+    a: "A multi-stage Dockerfile: build in one stage, copy only the runtime files to the final stage.\nA layer cache makes builds faster but does not make the image smaller."
+    trap: true
+    facts: [multi-stage]
 ---
 CodeBuild can build a Docker image and publish it to ECR. An image packages software for running in a container; ECR stores that image in a repository. Build commands explicitly authenticate, build, tag, and push it.
 
@@ -120,5 +128,6 @@ CodeBuild can build a Docker image and publish it to ECR. An image packages soft
 - ECR publishing permissions: `GetAuthorizationToken`, `BatchCheckLayerAvailability`, `InitiateLayerUpload`, `UploadLayerPart`, `CompleteLayerUpload`, and `PutImage`, all under `ecr:`.
 - Docker layer caching requires Linux and privileged mode.
 - Windows does not support privileged mode.
+- Multi-stage build: small image. Layer cache: faster build.
 
 > **Trap:** Do not confuse the build environment image with the image your commands produce. The environment supplies tools; `docker push` publishes the resulting application image.

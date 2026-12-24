@@ -60,6 +60,9 @@ facts:
   - id: sql-query
     text: "Amazon OpenSearch Service supports SQL queries over indexed data; SQL Workbench in OpenSearch Dashboards lets users run queries interactively and inspect their results."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/sql-support.html#workbench
+  - id: kinesis-lambda-index
+    text: "A Lambda function can read new records from a Kinesis data stream and index them in an OpenSearch Service domain with your own code."
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/integrations-kinesis.html
 diagrams:
   - id: opensearch-log-flow
     title: Search CloudWatch logs
@@ -122,6 +125,10 @@ cards:
     q: "Security analysts already store logs in Amazon OpenSearch Service and want to investigate them interactively using SQL. Which interface fits?"
     a: "SQL Workbench in OpenSearch Dashboards. It runs on-demand SQL queries against the indexed data and displays the results."
     facts: [sql-query]
+  - id: opensearch-106
+    q: "Records arrive in a Kinesis data stream and must become searchable in OpenSearch Service after a custom transformation. What connects the two?"
+    a: "A Lambda function with the stream as its event source.\nIt transforms each batch and writes the documents to the domain."
+    facts: [kinesis-lambda-index]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -157,5 +164,6 @@ Amazon OpenSearch Service manages search and analytics clusters for workloads su
 
 - Subscriptions require the Standard log class.
 - Public or VPC domain access cannot be changed after domain creation.
+- Kinesis Data Streams to OpenSearch Service: a Lambda consumer indexes the records.
 
 > **Trap:** Firehose does not support delivering CloudWatch Logs to an OpenSearch Service destination because CloudWatch combines multiple log events in one Firehose record.

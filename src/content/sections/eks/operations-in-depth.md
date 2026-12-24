@@ -70,6 +70,9 @@ facts:
   - id: ebs-one-zone
     text: "An EBS volume stores its data in one Availability Zone by default; a multi-AZ volume is replicated synchronously across two."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  - id: prefetch-images
+    text: "Systems Manager State Manager can pull container images onto EKS worker nodes before Pods need them, and an EventBridge event on a new ECR image can refresh the cache. New Pods then skip the long pull."
+    source: https://aws.amazon.com/blogs/containers/start-pods-faster-by-prefetching-images/
 cards:
   - id: eks-008
     q: EKS Fargate Pods remain Pending after a profile is created. What selection settings should the
@@ -153,6 +156,10 @@ cards:
     facts:
       - ebs-one-zone
       - zonal-ebs
+  - id: eks-148
+    q: "Pods in Amazon EKS start slowly because a multi-gigabyte image is pulled on each new node. How can a node have the image before the Pod is scheduled?"
+    a: "Prefetch it with a Systems Manager State Manager association on the nodes.\nA push to ECR can trigger the same command, so the cached image stays current."
+    facts: [prefetch-images]
 revised:
   - date: 2026-12-23
     note: An EBS volume is in one Availability Zone by default, because multi-AZ volumes now exist.
@@ -185,5 +192,6 @@ Amazon EKS operations involve choices about Pod placement, node updates, isolati
 - Pod eviction can fail after 15 minutes; forcing the update deletes Pods that have not left.
 - Cluster Autoscaler's default utilization threshold is 0.5 of requested resources divided by capacity; its default unneeded time is 10 minutes.
 - Nitro Sandboxes for EKS Pods and Auto Mode Pod security groups were announced in November 2026. Both require Kubernetes 1.36 or later. Nitro announcement and Auto Mode announcement
+- Prefetch large images on the nodes to shorten Pod start.
 
 > **Trap:** A node below the Cluster Autoscaler utilization threshold is only a scale-down candidate. The unneeded time and a Pod's safe-to-evict annotation can affect removal. Auto Mode and VPC CNI `SecurityGroupPolicy` specs are also incompatible.

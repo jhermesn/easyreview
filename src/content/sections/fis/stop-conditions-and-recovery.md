@@ -45,6 +45,9 @@ facts:
   - id: stop-arn
     text: An Amazon Resource Name, or ARN, uniquely identifies an AWS resource.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html#reference-arns
+  - id: assert-alarm
+    text: The FIS action aws:cloudwatch:assert-alarm-state verifies that up to five alarms are in one of the states that you specify, such as ALARM.
+    source: https://docs.aws.amazon.com/fis/latest/userguide/fis-actions-reference.html
 cards:
   - id: fis-003
     q: An FIS checkout test must stop when the error rate reaches an unacceptable threshold. How should
@@ -93,6 +96,11 @@ cards:
       source aws:cloudwatch:alarm.
     facts:
       - stop-syntax
+  - id: fis-038
+    q: An AWS FIS experiment must check that an alarm fired after the fault and before the next step. Does a stop condition do that?
+    a: "No. Use the `aws:cloudwatch:assert-alarm-state` action at that point of the sequence.\nA stop condition ends the experiment when its alarm threshold is reached."
+    trap: true
+    facts: [assert-alarm, stop-alarm]
 diagrams:
   - id: fis-stop-condition
     title: A workload alarm stops the FIS experiment
@@ -156,6 +164,7 @@ FIS stop conditions bound an experiment using workload health. Define the steady
 - If the question says stop a test automatically when checkout errors rise, think a CloudWatch alarm stop condition, because it ties experiment stopping to workload health.
 - If the question says stopped faults must all roll back, think action-specific recovery, because only some actions support post actions.
 - If the question says prevent every new experiment during an incident, think the safety lever, because an individual experiment stop does not provide that account and Region control.
+- If the question says verify an alarm state between two fault actions, think `aws:cloudwatch:assert-alarm-state`, because a stop condition ends the experiment instead.
 
 ### Remember
 

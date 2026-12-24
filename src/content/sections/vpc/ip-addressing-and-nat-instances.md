@@ -34,7 +34,7 @@ facts:
     text: A regional NAT gateway supports up to 32 IP addresses per Availability Zone, compared with 8 for a zonal NAT gateway, and each address adds about 55,000 concurrent connections per destination IP address, port, and protocol combination.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html#benefits
   - id: ipam
-    text: "Amazon VPC IP Address Manager (IPAM) plans, tracks and monitors address usage and can automatically assign VPC CIDRs according to business rules."
+    text: "Amazon VPC IP Address Manager (IPAM) plans, tracks and monitors address usage. It groups addresses into routing and security domains, keeps a history of assignments and can automatically give VPCs CIDRs according to business rules."
     source: https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html
   - id: traffic-mirroring
     text: VPC Traffic Mirroring copies network traffic from an elastic network interface and sends it to out-of-band security and monitoring appliances.

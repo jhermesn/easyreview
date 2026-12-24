@@ -67,6 +67,9 @@ facts:
   - id: ec2-gateway
     text: "Volume and Tape Gateways can also run on an EC2 instance in AWS, for uses such as disaster recovery and data mirroring."
     source: https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html
+  - id: auto-tapes
+    text: Tape Gateway can create new virtual tapes automatically when fewer than the configured minimum number are available.
+    source: https://docs.aws.amazon.com/storagegateway/latest/tgw/CreateTapesAutomatically.html
 cards:
   - id: storage-gateway-002
     q: How do AWS Volume Gateway cached and stored volumes differ?
@@ -136,6 +139,10 @@ cards:
     q: "A company closes its data center but must still restore from tapes in the AWS Tape Gateway archive. Where can the gateway run?"
     a: "On an EC2 instance, next to the backup software.\nRetrieve the archived tape to that gateway, then restore."
     facts: [ec2-gateway, tape-retrieve]
+  - id: storage-gateway-043
+    q: Nightly backups to AWS Storage Gateway Tape Gateway fail when no empty virtual tape is left. How can this be avoided without a script?
+    a: Turn on automatic tape creation with a minimum number of available tapes.
+    facts: [auto-tapes]
 diagrams:
   - id: storage-tape-archive
     title: Tape writes and archival

@@ -61,6 +61,9 @@ facts:
   - id: syntax
     text: "A CloudFormation dynamic reference to a Parameter Store value has the form {{resolve:ssm:parameter-name:version}}, where the version is optional; without it, CloudFormation uses the latest version."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm.html
+  - id: ssm-no-refresh
+    text: "A new version of a Parameter Store parameter does not reach resources that are already deployed. CloudFormation reads the latest version for an ssm reference only when the stack is created or updated, so AWS advises a stack update after the change."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm.html
 cards:
   - id: cloudformation-033
     q: Does NoEcho prevent a CloudFormation parameter from appearing in Outputs or Metadata?
@@ -128,6 +131,11 @@ cards:
     q: "In a CloudFormation template, what does the string `{{resolve:ssm:/app/ami-id:3}}` do?"
     a: "It is a **dynamic reference**. CloudFormation reads version 3 of the Parameter Store parameter `/app/ami-id` during the stack operation."
     facts: [syntax, ssm-plaintext]
+  - id: cloudformation-273
+    q: "A CloudFormation template reads a setting with `{{resolve:ssm:name}}`. The parameter value changes in Parameter Store, but the deployed resource keeps the old value. Why?"
+    a: "CloudFormation resolves the reference during stack operations, not continuously.\nRun a stack update to fetch the latest version. An application that must follow changes at once should read the parameter itself."
+    trap: true
+    facts: [ssm-no-refresh, syntax]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -164,5 +172,6 @@ A dynamic reference tells CloudFormation where to retrieve a value from external
 - A dynamic reference ending with a backslash (`\`) cannot be resolved.
 - Keep secrets out of primary resource identifiers, where resolved plaintext can appear.
 - Parameter Store reference: `resolve:ssm:parameter-name:version` inside double braces; the version is optional.
+- Changing the parameter alone changes nothing in the stack. Run a stack update.
 
 > **Trap:** NoEcho does not redact Outputs or Metadata. A SecretTargetAttachment supplies connection details but does not enable rotation by itself.

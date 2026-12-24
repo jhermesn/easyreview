@@ -30,6 +30,12 @@ facts:
   - id: patch-lb-runbook
     text: "The AWS-owned Automation runbook AWSEC2-PatchLoadBalancerInstance removes an instance from its Classic Load Balancer, ALB or NLB target group, waits for connection draining, installs OS updates, and registers the instance again."
     source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awsec2-patch-load-balancer-instance.html#automation-awsec2-patch-load-balancer-instance
+  - id: window-task-types
+    text: "A maintenance window can run Automation runbooks as tasks, next to Run Command, Lambda and Step Functions tasks."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows.html
+  - id: restart-runbook
+    text: "The AWS-RestartEC2Instance Automation runbook restarts one or more EC2 instances."
+    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-aws-restartec2instance.html
 cards:
   - id: systems-manager-024
     q: A team needs Systems Manager patch installation only during an approved maintenance period. Which
@@ -53,6 +59,10 @@ cards:
     q: "Instances behind an ALB must be patched without receiving traffic while they patch, within a defined window. What fits with the least custom work?"
     a: "Run the AWSEC2-PatchLoadBalancerInstance Automation runbook from a Systems Manager maintenance window. It deregisters each instance, waits for draining, patches it and registers it again."
     facts: [patch-lb-runbook]
+  - id: systems-manager-167
+    q: "EC2 instances must be restarted every Sunday night in an approved time slot, with no custom code. What can Systems Manager use?"
+    a: "A maintenance window with an Automation task that runs `AWS-RestartEC2Instance` on the instances."
+    facts: [window-task-types, restart-runbook]
 ---
 A maintenance window defines when Systems Manager should schedule maintenance that could disrupt a workload. It separates the allowed execution period from the document that performs the work.
 
@@ -82,5 +92,6 @@ A maintenance window defines when Systems Manager should schedule maintenance th
 - Same priority means parallel execution.
 - A final state includes failure, so priority alone does not make success conditional.
 - For Run Command, `CANCEL_TASK` attempts cancellation but cannot guarantee the underlying process stops.
+- `AWS-RestartEC2Instance` restarts instances and can run as an Automation task of a window.
 
 > **Trap:** A window end time is not a guarantee that every process has stopped. Account for duration and cutoff behavior.

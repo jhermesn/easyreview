@@ -33,6 +33,9 @@ facts:
   - id: calculated-limit
     text: "One calculated health check can monitor up to 256 other health checks."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html#health-checks-creating-values-calculated
+  - id: percentage-healthy
+    text: The CloudWatch metric HealthCheckPercentageHealthy shows what share of the Route 53 health checkers finds the endpoint healthy.
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/monitoring-cloudwatch.html
 cards:
   - id: route53-006
     q: Which monitoring choices does the Route 53 health-check console provide?
@@ -63,6 +66,11 @@ cards:
     facts:
       - calculation
       - no-nesting
+  - id: route53-126
+    q: Route 53 `HealthCheckPercentageHealthy` is at 100. Does that prove that users can complete a purchase on the site?
+    a: "No. It says only that all health checkers find the endpoint healthy.\nUse a CloudWatch Synthetics canary to test a user flow."
+    trap: true
+    facts: [percentage-healthy]
 ---
 Route 53 health checks supply a health signal for DNS routing. An endpoint check probes an address and port. A calculated check combines component results so DNS can represent application health.
 

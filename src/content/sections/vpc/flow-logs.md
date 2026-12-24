@@ -41,6 +41,15 @@ facts:
   - id: flow-custom-format
     text: "When creating a VPC flow log with a custom record format, you choose the fields to include and their sequence."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html#flow-logs-custom
+  - id: flow-fixed-config
+    text: "The settings of an existing flow log are fixed. To use another IAM role or another record format, delete the flow log and create a new one."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
+  - id: flow-original-address
+    text: "The fields pkt-srcaddr and pkt-dstaddr give the original addresses of a packet, while srcaddr and dstaddr can show an intermediate interface, such as that of a NAT gateway. They are not in the default format, so choose them in a custom one."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html#flow-logs-fields
+  - id: ena-allowance-metrics
+    text: "Packets queued or dropped because an instance goes over its network limits appear in ENA driver metrics such as bw_in_allowance_exceeded and conntrack_allowance_exceeded."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-network-performance-ena.html#network-performance-metrics
 cards:
   - id: vpc-021
     q: A team wants to inspect HTTP request bodies from historical VPC Flow Logs. Can it do that?
@@ -73,6 +82,20 @@ cards:
     a: "No. Records arrive after capture and processing; delivery can be delayed."
     trap: true
     facts: [flow-delayed]
+  - id: vpc-271
+    q: "A VPC flow log was created with the wrong IAM role. How do you give it another role?"
+    a: "Delete the flow log and create a new one with the right role.\nAn existing flow log cannot take a different role. If the role itself is right and only its permissions or trust policy are wrong, fix the role."
+    trap: true
+    facts: [flow-fixed-config, flow-delivery-role]
+  - id: vpc-272
+    q: "VPC flow log records for traffic through a NAT gateway show the gateway address instead of the address of the instance. What shows the real source?"
+    a: "A flow log with a custom format that includes `pkt-srcaddr` and `pkt-dstaddr`.\nCreate a new flow log, because the format of an existing one cannot change."
+    facts: [flow-original-address, flow-fixed-config]
+  - id: vpc-273
+    q: "Packets are dropped when an EC2 instance passes its network allowance. Do VPC Flow Logs show the cause?"
+    a: "No. Flow logs record IP traffic, not the counters of the network driver.\nRead the ENA metrics, such as `bw_out_allowance_exceeded` or `conntrack_allowance_exceeded`."
+    trap: true
+    facts: [ena-allowance-metrics, flow-fields]
 revised:
   - date: 2026-12-17
     note: "Added default and custom record formats and clarified capture windows versus delivery delay."
@@ -110,5 +133,6 @@ For CloudWatch Logs delivery, supply an IAM role in the flow log owner's account
 - The maximum capture window defaults to ten minutes; one minute is optional. Nitro instance interfaces use one minute or less. Processing and delivery follow capture.
 - The default record format has a fixed field order; a custom format chooses both fields and order.
 - Collection and publication can take several minutes; this is not a real-time stream.
+- Role and record format of a flow log are fixed after creation: delete and create again.
 
 > **Trap:** `REJECT` alone does not name a particular security rule or prove that an ACL caused the rejection. Examine both directions and the applicable controls.

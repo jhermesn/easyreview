@@ -85,6 +85,9 @@ facts:
   - id: credentials-expire
     text: STS temporary security credentials expire and must be replaced to continue accessing AWS.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html#id_credentials_temp
+  - id: revision-archive
+    text: "The CodeDeploy agent keeps old application revisions on the instance: by default the five most recent ones besides the last successful one. The `:max_revisions:` setting in the agent configuration file changes the number, and the agent deletes the rest."
+    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-agent-configuration.html
 cards:
   - id: codedeploy-011
     q: New EC2 instances configured by cfn-init fail their first CodeDeploy release because deployment
@@ -150,6 +153,10 @@ cards:
     facts:
       - registration
       - parameter-access
+  - id: codedeploy-083
+    q: "Old application revisions left by the AWS CodeDeploy agent fill the disk of a small EC2 instance. Which setting limits them?"
+    a: "`:max_revisions:` in the configuration file of the agent. The agent deletes the revisions above that number.\nWithout the setting, it keeps five besides the last successful one."
+    facts: [revision-archive]
 ---
 The CodeDeploy agent is the software on an EC2 or on-premises server that carries out deployments. It retrieves instructions and revision content, then runs the deployment steps on that server.
 
@@ -179,6 +186,7 @@ The CodeDeploy agent is the software on an EC2 or on-premises server that carrie
 
 - EC2/On-Premises needs the agent; Lambda and ECS do not.
 - Agent communication uses outbound HTTPS on port 443.
+- `:max_revisions:` limits how many old revisions stay on the disk.
 - From July 2026, use Distributor package `AWSCodeDeployAgentV2` for agent 2.x; `AWSCodeDeployAgent` serves 1.8.x.
 
 > **Trap:** Installing the agent does not register an on-premises server. Registration, credentials, and deployment tags are separate requirements.

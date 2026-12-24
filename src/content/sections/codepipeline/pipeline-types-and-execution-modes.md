@@ -28,6 +28,18 @@ facts:
   - id: parallel-no-rollback
     text: PARALLEL mode does not support stage rollback or failure conditions with a rollback result.
     source: https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works.html#concepts-how-it-works
+  - id: push-filter-kinds
+    text: "A push trigger can filter by branch and file path, or by Git tag, with include and exclude patterns in glob format."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-filter.html#pipelines-filter-console
+  - id: pull-request-filters
+    text: "A pull request trigger reacts when a pull request is opened, updated or closed. It can filter by branch and file path, not by Git tag."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-filter.html
+  - id: filters-or
+    text: "Several filter types in one trigger, such as two push filters, combine with OR: any match starts the pipeline. Branch and file path inside one filter combine with AND."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-triggers.html#pipelines-filter-examples
+  - id: waiting-superseded
+    text: "In SUPERSEDED mode, an execution that waits for a locked stage is dropped when a newer one arrives, so not every revision reaches the end. QUEUED mode runs each one in order."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works.html#concepts-how-it-works-executions
 cards:
   - id: codepipeline-001
     q: Which CodePipeline capabilities require V2 rather than V1?
@@ -89,6 +101,15 @@ cards:
     facts:
       - v2-features
       - parallel-no-rollback
+  - id: codepipeline-087
+    q: "A CodePipeline V2 pipeline must start only when a Git tag such as `v2.1` is pushed. Which trigger fits?"
+    a: "A push trigger with a tag filter, for example include `v*`.\nA pull request trigger has no tag filter, and a branch filter does not look at tags."
+    facts: [push-filter-kinds, pull-request-filters]
+  - id: codepipeline-088
+    q: "A CodePipeline trigger has two push filters, one for branch `main` and one for tags `v*`. Must a push match both?"
+    a: "No. Separate filters combine with OR, so either match starts the pipeline.\nBranch and file path inside the same filter must both match."
+    trap: true
+    facts: [filters-or]
 ---
 A pipeline type selects CodePipeline features. An execution mode controls how overlapping releases share stages. These are separate settings.
 
@@ -117,5 +138,6 @@ A pipeline type selects CodePipeline features. An execution mode controls how ov
 - Both V1 and V2 support action-level variables.
 - V2 adds pipeline-level variables, source revision overrides, Git filters, stage conditions, rollback, automatic retry, and Commands.
 - PARALLEL does not support stage rollback or rollback failure conditions.
+- Tag filters exist only for push triggers.
 
 > **Trap:** QUEUED does not restrict the whole pipeline to one execution. It serializes executions at each stage. A source stage and a deployment stage can work on different executions.

@@ -65,6 +65,12 @@ facts:
   - id: no-auto-region-aggregate
     text: "CloudWatch does not automatically aggregate metric data across Regions."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/GetSingleMetricAllDimensions.html
+  - id: dash-cross-alarm
+    text: In the cross-account console, a monitoring account can select an existing alarm of a sharing account and add it to a cross-account dashboard.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/create-alarm-xaxr-dashboard.html
+  - id: dash-cfn
+    text: The CloudFormation resource AWS::CloudWatch::Dashboard takes the dashboard definition as a JSON string in DashboardBody, and Ref returns the dashboard name.
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudwatch-dashboard.html
 cards:
   - id: cloudwatch-031
     q: A team needs a CloudWatch dashboard showing CPU, an alarm state, and recent log error counts. How
@@ -113,6 +119,14 @@ cards:
     q: "How can a CloudWatch dashboard combine selected metrics from different AWS Regions?"
     a: "Use a metric math expression in a dashboard graph. CloudWatch does not automatically aggregate data across Regions."
     facts: [cross-region-math, no-auto-region-aggregate]
+  - id: cloudwatch-282
+    q: An operations account has a cross-account CloudWatch dashboard and must show alarms that exist in other accounts. Must it create the alarms again?
+    a: No. Choose the other account in the console, select the alarm and add it to the cross-account dashboard.
+    facts: [dash-cross-alarm]
+  - id: cloudwatch-283
+    q: How does an AWS CloudFormation template define the content of a CloudWatch dashboard?
+    a: "With `AWS::CloudWatch::Dashboard` and a JSON string in `DashboardBody`.\n`Ref` returns the dashboard name."
+    facts: [dash-cfn]
 ---
 A CloudWatch dashboard puts metric graphs, alarm states, and log query results in one view. A widget is an individual panel that displays one of those views.
 
@@ -148,6 +162,7 @@ A CloudWatch dashboard puts metric graphs, alarm states, and log query results i
 - If the question says dashboard query usage rose after faster refreshes, think repeated log queries, because every refresh runs them again.
 - If the question says dashboards for SSO users, think SAML through Cognito, because sharing covers all account dashboards.
 - If the question says one metric dashboard across accounts and Regions, think cross-account cross-Region console, because it combines remote metric views.
+- If the question says one view of alarms from several accounts, think a cross-account cross-Region dashboard, because it accepts existing alarms of sharing accounts.
 
 ### Remember
 

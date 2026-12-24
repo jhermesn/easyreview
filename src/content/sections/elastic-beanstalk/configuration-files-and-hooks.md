@@ -51,6 +51,9 @@ facts:
   - id: custom-ami-speed
     text: "When configuration files do a lot of server setup and slow environment creation and updates, a custom AMI built from an Elastic Beanstalk platform AMI with that setup already applied shortens the time."
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.customenv.html
+  - id: saved-config-content
+    text: "A saved configuration is a YAML template in S3 with the platform version, tier, option settings and tags of an environment."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-configuration-savedconfig.html
 diagrams:
   - id: beanstalk-hook-order
     title: Linux application customization order
@@ -160,6 +163,11 @@ cards:
     q: "Elastic Beanstalk instances take too long to become ready because configuration files install a lot of software at launch. How can a DevOps engineer shorten provisioning?"
     a: "Build a custom AMI from the platform AMI with the software already installed, and have the environment use it."
     facts: [custom-ami-speed]
+  - id: elastic-beanstalk-090
+    q: "An Elastic Beanstalk environment must install a package on every instance. Can a saved configuration do this?"
+    a: "No. A saved configuration holds the platform version, tier, option settings and tags.\nInstall packages with an `.ebextensions` file or a platform hook in the source bundle."
+    trap: true
+    facts: [saved-config-content, file-keys]
 ---
 Elastic Beanstalk configuration files describe environment settings and instance customization alongside the application. On Amazon Linux 2 and later platforms, platform hooks are scripts run at specific points in deployment. This gives repeatable setup rather than relying on manual instance edits.
 
@@ -192,5 +200,6 @@ Elastic Beanstalk configuration files describe environment settings and instance
 - Files: `.config`, YAML or JSON, alphabetical order, no duplicate top-level keys.
 - Application hooks: `prebuild`, `predeploy`, `postdeploy`.
 - `leader_only` applies to creation and deployments, not launch configuration changes.
+- Saved configurations reuse settings. Configuration files and hooks run commands.
 
 > **Trap:** Changing a lower-precedence file repeatedly will not override an option stored directly on the environment. Remove the higher-precedence value first.

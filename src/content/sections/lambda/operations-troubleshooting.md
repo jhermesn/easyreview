@@ -36,6 +36,18 @@ facts:
   - id: memory-cpu
     text: "Lambda allocates CPU in proportion to the configured memory, so more memory can shorten the run time of CPU-bound work."
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
+  - id: post-runtime-extensions-duration
+    text: "The Lambda PostRuntimeExtensionsDuration metric is the time that the runtime spends running code for extensions after the function code has completed."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html
+  - id: report-line-fields
+    text: "A Lambda REPORT log line gives the duration, billed duration, memory size and maximum memory used of an invocation."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html
+  - id: insights-system-metrics
+    text: "CloudWatch Lambda Insights collects system-level metrics for a function, including CPU time, memory, disk and network, through an extension supplied as a Lambda layer."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights.html
+  - id: insights-role-policy
+    text: "Enabling Lambda Insights in an AWS SAM template includes adding the CloudWatchLambdaInsightsExecutionRolePolicy managed policy to the function."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights-Getting-Started-SAM-CLI.html
 cards:
   - id: lambda-102
     q: "How can AWS Lambda run Java and Go functions deployed as .zip file archives?"
@@ -82,6 +94,15 @@ cards:
     q: "An AWS Lambda function runs out of time on large Kinesis batches of CPU-heavy records. Which settings help?"
     a: "More **memory**, which adds CPU, a smaller batch size, or `BisectBatchOnFunctionError`, which splits a failed batch."
     facts: [memory-cpu, bisect-timeouts]
+  - id: lambda-230
+    q: "After an extension was added to an AWS Lambda function, `Duration` is stable. Which metric shows the time the extension runs after the function code?"
+    a: "`PostRuntimeExtensionsDuration`.\n`Duration` covers the time the function code spends on the event."
+    facts: [post-runtime-extensions-duration, duration-metric]
+  - id: lambda-231
+    q: "An AWS Lambda function must be checked for CPU and network limits. Are its REPORT log lines enough?"
+    a: "No. REPORT lines show duration and memory. Turn on Lambda Insights for CPU time, disk and network.\nIt needs the extension layer and the `CloudWatchLambdaInsightsExecutionRolePolicy` managed policy."
+    trap: true
+    facts: [report-line-fields, insights-system-metrics, insights-role-policy]
 revised:
   - date: 2026-12-17
     note: "Expanded the managed runtime families and clarified that version support changes over time."
@@ -115,5 +136,7 @@ A runtime supplies the language environment. Check the supported-runtime table w
 - Java has managed runtimes; Go has an OS-only runtime option.
 - DynamoDB event source mappings invoke functions with record batches.
 - Duration leaves out cold start time.
+- `PostRuntimeExtensionsDuration`: extension time after the function code. `Duration`: function code time.
+- CPU, disk and network metrics come from Lambda Insights, not from REPORT lines.
 
 > **Trap:** A DynamoDB stream integration requires an event source mapping for Lambda to poll and batch the records.

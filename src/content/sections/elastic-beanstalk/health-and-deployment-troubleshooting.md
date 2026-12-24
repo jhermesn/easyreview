@@ -39,6 +39,12 @@ facts:
   - id: cloudwatch-log-retention
     text: "Elastic Beanstalk can configure a retention period for instance logs streamed to CloudWatch Logs."
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.cloudwatchlogs.html
+  - id: sns-notifications
+    text: "An environment can send notable events, such as errors and health changes, to an email address. Elastic Beanstalk creates and manages the SNS topic for it."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.sns.html
+  - id: sns-all-or-nothing
+    text: "These notifications can only be on or off. For chosen events, use EventBridge rules."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.sns.html
 cards:
   - id: elastic-beanstalk-029
     q: How does Elastic Beanstalk enhanced health help troubleshoot a failed release?
@@ -67,6 +73,10 @@ cards:
     a: Enable instance log streaming to CloudWatch Logs.
     facts:
       - cloudwatch-log-streaming
+  - id: elastic-beanstalk-091
+    q: "An operator wants an email when the health of an Elastic Beanstalk environment changes, with the least setup. What fits?"
+    a: "Enter an email address in the notification settings of the environment.\nElastic Beanstalk creates the SNS topic and the subscription. Use an EventBridge rule only to choose certain events."
+    facts: [sns-notifications, sns-all-or-nothing]
 ---
 Elastic Beanstalk enhanced health explains an environment's or instance's health by combining instance metrics, request logs, and operation state.
 
@@ -90,5 +100,6 @@ Enable instance log streaming to send environment log files to CloudWatch Logs.
 
 - Agent reports: every 10 seconds.
 - Failed immutable logs: one hour in S3. Standard bundle and tail logs: 15 minutes.
+- Environment notifications are on or off. EventBridge filters events.
 
 > **Trap:** An EventBridge rule for Beanstalk health events is not a guaranteed record of every transition, because delivery is best effort.

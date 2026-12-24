@@ -54,6 +54,9 @@ facts:
   - id: protection-limits
     text: "Instance scale-in protection does not prevent unhealthy instance replacement or manual termination."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html
+  - id: all-protected
+    text: "If every instance in a group has scale-in protection, a scale-in event still lowers the desired capacity, but no instance terminates until its protection is off."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html#instance-protection-considerations
 cards:
   - id: ec2-auto-scaling-014
     q: An EC2 Auto Scaling instance must finish installing software before load balancer registration. What should the group use?
@@ -105,6 +108,11 @@ cards:
     q: "How can an EC2 Auto Scaling queue worker avoid scale-in during a long job?"
     a: "Enable instance scale-in protection while processing and disable it when the job finishes. It does not prevent unhealthy replacement or manual termination."
     facts: [worker-protection, protection-limits]
+  - id: ec2-auto-scaling-131
+    q: "Every instance of an EC2 Auto Scaling group has scale-in protection, and the group scales in. What happens to desired capacity and to the instances?"
+    a: "Desired capacity goes down, and all instances keep running.\nThe group ends them only after their protection is turned off, so actual capacity stays higher for a time."
+    trap: true
+    facts: [all-protected]
 diagrams:
   - id: asg-launch-hook-flow
     title: Launch hook before load balancer registration
@@ -186,5 +194,6 @@ A lifecycle hook pauses an EC2 Auto Scaling instance while custom work finishes.
 
 - A hook defaults to ABANDON when it times out or fails unexpectedly, unless configured otherwise.
 - Slow start requires a compatible ALB routing algorithm; least outstanding requests and weighted random do not support it.
+- Scale-in protection keeps instances, not the desired capacity.
 
 > **Trap:** A termination hook is best effort by default. It cannot keep a Spot instance alive when capacity is interrupted.

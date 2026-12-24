@@ -12,6 +12,9 @@ facts:
   - id: wordpress-blueprint
     text: A Lightsail WordPress blueprint provides a prepackaged operating system and WordPress application for a new instance.
     source: https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-quick-start-guide-wordpress.html
+  - id: instance-updates
+    text: "AWS does not update or patch the operating system or the applications on a Lightsail instance after it is created; the customer keeps software such as WordPress up to date."
+    source: https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-update-wordpress-software.html
 cards:
   - id: lightsail-004
     q: How can a user launch a preconfigured WordPress instance in Amazon Lightsail?
@@ -30,6 +33,11 @@ cards:
     a: No. Lightsail is the simple, fixed-price way to start; Amazon EC2 and Amazon VPC give full control.
     trap: true
     facts: [purpose]
+  - id: lightsail-005
+    q: "Who updates the operating system and WordPress on an Amazon Lightsail instance?"
+    a: "The customer. AWS does not patch the operating system or the applications after the instance is created."
+    trap: true
+    facts: [instance-updates]
 ---
 Amazon Lightsail packages a virtual server with storage, networking and optional databases into simple plans with a fixed monthly price. It suits simple websites, blogs and small applications.
 
@@ -47,5 +55,6 @@ Amazon Lightsail packages a virtual server with storage, networking and optional
 ### Remember
 
 - Fixed monthly price; everything bundled.
+- You patch the operating system and applications on your Lightsail instances.
 
 > **Trap:** Lightsail trades flexibility for simplicity. Complex architectures use EC2, VPC and the other services directly.

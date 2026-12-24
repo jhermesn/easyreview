@@ -87,6 +87,12 @@ facts:
   - id: pilot-promote
     text: "Failing over to a cross-Region RDS read replica means promoting it to the primary; for engines other than Aurora this takes a few minutes and includes a reboot."
     source: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html#aws-services-1
+  - id: lb-reroute
+    text: "A load balancer in front of compute in several Availability Zones can send traffic to healthy instances when one zone has a problem."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html
+  - id: state-replication
+    text: "When a workload keeps state on EBS volumes or instance storage, you must manage its replication between Availability Zones yourself."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html
 diagrams:
   - id: dr-failover-pilot-warm
     title: Failover to a recovery Region (pilot light or warm standby)
@@ -268,6 +274,11 @@ cards:
       - pilot-switched-off
       - pilot-golden-ami
       - pilot-promote
+  - id: disaster-recovery-057
+    q: "A load balancer spreads traffic over EC2 instances in two Availability Zones, and each instance keeps user data on its own volume. Is the workload ready for the loss of a zone?"
+    a: "Only the traffic is. The load balancer moves requests to healthy instances, but the data in the failed zone is missing.\nKeep state in a service that replicates between zones."
+    trap: true
+    facts: [lb-reroute, state-replication]
 ---
 A disaster recovery strategy determines how much of a workload is ready at the recovery site before a failure. Choose it from acceptable downtime, acceptable data loss and the cost of maintaining that readiness.
 
@@ -299,5 +310,6 @@ Hot standby is a warm standby scaled to serve the full production load. Multi-si
 - Warm standby becomes hot standby when fully scaled and serving the full production load.
 - Aurora unplanned recovery can take minutes and lose unreplicated changes. RDS read replica promotion includes a reboot and can take several minutes or longer.
 - Measure full recovery, including data, application capacity and traffic movement.
+- A load balancer moves traffic, not data.
 
 > **Trap:** A strategy's typical RTO is not a promise. A database promotion time alone does not establish the application's RTO.

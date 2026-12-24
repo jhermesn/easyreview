@@ -44,6 +44,12 @@ facts:
     text: Replacement normally creates a new physical resource and redirects dependents before removing
       the old one.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-updatereplacepolicy.html#aws-attribute-updatereplacepolicy
+  - id: table-name-replacement
+    text: "Changing TableName on an AWS::DynamoDB::Table replaces the table."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dynamodb-table.html#cfn-dynamodb-table-tablename
+  - id: stateful-replacement-loss
+    text: "When CloudFormation replaces a stateful resource such as a database, it creates a new empty one and removes the old one, so the data is lost unless you keep the old resource or move the data."
+    source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-orphan.html
 cards:
   - id: cloudformation-035
     q: A CloudFormation change set would replace an RDS database. Which policy protects the old physical
@@ -105,6 +111,11 @@ cards:
     q: "An AWS CloudFormation application template must preserve an EBS volume before deleting it. Can DeletionPolicy: Snapshot be attached to the EC2 instance instead?"
     a: "No. Apply Snapshot to the supported AWS::EC2::Volume resource. The EC2 instance itself is not a supported snapshot resource type."
     facts: [snapshot]
+  - id: cloudformation-274
+    q: "A CloudFormation template change sets a new `TableName` on a DynamoDB table that holds production data. What will the update do, and how do you protect the data?"
+    a: "It replaces the table: a new empty table is created and the old one is deleted.\nSet `UpdateReplacePolicy: Retain` so the old table stays, then migrate the data. Check the change set for replacements first."
+    trap: true
+    facts: [table-name-replacement, stateful-replacement-loss, replacement-options]
 revised:
   - date: 2026-12-18
     note: "Clarified deletion data loss, snapshot support, and cleanup of snapshots left after stack deletion."
@@ -130,6 +141,7 @@ Deletion and replacement policies decide what CloudFormation does with a physica
 - If the question says deleting a stack must preserve a database, think `DeletionPolicy`, because that policy controls removal from the stack.
 - If the question says an update replaces a database and its old copy must survive, think `UpdateReplacePolicy`, because replacement has a separate disposal policy.
 - If the question says failed initial provisioning must leave no unused resource, think `RetainExceptOnCreate`, because it deletes on rollback of the creating operation.
+- If the question says a renamed table or database came back empty, think replacement, because a name change can create a new physical resource.
 
 ### Remember
 

@@ -48,6 +48,9 @@ facts:
   - id: failed-condition-cost
     text: "A conditional write whose condition is false still consumes write capacity, based on the existing item size with a minimum of 1 unit, and the error does not report how much was consumed."
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.ConditionalWrites.ReturnConsumedCapacity
+  - id: put-if-absent
+    text: "A PutItem with the condition attribute_not_exists on the partition key fails when the item already exists, so it can't replace an item."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html
 cards:
   - id: dynamodb-062
     q: "An application team wants SQL-compatible statements for reading and modifying Amazon DynamoDB items. Which interface can it use?"
@@ -94,6 +97,11 @@ cards:
     a: "Yes. A failed condition still consumes write units, based on the existing item size with a minimum of 1.\nThe error does not report the units consumed."
     trap: true
     facts: [failed-condition-cost]
+  - id: dynamodb-172
+    q: "Two DynamoDB clients try to register the same user name with `PutItem`. How does only the first one succeed?"
+    a: "Add the condition `attribute_not_exists` on the partition key.\nWithout it, the second PutItem replaces the item."
+    trap: true
+    facts: [put-if-absent, conditional]
 revised:
   - date: 2026-12-18
     note: "The request notes now include PartiQL support for SQL-compatible item operations."
@@ -126,5 +134,6 @@ DynamoDB offers different ways to write items, report consumed capacity, and mov
 - `BatchWriteItem` can return unprocessed writes; handle them separately.
 - A conditional write succeeds only when the current item satisfies its condition.
 - A failed conditional write still consumes write capacity: the existing item size, minimum 1 unit.
+- Create only when absent: `attribute_not_exists` on the partition key.
 
 > **Trap:** `BatchWriteItem` is not a substitute for conditional updates. It supports neither updates nor conditions on individual writes.

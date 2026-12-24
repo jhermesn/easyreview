@@ -36,6 +36,18 @@ facts:
   - id: glacier-archive-id
     text: "Amazon Glacier assigns an archive ID when an archive is uploaded; clients can maintain their own archive metadata."
     source: https://docs.aws.amazon.com/amazonglacier/latest/dev/working-with-archives.html
+  - id: class-analysis-scope
+    text: "S3 Storage Class Analysis gives recommendations only for moving objects from Standard to Standard-IA."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/analytics-storage-class.html
+  - id: gir-vs-ia
+    text: "S3 Glacier Instant Retrieval can cost up to 68 percent less for storage than Standard-IA for data read about once a quarter, and both return data in milliseconds."
+    source: https://aws.amazon.com/s3/storage-classes/
+  - id: gir-vs-ia-access
+    text: "S3 Glacier Instant Retrieval has a higher data access cost than S3 Standard-IA, so frequent reads reduce its storage savings."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html
+  - id: tiering-expedited-charge
+    text: "In S3 Intelligent-Tiering, Standard and Bulk retrievals from the archive tiers are free, while Expedited retrievals are charged."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html
 cards:
   - id: s3-169
     q: "Millions of 20 KB objects are moved to S3 Standard-IA to save money, and the bill goes up. Why?"
@@ -80,6 +92,20 @@ cards:
     q: "An existing Amazon Glacier vault needs immutable retention controls while its reader permissions change regularly. How should the policies be divided?"
     a: "Put compliance restrictions in the Vault Lock policy and routine access grants in the changeable vault access policy. Both can apply to the same vault."
     facts: [vault-access-and-lock]
+  - id: s3-416
+    q: "For which move between storage classes does S3 Storage Class Analysis give recommendations?"
+    a: "Only from S3 Standard to S3 Standard-IA.\nIt says nothing about One Zone-IA or the Glacier classes."
+    trap: true
+    facts: [class-analysis-scope]
+  - id: s3-417
+    q: "S3 data needs millisecond access. What decides between Standard-IA and Glacier Instant Retrieval?"
+    a: "How often it is read. For about one read per quarter, Glacier Instant Retrieval costs less to store.\nFor more frequent reads, its higher access cost can make Standard-IA cheaper."
+    facts: [gir-vs-ia, gir-vs-ia-access]
+  - id: s3-419
+    q: "S3 Intelligent-Tiering has no retrieval fees. Is there an exception?"
+    a: "Yes. An Expedited retrieval from its archive tier is charged. Standard and Bulk retrievals are free."
+    trap: true
+    facts: [tiering-expedited-charge]
 ---
 S3 design choices depend on object size, archive controls and website naming. Check these details before choosing a storage class or setting up a custom domain.
 
@@ -110,5 +136,6 @@ S3 design choices depend on object size, archive controls and website naming. Ch
 - Standard-IA and One Zone-IA bill each object for at least 128 KB and 30 days, even if deleted earlier.
 - Each object in Glacier Deep Archive or Flexible Retrieval adds 40 KB of metadata: 8 KB at the S3 Standard rate and 32 KB at the archive rate.
 - Bucket names: global namespace per partition by default, or the account regional namespace reserved to one account.
+- Storage Class Analysis: Standard to Standard-IA only.
 
 > **Trap:** A small object in Intelligent-Tiering does not move to Infrequent Access just because it is rarely read. Objects below 128 KB remain in Frequent Access.

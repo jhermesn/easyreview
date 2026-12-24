@@ -14,6 +14,12 @@ facts:
   - id: nlb-peered-targets
     text: "Network Load Balancer targets in a peered VPC must be registered by IP address; security groups and network ACLs must allow the traffic and health checks."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-troubleshooting.html#requests-not-routed
+  - id: nlb-peer-no-instance-id
+    text: A Network Load Balancer cannot register an instance of a peered VPC by instance ID, in the same or another Region; register it by IP address.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-register-targets.html
+  - id: nlb-udp-ip-targets
+    text: For UDP, TCP_UDP, QUIC and TCP_QUIC target groups of a Network Load Balancer, AWS says not to register instances outside its VPC by IP address. They might receive traffic but be unable to respond.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-register-targets.html
 cards:
   - id: elastic-load-balancing-019
     q: An ALB should stop advertising a zone when too few targets are healthy. Which setting fits?
@@ -32,6 +38,11 @@ cards:
     q: "A Network Load Balancer cannot route to instances in a peered VPC. What target registration and network controls should the team check?"
     a: "Register the targets by IP address. Allow the listener and health check traffic through the relevant security groups and network ACLs."
     facts: [nlb-peered-targets]
+  - id: elastic-load-balancing-157
+    q: A Network Load Balancer has a UDP listener, and the instances sit in a peered VPC. Can you register them by IP address as for TCP?
+    a: "No. AWS says not to do this for UDP, because the instances might receive traffic and be unable to respond.\nPut the load balancer in the same VPC as the instances."
+    trap: true
+    facts: [nlb-udp-ip-targets]
 ---
 ALB failover thresholds control how DNS and routing respond when healthy target capacity falls below a configured level. For NLB targets in a peered VPC, registration and network rules affect whether traffic and health checks can reach them.
 
@@ -47,6 +58,7 @@ ALB failover thresholds control how DNS and routing respond when healthy target 
 - If the question says stop advertising an ALB zone when too few targets are healthy, think DNS failover, because it marks the zone node unhealthy in DNS.
 - If the question says try unhealthy targets when healthy capacity is low, think routing failover, because the node can send traffic to all available targets.
 - If the question says an NLB cannot route to targets in a peered VPC, think IP address registration and network rules, because security groups and network ACLs must allow traffic and health checks.
+- If the question says UDP targets outside the load balancer VPC receive traffic and never answer, think IP target registration, because replies can fail for UDP.
 
 ### Remember
 

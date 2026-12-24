@@ -19,6 +19,9 @@ facts:
   - id: self-password-policy
     text: "The AWS managed IAMUserChangePassword policy lets an IAM user update their own password."
     source: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/IAMUserChangePassword.html
+  - id: source-profile-region
+    text: "A role profile in the AWS CLI config file can point source_profile at the profile that holds the starting credentials. The CLI then calls sts:AssumeRole by itself, and the role profile can set its own region."
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html#cli-role-overview
 cards:
   - id: iam-187
     q: "How can the AWS CLI select a configured IAM role for a command?"
@@ -36,6 +39,10 @@ cards:
     q: "Which AWS managed IAM policy lets an IAM user change their own console password?"
     a: "IAMUserChangePassword."
     facts: [self-password-policy]
+  - id: iam-236
+    q: "An AWS CLI profile has the `role_arn` of a role in another account. How does the CLI know which credentials to use to assume that role?"
+    a: "From `source_profile`, which names the profile with the starting credentials.\nThe CLI then calls `sts:AssumeRole` by itself. The role profile can also set its own `region`."
+    facts: [source-profile-region]
 ---
 An AWS CLI named profile can select a configured role. EC2 DryRun results and IAM policy JSON syntax help interpret authorization checks and policy validation.
 
@@ -56,5 +63,6 @@ An AWS CLI named profile can select a configured role. EC2 DryRun results and IA
 - `--profile` selects a configured named profile.
 - `DryRunOperation` means the authorization check succeeded; `UnauthorizedOperation` means it failed.
 - Separate JSON policy members with commas, but do not add a comma after the last member.
+- `source_profile` names a profile with credentials; `credential_source` names where an instance or container gets them.
 
 > **Trap:** `UnauthorizedOperation` does not mean the authorization check succeeded; it means the check failed.

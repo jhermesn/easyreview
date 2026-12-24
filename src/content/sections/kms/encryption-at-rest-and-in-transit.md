@@ -30,6 +30,9 @@ facts:
   - id: launch-wizard-sap
     text: AWS Launch Wizard for SAP supports customer managed KMS keys for EBS volume encryption.
     source: https://docs.aws.amazon.com/launchwizard/latest/userguide/launch-wizard-security.html
+  - id: key-control
+    text: You control the policy, rotation and deletion of a customer managed KMS key; an AWS owned key is managed by the AWS service, and you cannot change or audit it.
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
 cards:
   - id: kms-050
     q: "How does AWS PrivateLink help protect data in transit between a VPC and AWS services?"
@@ -55,6 +58,10 @@ cards:
     q: "Which AWS service creates and controls encryption keys that can protect an Amazon RDS database?"
     a: "AWS Key Management Service (AWS KMS) creates and controls keys and integrates with Amazon RDS encryption."
     facts: [kms, kms-integration]
+  - id: kms-137
+    q: An AI team must be able to disable and audit the key that protects its training data. Which AWS KMS key type fits?
+    a: "A customer managed key.\nAWS owned keys are free and need no work, but the customer cannot control or audit them."
+    facts: [key-control]
 revised:
   - date: 2026-12-17
     note: An unencrypted RDS instance can also be replaced by an encrypted read replica in the same Region.

@@ -36,6 +36,9 @@ facts:
   - id: import-support
     text: Not all resource types support import; a removed resource of an unsupported type cannot be imported into another stack or back into the source stack.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/refactor-stacks.html
+  - id: write-only-properties
+    text: "IaC generator cannot read write-only properties, such as a database password or the code location of a Lambda function. In most cases it turns them into template parameters, and you supply the values before the import."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/generate-IaC-write-only-properties.html
 cards:
   - id: cloudformation-241
     q: A VPC that was created by hand must be managed by a CloudFormation stack without being recreated. What operation fits, and what must the template declare for it?
@@ -73,6 +76,10 @@ cards:
     a: "No. Import supports only one level of nesting.\nA stack that has children cannot be imported."
     trap: true
     facts: [nesting]
+  - id: cloudformation-283
+    q: "IaC generator builds a CloudFormation template for an existing Lambda function, and the template asks for a parameter for the code location. Why, and what do you do?"
+    a: "The code properties are write-only, so CloudFormation cannot read them from the function.\nCheck the warnings in the console, supply the real values and then import the resource."
+    facts: [write-only-properties, iac-generator]
 ---
 These features bring resources under CloudFormation, or reorganize what it already manages, without deleting and recreating them. The mental model: change who owns a resource, not the resource.
 
@@ -103,6 +110,7 @@ These features bring resources under CloudFormation, or reorganize what it alrea
 - Each imported resource needs a `DeletionPolicy`.
 - Import and refactoring change no resource configuration.
 - Check type support before removing anything from a stack.
+- IaC generator cannot fill in write-only properties. Read its warnings before the import.
 
 > **Trap:** A successful import does not mean the template matches reality. CloudFormation did not compare the values.
 

@@ -19,6 +19,15 @@ facts:
   - id: log-filter-default
     text: "Without a log filter, AWS WAF logging covers all requests that the web ACL inspects."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-management-configure.html
+  - id: log-name-prefix
+    text: "The name of a CloudWatch Logs log group for AWS WAF logs must start with aws-waf-logs-."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-cw-logs.html#logging-cw-logs-naming
+  - id: log-bucket-prefix
+    text: "An S3 bucket for AWS WAF logs also needs a name that starts with aws-waf-logs-. Athena can then query the logs with SQL."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/logging-s3.html
+  - id: log-analytics-chain
+    text: "AWS WAF can send full logs to a Data Firehose stream that writes them to S3. Athena queries them there, and Amazon QuickSight (now Quick Sight) builds dashboards on the queries."
+    source: https://aws.amazon.com/blogs/security/enabling-serverless-security-analytics-using-aws-waf-full-logs/
 cards:
   - id: waf-041
     q: "A valid request was rejected by an AWS WAF web ACL, and the team must identify which rule stopped it. Which web ACL log fields show the deciding rule and final decision?"
@@ -28,6 +37,10 @@ cards:
     q: "A security team pays to store AWS WAF logs of every request but reads only the blocked ones. What should it change?"
     a: "Add a log filter that keeps requests with the Block action and drops the rest.\nThis cuts log volume and does not change which requests are blocked."
     facts: [log-filter, log-filter-default]
+  - id: waf-053
+    q: "A security team wants dashboards and SQL queries over all AWS WAF requests without servers. Which chain fits?"
+    a: "AWS WAF logs through Data Firehose to S3, Athena for queries and Quick Sight for dashboards.\nEvery part is managed, and you pay for the logs, storage and queries you use."
+    facts: [log-analytics-chain, log-destinations]
 ---
 Web ACL logs record what AWS WAF decided for each inspected request. An operator reads them to find out why a valid request was blocked or why an attack got through.
 
@@ -50,5 +63,6 @@ Web ACL logs record what AWS WAF decided for each inspected request. An operator
 - Log destinations: CloudWatch Logs, S3 or Data Firehose.
 - Log delivery is best effort; records can be dropped under throttling.
 - Log filters use rule actions and labels.
+- The names of log groups and S3 buckets for AWS WAF logs start with `aws-waf-logs-`.
 
 > **Trap:** WAF logs are not a complete audit of every request: delivery is best effort.

@@ -45,6 +45,9 @@ facts:
   - id: rdp-sign-on
     text: "Fleet Manager in Systems Manager can open a Remote Desktop connection to Windows Server instances, and a user signed in to the console through IAM Identity Center can connect with that identity. This Remote Desktop feature works only with Windows Server."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager-remote-desktop-connections.html
+  - id: member-admin-policy
+    text: The AWS managed policy AWSSSOMemberAccountAdministrator grants full administration of IAM Identity Center, such as creating users, permission sets and assignments, to the identity it is attached to.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/security-iam-awsmanpol.html
 cards:
   - id: iam-identity-center-019
     q: A security team wants to run daily IAM Identity Center administration without signing in to the AWS Organizations management account. What should be configured?
@@ -98,6 +101,11 @@ cards:
     q: "Administrators should open Remote Desktop sessions to Windows Server EC2 instances with their IAM Identity Center sign-in. Which feature supports this, and does it cover Linux?"
     a: "**Fleet Manager Remote Desktop** in AWS Systems Manager. It works only with Windows Server instances."
     facts: [rdp-sign-on]
+  - id: iam-identity-center-057
+    q: A member account is registered as IAM Identity Center delegated administrator, but its users still cannot manage assignments. What do they need?
+    a: Permissions of their own, such as the managed policy `AWSSSOMemberAccountAdministrator` in a permission set.
+    trap: true
+    facts: [member-admin-policy, delegated-admin]
 ---
 In an organization, IAM Identity Center gives one place to grant workforce access to many accounts. Running it well means limiting who works in the management account, automating assignments, and planning for failures.
 

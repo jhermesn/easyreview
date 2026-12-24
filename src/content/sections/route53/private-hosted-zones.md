@@ -36,6 +36,9 @@ facts:
   - id: fallback-exceptions
     text: "Public DNS fallback applies only to names that do not exist in the private zone. The zone apex always exists because of its SOA and NS records, and names that match a wildcard record exist too, so those queries never fall back."
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-public-dns-fallback.html#hosted-zone-private-public-dns-fallback-how-it-works
+  - id: cross-account-association
+    text: To associate a private hosted zone with a VPC of another account, the zone owner first authorizes the VPC and the VPC owner then makes the association, with the CLI, an SDK or the API and not the console.
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-associate-vpcs-different-accounts.html
 cards:
   - id: route53-020
     q: "A team needs DNS records that are available to resources in selected VPCs. What Route 53 feature fits?"
@@ -75,6 +78,10 @@ cards:
     q: "A Route 53 private hosted zone overrides a few names of a public domain, and the team copies all the other public records into it. What removes the copies?"
     a: "**Public DNS fallback on the private hosted zone**, which needs the ADVANCED tier.\nNames missing from the private zone then get the public answer."
     facts: [fallback-tier, fallback-exceptions]
+  - id: route53-127
+    q: A VPC in account B must resolve names from a Route 53 private hosted zone in account A. Which account does what?
+    a: "Account A authorizes the VPC, then account B associates it with the zone.\nBoth steps use the CLI, an SDK or the API, not the console."
+    facts: [cross-account-association]
 revised:
   - date: 2026-11-21
     note: A private hosted zone can now enable public DNS fallback, so names missing from the zone are retried against public DNS instead of returning NXDOMAIN.
@@ -96,6 +103,7 @@ For public DNS hostnames on EC2 instances with public IPv4 addresses, both VPC D
 - If the question says a public name fails only inside a VPC with a matching private zone, think a missing private record, because Resolver does not fall back to public DNS unless public DNS fallback is enabled on the zone.
 - If the question says one hostname needs separate internal and external answers, think split-view DNS, because public and private zones can share the name.
 - If the question says keep public answers for names that a private zone does not have, think public DNS fallback on the ADVANCED tier, because it replaces copied records.
+- If the question says a private hosted zone and a VPC in different accounts, think authorize and then associate, because each owner must agree.
 
 ### Remember
 

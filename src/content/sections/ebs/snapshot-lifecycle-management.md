@@ -62,6 +62,18 @@ facts:
   - id: restore-backup
     text: "An EBS snapshot can be used to create a replacement volume."
     source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-restoring-volume.html
+  - id: dlm-copy-encryption
+    text: "A DLM cross-Region copy rule can encrypt copies of unencrypted snapshots with a KMS key that you choose for the destination Region; the DLM role must have access to that key."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-ami-policy.html
+  - id: dlm-min-interval
+    text: "The shortest interval of a DLM snapshot schedule is one hour."
+    source: https://docs.aws.amazon.com/dlm/latest/APIReference/API_CreateRule.html
+  - id: archive-tier-place
+    text: "Archiving an EBS snapshot moves it to the EBS Snapshots Archive tier; to use it again, you restore it to the standard tier."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html
+  - id: snapshot-buckets
+    text: "EBS snapshots are stored in S3 buckets that you can't access directly, so the S3 console and API don't show them."
+    source: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html
 cards:
   - id: ebs-004
     q: Does AWS automatically create backups for an EBS volume with no configured backup policy?
@@ -120,6 +132,20 @@ cards:
     q: "An EBS volume enters the error state after a hardware failure. How can the data be recovered?"
     a: "The volume data is unrecoverable. Create a replacement volume from a suitable snapshot."
     facts: [volume-error, restore-backup]
+  - id: ebs-145
+    q: "A workload on EBS may lose at most five minutes of data. Can Amazon Data Lifecycle Manager snapshots meet this recovery point?"
+    a: "No. The shortest schedule interval is one hour, so a snapshot can be an hour old."
+    trap: true
+    facts: [dlm-min-interval]
+  - id: ebs-146
+    q: "Unencrypted EBS snapshots must reach a second Region encrypted with a customer managed key. How can Amazon Data Lifecycle Manager do it?"
+    a: "Turn on encryption in the cross-Region copy rule and choose a KMS key of the destination Region.\nThe DLM role needs access to that key."
+    facts: [dlm-copy-encryption]
+  - id: ebs-147
+    q: "After an EBS snapshot is archived, in which S3 bucket can you find it?"
+    a: "In none that you can open. It moves to the EBS Snapshots Archive tier, and you manage it through Amazon EC2."
+    trap: true
+    facts: [archive-tier-place, snapshot-buckets]
 ---
 Data Lifecycle Manager (DLM) automates EBS snapshot and EBS-backed Amazon Machine Image (AMI) management. An AMI is the machine image used to launch an EC2 instance. DLM applies a schedule and retention rules, which decide how long backups remain.
 
@@ -147,5 +173,6 @@ Data Lifecycle Manager (DLM) automates EBS snapshot and EBS-backed Amazon Machin
 - DLM manages only resources it created, including EBS-backed AMIs.
 - Retention can use count or age, with one retention type across a policy's schedules.
 - DLM has no additional service fee. Snapshot storage, copies and FSR can incur charges.
+- DLM: shortest interval one hour.
 
 > **Trap:** A DLM policy cannot clean up snapshots created manually or by AWS Backup. Manage those through the mechanism that owns them.

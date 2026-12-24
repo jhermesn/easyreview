@@ -24,7 +24,8 @@
                 "resource-access-manager/resource-sharing-and-invitations",
                 "resource-access-manager/basics",
                 "multi-account-strategy/account-boundaries-and-shared-services",
-                "reference-architectures/secure-multi-account-access"
+                "reference-architectures/secure-multi-account-access",
+                "organizations/deny-conditions-for-tags-and-exceptions"
               ]
             },
             {
@@ -1726,7 +1727,9 @@
                 "emr/distributed-processing-workloads",
                 "data-exchange/third-party-data",
                 "reference-architectures/streaming-data-lake",
-                "redshift/basics"
+                "redshift/basics",
+                "athena/s3-log-queries-and-permissions",
+                "athena/basics"
               ]
             },
             {
@@ -1785,7 +1788,8 @@
               "sections": [
                 "kinesis-data-streams/shards-partition-keys-and-capacity",
                 "direct-connect/connections-lags-and-gateways",
-                "snow-family/offline-transfer-and-edge-devices"
+                "snow-family/offline-transfer-and-edge-devices",
+                "snow-family/basics"
               ]
             },
             {

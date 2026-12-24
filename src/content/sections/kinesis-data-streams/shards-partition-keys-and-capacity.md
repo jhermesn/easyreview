@@ -100,6 +100,9 @@ facts:
   - id: producer-reduce-throughput
     text: When PutRecords exceeds available throughput, AWS recommends sending smaller requests or reducing their frequency.
     source: https://docs.aws.amazon.com/kinesis/latest/APIReference/API_PutRecords.html#API_PutRecords_Errors
+  - id: client-side-encryption
+    text: "With client-side encryption, the producer application encrypts data before it writes to a Kinesis data stream, and the consumer decrypts it; server-side encryption needs no cryptographic work in either one."
+    source: https://aws.amazon.com/kinesis/data-streams/faqs/
 cards:
   - id: kinesis-data-streams-039
     q: How can a Kinesis Data Streams producer reduce pressure when PutRecords exceeds available throughput?
@@ -267,5 +270,6 @@ Kinesis Data Streams shard capacity builds on real-time streams. A shard is an o
 - October 2025: AWS introduced records up to 10 MiB. The default maximum remains 1 MiB; `UpdateMaxRecordSize` accepts 1024 to 10240 KiB.
 - Large records use intermittent burst capacity. Check Region support and downstream limits, including Firehose destination restrictions.
 - API connections require TLS 1.2; AWS recommends TLS 1.3.
+- Server-side encryption: no producer change. Client-side encryption: producer and consumer code.
 
 > **Trap:** A larger allowed record does not create a higher sustained shard write rate. Separate the per-record size setting from sustained capacity.

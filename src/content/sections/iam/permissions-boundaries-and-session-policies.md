@@ -44,6 +44,12 @@ facts:
   - id: scp-account-cap
     text: A service control policy sets the maximum available permissions for the IAM users and roles of the member accounts in an organization, and grants nothing.
     source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  - id: boundary-removal-actions
+    text: "Removing the permissions boundary of a role can widen its permissions, because everything its permissions policies grant then applies. The API operation is DeleteRolePermissionsBoundary."
+    source: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteRolePermissionsBoundary.html
+  - id: boundary-not-inherited
+    text: "A boundary limits only the identity it is set on. A delegated administrator can create a user with access that the administrator does not have, unless a condition forces a boundary on each new identity."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html#access_policies_boundaries-delegate
 cards:
   - id: iam-004
     q: A team wants to cap the permissions identity policies can grant to an IAM role. Which IAM feature should it
@@ -84,6 +90,11 @@ cards:
     a: "No. A boundary goes on an IAM user or role, never on a group.\nSet it on each member, or on the role the members assume. A cap on whole member accounts is an SCP instead."
     trap: true
     facts: [boundary-entities, scp-account-cap]
+  - id: iam-240
+    q: "A delegated IAM administrator with a permissions boundary creates a role. The new role reaches services outside the boundary of the administrator. Why, and what closes the gap?"
+    a: "A boundary does not pass to the identities that its holder creates.\nAllow `iam:CreateRole` only when `iam:PermissionsBoundary` equals the approved policy, so each new role carries the boundary."
+    trap: true
+    facts: [boundary-not-inherited, require-boundary]
 revised:
   - date: 2026-12-10
     note: Delegated administration must also protect the delegate's boundary and administrator identities.
@@ -113,5 +124,6 @@ Permissions boundaries let an administrator delegate IAM management while limiti
 - A boundary can apply to a user or role, but not to a user group or a service-linked role. It does not grant access.
 - Session policies cannot add permissions to the role's identity policies.
 - Explicit denies still apply to direct resource-policy grants.
+- Delegation has three parts: require the boundary at creation, deny its removal, and protect the boundary policy from edits.
 
 > **Trap:** A boundary does not grant permissions. An identity policy must also allow the action.

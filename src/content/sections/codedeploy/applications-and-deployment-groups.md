@@ -78,6 +78,9 @@ facts:
   - id: cfn-resources
     text: AWS CloudFormation provisions and configures the AWS resources described in a template.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  - id: service-role-policies
+    text: "The CodeDeploy service role uses the AWSCodeDeployRole policy for EC2/On-Premises deployments, AWSCodeDeployRoleForECS or its Limited version for Amazon ECS, and AWSCodeDeployRoleForLambda for Lambda."
+    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/getting-started-create-service-role.html
 cards:
   - id: codedeploy-075
     q: How can new EC2 instances install the CodeDeploy agent at startup?
@@ -125,6 +128,10 @@ cards:
     a: "No. CodeDeploy releases application content onto compute targets.\nUse AWS CloudFormation to create the infrastructure, then CodeDeploy to release the application on it."
     trap: true
     facts: [app-content, cfn-resources]
+  - id: codedeploy-082
+    q: "A CodeDeploy service role for deployments to EC2 instances has the `AWSCodeDeployRoleForECS` policy and fails. Which managed policy does it need?"
+    a: "`AWSCodeDeployRole`, the policy for EC2/On-Premises deployments."
+    facts: [service-role-policies]
 ---
 CodeDeploy uses an application to keep release resources together. A revision is a version to deploy; a deployment group identifies where it goes; a deployment configuration defines the rollout rules.
 
@@ -160,5 +167,6 @@ In-place updates existing servers. Blue/green moves traffic from an original env
 - Up to three tag groups, each with up to ten tags.
 - Tags use OR within a group and AND across groups.
 - Deployment configurations govern both rollout pace and success conditions.
+- Service role policy by platform: `AWSCodeDeployRole` for EC2/On-Premises, `AWSCodeDeployRoleForECS`, `AWSCodeDeployRoleForLambda`.
 
 > **Trap:** Putting every tag in one group broadens selection: an instance needs only one matching tag in that group.

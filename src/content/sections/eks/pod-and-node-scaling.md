@@ -46,6 +46,21 @@ facts:
   - id: keda-events
     text: "KEDA is an event-driven autoscaler for Kubernetes that scales containers by the number of events to process and works with the Horizontal Pod Autoscaler."
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/event-driven-auto-scaling-with-eks-pod-identity-and-keda.html
+  - id: cni-custom
+    text: "With custom networking, the VPC CNI gives Pods addresses from other subnets than the one of the node. This helps when the node subnet runs out of IPv4 addresses."
+    source: https://docs.aws.amazon.com/eks/latest/userguide/cni-custom-network.html
+  - id: cni-second-cidr
+    text: "The subnets for custom networking can come from an additional CIDR block that you associate with the VPC."
+    source: https://docs.aws.amazon.com/eks/latest/userguide/cni-custom-network-tutorial.html#custom-networking-configure-vpc
+  - id: ip-family-fixed
+    text: "You choose IPv4 or IPv6 when you create an EKS cluster and cannot change it later."
+    source: https://docs.aws.amazon.com/eks/latest/userguide/cni-ipv6.html
+  - id: low-requests-sprawl
+    text: "If CPU requests are set too low, an application runs many more Pods than it needs, and an HPA target such as 50 percent CPU multiplies the effect."
+    source: https://docs.aws.amazon.com/eks/latest/best-practices/node_and_workload_efficiency.html#_pod_sprawl
+  - id: vpa-audit
+    text: "AWS advises running the Vertical Pod Autoscaler in auditing mode, where it suggests requests and limits from observed metrics and does not change or restart Pods."
+    source: https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-compute.html#_right_size_your_workloads
 diagrams:
   - id: eks-scaling-layers
     title: Replica demand and node capacity are separate
@@ -137,6 +152,19 @@ cards:
     q: "Does an Amazon EKS cluster need a separate Horizontal Pod Autoscaler installation to scale Pods?"
     a: "No. HPA is a Kubernetes API resource. It still needs a metrics source."
     facts: [hpa-built-in, hpa-metrics]
+  - id: eks-143
+    q: "An EKS cluster cannot start new Pods because the node subnet has no free IPv4 addresses. How can Pods get addresses without a new cluster?"
+    a: "Use VPC CNI custom networking with subnets from an additional VPC CIDR block.\nChanging the cluster to IPv6 is not possible after creation."
+    trap: true
+    facts: [cni-custom, cni-second-cidr, ip-family-fixed]
+  - id: eks-144
+    q: "An EKS service has steady traffic, but the Horizontal Pod Autoscaler keeps running far more Pods than expected with a CPU target of 50 percent. What do you check first?"
+    a: "The CPU request of the Pods.\nA request far below the real use leads to many more Pods than needed. Correct the request, then look at the target."
+    facts: [low-requests-sprawl]
+  - id: eks-145
+    q: "A team needs better CPU and memory requests for Pods in Amazon EKS but accepts no automatic restarts. What fits?"
+    a: "The Vertical Pod Autoscaler in auditing mode, which only gives recommendations.\nReview them and test them outside production first."
+    facts: [vpa-audit]
 ---
 EKS scaling has separate workload and compute decisions. The Horizontal Pod Autoscaler (HPA) changes the number of Pod replicas. A node autoscaler supplies machines where those Pods can run. More requested replicas need somewhere to fit.
 
@@ -166,5 +194,7 @@ EKS scaling has separate workload and compute decisions. The Horizontal Pod Auto
 ### Remember
 
 - The HPA walkthrough documents a five-minute default scale-down timeframe; it is configurable.
+- The IP family of an EKS cluster is fixed at creation.
+- Correct CPU requests come before HPA targets.
 
 > **Trap:** HPA changes Pod replicas, but it does not add nodes. Unschedulable Pods need compatible node capacity.

@@ -37,6 +37,9 @@ facts:
   - id: managed-mlflow
     text: "Fully managed MLflow on SageMaker AI tracks experiments and monitors the performance of models and AI applications in one tool."
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html#mlflow
+  - id: registry-cards
+    text: A model version in SageMaker Model Registry includes a simplified model card, with details such as intended use and risk rating.
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-details.html
 cards:
   - id: sagemaker-ai-020
     q: A team must automate data preparation, training, evaluation and registration of models as repeatable steps. Which SageMaker AI feature fits?
@@ -67,6 +70,10 @@ cards:
     q: "How does SageMaker Model Registry help teams manage models for production?"
     a: "It catalogs models for production and manages their versions."
     facts: [registry]
+  - id: sagemaker-ai-154
+    q: Reviewers want to see the intended use and risk rating of each registered model version. Must the team keep separate documents outside SageMaker Model Registry?
+    a: No. Each model version in the registry includes a simplified model card with that information.
+    facts: [registry-cards]
 ---
 MLOps applies DevOps habits to ML: automated, repeatable pipelines, versioned models, monitoring in production and retraining when the world changes. SageMaker AI has a tool for each step and for documenting models.
 

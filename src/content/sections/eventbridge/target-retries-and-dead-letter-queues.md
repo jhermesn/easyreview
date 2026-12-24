@@ -62,6 +62,9 @@ facts:
   - id: scheduler-dlq-details
     text: "A DLQ message from EventBridge Scheduler holds the details of the failed invocation and any response of the target, with attributes such as ERROR_CODE, ERROR_MESSAGE and RETRY_ATTEMPTS."
     source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/configuring-schedule-dlq.html
+  - id: retry-limits
+    text: "A target retry policy accepts a maximum event age of 60 to 86,400 seconds (24 hours) and 0 to 185 retries. Retries stop at the first limit reached."
+    source: https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_RetryPolicy.html
   - id: bus-key
     text: EventBridge encrypts an event bus with an AWS owned key by default, and you can choose a customer managed KMS key for it; events from AWS services stay encrypted with an AWS owned key.
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-encryption-event-bus-cmkey.html
@@ -183,6 +186,11 @@ cards:
     q: "An Amazon EventBridge Scheduler schedule fails to invoke its target, and its DLQ holds a message. Where do you see why it failed?"
     a: "In the attributes of the message, such as `ERROR_CODE` and `ERROR_MESSAGE`. The body has the details of the invocation."
     facts: [scheduler-dlq-details]
+  - id: eventbridge-101
+    q: "An EventBridge rule target may be down for two days. Can a longer retry policy keep the events until it returns?"
+    a: "No. The maximum event age is 24 hours.\nAdd a dead-letter queue to the target, or the events are dropped when the retries end."
+    trap: true
+    facts: [retry-limits, exhaustion]
   - id: eventbridge-084
     q: "A policy requires custom application events on an Amazon EventBridge bus to be encrypted with a key that the company controls. What do you configure?"
     a: "A **customer managed KMS key on the event bus**.\n- By default the bus uses an AWS owned key."
@@ -218,5 +226,6 @@ The DLQ must be a standard SQS queue in the rule's Region. Its resource policy, 
 - Bus-processing encryption failures and target-delivery failures use their respective configured DLQs.
 - API destinations retry HTTP 401, 407, 409, 429 and 5xx, but not other 4xx responses.
 - An SQS target encrypted with a customer managed key needs the EventBridge service principal to have `kms:Decrypt` and `kms:GenerateDataKey` in the key policy. AWS owned key encryption is unsupported for SQS targets and target DLQs.
+- Retry policy limits: at most 24 hours and 185 retries.
 
 > **Trap:** Configuring retries does not retain an event forever. After the retry policy is exhausted, an event without a DLQ is dropped.

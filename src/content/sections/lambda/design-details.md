@@ -60,6 +60,9 @@ facts:
   - id: reuse-cache
     text: Static assets cached in /tmp can be reused by subsequent invocations in the same environment.
     source: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html#best-practices
+  - id: env-not-evaluated
+    text: "Lambda doesn't evaluate environment variables before the invocation: every value is a literal string, so any expansion must happen in the function code."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html
 cards:
   - id: lambda-033
     q: A same-account Lambda client uses IAM authorization for EFS. Must both its role policy and the EFS file-system policy contain an allow for every action?
@@ -120,6 +123,11 @@ cards:
     facts:
       - reuse-cache
       - persistent-result
+  - id: lambda-236
+    q: "An AWS Lambda environment variable is set to an expression that refers to another variable. What does the function code read?"
+    a: "The literal text of the expression. Lambda doesn't expand environment variables before the invocation.\nResolve the reference in the function code."
+    trap: true
+    facts: [env-not-evaluated]
 ---
 Lambda clients and function URLs use different access controls for file systems, callers, and browser requests, and environment variables have their own encryption choices. Knowing which policy or setting applies helps identify the missing permission or configuration.
 
@@ -151,5 +159,6 @@ Lambda clients and function URLs use different access controls for file systems,
 - Cross-account `AWS_IAM` function URL access needs both invocation actions on the caller and corresponding target-side permissions.
 - Function URL CORS settings specify origins, methods, and request headers.
 - Environment variables are encrypted at rest by default; helpers add client-side encryption, and the function must decrypt.
+- Environment variable values are literal strings; Lambda does not expand them.
 
 > **Trap:** Same-account EFS IAM client authorization does not require an allow in both policies. An applicable explicit deny still overrides an allow.

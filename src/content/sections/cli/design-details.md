@@ -43,6 +43,9 @@ facts:
   - id: development-federation
     text: "AWS recommends federation through an identity provider, such as IAM Identity Center, instead of IAM user credentials for application development."
     source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-format-profile
+  - id: terminate-dry-run
+    text: "For EC2 TerminateInstances, a dry run checks the permission and terminates nothing. The answer is DryRunOperation with permission and UnauthorizedOperation without it."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_TerminateInstances.html#API_TerminateInstances_RequestParameters
 cards:
   - id: cli-001
     q: A script uses the AWS CLI to inventory resources across a paginated list operation. Does it
@@ -76,6 +79,11 @@ cards:
     q: "A developer plans to copy an AWS CLI credentials file into a shared project folder. How should the developer handle authentication?"
     a: "Keep credential files private and prefer federation for development. The shared files are plaintext, so copying them can expose credentials."
     facts: [plaintext-files, development-federation]
+  - id: cli-020
+    q: "The AWS CLI command `aws ec2 terminate-instances --dry-run` returns `UnauthorizedOperation`. What does this say about the caller and the instance?"
+    a: "The caller has no permission to terminate the instance, and nothing was terminated.\nWith the permission, the answer is `DryRunOperation`, and the instance still keeps running."
+    trap: true
+    facts: [terminate-dry-run]
 ---
 The AWS CLI can use console sign-in for local development and follow service pages for supported list commands. Console login supplies temporary credentials; pagination lets scripts collect complete results without requesting every page themselves.
 

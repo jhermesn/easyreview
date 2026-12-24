@@ -50,6 +50,9 @@ facts:
   - id: push-repository-scope
     text: "For private Amazon ECR image pushes, an IAM policy can restrict push permissions to the full ARN of the intended repository; registry authentication also requires an authorization token."
     source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-push-iam.html
+  - id: tag-exclusions
+    text: "In ECR, IMMUTABLE_WITH_EXCLUSION makes all tags immutable except those that match the filters, and MUTABLE_WITH_EXCLUSION makes all tags mutable except those that match."
+    source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ecr.TagMutability.html
 cards:
   - id: ecr-002
     q: A team must prevent release tags in an ECR repository from being overwritten. Which setting
@@ -97,6 +100,11 @@ cards:
     q: "Which encryption algorithm protects images in an Amazon ECR repository that uses the default encryption setting?"
     a: "AES-256 with Amazon S3-managed keys. Choose AWS KMS encryption when creating the repository if required."
     facts: [repository-encryption-default]
+  - id: ecr-055
+    q: "Which Amazon ECR setting protects only the image tags that match a filter?"
+    a: "`MUTABLE_WITH_EXCLUSION`: the other tags can still move.\n`IMMUTABLE_WITH_EXCLUSION` is the opposite: every tag is protected except the matches, such as `latest`."
+    trap: true
+    facts: [tag-exclusions]
 revised:
   - date: 2026-12-17
     note: "Added the regional registry endpoint format, repository-scoped push access, and the default image encryption algorithm."
@@ -133,5 +141,6 @@ Amazon ECR stores container images in repositories. A private registry groups an
 - With basic scanning, configure scan-on-push filters for automatic scans. Unmatched repositories require manual scans.
 - CreateRepository defaults to `MUTABLE`.
 - Reusing an immutable tag returns `ImageTagAlreadyExistsException`.
+- `IMMUTABLE_WITH_EXCLUSION`: matching tags stay mutable.
 
 > **Trap:** A mutable tag can be overwritten. Use an immutable tag to prevent reuse, or pull by digest to select a specific manifest.

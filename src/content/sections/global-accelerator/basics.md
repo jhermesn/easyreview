@@ -15,6 +15,12 @@ facts:
   - id: anycast
     text: "Clients reach Global Accelerator's static IP addresses at a nearby AWS edge location, because the edge network announces those addresses as anycast."
     source: https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html
+  - id: pricing-parts
+    text: Global Accelerator costs a fixed hourly fee for each accelerator plus a premium per GB on top of the normal data transfer charges.
+    source: https://aws.amazon.com/global-accelerator/pricing/
+  - id: cloudfront-pricing
+    text: With pay-as-you-go pricing, Amazon CloudFront charges for data transfer out of its edge locations and for HTTP or HTTPS requests.
+    source: https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/
 cards:
   - id: global-accelerator-013
     q: "How do AWS Global Accelerator static IP addresses direct clients to an AWS edge location?"
@@ -32,6 +38,10 @@ cards:
     q: "A global application needs fixed IP addresses and traffic routed over the AWS global network to regional endpoints. Which service fits?"
     a: "AWS Global Accelerator provides static IP addresses at AWS edge locations and routes traffic to regional endpoints over the AWS global network."
     facts: [fixed-entry]
+  - id: global-accelerator-014
+    q: How do the charges of AWS Global Accelerator and pay-as-you-go Amazon CloudFront differ?
+    a: "Global Accelerator: a fixed hourly fee and a premium per GB.\nCloudFront: data transfer out and requests."
+    facts: [pricing-parts, cloudfront-pricing]
 revised:
   - date: 2026-11-23
     note: The card now tests how anycast directs clients to the AWS edge.
@@ -58,5 +68,6 @@ AWS Global Accelerator sends users onto the AWS global network close to them to 
 ### Remember
 
 - Accelerators for local and global users.
+- Global Accelerator charges by the hour even with no traffic.
 
 > **Trap:** Global Accelerator does not cache content; CloudFront does.

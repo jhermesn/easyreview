@@ -2,6 +2,10 @@
 title: Central configuration policies
 level: professional
 order: 30
+revised:
+  - date: 2026-12-24
+    note: "Central configuration of Security Hub CSPM is now a legacy feature; AWS recommends declarative policies of AWS Organizations, and an organization cannot use both."
+    cards: [security-hub-006]
 facts:
   - id: central-prereq
     text: Central configuration requires Organizations integration and a delegated administrator.
@@ -66,11 +70,26 @@ facts:
   - id: disassociate
     text: Dissociating a policy does not revert its settings; apply a replacement policy or switch to self-managed and change settings.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/configuration-policies-overview.html#configuration-policies-considerations
+  - id: declarative-policies
+    text: "Security Hub CSPM policies are declarative policies of AWS Organizations. They set where CSPM is on, which standards and controls are enabled and which control parameters apply, for the root, OUs or accounts and for chosen Regions."
+    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html#security-hub-cspm-policies-features
+  - id: declarative-new-accounts
+    text: "A declarative policy also applies to new accounts when they join the organization, and governed accounts cannot change the settings it defines."
+    source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html#security-hub-cspm-policies-features
+  - id: central-legacy
+    text: "Central configuration is now a legacy feature. AWS recommends declarative policies for managing CSPM in an organization."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/central-configuration-intro.html
+  - id: mutually-exclusive
+    text: "An organization cannot use both. Attaching a CSPM declarative policy to any target turns central configuration off for the whole organization."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/central-configuration-intro.html
 cards:
   - id: security-hub-006
     q: An AWS Security Hub CSPM team needs consistent standards and controls across OUs and Regions. How should it configure them?
-    a: Use Organizations, a delegated administrator, and central configuration. Create and associate configuration policies in the home Region; they apply in home and linked Regions.
+    a: "Use Security Hub CSPM declarative policies of AWS Organizations, attached to the root, OUs or accounts.\nAn organization that still uses central configuration, a legacy feature, associates configuration policies from the home Region through its delegated administrator."
     facts:
+      - declarative-policies
+      - declarative-new-accounts
+      - central-legacy
       - central-prereq
       - central-admin
       - central-home
@@ -129,6 +148,11 @@ cards:
     a: CSPM enablement, enabled security standards, controls to enable or disable, and supported custom control parameters.
     facts:
       - central-settings
+  - id: security-hub-045
+    q: "An administrator attaches one Security Hub CSPM declarative policy to a single test account while the organization uses central configuration. What happens?"
+    a: "Central configuration turns off for the whole organization.\nThe two cannot run together, even when the policy targets one account."
+    trap: true
+    facts: [mutually-exclusive]
 diagrams:
   - id: security-hub-policy-inheritance
     title: Configuration policy association and inheritance
@@ -189,7 +213,7 @@ diagrams:
       - An OU without a direct association inherits the policy.
       - The member inherits unless a direct policy or self-managed designation overrides inheritance.
 ---
-Security Hub CSPM central configuration applies consistent service, standard, and control settings across an organization. A configuration policy is a complete set of those settings. An organizational unit (OU) groups accounts in the organization hierarchy; policy inheritance lets child accounts receive their parent's configuration.
+Security Hub CSPM central configuration applies consistent service, standard, and control settings across an organization. A configuration policy is a complete set of those settings. An organizational unit (OU) groups accounts in the organization hierarchy; policy inheritance lets child accounts receive their parent's configuration. AWS now treats central configuration as a legacy feature and recommends declarative policies of AWS Organizations.
 
 ### How it works
 
@@ -210,10 +234,10 @@ Central configuration normally keeps global-resource controls, checks for resour
 
 ### Exam cues
 
-- If the question says enforce the same standards across existing and new accounts and Regions, think central configuration policies, because policies apply settings across the hierarchy and linked Regions.
 - If the question says enable future controls automatically, think a disabled-controls list, because unlisted controls remain enabled.
 - If the question says an account needs independent Regional settings, think self-managed designation, because centrally managed targets are configured only by the delegated administrator.
 - If the question says policy removed but controls stay disabled, think apply a replacement configuration, because dissociation does not restore earlier values.
+- If the question says a new organization-wide setup of Security Hub CSPM, think declarative policies, because central configuration is legacy.
 
 ### Remember
 
@@ -221,5 +245,6 @@ Central configuration normally keeps global-resource controls, checks for resour
 - Associate a policy before it takes effect.
 - Each account or OU uses one complete policy, with direct application overriding inheritance.
 - Policies cover home and linked Regions; they do not configure the Config recorder.
+- Declarative policies and central configuration exclude each other.
 
 > **Trap:** A child policy does not add selected controls to its parent's policy. It replaces the inherited configuration with a complete policy.

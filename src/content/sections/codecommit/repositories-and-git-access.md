@@ -45,6 +45,12 @@ facts:
   - id: cloud9
     text: "AWS Cloud9, a browser-based development environment that can clone a CodeCommit repository, is no longer available to new customers."
     source: https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html
+  - id: iam-git-scope
+    text: "IAM offers Git credentials, SSH keys and access keys for signing in to CodeCommit repositories."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_ssh-keys.html
+  - id: gitlab-connection
+    text: "For a GitLab source, CodePipeline uses a connection resource that you create for GitLab."
+    source: https://docs.aws.amazon.com/codepipeline/latest/userguide/connections-gitlab.html
   - id: large-files
     text: "For large files that change often, AWS suggests Amazon S3 versioning instead of CodeCommit, because Git may have to rebuild long chains of differences."
     source: https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html#welcome-alternate-services
@@ -110,6 +116,11 @@ cards:
     q: "A team using AWS CodePipeline deploys several times a day from one main branch. Which branching model fits, Gitflow or GitHub Flow?"
     a: "**GitHub Flow**. Short-lived branches merge into main and deploy at once.\nGitflow suits scheduled releases with a develop branch and release branches."
     facts: [github-flow, github-flow-fit, gitflow, gitflow-limits]
+  - id: codecommit-043
+    q: "Can IAM Git credentials give CodePipeline access to a GitLab repository?"
+    a: "No. IAM Git credentials and SSH keys are for CodeCommit.\nCreate a connection to GitLab and use its ARN in the source action."
+    trap: true
+    facts: [iam-git-scope, gitlab-connection]
 ---
 CodeCommit hosts private Git repositories so a team can track file history without running a source control server. Git is the version control system; a repository is the collection of files and their history.
 
@@ -145,5 +156,6 @@ CodeCommit hosts private Git repositories so a team can track file history witho
 - CodeCommit encrypts stored repository data and uses HTTPS or SSH for encrypted transfer.
 - New customer sign-ups reopened on November 24, 2025, following the July 2024 de-emphasis.
 - Use the Git endpoint for the repository's Region.
+- IAM Git credentials work with CodeCommit only.
 
 > **Trap:** An SSH key or static Git password does not make temporary credentials usable. Use git-remote-codecommit or the AWS CLI credential helper for temporary or federated access.

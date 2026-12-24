@@ -71,6 +71,9 @@ facts:
   - id: replica-chain-load
     text: "In a chain of RDS for PostgreSQL read replicas, each replica sends the changes to the next one, which takes that work off the source. A chain has at most three levels."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PostgreSQL.Replication.ReadReplicas.Cascading.html
+  - id: sqlserver-cross-region
+    text: RDS for SQL Server Enterprise Edition supports read replicas, also in another Region; an encrypted source needs a KMS key of the replica Region.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.ReadReplicas.html
 diagrams:
   - id: rds-regional-replica-promotion
     title: Cross-Region replica before and after promotion
@@ -191,6 +194,10 @@ cards:
     q: "An RDS for PostgreSQL source is busy sending changes to many read replicas. How can the team add replicas with less load on it?"
     a: "Create new replicas from an existing replica, in a chain of up to three levels.\nEach level is another asynchronous copy, so the last replica can be further behind the source."
     facts: [replica-chain, replica-chain-load, async-reads]
+  - id: rds-195
+    q: Can Amazon RDS for SQL Server keep a read replica in another Region for recovery, as MySQL can?
+    a: "Yes, with Enterprise Edition.\nFor an encrypted source, name a KMS key of the replica Region."
+    facts: [sqlserver-cross-region]
 ---
 
 A read replica is a database copy used to move read queries away from an RDS source. Supported replicas can also provide a recovery copy in another Region. The RDS read-replica guide explains that replication is asynchronous: the source can commit a write before the replica receives it.

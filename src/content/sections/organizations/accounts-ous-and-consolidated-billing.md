@@ -83,6 +83,12 @@ facts:
   - id: account-invitation
     text: "The management account invites an existing AWS account, and an authorized administrator of the invited account must accept for it to join."
     source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_invites.html
+  - id: create-account-caller
+    text: "The Organizations CreateAccount operation can be called only from the management account."
+    source: https://docs.aws.amazon.com/organizations/latest/APIReference/API_CreateAccount.html
+  - id: create-account-role
+    text: "The RoleName parameter of CreateAccount names the administrator role that Organizations creates in the new account; the default is OrganizationAccountAccessRole."
+    source: https://docs.aws.amazon.com/organizations/latest/APIReference/API_CreateAccount.html
 diagrams:
   - id: organizations-policy-tree
     title: Policy inheritance follows the account path
@@ -195,6 +201,10 @@ cards:
     q: "How does an existing AWS account join an AWS Organizations organization by invitation?"
     a: "The management account sends an invitation and an authorized administrator of the invited account accepts it."
     facts: [account-invitation]
+  - id: organizations-080
+    q: "Which account can call the AWS Organizations operation `CreateAccount`, and what does `RoleName` set?"
+    a: "Only the management account can call it.\n`RoleName` names the administrator role that Organizations creates in the new account."
+    facts: [create-account-caller, create-account-role]
 ---
 
 AWS Organizations groups accounts for central management and billing. An organizational unit (OU) is a folder for accounts or other OUs; policies inherited through that folder hierarchy apply to its accounts.
@@ -227,5 +237,6 @@ For activity alerts, configure a CloudTrail trail and an EventBridge rule in `us
 - All features is the default.
 - Billing combines charges and discounts, without granting resource access.
 - Organization activity monitoring uses `us-east-1`.
+- `CreateAccount`: management account only. `RoleName` sets the administrator role of the new account.
 
 > **Trap:** Moving an account does not automatically delete a role that trusts its former management account.

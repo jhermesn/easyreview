@@ -48,6 +48,21 @@ facts:
   - id: group-default-action
     text: "An AWS WAF rule group can be reused in web ACLs and has no default action of its own; individual rules specify their actions."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-groups.html
+  - id: rate-no-allow
+    text: "A rate-based rule can Block, Count or challenge the requests above its limit. Allow is the one action it cannot use."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-high-level-settings.html
+  - id: anti-ddos-group
+    text: "AWSManagedRulesAntiDDoSRuleSet compares traffic with the usual baseline of the protected resource. During a probable DDoS event it labels requests and can challenge or block the suspicious ones."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-anti-ddos.html
+  - id: anti-ddos-placement
+    text: "The Anti-DDoS rule group works best when it inspects all traffic that is not explicitly allowed: place it right after the Allow rules and do not limit what it sees. Turn it on during normal traffic so it can learn a baseline."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-protections-best-practices.html
+  - id: user-agent-rules
+    text: "The core rule set blocks requests that have no User-Agent header (NoUserAgent_HEADER) and those with the values of common bad bots."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-baseline.html#aws-managed-rule-groups-baseline-crs
+  - id: user-agent-match
+    text: "A string match rule can compare the User-Agent header with a value that you choose."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-string-match.html
   - id: attach-points
     text: "A web ACL can be attached to an Amazon CloudFront distribution as well as to an API Gateway REST API."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
@@ -105,6 +120,24 @@ cards:
     q: "A public application uses Amazon CloudFront in front of API Gateway. Where should the AWS WAF web ACL go to stop bad requests as early as possible?"
     a: "On the **CloudFront distribution**.\nBad requests are then blocked before they reach the API. A web ACL on the REST API acts later."
     facts: [attach-points, cloudfront-first]
+  - id: waf-055
+    q: "A trusted partner sends more requests than an AWS WAF rate-based rule permits. How can the partner be exempt?"
+    a: "Put an Allow rule for the IP set of the partner before the rate-based rule, or exclude the partner with a scope-down statement.\nThe rate-based rule itself cannot use Allow."
+    trap: true
+    facts: [rate-no-allow, scope]
+  - id: waf-049
+    q: "A web application gets floods of requests from very many IP addresses, each below any sensible per-IP limit. Which AWS WAF protection fits?"
+    a: "The Anti-DDoS managed rule group.\nIt reacts to a change from the normal traffic of the resource. A rate-based rule that counts per IP misses addresses that each stay under the limit."
+    trap: true
+    facts: [anti-ddos-group, aggregation]
+  - id: waf-050
+    q: "Where does the AWS WAF Anti-DDoS managed rule group go in a web ACL, and what should you not do to its traffic?"
+    a: "After the rules that Allow traffic and before all other rules.\nDo not limit the requests it sees. It needs the full traffic to compare with its baseline."
+    facts: [anti-ddos-placement]
+  - id: waf-051
+    q: "How can AWS WAF block requests without a User-Agent header, and requests with one specific User-Agent?"
+    a: "- Missing header: the AWS managed core rule set has a rule for it.\n- Specific value: your own string match rule on the `User-Agent` header."
+    facts: [user-agent-rules, user-agent-match]
 ---
 AWS WAF managed rule groups provide maintained sets of request checks. Rate-based rules control high request volumes. Use both when an application faces exploit attempts as well as floods.
 
@@ -131,6 +164,7 @@ A scope-down statement can also restrict a managed rule group to matching reques
 - If the question says many IPs flood one login path below each IP's limit, think Count all with a path scope-down statement, because all matching login traffic shares the counter.
 - If the question says a managed rule group should inspect only one path, think a scope-down statement, because the group evaluates only matching requests.
 - If the question says bots hide their identity, think Bot Control Targeted protection, because it adds detection for bots that do not identify themselves.
+- If the question says a distributed flood with few requests per IP address, think the Anti-DDoS managed rule group, because it compares traffic with a baseline and not with a fixed limit.
 - If the question says block bad requests as early as possible, think a web ACL on CloudFront, because requests stop before they reach the API.
 
 ### Remember
@@ -139,5 +173,6 @@ A scope-down statement can also restrict a managed rule group to matching reques
 - Rate limiting is approximate and can react after a delay.
 - Rule group owners: you, AWS Managed Rules, AWS Marketplace sellers, Firewall Manager or Shield Advanced.
 - Rule groups are reusable and have no default action.
+- A rate-based rule cannot Allow.
 
 > **Trap:** A per-IP counter does not impose one shared limit on requests from all IPs. Choose aggregation to match the traffic grouping the question requires.

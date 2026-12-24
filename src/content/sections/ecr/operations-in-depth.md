@@ -19,6 +19,9 @@ facts:
     text: An ECR source action can trigger CodePipeline on image pushes and can be combined with another
       source action for other deployment artifacts.
     source: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-ECR.html
+  - id: repo-level-permissions
+    text: "An ECR repository policy controls which users or roles can use a repository and which actions they can perform on it, so separate repositories can have separate pull permissions."
+    source: https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html
 cards:
   - id: ecr-009
     q: A team wants ECR release tags protected but wants its latest tag to remain movable. What can it
@@ -41,6 +44,11 @@ cards:
       action triggers on an image push.
     facts:
       - push-trigger
+  - id: ecr-059
+    q: "Only images that passed a scan may be deployed from Amazon ECR. How can permissions enforce this better than a tag such as `approved`?"
+    a: "Use two repositories. Builds push to the first, and only a promotion role copies clean images to the second.\nLet deployment roles pull from the second repository only."
+    trap: true
+    facts: [repo-level-permissions]
 ---
 Amazon ECR supports tag exclusions, public image access and image push triggers for delivery pipelines. These settings let a team choose which tags can move, who can publish an image and how an image push starts a pipeline.
 
@@ -61,5 +69,6 @@ Amazon ECR supports tag exclusions, public image access and image push triggers 
 - `MUTABLE_WITH_EXCLUSION` protects matching excluded tags.
 - Free public repositories allow anyone to pull; premium repositories require buyer entitlement.
 - Public image pushes require Docker authentication and permission.
+- Scan gate by permission: a second repository that only the promotion role can write to.
 
 > **Trap:** Free public pulls do not allow anonymous pushes. Premium pulls also require buyer entitlement. A push requires an authenticated Docker client and permission.

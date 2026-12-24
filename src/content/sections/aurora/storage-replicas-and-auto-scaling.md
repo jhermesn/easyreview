@@ -75,6 +75,15 @@ facts:
   - id: insert-latency
     text: "InsertLatency measures the average duration of insert operations in Aurora MySQL."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html
+  - id: all-instances-one-az
+    text: "If an Availability Zone fails and holds every instance of an Aurora cluster, you must create one or more new DB instances in another zone yourself; readers in other zones are promoted automatically."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html
+  - id: export-not-restore
+    text: "An Aurora snapshot export writes Parquet files to Amazon S3, and that data can't be restored to a new DB cluster."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-export-snapshot.Considerations.html
+  - id: dns-ttl
+    text: "AWS recommends that Aurora clients cache the DNS data of DB instances for less than 30 seconds, because old addresses can cause connection failures after a failover."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.BestPractices.html
 cards:
   - id: aurora-001
     q: What separates Aurora storage durability from database instance availability?
@@ -141,6 +150,15 @@ cards:
     q: "A team drops large tables in an Amazon Aurora cluster. Does it keep paying for the storage those tables used?"
     a: "No, on supported versions. Aurora shrinks the cluster volume automatically when data is removed, lowering storage charges."
     facts: [dynamic-resizing]
+  - id: aurora-087
+    q: "An Aurora cluster has a writer and a reader in the same Availability Zone, and that zone fails. Does Aurora recover by itself?"
+    a: "No. Create one or more new DB instances in another zone. The data is still safe, because the cluster volume spans zones.\nA reader in another zone would have been promoted automatically."
+    trap: true
+    facts: [all-instances-one-az]
+  - id: aurora-089
+    q: "Clients of an Aurora cluster keep connecting to an old instance after a failover. Which client setting should be checked?"
+    a: "The DNS cache time. AWS recommends a TTL of less than 30 seconds."
+    facts: [dns-ttl]
 diagrams:
   - id: aurora-shared-storage
     title: Instances share storage while endpoints select connections
@@ -240,5 +258,7 @@ An Aurora cluster separates database instances from a shared storage volume. The
 - Six data copies across three zones; one writer and up to 15 readers.
 - Aurora is MySQL and PostgreSQL compatible; RDS manages OS and engine patching.
 - The cluster volume shrinks when data is removed, on supported versions.
+- Exported snapshots: Parquet in Amazon S3, for analysis only.
+- Client DNS cache for Aurora: less than 30 seconds.
 
 > **Trap:** Manually created readers affect Auto Scaling metrics but are not removed by its scale-in actions. With no readers, the reader endpoint reaches the writer and can accept writes.

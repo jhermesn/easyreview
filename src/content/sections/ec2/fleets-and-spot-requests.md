@@ -60,6 +60,9 @@ facts:
   - id: on-demand-share
     text: A fleet can set an On-Demand capacity next to its Spot capacity in the same request, and Reserved Instance and Savings Plans discounts can apply to the On-Demand part.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Fleets.html
+  - id: spot-no-termination-protection
+    text: "You cannot turn on termination protection for a Spot Instance."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-spot-instances-work.html
 cards:
   - id: ec2-239
     q: "How can an EC2 Spot Fleet change its target capacity as demand changes?"
@@ -131,6 +134,11 @@ cards:
     q: Part of an EC2 fleet must keep running when Spot capacity is reclaimed. How can the fleet request provide that?
     a: "Set an On-Demand capacity in the fleet for the part that must stay, and fill the rest with Spot.\nA fleet can hold both purchase options."
     facts: [on-demand-share, spot-reclaim-causes]
+  - id: ec2-295
+    q: "A team wants to stop EC2 from reclaiming a Spot Instance and tries to turn on termination protection. Does it work?"
+    a: "No. Termination protection is not available for Spot Instances.\nPlan for interruptions, or run the work on an On-Demand Instance."
+    trap: true
+    facts: [spot-no-termination-protection, spot-reclaim-causes]
 revised:
   - date: 2026-12-14
     note: "Expanded Spot interruption handling and request prerequisites."
@@ -174,5 +182,6 @@ A custom maximum price introduces another interruption condition: EC2 interrupts
 - One-time is the default Spot request; persistent requests resubmit.
 - Spot Fleet is a legacy API; EC2 Fleet and Auto Scaling groups are the recommended replacements.
 - Cancel request and terminate instance are two separate steps.
+- No termination protection on Spot Instances.
 
 > **Trap:** A persistent Spot request keeps relaunching instances. To stop it for good, cancel the request and then terminate the instances.

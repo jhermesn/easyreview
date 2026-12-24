@@ -40,6 +40,15 @@ facts:
   - id: fsx-windows-files
     text: FSx for Windows File Server supplies Windows file system features and SMB access.
     source: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html
+  - id: files-posix
+    text: "S3 Files gives file system semantics that include consistency, file locking and POSIX permissions."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html
+  - id: files-lambda
+    text: "A Lambda function mounts an S3 file system through an access point; the function must be in the same VPC as the mount targets, with one in each subnet it uses."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem-s3files.html
+  - id: mountpoint-limits
+    text: "Mountpoint for Amazon S3 can read objects and create new files, but it can't modify existing files and doesn't support file locking."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html
 cards:
   - id: s3-270
     q: A Linux application needs shared file access to existing Amazon S3 objects and writes that return to its bucket. What fits?
@@ -66,6 +75,15 @@ cards:
     q: A Windows application requires SMB and native Windows file features. Should it choose Amazon S3 Files?
     a: Choose FSx for Windows File Server for that requirement.
     facts: [fsx-windows-files]
+  - id: s3-412
+    q: "A Linux application must lock and change files in place, and its data is in an S3 bucket. S3 Files or Mountpoint for Amazon S3?"
+    a: "S3 Files. It supports file locking and POSIX permissions.\nMountpoint can't modify existing files or lock them."
+    trap: true
+    facts: [files-posix, mountpoint-limits]
+  - id: s3-413
+    q: "What does an AWS Lambda function need to mount an S3 file system?"
+    a: "An access point, and a mount target in each subnet that the function uses, in the same VPC."
+    facts: [files-lambda]
 ---
 
 Amazon S3 Files gives file-based applications a shared view of S3 objects. A file system links to a bucket or prefix, and synchronization carries changes between the two.
@@ -94,5 +112,6 @@ Amazon S3 Files gives file-based applications a shared view of S3 objects. A fil
 - S3 Files Endpoints: port `443`; client version `4.0.0` or later and explicit endpoint permissions.
 - IAM and TLS are required.
 - ECS volumes: Fargate, Managed Instances or the EC2 launch type.
+- File locking and changes in place: S3 Files. Large reads and new files: Mountpoint.
 
 > **Trap:** An ECS task on the EC2 launch type can use an S3 Files volume.

@@ -60,6 +60,15 @@ facts:
   - id: mount
     text: A client in the same VPC and account can mount a volume using the storage virtual machine DNS name and the volume junction or SMB share.
     source: https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/supported-fsx-clients.html#same-vpc-access
+  - id: snapmirror-changes
+    text: "SnapMirror also replicates from or to an on-premises ONTAP cluster. After the first full transfer it sends only changed blocks."
+    source: https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/scheduled-replication.html
+  - id: flexcache
+    text: "A FlexCache volume is a cache of an origin volume in another file system, on AWS or on premises. It starts with metadata only and copies data when clients need it, so it is not a full copy."
+    source: https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/using-flexcache.html#about-flexcache
+  - id: storage-efficiency
+    text: "FSx for ONTAP includes data deduplication, compression and compaction, which reduce the storage used."
+    source: https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html#features-overview
 cards:
   - id: fsx-for-netapp-ontap-001
     q: When should a team choose FSx for NetApp ONTAP or FSx for OpenZFS?
@@ -98,6 +107,15 @@ cards:
     a: No. Synchronous SnapMirror is not supported. Use scheduled volume-level replication.
     trap: true
     facts: [asynchronous, snapmirror]
+  - id: fsx-for-netapp-ontap-021
+    q: "An on-premises NetApp ONTAP system needs a disaster recovery copy of its volumes on AWS, with a recovery point of minutes. What fits?"
+    a: "FSx for NetApp ONTAP with SnapMirror on a schedule.\nIt sends only changed blocks, as often as every five minutes. FlexCache is not a full copy, because it holds only data that clients requested."
+    trap: true
+    facts: [snapmirror-changes, snapmirror, flexcache]
+  - id: fsx-for-netapp-ontap-022
+    q: "Users in AWS read a large data set that stays on an on-premises ONTAP system. Which FSx for ONTAP feature speeds up reads without copying everything?"
+    a: "A FlexCache volume.\nIt caches the data that clients read. Keep SnapMirror for a complete second copy."
+    facts: [flexcache]
 diagrams:
   - id: ontap-multi-az-failover
     title: Multi-AZ storage and failover
@@ -138,11 +156,13 @@ Amazon FSx for NetApp ONTAP provides managed shared storage for applications tha
 - If the question says an application reads encrypted FSx for ONTAP data, think transparent decryption, because FSx decrypts data as it is read.
 - If the question says Windows and Linux clients need shared SMB and NFS access across zones, think Multi-AZ FSx for ONTAP, because it supports both protocols and replicates writes across zones.
 - If the question says recover a volume in another Region, think SnapMirror, because it schedules cross-Region volume replication.
+- If the question says replicate ONTAP volumes for recovery, think SnapMirror; if it says speed up remote reads, think FlexCache, because a cache does not hold all the data.
 
 ### Remember
 
 - Failover typically completes in less than 60 seconds.
 - SnapMirror volume replication can run every five minutes. Synchronous SnapMirror and storage virtual machine disaster recovery replication are unsupported.
 - iSCSI supports file systems with up to six high-availability pairs; NVMe over TCP also requires a second- or third-generation file system.
+- SnapMirror is a copy on a schedule. FlexCache is a cache filled on demand.
 
 > **Trap:** Multi-AZ synchronous replication is within one Region. It is not synchronous cross-Region SnapMirror replication.

@@ -18,6 +18,9 @@ facts:
   - id: aurora-performance-scope
     text: AWS describes Aurora throughput relative to PostgreSQL and MySQL on the Aurora product page.
     source: https://aws.amazon.com/rds/aurora/
+  - id: mysql-transactions
+    text: "Aurora MySQL supports transactions: several changes are saved together with a commit, or all undone with a rollback."
+    source: https://docs.aws.amazon.com/dms/latest/oracle-to-aurora-mysql-migration-playbook/chap-oracle-aurora-mysql.sql.transactions.html
 cards:
   - id: aurora-046
     q: "What kind of database is Amazon Aurora?"
@@ -32,6 +35,10 @@ cards:
     a: "No. Aurora storage continuously scans for errors and automatically replaces damaged components."
     trap: true
     facts: [self-healing]
+  - id: aurora-090
+    q: "An application must save an order and its payment together, or save neither. Which database feature does Aurora MySQL offer for this?"
+    a: "Transactions. A commit saves all the changes, and a rollback undoes them all."
+    facts: [mysql-transactions]
 revised:
   - date: 2026-12-03
     note: Aurora maintenance can be applied immediately or use cluster or instance windows, and optional OS updates require customer action.
@@ -57,5 +64,6 @@ Amazon Aurora is AWS's MySQL- and PostgreSQL-compatible relational database, man
 ### Remember
 
 - Compatible with MySQL and PostgreSQL.
+- Transactions: commit saves everything, rollback undoes everything.
 
 > **Trap:** Aurora is relational; DynamoDB is the NoSQL choice.

@@ -60,6 +60,9 @@ facts:
   - id: failover-media-score
     text: "CloudFront can select between two MediaPackage v2 origins using their media quality scores; equal scores select the primary."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/media-quality-score.html
+  - id: s3-missing-codes
+    text: "For a missing object, Amazon S3 GetObject returns 404 when the caller has s3:ListBucket and 403 when it does not."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
 diagrams:
   - id: cloudfront-origin-failover
     title: Cache miss and origin failover
@@ -188,6 +191,11 @@ cards:
     q: "How can a CloudFront origin group choose between MediaPackage v2 origins based on stream quality?"
     a: "Enable media quality score selection. CloudFront chooses the higher-scoring origin and uses the primary when scores match."
     facts: [failover-media-score]
+  - id: cloudfront-169
+    q: "An Amazon CloudFront origin group has an S3 primary origin and fails over on 404 only. Requests for missing objects do not fail over. Why?"
+    a: "S3 returns 403 for a missing object when CloudFront has no `s3:ListBucket` permission.\nAdd 403 to the failover status codes, or grant `s3:ListBucket`."
+    trap: true
+    facts: [s3-missing-codes, failover-codes]
 ---
 CloudFront origin failover retries eligible requests on a secondary origin when the primary fails. An origin group is the pair of origins attached to a cache behavior. This gives cached content a second place to be retrieved from during an origin outage.
 
@@ -217,6 +225,7 @@ CloudFront origin failover retries eligible requests on a secondary origin when 
 - Failover codes: `400`, `403`, `404`, `416`, `429`, `500`, `502`, `503`, `504`.
 - With default origin selection, each cache miss tries the primary before failover.
 - An origin-request Lambda@Edge function can run twice during failover, once for each origin.
+- Missing S3 object: 404 with `s3:ListBucket`, 403 without it.
 
 > **Trap:** An origin group does not retry `POST` or `PUT` on the secondary. Replicating S3 objects does not change the eligible request methods.
 

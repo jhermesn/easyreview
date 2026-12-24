@@ -12,6 +12,7 @@
     "pt-br": "Roles e políticas do IAM, Identity Center, Organizations com SCPs, Control Tower e compartilhamento de recursos entre contas."
    },
    "units": [
+    "global-infrastructure",
     "iam",
     "iam-identity-center",
     "organizations",
@@ -191,7 +192,8 @@
     "detective",
     "cloudhsm",
     "firewall-manager",
-    "artifact"
+    "artifact",
+    "incident-response"
    ]
   },
   {

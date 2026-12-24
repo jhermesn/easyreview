@@ -21,6 +21,9 @@ facts:
   - id: canvas-ready-models
     text: "SageMaker Canvas Ready-to-use models make predictions on your data without building a model, using Amazon Textract, Amazon Rekognition and Amazon Comprehend behind the scenes."
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-ready-to-use-models.html#canvas-ready-to-use-models
+  - id: solution-templates
+    text: SageMaker JumpStart solutions are one-click templates for common ML use cases, from data processing to deployment; they exist only in Studio Classic, which is no longer open for new use.
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-solutions.html
   - id: local-ide
     text: "SageMaker Unified Studio connects to a local Visual Studio Code or Kiro, so developers keep their own editor while using the compute and data of Unified Studio."
     source: https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/local-ide-support.html
@@ -45,6 +48,10 @@ cards:
     q: A data team wants one interface for data, analytics and AI work, including Amazon Bedrock prototyping. Which tool fits?
     a: Amazon SageMaker Unified Studio.
     facts: [unified-studio, bedrock-in-studio]
+  - id: sagemaker-ai-155
+    q: What do SageMaker JumpStart solution templates provide, and who can still use them?
+    a: "A complete ML workflow for a common use case, set up in one click.\nThey exist only in Studio Classic, so only existing Studio Classic users have them."
+    facts: [solution-templates]
 ---
 SageMaker AI covers the range from no-code to full code. Canvas builds predictions without code, JumpStart deploys and tunes pre-trained models, and Unified Studio puts data, analytics and AI work in one place.
 

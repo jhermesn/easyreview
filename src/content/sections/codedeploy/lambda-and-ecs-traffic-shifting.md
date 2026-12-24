@@ -80,6 +80,18 @@ facts:
   - id: lambda-linear-three-minutes
     text: CodeDeployDefault.LambdaLinear10PercentEvery3Minutes shifts 10 percent of Lambda traffic every three minutes until the shift is complete.
     source: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html#deployment-configurations-predefined-lambda
+  - id: shadow-test
+    text: "A shadow test sends a copy of live requests to a new version, while only the responses of the production version return to the caller."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html
+  - id: ecs-hook-order
+    text: "CodeDeploy runs the ECS validation hooks in this order: BeforeInstall, AfterInstall, AfterAllowTestTraffic, BeforeAllowTraffic, AfterAllowTraffic."
+    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html
+  - id: ecs-test-hook
+    text: "The ECS AfterAllowTestTraffic hook runs after the test listener sends traffic to the replacement task set, before production traffic moves."
+    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html
+  - id: canary-ten-minutes
+    text: "CodeDeployDefault.LambdaCanary10Percent10Minutes shifts 10 percent of Lambda traffic first and the remaining 90 percent ten minutes later."
+    source: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
 cards:
   - id: codedeploy-072
     q: How does CodeDeployDefault.LambdaLinear10PercentEvery3Minutes shift traffic for a Lambda deployment?
@@ -142,6 +154,15 @@ cards:
       - ecs-controller
       - ecs-targets
       - ecs-green
+  - id: codedeploy-080
+    q: "Which AWS CodeDeploy lifecycle hook of an Amazon ECS deployment runs after test traffic reaches the new tasks and before production traffic moves?"
+    a: "`AfterAllowTestTraffic`.\nIt needs a test listener on the load balancer. `BeforeAllowTraffic` comes next."
+    facts: [ecs-test-hook, ecs-hook-order]
+  - id: codedeploy-081
+    q: "A new version must see real requests, but no user may get its answers. Canary or shadow testing?"
+    a: "Shadow testing. It sends a copy of the requests to the new version and returns only the production answers.\nA canary returns the new version's answers to some users."
+    trap: true
+    facts: [shadow-test, canary]
 diagrams:
   - id: codedeploy-lambda-canary
     title: Lambda traffic shifting with an alias
@@ -326,5 +347,7 @@ The example configuration names use the `CodeDeployDefault.` prefix. NLB means N
 - ECS needs two target groups and a production listener; its test listener is optional.
 - NLB with CodeDeploy: `CodeDeployDefault.ECSAllAtOnce` only.
 - Lambda and ECS deployment hooks invoke Lambda validation functions.
+- ECS hook order: BeforeInstall, AfterInstall, AfterAllowTestTraffic, BeforeAllowTraffic, AfterAllowTraffic.
+- The number at the end of a canary name is the wait: `LambdaCanary10Percent10Minutes` waits ten minutes.
 
 > **Trap:** A manually stopped Lambda deployment without rollback can leave a weighted alias, an alias splitting requests across two versions. Resolve that state before another deployment.

@@ -39,6 +39,9 @@ facts:
   - id: lambda-timeout
     text: A Lambda function's timeout defaults to 3 seconds and can be raised to 1,800 seconds (30 minutes).
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html
+  - id: prompt-arn-tools
+    text: When a Converse request uses the ARN of a saved prompt, it cannot include toolConfig, inferenceConfig or system; those settings must be saved in the prompt.
+    source: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
 cards:
   - id: bedrock-072
     q: A team wants one chat code path on Amazon Bedrock that keeps working when it switches to another provider's model. InvokeModel or Converse?
@@ -73,6 +76,10 @@ cards:
     q: An AWS Lambda function with default settings calls an Amazon Bedrock model that takes about 30 seconds to answer. What goes wrong?
     a: "The function **times out**: the default is 3 seconds.\nRaise the function timeout above the model's latency."
     facts: [lambda-timeout]
+  - id: bedrock-169
+    q: A developer calls Amazon Bedrock Converse with a saved prompt from Prompt Management and adds `toolConfig` to the request. Why is it rejected?
+    a: "With a saved prompt, the tool configuration must be part of the prompt.\nThe same rule covers the system prompt and inference settings."
+    facts: [prompt-arn-tools]
 ---
 Amazon Bedrock offers several ways to run a model. They differ in the request format and in whether the caller waits for the answer. Pick the API by those two needs, then call it through the right SDK client.
 

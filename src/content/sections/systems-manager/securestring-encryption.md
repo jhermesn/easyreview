@@ -42,6 +42,18 @@ facts:
     text: "Envelope encryption: Encryption where a data key protects the value and a KMS key protects
       that data key."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html#secure-string-parameter-kms-encryption
+  - id: history-not-audit
+    text: "Parameter history in Parameter Store shows the details and values of all versions of a parameter."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-versions.html
+  - id: decrypt-audit
+    text: "AWS CloudTrail records calls to AWS KMS, including the Decrypt calls that AWS services make on your behalf."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/logging-using-cloudtrail.html
+  - id: shared-read-only
+    text: "Accounts that receive a shared Parameter Store parameter get read-only access and can't update or delete it."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html
+  - id: shared-full-arn
+    text: "To read a parameter shared from another account, GetParameter must be given the full parameter ARN."
+    source: https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_GetParameter.html
 diagrams:
   - id: ssm-securestring-read
     title: A decrypted read also needs permission to use the KMS key
@@ -115,6 +127,15 @@ cards:
     trap: true
     facts:
       - secure-share
+  - id: systems-manager-168
+    q: "Who decrypted a Parameter Store SecureString last week? Does the parameter history show it?"
+    a: "No. History shows the versions of the parameter.\nLook for AWS KMS `Decrypt` events in AWS CloudTrail."
+    trap: true
+    facts: [history-not-audit, decrypt-audit]
+  - id: systems-manager-169
+    q: "An application reads a Parameter Store parameter that another account shares with it. How does it name the parameter, and can it change the value?"
+    a: "It passes the full parameter ARN to `GetParameter`.\nAccess is read-only, so only the owner account can update the value."
+    facts: [shared-full-arn, shared-read-only]
 ---
 A SecureString is a Parameter Store value encrypted with a symmetric AWS KMS key, a key that uses the same secret material to encrypt and decrypt. The parameter name and description remain readable.
 
@@ -134,5 +155,7 @@ A SecureString is a Parameter Store value encrypted with a symmetric AWS KMS key
 - Only symmetric KMS encryption keys are supported.
 - Standard writes need `kms:Encrypt`; advanced writes need `kms:GenerateDataKey`; decrypted reads need `kms:Decrypt`.
 - Cross-account SecureString sharing requires an advanced parameter and separate customer managed key access.
+- Shared parameters: read-only for the consumer, addressed by full ARN.
+- Parameter history lists versions; AWS CloudTrail lists `Decrypt` calls.
 
 > **Trap:** Encrypting a SecureString does not hide its parameter name or description.

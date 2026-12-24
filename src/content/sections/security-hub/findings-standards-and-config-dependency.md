@@ -72,6 +72,9 @@ facts:
   - id: org-standards
     text: "For organization-wide nondefault standards or selected accounts, AWS recommends declarative policies."
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/accounts-orgs-auto-enable.html
+  - id: org-wide-policies
+    text: "To set Security Hub CSPM standards for existing and new accounts of an organization, AWS recommends declarative policies in AWS Organizations. The older central configuration, managed by a delegated administrator, is a legacy feature."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/central-configuration-intro.html
 cards:
   - id: security-hub-041
     q: "A security team wants to assess S3 public access and Block Public Access settings against security controls. Which AWS service can run these checks?"
@@ -127,6 +130,10 @@ cards:
     q: "With local configuration, how can an organization enable Security Hub CSPM and default standards automatically for new member accounts?"
     a: "Turn on automatic enablement of default standards. Security Hub CSPM enables new organization member accounts and the default standards in the current Region."
     facts: [org-auto-enable]
+  - id: security-hub-046
+    q: "Every current and future account of an organization must have the same Security Hub CSPM standards. What fits, and why not a setup per account?"
+    a: "A Security Hub CSPM declarative policy attached to the organization root.\nIt covers existing and new accounts. A setup per account misses each account that joins later."
+    facts: [org-wide-policies]
 diagrams:
   - id: security-hub-config-integration
     title: Config rule results imported as CSPM findings
@@ -227,5 +234,6 @@ The Organizations management account can designate a CSPM delegated administrato
 - Manual recording: cover required resource types in every applicable account and Region.
 - Both services enabled: CSPM creates the service-linked recorder automatically.
 - Findings also arrive from supported third-party products.
+- Organization-wide standards: declarative policies, not account by account.
 
 > **Trap:** CSPM alone needs manual Config recording for the required resource types. The automatic service-linked recorder applies when both CSPM and Security Hub are enabled.

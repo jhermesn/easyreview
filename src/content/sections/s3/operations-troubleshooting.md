@@ -40,6 +40,12 @@ facts:
   - id: expired-delete-marker
     text: "In a versioned bucket, the lifecycle ExpiredObjectDeleteMarker action removes delete markers that have no noncurrent versions left."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html#intro-lifecycle-rules-actions
+  - id: public-read-runbook
+    text: "The AWSSupport-TroubleshootS3PublicRead Automation runbook diagnoses why objects in a public S3 bucket can't be read; it checks settings such as Block Public Access and does not evaluate AWS Organizations service control policies."
+    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshoots3publicread.html
+  - id: notification-save-check
+    text: "When a notification is added to an S3 bucket, S3 also checks the destinations of its other notifications, so one that was deleted or lacks permission blocks the change."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html
 cards:
   - id: s3-289
     q: "Can an Amazon Glacier vault archive be accessed as an S3 object or uploaded through the Glacier console?"
@@ -77,6 +83,15 @@ cards:
     q: "A versioned Amazon S3 bucket keeps delete markers whose noncurrent versions have all expired. Which lifecycle action removes them?"
     a: "ExpiredObjectDeleteMarker. It removes delete markers that have no noncurrent versions left."
     facts: [expired-delete-marker]
+  - id: s3-407
+    q: "Anonymous users can't read objects in an S3 bucket that should be public. Which AWS-owned Automation runbook helps to find the cause?"
+    a: "`AWSSupport-TroubleshootS3PublicRead`.\nIt does not evaluate service control policies, so check those separately."
+    facts: [public-read-runbook]
+  - id: s3-408
+    q: "A new S3 event notification with a valid AWS Lambda function fails with \"Unable to validate the following destination configurations\". What should be checked?"
+    a: "The other notifications of the bucket. One may point to a deleted resource or one without permission.\nS3 checks every destination when the configuration changes."
+    trap: true
+    facts: [notification-save-check]
 ---
 Enable S3 request metrics to monitor 5xxErrors in CloudWatch. Server access logs also support error monitoring. Operators also need to distinguish S3 objects from archives in the standalone Amazon Glacier service.
 
@@ -112,5 +127,6 @@ Enable S3 request metrics to monitor 5xxErrors in CloudWatch. Server access logs
 
 - A locked standalone Glacier Vault Lock policy cannot be changed.
 - An S3 website bucket name must match its DNS record.
+- A stale destination in one S3 notification blocks changes to all of them.
 
 > **Trap:** A standalone Glacier vault archive cannot be accessed as an S3 object.

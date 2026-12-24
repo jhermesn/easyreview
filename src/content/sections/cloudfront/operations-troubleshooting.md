@@ -21,6 +21,9 @@ facts:
   - id: invalidation-wildcard
     text: "A CloudFront invalidation path can end in the * wildcard, which matches zero or more characters, to invalidate many files in one path."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/invalidation-specifying-objects.html
+  - id: duplicate-cname
+    text: "An alternate domain name can't be added to a CloudFront distribution when the same name is already on another distribution, even in the same AWS account."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html
 cards:
   - id: cloudfront-081
     q: "A CloudFront origin does not respond before the request expires. Which HTTP error can result?"
@@ -46,6 +49,10 @@ cards:
     q: "A team must remove every cached object under /images/ from a CloudFront distribution in one request. What invalidation path should it use?"
     a: "/images/*. The * wildcard must be the last character and matches zero or more characters."
     facts: [invalidation-wildcard]
+  - id: cloudfront-168
+    q: "A second Amazon CloudFront distribution in the same account can't be given the alternate domain name `www.example.com`. Why?"
+    a: "The name is already on another distribution. The same alternate domain name can't be on two distributions, whoever owns them."
+    facts: [duplicate-cname]
 ---
 CloudFront origin errors and invalidation status help operators diagnose failed requests and unfinished cache updates. Custom origin headers also determine which values reach an origin.
 
@@ -68,5 +75,6 @@ CloudFront origin errors and invalidation status help operators diagnose failed 
 
 - Completed marks a finished invalidation batch.
 - A configured custom origin header overwrites a matching viewer header.
+- The same alternate domain name can be on one distribution only.
 
 > **Trap:** Submitting an invalidation does not mean it has completed. Check its status.

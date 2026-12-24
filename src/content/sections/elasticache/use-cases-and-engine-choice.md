@@ -48,6 +48,9 @@ facts:
   - id: serverless-az
     text: "ElastiCache Serverless runs Valkey, Memcached or Redis OSS and replicates data across Availability Zones automatically, with a 99.99% availability SLA."
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.corecomponents.html
+  - id: key-value-only
+    text: Valkey, Memcached and Redis OSS on ElastiCache are in-memory key-value stores, so an application reads a value by its key.
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html
   - id: valkey-origin
     text: "Valkey is an open source fork of Redis OSS 7.2, started in 2024 and run under the Linux Foundation."
     source: https://aws.amazon.com/elasticache/what-is-valkey/
@@ -129,6 +132,10 @@ cards:
     q: "A team wants an ElastiCache cache that survives the loss of an Availability Zone and does not want to choose replicas or node types. What fits?"
     a: "ElastiCache Serverless.\nIt replicates data across Availability Zones and manages capacity."
     facts: [serverless-az]
+  - id: elasticache-070
+    q: An application must query items by many different attributes. Can Amazon ElastiCache for Memcached replace the database?
+    a: "No. Memcached is a key-value cache that returns a value for its key.\nKeep the database for the queries and cache their results."
+    facts: [key-value-only, cache-expensive-queries]
   - id: elasticache-067
     q: "Users of a web application are logged out each time an instance is replaced. How can Amazon ElastiCache help?"
     a: "Keep the **session state** in ElastiCache, not on the instance.\nThen any instance can serve any user. DynamoDB can also hold it."

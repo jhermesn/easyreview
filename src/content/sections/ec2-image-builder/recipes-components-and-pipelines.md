@@ -56,6 +56,12 @@ facts:
   - id: awstoe
     text: "AWSTOE runs declarative component steps to install software, configure systems and test images."
     source: https://docs.aws.amazon.com/imagebuilder/latest/userguide/toe-component-manager.html
+  - id: recipe-immutable
+    text: "An Image Builder recipe can't be changed after it is created; to change its base image or components, create a new recipe version and use that version in the pipeline."
+    source: https://docs.aws.amazon.com/imagebuilder/latest/userguide/manage-recipes.html
+  - id: ami-scan
+    text: "Image Builder can have Amazon Inspector scan the test instance of an AMI build. It keeps those findings with the image, in its console and in ListImageScanFindings. On-demand scans of the output AMI show their results in the Amazon EC2 console instead."
+    source: https://docs.aws.amazon.com/imagebuilder/latest/userguide/integ-inspector.html
 cards:
   - id: ec2-image-builder-001
     q: What does EC2 Image Builder automate, and which resources can still cost money?
@@ -110,6 +116,15 @@ cards:
     q: "An EC2 Image Builder pipeline needs to install software, configure the system and test the image. Where should the operator define these steps?"
     a: "Define customization and test steps in components. AWSTOE executes the declarative steps during image configuration and testing."
     facts: [component-document, awstoe]
+  - id: ec2-image-builder-026
+    q: "An EC2 Image Builder recipe must use a newer base AMI. How is it changed?"
+    a: "Create a new recipe version with the new base image, then update the pipeline to use it.\nAn existing recipe version can't be edited."
+    trap: true
+    facts: [recipe-immutable]
+  - id: ec2-image-builder-027
+    q: "The EC2 Image Builder console must show the vulnerable packages found for each AMI that it builds. What should be turned on?"
+    a: "The Amazon Inspector test instance scan. Image Builder saves its findings with the image.\nResults of an on-demand AMI scan appear in the Amazon EC2 console instead."
+    facts: [ami-scan]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."
@@ -143,5 +158,6 @@ EC2 Image Builder automates creating and updating machine and container images. 
 - AMIs and container images use different recipe types.
 - Image Builder image creation has no service charge; the resources it uses can incur charges.
 - Container scanning requires Inspector activation for ECR in the build Region.
+- Recipes are immutable: a change is a new version.
 
 > **Trap:** An Amazon Linux 2 seed ISO cannot replace the operating system VM image. Use both to boot the local VM.

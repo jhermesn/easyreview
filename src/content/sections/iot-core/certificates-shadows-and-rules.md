@@ -30,6 +30,15 @@ facts:
   - id: rule-streams
     text: "Rule actions can send device messages straight to a Kinesis data stream, a Firehose stream or a Step Functions state machine."
     source: https://docs.aws.amazon.com/iot/latest/developerguide/iot-rule-actions.html
+  - id: thing-name-variable
+    text: "In an AWS IoT Core policy, iot:Connection.Thing.ThingName becomes the name of the registered thing. AWS IoT Core finds the thing through the certificate that the device presents."
+    source: https://docs.aws.amazon.com/iot/latest/developerguide/thing-policy-variables.html
+  - id: attached-variable
+    text: "iot:Connection.Thing.IsAttached set to true admits only devices whose certificate is attached to a thing in the registry."
+    source: https://docs.aws.amazon.com/iot/latest/developerguide/thing-policy-variables.html
+  - id: client-id-variable
+    text: "iot:ClientId holds the client ID that the device used to connect."
+    source: https://docs.aws.amazon.com/iot/latest/developerguide/basic-policy-variables.html
 cards:
   - id: iot-core-004
     q: "One device in a large AWS IoT Core fleet is stolen and must lose access at once, without touching the other devices. What makes this possible?"
@@ -57,6 +66,11 @@ cards:
     a: "The **IAM role of the rule**. AWS IoT assumes it to write to the target.\nThe device certificate does not grant access to the bucket."
     trap: true
     facts: [rule-role]
+  - id: iot-core-010
+    q: "An AWS IoT Core policy limits each device to a topic with `${iot:ClientId}`. Why can a device with a valid certificate still reach the topic of another device, and what is stronger?"
+    a: "The device chooses its own client ID, so it can send the ID of another one.\nAllow the connection only when the client ID equals `${iot:Connection.Thing.ThingName}`, and attach each certificate to its thing."
+    trap: true
+    facts: [client-id-variable, thing-name-variable, attached-variable]
 ---
 
 AWS IoT Core does more than receive messages. Certificates identify each device, shadows keep its state while it is offline, and rules pass its messages to other AWS services without a consumer application.
@@ -80,11 +94,13 @@ AWS IoT Core does more than receive messages. Certificates identify each device,
 - If the question says devices with unreliable connections must receive a setting later, think device shadow, because it keeps the desired state until the device reconnects.
 - If the question says store, queue or stream device messages without servers, think IoT rules, because an action writes to the service directly.
 - If the question says large device fleet sending to Kinesis, think AWS IoT Core first, because it gives each device an identity and a rule forwards the data.
+- If the question says one policy for many devices without impersonation, think thing policy variables, because AWS IoT Core resolves them through the certificate.
 
 ### Remember
 
 - One certificate for each device.
 - `desired` is the state the device should reach.
 - A rule needs an IAM role for its target.
+- `iot:ClientId` is what the device says. The thing name comes from the registry.
 
 > **Trap:** A shadow is a stored copy of the state. Updating it does not change the device until the device receives the update and applies it.

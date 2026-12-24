@@ -16,7 +16,9 @@
         "cognito",
         "cli",
         "cloudshell",
-        "sdks"
+        "sdks",
+        "iam-identity-center",
+        "directory-service"
       ]
     },
     {
@@ -54,7 +56,8 @@
         "firehose",
         "event-processing-patterns",
         "msk",
-        "resource-access-manager"
+        "resource-access-manager",
+        "managed-service-for-apache-flink"
       ]
     },
     {
@@ -106,7 +109,8 @@
         "cloudfront",
         "ec2-auto-scaling",
         "scalable-architectures",
-        "global-accelerator"
+        "global-accelerator",
+        "fargate"
       ]
     },
     {
@@ -128,7 +132,8 @@
         "macie",
         "waf",
         "cloudhsm",
-        "inspector"
+        "inspector",
+        "config"
       ]
     },
     {

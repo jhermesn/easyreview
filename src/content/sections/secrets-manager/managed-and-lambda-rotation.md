@@ -51,6 +51,9 @@ facts:
   - id: origin
     text: A CloudFront origin is the backend from which the distribution retrieves content.
     source: https://aws.amazon.com/blogs/security/how-to-enhance-amazon-cloudfront-origin-security-with-aws-waf-and-aws-secrets-manager/
+  - id: alternating-propagation
+    text: "Alternating-users rotation has a lower chance of denied connections than single-user rotation, but a database whose password change takes time to reach all servers can still deny calls; retries mitigate this."
+    source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.html
 cards:
   - id: secrets-manager-001
     q: A database password must rotate automatically with its Secrets Manager value and database kept in
@@ -104,6 +107,11 @@ cards:
       secret JSON.
     facts:
       - attachment
+  - id: secrets-manager-048
+    q: "AWS Secrets Manager rotates a database secret with alternating users, and a few connections are still denied right after rotation. Is this expected, and what helps?"
+    a: "It can happen while the password change reaches all database servers.\nUse a retry strategy in the application."
+    trap: true
+    facts: [alternating-propagation]
 diagrams:
   - id: secret-lambda-rotation-order
     title: Create, apply, test, then promote the pending value
@@ -249,5 +257,6 @@ Managed external secrets launched in November 2025.
 - Alternating users requires a separate privileged secret for cloning.
 - Parameter Store has no credential rotation, even for a SecureString.
 - Managed rotation for supported services and managed external secrets rotation do not require a Lambda function.
+- Alternating users lower the risk of denied connections; clients still need retries.
 
 > **Trap:** Saving a new password value is only one part of rotation. The target credential must also be updated.

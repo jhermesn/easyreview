@@ -129,7 +129,8 @@
         "strands-agents",
         "kiro",
         "quicksight",
-        "transform"
+        "transform",
+        "amazon-q"
       ]
     },
     {
@@ -187,7 +188,9 @@
         "cloudwatch",
         "well-architected",
         "lake-formation",
-        "billing-and-cost-management"
+        "billing-and-cost-management",
+        "audit-manager",
+        "global-infrastructure"
       ]
     },
     {

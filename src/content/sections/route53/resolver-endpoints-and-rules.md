@@ -45,6 +45,9 @@ facts:
   - id: custom-dns
     text: "A custom DHCP option set associated with a VPC can specify the DNS servers its instances use in place of the default AmazonProvidedDNS setting."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSetConcepts.html#CustomDHCPOptionSet
+  - id: system-rule
+    text: A system rule makes VPC Resolver answer queries for a subdomain itself, although a forwarding rule covers its parent domain.
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-overview-forward-vpc-to-network-using-rules.html
 diagrams:
   - id: route53-hybrid-dns
     title: Hybrid DNS with Resolver endpoints
@@ -181,6 +184,10 @@ cards:
     q: "Amazon EC2 instances in a VPC must use company DNS servers rather than AmazonProvidedDNS. Which configuration supplies those server addresses?"
     a: "Associate a custom DHCP option set with the VPC and specify the company DNS servers."
     facts: [custom-dns]
+  - id: route53-125
+    q: "What does a system rule of Route 53 VPC Resolver do for a subdomain?"
+    a: "It makes VPC Resolver answer queries for the subdomain itself, even when a forwarding rule sends the parent domain to other DNS servers."
+    facts: [system-rule]
 ---
 VPC Resolver looks up public names, VPC names and private-zone records. Resolver endpoints connect it to DNS servers in another network. Inbound and outbound describe the direction of the DNS query relative to AWS.
 
@@ -201,6 +208,7 @@ A custom DHCP option set can supply company DNS server addresses to instances in
 
 - If the question says on-premises clients need private AWS names, think inbound endpoint plus conditional forwarding, because the query enters the VPC.
 - If the question says VPC clients need on-premises names, think outbound endpoint plus a VPC-associated forwarding rule, because the query leaves AWS for its answer.
+- If the question says exclude a subdomain from a forwarding rule, think a system rule, because VPC Resolver then answers it itself.
 
 ### Remember
 

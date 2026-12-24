@@ -63,6 +63,12 @@ facts:
   - id: empty-bucket
     text: "autoDeleteObjects: true makes CDK delete a bucket's objects before destroying the bucket."
     source: https://docs.aws.amazon.com/cdk/v2/guide/resources.html#resources-removal
+  - id: migrate
+    text: "cdk migrate creates a new CDK app with one stack from deployed resources, a deployed CloudFormation stack or a local template, and uses the IaC generator to scan resources."
+    source: https://docs.aws.amazon.com/cdk/v2/guide/migrate.html
+  - id: from-reference
+    text: "A CDK method such as Bucket.fromBucketArn creates a reference to an existing resource; the resource does not become part of the app, and changes to the reference don't affect it."
+    source: https://docs.aws.amazon.com/cdk/v2/guide/resources.html
 cards:
   - id: cdk-021
     q: What do AWS CDK hotswap and watch do, and how should a team reconcile hotswap changes?
@@ -118,6 +124,15 @@ cards:
     facts:
       - ignore
       - fallback
+  - id: cdk-062
+    q: "Existing AWS resources must move into the AWS CDK. When do you use `cdk migrate`, and when `cdk import`?"
+    a: "`cdk migrate` builds a new CDK app from the resources, a stack or a template.\n`cdk import` brings resources into a CDK stack that you already have."
+    facts: [migrate, import]
+  - id: cdk-063
+    q: "A CDK stack uses `Bucket.fromBucketName` for an existing bucket and changes a property on it. What happens to the bucket at deployment?"
+    a: "Nothing. The method only creates a reference, and the bucket stays outside the app.\nUse `cdk import` to manage the bucket with the stack."
+    trap: true
+    facts: [from-reference]
 ---
 CDK development commands shorten the edit and deploy cycle or manage resources already in an account. Drift means a deployed resource differs from the configuration CloudFormation records for it.
 
@@ -147,5 +162,6 @@ CDK development commands shorten the edit and deploy cycle or manage resources a
 - `--hotswap` ignores unsupported changes; `--hotswap-fallback` falls back to CloudFormation.
 - `--no-rollback` leaves changes after failure and cannot replace resources.
 - Persistent data resources commonly default to `RETAIN`; check each resource's documented default.
+- `cdk migrate`: new app. `cdk import`: existing stack. `from...` methods: reference only.
 
 > **Trap:** `DESTROY` alone does not empty an S3 bucket. Also, retaining a resource preserves it outside the destroyed stack, not inside a stack that still manages it.

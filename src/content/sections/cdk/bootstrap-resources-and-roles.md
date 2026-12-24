@@ -42,6 +42,9 @@ facts:
   - id: role-identity
     text: An IAM role is an identity that can be assumed to obtain its permissions.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+  - id: pipeline-trust
+    text: "To let a pipeline in another account deploy into an environment, bootstrap that environment with --trust set to the pipeline account ID and with --cloudformation-execution-policies."
+    source: https://docs.aws.amazon.com/cdk/v2/guide/cdk-pipeline.html
 cards:
   - id: cdk-006
     q: What resources does AWS CDK bootstrapping create for an environment?
@@ -82,6 +85,10 @@ cards:
       - updates
       - protect
       - termination
+  - id: cdk-058
+    q: "What does the `--trust` option of `cdk bootstrap` name, and which option goes with it?"
+    a: "The account whose pipeline may deploy into this environment.\n`--cloudformation-execution-policies` goes with it and sets what CloudFormation may do there."
+    facts: [pipeline-trust]
 ---
 Bootstrapping prepares an AWS account and Region for CDK deployments. It creates storage and IAM roles for deployments. An IAM role is an identity that a tool or service assumes to obtain permissions.
 
@@ -101,5 +108,6 @@ Bootstrapping prepares an AWS account and Region for CDK deployments. It creates
 - Default stack name: `CDKToolkit`.
 - The unbootstrapped exception requires no assets and a template under 51,200 bytes.
 - Re-running bootstrap upgrades when needed; otherwise it makes no change.
+- Cross-account deployment: bootstrap the target with `--trust <pipeline account>`.
 
 > **Trap:** Deleting the bootstrap stack breaks the pipeline. AWS documents no general recovery solution; update the stack in place.

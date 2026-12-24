@@ -36,6 +36,9 @@ facts:
   - id: bedrock-training
     text: AWS and third-party model providers do not use Amazon Bedrock inputs or outputs to train Amazon or third-party models.
     source: https://aws.amazon.com/bedrock/faqs/
+  - id: training-data-s3
+    text: "For model customization, Amazon Bedrock needs a role with permission to read the training data from Amazon S3."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-iam-role.html
 cards:
   - id: ai-security-governance-002
     q: How can a team protect training data and prompts in an AI workload?
@@ -75,6 +78,10 @@ cards:
     q: Which encryption does Amazon Bedrock provide, and what can the customer choose?
     a: TLS for data in transit and encryption at rest for custom models. The customer can choose to manage the keys with AWS KMS.
     facts: [bedrock-encryption]
+  - id: ai-security-governance-180
+    q: "Where does Amazon Bedrock read the training data for model customization, and how does it get access?"
+    a: "From Amazon S3, through an IAM role that may read the data."
+    facts: [training-data-s3]
 ---
 AI workloads need controls for sensitive data, model access and communications. These controls help protect training data and prompts.
 
@@ -99,5 +106,6 @@ With Amazon Bedrock, prompts and outputs are not used to train the models. The c
 - Grant least-privilege access to foundation model endpoints.
 - Model invocation logging in Amazon Bedrock is off by default.
 - Encrypt datasets and vector databases at rest, and protect prompts and retrieved context in transit.
+- Training data for customization: Amazon S3, read through an IAM role.
 
 > **Trap:** Encryption alone does not decide which sensitive data should be used. Data governance policies also restrict data used for training and inference.

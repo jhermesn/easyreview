@@ -39,6 +39,15 @@ facts:
   - id: health-response-events
     text: "Amazon EventBridge rules can route matching AWS Health events to response targets such as Lambda functions or Amazon SNS topics."
     source: https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html
+  - id: finding-automation
+    text: An EventBridge rule can match GuardDuty findings and start automated containment and forensic collection, such as disk snapshots, through a Step Functions workflow.
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-cyber-forensics/forensics-account.html
+  - id: record-metadata
+    text: Before you change a suspect EC2 instance, record its metadata, such as instance ID, IP address, VPC, AMI, security groups and launch time, and tag it as under investigation.
+    source: https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-security-incident-response-guide/aws-security-incident-response-guide.pdf
+  - id: detach-resources
+    text: Containing an instance includes detaching it from its Auto Scaling group and deregistering it from load balancers.
+    source: https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-security-incident-response-guide/aws-security-incident-response-guide.pdf
 cards:
   - id: incident-response-001
     q: An EC2 instance is suspected of being compromised. Which evidence must be captured before the instance is stopped?
@@ -83,6 +92,18 @@ cards:
     q: "A response team must receive AWS Health events and start automated follow-up. What should it configure?"
     a: "An Amazon EventBridge rule matching the relevant AWS Health events, with an SNS topic or Lambda function as its target."
     facts: [health-response-events]
+  - id: incident-response-012
+    q: A GuardDuty finding must isolate an instance and take EBS snapshots within minutes, with no person involved. Which services connect the steps?
+    a: An Amazon EventBridge rule that matches the finding and starts a workflow, such as AWS Step Functions.
+    facts: [finding-automation]
+  - id: incident-response-013
+    q: Responders are about to change the security groups of a suspect EC2 instance. What should they record first?
+    a: "The instance metadata, including its current security groups, IP address and launch time.\nTag the instance as under investigation too, because later changes overwrite the original state."
+    facts: [record-metadata]
+  - id: incident-response-014
+    q: A suspect EC2 instance has an isolation security group but belongs to an Auto Scaling group behind a load balancer. What else belongs to containment?
+    a: "Detach it from the Auto Scaling group and deregister it from the load balancer.\nOtherwise the group can replace and terminate it."
+    facts: [detach-resources, suspect-termination-protection]
 ---
 Incident response on AWS means containing the resource, preserving evidence and finding the cause, in that order, without destroying what you need. Mental model: quarantine, then copy, then analyze elsewhere.
 
@@ -104,6 +125,8 @@ Incident response on AWS means containing the resource, preserving evidence and 
 - If the question says notify responders about AWS Health events, think an EventBridge rule targeting SNS or Lambda, because matching events can trigger notifications or response actions.
 - If the question says AWSCompromisedKeyQuarantineV2 is attached, think exposed credentials, because AWS applies it and its Support case says what to do; don't remove it.
 - If the question says move a compromised instance to an isolation VPC, think an AMI and a new instance in that VPC, or an isolation security group in place, because an instance can't change VPCs.
+- If the question says respond to findings with no manual step, think an EventBridge rule that starts a workflow, because findings arrive there as events.
+- If the question says isolate a member of an Auto Scaling group, think detach first, because the group can terminate an instance that fails its checks.
 
 ### Remember
 

@@ -73,6 +73,9 @@ facts:
   - id: ia-storage-rates
     text: "S3 Standard-IA and S3 One Zone-IA have different storage rates."
     source: https://aws.amazon.com/s3/pricing/
+  - id: bulk-free
+    text: "Bulk retrievals are free for objects in S3 Glacier Flexible Retrieval."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html
 cards:
   - id: s3-118
     q: A company's data is accessed in unpredictable patterns. Which Amazon S3 storage class moves it between tiers automatically without retrieval fees?
@@ -174,5 +177,6 @@ Amazon S3 storage classes trade access speed and frequency for price. All are de
 - All classes: 11 nines durability.
 - Minimums: Standard-IA and One Zone-IA 30 days, Glacier IR and Flexible 90 days, Deep Archive 180 days.
 - Availability: Standard 99.99%, Standard-IA and Intelligent-Tiering 99.9%, One Zone-IA 99.5%.
+- Free retrievals: Bulk from Glacier Flexible Retrieval, Standard and Bulk from Intelligent-Tiering.
 
 > **Trap:** Cheaper classes are not always cheaper overall. Frequently read data in Standard-IA or Glacier pays retrieval fees that can exceed the storage savings.

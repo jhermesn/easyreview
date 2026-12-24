@@ -61,6 +61,9 @@ facts:
   - id: stack-sns-notifications
     text: "Stack options can name a new or existing Amazon SNS topic that receives notifications of stack events."
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-add-tags.html
+  - id: detect-root-cause
+    text: "For a failed stack creation, Detect root cause in the console marks the event that most likely caused the failure. It does not work for nested stacks."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/determine-root-cause-for-stack-failures.html
 cards:
   - id: cloudformation-041
     q: A CloudFormation stack reaches ROLLBACK_COMPLETE after its first creation failed. How can the
@@ -127,6 +130,10 @@ cards:
     q: "A developer can create CloudFormation stacks, but an application deployment without a service role fails when creating resources. Which permissions should the developer check?"
     a: "Check the caller’s permissions for the underlying resource actions. Without a service role, CloudFormation uses a session derived from that caller’s credentials."
     facts: [common-create-update-failures]
+  - id: cloudformation-276
+    q: "A CloudFormation stack creation fails, and most of the many events only say that resource creation was cancelled. What finds the first real failure quickly?"
+    a: "**Detect root cause** in the CloudFormation console, which labels the likely cause among the events.\nFor a nested stack it is not available, so open the events of the nested stack itself."
+    facts: [detect-root-cause, events]
 revised:
   - date: 2026-12-17
     note: "Clarified that resource operations use the caller’s credentials when no service role is supplied."
@@ -166,5 +173,6 @@ Without a service role, CloudFormation uses a temporary session based on the cal
 - Missing delete permission or an in-use security group can also prevent deletion.
 - `FORCE_DELETE_STACK` is a recovery option for `DELETE_FAILED`; resources can remain afterward.
 - Termination protection is disabled by default and rejects deletion without changing stack status.
+- Detect root cause labels the likely failing event, but not for nested stacks.
 
 > **Trap:** A blocked deletion request does not itself put the stack in `DELETE_FAILED`.

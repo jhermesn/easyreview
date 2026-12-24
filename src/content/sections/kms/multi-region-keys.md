@@ -50,6 +50,9 @@ facts:
   - id: primary-region-change
     text: "Changing the primary Region promotes a related replica to primary and makes the former primary a replica, preserving the keys and their properties."
     source: https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-update.html#update-primary-region
+  - id: mrk-delete-primary
+    text: KMS deletes a multi-Region primary key only after all its replica keys are deleted; its waiting period starts when the last replica is gone, and meanwhile the key cannot be used.
+    source: https://docs.aws.amazon.com/kms/latest/APIReference/API_ScheduleKeyDeletion.html
 diagrams:
   - id: kms-multi-region-local-use
     title: Replicate key material, then use a local key in each Region
@@ -210,6 +213,7 @@ KMS keys are single-Region by default. Select multi-Region support during creati
 - Same key ID and material; different Regional ARNs.
 - One primary per related set; create replicas explicitly.
 - Rotation is controlled from the primary.
+- The waiting period to delete a primary starts only when its last replica is deleted.
 - Custom key stores do not support multi-Region keys.
 - S3 replication still decrypts and re-encrypts data keys under the destination key.
 

@@ -99,6 +99,9 @@ facts:
   - id: idp-metadata-certificate
     text: "External identity provider metadata uploaded to IAM Identity Center contains a public X.509 certificate used to trust provider messages."
     source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-connect-idp.html
+  - id: scim-setup
+    text: To set up SCIM, you enable automatic provisioning in IAM Identity Center and enter its SCIM endpoint and access token in the identity provider.
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.html
 diagrams:
   - id: identity-center-account-access
     title: Sign in and access an account
@@ -185,6 +188,10 @@ cards:
     q: "What SAML metadata does IAM Identity Center exchange with an external identity provider?"
     a: "Provide the Identity Center service provider metadata to the provider and upload the provider metadata, including its public certificate, to Identity Center."
     facts: [sp-metadata, idp-metadata-certificate]
+  - id: iam-identity-center-058
+    q: "An administrator turns on automatic provisioning (SCIM) in IAM Identity Center. Which two values must be entered in the external identity provider?"
+    a: "The SCIM endpoint and the access token of IAM Identity Center.\nThe provider then sends its users and groups to IAM Identity Center."
+    facts: [scim-setup, scim-sync]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

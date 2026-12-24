@@ -27,6 +27,9 @@ facts:
   - id: zone-rebalancing-eligibility
     text: "ECS Availability Zone rebalancing requires a REPLICA service with no placement strategy or Availability Zone spread first; it does not support maximumPercent of 100."
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html#service-rebalancing-configurations
+  - id: efs-volume-fields
+    text: "To mount an EFS file system, the task definition names it in efsVolumeConfiguration under volumes, and the container definition gives its path in mountPoints with the same volume name."
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specify-efs-config.html
 cards:
   - id: ecs-099
     q: "An Amazon ECS application listens inside a container. Where should its reachable application port be declared?"
@@ -52,6 +55,10 @@ cards:
     q: "An Amazon ECS service with binpack as its first placement strategy stays uneven across Availability Zones after a zone recovers. Why does Availability Zone rebalancing not fix it?"
     a: "The service is not eligible. Availability Zone spread must be the first strategy, or there must be none."
     facts: [zone-rebalancing-eligibility]
+  - id: ecs-159
+    q: "An Amazon ECS task must mount an EFS file system. Which two parts of the task definition set this up?"
+    a: "- `volumes` with `efsVolumeConfiguration`: which file system.\n- `mountPoints` in the container definition: the path inside the container.\nBoth use the same volume name."
+    facts: [efs-volume-fields]
 ---
 Task definitions describe containers, ports, and resources, while the service decides which revision runs and on what capacity. Availability Zone rebalancing keeps a replica service spread out after zones drift apart.
 
@@ -76,5 +83,6 @@ Task definitions describe containers, ports, and resources, while the service de
 - `launchType` and `capacityProviderStrategy` are mutually exclusive on a service.
 - A family name without a revision means the latest ACTIVE revision.
 - Rebalancing starts new tasks before it stops old ones.
+- EFS in a task needs both `efsVolumeConfiguration` and `mountPoints`.
 
 > **Trap:** `maximumPercent` of 100 leaves no room to start extra tasks, so Availability Zone rebalancing does not run.

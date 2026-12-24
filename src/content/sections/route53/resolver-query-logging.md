@@ -20,6 +20,9 @@ facts:
     text: Public hosted zone query logging records queries reaching Route 53 for that zone in a CloudWatch
       Logs log group in us-east-1.
     source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html
+  - id: rql-cache
+    text: Resolver query logging records only unique queries; a query that VPC Resolver answers from its cache is not logged.
+    source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html
 cards:
   - id: route53-094
     q: A team needs to log DNS queries made by EC2 instances inside a VPC and queries forwarded through
@@ -45,6 +48,11 @@ cards:
     facts:
       - rql-vs-public
       - rql-scope
+  - id: route53-128
+    q: An EC2 instance looks up the same name every second, but Route 53 Resolver query logs show only a few entries. Are logs missing?
+    a: No. Answers from the VPC Resolver cache are not logged until the TTL ends.
+    trap: true
+    facts: [rql-cache]
 ---
 Route 53 Resolver query logging records DNS queries made by resources inside a virtual private cloud (VPC) and queries passing through Resolver endpoints. It helps audit internal name resolution, troubleshoot DNS failures and review Route 53 Resolver DNS Firewall alerts.
 
@@ -71,5 +79,6 @@ Route 53 Resolver query logging records DNS queries made by resources inside a v
 - Resolver query logging destinations: Amazon S3, CloudWatch Logs, Data Firehose (in the configuration Region).
 - Captures VPC resource queries, inbound endpoint queries, outbound endpoint queries and DNS Firewall matches.
 - Shareable across accounts with AWS RAM.
+- Queries answered from the VPC Resolver cache do not appear in the logs.
 
 > **Trap:** Public hosted zone query logging does not record outbound DNS lookups from VPC resources to external domains. Use Resolver query logging for VPC and endpoint traffic.

@@ -21,6 +21,9 @@ facts:
   - id: policy-limits
     text: Applicable permissions boundaries and organization SCPs further restrict identity permissions, and an explicit deny overrides an allow.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  - id: credential-process
+    text: "The IAM Roles Anywhere credential helper returns temporary credentials in the JSON format that the credential_process setting of the shared AWS config file expects, so the AWS CLI and SDKs can use them through a profile."
+    source: https://docs.aws.amazon.com/sdkref/latest/guide/access-rolesanywhere.html#use-ira
 cards:
   - id: iam-141
     q: On-premises servers need AWS access without long-term access keys, and the company already runs a private PKI. Which service fits?
@@ -39,6 +42,10 @@ cards:
     q: What must an IAM role trust policy allow for an on-premises workload to use IAM Roles Anywhere with its certificate?
     a: It must trust the IAM Roles Anywhere service to assume the role. The workload can then receive temporary credentials.
     facts: [role-trust, purpose]
+  - id: iam-235
+    q: "A program on an on-premises server uses the AWS SDK with an access key in a profile. IAM Roles Anywhere must replace the key without a code change. How?"
+    a: "Set `credential_process` in the shared config profile to the Roles Anywhere credential helper.\nThe SDK and the CLI run the helper and use the temporary credentials it returns."
+    facts: [credential-process]
 revised:
   - date: 2026-12-13
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -57,6 +64,7 @@ IAM Roles Anywhere gives workloads outside AWS the same temporary-credential mod
 
 - If the question says on-premises server, no IAM user keys, think Roles Anywhere with X.509 certificates.
 - If the question says limit the session further, think profile session policies.
+- If the question says keep the code and drop the stored access key on an on-premises server, think the Roles Anywhere helper in `credential_process`, because the SDK and the CLI read it from the profile.
 
 ### Remember
 

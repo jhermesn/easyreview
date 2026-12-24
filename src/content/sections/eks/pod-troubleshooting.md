@@ -69,6 +69,9 @@ facts:
   - id: pod-node-taint
     text: "A NoSchedule taint on a node keeps new Pods from being scheduled on it."
     source: https://docs.aws.amazon.com/eks/latest/userguide/migrate-stack.html
+  - id: node-join-runbook
+    text: "The Systems Manager runbook AWSSupport-TroubleshootEKSWorkerNode analyzes an EC2 worker node and the EKS cluster for common reasons why the node does not join. The node must be running and the cluster must be active."
+    source: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshooteksworkernode.html
 cards:
   - id: eks-031
     q: Which diagnostic views help investigate an EKS Pod that does not start?
@@ -128,6 +131,10 @@ cards:
     q: "One Amazon EKS worker node behaves badly and new Pods keep landing on it. How can a team investigate it first, without terminating it?"
     a: "Cordon the node, or give it a `NoSchedule` taint. New Pods go elsewhere while the node stays available for inspection."
     facts: [pod-node-cordon, pod-node-taint]
+  - id: eks-147
+    q: "An EC2 worker node runs but never joins its Amazon EKS cluster. Which AWS tool checks the usual causes in one run?"
+    a: "The Automation runbook `AWSSupport-TroubleshootEKSWorkerNode`.\nThe node must be running and the cluster must be active. The output says how to fix what it finds."
+    facts: [node-join-runbook]
 ---
 EKS Pod troubleshooting separates placement failures, image retrieval failures, and container startup failures. A Pod is the unit Kubernetes places on a node, the machine that runs it. Start with its state and events, then inspect the component responsible for the failure.
 
@@ -169,5 +176,6 @@ If the evidence points to one node, cordon it so that no new Pods land there whi
 - Enable each of the five control-plane log types separately.
 - Destination: `/aws/eks/<cluster-name>/cluster` in the same account.
 - CloudWatch Logs ingestion and storage charges apply; delivery is best effort.
+- Node does not join: run `AWSSupport-TroubleshootEKSWorkerNode`.
 
 > **Trap:** Turning on API server logs does not turn on audit, authenticator, controller manager, or scheduler logs. Select the required types explicitly.

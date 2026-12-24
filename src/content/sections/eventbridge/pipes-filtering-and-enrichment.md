@@ -54,6 +54,9 @@ facts:
   - id: source-key-permission
     text: For a pipe source encrypted with a customer managed KMS key, both the pipe execution role and the key policy need to allow kms:Decrypt.
     source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-error-troubleshooting.html#eb-pipes-error-handling-cms
+  - id: enrichment-filter
+    text: "An enrichment can return fewer events than it received. An empty response means that the pipe does not invoke the target."
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/pipes-enrichment.html#pipes-enrichment-filtering
 diagrams:
   - id: eventbridge-pipe-processing
     title: A pipe filters before synchronously enriching an event
@@ -169,6 +172,11 @@ cards:
     a: Allow kms:Decrypt for the pipe execution role in both the role permissions and the key policy.
     facts:
       - source-key-permission
+  - id: eventbridge-100
+    q: "An EventBridge pipe must drop events based on data that only a database lookup gives. How can the pipe do this?"
+    a: "Look up the data in a Lambda enrichment and return only the events to keep.\nWith an empty response, the target is not invoked. The pipe filter runs earlier and sees only the source event."
+    trap: true
+    facts: [enrichment-filter, pipe-flow]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -207,5 +215,6 @@ A redrive policy defines when a queue moves repeatedly failed messages to its DL
 - SQS filtering removes unmatched messages.
 - Kinesis and DynamoDB pipe DLQs can be SQS or SNS, with no FIFO DLQ support.
 - Internal errors retry until source expiration and do not count against the stream retry limit or SQS maximum receive count.
+- An empty enrichment response stops the event before the target.
 
 > **Trap:** Two filtered pipes on one SQS queue do not form independent subscriptions. They compete for messages, and an unmatched message is removed by the pipe that reads it.

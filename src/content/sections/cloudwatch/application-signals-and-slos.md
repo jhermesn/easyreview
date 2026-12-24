@@ -91,6 +91,9 @@ facts:
   - id: xray-request
     text: "X-Ray shows the details of a single traced request, including the calls that the application made to other AWS resources, services and databases."
     source: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+  - id: app-dependencies-tab
+    text: The Dependencies tab of an Application Signals service shows latency, call volume, fault rate and error rate for each dependency, for one operation or all, and a point in a graph opens the correlated X-Ray traces.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ServiceDetail.html
 cards:
   - id: cloudwatch-037
     q: Which CloudWatch feature provides application latency, error and fault metrics, a service map,
@@ -137,6 +140,10 @@ cards:
     q: "A CloudWatch Application Signals SLO shows that a service misses its latency goal. Which tool shows why one particular request was slow?"
     a: "The **X-Ray trace** of that request. Application Signals judges the health of the service against its goal; a trace shows the calls that one request made."
     facts: [xray-request, slo-components, app-purpose]
+  - id: cloudwatch-287
+    q: One operation of a service became slow, and CloudWatch Application Signals is on. How do you find which downstream call causes it?
+    a: "Open the Dependencies tab, choose the operation and compare the latency of each dependency.\nSelect a point in the graph to open the correlated traces."
+    facts: [app-dependencies-tab]
 ---
 Application Signals connects application health measurements with a map of service dependencies, the other services an application calls. A service level objective (SLO) turns a performance expectation into a target that CloudWatch can track over time.
 
@@ -159,6 +166,7 @@ Application Signals connects application health measurements with a map of servi
 - If the question says each time period must meet a target, think period-based SLO, because periods determine attainment.
 - If the question says alert before the error budget runs out, think burn-rate alarm, because burn rate measures budget consumption.
 - If the question says is the service meeting its objective, think Application Signals; if it says why did this request fail, think an X-Ray trace, because a trace follows one request.
+- If the question says which dependency slows one operation, think the Dependencies tab of Application Signals, because it splits latency by dependency and operation.
 
 ### Remember
 

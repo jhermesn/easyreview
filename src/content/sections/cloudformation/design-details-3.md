@@ -15,6 +15,9 @@ facts:
   - id: getatt
     text: Fn::GetAtt returns a named resource attribute documented for that resource type.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getatt.html#getatt-parameters
+  - id: private-dns-name
+    text: "PrivateDnsName is a return value of AWS::EC2::Instance that Fn::GetAtt reads, not a property that the template sets."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html#PrivateDnsName-fn::getatt
 cards:
   - id: cloudformation-200
     q: "How does the AWS CLI prepare local artifacts referenced by a CloudFormation template?"
@@ -28,6 +31,11 @@ cards:
     q: "Which AWS::RDS::DBInstance attribute can CloudFormation retrieve for a database connection endpoint?"
     a: "Use Fn::GetAtt with Endpoint.Address."
     facts: [rds-endpoint-address, getatt]
+  - id: cloudformation-275
+    q: "A CloudFormation template sets `PrivateDnsName` under the properties of an `AWS::EC2::Instance`, and validation fails. How should the template use this name?"
+    a: "Read it with `Fn::GetAtt`, for example in an output or in another resource.\nIt is an attribute that EC2 returns after creation. The resource reference page lists properties and return values separately."
+    trap: true
+    facts: [private-dns-name, getatt]
 ---
 CloudFormation's CLI prepares local template artifacts and deploys templates, while intrinsic functions retrieve resource values. Think of `package` as preparing artifact locations, `deploy` as applying a change set, and `Fn::GetAtt` as reading a named resource attribute.
 
@@ -52,5 +60,6 @@ CloudFormation's CLI prepares local template artifacts and deploys templates, wh
 - `cloudformation deploy` creates and executes a change set by default.
 - `--no-execute-changeset` stops before execution.
 - `Endpoint.Address` is the connection endpoint attribute for `AWS::RDS::DBInstance`.
+- Properties are inputs. Return values such as `PrivateDnsName` and `Endpoint.Address` are outputs, read with `Fn::GetAtt`.
 
 > **Trap:** Do not assume `cloudformation deploy` pauses after creating a change set. By default, it executes the change set.

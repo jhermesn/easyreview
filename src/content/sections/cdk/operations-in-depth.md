@@ -56,6 +56,12 @@ facts:
   - id: monitoring-default
     text: The monitoring-time default is 0, so alarms are monitored only during deployment.
     source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-deploy.html#ref-cli-cmd-deploy-options
+  - id: bootstrap-boundary
+    text: "cdk bootstrap --custom-permissions-boundary attaches a permissions boundary to the CloudFormationExecutionRole, which limits what CDK deployments can do."
+    source: https://docs.aws.amazon.com/cdk/v2/guide/customize-permissions-boundaries.html
+  - id: app-boundary
+    text: "The CDK PermissionsBoundary class applies a permissions boundary by default to the IAM roles and users created in a scope such as an app or a stage."
+    source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.PermissionsBoundary.html
 cards:
   - id: cdk-007
     q: What are the five default AWS CDK bootstrap roles used for?
@@ -96,6 +102,10 @@ cards:
       - alarms
       - monitoring
       - monitoring-default
+  - id: cdk-060
+    q: "How can a platform team limit what AWS CDK deployments may do in an account, whatever a developer writes in the app?"
+    a: "Bootstrap the account with `--custom-permissions-boundary`.\nThe boundary is attached to the CloudFormation execution role that provisions the resources."
+    facts: [bootstrap-boundary]
 ---
 AWS CDK deployment operations involve bootstrap roles, synthesis and CloudFormation monitoring. Knowing which role or phase handles each task helps diagnose deployment issues and protect pipelines.
 
@@ -118,5 +128,6 @@ AWS CDK deployment operations involve bootstrap roles, synthesis and CloudFormat
 - Rollback triggers accept up to 5 CloudWatch metric alarms.
 - The monitoring period accepts whole minutes from 0 to 180. The default is 0, which monitors alarms only during deployment.
 - Re-running `cdk bootstrap` upgrades the stack if needed and otherwise makes no change.
+- `--custom-permissions-boundary` limits the CloudFormation execution role.
 
 > **Trap:** Do not delete a bootstrap stack to upgrade it. Deletion breaks its pipeline and has no general recovery solution. Use termination protection against accidental deletion.

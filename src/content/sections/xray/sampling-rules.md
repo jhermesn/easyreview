@@ -30,6 +30,12 @@ facts:
   - id: active
     text: Lambda Active tracing uses the upstream header decision when one is provided.
     source: https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html
+  - id: rule-order
+    text: "X-Ray services evaluate sampling rules in ascending priority number, from 1 to 9999, and use the first rule that matches the request."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html
+  - id: reservoir-then-rate
+    text: "The reservoir of an X-Ray sampling rule is a fixed number of matching requests per second to record; the rate is the percentage recorded after the reservoir is used up."
+    source: https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html
 cards:
   - id: xray-005
     q: What does the default X-Ray SDK sampling rule record?
@@ -69,6 +75,15 @@ cards:
     facts:
       - active
     trap: true
+  - id: xray-064
+    q: "Two AWS X-Ray sampling rules match a request, with priority 10 and priority 500. Which rule decides?"
+    a: "The rule with priority 10. Rules are checked in ascending order, and the first match decides."
+    facts: [rule-order]
+  - id: xray-065
+    q: "An AWS X-Ray sampling rule has a reservoir of 5 and a rate of 10 percent. About how many of 105 matching requests in one second are recorded?"
+    a: "About 15: 5 from the reservoir, then 10 percent of the other 100.\nThe rate applies only after the reservoir is used up."
+    trap: true
+    facts: [reservoir-then-rate]
 ---
 X-Ray sampling selects which requests to record. The default SDK rule records the first request each second and five percent of additional requests.
 
@@ -88,5 +103,7 @@ X-Ray sampling selects which requests to record. The default SDK rule records th
 - Default SDK sampling: first request each second plus five percent of additional requests.
 - Remote rule changes need no code deployment when the client fetches them.
 - Lambda native sampling is not configurable per function.
+- Lowest priority number first; the first matching rule decides.
+- Reservoir first, then the rate on the remaining requests.
 
 > **Trap:** Active tracing on Lambda does not turn an upstream Sampled=0 decision into a recorded request. Change sampling at the entry service.

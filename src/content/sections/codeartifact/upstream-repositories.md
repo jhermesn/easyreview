@@ -41,6 +41,9 @@ facts:
     text: The Upstream origin control can block retention from internal upstreams and ingestion from
       public sources.
     source: https://docs.aws.amazon.com/codeartifact/latest/ug/package-origin-controls.html#package-origin-control-settings
+  - id: external-or-upstream
+    text: "An external connection and upstream repositories exclude each other: one CodeArtifact repository can have only one of the two kinds."
+    source: https://docs.aws.amazon.com/codeartifact/latest/ug/config-repos.html
 diagrams:
   - id: codeartifact-upstream
     title: Resolve a dependency through upstream repositories
@@ -125,6 +128,11 @@ cards:
     a: The first match in configured upstream priority order. Searching stops when the version is found.
     facts:
       - priority-stop
+  - id: codeartifact-033
+    q: An AWS CodeArtifact repository has upstream repositories and must also get packages from a public repository. Where does the external connection go?
+    a: "On a separate repository, which you add as an upstream.\nOne repository cannot have both an external connection and upstreams."
+    trap: true
+    facts: [external-or-upstream, console-stores]
 ---
 
 Upstream repositories let a package manager fetch dependencies from several CodeArtifact repositories through one endpoint. An external connection adds a public package registry to that lookup path.
@@ -152,5 +160,6 @@ Upstream repositories let a package manager fetch dependencies from several Code
 - Upstream association needs `codeartifact:AssociateWithDownstreamRepository` on the upstream.
 - The console adds the relevant `-store` repository as an upstream for public connections.
 - Origin controls can block public ingestion or internal upstream retention.
+- One repository has an external connection or upstreams, never both.
 
 > **Trap:** An upstream search stops at the first repository that has the version, so priority order decides which copy the client gets.

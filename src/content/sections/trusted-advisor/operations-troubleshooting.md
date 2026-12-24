@@ -14,6 +14,9 @@ facts:
   - id: event-region
     text: Trusted Advisor events are emitted to EventBridge in US East (N. Virginia), and delivery is best effort.
     source: https://docs.aws.amazon.com/awssupport/latest/user/cloudwatch-events-ta.html
+  - id: service-limit-usage
+    text: "The CloudWatch metric ServiceLimitUsage of Trusted Advisor gives the use of a resource as a percentage of its service quota."
+    source: https://docs.aws.amazon.com/awssupport/latest/user/cloudwatch-metrics-ta.html#trusted-advisor-servicelevel-metrics
 cards:
   - id: trusted-advisor-026
     q: "An AWS Trusted Advisor service limit check turns yellow. What operational response does that status call for?"
@@ -23,6 +26,10 @@ cards:
     q: "A team wants an automated notification when an AWS Trusted Advisor check changes status. Which notification path should it configure?"
     a: "Create an EventBridge rule in US East (N. Virginia) matching Trusted Advisor check status changes and target SNS. The account needs a Business Support+, Enterprise Support or Unified Operations plan, and event delivery is best effort."
     facts: [eventbridge, event-region]
+  - id: trusted-advisor-030
+    q: "Operators want a CloudWatch alarm before an account reaches a service quota that Trusted Advisor checks. Which metric do they use?"
+    a: "`ServiceLimitUsage` in the Trusted Advisor namespace, filtered by service, limit and Region.\nIt is a percentage of the quota, so set the threshold at, for example, 80."
+    facts: [service-limit-usage]
 ---
 AWS Trusted Advisor check statuses indicate when investigation or action is recommended. EventBridge can route check status changes to notification or automation targets.
 
@@ -43,5 +50,6 @@ AWS Trusted Advisor check statuses indicate when investigation or action is reco
 - Green: no problems detected. Yellow: investigate. Red: act.
 - Trusted Advisor events use US East (N. Virginia).
 - Event delivery is best effort.
+- `ServiceLimitUsage` is a percentage of the quota, not a count.
 
 > **Trap:** An EventBridge rule does not make Trusted Advisor event delivery guaranteed; delivery remains best effort.

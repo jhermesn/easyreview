@@ -60,6 +60,9 @@ facts:
   - id: transit-flow-logs
     text: "Transit Gateway Flow Logs capture information about IP traffic going to and from a transit gateway."
     source: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-flow-logs.html#tgw-flow-logs
+  - id: accept-shared
+    text: A VPC attachment from another account to a shared transit gateway waits until the transit gateway owner accepts it, unless Auto accept shared attachments is on.
+    source: https://docs.aws.amazon.com/vpc/latest/tgw/acccept-tgw-attach.html
 diagrams:
   - id: transit-gateway-routing
     title: Traffic between attached VPCs
@@ -119,6 +122,10 @@ cards:
     a: "AWS Transit Gateway. It is a regional virtual router that connects VPCs and on-premises networks through attachments."
     facts: [hub, attachments]
 
+  - id: transit-gateway-037
+    q: Another account attached its VPC to a shared AWS Transit Gateway, and the attachment stays pending. Who does what?
+    a: "The owner of the transit gateway accepts the attachment.\nTurning on Auto accept shared attachments removes this step for later ones."
+    facts: [accept-shared]
 ---
 AWS Transit Gateway is a Regional virtual router that connects virtual private clouds (VPCs), which are isolated AWS networks, and on-premises networks. Think of it as a hub whose attachments connect networks and whose route tables choose paths.
 

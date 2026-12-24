@@ -782,7 +782,8 @@
                 "bedrock-guardrails/runtime-application-and-streaming",
                 "api-gateway/websocket-apis",
                 "api-gateway/response-streaming-and-long-requests",
-                "appsync/events-api"
+                "appsync/events-api",
+                "lambda/response-streaming"
               ]
             },
             {
@@ -801,7 +802,8 @@
                 "genai-architecture/resilience-and-graceful-degradation",
                 "genai-observability/tracing-and-dashboards",
                 "genai-observability/api-error-troubleshooting",
-                "reference-architectures/genai-gateway-across-accounts"
+                "reference-architectures/genai-gateway-across-accounts",
+                "sdks/retry-modes-and-profiles"
               ]
             },
             {
@@ -949,7 +951,8 @@
                 "reference-architectures/rag-generative-ai-application",
                 "bedrock-guardrails/policies-strengths-and-versions",
                 "bedrock-guardrails/runtime-application-and-streaming",
-                "bedrock-guardrails/moderation-pipelines"
+                "bedrock-guardrails/moderation-pipelines",
+                "bedrock/guardrail-integration-details"
               ]
             },
             {
@@ -1060,7 +1063,8 @@
                 "route53/private-hosted-zones",
                 "cloudfront/origin-access-control",
                 "kms/key-rotation",
-                "lambda/vpc-connectivity"
+                "lambda/vpc-connectivity",
+                "bedrock/private-access-and-data-retention"
               ]
             },
             {
@@ -1085,7 +1089,8 @@
                 "kms/envelope-encryption-and-context",
                 "comprehend/medical-entities-and-phi",
                 "ai-security-governance/redaction-points-and-de-identification",
-                "s3/glacier-retrieval"
+                "s3/glacier-retrieval",
+                "bedrock/invocation-logs-and-runtime-metrics"
               ]
             },
             {
@@ -1489,7 +1494,8 @@
                 "genai-observability/runtime-metrics-and-alarms",
                 "genai-observability/quality-and-business-metrics",
                 "systems-manager/basics",
-                "ai-security-governance/drift-signals-and-retraining"
+                "ai-security-governance/drift-signals-and-retraining",
+                "bedrock/invocation-logs-and-runtime-metrics"
               ]
             },
             {
@@ -1749,7 +1755,8 @@
                 "service-quotas/quotas-and-increases",
                 "bedrock/inference-apis-and-request-formats",
                 "genai-observability/api-error-troubleshooting",
-                "bedrock/native-bodies-and-compatible-apis"
+                "bedrock/native-bodies-and-compatible-apis",
+                "bedrock/guardrail-integration-details"
               ]
             },
             {

@@ -44,6 +44,12 @@ facts:
   - id: stop-trail
     text: "StopLogging suspends API call recording and log delivery for the specified CloudTrail trail."
     source: https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StopLogging.html
+  - id: multi-account-bucket
+    text: A bucket that receives CloudTrail logs from several accounts needs a policy that lets CloudTrail read the bucket ACL and put objects under the AWSLogs path of each account ID.
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-set-bucket-policy-for-multiple-accounts.html
+  - id: key-layout
+    text: CloudTrail object keys start with the optional trail prefix, then AWSLogs, the account ID, CloudTrail, the Region and the date, so prefixes separate the logs of different trails.
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-find-log-files.html
 cards:
   - id: cloudtrail-011
     q: A CloudTrail trail must deliver events to CloudWatch Logs. Which destination and IAM settings are
@@ -85,6 +91,14 @@ cards:
     q: "An AWS CloudTrail administrator calls StopLogging on a trail during an incident. What happens to that trail?"
     a: "API call recording and log file delivery stop for that trail."
     facts: [stop-trail]
+  - id: cloudtrail-087
+    q: A second AWS account sends its CloudTrail logs to an existing central S3 bucket, and delivery fails. What is missing from the bucket policy?
+    a: Write permission for CloudTrail on the `AWSLogs/<account ID>/` path of the second account.
+    facts: [multi-account-bucket]
+  - id: cloudtrail-088
+    q: Two AWS CloudTrail trails write to one S3 bucket. How do you keep their files apart?
+    a: "Give each trail its own prefix.\nThe prefix comes before `AWSLogs` in the object key."
+    facts: [key-layout]
 ---
 CloudTrail sends audit logs to S3 and can also send selected events to CloudWatch Logs for monitoring. Server-side encryption means the destination encrypts stored files: SSE-KMS uses an AWS KMS key, while SSE-S3 uses keys managed by S3.
 

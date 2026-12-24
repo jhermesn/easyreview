@@ -68,6 +68,11 @@
       "id": "cdc-consumers",
       "text": "DynamoDB Streams records are processed with Lambda or the DynamoDB Streams Kinesis Adapter; records captured in a Kinesis data stream can also go to Data Firehose, Managed Service for Apache Flink or AWS Glue streaming ETL.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streamsmain.html"
+    },
+    {
+      "id": "keys-always",
+      "text": "A DynamoDB stream record has a Keys field with the primary key of the modified item, separate from the NewImage and OldImage fields.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_StreamRecord.html"
     }
   ],
   "cards": [
@@ -108,6 +113,15 @@
         "cdc-consumers"
       ],
       "trap": true
+    },
+    {
+      "id": "dynamodb-173",
+      "q": "A DynamoDB stream uses `NEW_IMAGE`. Can the consumer still find the key of a deleted item?",
+      "a": "Yes. The `Keys` field of the record holds the primary key.\n`NEW_IMAGE` controls the item image only.",
+      "facts": [
+        "keys-always",
+        "views"
+      ]
     }
   ],
   "diagrams": [
@@ -200,5 +214,6 @@ DynamoDB Streams is a log of item changes for reacting to inserts, updates, and 
 
 - Streams retention: 24 hours. Kinesis Data Streams for DynamoDB: up to one year.
 - Changing StreamViewType requires disabling the old stream and creating a new one.
+- Stream records carry the item key in `Keys`.
 
 > **Trap:** One record per change in Streams does not guarantee one Lambda execution. Consumer processing can repeat.

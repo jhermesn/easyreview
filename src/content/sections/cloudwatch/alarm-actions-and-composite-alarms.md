@@ -35,6 +35,21 @@ facts:
   - id: ec2-stop-root
     text: "EC2 stop and start applies to EBS-backed instances."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html#lifecycle-differences
+  - id: action-once
+    text: Except for Auto Scaling actions, a CloudWatch alarm action runs only when the alarm changes state; it is not repeated while the alarm stays in that state.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-actions.html
+  - id: alarm-events-builtin
+    text: CloudWatch sends an event to EventBridge whenever an alarm changes state, so an EventBridge rule can react without an SNS action on the alarm.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-eventbridge.html
+  - id: investigations
+    text: CloudWatch investigations use generative AI to scan metrics, logs, traces and deployment events and suggest root-cause hypotheses; as of December 2026 AWS points to AWS Ops Agent for an improved experience.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations.html
+  - id: investigation-action
+    text: An alarm starts or adds to a CloudWatch investigation when its actions include the ARN of an investigation group.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations-configure-alarms.html
+  - id: investigation-dedupe
+    text: Alarms whose investigation group ARN ends with the same DEDUPE_STRING value feed one investigation instead of creating separate ones.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations-configure-alarms.html
 cards:
   - id: cloudwatch-010
     q: Several related CloudWatch alarms page the same team. Which alarm type can combine their
@@ -76,6 +91,19 @@ cards:
     q: "An application needs to route Amazon CloudWatch alarm state changes to an event-driven workflow. Which separate AWS service receives those events?"
     a: "Amazon EventBridge. Rules can match the alarm state-change events and route them to targets."
     facts: [alarm-eventbridge]
+  - id: cloudwatch-275
+    q: A CloudWatch alarm sent one Amazon SNS message and has stayed in ALARM for six hours. Why did no reminder arrive?
+    a: "SNS actions run only when the alarm changes state.\nAuto Scaling actions are the exception."
+    trap: true
+    facts: [action-once]
+  - id: cloudwatch-277
+    q: A CloudWatch alarm should open an AI-assisted root cause investigation by itself. What do you add to the alarm?
+    a: The ARN of a CloudWatch investigations group as an alarm action.
+    facts: [investigation-action, investigations]
+  - id: cloudwatch-278
+    q: Five CloudWatch alarms fire for one failure and create five investigations. How can they share one?
+    a: Add the same `DEDUPE_STRING` to the investigation group ARN in each alarm action.
+    facts: [investigation-dedupe]
 revised:
   - date: 2026-12-17
     note: "Clarified that Amazon EventBridge is a separate service receiving CloudWatch alarm state changes."
@@ -102,10 +130,13 @@ CloudWatch alarm actions turn a detected condition into a notification or respon
 - If the question says several related alarms cause duplicate paging, think a composite condition, because it combines child states before notifying.
 - If the question says one combined alert and EC2 recovery, think separate composite and metric actions, because a composite cannot recover EC2.
 - If the question says the EC2 host has a system status failure, think recovery with `StatusCheckFailed_System`, because recovery addresses underlying host impairment.
+- If the question says an alarm notified once and then went quiet while the problem lasted, think state transitions, because SNS actions do not repeat in the same state.
+- If the question says an alarm should start an AI-assisted investigation, think an investigation group ARN as the action, because CloudWatch investigations then collect related telemetry.
 
 ### Remember
 
 - Composite rules use AND, OR, NOT and state tests ALARM, OK, INSUFFICIENT_DATA.
 - Cross-account composite alarm creation is unsupported.
+- Alarm state changes reach EventBridge with no action configured on the alarm.
 
 > **Trap:** A composite alarm that invokes Lambda does not gain a native EC2 recovery action. Put the native recovery action on the metric alarm.

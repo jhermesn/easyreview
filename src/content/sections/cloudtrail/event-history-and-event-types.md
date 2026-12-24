@@ -60,6 +60,9 @@ facts:
   - id: parameter-store-api
     text: CloudTrail captures Parameter Store API activity from Systems Manager tools and SDKs.
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-logging-auditing.html
+  - id: ssm-management
+    text: Systems Manager records all its control plane operations in CloudTrail as management events, which CloudTrail logs by default.
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/monitoring-cloudtrail-logs.html
 cards:
   - id: cloudtrail-077
     q: How can AWS CloudTrail identify who accessed a Systems Manager parameter and when?
@@ -118,6 +121,10 @@ cards:
     q: "How can AWS CloudTrail help audit IAM API calls?"
     a: "Inspect CloudTrail events for the IAM API activity."
     facts: [iam-api-calls]
+  - id: cloudtrail-084
+    q: A developer wants to know who changed a parameter in Systems Manager Parameter Store. Must data events be turned on in AWS CloudTrail first?
+    a: No. Systems Manager control plane operations are management events, which CloudTrail logs by default.
+    facts: [ssm-management]
 ---
 CloudTrail records supported activity in an AWS account so investigators can identify an action and its caller. An API is the interface a tool uses to ask a service to perform an action. CloudTrail events include API calls and some actions such as console sign-ins.
 

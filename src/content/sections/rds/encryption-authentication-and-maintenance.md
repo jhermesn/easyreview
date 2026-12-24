@@ -67,6 +67,12 @@ facts:
   - id: audit-plugin
     text: "On RDS for MySQL, the MariaDB Audit Plugin option records activity such as user logins and the queries they run in a log file; exporting to CloudWatch Logs does not replace the plugin."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.MySQL.Options.AuditPlugin.html
+  - id: postgres-port
+    text: An RDS for PostgreSQL instance listens on port 5432 by default.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToPostgreSQLInstance.html
+  - id: app-sg-source
+    text: A security group rule for an RDS instance can name the security group of the application servers as its source instead of IP addresses.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
@@ -136,6 +142,10 @@ cards:
     a: "The **MariaDB Audit Plugin** in the option group. The plugin records logins and queries, and the export only forwards its log."
     trap: true
     facts: [audit-plugin, log-export]
+  - id: rds-196
+    q: "Which default port must a security group open for clients of Amazon RDS for PostgreSQL?"
+    a: "TCP 5432.\nUse the security group of the application as the source, so the rule follows its servers."
+    facts: [postgres-port, app-sg-source]
 ---
 RDS security includes encryption at rest and SSL/TLS encryption for connections. Maintenance behavior on Multi-AZ is another common exam topic.
 

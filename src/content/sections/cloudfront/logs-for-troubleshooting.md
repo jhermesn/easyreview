@@ -30,6 +30,9 @@ facts:
   - id: reports-viewers
     text: "CloudFront viewers reports show browser types used to access content."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/viewers-reports.html
+  - id: logs-sc-status
+    text: "The sc-status field of a CloudFront standard access log holds the HTTP status code of the response."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html
 cards:
   - id: cloudfront-078
     q: "A team sees frequent origin traffic and 5xx failures behind CloudFront and wants to inspect whether requests were served from cache, revalidated, or failed. Which CloudFront log field and values show this?"
@@ -47,6 +50,10 @@ cards:
     q: "An operator needs to compare HTTP and HTTPS traffic in a CloudFront edge location region. Which report should the operator use?"
     a: "Use the usage report and select the edge location region. It shows HTTP and HTTPS request counts."
     facts: ["reports-usage"]
+  - id: cloudfront-167
+    q: "Which field of an Amazon CloudFront standard access log shows that a viewer got a 403 or a 504?"
+    a: "`sc-status`, the HTTP status code of the response."
+    facts: [logs-sc-status]
 revised:
   - date: 2026-12-11
     note: "CloudFront result classifications include redirects, quota and capacity failures, and Lambda execution failures alongside cache and error results."
@@ -81,5 +88,6 @@ CloudFront logs classify how each response was handled. When investigating origi
 | `Error` | Usually 4xx or 5xx, or an incomplete response after client disconnect |
 
 - Other values include `Redirect`, `LimitExceeded`, `CapacityExceeded`, and `LambdaExecutionError`.
+- `sc-status` is the HTTP status; `x-edge-result-type` is how CloudFront classified the response.
 
 > **Trap:** An `Error` classification alone does not prove that the origin returned an error. A client disconnect before the complete response arrives can produce the same classification.

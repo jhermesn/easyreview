@@ -12,6 +12,15 @@ facts:
   - id: s3-transfer-acceleration
     text: "Amazon S3 Transfer Acceleration pricing is additional to data transfer pricing, but AWS waives the acceleration charge for an upload it expects will be no faster than a regular S3 transfer."
     source: https://aws.amazon.com/s3/pricing/
+  - id: dx-vs-internet
+    text: Data transfer out over Direct Connect is priced per GB by source Region and Direct Connect location, plus port hours; it does not cover data sent over the internet, which has its own rates on the Amazon EC2 pricing page.
+    source: https://aws.amazon.com/directconnect/pricing/
+  - id: internet-tiers
+    text: Data transfer out from Amazon EC2 to the internet is priced in monthly tiers, after 100 GB free each month across AWS services and Regions.
+    source: https://aws.amazon.com/ec2/pricing/on-demand/
+  - id: reduce-crossing
+    text: To lower data transfer cost, AWS advises reducing the volume that crosses charged boundaries, using cheaper paths such as private connectivity, and serving repeated content from an edge cache.
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost04-bp03.html
 cards:
   - id: billing-and-cost-management-034
     q: Which AWS feature gives one prioritized list of cost-saving actions (rightsizing, idle resources, Savings Plans, RIs) across all accounts and Regions?
@@ -25,6 +34,14 @@ cards:
     q: "Can an internet upload to Amazon S3 incur a Transfer Acceleration charge?"
     a: "Yes. Acceleration pricing is additional to data transfer pricing, but AWS waives the acceleration charge if it expects the upload will be no faster than a regular S3 transfer."
     facts: [s3-transfer-acceleration]
+  - id: billing-and-cost-management-133
+    q: A company sends a large volume of data from AWS to its data center each month. How do you compare Direct Connect with the internet on cost?
+    a: "Direct Connect: port hours plus a rate per GB.\nInternet: tiered rates per GB after 100 GB free. Compare the totals at the expected volume."
+    facts: [dx-vs-internet, internet-tiers]
+  - id: billing-and-cost-management-134
+    q: Raw data is sent out of AWS only to be summarized elsewhere. Which change lowers the data transfer cost without a new network link?
+    a: "Summarize the data in AWS and send only the result.\nLess volume crosses the charged boundary."
+    facts: [reduce-crossing]
 revised:
   - date: 2026-12-03
     note: S3 waives the Transfer Acceleration charge for uploads it expects will be no faster than a regular transfer.
@@ -43,6 +60,8 @@ Cost Optimization Hub prioritizes cost-saving recommendations, Cost Explorer ext
 - If the question says prioritize cost-saving actions across accounts and Regions, think Cost Optimization Hub, because it consolidates and prioritizes recommendations.
 - If the question says compare costs year over year for the past three years, think Cost Explorer multi-year data, because monthly history can extend to 38 months.
 - If the question says an S3 upload uses Transfer Acceleration, account for the additional acceleration pricing, because AWS may waive that charge when it expects no speed improvement.
+- If the question says little data leaves AWS each month, think the internet with its free 100 GB, because Direct Connect port hours are charged for a provisioned port.
+- If the question says cut egress charges, think process the data in AWS first, because charges follow the volume that leaves.
 
 ### Remember
 

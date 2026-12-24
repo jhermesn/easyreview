@@ -219,7 +219,8 @@
         "quicksight",
         "redshift",
         "emr",
-        "appflow"
+        "appflow",
+        "glue"
       ]
     },
     {

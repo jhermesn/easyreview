@@ -119,6 +119,16 @@
       "id": "glue-export",
       "text": "AWS Glue can copy DynamoDB table data to Amazon S3.",
       "source": "https://aws.amazon.com/blogs/big-data/how-to-export-an-amazon-dynamodb-table-to-amazon-s3-using-aws-step-functions-and-aws-glue/"
+    },
+    {
+      "id": "backup-restore-table",
+      "text": "Restoring a DynamoDB on-demand backup creates a new table, in the same Region or in another one.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Restore.Tutorial.html"
+    },
+    {
+      "id": "emr-throughput",
+      "text": "Hive operations on Amazon EMR that read or write a DynamoDB table use its provisioned throughput.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.PerformanceTuning.Throughput.html"
     }
   ],
   "cards": [
@@ -211,6 +221,17 @@
       "a": "Restore the required point in time into a new table. PITR does not roll back the source table in place.",
       "facts": [
         "restore"
+      ]
+    },
+    {
+      "id": "dynamodb-174",
+      "q": "Can an on-demand backup of a DynamoDB table be read as files in Amazon S3?",
+      "a": "No. A backup can only be restored as a new table.\nAn S3 export writes the table data to a bucket, and it needs point-in-time recovery.",
+      "trap": true,
+      "facts": [
+        "backup-restore-table",
+        "export",
+        "emr-throughput"
       ]
     }
   ],
@@ -307,5 +328,6 @@ Keep the encryption keys needed by retained backups available. If a customer man
 - Disabling and re-enabling PITR resets its recovery window.
 - Export: DynamoDB JSON or Amazon Ion. Import also accepts CSV.
 - S3 import supports GSIs, or global secondary indexes, but not LSIs, or local secondary indexes.
+- An on-demand backup restores as a new table; it is not a file you can read.
 
 > **Trap:** Restore creates another table. It does not undo writes in place or automatically rejoin a restored replica to its global table.

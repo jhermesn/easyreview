@@ -36,6 +36,21 @@ facts:
   - id: two-approvals
     text: AWS suggests two human approval points for agent-written changes, one after the security scans and one before production after integration tests.
     source: https://aws.amazon.com/blogs/security/balancing-speed-and-safety-a-control-framework-for-ai-coding-agents/
+  - id: baseline-tests
+    text: Before changing an application, AWS recommends running automated functional and performance tests on the current version as a baseline and comparing the results after the change.
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-replatforming-cots-applications/testing-validating-application.html
+  - id: test-scope
+    text: Functional tests confirm that code does what its requirements specify. Test coverage shows how much of the code the tests run, and high coverage does not guarantee that the code is correct.
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel08-bp02.html
+  - id: git-hooks-path
+    text: Git hooks kept in a tracked folder run only after each developer sets core.hooksPath to that folder in the clone.
+    source: https://aws.amazon.com/blogs/devops/accelerating-development-workflows-with-kiro-cli-as-a-pre-commit-and-git-hook-agent/
+  - id: kiro-headless
+    text: Kiro CLI runs without a person with kiro-cli chat --no-interactive and an API key in KIRO_API_KEY; API keys need a paid Kiro plan.
+    source: https://aws.amazon.com/blogs/devops/building-a-slack-powered-ai-development-agent-with-kiro-cli-and-headless-authentication/
+  - id: optional-tests
+    text: Kiro marks some spec tasks, such as property-based tests, as optional by default, and you can change them to required.
+    source: https://aws.amazon.com/blogs/dotnet/reimagining-windows-forms-applications-with-kiro-and-blazor/
   - id: steering-scope
     text: Global steering files in ~/.kiro/steering/ are used across projects and workspace files in .kiro/steering/ in one; when they conflict, the workspace file wins.
     source: https://aws.amazon.com/jp/blogs/news/stop-repeating-yourself/
@@ -75,6 +90,28 @@ cards:
     a: No. AWS advises a separate reviewer, ideally a different model, and a human still makes the merge decision.
     trap: true
     facts: [separate-reviewer, ai-review]
+  - id: kiro-018
+    q: A team asks an AI assistant to refactor code that has no tests and must keep its behavior. What comes first?
+    a: "Automated tests that record the current behavior as a baseline.\nRun them again after the change and compare."
+    facts: [baseline-tests]
+  - id: kiro-019
+    q: All automated tests pass after an AI-assisted rewrite. Does that prove the new version behaves exactly like the old one?
+    a: "No. Tests confirm only the behavior they cover.\nAdd tests for the untested cases before you rely on the result."
+    trap: true
+    facts: [test-scope]
+  - id: kiro-020
+    q: A repository contains a folder of Git hooks that call Kiro CLI, but they do not run on a new clone. What is missing?
+    a: "`git config core.hooksPath` with that folder, run once in each clone.\nCommitting the folder does not activate the hooks."
+    trap: true
+    facts: [git-hooks-path]
+  - id: kiro-021
+    q: A script on a server must call Kiro CLI with no browser sign-in. What does it need?
+    a: The `--no-interactive` option and an API key in `KIRO_API_KEY`.
+    facts: [kiro-headless]
+  - id: kiro-022
+    q: A Kiro implementation plan lists property-based tests, but the agent can skip them. How does a team enforce them?
+    a: Change those tasks from optional to required in the plan.
+    facts: [optional-tests]
   - id: kiro-014
     q: A developer's global Kiro steering says one thing about code style and the project's workspace steering says another. Which applies in that project?
     a: "The **workspace** steering in `.kiro/steering/`.\nGlobal files in `~/.kiro/steering/` are the default for all workspaces."
@@ -103,10 +140,13 @@ Kiro brings AI agents into the whole delivery loop: it writes code and tests fro
 - If the question says run a fixed check automatically on a Kiro event, think agent hooks, because a shell hook runs the command when the event fires.
 - If the question says shared rules for every AI coding session, think steering files, because the agent loads them at session start.
 - If the question says AI-written code needs a person's sign-off before production, think a CodePipeline manual approval action, because it stops the pipeline and notifies reviewers through SNS.
+- If the question says change old code without breaking its behavior, think baseline tests first, because the comparison shows what changed.
+- If the question says run Kiro CLI in a script or pipeline, think headless mode with an API key, because there is nobody to sign in.
 
 ### Remember
 
 - AI review assists; a human keeps the merge decision.
 - AWS suggests two approval points: after security scans and before production.
+- Git ignores a tracked hooks folder until `core.hooksPath` points to it.
 
 > **Trap:** The agent that wrote the code shouldn't review it. Use a separate reviewer, ideally a different model.

@@ -38,6 +38,9 @@ facts:
   - id: air-gap-storage
     text: Logically air-gapped vault backups are stored in an AWS Backup service-owned account.
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html#lag-overview
+  - id: lock-retention-range
+    text: "A vault lock can set a minimum and a maximum retention period. Backup and copy jobs whose retention is outside the range fail, and recovery points already in the vault are not affected."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html#lock-backup-vault-console
 diagrams:
   - id: backup-air-gap-sharing
     title: Share protected backups for a direct restore
@@ -119,6 +122,11 @@ cards:
       outside the organization.
     facts:
       - air-gap-sharing
+  - id: backup-070
+    q: "An AWS Backup vault lock has a maximum retention of 365 days. What does this setting do, and does it make the lock permanent?"
+    a: "Backup and copy jobs with a longer retention fail.\nIt does not choose the mode. `ChangeableForDays` selects compliance mode, which becomes permanent after its grace time."
+    trap: true
+    facts: [lock-retention-range, grace-configuration, compliance-lock]
 ---
 
 Vault Lock protects AWS Backup recovery points against early deletion or lifecycle changes. Its write-once, read-many model means backups remain readable while their retention period, the time they must be kept, is enforced.
@@ -146,5 +154,6 @@ Vault Lock protects AWS Backup recovery points against early deletion or lifecyc
 - Compliance grace time is at least 3 days.
 - A logically air-gapped vault defaults to an AWS owned key; a customer managed key is optional.
 - A compliance-locked standard vault can be deleted when empty.
+- Minimum and maximum retention limit new jobs. The lock mode is a separate choice.
 
 > **Trap:** Governance mode does not prevent every privileged user from removing the lock. Compliance mode becomes immutable after its grace time.

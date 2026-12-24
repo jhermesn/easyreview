@@ -43,6 +43,9 @@ facts:
   - id: tls-inspection-certificates
     text: "AWS Network Firewall TLS inspection uses domain server certificates in AWS Certificate Manager for inbound traffic and an imported certificate authority certificate in ACM for outbound traffic."
     source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-certificate-requirements-outbound-inspection
+  - id: alert-log-actions
+    text: Network Firewall alert logs record traffic that matches stateful rules with the action drop, alert or reject; for the firewall engine of a Next Generation policy, drop and reject rules are logged only if they include the alert keyword.
+    source: https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-logging.html
 cards:
   - id: network-firewall-001
     q: What does AWS Network Firewall inspect, and where are its VPC endpoints placed?
@@ -87,6 +90,10 @@ cards:
     q: "An AWS Network Firewall deployment must inspect inbound and outbound TLS traffic. Which certificates must its TLS inspection configuration use?"
     a: "ACM server certificates for the inbound domains and a CA certificate imported into ACM for outbound inspection."
     facts: [tls-inspection-certificates]
+  - id: network-firewall-034
+    q: AWS Network Firewall alert logs are sent to Amazon S3. Does traffic that matches a stateful pass rule appear in them?
+    a: "No. Alert logs cover rules with the action drop, alert or reject.\nFlow logs record the traffic flows."
+    facts: [alert-log-actions, logging-destinations]
 diagrams:
   - id: network-firewall-internet-path
     title: Example outbound path; return traffic uses the same endpoint
@@ -149,6 +156,7 @@ AWS Network Firewall filters VPC traffic that is routed through its firewall end
 - If the question says a firewall exists but traffic bypasses it, think route tables, because the endpoint inspects traffic routed through it.
 - If the question says requests and responses take different firewall paths, think symmetric routing, because stateful inspection needs the same endpoint for both directions.
 - If the question says deliver firewall flow logs to a stream, think a Firehose log destination, because Network Firewall supports it directly.
+- If the question says no alert log entry for dropped traffic in a Next Generation policy, think a missing `alert` keyword, because drop rules of the firewall engine do not alert by themselves.
 
 ### Remember
 

@@ -77,6 +77,12 @@ facts:
   - id: xff-chain
     text: "X-Forwarded-For can hold a comma-separated chain: the left-most address is the claimed original client, and each proxy adds its entry after it."
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/x-forwarded-headers.html
+  - id: log-vended
+    text: ALB access logs can also go to CloudWatch Logs, Amazon Data Firehose or Amazon S3 through the CloudWatch Logs integration; delivery to S3 through the load balancer attributes is the older option.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-logs.html
+  - id: log-tls-fields
+    text: Each ALB access log entry for an HTTPS listener has the TLS cipher (ssl_cipher) and protocol (ssl_protocol) of the connection.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html
 cards:
   - id: elastic-load-balancing-104
     q: Where must the S3 bucket for an Application Load Balancer's access logs be located?
@@ -133,6 +139,14 @@ cards:
     a: "By sending a request that already has the header. In `append` mode the load balancer keeps the false value and adds the real address after it.\nTrust only entries added by your own proxies."
     trap: true
     facts: [xff-chain, xff, xff-trust]
+  - id: elastic-load-balancing-159
+    q: An auditor asks which clients still use an old TLS version with an Application Load Balancer. Where is it recorded?
+    a: In the ALB access logs, in the `ssl_protocol` and `ssl_cipher` fields.
+    facts: [log-tls-fields]
+  - id: elastic-load-balancing-160
+    q: A security team wants to search ALB access logs with CloudWatch Logs Insights. Must it first copy them from S3?
+    a: "No. The ALB can deliver access logs to CloudWatch Logs directly.\nData Firehose and S3 are the other destinations."
+    facts: [log-vended]
 ---
 ALB metrics show trends in errors, connections, and response time. Access logs record individual requests so an operator can investigate which clients and targets were involved. Connection metadata carries the original client information through a load balancer.
 
@@ -163,6 +177,7 @@ ALB metrics show trends in errors, connections, and response time. Access logs r
 - If the question says investigate one client's failed request, think S3 access logs, because they contain request details.
 - If the question says recover client addresses for HTTP behind ALB, think `X-Forwarded-For`, because it carries addresses through the proxy.
 - If the question says a TCP backend needs source and destination metadata, think Proxy Protocol v2, because its binary header carries connection information.
+- If the question says find clients with outdated TLS versions on an ALB, think access logs, because each HTTPS entry records protocol and cipher.
 
 ### Remember
 

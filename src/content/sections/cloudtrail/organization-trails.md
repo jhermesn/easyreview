@@ -52,6 +52,9 @@ facts:
     text: The KMS key used to encrypt CloudTrail log and digest files must be in the destination
       bucket's Region.
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html#encrypting-cloudtrail-log-files-with-aws-kms
+  - id: organization-bucket-policy
+    text: The bucket policy of an organization trail must let CloudTrail write under AWSLogs and the organization ID; an aws:SourceArn condition must name the trail ARN with the management account ID.
+    source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html
 diagrams:
   - id: cloudtrail-organization
     title: Organization trail and centralized audit
@@ -163,6 +166,10 @@ cards:
     trap: true
     facts:
       - organization-status
+  - id: cloudtrail-085
+    q: An AWS CloudTrail trail becomes an organization trail, and logs of member accounts do not arrive in the S3 bucket. What should you check in the bucket policy?
+    a: "The write statement must cover the `AWSLogs/<organization ID>/` path.\nAn `aws:SourceArn` condition must hold the trail ARN of the management account."
+    facts: [organization-bucket-policy]
 ---
 An organization trail applies CloudTrail event collection across an AWS Organizations organization, a group of centrally managed AWS accounts. A delegated administrator is a member account authorized to manage CloudTrail organization resources.
 

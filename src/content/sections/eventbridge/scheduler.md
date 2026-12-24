@@ -78,6 +78,9 @@ facts:
   - id: group-fixed
     text: A schedule joins a group only when the schedule is created; it cannot be moved to another group later.
     source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/managing-schedule-group-delete.html
+  - id: universal-target
+    text: "A universal target lets a schedule call an API operation of many AWS services directly. The target ARN names the service and the operation, Input holds the request parameters and the execution role must allow the call."
+    source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/managing-targets-universal.html
 cards:
   - id: eventbridge-058
     q: What is the shortest recurring rate supported by an Amazon EventBridge scheduled rule?
@@ -152,6 +155,11 @@ cards:
     a: "No. The group is chosen when the schedule is created.\nCreate the schedules again in the new group."
     trap: true
     facts: [group-fixed]
+  - id: eventbridge-099
+    q: "EventBridge Scheduler must call one AWS API operation every night. Is a Lambda function needed to make the call?"
+    a: "No, when a universal target supports the operation.\nGive the target ARN with service and operation, the request parameters in `Input` and an execution role that allows the call."
+    trap: true
+    facts: [universal-target]
 ---
 EventBridge Scheduler invokes a target at a chosen time or on a recurring schedule. It supports local time zones and flexible delivery windows, so a job can follow a calendar or run within an acceptable interval.
 
@@ -184,6 +192,7 @@ Legacy scheduled rules use the default event bus, UTC, and at least one-minute p
 - If the question says keep the same local daily time, think cron with the local time zone, because a rate day is always 24 hours.
 - If the question says distribute jobs within an acceptable interval, think a flexible time window, because Scheduler can spread invocations within it.
 - If the question says retain failed scheduled invocations, think a standard SQS DLQ plus execution-role permissions, because Scheduler must deliver the failure there.
+- If the question says call one AWS API on a schedule with the least code, think a universal target, because Scheduler makes the call itself.
 
 ### Remember
 

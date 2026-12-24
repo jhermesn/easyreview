@@ -108,6 +108,9 @@ facts:
   - id: web-app
     text: "An EC2 instance can run an Apache and PHP web application that connects to an Aurora MySQL database."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Tutorials.WebServerDB.CreateWebServer.html
+  - id: browser-ssh
+    text: "EC2 Instance Connect opens an SSH session to a Linux instance from the EC2 console or from an SSH client. IAM policies control the access, so there are no SSH keys to share."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-eic.html
 cards:
   - id: ec2-236
     q: "Must an EC2 DescribeInstances request supply instance IDs?"
@@ -187,6 +190,10 @@ cards:
     a: "No. Compare the specific instance family and size; local storage IOPS vary across configurations."
     trap: true
     facts: [storage]
+  - id: ec2-301
+    q: "How can a user connect to an EC2 Linux instance from the AWS console without managing SSH keys?"
+    a: "EC2 Instance Connect.\nIt runs in the browser through the EC2 console, and IAM policies decide who may connect. Windows instances use RDP instead."
+    facts: [browser-ssh]
 revised:
   - date: 2026-12-17
     note: "Added instance sizing, processor architectures, sustained CPU selection and local storage performance guidance."
@@ -229,6 +236,7 @@ An EC2 instance type sets the CPU, memory, storage and networking of a virtual s
 - If the question says large in-memory data sets, think memory optimized.
 - If the question says high I/O on local storage, think storage optimized.
 - If the question says GPUs or graphics, think accelerated computing.
+- If the question says connect to a Linux instance from the browser, think EC2 Instance Connect, because the console opens the SSH session.
 
 ### Remember
 

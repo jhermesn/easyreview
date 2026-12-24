@@ -72,6 +72,9 @@ facts:
   - id: cross-account-renewal
     text: The recipient account is responsible for configuring ACM automatic renewal for certificates issued using a shared CA.
     source: https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html#pca-ram
+  - id: short-lived-no-acm
+    text: ACM cannot issue certificates from a private CA in short-lived certificate mode, whose certificates are valid for at most seven days.
+    source: https://docs.aws.amazon.com/privateca/latest/userguide/ca-usage-mode.html
 diagrams:
   - id: private-ca-trust-chain
     title: Private certificate trust chain
@@ -154,6 +157,7 @@ AWS Private CA issues private certificates for authentication and encrypted conn
 - A managed CA hierarchy supports up to five CA levels.
 - A private CA is regional and cannot be copied to another Region.
 - A certificate cannot expire later than its issuing CA certificate.
+- ACM cannot issue from a CA in short-lived certificate mode. Use a general-purpose CA.
 - ACM private certificates can be used with ACM integrated services.
 - ACM attempts to renew a managed private certificate 60 days before expiration. Integrated services receive the replacement without additional customer action.
 

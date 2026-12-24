@@ -54,6 +54,9 @@ facts:
     text: A backup copy in another account can protect recovery data if the production account is
       compromised.
     source: https://aws.amazon.com/blogs/database/automate-cross-account-backups-of-amazon-rds-and-amazon-aurora-databases-with-aws-backup/
+  - id: ec2-ebs-key
+    text: "AWS Backup does not fully manage EC2 and EBS backups. Their cross-account copy needs a customer managed key on the destination vault, and with the aws/backup key the copy job fails."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/encryption.html#copy-encryption
 diagrams:
   - id: backup-cross-account-restore
     title: "Standard vault: copy before restoring"
@@ -151,6 +154,11 @@ cards:
     facts:
       - copy-role-permissions
       - copy-vault-policy
+  - id: backup-071
+    q: "An AWS Backup copy job for EBS recovery points to another account fails, and the destination vault uses the `aws/backup` key. What is the fix?"
+    a: "Use a destination vault with a customer managed key.\nEBS and EC2 backups are not fully managed by AWS Backup, and the policy of an AWS managed key cannot be changed to share it."
+    trap: true
+    facts: [ec2-ebs-key, managed-key-policy]
 ---
 
 Cross-account copies place AWS Backup recovery points, or saved backups, in another account in the same organization. They can protect recovery data if the production account is compromised. For standard vaults, recovery follows a copy-then-restore sequence.
@@ -174,5 +182,6 @@ Cross-account copies place AWS Backup recovery points, or saved backups, in anot
 - Same organization; cross-account backup enabled by the management account.
 - The default vault cannot be the destination.
 - Backups already in cold storage cannot be copied across accounts.
+- EC2 and EBS copies to another account: customer managed key on the destination vault.
 
 > **Trap:** The standard-vault copy requirement does not describe every vault. AWS RAM sharing of a logically air-gapped vault permits a receiving account to restore without a preliminary copy.

@@ -41,6 +41,12 @@ facts:
   - id: local-lambda
     text: sam local start-lambda exposes a local Lambda endpoint using the synthesized CDK template.
     source: https://docs.aws.amazon.com/cdk/v2/guide/testing-locally-with-sam-cli.html
+  - id: match-object-like
+    text: "Match.objectLike in the CDK assertions module does a deep partial match: the target may have more properties than the pattern."
+    source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions-readme.html
+  - id: match-serialized-json
+    text: "Match.serializedJson in the CDK assertions module parses a JSON-encoded string and then applies the given pattern to the result."
+    source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions.Match.html
 cards:
   - id: cdk-015
     q: How should a team check AWS CDK resource properties before deploying infrastructure?
@@ -84,6 +90,11 @@ cards:
     facts:
       - properties
       - count
+  - id: cdk-059
+    q: "A CDK test must check one field inside a template property that holds JSON as a string. Why does `Match.objectLike` alone fail, and what works?"
+    a: "`Match.objectLike` compares objects, and the property is a string.\nWrap it: `Match.serializedJson(Match.objectLike({...}))` parses the string first."
+    trap: true
+    facts: [match-serialized-json, match-object-like]
 ---
 CDK assertions inspect generated CloudFormation templates to catch infrastructure mistakes before deployment. A snapshot is a saved template baseline; a fine-grained assertion checks one specific requirement.
 
@@ -105,5 +116,6 @@ CDK assertions inspect generated CloudFormation templates to catch infrastructur
 - `hasResourceProperties()` uses partial matching; other properties may exist.
 - `resourceCountIs()` checks a resource type's count.
 - CDK upgrades can change snapshots without proving a defect.
+- `Match.serializedJson` is for JSON stored as a string; `Match.objectLike` is for objects.
 
 > **Trap:** A saved snapshot records the previous template. It does not prove the template met the intended requirements.

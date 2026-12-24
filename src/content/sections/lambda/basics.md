@@ -30,6 +30,9 @@ facts:
   - id: configured-runtime
     text: "A Lambda function uses a selected runtime for its language, and Lambda invokes it inside an isolated execution environment."
     source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html
+  - id: billing-dimensions
+    text: "AWS Lambda Event Functions are priced by the number of requests and by how long the code runs."
+    source: https://aws.amazon.com/lambda/pricing/
 cards:
   - id: lambda-081
     q: "How does billing work for AWS Lambda compute resources?"
@@ -55,6 +58,10 @@ cards:
     q: "Can an AWS Lambda function handle a scheduled task expected to finish in five minutes?"
     a: "Yes. Set the function timeout to allow the expected runtime and a margin for variation."
     facts: [five-minute-task]
+  - id: lambda-240
+    q: "Which two usage measures set the price of AWS Lambda Event Functions?"
+    a: "The number of requests and the duration that the code runs."
+    facts: [billing-dimensions]
 revised:
   - date: 2026-12-17
     note: "Added the relationship between the selected runtime and the execution environment."
@@ -88,5 +95,6 @@ Choose a runtime for the function language. Lambda runs the function in an isola
 
 - The selected runtime supplies the function language environment.
 - Serverless: no servers to provision or patch.
+- You pay for the number of requests and the run time of your code.
 
 > **Trap:** Lambda is serverless compute for event-driven code; long-running servers you control are EC2.

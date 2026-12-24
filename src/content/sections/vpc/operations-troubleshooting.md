@@ -33,6 +33,12 @@ facts:
   - id: public-ipv4-charge
     text: "AWS charges for every public IPv4 address, including those on running instances and Elastic IP addresses."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html
+  - id: subnet-cidr-fixed
+    text: "The CIDR block of a subnet cannot change after creation. For more addresses, create another subnet with a block that does not overlap."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateSubnet.html
+  - id: revoke-ingress
+    text: "RevokeSecurityGroupIngress removes the inbound rules you name from a security group and leaves the group in place."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RevokeSecurityGroupIngress.html
 cards:
   - id: vpc-180
     q: "Why can the source in an Amazon VPC flow log at a Network Load Balancer target differ from the client address?"
@@ -74,6 +80,15 @@ cards:
     q: "An AWS bill shows charges for public IPv4 addresses on running EC2 instances, not only for unattached Elastic IPs. Is that expected?"
     a: "Yes. AWS charges for every public IPv4 address, including those on running instances and Elastic IP addresses."
     facts: [public-ipv4-charge]
+  - id: vpc-275
+    q: "A VPC subnet has no free IPv4 addresses, but the VPC range still has space. How do you add capacity?"
+    a: "Create a new subnet from the free part of the VPC range and launch there.\nA subnet cannot be resized. A secondary VPC CIDR is needed only when the VPC range itself is full."
+    trap: true
+    facts: [subnet-cidr-fixed, secondary-cidr]
+  - id: vpc-276
+    q: "An automation must close an open SSH rule in a security group and keep the other rules. Which EC2 API call does it use?"
+    a: "`RevokeSecurityGroupIngress` with the port, protocol and source of that rule.\nThe group and its other rules stay."
+    facts: [revoke-ingress]
 ---
 Amazon VPC operational troubleshooting uses flow-log evidence, packet-capture settings and routing prerequisites to explain observed traffic. VPC deletion also requires cleanup of dependent resources.
 
@@ -103,5 +118,6 @@ Amazon VPC operational troubleshooting uses flow-log evidence, packet-capture se
 - Without client IP preservation, a Network Load Balancer target sees the load balancer private IP.
 - A standalone instance target truncates mirrored packets that exceed its MTU.
 - VPC console deletion removes subnets and several other VPC components.
+- A subnet keeps its CIDR block for life. Add a subnet to get more addresses.
 
 > **Trap:** Leaving Traffic Mirroring packet length unset does not prevent truncation at a standalone target whose MTU is exceeded.

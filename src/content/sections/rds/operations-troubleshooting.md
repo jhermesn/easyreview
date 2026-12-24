@@ -30,6 +30,21 @@ facts:
   - id: autoscaling-trigger
     text: "RDS storage autoscaling grows storage when free space falls to 10 percent or less of the allocated size, the previous storage optimization has finished, and fewer than four storage changes happened in the past 24 hours."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html
+  - id: mysql-replica-writes
+    text: Writing to tables on an RDS for MySQL read replica can break replication.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Troubleshooting.html
+  - id: mysql-replica-engine
+    text: RDS for MySQL read replicas need a transactional storage engine such as InnoDB; tables in a nontransactional engine such as MyISAM can stop replication.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Troubleshooting.html
+  - id: backup-needs-available
+    text: RDS automated backups run only while the DB instance is in the available state; in a state such as storage_full they do not occur.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html
+  - id: insights-retention
+    text: CloudWatch Database Insights keeps detailed database and per-query metrics for up to 7 days free in Standard mode, with paid retention of 1 to 24 months; Advanced mode includes 1 to 24 months at no extra charge.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html
+  - id: insights-metrics
+    text: Detailed per-query and counter metrics are on by default in Database Insights Advanced mode and can be turned on in Standard mode, with no downtime.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.Enabling.html
 cards:
   - id: rds-134
     q: "An Aurora point-in-time restore uses the CLI. How is its writer created?"
@@ -67,6 +82,23 @@ cards:
     q: "Amazon RDS storage autoscaling is enabled, but a second large data load in the same day leaves the instance short of space. What limits autoscaling?"
     a: "Autoscaling needs free space at or below 10 percent, a finished storage optimization from the previous change, and fewer than four storage changes in 24 hours."
     facts: [autoscaling-trigger]
+  - id: rds-197
+    q: Replication to an Amazon RDS for MySQL read replica stopped after a team changed the `read_only` parameter and wrote to the replica. What is the likely cause?
+    a: "The writes on the replica conflict with the replicated changes.\nWrite only to the source instance."
+    facts: [mysql-replica-writes]
+  - id: rds-192
+    q: An Amazon RDS for MySQL database has MyISAM tables, and its read replica fails. What is the fix?
+    a: "Convert the tables to InnoDB.\nRead replicas need a transactional storage engine."
+    facts: [mysql-replica-engine]
+  - id: rds-193
+    q: An Amazon RDS instance has backup retention of 7 days, but no automated backup was made last night. Which state of the instance explains it?
+    a: Any state other than available, such as storage_full.
+    facts: [backup-needs-available]
+  - id: rds-194
+    q: A team needs a year of query performance history for Amazon RDS in CloudWatch Database Insights. Must it use Advanced mode?
+    a: "No. Standard mode offers paid retention of up to 24 months.\nAdvanced mode includes that retention and adds more features."
+    trap: true
+    facts: [insights-retention, insights-metrics]
 ---
 RDS operations include completing Aurora restores, configuring encrypted connections and scheduling operating system updates.
 
@@ -87,6 +119,8 @@ RDS operations include completing Aurora restores, configuring encrypted connect
 - If the question says an app still uses the old database after a snapshot restore, think the new instance endpoint, because a restore creates a new DB instance.
 - If the question says a Single-AZ database stalls when a snapshot starts, think the brief snapshot I/O suspension.
 - If the question says storage autoscaling did not grow storage again, think its limits, because it waits for storage optimization and allows fewer than four changes in 24 hours.
+- If the question says automated backups are missing, think the instance state, because RDS backs up only an available instance.
+- If the question says keep query metrics for months, think Database Insights retention, because the free period is 7 days.
 
 ### Remember
 

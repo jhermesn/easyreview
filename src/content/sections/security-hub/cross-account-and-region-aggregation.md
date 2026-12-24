@@ -43,7 +43,7 @@ facts:
     text: A home Region can have no linked Regions; no cross-Region replication then occurs.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/finding-aggregation.html#finding-aggregation-overview
   - id: aggregation-not-config
-    text: Cross-Region aggregation collects results; central configuration is the feature for configuring controls across the home and linked Regions.
+    text: Cross-Region aggregation collects results; it does not enable standards or controls in the linked Regions.
     source: https://docs.aws.amazon.com/securityhub/latest/userguide/finding-aggregation.html#finding-aggregation
   - id: home-terminology
     text: Home Region is the current name for aggregation Region; some API operations retain the older term.
@@ -57,6 +57,9 @@ facts:
   - id: get-findings-hub-resource
     text: The securityhub:GetFindings IAM action supports Security Hub hub and hubv2 resource types.
     source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html#list_securityhub-actions-as-permissions
+  - id: declarative-first
+    text: "AWS recommends declarative policies of AWS Organizations to set the standards and controls of Security Hub CSPM across accounts and Regions; central configuration is a legacy feature."
+    source: https://docs.aws.amazon.com/securityhub/latest/userguide/central-configuration-intro.html
 cards:
   - id: security-hub-003
     q: How can an AWS Security Hub CSPM administrator see member findings across accounts and Regions in one place?
@@ -85,10 +88,11 @@ cards:
       - member-visibility
   - id: security-hub-015
     q: An AWS Security Hub CSPM team wants the same controls enabled across linked Regions. Is findings aggregation enough?
-    a: Use central configuration. Aggregation collects results; configuration policies apply standards and control settings.
+    a: "No. Aggregation only collects results. Apply standards and controls with a **declarative policy** of AWS Organizations.\nCentral configuration does this too, but it is now a legacy feature."
     trap: true
     facts:
       - aggregation-not-config
+      - declarative-first
   - id: security-hub-016
     q: What happens when an AWS Security Hub CSPM finding has conflicting updates in the home and linked Region?
     a: The most recent update is used. Updates replicate between the home and source linked Region.
@@ -162,6 +166,10 @@ diagrams:
     steps:
       - An enabled member account generates findings in a linked Region.
       - The administrator views associated members' replicated findings in the home Region.
+revised:
+  - date: 2026-12-24
+    note: "Central configuration of Security Hub CSPM is now a legacy feature, so the card on standards across Regions names declarative policies."
+    cards: [security-hub-015]
 ---
 Security Hub CSPM combines two scopes: member account relationships let an administrator manage other accounts' findings, and cross-Region aggregation collects Regional data in a home Region. The home Region is the place to view the combined results; linked Regions supply data.
 
@@ -179,7 +187,7 @@ Insights group findings by a chosen attribute, with optional filters. Use a cust
 
 - If the question says one findings view across accounts and Regions, think member account administration plus cross-Region aggregation, because the two mechanisms cover different scopes.
 - If the question says a linked Region has no data because CSPM is off, think enable CSPM there, because aggregation cannot produce or collect findings from a disabled service.
-- If the question says apply identical controls across Regions, think central configuration, because aggregation only collects results.
+- If the question says apply identical controls across Regions, think declarative policies, because aggregation only collects results.
 - If the question says scope Security Hub GetFindings permission to a hub, think a hub resource ARN, because the action supports hub resources.
 
 ### Remember

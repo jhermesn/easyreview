@@ -30,6 +30,12 @@ facts:
   - id: cris
     text: Cross-Region inference increases throughput by routing requests across AWS Regions through an inference profile, and inference profiles don't support Provisioned Throughput.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  - id: cris-quota
+    text: Each Bedrock model has a tokens per minute quota for cross-Region inference profiles that is separate from its on-demand quota in a single Region.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-runtime.html
+  - id: quota-not-capacity
+    text: A higher Bedrock quota raises the limit but reserves no capacity; for predictable capacity, AWS points to Provisioned Throughput.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html
 cards:
   - id: bedrock-111
     q: Customer requests to an Amazon Bedrock model need faster responses at busy times, and the company will not reserve capacity. Which service tier fits?
@@ -63,6 +69,15 @@ cards:
     q: An Amazon Bedrock application has short traffic peaks on one model and no steady load. What adds throughput without buying capacity?
     a: "**Cross-Region inference**.\nSame model and API, routed to more Regions; Provisioned Throughput would be paid for when idle."
     facts: [cris, pt]
+  - id: bedrock-167
+    q: An application uses an Amazon Bedrock cross-Region inference profile and is throttled on tokens. Which quota should the team ask to raise?
+    a: "The cross-Region tokens per minute quota of that model, in Service Quotas.\nThe single-Region on-demand quota is a different one."
+    facts: [cris-quota]
+  - id: bedrock-168
+    q: Does an approved Amazon Bedrock quota increase guarantee capacity at peak times?
+    a: "No. A quota is a limit and not a reservation.\nFor predictable capacity, buy Provisioned Throughput or reserve tokens with the Reserved tier."
+    trap: true
+    facts: [quota-not-capacity, reserved]
 ---
 Bedrock lets you trade price, speed and certainty of capacity. Some choices are a parameter on each request; others are capacity that you buy and pay for over a term.
 

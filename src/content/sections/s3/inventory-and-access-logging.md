@@ -79,6 +79,9 @@ facts:
   - id: audit-source-ip
     text: "A CloudTrail event record contains sourceIPAddress, the IP address the request came from."
     source: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
+  - id: auth-failures
+    text: "CloudTrail doesn't log S3 requests that fail authentication because the credentials are not valid, while S3 server access logs do; CloudTrail does log requests denied by authorization."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/logging-with-S3.html
 cards:
   - id: s3-077
     q: An S3 team needs a weekly list of every version with encryption and replication metadata for SQL
@@ -139,6 +142,11 @@ cards:
     q: "A security team must find the IP address behind each upload to an S3 bucket. Which two log sources can show it?"
     a: "S3 server access logs, in the remote IP field, and CloudTrail S3 data events, in sourceIPAddress.\nS3 Inventory cannot help, because it lists objects and not requests."
     facts: [access-log-ip, audit-source-ip, audit-data, inventory-purpose]
+  - id: s3-415
+    q: "An S3 bucket gets requests signed with credentials that are not valid. Which log shows them: AWS CloudTrail data events or S3 server access logs?"
+    a: "S3 server access logs.\nCloudTrail logs AccessDenied requests, but not requests that fail authentication."
+    trap: true
+    facts: [auth-failures]
 revised:
   - date: 2026-12-14
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -173,5 +181,6 @@ S3 Inventory reports can include object versions and metadata such as encryption
 - Server access logging is off by default and can also deliver structured records to CloudWatch Logs.
 - A direct S3 access-log destination cannot use Object Lock or Requester Pays.
 - CloudTrail data events are off by default, incur charges, and do not appear in Event history.
+- Requests with credentials that are not valid: server access logs only.
 
 > **Trap:** Inventory lists objects and metadata; it does not record object API requests.

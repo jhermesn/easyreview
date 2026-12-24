@@ -47,6 +47,9 @@ facts:
   - id: sg-group-by-requirements
     text: "AWS recommends using each security group for resources with similar functions and access requirements, while keeping the number of groups to the minimum needed."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html#security-group-basics
+  - id: acl-default-association
+    text: "A subnet that you do not associate with a network ACL uses the default network ACL of the VPC. Associating another ACL replaces the earlier one."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html#nacl-basics
 cards:
   - id: vpc-002
     q: A VPC subnet ACL allows inbound HTTPS, but a client gets no response. What return-path rule may
@@ -128,6 +131,10 @@ cards:
     a: "No. The application security groups must allow the outbound connection, and the database security groups must allow the incoming traffic."
     trap: true
     facts: [sg-new-outbound]
+  - id: vpc-274
+    q: "A new VPC subnet was created without choosing a network ACL. Which ACL filters its traffic?"
+    a: "The default network ACL of the VPC, which allows all traffic until someone changes its rules.\nA subnet always has exactly one ACL."
+    facts: [acl-default-association, acl-defaults]
 revised:
   - date: 2026-12-17
     note: "Clarified security group permissions for connections within a VPC and grouping by access requirements."
@@ -164,5 +171,6 @@ For mixed client operating systems, the ACL return-port range can cover 1024 thr
 - The unremovable ACL asterisk rules deny unmatched traffic.
 - A new custom security group starts with no inbound rules and an allow-all outbound rule.
 - Security groups belong to network interfaces, not to subnets.
+- No explicit association means the default network ACL.
 
 > **Trap:** An inbound allow rule on a stateless ACL does not permit the response automatically. Choose return-path ports for the actual client, whose ephemeral range can vary.

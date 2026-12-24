@@ -68,6 +68,9 @@ facts:
   - id: included-waf-fees
     text: "Shield Advanced includes standard AWS WAF web ACL, rule and request fees for protected resources up to 50 billion requests per month with the default 1,500 WCU allowance; extra WAF features and excess usage are charged separately."
     source: https://aws.amazon.com/shield/pricing/#Pricing_details
+  - id: standard-accelerators
+    text: "Shield Standard gives Global Accelerator standard accelerators, CloudFront distributions and Route 53 hosted zones full availability protection against known network and transport layer attacks."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html
 cards:
   - id: shield-001
     q: How do AWS Shield Standard and Shield Advanced differ?
@@ -147,6 +150,11 @@ cards:
     q: "A company needs AWS Shield Advanced to automatically mitigate application layer DDoS attacks. Which AWS service does Shield Advanced use for this protection?"
     a: "AWS WAF. Shield Advanced can manage WAF protections to count or block attack requests."
     facts: [waf-integration, automatic-mitigation]
+  - id: shield-028
+    q: "A TCP application uses AWS Global Accelerator and not CloudFront. Does it get AWS Shield protection?"
+    a: "Yes. Shield Standard protects standard accelerators against known network and transport layer attacks.\nShield Advanced can protect the accelerator as well."
+    trap: true
+    facts: [standard-accelerators, edge-resources]
 diagrams: []
 revised:
   - date: 2026-12-10
@@ -198,5 +206,6 @@ Shield Advanced includes standard WAF charges on protected resources within the 
 - Submit eligible credit requests within 15 days after the attack billing month. Credits apply only to Shield Advanced usage.
 - Shield Advanced: each account subscribes; one fee covers a consolidated billing family, billed to the payer account.
 - `DDoSDetected`: alarm per protected resource when nonzero; nonzero means look closer, not a confirmed attack.
+- Global Accelerator has Shield Standard and can add Shield Advanced.
 
 > **Trap:** Subscribing during an attack does not make previously unprotected resources eligible for cost protection.

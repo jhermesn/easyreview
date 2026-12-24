@@ -12,6 +12,9 @@ facts:
   - id: assistant
     text: Software development assistance is served by an AI assistant such as Kiro, without building your own application on Amazon Bedrock.
     source: https://docs.aws.amazon.com/decision-guides/latest/generative-ai-on-aws-how-to-choose/guide.html#consider
+  - id: chat-context
+    text: You can attach documents to a Kiro chat prompt as context, and Kiro can also read files directly from your file system.
+    source: https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devguide/using-chat.html
   - id: toolkit
     text: The Agent Toolkit for AWS gives existing coding agents, such as Kiro, skills and a connection to the AWS MCP Server; it is not an agent itself and adds no permissions beyond your IAM identity.
     source: https://docs.aws.amazon.com/agent-toolkit/latest/userguide/what-is-agent-toolkit.html
@@ -29,6 +32,10 @@ cards:
     a: "Usually not. A ready-made assistant such as Kiro covers software development help."
     trap: true
     facts: [assistant]
+  - id: kiro-023
+    q: A developer wants Kiro to write code that follows a design document. How can Kiro use the document?
+    a: Attach it to the chat prompt, or let Kiro read the file from your file system.
+    facts: [chat-context]
   - id: kiro-017
     q: "A team keeps its own AI coding agent and wants it to use current AWS documentation and work in its AWS account. What does it add?"
     a: "The **Agent Toolkit for AWS**, with skills and the AWS MCP Server.\n- IAM still decides what the agent may do."

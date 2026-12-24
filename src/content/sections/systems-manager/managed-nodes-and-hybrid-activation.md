@@ -128,6 +128,9 @@ facts:
   - id: inventory-central
     text: "Systems Manager Inventory collects metadata from managed nodes and can store it in a central S3 bucket for queries."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html#systems-manager-inventory
+  - id: dhmc-custom-role
+    text: "A custom role for Default Host Management Configuration must trust Systems Manager and can use the AmazonSSMManagedEC2InstanceDefaultPolicy managed policy."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager-default-host-management-configuration.html
 diagrams:
   - id: ssm-node-connectivity
     title: Agent connections originate on the managed node
@@ -265,6 +268,11 @@ cards:
     q: "Which AWS Systems Manager feature collects managed-node software metadata for centralized queries?"
     a: "Inventory collects the metadata and can store it centrally in S3 for querying."
     facts: [inventory-central]
+  - id: systems-manager-170
+    q: "A custom role for Systems Manager Default Host Management Configuration trusts `ec2.amazonaws.com` and does not work. What is wrong?"
+    a: "The role must trust Systems Manager, not EC2. It is not an instance profile role.\n`AmazonSSMManagedEC2InstanceDefaultPolicy` supplies its permissions."
+    trap: true
+    facts: [dhmc-custom-role]
 revised:
   - date: 2026-12-03
     note: The Config rule checks running instances for a stopped or terminated SSM Agent and can flag service-managed appliances that customers cannot remediate.
@@ -308,6 +316,7 @@ A restrictive S3 endpoint policy must allow the AWS managed buckets used by SSM 
 - Activation defaults: 24-hour expiration and one registration. Maximums: expiration 30 days ahead and 1000 registrations per activation.
 - June 2026: the hybrid advanced-instances tier was removed. September 2026: hybrid Session Manager and Run Command moved to pay-as-you-go pricing.
 - The Config rule `ec2-instance-managed-by-systems-manager` flags running instances with a stopped or terminated SSM Agent; service-managed appliances that intentionally omit it can also be flagged without a customer remedy.
+- Default Host Management Configuration role: trusts Systems Manager and uses `AmazonSSMManagedEC2InstanceDefaultPolicy`.
 
 > **Trap:** Enabling DHMC does not override an instance profile that permits `ssm:UpdateInstanceInformation`. That profile takes precedence.
 

@@ -39,6 +39,9 @@ facts:
   - id: acm-key-use
     text: "When an ACM certificate is associated with a service such as a load balancer, ACM gives that service the certificate and an encrypted private key, which the service decrypts through a KMS grant to serve TLS."
     source: https://docs.aws.amazon.com/acm/latest/userguide/data-protection.html
+  - id: self-signed-clients
+    text: A self-signed certificate encrypts the connection, but clients do not trust it, so browsers show security warnings; AWS accepts it for testing and not for production.
+    source: https://docs.aws.amazon.com/linux/al2023/ug/SSL-on-amazon-linux-2023.html
 cards:
   - id: elastic-load-balancing-088
     q: Where does an Application Load Balancer HTTPS listener decrypt client traffic?
@@ -74,6 +77,11 @@ cards:
     a: "No. It can be imported into ACM or uploaded to IAM."
     trap: true
     facts: [alb-certificate-sources]
+  - id: elastic-load-balancing-158
+    q: An HTTPS site with a self-signed certificate shows browser warnings. Is the traffic encrypted, and what removes the warnings?
+    a: "It is encrypted.\nUse a certificate from a trusted certificate authority, such as a public ACM certificate, because clients cannot verify a self-signed one."
+    trap: true
+    facts: [self-signed-clients]
 ---
 An Application Load Balancer can do two jobs that apps often repeat: signing users in, and serving the right TLS certificate for each domain.
 

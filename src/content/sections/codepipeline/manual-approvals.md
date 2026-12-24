@@ -29,6 +29,9 @@ facts:
     text: Console approval access also requires pipeline read permissions; ListPipelines is needed to
       view the dashboard list.
     source: https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals-iam-permissions.html#approvals-iam-permissions-limited
+  - id: ai-summary
+    text: "A pipeline can help the approver with generative AI: CodeBuild extracts the code differences between two commits, and a model on Amazon Bedrock returns a summary that is emailed with the approval request."
+    source: https://aws.amazon.com/blogs/machine-learning/enhance-code-review-and-approval-efficiency-with-generative-ai-using-amazon-bedrock/
 cards:
   - id: codepipeline-005
     q: A team needs an authorized person to review a CodePipeline release before deployment. What should
@@ -66,6 +69,10 @@ cards:
       - approval-timeout
       - approval-timeout-override
       - approval-notifications
+  - id: codepipeline-093
+    q: "How can a CodePipeline approval request include a short text of what changed in the code?"
+    a: "A CodeBuild step extracts the code differences between two commits, and a model on Amazon Bedrock summarizes them for the approver."
+    facts: [ai-summary]
 ---
 A manual approval action holds a CodePipeline release for a human decision. It lets a reviewer inspect a change before later actions run.
 
@@ -82,6 +89,7 @@ A manual approval action holds a CodePipeline release for a human decision. It l
 - If the question says staging must pass before a person permits release, think manual approval before deployment, because the execution waits for an authorized decision.
 - If the question says reviewers need email when a release waits, think an SNS approval topic in the pipeline Region, because the approval action publishes notifications there.
 - If the question says review needs more than seven days, think an action timeout override, because the account default can be changed for the approval action.
+- If the question says explain the changes to the person who approves, think a Bedrock summary of the code differences, because the approval action only pauses the pipeline.
 
 ### Remember
 

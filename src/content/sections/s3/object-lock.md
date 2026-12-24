@@ -59,6 +59,9 @@ facts:
   - id: lock-batch-versions
     text: "A Batch Operations retention job acts on the latest version of each object unless the manifest names a version ID. For versions in compliance mode it can only extend retention."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-retention-date.html
+  - id: lock-per-version
+    text: "S3 Object Lock stores its settings with each object version, and a request protects only the version it names, so versions of one object can have different retention."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
 cards:
   - id: s3-019
     q: What distinguishes S3 Object Lock governance and compliance retention modes?
@@ -112,6 +115,11 @@ cards:
     a: "Run an S3 Batch Operations retention job over a manifest that includes version IDs.\nThe bucket default covers new versions only, and without version IDs the job touches only the latest version."
     trap: true
     facts: [lock-batch, lock-batch-versions, lock-default]
+  - id: s3-409
+    q: "A retention period was set on the current version of an S3 object. Are its older versions protected too?"
+    a: "No. The setting applies only to the version named in the request. Each version has its own retention."
+    trap: true
+    facts: [lock-per-version]
 ---
 S3 Object Lock prevents protected object versions from being overwritten or deleted. Its write-once-read-many model means data can be read repeatedly while the saved version remains protected.
 
@@ -144,5 +152,6 @@ S3 Object Lock prevents protected object versions from being overwritten or dele
 - Governance bypass needs both `s3:BypassGovernanceRetention` and the explicit bypass header.
 - Retention can be extended; compliance retention cannot be shortened.
 - Legal hold removal requires `s3:PutObjectLegalHold`.
+- Retention belongs to one object version, not to the key.
 
 > **Trap:** Object Lock protects versions, so it does not prevent another version or delete marker from becoming current.

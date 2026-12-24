@@ -36,7 +36,9 @@
                 "cloudtrail/log-delivery-and-encryption",
                 "cloudtrail/log-integrity-and-protection",
                 "s3/inventory-and-access-logging",
-                "cloudwatch/operations-troubleshooting"
+                "cloudwatch/operations-troubleshooting",
+                "cloudwatch/synthetics-and-release-diagnostics",
+                "bedrock/invocation-logs-and-runtime-metrics"
               ]
             },
             {
@@ -48,7 +50,8 @@
                 "cloudwatch/design-details",
                 "cloudwatch/container-insights",
                 "reference-architectures/monitoring-and-automated-remediation",
-                "cloudwatch/operations-troubleshooting"
+                "cloudwatch/operations-troubleshooting",
+                "cloudwatch/agent-units-network-metrics-and-traces"
               ]
             },
             {
@@ -63,7 +66,8 @@
                 "eventbridge/target-retries-and-dead-letter-queues",
                 "reference-architectures/monitoring-and-automated-remediation",
                 "cloudwatch/anomaly-detection",
-                "cloudwatch/operations-troubleshooting"
+                "cloudwatch/operations-troubleshooting",
+                "cloudwatch/basics"
               ]
             },
             {
@@ -91,7 +95,8 @@
                 "reference-architectures/serverless-event-driven-application",
                 "health/account-events-and-affected-resources",
                 "cloudwatch/operations-troubleshooting",
-                "health/operations-troubleshooting"
+                "health/operations-troubleshooting",
+                "sns/subscription-filters"
               ]
             }
           ]
@@ -122,7 +127,9 @@
                 "ecs/task-troubleshooting",
                 "ecs/design-details",
                 "s3/operations-troubleshooting",
-                "cloudwatch/operations-troubleshooting"
+                "cloudwatch/operations-troubleshooting",
+                "kiro/specs-hooks-and-pipeline-gates",
+                "cloudwatch/live-tail-lambda-fields-and-query-help"
               ]
             },
             {
@@ -133,7 +140,10 @@
                 "eventbridge/event-buses-and-patterns",
                 "eventbridge/pipes-filtering-and-enrichment",
                 "eventbridge/target-retries-and-dead-letter-queues",
-                "reference-architectures/serverless-event-driven-application"
+                "reference-architectures/serverless-event-driven-application",
+                "eventbridge/archive-and-replay",
+                "eventbridge/rule-permissions-and-delivery-problems",
+                "eventbridge/pattern-operators-and-target-input"
               ]
             },
             {
@@ -177,7 +187,8 @@
                 "ec2/fleets-and-spot-requests",
                 "ec2/reserved-instance-flexibility-and-sharing",
                 "cloudwatch/operations-troubleshooting",
-                "billing-and-cost-management/operations-troubleshooting"
+                "billing-and-cost-management/operations-troubleshooting",
+                "compute-optimizer/requirements-and-findings"
               ]
             },
             {
@@ -269,7 +280,9 @@
                 "ec2/design-details-6",
                 "ebs/multi-attach",
                 "ebs/volume-types-basics",
-                "cloudwatch/operations-troubleshooting"
+                "cloudwatch/operations-troubleshooting",
+                "cloudwatch/agent-units-network-metrics-and-traces",
+                "ec2/instance-access-permissions-and-key-pairs"
               ]
             }
           ]
@@ -304,7 +317,8 @@
                 "ec2-auto-scaling/design-details",
                 "ec2-auto-scaling/warm-pools",
                 "ec2-auto-scaling/basics",
-                "ec2-auto-scaling/operations-troubleshooting"
+                "ec2-auto-scaling/operations-troubleshooting",
+                "ec2-auto-scaling/mixed-purchases-and-capacity-rebalancing"
               ]
             },
             {
@@ -319,7 +333,8 @@
                 "elasticache/use-cases-and-engine-choice",
                 "dynamodb/dax-read-caching",
                 "reference-architectures/three-tier-web-application",
-                "elasticache/operations-troubleshooting"
+                "elasticache/operations-troubleshooting",
+                "dynamodb/design-details-2"
               ]
             },
             {
@@ -337,7 +352,9 @@
                 "rds/managed-vs-self-managed-databases",
                 "redshift/operations-troubleshooting",
                 "aurora/operations-troubleshooting",
-                "rds/operations-troubleshooting"
+                "rds/operations-troubleshooting",
+                "dynamodb/traffic-peaks-scans-and-bulk-deletes",
+                "aurora/design-details"
               ]
             }
           ]
@@ -422,7 +439,10 @@
                 "ebs/operations-troubleshooting",
                 "snow-family/operations-troubleshooting",
                 "storage-gateway/operations-troubleshooting",
-                "rds/operations-troubleshooting"
+                "rds/operations-troubleshooting",
+                "backup/vault-lock-and-air-gapped-vaults",
+                "backup/cross-account-copies",
+                "ebs/basics"
               ]
             },
             {
@@ -457,7 +477,9 @@
                 "s3/replication",
                 "s3/design-details-5",
                 "s3/design-details-6",
-                "reference-architectures/backup-and-cross-region-restore"
+                "reference-architectures/backup-and-cross-region-restore",
+                "s3/object-lock",
+                "s3/cleaning-up-versions-and-uploads"
               ]
             },
             {
@@ -503,7 +525,9 @@
                 "ecr/image-scanning",
                 "reference-architectures/fleet-patching-and-golden-images",
                 "ec2/design-details-2",
-                "ec2/operations-troubleshooting"
+                "ec2/operations-troubleshooting",
+                "ec2/ami-retirement-and-archiving",
+                "ecr/registry-login-and-replication-basics"
               ]
             },
             {
@@ -524,7 +548,8 @@
                 "cloudformation/stack-tags",
                 "cloudformation/cross-stack-exports",
                 "cloudformation/design-details-2",
-                "cloudformation/nested-stacks"
+                "cloudformation/nested-stacks",
+                "cloudformation/stack-operation-features"
               ]
             },
             {
@@ -558,7 +583,8 @@
                 "ec2/ami-scope-and-sharing",
                 "cloudformation/stacksets-basics",
                 "reference-architectures/fleet-patching-and-golden-images",
-                "cloudformation/operations-troubleshooting"
+                "cloudformation/operations-troubleshooting",
+                "global-infrastructure/regions-availability-zones-and-edge-locations"
               ]
             },
             {
@@ -574,7 +600,9 @@
                 "codedeploy/rollbacks",
                 "reference-architectures/container-microservices",
                 "reference-architectures/fleet-patching-and-golden-images",
-                "codedeploy/applications-and-deployment-groups"
+                "codedeploy/applications-and-deployment-groups",
+                "lambda/versions-and-aliases",
+                "ecs/health-checks-and-safe-deployments"
               ]
             },
             {
@@ -612,7 +640,9 @@
                 "step-functions/retry-and-catch",
                 "reference-architectures/monitoring-and-automated-remediation",
                 "reference-architectures/fleet-patching-and-golden-images",
-                "systems-manager/operations-troubleshooting"
+                "systems-manager/operations-troubleshooting",
+                "eventbridge/scheduler",
+                "systems-manager/distributor-and-agent-updates"
               ]
             },
             {
@@ -641,7 +671,8 @@
                 "kinesis-data-streams/operations-troubleshooting",
                 "sqs/operations-troubleshooting",
                 "lambda/operations-troubleshooting",
-                "eventbridge/operations-troubleshooting"
+                "eventbridge/operations-troubleshooting",
+                "s3/event-ordering-and-fifo-routing"
               ]
             }
           ]
@@ -683,7 +714,10 @@
                 "opensearch/operations-troubleshooting",
                 "cognito/operations-troubleshooting",
                 "directory-service/operations-troubleshooting",
-                "iam/operations-troubleshooting"
+                "iam/operations-troubleshooting",
+                "iam/root-user",
+                "iam/design-details-2",
+                "iam/permissions-boundaries-and-session-policies"
               ]
             },
             {
@@ -714,7 +748,8 @@
                 "control-tower/landing-zone-and-shared-accounts",
                 "control-tower/account-factory-basics",
                 "reference-architectures/secure-multi-account-access",
-                "firewall-manager/operations-troubleshooting"
+                "firewall-manager/operations-troubleshooting",
+                "organizations/deny-conditions-for-tags-and-exceptions"
               ]
             },
             {
@@ -760,7 +795,8 @@
                 "macie/sensitive-data-discovery-and-jobs",
                 "macie/design-details",
                 "iam/rbac-and-abac",
-                "cloudwatch/log-encryption-and-data-protection"
+                "cloudwatch/log-encryption-and-data-protection",
+                "sns/message-data-protection"
               ]
             },
             {
@@ -807,7 +843,8 @@
                 "systems-manager/securestring-encryption",
                 "systems-manager/parameter-store-tiers-and-policies",
                 "cloudformation/dynamic-references",
-                "reference-architectures/container-microservices"
+                "reference-architectures/container-microservices",
+                "secrets-manager/lambda-caching-and-forced-deletion"
               ]
             },
             {
@@ -828,7 +865,9 @@
                 "inspector/findings-reports-and-remediation",
                 "reference-architectures/monitoring-and-automated-remediation",
                 "detective/basics",
-                "config/operations-troubleshooting"
+                "config/operations-troubleshooting",
+                "incident-response/forensic-evidence-and-containment",
+                "guardduty/reading-and-answering-findings"
               ]
             }
           ]

@@ -47,6 +47,9 @@ facts:
   - id: s3-principal-org
     text: "An S3 bucket policy can use Principal * with aws:PrincipalOrgID to restrict the grant to principals in a specified organization."
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalorgid
+  - id: no-instance-principal
+    text: "The Principal element accepts AWS accounts, IAM users, IAM roles, role sessions, federated principals and AWS services. An EC2 instance is not on that list; name the role that the instance uses."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#Principal_specifying
 cards:
   - id: iam-008
     q: An IAM role in account A reads an S3 object in account B using its original credentials. Which policies
@@ -93,6 +96,11 @@ cards:
     q: "How can an IAM role require MFA before granting a temporary cross-account AWS STS session?"
     a: "Require MFA in the role trust policy. AssumeRole then returns temporary credentials for the role session."
     facts: [role-trust-allow, role-credentials]
+  - id: iam-234
+    q: "An application on an EC2 instance needs access through a resource-based policy. What should the `Principal` element name?"
+    a: "The IAM role attached to the instance.\nAn instance ID is not a valid principal. The application signs its requests with the temporary credentials of the role."
+    trap: true
+    facts: [no-instance-principal]
 diagrams:
   - id: iam-cross-account-role
     title: Cross-account role assumption
@@ -195,5 +203,6 @@ Cross-account access lets an identity in one AWS account use resources in anothe
 - Both sides of cross-account resource access must allow the request.
 - Delegation works within one AWS partition, the separate AWS environment containing a set of Regions.
 - A `Principal` ARN cannot match part of a name with a wildcard.
+- A `Principal` names an account, user, role, session or service, never an EC2 instance ID.
 
 > **Trap:** Assuming a role does not inherently make copying impossible. The selected principal must have the permissions for all required source and destination operations. Its original grants are not automatically added.

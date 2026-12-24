@@ -94,6 +94,9 @@ facts:
   - id: ecs-fargate-no-daemon
     text: Fargate does not support ECS DAEMON scheduling, which places a task on each eligible active container instance.
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_definition_parameters.html#sd-schedulingstrategy
+  - id: ci-addon-permissions
+    text: The CloudWatch Observability EKS add-on gets CloudWatchAgentServerPolicy through EKS Pod Identity, which AWS recommends, or through the IAM role of the worker nodes.
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/install-CloudWatch-Observability-EKS-addon.html
 cards:
   - id: cloudwatch-036
     q: A team needs to monitor CPU, memory and network usage for containers in Amazon EKS. Which CloudWatch feature can collect this information?
@@ -139,6 +142,10 @@ cards:
     a: No. Fargate does not support DAEMON scheduling. Enable ECS Container Insights for Fargate task and service monitoring.
     trap: true
     facts: [ecs-fargate-insights, ecs-fargate-no-daemon, ci-levels]
+  - id: cloudwatch-284
+    q: The CloudWatch Observability add-on on Amazon EKS must publish telemetry without giving the permission to every pod on the nodes. How should it get `CloudWatchAgentServerPolicy`?
+    a: "Through EKS Pod Identity, the option AWS recommends.\nThe worker node role also works, but it grants the permission to the node."
+    facts: [ci-addon-permissions]
 diagrams:
   - id: cloudwatch-fluent-bit-delivery
     title: Fluent Bit log delivery on EKS
@@ -212,6 +219,7 @@ Container Insights collects performance measurements and logs from container wor
 - If the question says ship EKS application and node log files, think Fluent Bit, because its DaemonSet forwards those logs to CloudWatch Logs.
 - If the question says ECS host metrics on EC2, think CloudWatch agent daemon service, because it collects instance measurements.
 - If the question says ECS container detail on Fargate, think Container Insights with enhanced observability, because Fargate cannot run an EC2 host daemon.
+- If the question says permissions for the CloudWatch add-on on EKS, think EKS Pod Identity, because it gives the role to the agent and not to the whole node.
 
 ### Remember
 

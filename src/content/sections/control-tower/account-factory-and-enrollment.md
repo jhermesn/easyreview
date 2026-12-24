@@ -84,6 +84,15 @@ facts:
   - id: stackset-definition
     text: CloudFormation StackSets deploy related stacks across accounts and Regions.
     source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  - id: provision-to-enroll
+    text: "The Service Catalog ProvisionProduct API can also enroll an existing member account in Control Tower, with the same parameters as a new account; AWSControlTowerExecution must exist in that account first."
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/automated-provisioning-walkthrough.html
+  - id: more-lifecycle-events
+    text: "Control Tower lifecycle events also report UpdateLandingZone, EnableBaseline and ResetEnabledBaseline, so a rule can apply your own settings again after those operations."
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/lifecycle-events.html
+  - id: execution-role-path
+    text: "AWS describes account automation as Lambda functions in the Control Tower management account that assume AWSControlTowerExecution in each member account."
+    source: https://docs.aws.amazon.com/controltower/latest/userguide/roles-how.html
 diagrams:
   - id: control-tower-account-factory
     title: Standard Account Factory request and completion event
@@ -315,6 +324,20 @@ cards:
     trap: true
     facts:
       - afc-product
+  - id: control-tower-045
+    q: "How can a script enroll an existing member account in AWS Control Tower without the console?"
+    a: "Call the Service Catalog `ProvisionProduct` API with the Account Factory parameters.\nCreate the `AWSControlTowerExecution` role in the account first."
+    facts: [provision-to-enroll]
+  - id: control-tower-046
+    q: "A pipeline in a shared tooling account must change settings in every AWS Control Tower account through `AWSControlTowerExecution`. Why does a direct AssumeRole fail, and what works?"
+    a: "The role trusts the management account, not the tooling account.\nAssume a role in the management account first, and from there `AWSControlTowerExecution`."
+    trap: true
+    facts: [execution-role-path, manual-role]
+  - id: control-tower-047
+    q: "Automation applies custom settings only on `CreateManagedAccount` in AWS Control Tower. Which later operations should also trigger it?"
+    a: "`UpdateLandingZone`, `EnableBaseline` and `ResetEnabledBaseline`, which apply Control Tower settings again.\nMatch their lifecycle events in EventBridge too."
+    trap: true
+    facts: [more-lifecycle-events]
 ---
 Account Factory standardizes AWS account creation and enrollment. A baseline is the set of resources and settings used for governance. Account Factory Customization (AFC) adds a blueprint, a Service Catalog product describing the resources and configuration an account should receive.
 
@@ -347,5 +370,7 @@ Account Factory standardizes AWS account creation and enrollment. A baseline is 
 - AFC allows one blueprint per account and two Region choices: home only or all governed Regions.
 - Lifecycle event state is Succeeded or Failed. Filter for the result your workflow requires.
 - CfCT validates its configuration before policy and resource deployment; manual approval is optional.
+- `ProvisionProduct` creates new accounts and enrolls existing ones.
+- `AWSControlTowerExecution` trusts the management account.
 
 > **Trap:** The account can already exist when a provisioning retry begins. Listen for UpdateManagedAccount as well as CreateManagedAccount before deciding which automation to run.
