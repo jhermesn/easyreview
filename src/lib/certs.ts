@@ -174,7 +174,6 @@ export const certs: Cert[] = [
     level: 'professional',
     page: awsCert('certified-generative-ai-developer-professional'),
     guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html',
-    draft: true,
     domains: [
       { id: 'd1', name: 'Foundation Model Integration, Data Management, and Compliance', weight: 31 },
       { id: 'd2', name: 'Implementation and Integration', weight: 26 },
