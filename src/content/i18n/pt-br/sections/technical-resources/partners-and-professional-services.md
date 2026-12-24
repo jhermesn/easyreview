@@ -1,5 +1,5 @@
 ---
-source: b834c3f46283
+source: ac32d15af8e4
 title: Parceiros e Professional Services
 facts:
   apn: A AWS Partner Network (APN) é uma comunidade global de organizações que usam tecnologias, programas, financiamento e ferramentas da AWS para criar soluções e serviços para clientes.
@@ -29,8 +29,8 @@ cards:
     q: Quais benefícios uma empresa ganha ao se tornar AWS Partner?
     a: Acesso a programas de parceiros, treinamentos e certificações da AWS, incentivos, financiamento e ferramentas, e um caminho até os clientes da AWS pelo AWS Marketplace.
   technical-resources-010:
-    q: Quais planos do AWS Support dão ao cliente um Technical Account Manager designado?
-    a: O AWS Enterprise Support e o AWS Unified Operations.
+    q: "Qual benefício de contato técnico designado o AWS Enterprise Support e o AWS Unified Operations têm em comum?"
+    a: "Um Technical Account Manager designado é fornecido com o AWS Enterprise Support e o AWS Unified Operations."
   technical-resources-011:
     q: O AWS Professional Services é a mesma coisa que o AWS Support?
     a: Não. O AWS Support atende casos dentro de um plano de suporte; o AWS Professional Services faz projetos para projetar, construir e migrar cargas de trabalho.
@@ -41,8 +41,8 @@ cards:
     q: Onde os AWS Partners gerenciam o relacionamento com a AWS e liberam os benefícios da AWS Partner Network?
     a: No AWS Partner Central, no AWS Management Console.
   technical-resources-019:
-    q: Qual equipe da AWS pode ajudar uma empresa a projetar e migrar suas cargas de trabalho na AWS?
-    a: O AWS Professional Services ajuda organizações a projetar, construir, migrar e gerenciar cargas de trabalho na AWS.
+    q: "Quando uma organização contrata o AWS Professional Services para uma carga de trabalho da AWS, quais atividades do ciclo de vida a equipe pode apoiar?"
+    a: "Projetar, construir, migrar e gerenciar cargas de trabalho da AWS. O AWS Professional Services apoia as organizações nessas atividades."
   technical-resources-020:
     q: O que substituiu os antigos tipos de parceiro de tecnologia e de consultoria da AWS?
     a: Os AWS Partner Paths, baseados no que cada parceiro oferece.
