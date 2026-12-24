@@ -28,7 +28,7 @@ facts:
     text: DevOps Guru stopped accepting new customers on October 29, 2026, and existing customers can use it until September 30, 2027.
     source: https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html
   - id: replacement
-    text: AWS recommends Amazon CloudWatch for alerting and anomaly detection and AWS DevOps Agent for AI-assisted operational investigation.
+    text: AWS recommends Amazon CloudWatch for alerting and anomaly detection and AWS Ops Agent (formerly AWS DevOps Agent) for AI-assisted operational investigation.
     source: https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html
   - id: iac
     text: After September 30, 2027, CloudFormation templates with DevOps Guru resource types will fail to create or update.
@@ -65,7 +65,7 @@ cards:
     facts: [iac]
   - id: devops-guru-008
     q: AWS is ending Amazon DevOps Guru. Which service does AWS suggest for investigating operational issues with AI help?
-    a: "AWS DevOps Agent."
+    a: "AWS Ops Agent (formerly AWS DevOps Agent)."
     facts: [replacement]
 ---
 Amazon DevOps Guru watches how an application normally behaves and reports when it differs, so operators do not have to guess thresholds. AWS is ending support for it.
@@ -89,7 +89,7 @@ Drift of model data or predictions is a different problem, handled by model moni
 ### Exam cues
 
 - If the question says ML-based operational insights with recommendations, think DevOps Guru, because it groups related anomalies into an insight with advice.
-- If the question says a new workload or the current recommendation, think CloudWatch and AWS DevOps Agent.
+- If the question says a new workload or the current recommendation, think CloudWatch and AWS Ops Agent.
 - If the question says database load analysis on Aurora, think DevOps Guru for RDS.
 
 ### Remember

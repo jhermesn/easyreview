@@ -40,7 +40,7 @@ facts:
     text: Wave plans must respect dates to avoid, such as month-end processing, holidays and release cycles, and landing zone work happens before each wave's cutover.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/wave-planning.html
   - id: workload-discovery
-    text: "The AWS Solution Workload Discovery on AWS is no longer available; to discover and visualize workloads on AWS, AWS suggests Amazon CloudWatch Application Map and AWS DevOps Agent."
+    text: "The AWS Solution Workload Discovery on AWS is no longer available; to discover and visualize workloads on AWS, AWS suggests Amazon CloudWatch Application Map and AWS Ops Agent (formerly AWS DevOps Agent)."
     source: https://docs.aws.amazon.com/solutions/workload-discovery-on-aws/
 cards:
   - id: transform-004
@@ -85,7 +85,7 @@ cards:
     facts: [case]
   - id: transform-032
     q: "A team wants to map the resources of applications that already run on AWS with the AWS Solution Workload Discovery on AWS. Can it still deploy it?"
-    a: "No. The solution is no longer available.\nAWS points to **Amazon CloudWatch Application Map** and **AWS DevOps Agent**. AWS Transform discovery is for servers to migrate."
+    a: "No. The solution is no longer available.\nAWS points to **Amazon CloudWatch Application Map** and **AWS Ops Agent** (formerly AWS DevOps Agent). AWS Transform discovery is for servers to migrate."
     trap: true
     facts: [workload-discovery, tool]
 ---
