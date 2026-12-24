@@ -57,6 +57,9 @@ facts:
   - id: fresh-instances
     text: Immutable and Traffic splitting launch new instances; blue/green deploys to a separate environment.
     source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html#using-features.rolling-version-deploy
+  - id: all-at-once-fastest
+    text: "All at once is the quickest Elastic Beanstalk deployment method; it accepts a short loss of service."
+    source: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploy-existing-version.html
 cards:
   - id: elastic-beanstalk-001
     q: What is the Elastic Beanstalk application deployment default, and what does EB CLI choose for a scalable environment?
@@ -149,6 +152,7 @@ Configuration updates use a separate update policy from application deployments.
 
 ### Remember
 
+- All at once: the quickest policy, with a short loss of service.
 - Application settings: `DeploymentPolicy`, `BatchSize`, `BatchSizeType`.
 - Instance-replacing configuration updates use a separate update policy.
 - Health-based configuration update timeout defaults to 30 minutes.

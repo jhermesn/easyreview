@@ -50,6 +50,12 @@ facts:
   - id: acl-default-association
     text: "A subnet that you do not associate with a network ACL uses the default network ACL of the VPC. Associating another ACL replaces the earlier one."
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html#nacl-basics
+  - id: admin-port-source
+    text: "For administration, an inbound rule should allow SSH (22) or RDP (3389) only from a known address or range, such as the addresses of your network."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html
+  - id: bastion-purpose
+    text: "A bastion host is a server that gives one point of access from an external network to resources in a private network."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/access-a-bastion-host-by-using-session-manager-and-amazon-ec2-instance-connect.html
 cards:
   - id: vpc-002
     q: A VPC subnet ACL allows inbound HTTPS, but a client gets no response. What return-path rule may
@@ -135,6 +141,10 @@ cards:
     q: "A new VPC subnet was created without choosing a network ACL. Which ACL filters its traffic?"
     a: "The default network ACL of the VPC, which allows all traffic until someone changes its rules.\nA subnet always has exactly one ACL."
     facts: [acl-default-association, acl-defaults]
+  - id: vpc-280
+    q: "Where does a bastion host go in a VPC, and which traffic do the security groups allow?"
+    a: "In a public subnet, with SSH or RDP allowed only from the addresses of the organization.\nThe private instances allow that port only from the security group of the bastion."
+    facts: [bastion-purpose, admin-port-source, sg-reference]
 revised:
   - date: 2026-12-17
     note: "Clarified security group permissions for connections within a VPC and grouping by access requirements."

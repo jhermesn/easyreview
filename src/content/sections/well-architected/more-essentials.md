@@ -45,6 +45,9 @@ facts:
   - id: cost-optimization-2
     text: Cost optimization is the ability to run systems that deliver business value at the lowest price point.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html#definitions
+  - id: game-days
+    text: "To anticipate failure, the operational excellence pillar advises simulating failures and testing the procedures and the response of the team against them."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-design-principles.html
 cards:
   - id: well-architected-002
     q: A team wants to run its workload effectively, learn from operations and keep improving its procedures. Which AWS Well-Architected pillar covers this?
@@ -103,6 +106,10 @@ cards:
     a: No. It means delivering business value at the lowest price point.
     trap: true
     facts: [cost-optimization-2]
+  - id: well-architected-033
+    q: "How does a team put the Well-Architected principle \"anticipate failure\" into practice?"
+    a: "It simulates failures and tests its procedures and its own response against them."
+    facts: [game-days]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

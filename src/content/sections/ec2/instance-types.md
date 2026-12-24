@@ -111,6 +111,9 @@ facts:
   - id: browser-ssh
     text: "EC2 Instance Connect opens an SSH session to a Linux instance from the EC2 console or from an SSH client. IAM policies control the access, so there are no SSH keys to share."
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-eic.html
+  - id: root-volume-default
+    text: "By default, the EBS root volume attached at launch is deleted when the EC2 instance terminates."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/preserving-volumes-on-termination.html
 cards:
   - id: ec2-236
     q: "Must an EC2 DescribeInstances request supply instance IDs?"
@@ -194,6 +197,10 @@ cards:
     q: "How can a user connect to an EC2 Linux instance from the AWS console without managing SSH keys?"
     a: "EC2 Instance Connect.\nIt runs in the browser through the EC2 console, and IAM policies decide who may connect. Windows instances use RDP instead."
     facts: [browser-ssh]
+  - id: ec2-303
+    q: "What happens by default to the EBS root volume when an EC2 instance terminates?"
+    a: "It is deleted, so its storage charge ends."
+    facts: [root-volume-default]
 revised:
   - date: 2026-12-17
     note: "Added instance sizing, processor architectures, sustained CPU selection and local storage performance guidance."

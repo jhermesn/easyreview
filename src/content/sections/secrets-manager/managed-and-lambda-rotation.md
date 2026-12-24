@@ -54,6 +54,12 @@ facts:
   - id: alternating-propagation
     text: "Alternating-users rotation has a lower chance of denied connections than single-user rotation, but a database whose password change takes time to reach all servers can still deny calls; retries mitigate this."
     source: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.html
+  - id: secret-pricing
+    text: "Secrets Manager charges for each stored secret per month and for API calls."
+    source: https://aws.amazon.com/secrets-manager/pricing/
+  - id: standard-param-free
+    text: "Standard parameters of Systems Manager Parameter Store have no additional charge for storage."
+    source: https://aws.amazon.com/systems-manager/pricing/
 cards:
   - id: secrets-manager-001
     q: A database password must rotate automatically with its Secrets Manager value and database kept in
@@ -112,6 +118,10 @@ cards:
     a: "It can happen while the password change reaches all database servers.\nUse a retry strategy in the application."
     trap: true
     facts: [alternating-propagation]
+  - id: secrets-manager-050
+    q: "A secret value never needs automatic rotation. Which AWS store costs less, Secrets Manager or Parameter Store?"
+    a: "Parameter Store, with a standard `SecureString` parameter.\nSecrets Manager charges for each secret every month, plus API calls."
+    facts: [secret-pricing, standard-param-free]
 diagrams:
   - id: secret-lambda-rotation-order
     title: Create, apply, test, then promote the pending value

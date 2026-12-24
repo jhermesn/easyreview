@@ -57,6 +57,9 @@ facts:
   - id: multi-az
     text: "Provisioned RA3 (and RG) clusters support Multi-AZ deployments that run compute in two Availability Zones to keep working through a zone failure."
     source: https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-multi-az.html#managing-cluster-multi-az
+  - id: olap-design
+    text: "Amazon Redshift is designed for online analytic processing (OLAP) and business intelligence, with complex queries over large datasets."
+    source: https://docs.aws.amazon.com/redshift/latest/dg/c_redshift-and-postgres-sql.html
 diagrams:
   - id: redshift-enhanced-routing
     title: Enhanced VPC routing to S3
@@ -99,6 +102,11 @@ cards:
     q: "A team wants to keep its Amazon Redshift data warehouse operating through an Availability Zone failure. What deployment option can help?"
     a: "A supported provisioned Multi-AZ cluster runs compute in two Availability Zones."
     facts: [multi-az]
+  - id: redshift-205
+    q: "Is Amazon Redshift a good database for an application with many small transactions?"
+    a: "No. Redshift is designed for complex analytic queries over large datasets (OLAP)."
+    trap: true
+    facts: [olap-design]
 revised:
   - date: 2026-11-23
     note: The card now covers exporting query results with UNLOAD.

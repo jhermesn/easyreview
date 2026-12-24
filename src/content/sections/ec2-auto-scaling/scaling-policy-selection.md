@@ -54,6 +54,12 @@ facts:
   - id: predictive-buffer
     text: "Predictive scaling adds the capacity for an hour at the start of that hour. SchedulingBufferTime, or Pre-launch instances in the console, launches it earlier so slow instances are ready."
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-policy-overview.html#how-predictive-scaling-works
+  - id: flapping
+    text: "Flapping is a loop of scaling in and out. An adequate margin between the scale-out and scale-in thresholds prevents it."
+    source: https://docs.aws.amazon.com/autoscaling/application/userguide/step-scaling-policy-overview.html
+  - id: cooldown-purpose
+    text: "A scaling cooldown lets the group stabilize, so a simple scaling policy does not add or remove more instances before the last change takes effect."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html
 cards:
   - id: ec2-auto-scaling-003
     q: Which EC2 Auto Scaling policy keeps average CPU near a target without manually maintaining its alarms?
@@ -121,6 +127,10 @@ cards:
     q: "Predictive scaling in EC2 Auto Scaling launches instances at 09:00, but they need ten minutes to start and the load begins at 09:00. What do you change?"
     a: "Set `SchedulingBufferTime` so that instances launch before the hour.\nBy default, predictive scaling acts at the start of each hour."
     facts: [predictive-buffer]
+  - id: ec2-auto-scaling-136
+    q: "An Auto Scaling group with simple scaling policies keeps adding and removing instances. Which two settings can calm it?"
+    a: "A wider margin between the scale-out and scale-in thresholds, and a longer cooldown.\nThe cooldown lets one change take effect before the next."
+    facts: [flapping, cooldown-purpose]
 ---
 Scaling policies change the desired capacity of an EC2 Auto Scaling group as demand changes. Scale-out adds capacity; scale-in removes it. Choose a policy based on whether the trigger is current utilization, a known time or a recurring demand pattern.
 

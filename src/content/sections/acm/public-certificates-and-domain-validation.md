@@ -102,6 +102,9 @@ facts:
   - id: route53-console-validation
     text: "For a domain awaiting DNS validation, the ACM console can create its CNAME record in Route 53 when Route 53 hosts the domain's DNS and the caller has permission to write to that hosted zone."
     source: https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html#setting-up-dns-validation
+  - id: names-fixed
+    text: "Domain names cannot be added to or removed from an existing ACM certificate; a changed list needs a new certificate."
+    source: https://docs.aws.amazon.com/acm/latest/userguide/acm-bestpractices.html
 diagrams:
   - id: acm-dns-issuance
     title: DNS validation and ALB attachment with Route 53
@@ -226,6 +229,11 @@ cards:
     q: "An AWS Certificate Manager public certificate is awaiting DNS validation for a domain hosted in Amazon Route 53. How can a developer publish the validation record through the ACM console?"
     a: "Choose `Create records in Route 53` and confirm record creation. The caller must have permission to write to the domain's hosted zone."
     facts: [route53-console-validation]
+  - id: acm-043
+    q: "An issued AWS Certificate Manager certificate must cover one more domain name. Can it be edited?"
+    a: "No. Request a new certificate with the whole list of names and validate it.\nThen replace the old one where it is used."
+    trap: true
+    facts: [names-fixed]
 ---
 ACM issues and manages certificates for TLS, the protocol that authenticates servers and encrypts client-server traffic. A certificate binds an identity to a public key. A certificate authority (CA) signs that binding so clients can decide whether to trust it.
 

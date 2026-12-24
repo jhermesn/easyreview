@@ -15,6 +15,9 @@ facts:
   - id: internet-transport
     text: "A public AWS Site-to-Site VPN connection carries encrypted traffic between an on-premises network and a VPC over the internet."
     source: https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-site-to-site-vpn.html
+  - id: aws-side-gateway
+    text: "On the AWS side, a Site-to-Site VPN connection ends at a virtual private gateway or a transit gateway. The customer gateway stands for the on-premises side."
+    source: https://docs.aws.amazon.com/vpn/latest/s2svpn/how_it_works.html
 cards:
   - id: site-to-site-vpn-017
     q: "A company wants a quick, encrypted connection between its office network and a VPC over the internet. Which service fits?"
@@ -32,6 +35,10 @@ cards:
     q: "Which AWS connection uses encrypted internet tunnels to link an office network to a VPC?"
     a: "AWS Site-to-Site VPN. A public VPN connection uses the internet as its transport."
     facts: [internet-transport]
+  - id: site-to-site-vpn-049
+    q: "At which gateway does an AWS Site-to-Site VPN connection end on the AWS side?"
+    a: "A virtual private gateway attached to the VPC, or a transit gateway.\nThe customer gateway is the on-premises side."
+    facts: [aws-side-gateway]
 ---
 AWS Site-to-Site VPN links a whole remote network to a VPC with an encrypted connection.
 

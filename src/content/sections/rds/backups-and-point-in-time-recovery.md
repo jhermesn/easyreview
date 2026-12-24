@@ -73,6 +73,9 @@ facts:
   - id: aurora-manual-retention
     text: "An Aurora DB cluster snapshot can preserve data beyond the automated backup retention period, has no expiration, and can be restored to a new DB cluster."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html#Aurora.Managing.Backups.Backup
+  - id: aurora-retention-range
+    text: "The automated backup retention of an Aurora DB cluster can be set from 1 to 35 days."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBCluster.html
 cards:
   - id: rds-007
     q: An accidental table deletion is committed on an RDS Multi-AZ DB instance. Is failover sufficient
@@ -141,6 +144,10 @@ cards:
     q: "An Amazon Aurora application must retain a recovery copy beyond its automated backup retention period. What should the team create?"
     a: "A manual DB cluster snapshot. It does not expire and can restore a new DB cluster."
     facts: [aurora-manual-retention]
+  - id: rds-200
+    q: "What is the longest automated backup retention of an Aurora DB cluster?"
+    a: "35 days. The shortest is 1 day."
+    facts: [aurora-retention-range]
 revised:
   - date: 2026-12-17
     note: An RDS DB instance with read replicas cannot set backup retention to zero.

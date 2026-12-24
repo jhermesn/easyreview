@@ -56,6 +56,9 @@ facts:
     text: An ALB forward action can distribute requests among target groups using relative weights from
       0 to 999.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html#forward-actions
+  - id: nlb-weights
+    text: "A Network Load Balancer listener can also forward to several target groups by relative weight, for example to migrate traffic step by step."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html
   - id: weighted-failure
     text: Weighted ALB target groups do not automatically fail over to another group when one group is
       empty or has only unhealthy targets.
@@ -529,6 +532,7 @@ Classic listeners support HTTP, HTTPS, TCP and SSL. HTTP/HTTPS listeners parse r
 
 ### Remember
 
+- Weighted target groups work on Application Load Balancers and on Network Load Balancers.
 - ALB Availability Zone subnets: at least two zones, /27 or larger, eight free addresses per subnet.
 - NLB: static address per enabled zone, with optional Elastic IP association at creation.
 - ALB target group weights: 0 to 999; they are relative weights.

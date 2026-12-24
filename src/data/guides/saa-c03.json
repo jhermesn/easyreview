@@ -217,7 +217,8 @@
                 "vpc/security-basics",
                 "vpc/more-essentials",
                 "route53/resolver-dns-firewall",
-                "network-firewall/stateful-domain-and-suricata-rules"
+                "network-firewall/stateful-domain-and-suricata-rules",
+                "vpc/network-access-and-reachability-analyzers"
               ]
             },
             {
@@ -416,7 +417,8 @@
                 "cloudtrail/log-integrity-and-protection",
                 "cloudtrail/design-details",
                 "config/managed-custom-and-proactive-rules",
-                "config/conformance-packs"
+                "config/conformance-packs",
+                "audit-manager/basics"
               ]
             },
             {
@@ -697,7 +699,8 @@
                 "ebs/basics",
                 "fsx-for-windows/smb-directory-integration-and-availability",
                 "fsx-for-windows/basics",
-                "ebs/volume-types-basics"
+                "ebs/volume-types-basics",
+                "fsx-for-lustre/basics"
               ]
             },
             {

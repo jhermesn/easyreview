@@ -280,7 +280,8 @@
         "security-hub",
         "config",
         "cloudtrail",
-        "artifact"
+        "artifact",
+        "audit-manager"
       ]
     },
     {

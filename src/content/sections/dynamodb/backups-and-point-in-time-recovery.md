@@ -129,6 +129,11 @@
       "id": "emr-throughput",
       "text": "Hive operations on Amazon EMR that read or write a DynamoDB table use its provisioned throughput.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.PerformanceTuning.Throughput.html"
+    },
+    {
+      "id": "aws-backup-extras",
+      "text": "With AWS Backup, DynamoDB backups can be copied to another account or Region and moved to cold storage.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/backuprestore_HowItWorksAWS.html"
     }
   ],
   "cards": [
@@ -232,6 +237,14 @@
         "backup-restore-table",
         "export",
         "emr-throughput"
+      ]
+    },
+    {
+      "id": "dynamodb-177",
+      "q": "A copy of the backups of a DynamoDB table must be kept in another AWS account. Which service does this?",
+      "a": "AWS Backup.\nIt copies backups across accounts and Regions, and it can move them to cold storage.",
+      "facts": [
+        "aws-backup-extras"
       ]
     }
   ],

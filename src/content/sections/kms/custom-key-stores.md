@@ -69,6 +69,12 @@ facts:
   - id: kms-cloudtrail
     text: AWS CloudTrail records KMS management, cryptographic, and internal API calls.
     source: https://docs.aws.amazon.com/kms/latest/developerguide/logging-using-cloudtrail.html
+  - id: cloudhsm-control
+    text: "With a CloudHSM key store you control the CloudHSM cluster, and you can view, audit and manage the key material of your KMS keys with the CloudHSM client."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/keystore-cloudhsm.html
+  - id: cloudhsm-material-lost
+    text: "A KMS key in a CloudHSM key store stops working when its key material is deleted from the cluster."
+    source: https://docs.aws.amazon.com/kms/latest/developerguide/fix-keystore.html
 diagrams:
   - id: kms-cloudhsm-store-flow
     title: KMS forwards cryptographic requests to the customer HSM cluster
@@ -229,6 +235,10 @@ cards:
     q: "A team designs AWS KMS CloudHSM key stores across accounts and Regions. Where must each backing CloudHSM cluster be, and can two stores share one cluster?"
     a: "In the same AWS account and Region as its key store. Each cluster can be associated with only one CloudHSM key store."
     facts: [cloudhsm-store]
+  - id: kms-138
+    q: "What can a customer do with key material in a CloudHSM key store that the standard AWS KMS key store does not allow?"
+    a: "View, audit and manage it directly in the CloudHSM cluster.\nDeleting it there stops the KMS key from working."
+    facts: [cloudhsm-control, cloudhsm-material-lost]
 ---
 A KMS custom key store lets KMS use key material held in a key manager you control. It meets requirements for dedicated hardware or external key custody while retaining the KMS interface. A hardware security module (HSM) is a specialized device that protects and uses cryptographic secrets.
 

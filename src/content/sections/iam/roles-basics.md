@@ -18,6 +18,9 @@ facts:
   - id: ec2-credentials
     text: Applications retrieve temporary role credentials from EC2 instance metadata.
     source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html#roles-usingrole-ec2instance-roles
+  - id: third-party-role
+    text: "An IAM role can give a third party access to resources in your account without sharing your security credentials. The trust policy names the AWS account of the third party."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html
 cards:
   - id: iam-129
     q: "Which AWS service issues temporary security credentials?"
@@ -35,6 +38,10 @@ cards:
     q: "Which IAM credential approach fits AWS Lambda workloads whose number of running executions changes with demand?"
     a: "IAM roles with temporary credentials. AWS compute services can assume roles without assigning long-term keys to each workload."
     facts: [role-basic]
+  - id: iam-253
+    q: "How should an outside company get access to resources in your AWS account?"
+    a: "Through an IAM role that it assumes from its own account.\nYou share no passwords or access keys."
+    facts: [third-party-role]
 revised:
   - date: 2026-12-17
     note: "AWS compute service principals, including Lambda, can assume roles for application code."

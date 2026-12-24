@@ -36,6 +36,12 @@ facts:
   - id: connect-audio
     text: Amazon Connect Customer (formerly Amazon Connect) can send customer audio of a contact to a Kinesis video stream, including what is said to an Amazon Lex bot.
     source: https://docs.aws.amazon.com/connect/latest/adminguide/customer-voice-streams.html
+  - id: transcoder-closed
+    text: "Amazon Elastic Transcoder was shut down on November 13, 2025."
+    source: https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html
+  - id: mediaconvert
+    text: "AWS Elemental MediaConvert is a file-based video processing service that converts media files for broadcast and multiscreen delivery."
+    source: https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
 cards:
   - id: kinesis-video-streams-001
     q: Thousands of security cameras must stream live video to AWS, where it is stored for 30 days and analyzed in real time. Which service ingests the video?
@@ -68,6 +74,10 @@ cards:
     q: A contact center on Amazon Connect must run its own real-time analysis on what callers say. How can it get the live audio?
     a: "Enable live media streaming in Amazon Connect, which sends the customer audio to Kinesis Video Streams.\nA consumer application reads the stream while the call is in progress."
     facts: [connect-audio, consumers]
+  - id: kinesis-video-streams-008
+    q: "Which AWS service converts stored video files now that Amazon Elastic Transcoder is shut down?"
+    a: "AWS Elemental MediaConvert.\nIt works on files. Amazon Kinesis Video Streams takes live video from devices."
+    facts: [transcoder-closed, mediaconvert, what]
 ---
 Amazon Kinesis Video Streams is the video member of the Kinesis family. Kinesis Data Streams carries records; Kinesis Video Streams carries media from cameras and sensors, keeps it, and lets you play it back or process it.
 

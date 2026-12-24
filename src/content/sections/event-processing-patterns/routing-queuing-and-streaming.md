@@ -60,6 +60,9 @@ facts:
   - id: queue-workers
     text: "An Amazon SQS queue can accept messages from multiple producers and supply work to multiple consumers that receive messages from that queue."
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html#sqs-distributed-queue
+  - id: stream-after-write
+    text: "A DynamoDB stream record describes a change that was already made to the table."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html
 diagrams:
   - id: streaming-observability
     title: Stream, deliver and query operational data
@@ -210,6 +213,11 @@ cards:
     q: "Several producers send background jobs to Amazon SQS. Must each polling worker have a separate queue?"
     a: "No. Multiple producers and consumers can share a queue. Workers receive and delete completed work; use independent Kinesis Data Streams readers when applications need to reread the same retained records."
     facts: [queue-workers, route-sqs, route-stream]
+  - id: event-processing-patterns-046
+    q: "Can a function on a DynamoDB stream mask sensitive values before the table stores them?"
+    a: "No. The stream reports a change after the table already has it.\nMask the values before the write to DynamoDB."
+    trap: true
+    facts: [stream-after-write]
 revised:
   - date: 2026-12-17
     note: Firehose Snowflake delivery closes to new customers on January 14, 2027, and ends after December 15, 2027.

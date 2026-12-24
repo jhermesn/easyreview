@@ -70,6 +70,9 @@ facts:
   - id: capacity
     text: An Auto Scaling group attempts to maintain desired capacity even without scaling policies; manual changes and scaling policies must respect its capacity limits. Scale-in cannot reduce desired capacity below the group minimum, so removing every instance requires a minimum of zero.
     source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html#asg-capacity-limits
+  - id: group-of-one
+    text: "An Auto Scaling group replaces an instance that fails, to keep its desired capacity. A group with a size of one therefore recovers its only instance."
+    source: https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html
 diagrams:
   - id: asg-alb-zones
     title: Load balancing across an Auto Scaling group
@@ -175,6 +178,10 @@ cards:
     q: "How can an application team change EC2 Auto Scaling fleet capacity without configuring a scaling policy?"
     a: "Change desired capacity manually within the group minimum and maximum limits. The group attempts to maintain that desired capacity."
     facts: [capacity]
+  - id: ec2-auto-scaling-137
+    q: "Can an Auto Scaling group help an application that runs on a single EC2 instance?"
+    a: "Yes. With a desired capacity of 1, the group replaces the instance when it fails."
+    facts: [group-of-one]
 revised:
   - date: 2026-12-23
     note: An Auto Scaling group also works with Gateway Load Balancers through target groups, and with Classic Load Balancers directly.

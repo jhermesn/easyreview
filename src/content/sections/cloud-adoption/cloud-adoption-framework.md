@@ -82,6 +82,12 @@ facts:
   - id: product-transformation
     text: CAF product transformation includes creating new products, services and revenue models.
     source: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html#accelerating-business-outcomes
+  - id: envision-opportunities
+    text: "The CAF Envision phase identifies and prioritizes transformation opportunities and ties them to key stakeholders and measurable business outcomes."
+    source: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/your-cloud-transformation-journey.html
+  - id: launch-value
+    text: "The CAF Launch phase delivers pilots in production and shows incremental business value. What the pilots teach adjusts the approach before Scale."
+    source: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/your-cloud-transformation-journey.html
 cards:
   - id: cloud-adoption-001
     q: What are the six perspectives of the AWS Cloud Adoption Framework (AWS CAF)?
@@ -156,6 +162,14 @@ cards:
     q: Which AWS CAF transformation domains cover improving operations with analytics and creating new revenue models?
     a: Process transformation covers operational improvement; product transformation covers new revenue models.
     facts: [process-transformation, product-transformation]
+  - id: cloud-adoption-073
+    q: "In which AWS CAF phase does an organization identify and prioritize its transformation opportunities?"
+    a: "Envision.\nIt ties each opportunity to stakeholders and to business outcomes that can be measured."
+    facts: [envision-opportunities]
+  - id: cloud-adoption-074
+    q: "What does the AWS CAF Launch phase demonstrate with its pilots?"
+    a: "Incremental business value.\nThe lessons from the pilots also adjust the approach before the Scale phase."
+    facts: [launch-value]
 ---
 The AWS Cloud Adoption Framework (AWS CAF) is AWS guidance for the organizational side of moving to the cloud. It helps find and prioritize opportunities, check how ready the organization is, and plan the transformation in steps.
 

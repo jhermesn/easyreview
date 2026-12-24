@@ -45,6 +45,9 @@ facts:
     text: ACL rules allow or deny traffic in ascending rule-number order; the first match wins, and
       numbered rules range from 1 to 32766.
     source: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html#nacl-basics
+  - id: sg-rule-parts
+    text: "A security group rule names a protocol, a port or port range, and a source (inbound) or a destination (outbound)."
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
 cards:
   - id: vpc-062
     q: "What does a security group do in an Amazon VPC?"
@@ -72,6 +75,10 @@ cards:
       - acl-subnet
       - acl-stateless
       - acl-order
+  - id: vpc-279
+    q: "What does a rule of an Amazon VPC security group specify?"
+    a: "A protocol, a port or port range, and a source for inbound or a destination for outbound traffic.\nSo a rule can open one port to one address range."
+    facts: [sg-rule-parts]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

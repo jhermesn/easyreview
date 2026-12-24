@@ -174,6 +174,9 @@ facts:
   - id: fargate-public-route
     text: "A Fargate task ENI has a private IP; in a public subnet the task can also get a public IP, and pulling an image needs a route to the internet."
     source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html
+  - id: eks-portability
+    text: "Standard open APIs, such as the Kubernetes API, can make it easier to move container workloads across providers."
+    source: https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html
 diagrams:
   - id: ecs-service-replacement
     title: A service replaces a stopped task
@@ -426,6 +429,10 @@ cards:
     q: "Do containers deployed with Amazon ECS each need a separate guest operating system like a virtual machine?"
     a: "No. Containers have their own file systems, processes, and networking capabilities while using the host kernel directly."
     facts: [shared-kernel]
+  - id: ecs-167
+    q: "When is Amazon EKS a better choice than Amazon ECS?"
+    a: "When a team needs the Kubernetes API, for example to make its workloads easier to move across providers."
+    facts: [eks-portability]
 revised:
   - date: 2026-12-17
     note: "Expanded task configuration, compute selection, image packaging, networking, and service health and Availability Zone behavior."

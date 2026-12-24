@@ -83,6 +83,9 @@ facts:
   - id: log-tls-fields
     text: Each ALB access log entry for an HTTPS listener has the TLS cipher (ssl_cipher) and protocol (ssl_protocol) of the connection.
     source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html
+  - id: metrics-60s
+    text: "While requests flow, Elastic Load Balancing sends the metrics of an Application Load Balancer to CloudWatch every 60 seconds."
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html
 cards:
   - id: elastic-load-balancing-104
     q: Where must the S3 bucket for an Application Load Balancer's access logs be located?
@@ -147,6 +150,11 @@ cards:
     q: A security team wants to search ALB access logs with CloudWatch Logs Insights. Must it first copy them from S3?
     a: "No. The ALB can deliver access logs to CloudWatch Logs directly.\nData Firehose and S3 are the other destinations."
     facts: [log-vended]
+  - id: elastic-load-balancing-162
+    q: "Must detailed monitoring be turned on to get 1-minute metrics from an Application Load Balancer?"
+    a: "No. It already sends metrics every 60 seconds while requests flow.\nDetailed monitoring is a setting of EC2 instances."
+    trap: true
+    facts: [metrics-60s]
 ---
 ALB metrics show trends in errors, connections, and response time. Access logs record individual requests so an operator can investigate which clients and targets were involved. Connection metadata carries the original client information through a load balancer.
 

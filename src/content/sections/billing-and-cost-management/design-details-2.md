@@ -21,6 +21,9 @@ facts:
   - id: reduce-crossing
     text: To lower data transfer cost, AWS advises reducing the volume that crosses charged boundaries, using cheaper paths such as private connectivity, and serving repeated content from an edge cache.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost04-bp03.html
+  - id: ce-api
+    text: "The Cost Explorer API lets code query cost and usage data, from monthly totals to granular daily use."
+    source: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-api.html
 cards:
   - id: billing-and-cost-management-034
     q: Which AWS feature gives one prioritized list of cost-saving actions (rightsizing, idle resources, Savings Plans, RIs) across all accounts and Regions?
@@ -42,6 +45,11 @@ cards:
     q: Raw data is sent out of AWS only to be summarized elsewhere. Which change lowers the data transfer cost without a new network link?
     a: "Summarize the data in AWS and send only the result.\nLess volume crosses the charged boundary."
     facts: [reduce-crossing]
+  - id: billing-and-cost-management-135
+    q: "How can an application read AWS cost and usage data without someone downloading reports?"
+    a: "With the Cost Explorer API.\nIt answers queries for totals and for granular data."
+    facts: [ce-api]
+
 revised:
   - date: 2026-12-03
     note: S3 waives the Transfer Acceleration charge for uploads it expects will be no faster than a regular transfer.

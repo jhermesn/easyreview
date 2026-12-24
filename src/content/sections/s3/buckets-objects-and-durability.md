@@ -61,6 +61,18 @@ facts:
   - id: empty-before-delete
     text: "An S3 general purpose bucket must be emptied before deletion; for a versioned bucket, remove all object versions as well."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html#delete-empty-bucket
+  - id: policy-types
+    text: "Access to S3 can come from a bucket policy, a JSON resource-based policy attached to the bucket, or from an identity-based IAM policy attached to a user, group or role."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html
+  - id: bucket-policy-effect
+    text: "A bucket policy can allow or deny requests to a bucket and its objects, for example by requester or by action."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html
+  - id: bpa-levels
+    text: "S3 Block Public Access can be set for a bucket, a whole account and other levels, and it limits public access that policies or ACLs would allow."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - id: block-for-low-latency
+    text: "Block storage gives a compute instance fast, consistent I/O with low latency."
+    source: https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html
 cards:
   - id: s3-112
     q: What kind of storage is Amazon S3, and what are its two main building blocks?
@@ -133,6 +145,18 @@ cards:
     q: "Who has default access to a private Amazon S3 resource in its owning account?"
     a: "The account root user and IAM identities with the required permissions. Other access must be granted explicitly."
     facts: [private]
+  - id: s3-426
+    q: "Which two kinds of policy can grant access to an Amazon S3 bucket?"
+    a: "A bucket policy, attached to the bucket, and an IAM policy, attached to a user, group or role."
+    facts: [policy-types, bucket-policy-effect]
+  - id: s3-427
+    q: "At which levels can S3 Block Public Access be turned on?"
+    a: "For one bucket, or for a whole account.\nIt limits public access even when a policy or ACL would allow it."
+    facts: [bpa-levels]
+  - id: s3-428
+    q: "Which kind of AWS storage fits data that an application changes all the time and must read with very low latency?"
+    a: "Block storage, such as Amazon EBS.\nAmazon S3 stores whole objects and suits files, backups and data lakes better."
+    facts: [block-for-low-latency, object-storage]
 ---
 Amazon S3 stores data as objects in buckets. It is built for any amount of data with very high durability, so it is the default place on AWS for files, backups, data lakes and static website content.
 

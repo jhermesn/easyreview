@@ -81,6 +81,12 @@ facts:
   - id: storage-impact
     text: "Aurora Global Database replicates with the cluster storage and not with the database engine, so it has little performance impact on the primary cluster."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html#aurora-global-database.advantages
+  - id: failover-you-perform
+    text: "After an unplanned outage you perform a cross-Region failover to a secondary cluster of the Aurora global database. The recovery time can be in the order of minutes."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html
+  - id: secondary-read-only
+    text: "An Aurora global database takes writes in its primary Region; the secondary Regions are read-only."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html
 cards:
   - id: aurora-059
     q: "Can region-restricted data remain inside an Aurora Global Database if a secondary Region is outside its allowed locations?"
@@ -153,6 +159,11 @@ cards:
     q: "A busy Amazon Aurora cluster needs copies in other Regions without extra load on its writer. Why prefer Aurora Global Database to binlog replication?"
     a: "**The storage layer replicates the data, not the database engine**, so the DB instances keep their resources for the application.\nIts lag is typically below one second, while binlog lag can grow without bound."
     facts: [storage-impact, storage-latency, logical-lag]
+  - id: aurora-091
+    q: "The primary Region of an Aurora global database fails, and Route 53 sends users to another Region. Can the application write there?"
+    a: "Not until someone, or an automation, starts the cross-Region failover.\nThe secondary cluster is read-only until then. Recovery can take minutes."
+    trap: true
+    facts: [failover-you-perform, secondary-read-only]
 diagrams:
   - id: aurora-global-switchover
     title: Planned switchover synchronizes before changing the writer

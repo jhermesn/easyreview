@@ -113,6 +113,9 @@ facts:
   - id: identity-policy-attachment
     text: "An S3 identity-based policy is attached to an IAM user, group or role in an AWS account."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-overview.html#access-mgmt-id-policy
+  - id: require-full-control
+    text: "With the Bucket owner preferred setting, AWS recommends a bucket policy that requires the bucket-owner-full-control canned ACL on every PUT request."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ensure-object-ownership.html
 cards:
   - id: s3-017
     q: How can an S3 administrator block public access even when bucket-level permissions grant it?
@@ -211,6 +214,10 @@ cards:
     q: "Can an Amazon S3 bucket policy grant access to IAM identities in its own account as well as another AWS account?"
     a: "Yes. Bucket policies support both. A cross-account caller also needs authorization from its own account."
     facts: [cross-account-policies, cross-account-both]
+  - id: s3-432
+    q: "An S3 bucket keeps ACLs on and receives uploads from other accounts. How does its owner make sure to own every new object?"
+    a: "Set Bucket owner preferred and add a bucket policy that rejects uploads without `bucket-owner-full-control`.\nWith ACLs disabled, the owner has every object without this policy."
+    facts: [ownership-preferred, require-full-control]
 revised:
   - date: 2026-12-17
     note: "Added website document configuration and API permissions, and clarified anonymous and cross-account access controls."

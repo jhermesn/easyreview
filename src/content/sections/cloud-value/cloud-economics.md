@@ -60,6 +60,12 @@ facts:
   - id: operational-expense
     text: "AWS describes cloud computing consumption as an operational expense, while buying physical hardware is a capital expense."
     source: https://docs.aws.amazon.com/pdfs/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/optimize-costs-microsoft-workloads.pdf
+  - id: tco
+    text: "A total cost of ownership (TCO) comparison sets the cost of the current infrastructure against the cost of the AWS services that would run the same workloads."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/directional-business-case.html
+  - id: resilience-value
+    text: "The AWS Cloud Value Framework counts operational resilience as a benefit: higher availability and less unplanned downtime. The other pillars are cost savings, staff productivity, business agility and sustainability."
+    source: https://aws.amazon.com/blogs/mt/create-a-data-driven-migration-business-case-using-aws-cloud-value-framework/
 cards:
   - id: cloud-value-014
     q: How does moving to the AWS Cloud change the way a company pays for servers?
@@ -110,6 +116,15 @@ cards:
     q: "How does AWS describe cloud consumption compared with buying physical hardware?"
     a: "Cloud consumption is an operational expense; purchasing physical hardware is a capital expense."
     facts: [operational-expense]
+  - id: cloud-value-030
+    q: "What does a total cost of ownership (TCO) comparison show before a move to AWS?"
+    a: "The cost of running the current infrastructure next to the cost of running the same workloads on AWS."
+    facts: [tco]
+  - id: cloud-value-031
+    q: "Is saving money the only benefit that a business case for AWS should count?"
+    a: "No. The AWS Cloud Value Framework also counts staff productivity, operational resilience, business agility and sustainability.\nResilience means better availability and less unplanned downtime."
+    trap: true
+    facts: [resilience-value]
 
 ---
 Cloud economics compares what a workload costs in a data center with what it costs on AWS. On premises you buy capacity up front and pay for it whether you use it or not; on AWS you pay for what runs.

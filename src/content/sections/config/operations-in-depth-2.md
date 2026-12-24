@@ -74,9 +74,9 @@ cards:
       - security-hub-integration
       - security-hub-exclusions
   - id: config-049
-    q: Which AWS Config managed rules check S3 buckets for public read access, public write access, or public bucket-level settings with an exclusion list?
-    a: Use s3-bucket-public-read-prohibited, s3-bucket-public-write-prohibited, and s3-bucket-level-public-access-prohibited, respectively. The first two check Block Public Access, bucket policy, and bucket ACL; the last accepts excludedPublicBuckets.
-    facts: [s3-public-read, s3-public-write, s3-public-bucket]
+    q: "Which AWS Config managed rule checks the bucket-level Block Public Access settings of S3 and accepts a list of excluded buckets?"
+    a: "`s3-bucket-level-public-access-prohibited`, with the `excludedPublicBuckets` parameter."
+    facts: [s3-public-bucket]
   - id: config-064
     q: Which AWS Config managed rules check encryption at rest for RDS DB instances versus RDS DB clusters?
     a: Use rds-storage-encrypted for RDS DB instances and rds-cluster-encrypted-at-rest for RDS DB clusters.

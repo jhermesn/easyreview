@@ -170,8 +170,9 @@ cards:
     a: "Use an SQS standard queue. It decouples producers from consumers and provides at-least-once delivery with best-effort ordering."
     facts: [queue-buffer, standard-delivery]
   - id: sqs-028
-    q: "Pro users jobs must be processed before lite users jobs. How can SQS standard queues provide that priority?"
-    a: "Use two queues, one per class, and have the workers poll the pro queue first. A standard queue has only best-effort ordering, so one queue cannot rank messages."
+    q: "Can one Amazon SQS standard queue process some messages before others by priority?"
+    a: "No. It has only best-effort ordering, so it cannot rank messages.\nUse one queue for each priority and let the consumers read the most important queue first."
+    trap: true
     facts: [standard-delivery]
   - id: sqs-029
     q: "A queue must use encryption keys whose use the security team can audit and restrict. SSE-SQS or SSE-KMS?"

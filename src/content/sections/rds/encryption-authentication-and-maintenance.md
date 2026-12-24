@@ -73,6 +73,9 @@ facts:
   - id: app-sg-source
     text: A security group rule for an RDS instance can name the security group of the application servers as its source instead of IP addresses.
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html
+  - id: cert-bundle
+    text: "To verify an RDS server certificate, a client downloads the certificate bundle for its Region or the global bundle and uses it when it connects."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html
 cards:
   - id: rds-048
     q: A production RDS for MySQL instance was created without encryption. Compliance now requires encryption at rest. What is the supported path?
@@ -146,6 +149,10 @@ cards:
     q: "Which default port must a security group open for clients of Amazon RDS for PostgreSQL?"
     a: "TCP 5432.\nUse the security group of the application as the source, so the rule follows its servers."
     facts: [postgres-port, app-sg-source]
+  - id: rds-199
+    q: "What does a client need to verify the server when it connects to Amazon RDS over SSL/TLS?"
+    a: "The RDS certificate bundle, Regional or global, imported on the client."
+    facts: [cert-bundle]
 ---
 RDS security includes encryption at rest and SSL/TLS encryption for connections. Maintenance behavior on Multi-AZ is another common exam topic.
 

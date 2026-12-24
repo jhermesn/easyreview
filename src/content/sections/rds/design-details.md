@@ -66,6 +66,9 @@ facts:
   - id: application-endpoint
     text: "An application connects to an Amazon RDS DB instance using its endpoint as the database host and the port configured for that instance."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_CommonTasks.Connect.EndpointAndPort.html#CHAP_CommonTasks.Connect.EndpointAndPort.Console
+  - id: events-not-rows
+    text: "RDS events come from resources such as DB instances, snapshots and parameter groups, in categories such as availability, backup and failover."
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Events.Messages.html
 cards:
   - id: rds-055
     q: "Does an Amazon RDS Multi-AZ deployment guarantee no performance impact during automated backups?"
@@ -151,6 +154,11 @@ cards:
     q: "An application is being configured to use an Amazon RDS DB instance. Which values belong in its database host and port settings?"
     a: "Use the DB instance endpoint as the host and its configured database port. Both are listed under Connectivity & security in the RDS console."
     facts: [application-endpoint]
+  - id: rds-198
+    q: "Can an Amazon RDS event notification tell an application that a row was inserted?"
+    a: "No. RDS events report what happens to resources, such as a failover or a backup, and not changes to rows."
+    trap: true
+    facts: [events-not-rows]
 revised:
   - date: 2026-12-18
     note: "Application connections now explicitly use the DB instance endpoint and configured port."

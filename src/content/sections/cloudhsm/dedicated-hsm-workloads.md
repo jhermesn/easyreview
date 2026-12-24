@@ -84,6 +84,9 @@ facts:
   - id: s3-symmetric-kms
     text: "Amazon S3 server-side encryption with AWS KMS (SSE-KMS) requires a symmetric encryption KMS key."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html#aws-managed-customer-managed-keys
+  - id: aws-no-recovery
+    text: "AWS has no access to the keys or credentials in your HSMs and cannot recover keys when the credentials are lost."
+    source: https://aws.amazon.com/cloudhsm/faqs/
 cards:
   - id: cloudhsm-015
     q: A team needs to recover CloudHSM keys in a new cluster. What should it use?
@@ -145,6 +148,11 @@ cards:
     q: "Amazon S3 objects must use SSE-KMS while the company controls the dedicated HSMs holding the KMS key material. Which AWS CloudHSM integration fits?"
     a: "A symmetric KMS key in a CloudHSM key store. S3 uses the key through KMS, and the customer-owned HSM cluster holds its key material."
     facts: [s3-symmetric-kms, custom-store]
+  - id: cloudhsm-036
+    q: "A company lost the credentials of its AWS CloudHSM users. Can AWS recover the keys?"
+    a: "No. AWS has no access to the keys or the credentials, so the customer must protect both."
+    trap: true
+    facts: [aws-no-recovery]
 diagrams:
   - id: cloudhsm-kms-store
     title: KMS CloudHSM key store

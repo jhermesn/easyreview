@@ -147,6 +147,9 @@ facts:
   - id: dsse-two-layers
     text: "DSSE-KMS encrypts an object twice on the server side with AES-256, for compliance standards that demand multilayer encryption, while SSE-KMS encrypts it once; DSSE-KMS costs more."
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html
+  - id: client-wrapping-key
+    text: "The Amazon S3 Encryption Client protects its data keys with a wrapping key: an AWS KMS key, or a raw AES-GCM or RSA key that the application holds. Not every language version supports raw keys."
+    source: https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/concepts.html
 cards:
   - id: s3-014
     q: What encryption does S3 apply to a new upload with no encryption settings?
@@ -286,6 +289,10 @@ cards:
     q: "A standard demands two layers of encryption for objects at rest in Amazon S3, with keys in AWS KMS. Which server-side option fits?"
     a: "DSSE-KMS. SSE-KMS applies a single layer. DSSE-KMS costs more and cannot use S3 Bucket Keys."
     facts: [dsse-two-layers, bucket-key-dsse]
+  - id: s3-429
+    q: "With the Amazon S3 Encryption Client, which kind of wrapping key keeps the main key outside AWS?"
+    a: "A raw AES-GCM or RSA key that the application holds."
+    facts: [client-wrapping-key]
 ---
 S3 server-side encryption protects object data at rest, meaning while stored on disk. S3 encrypts data during storage and decrypts it for authorized reads; the encryption option determines who controls the keys.
 

@@ -34,6 +34,9 @@ facts:
   - id: archived-restore
     text: Archived S3 objects, in the S3 Glacier Deep Archive or S3 Glacier Flexible Retrieval storage class, have to be restored before anyone can read them.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html#restoring-objects
+  - id: origin-load
+    text: "Requests that CloudFront answers from its edge caches do not go to the origin, which lowers the load on the origin server."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ConfiguringCaching.html
 cards:
   - id: cloudfront-058
     q: "How do Amazon CloudFront edge locations benefit users around the world?"
@@ -64,6 +67,10 @@ cards:
     q: What happens when a user requests content from Amazon CloudFront that is not yet cached at the nearest edge location?
     a: CloudFront retrieves the missing content from the configured origin and serves it through the edge location.
     facts: [cache-delivery]
+  - id: cloudfront-170
+    q: "How does caching in Amazon CloudFront help the origin server?"
+    a: "It lowers the load.\nEdge locations answer cached requests, so fewer requests reach the origin."
+    facts: [origin-load]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

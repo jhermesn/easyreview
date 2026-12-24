@@ -37,6 +37,12 @@ facts:
   - id: presign-accelerate
     text: "When S3 Transfer Acceleration is active on the bucket, the backend can generate presigned part URLs that use it."
     source: https://aws.amazon.com/blogs/compute/uploading-large-objects-to-amazon-s3-using-multipart-upload-and-transfer-acceleration/
+  - id: referer-spoof
+    text: "AWS says not to use aws:Referer to keep unauthorized parties out, because a modified browser can send any Referer value."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html
+  - id: workdocs-closed
+    text: "Amazon WorkDocs was shut down on April 25, 2025."
+    source: https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html
 cards:
   - id: s3-139
     q: A research institute publishes a 300 TB public dataset in S3 and wants downloaders, not the institute, to pay for transfer. Which feature fits?
@@ -76,6 +82,16 @@ cards:
     q: "Users far from the bucket Region upload multi-gigabyte videos to Amazon S3 from a browser. Files must not pass through the application servers, and a network error must not restart the whole file. What fits?"
     a: "A multipart upload with a presigned URL for each part, using Transfer Acceleration.\nThe backend starts and completes the upload, and the browser sends the parts straight to S3."
     facts: [presign-multipart, presign-accelerate]
+  - id: s3-430
+    q: "Is a bucket policy that checks `aws:Referer` safe protection for private Amazon S3 objects?"
+    a: "No. A client can send any Referer value.\nKeep the objects private and give out presigned URLs."
+    trap: true
+    facts: [referer-spoof, presign-what]
+  - id: s3-431
+    q: "Is Amazon WorkDocs still a choice for sharing files?"
+    a: "No. It was shut down on April 25, 2025.\nA presigned URL gives temporary access to one Amazon S3 object."
+    trap: true
+    facts: [workdocs-closed, presign-what]
 ---
 Two ways to share S3 data without opening the bucket: Requester Pays moves the bill to whoever downloads, and presigned URLs give one person temporary access to one object.
 

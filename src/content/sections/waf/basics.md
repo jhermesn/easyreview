@@ -30,6 +30,9 @@ facts:
   - id: pricing-change
     text: "AWS WAF charges for each web ACL, each rule and the requests inspected until January 31, 2027. From February 1, 2027 it charges for protected resources and requests, and web ACLs and rules are free."
     source: https://aws.amazon.com/waf/pricing/
+  - id: waf-scope
+    text: "AWS WAF is global when it protects CloudFront distributions, with its web ACL created in US East (N. Virginia). For other resources, the web ACL is in the Region of the resource."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html
 cards:
   - id: waf-025
     q: "Which AWS service filters HTTP(S) requests to protect an application from web attacks?"
@@ -64,6 +67,11 @@ cards:
     q: "What do you pay for with AWS WAF, and what changes on February 1, 2027?"
     a: "- Until January 31, 2027: each web ACL, each rule and the requests inspected.\n- From February 1, 2027: each protected resource and the requests inspected. Web ACLs and rules have no charge."
     facts: [pricing-change]
+  - id: waf-056
+    q: "Is AWS WAF a global or a Regional service?"
+    a: "Both. It is global for Amazon CloudFront and Regional for other resources, such as an Application Load Balancer."
+    trap: true
+    facts: [waf-scope]
 ---
 AWS WAF filters web requests before they reach an application.
 

@@ -80,6 +80,9 @@ facts:
   - id: ec2-restore
     text: "One EC2 recovery point restores the whole instance: an AMI, the root and data EBS volumes and settings such as the instance type and key pair. User data is not backed up."
     source: https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ec2.html
+  - id: snapshot-max
+    text: "AWS Backup can store snapshot backups for up to 100 years."
+    source: https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html
 cards:
   - id: backup-002
     q: What does an AWS Backup plan define, and how are resources selected?
@@ -145,6 +148,11 @@ cards:
     q: "An EC2 instance with several data volumes is lost. Must the team restore each EBS snapshot and rebuild the instance when AWS Backup protected the instance?"
     a: "No. One EC2 recovery point restores the instance with its root and data volumes and main settings.\nReapply user data, because it is not in the backup."
     facts: [ec2-restore]
+  - id: backup-072
+    q: "A database backup must be kept for years. Can an AWS Backup continuous backup do this?"
+    a: "No. Continuous backups last up to 35 days.\nAdd a rule for snapshot backups, which can be kept for years."
+    trap: true
+    facts: [continuous-retention, snapshot-max]
 ---
 
 AWS Backup schedules and retains backups for assigned AWS resources. A plan is the timetable, a vault is the storage container, and a recovery point is the saved backup you can restore.

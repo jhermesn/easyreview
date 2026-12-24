@@ -75,6 +75,9 @@ facts:
   - id: visibility-no-guarantee
     text: "The visibility timeout does not guarantee a single delivery: with at-least-once delivery, a message can arrive more than once even inside the timeout."
     source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+  - id: oldest-age
+    text: "The CloudWatch metric ApproximateAgeOfOldestMessage shows the age of the oldest unprocessed message in an SQS queue."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html
 diagrams:
   - id: sqs-message-visibility-lifecycle
     title: Receiving hides a message until deletion or visibility expiry
@@ -192,6 +195,10 @@ cards:
     a: "No. Standard queues deliver at least once, so a second copy can arrive even during the visibility timeout.\nKeep the processing idempotent, so a repeat has no extra effect."
     trap: true
     facts: [visibility-no-guarantee]
+  - id: sqs-054
+    q: "Messages in an Amazon SQS queue must be processed within a time limit. Which metric shows that the consumers are falling behind?"
+    a: "`ApproximateAgeOfOldestMessage`.\nAn alarm on it can add consumers before the limit is reached."
+    facts: [oldest-age]
 ---
 SQS separates when a message becomes available, how long a consumer can process it while hidden, and when it expires. Delay is the wait before the first receive. Visibility timeout is the processing window after a receive. Retention is the message's lifetime in the queue.
 

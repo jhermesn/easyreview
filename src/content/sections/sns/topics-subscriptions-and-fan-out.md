@@ -78,6 +78,9 @@ facts:
   - id: consumer-idempotency
     text: "An idempotent operation has the same effect when it receives an identical request many times, so clients can retry safely."
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html
+  - id: ses-purpose
+    text: "Amazon SES sends marketing and transactional email, such as offers and order confirmations, from your own addresses and domains."
+    source: https://docs.aws.amazon.com/ses/latest/dg/Welcome.html
 cards:
   - id: sns-003
     q: What do an Amazon SNS topic and subscription represent?
@@ -184,6 +187,10 @@ cards:
     a: "No. Deduplication covers five minutes.\nMake the consumer idempotent, for example by storing the IDs of processed messages."
     trap: true
     facts: [fifo-dedup, consumer-idempotency]
+  - id: sns-045
+    q: "When does Amazon SES fit better than an email subscription in Amazon SNS?"
+    a: "For email to customers from your own domain, such as order confirmations.\nAn SNS email subscription suits alerts to people who confirmed it."
+    facts: [ses-purpose, email-confirm]
 diagrams:
   - id: sns-independent-queues
     title: One publication, separate subscriber queues

@@ -67,6 +67,9 @@ facts:
   - id: compute-clients
     text: "Amazon EFS can provide shared files to Amazon EC2, Amazon ECS, Amazon EKS, AWS Lambda, and AWS Fargate workloads."
     source: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html#whatisefs
+  - id: lifecycle-only-moves
+    text: "EFS lifecycle policies set when files move into and out of the Infrequent Access and Archive storage classes."
+    source: https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html
 cards:
   - id: efs-030
     q: "What encryption at rest applies to Amazon EFS file systems created starting in December 2026?"
@@ -121,6 +124,11 @@ cards:
     q: "Which Amazon EFS deployment does AWS recommend for files that must remain available during an Availability Zone outage?"
     a: "Regional EFS. It stores data across multiple Availability Zones in the Region."
     facts: [regional-placement]
+  - id: efs-045
+    q: "Does Amazon EFS lifecycle management delete old files?"
+    a: "No. Its policies only move files between storage classes."
+    trap: true
+    facts: [lifecycle-only-moves]
 revised:
   - date: 2026-12-18
     note: "Creation-time encryption is now covered here: all new EFS file systems are encrypted at rest starting in December 2026."

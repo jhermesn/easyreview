@@ -51,6 +51,9 @@ facts:
   - id: queue-buffer
     text: "Buffering requests in a queue such as Amazon SQS flattens demand peaks, so the resources behind it can be provisioned for a lower rate; the work must tolerate a delay and duplicate requests."
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost08-bp02.html
+  - id: relational-fit
+    text: "AWS lists ad hoc queries and data warehousing as workloads for relational databases, and web-scale applications as workloads for DynamoDB."
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.WhyDynamoDB.html
 cards:
   - id: dynamodb-045
     q: "A DynamoDB table holding orders must never be dropped by mistake during routine administration. Which table setting fits?"
@@ -105,6 +108,10 @@ cards:
     q: What is the maximum size of an Amazon DynamoDB item, including its attribute names and values?
     a: 400 KB.
     facts: [size]
+  - id: dynamodb-178
+    q: "Which workloads suit a relational database better than Amazon DynamoDB?"
+    a: "Ad hoc queries and data warehousing.\nDynamoDB suits web-scale applications."
+    facts: [relational-fit]
 revised:
   - date: 2026-12-18
     note: "PartiQL coverage moved to the request and export details section."

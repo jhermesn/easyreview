@@ -98,6 +98,9 @@ facts:
   - id: required-tags-values
     text: "The required-tags Config rule checks specified tag keys and can check their allowed values on supported resource types."
     source: https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html
+  - id: s3-public-rules
+    text: "The AWS Config managed rule s3-bucket-public-read-prohibited checks the Block Public Access settings, the bucket policy and the ACL, and marks a bucket with public read access as noncompliant. s3-bucket-public-write-prohibited does the same for writes."
+    source: https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-read-prohibited.html
 diagrams:
   - id: config-proactive-flow
     title: Proactive evaluation supplies a result to a deployment gate
@@ -229,6 +232,10 @@ cards:
     q: "What can the AWS Config required-tags rule check?"
     a: "Specified tag keys and optional allowed values on supported resource types."
     facts: [required-tags-values]
+  - id: config-093
+    q: "Which AWS Config feature reports S3 buckets that become publicly readable or writable?"
+    a: "The managed rules `s3-bucket-public-read-prohibited` and `s3-bucket-public-write-prohibited`.\nThey check the policy, the ACL and the Block Public Access settings."
+    facts: [s3-public-rules]
 
 ---
 An AWS Config **rule** compares resource settings with desired conditions and reports compliance, meaning whether the resource passes the check. Choose the rule's implementation separately from its trigger, which decides when to run, and its evaluation mode, which decides whether to assess deployed or proposed resources.

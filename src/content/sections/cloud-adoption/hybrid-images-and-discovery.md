@@ -35,16 +35,16 @@ facts:
     source: https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html#whatishub
 cards:
   - id: cloud-adoption-043
-    q: A company builds server images on premises with VMware and wants to test them against the same Amazon Linux 2 build that will run on Amazon EC2. What gives the on-premises pipeline a matching VMware image?
-    a: "Launch an EC2 instance from the Amazon Linux 2 AMI and use **VM Import/Export** to export it (or the AMI) as a VMware VMDK to Amazon S3, then import that file into the on-premises environment."
+    q: "How can an Amazon EC2 image run in an on-premises VMware environment?"
+    a: "Export it with **VM Import/Export** from an instance or an AMI.\nThe result is a VMDK file in Amazon S3, which VMware can import."
     facts: [vmie-purpose, export-instance, export-ami, export-formats]
   - id: cloud-adoption-044
     q: Which image formats can VM Import/Export write when it exports an Amazon EC2 instance or AMI?
     a: "VHD (Citrix Xen and Hyper-V), stream-optimized VMDK (VMware ESX and vSphere) and raw."
     facts: [export-formats]
   - id: cloud-adoption-045
-    q: A company runs over a thousand VMware VMs managed by vCenter plus some Amazon EC2 instances, and must collect server configuration and usage data for migration planning. Which collection setup fits?
-    a: "**AWS Application Discovery Service**: the Agentless Collector OVA in vCenter for the VMs, and the Discovery Agent on the EC2 instances (and on servers that need process and network data). It closed to new customers in November 2025 and retires March 31, 2027; AWS Transform offers similar capabilities."
+    q: "Which collector of AWS Application Discovery Service fits VMware virtual machines, and which fits EC2 instances?"
+    a: "The Agentless Collector in vCenter for the virtual machines, and the Discovery Agent on EC2 instances and on servers that need process and network data.\nThe service closed to new customers in November 2025 and retires March 31, 2027. AWS Transform offers similar capabilities."
     facts: [ads, ads-collectors, discovery-agent-ec2, ads-closed, migration-retire]
 revised:
   - date: 2026-12-22

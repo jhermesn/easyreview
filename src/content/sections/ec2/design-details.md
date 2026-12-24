@@ -48,6 +48,9 @@ facts:
   - id: ri-market-active
     text: A Standard Reserved Instance must have been active in the account for at least 30 days before it can be sold in the Reserved Instance Marketplace.
     source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html
+  - id: ri-expiry
+    text: "Reserved Instances do not renew automatically. After they expire, the instances keep running at On-Demand rates."
+    source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
 cards:
   - id: ec2-088
     q: "What does each part of the instance type name m5.2xlarge mean?"
@@ -108,6 +111,11 @@ cards:
     q: A team creates an EC2 Capacity Reservation for a production workload. Can Savings Plans or Regional Reserved Instances reduce the cost of that reservation?
     a: "Yes. Savings Plans and Regional Reserved Instances can apply their discount to a Capacity Reservation.\nWithout them, the reservation is billed at the On-Demand rate whether or not instances run in it."
     facts: [cr-billing]
+  - id: ec2-304
+    q: "What happens to a running EC2 instance when the Reserved Instance that covers it expires?"
+    a: "It keeps running, and you pay the On-Demand rate.\nThe reservation does not renew by itself."
+    trap: true
+    facts: [ri-expiry]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

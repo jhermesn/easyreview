@@ -21,6 +21,9 @@ facts:
   - id: replace-failed-resource
     text: A stateless failed component can be replaced instead of repaired as part of Well-Architected reliability practices.
     source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp03.html
+  - id: soa-microservices
+    text: "Service-oriented architecture splits a workload into services that match business functions. Microservices are finer: each one owns a single capability and its data."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp01.html
 cards:
   - id: well-architected-008
     q: Which AWS Well-Architected general design principle says to simulate production events regularly to find weaknesses?
@@ -42,6 +45,10 @@ cards:
     q: How can an AWS Well-Architected workload recover a failed stateless component?
     a: Replace the component instead of repairing it in place.
     facts: [replace-failed-resource]
+  - id: well-architected-034
+    q: "How do microservices differ from a service-oriented architecture in the AWS Well-Architected Framework?"
+    a: "Microservices are finer.\nEach one owns a single capability and its data, while SOA services match whole business functions."
+    facts: [soa-microservices]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to ask what the mapped exam guide items cover at this section's depth."

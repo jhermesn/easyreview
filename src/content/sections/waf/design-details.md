@@ -42,6 +42,9 @@ facts:
   - id: waf-cloudwatch-metrics
     text: "AWS WAF sends web ACL and rule request metrics to Amazon CloudWatch under the AWS/WAFV2 namespace, rather than CloudTrail."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-metrics.html
+  - id: fraud-detector-closed
+    text: "Amazon Fraud Detector, which finds suspicious online activity such as unauthorized payments and fake accounts, has been closed to new customers since November 7, 2025. AWS points to SageMaker, AutoGluon and AWS WAF."
+    source: https://docs.aws.amazon.com/frauddetector/latest/ug/what-is-frauddetector.html
 cards:
   - id: waf-001
     q: Which resource types can AWS WAF protect with a web ACL?
@@ -90,6 +93,11 @@ cards:
     q: "Where does AWS WAF publish request count metrics for allowed, blocked, and counted traffic?"
     a: "Amazon CloudWatch under the `AWS/WAFV2` namespace, rather than AWS CloudTrail."
     facts: [waf-cloudwatch-metrics]
+  - id: waf-057
+    q: Can a new customer use Amazon Fraud Detector?
+    a: "No. It closed to new customers on November 7, 2025.\nIt found suspicious online activity, such as fraudulent payments. AWS points to SageMaker, AutoGluon and AWS WAF instead."
+    trap: true
+    facts: [fraud-detector-closed]
 revised:
   - date: 2026-12-03
     note: WAF can also protect Elastic Load Balancing for Envoy proxies.

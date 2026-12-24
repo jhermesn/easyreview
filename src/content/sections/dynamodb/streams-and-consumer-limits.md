@@ -73,6 +73,16 @@
       "id": "keys-always",
       "text": "A DynamoDB stream record has a Keys field with the primary key of the modified item, separate from the NewImage and OldImage fields.",
       "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_StreamRecord.html"
+    },
+    {
+      "id": "stream-reads-separate",
+      "text": "Read requests to a DynamoDB stream are different from read requests to its table, whatever the capacity mode of the table.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_StreamsUsage.html"
+    },
+    {
+      "id": "two-readers",
+      "text": "At most two processes should read from the same shard of a DynamoDB stream at the same time; more readers can cause throttling.",
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html"
     }
   ],
   "cards": [
@@ -121,6 +131,16 @@
       "facts": [
         "keys-always",
         "views"
+      ]
+    },
+    {
+      "id": "dynamodb-179",
+      "q": "Consumers of a DynamoDB stream are throttled. Does more read capacity on the table help?",
+      "a": "No. Stream reads are separate from table reads.\nKeep at most two readers for each shard.",
+      "trap": true,
+      "facts": [
+        "stream-reads-separate",
+        "two-readers"
       ]
     }
   ],
@@ -212,6 +232,7 @@ DynamoDB Streams is a log of item changes for reacting to inserts, updates, and 
 
 ### Remember
 
+- DynamoDB Streams: at most two readers for each shard.
 - Streams retention: 24 hours. Kinesis Data Streams for DynamoDB: up to one year.
 - Changing StreamViewType requires disabling the old stream and creating a new one.
 - Stream records carry the item key in `Keys`.

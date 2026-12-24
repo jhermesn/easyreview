@@ -48,6 +48,9 @@ facts:
     text: While canary is enabled, a stage cannot be associated with another non-canary deployment until
       the canary settings are removed.
     source: https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html#api-gateway-canary-release-deployment-overview
+  - id: cloudtrail-events
+    text: "EventBridge rules can react to AWS API calls that CloudTrail records."
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event-cloudtrail.html
 cards:
   - id: api-gateway-005
     q: An API Gateway REST API stage uses a variable for its Lambda target and receives an invocation
@@ -94,9 +97,9 @@ cards:
     facts:
       - mapping-template
   - id: api-gateway-039
-    q: "Engineers download client SDKs for a REST API by hand after each stage update and upload them to S3. How can this be automated?"
-    a: "An EventBridge rule on the stage update API call, recorded by CloudTrail, invokes a Lambda function that calls API Gateway GetSdk for the stage and writes the SDK to S3."
-    facts: [sdk-generation]
+    q: "How can a new client SDK be published automatically after each deployment of an API Gateway stage?"
+    a: "An EventBridge rule on the deployment API call, recorded by CloudTrail, starts a Lambda function.\nThe function calls `GetSdk` and saves the result, for example in Amazon S3."
+    facts: [sdk-generation, cloudtrail-events]
   - id: api-gateway-041
     q: A frontend team needs a working API endpoint that returns fixed responses before the backend exists. Which integration type fits?
     a: A MOCK integration, which answers from API Gateway without calling any backend.
