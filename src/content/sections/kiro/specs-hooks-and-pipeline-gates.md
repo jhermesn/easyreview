@@ -36,6 +36,15 @@ facts:
   - id: two-approvals
     text: AWS suggests two human approval points for agent-written changes, one after the security scans and one before production after integration tests.
     source: https://aws.amazon.com/blogs/security/balancing-speed-and-safety-a-control-framework-for-ai-coding-agents/
+  - id: steering-scope
+    text: Global steering files in ~/.kiro/steering/ are used across projects and workspace files in .kiro/steering/ in one; when they conflict, the workspace file wins.
+    source: https://aws.amazon.com/jp/blogs/news/stop-repeating-yourself/
+  - id: inclusion
+    text: Steering files marked always load in every session, fileMatch files load when the agent works on files they cover, and manual files load on demand.
+    source: https://aws.amazon.com/blogs/architecture/publishing-lms-courses-with-a-kiro-scorm-pipeline/
+  - id: test-hook
+    text: A file-save hook with an agent prompt can create a missing test file for the saved source file, or add tests for untested functions.
+    source: https://aws.amazon.com/startups/prompt-library/kiro-project-init
 cards:
   - id: kiro-007
     q: "A team wants Kiro to run a fixed test command automatically on a file-save event. Which Kiro feature does this?"
@@ -66,12 +75,24 @@ cards:
     a: No. AWS advises a separate reviewer, ideally a different model, and a human still makes the merge decision.
     trap: true
     facts: [separate-reviewer, ai-review]
+  - id: kiro-014
+    q: A developer's global Kiro steering says one thing about code style and the project's workspace steering says another. Which applies in that project?
+    a: "The **workspace** steering in `.kiro/steering/`.\nGlobal files in `~/.kiro/steering/` are the default for all workspaces."
+    facts: [steering-scope]
+  - id: kiro-015
+    q: A long Kiro troubleshooting guide should enter the context only when a developer asks for it. Which steering inclusion mode fits?
+    a: "**manual**.\nIt loads on demand. `always` would load it every time."
+    facts: [inclusion]
+  - id: kiro-016
+    q: Whenever a source file is saved in Kiro, missing unit tests for the new code should be written. What should be configured?
+    a: "A **File Save hook** with an agent prompt that creates the test file or adds tests for untested functions."
+    facts: [test-hook]
 ---
 Kiro brings AI agents into the whole delivery loop: it writes code and tests from reviewed specs and runs checks through hooks, while the pipeline gates what ships. Its settings live in `.kiro/` in the repository, so the whole team shares them.
 
 ### How it works
 
-1. Steering files in `.kiro/steering/` give the agent standing rules at session start; `fileMatch` limits a rule to matching files.
+1. Steering files give the agent standing rules: `.kiro/steering/` for one workspace, `~/.kiro/steering/` for all. Inclusion is `always`, `fileMatch` or `manual`.
 2. A spec moves through requirements (in EARS notation), design and tasks, each reviewed before code. Bug-fix specs list behavior that must not change.
 3. Agent hooks fire on a file save, a tool call or a finished task. Shell hooks run fixed commands such as tests; Ask Kiro hooks prompt the agent to review its own work.
 4. Guided by a spec or hook, Kiro can write property-based tests that try many random inputs.

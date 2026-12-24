@@ -42,6 +42,9 @@ facts:
   - id: domain-capacity
     text: "With an OpenSearch Service managed cluster as the vector store, ingestion failures can mean that the domain lacks capacity; AWS advises higher IOPS and throughput settings. The Easy create option gives a domain with low throughput."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+  - id: delete-store
+    text: "Deleting a knowledge base does not delete its vector store; to remove everything, delete the store with its own console or SDK."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-delete.html
 cards:
   - id: bedrock-knowledge-bases-033
     q: "You upload a file to the S3 data source of an Amazon Bedrock knowledge base, but answers ignore it. What is missing?"
@@ -82,6 +85,11 @@ cards:
     q: "Ingestion into an Amazon Bedrock knowledge base fails at higher volume, and the vector store is an OpenSearch Service domain made with Easy create. What is the likely fix?"
     a: "**More domain capacity**: higher IOPS and throughput.\nEasy create gives a low throughput domain."
     facts: [domain-capacity]
+  - id: bedrock-knowledge-bases-094
+    q: "A team deleted an Amazon Bedrock knowledge base it no longer uses, but its vector store still appears on the bill. What was missed?"
+    a: "**Delete the vector store itself**, in its own service.\nDeleting the knowledge base or a data source leaves the store in place."
+    trap: true
+    facts: [delete-store, deletion-policy]
 ---
 A knowledge base is a copy of your sources. It is only as fresh as the last sync or direct ingestion, and a job can succeed while some files fail.
 
@@ -110,6 +118,6 @@ A knowledge base is a copy of your sources. It is only as fresh as the last sync
 
 - One ingestion job at a time per data source.
 - File limit: 50 MB, supported formats only.
-- Deleting a data source never deletes the vector store; Retain also keeps the data.
+- Deleting a knowledge base or data source never deletes the vector store; Retain also keeps the data.
 
 > **Trap:** For an S3 source, the bucket stays the source of truth. Make direct changes there too.

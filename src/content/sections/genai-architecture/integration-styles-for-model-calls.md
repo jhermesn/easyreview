@@ -39,6 +39,12 @@ facts:
   - id: cost-units
     text: Managed models on Bedrock charge for input and output tokens, while self-hosted models on EC2 or SageMaker AI endpoints charge for uptime.
     source: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html
+  - id: sqs-decouple
+    text: "Amazon SQS decouples producers from consumers; a message stays in the queue while it is processed, and the consumer deletes it afterwards."
+    source: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+  - id: loose-coupling
+    text: "Loose coupling through a queue, a stream or a workflow keeps a failure in one component from affecting the ones that depend on it."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html
 cards:
   - id: genai-architecture-001
     q: An API must pass a request body straight to an Amazon Bedrock model, with no validation, prompt building or other logic. Is an AWS Lambda function required?
@@ -79,6 +85,10 @@ cards:
     q: A company must run one Amazon Bedrock model over a large set of stored prompts, with no user waiting. Which call style fits?
     a: "**Batch inference**: input files in S3, results in S3.\nIt is asynchronous and does not support provisioned models."
     facts: [batch-s3]
+  - id: genai-architecture-072
+    q: "Answers from an Amazon Bedrock model must be written to an external ticket system that is often down. How do you avoid calling the model again after each failed write?"
+    a: "Put the **finished answer in an SQS queue**, and let a consumer write it to the ticket system.\nA failed write is retried from the queue; the answer already exists."
+    facts: [sqs-decouple, loose-coupling]
 ---
 An integration style is the way a request reaches a model and the answer comes back. The choice depends on who waits, for how long, how many requests arrive and where the data is.
 
@@ -103,6 +113,7 @@ An integration style is the way a request reaches a model and the answer comes b
 - If it says validate, build the prompt or log in a custom way, think Lambda, because a direct integration only maps.
 - If it says the function mostly waits, think Step Functions, a container or an asynchronous design, because Lambda bills duration.
 - If it says peaks throttle the model, think a queue with limited consumer concurrency.
+- If it says the target system is slow or down, think a queue after the model, because the answer waits there and is not generated again.
 - If it says a legacy system cannot change, think an adapter in front of it.
 
 ### Remember

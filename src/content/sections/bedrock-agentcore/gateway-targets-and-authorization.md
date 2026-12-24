@@ -36,6 +36,9 @@ facts:
   - id: sync
     text: "When the tools of an MCP server target in the default listing mode change, call SynchronizeGatewayTargets to refresh the gateway's catalog."
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html
+  - id: output-schema
+    text: "In the tool definition of a Lambda target, the output schema is optional; the name, description and input schema are required."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-lambda.html
 cards:
   - id: bedrock-agentcore-038
     q: "Several agents need the same internal tools: a few Lambda functions and a REST API described by OpenAPI. How can they share them without an adapter in each agent?"
@@ -70,6 +73,10 @@ cards:
     q: "What does an agent's model need from each tool in an AgentCore Gateway Lambda tool schema, besides the input schema?"
     a: "A clear name and a description of its purpose and usage."
     facts: [description]
+  - id: bedrock-agentcore-103
+    q: "A team wants to publish a Lambda function as an AgentCore Gateway tool, but its output fields are not final. Must it wait?"
+    a: "No. The **output schema is optional**.\nThe tool needs a name, a description and an input schema."
+    facts: [output-schema]
 ---
 Every API an agent calls would otherwise need its own wrapper, login and catalog entry. AgentCore Gateway publishes existing APIs and functions as MCP tools behind one endpoint, with authorization on both sides.
 
@@ -99,6 +106,7 @@ Every API an agent calls would otherwise need its own wrapper, login and catalog
 
 - Lambda target: arguments in the event, tool name in the context, prefixed `target___`.
 - Tool names and descriptions are part of the schema, so write them for the model.
+- Lambda target: input schema required, output schema optional.
 - MCP server targets in default mode need a sync when tools change.
 
 > **Trap:** Passing inbound authorization does not give the gateway a way into the target. Configure outbound authorization too.

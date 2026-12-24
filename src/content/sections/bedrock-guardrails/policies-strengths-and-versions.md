@@ -22,7 +22,7 @@ facts:
     text: "Custom word filters match whole words and phrases of up to three words, ignoring case, so a filter on competitor does not match competitors. A ready-made profanity filter is also available."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html
   - id: pii
-    text: "Sensitive information filters find built-in PII types with a context-dependent model and custom patterns written as regular expressions, and can block or mask them."
+    text: "Sensitive information filters find built-in PII types with a context-dependent model and custom patterns written as regular expressions, and can block or mask them. Each type can have one action for input and another for output."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html
   - id: tiers
     text: "Content filters, denied topics and contextual grounding offer two tiers. Standard adds broader language support, code support and prompt leakage detection and uses cross-Region inference. Classic supports English, French and Spanish."
@@ -45,6 +45,9 @@ facts:
   - id: reasoning-detect
     text: "Automated Reasoning checks run in detect mode only: they return findings and feedback without blocking, and the application decides whether to serve, rewrite or clarify the answer."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html
+  - id: hate-insults
+    text: "The Hate category covers attacks on a person or group because of an identity such as race or religion. Insults covers demeaning or mocking language, also labeled as bullying."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html
 cards:
   - id: bedrock-guardrails-001
     q: An Amazon Bedrock guardrail must block hateful text even when the classifier has only low confidence. Which content filter strength is needed?
@@ -136,7 +139,8 @@ A guardrail is a set of policies applied to prompts and responses. Pick the poli
 
 - Strength Low blocks high confidence only. High blocks high, medium and low.
 - Up to 30 denied topics, five sample phrases each.
-- Masking is only for sensitive information.
+- Masking is only for sensitive information, and each PII type has its own input and output action.
+- Hate targets an identity, such as race or religion. Insults is demeaning language, or bullying.
 - Content filters also check PNG and JPEG images.
 - Grounding and relevance thresholds: 0 to 0.99. Higher blocks more.
 - Automated Reasoning checks report; they do not block.

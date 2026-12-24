@@ -30,6 +30,12 @@ facts:
   - id: tools
     text: AgentCore Code Interpreter runs agent code in an isolated sandbox, and AgentCore Browser gives agents a managed cloud browser to work with websites.
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html#core-services-in-agentcore
+  - id: code-languages
+    text: AgentCore Code Interpreter supports Python, JavaScript and TypeScript.
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html
+  - id: code-managed
+    text: AgentCore Code Interpreter is fully managed and scales automatically, so a team does not have to build its own secure sandbox for code written by a model.
+    source: https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-agentcore-code-interpreter/
   - id: observe-evaluate
     text: AgentCore Observability traces, debugs and monitors each step of agent workflows, and AgentCore Evaluations measures how well agents and tools perform tasks and handle edge cases.
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html#core-services-in-agentcore
@@ -100,6 +106,10 @@ cards:
     q: "A bank must keep measuring the response quality of its deployed AgentCore agent on real customer traffic. Which AgentCore Evaluations type fits?"
     a: "Online evaluation, which samples live production sessions and scores them continuously. On-demand evaluation targets chosen traces, and batch evaluation runs one-off jobs over many sessions."
     facts: [evaluation-types]
+  - id: bedrock-agentcore-111
+    q: "An agent prototype runs the Python code that its model writes directly on the application server. What should replace this in production on AWS?"
+    a: "**AgentCore Code Interpreter**. It runs the code in an isolated sandbox and scales on its own.\nIt supports Python, JavaScript and TypeScript."
+    facts: [tools, code-languages, code-managed]
 ---
 AgentCore is a set of building blocks for running agents in production: where they run, what they remember, which tools they reach, whose identity they use, what they're allowed to do and how well they perform. Use the pieces together or one at a time, with any framework or model.
 
@@ -120,6 +130,7 @@ AgentCore is a set of building blocks for running agents in production: where th
 
 - If the question says run agents built with any framework at scale, think AgentCore Runtime.
 - If the question says remember across sessions, think AgentCore Memory.
+- If the question says run code that a model wrote, think AgentCore Code Interpreter, because the code runs in an isolated sandbox.
 - If the question says expose APIs or Lambda functions to agents as MCP tools, think AgentCore Gateway.
 - If the question says act on behalf of users with OAuth tokens, think AgentCore Identity.
 - If the question says enforce rules on what tools an agent may call, think Policy in AgentCore.

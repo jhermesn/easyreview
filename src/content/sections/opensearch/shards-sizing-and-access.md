@@ -33,6 +33,9 @@ facts:
   - id: kms-at-rest
     text: "Encryption of data at rest uses KMS keys and covers all indexes, OpenSearch logs, swap files and automated snapshots; it does not cover manual snapshots or logs published to CloudWatch."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html
+  - id: ism-template
+    text: The ism_template field of an ISM policy attaches the policy automatically to each new index whose name matches its pattern.
+    source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ism.html
 cards:
   - id: opensearch-022
     q: "An existing Amazon OpenSearch Service index has too few primary shards. Can you raise the number with a settings update?"
@@ -74,6 +77,10 @@ cards:
     q: "Older indexes in Amazon OpenSearch Service get no more writes and can be loaded again if lost. How can their disk use shrink automatically after a week?"
     a: "An **ISM policy** that lowers the replica count at that age.\nFewer copies save space but give less protection against a node failure."
     facts: [ism-actions, replica-setting]
+  - id: opensearch-105
+    q: "A new log index is created every day in Amazon OpenSearch Service. How does each one get the right Index State Management policy without a manual step?"
+    a: "Set the **`ism_template`** field in the policy with an index pattern.\n- Matching new indexes get the policy when they are created."
+    facts: [ism-template]
 ---
 An OpenSearch index is cut into shards spread across data nodes. Shard count and size drive performance, replicas and overhead drive storage, and fine-grained access control decides who sees what inside an index.
 
@@ -94,6 +101,7 @@ An OpenSearch index is cut into shards spread across data nodes. Shard count and
 ### Remember
 
 - Shards: 10 to 30 GiB for search latency, 30 to 50 GiB for logs.
+- `ism_template` attaches a policy to new indexes by name pattern.
 - Minimum storage: source x (1 + replicas) x 1.45.
 - Fine-grained access control needs HTTPS and both encryptions.
 - Primary shards: (source + growth) x 1.1 / shard size.

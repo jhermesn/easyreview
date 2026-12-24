@@ -33,6 +33,9 @@ facts:
   - id: human-gate
     text: Final promotion to production should need formal human approval of the changes and of the automated check results.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-advanced-operations.html
+  - id: targets-first
+    text: AWS advises setting performance targets before building an AI system, because they become the pass or fail criteria for its release.
+    source: https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc04-bp01.html
 cards:
   - id: fm-evaluation-048
     q: A pipeline waits for an Amazon Bedrock evaluation job with an EventBridge job state rule, and the rule never fires. What should the pipeline do?
@@ -70,17 +73,24 @@ cards:
     a: "It should not. Add a **human approval** step where reviewers see the changes and check results."
     trap: true
     facts: [human-gate]
+  - id: fm-evaluation-084
+    q: "A team compares three models on AWS first and then chooses the score that counts as good enough. What is wrong with this order?"
+    a: "The threshold can be **fitted to the result**.\n- Set metrics and targets first, build a dataset that covers them, then compare the models."
+    trap: true
+    facts: [targets-first]
 ---
 A gate is a pipeline step that stops a release when a measured result is not good enough. For generative AI it scores answers, because code tests can pass while answers get worse.
 
 ### How it works
+
+Before the first run, fix the metrics and thresholds, then build a dataset that covers them.
 
 1. A change to a prompt, model, parameter, guardrail, index or tool starts the run.
 2. Fast exact tests run first, such as format and required content.
 3. The candidate is deployed to a test environment.
 4. The pipeline creates the evaluation job and polls until it ends.
 5. It reads the scores from S3 and compares them with the gate rules.
-6. It stores the scores and input versions with the release.
+6. It writes the report after the gate, with the scores, the input versions and the pass or fail result.
 
 | Gate rule | Catches |
 |---|---|

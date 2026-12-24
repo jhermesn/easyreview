@@ -167,7 +167,22 @@ export const certs: Cert[] = [
       { id: 'd5', name: 'Operational Excellence and Automation', weight: 20 },
     ],
   },
-  { id: 'aip-c01', code: 'AIP-C01', name: 'Generative AI Developer - Professional', level: 'professional', page: awsCert('certified-generative-ai-developer-professional'), domains: [] },
+  {
+    id: 'aip-c01',
+    code: 'AIP-C01',
+    name: 'Generative AI Developer - Professional',
+    level: 'professional',
+    page: awsCert('certified-generative-ai-developer-professional'),
+    guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html',
+    draft: true,
+    domains: [
+      { id: 'd1', name: 'Foundation Model Integration, Data Management, and Compliance', weight: 31 },
+      { id: 'd2', name: 'Implementation and Integration', weight: 26 },
+      { id: 'd3', name: 'AI Safety, Security, and Governance', weight: 20 },
+      { id: 'd4', name: 'Operational Efficiency and Optimization for GenAI Applications', weight: 12 },
+      { id: 'd5', name: 'Testing, Validation, and Troubleshooting', weight: 11 },
+    ],
+  },
   {
     id: 'scs-c03',
     code: 'SCS-C03',

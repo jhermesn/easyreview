@@ -42,6 +42,9 @@ facts:
   - id: kb-faiss
     text: "The vector field of an OpenSearch Serverless index for a Bedrock knowledge base must use the faiss engine."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+  - id: max-dimension
+    text: "OpenSearch managed clusters and OpenSearch Serverless both accept vectors of up to 16,000 dimensions."
+    source: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html
 cards:
   - id: opensearch-031
     q: "What two things must an Amazon OpenSearch Service index definition have for k-NN search?"
@@ -116,6 +119,7 @@ HNSW walks a graph of neighboring vectors. IVF groups vectors into buckets and s
 ### Remember
 
 - The k-NN graphs share the RAM left after the Java heap, up to 50% of it by default.
+- Dimensions per vector: up to 16,000, on managed clusters and in Serverless.
 - Use the distance metric that the embedding model recommends.
 - Replicas 0 during a big reindex, then restore them.
 - GPU acceleration: Faiss, not Lucene or IVF.

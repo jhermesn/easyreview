@@ -18,6 +18,9 @@ facts:
   - id: no-charge
     text: "Lake Formation permissions and cross-account sharing have no charge; standard rates apply for integrated services such as Amazon S3 and the AWS Glue Data Catalog."
     source: https://aws.amazon.com/lake-formation/pricing/
+  - id: governed-ended
+    text: "Support for Lake Formation governed tables ended on December 31, 2024. AWS names Apache Iceberg, Apache Hudi and Delta Lake as the alternatives for ACID transactions."
+    source: https://aws.amazon.com/blogs/big-data/deprecation-of-lake-formations-governed-tables-feature/
 cards:
   - id: lake-formation-001
     q: A company must let its ML team read only certain columns of customer tables in an S3 data lake. Which AWS service fits?
@@ -69,5 +72,6 @@ Athena users querying registered data also need the IAM action `lakeformation:Ge
 - Permissions and cross-account sharing are not charged.
 - Governs S3 data and Glue Data Catalog metadata.
 - Augments IAM with grant and revoke permissions.
+- Governed tables ended on December 31, 2024. Use an open table format, such as Apache Iceberg, for ACID transactions.
 
 > **Trap:** The Glue Data Catalog stores metadata; Lake Formation governs access to it.

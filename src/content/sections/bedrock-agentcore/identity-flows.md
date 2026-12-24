@@ -39,6 +39,12 @@ facts:
   - id: shared-account
     text: "If tools use one shared service identity, every user gets the access of that identity. AgentCore Identity can pass the identity of the end user instead, so tools call APIs with credentials scoped to that user."
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-security.html#_inbound_oauth
+  - id: session-binding
+    text: "In the authorization code flow, the user returns to an HTTPS endpoint of your application. It must check that the signed-in user is the one who started the request."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/oauth2-authorization-url-session-binding.html
+  - id: complete-auth
+    text: "When the users match, your endpoint calls CompleteResourceTokenAuth. AgentCore Identity then fetches the access token and stores it in the token vault."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/oauth2-authorization-url-session-binding.html
 cards:
   - id: bedrock-agentcore-046
     q: "An agent on AgentCore Runtime must accept calls from users signed in to an external OIDC provider. What is configured for inbound access?"
@@ -78,6 +84,15 @@ cards:
     a: "**Authorization per user in the call that reads the data.**\nPass the verified identity of the user, for example with on-behalf-of token exchange, and let the resource check it.\nThe role of the agent alone can read every record."
     trap: true
     facts: [shared-account, obo]
+  - id: bedrock-agentcore-104
+    q: "A user grants consent in an AgentCore Identity authorization code flow, but the agent never gets a token. Which call may be missing in the application?"
+    a: "**CompleteResourceTokenAuth**. The return endpoint of the application makes it after it checks the user.\nAgentCore Identity then fetches and stores the token."
+    facts: [complete-auth, session-binding]
+  - id: bedrock-agentcore-105
+    q: "In AgentCore Identity, why must the return endpoint of the application compare the signed-in user with the user who started the authorization?"
+    a: "The authorization link can reach **another person**, who then grants access to their own data.\nIf the users differ, the application must not complete the flow."
+    trap: true
+    facts: [session-binding]
 ---
 An agent has two identity questions that are easy to mix: who may call it (inbound) and as whom it calls other services (outbound). AgentCore Identity handles the tokens for both, so that credentials stay out of the code.
 
@@ -98,6 +113,7 @@ An agent has two identity questions that are easy to mix: who may call it (inbou
 ### Exam cues
 
 - If the question says the user must approve access to personal data, think authorization code, because consent is part of the flow.
+- If the question says consent was given but no token arrives, think `CompleteResourceTokenAuth`, because your endpoint must complete the flow.
 - If the question says no user is involved, think client credentials, because this grant authenticates one system to another.
 - If the question says keep the user's identity downstream with no new consent, think on-behalf-of, because the exchanged token carries both the user's and the agent's identity.
 - If the question says who can invoke the agent, think inbound authorizer or IAM, not the token vault, because the vault holds credentials for calls that the agent makes.

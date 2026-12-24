@@ -36,6 +36,12 @@ facts:
   - id: batch
     text: Batch inference processes many prompts asynchronously and writes the responses to Amazon S3.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  - id: lookup-cost
+    text: A semantic cache hit still calls the embedding model, although it skips the LLM.
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/semantic-caching-architecture.html
+  - id: opensearch
+    text: A vector index in OpenSearch Serverless can serve as a semantic cache that stores the embeddings of earlier prompts with their answers.
+    source: https://aws.amazon.com/blogs/machine-learning/build-a-read-through-semantic-cache-with-amazon-opensearch-serverless-and-amazon-bedrock/
 cards:
   - id: genai-cost-and-performance-017
     q: Users of an assistant on Amazon Bedrock ask the same questions in different words. A cache keyed on a hash of the question rarely hits. What fits?
@@ -68,6 +74,19 @@ cards:
     q: An application shows the same few hundred most frequent questions all day, and their source changes once a day. How can Amazon Bedrock answers be ready cheaply?
     a: "**Precompute them with batch inference** after each source update and serve the stored answers."
     facts: [batch, ttl]
+  - id: genai-cost-and-performance-057
+    q: "A semantic cache in front of an Amazon Bedrock model has a very low hit rate. Can it cost more than having no cache?"
+    a: "Yes. **Every request pays for an embedding call and the store**, and only hits save a model call.\n- Compare that cost with the tokens saved, or remove the cache."
+    trap: true
+    facts: [lookup-cost]
+  - id: genai-cost-and-performance-058
+    q: "Identical public questions reach a model behind Amazon CloudFront, but as POST requests, so nothing is cached. How can the edge cache answer them?"
+    a: "Send a **GET request** whose URL carries a hash of the normalized prompt, model ID and parameters.\n- The hash becomes part of the cache key. Keep personal data out of such a cache."
+    facts: [cloudfront, cache-key]
+  - id: genai-cost-and-performance-059
+    q: "After a prompt template changed, an exact-match cache on AWS still returns answers made with the old one. What was missing from the cache key?"
+    a: "The **versions**: prompt, model, parameters and data index.\n- A new version then misses the old entries."
+    facts: [cache-key]
 ---
 A response cache returns a stored answer without calling the model. It removes both token cost and generation time, and it is wrong whenever the stored answer no longer fits the new request.
 
@@ -77,12 +96,13 @@ A response cache returns a stored answer without calling the model. It removes b
 2. On a hit, return the stored answer.
 3. On a miss, call the model, then store the answer with a TTL.
 4. Empty or re-version the cache when the prompt, model or index changes.
-5. Track hit rate, tokens saved and wrong hits reported by users.
+5. Store the model ID, parameters, prompt version and data version with each answer, so that old results are not reused.
+6. Track hit rate, tokens saved and wrong hits reported by users.
 
 | Cache | Fits | Weak point |
 |---|---|---|
 | Exact key (normalized prompt, model, parameters, versions, tenant) | Repeats of the same request | Any rewording misses |
-| Semantic (ElastiCache for Valkey, MemoryDB) | Same meaning, different words | Similar is not the same |
+| Semantic (ElastiCache for Valkey, MemoryDB, or OpenSearch where it already runs) | Same meaning, different words | Similar is not the same |
 | API Gateway or CloudFront | Requests identified by URL and parameters, mainly GET | No match by meaning |
 | Precomputed in batch | Known frequent questions | Only what you predicted |
 
@@ -97,6 +117,7 @@ Do not cache answers that are personal, live or meant to vary.
 
 ### Remember
 
+- A semantic lookup costs an embedding call on hits and misses.
 - Semantic threshold: start at 0.90 to 0.95 and lower with care.
 - API Gateway: GET by default, TTL 300 seconds, maximum 3600.
 - CloudFront: GET and HEAD, optionally OPTIONS.

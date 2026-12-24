@@ -39,6 +39,9 @@ facts:
   - id: retry
     text: Step Functions states can define Retry and Catch rules, so errors are handled step by step.
     source: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+  - id: serverless-many
+    text: "Step Functions fits work that coordinates several AWS services in steps, with error handling, parallel work or human approval."
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
 cards:
   - id: agentic-ai-075
     q: An agent on AWS spends most of each turn waiting for model and tool replies. How do AgentCore Runtime and Lambda differ in what that wait costs?
@@ -83,6 +86,11 @@ cards:
     q: A small event-driven agent on AWS finishes in under a minute and keeps no state between events. Which compute is enough?
     a: "**Lambda**.\nThe run is far below its 30-minute limit and needs no long session."
     facts: [lambda-limit, lambda-cost]
+  - id: agentic-ai-128
+    q: "An AI application on AWS must be serverless, and no other need is given. Does that point to Step Functions?"
+    a: "Not by itself. AgentCore Runtime and Lambda are serverless too.\nLook for audit, retries, approvals or several services before you choose **Step Functions**."
+    trap: true
+    facts: [serverless-many, runtime]
 ---
 The same agent code can run on several kinds of compute. What differs is how long it may run, who isolates users, what an idle wait costs and who recovers a failed step.
 
@@ -106,6 +114,7 @@ The same agent code can run on several kinds of compute. What differs is how lon
 - If the question says short event handler, think Lambda, because a function is billed only while its code runs, up to 30 minutes.
 - If the question says GPU or a custom platform, think ECS or EKS, because Lambda has no GPU and these run on GPU-enabled EC2 instances.
 - If the question says each step visible and retried, think Step Functions, because it keeps execution history and each state can define Retry and Catch.
+- If the only need is serverless, keep looking, because AgentCore Runtime, Lambda and Step Functions all are.
 
 ### Remember
 

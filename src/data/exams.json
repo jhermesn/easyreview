@@ -118,7 +118,12 @@
       "duration": "180 minutes",
       "format": "75 questions, either multiple choice or multiple response",
       "testing": "Pearson VUE testing center or online proctored exam",
-      "languages": "English, Japanese, Korean, and Simplified Chinese"
+      "languages": "English, Japanese, Korean, and Simplified Chinese",
+      "guide": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html",
+      "passingScore": "750",
+      "scaledScore": "100–1,000",
+      "scoredQuestions": "65",
+      "unscoredQuestions": "10"
     },
     "scs-c03": {
       "source": "https://aws.amazon.com/certification/certified-security-specialty/",

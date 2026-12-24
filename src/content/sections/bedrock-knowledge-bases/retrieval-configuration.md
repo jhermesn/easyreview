@@ -48,6 +48,12 @@ facts:
   - id: agent-driven
     text: "When retrieval is a tool of an agent, the agent decides when and what to retrieve and whether the result is enough; each round adds overhead, so the loop needs a limit."
     source: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf03-bp05.html
+  - id: managed-api
+    text: "RetrieveAndGenerate does not work with a managed knowledge base; use Retrieve or AgenticRetrieveStream with it."
+    source: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html
+  - id: agentic-answer
+    text: "AgenticRetrieveStream also writes an answer unless you set generateResponse to false, because the default is true."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html
 cards:
   - id: bedrock-knowledge-bases-025
     q: "Searches for exact part numbers fail in an Amazon Bedrock knowledge base on OpenSearch Serverless, although descriptive questions work. What do you change?"
@@ -97,6 +103,11 @@ cards:
     q: "What is the risk of giving an agent an Amazon Bedrock knowledge base as a tool, compared with one search for each question?"
     a: "**Unbounded retrieval loops** that add tokens and latency. Set a limit on rounds.\nThe gain is that the agent can skip the search or repeat it."
     facts: [agent-driven]
+  - id: bedrock-knowledge-bases-086
+    q: "An application calls RetrieveAndGenerate and is moved to an Amazon Bedrock managed knowledge base. Can it keep the call?"
+    a: "No. Managed knowledge bases use **Retrieve** or **AgenticRetrieveStream**.\nAgenticRetrieveStream also generates an answer by default."
+    trap: true
+    facts: [managed-api, agentic-answer]
 ---
 These settings change what a query brings back without touching the stored data. Try them before rebuilding an index.
 
@@ -131,6 +142,7 @@ These settings change what a query brings back without touching the stored data.
 
 - Default: up to 5 results.
 - RetrieveAndGenerate takes one knowledge base.
+- Managed knowledge base: Retrieve or AgenticRetrieveStream, not RetrieveAndGenerate.
 - Hybrid on customer-managed: RDS, OpenSearch Serverless or MongoDB with a filterable text field.
 - Change query settings first: filters, search type, result count, reranking. Change chunking or embeddings last, since that means ingesting again.
 

@@ -39,6 +39,12 @@ facts:
   - id: patch-fleet
     text: "Patch Manager patches managed nodes on Linux, macOS and Windows Server with security and other updates, and after a scan it reports which nodes are missing patches."
     source: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  - id: session-shell
+    text: "Session Manager gives an interactive shell on a managed node, in the browser or through the AWS CLI."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+  - id: run-send
+    text: "Run Command sends commands to managed nodes from the console, the AWS CLI or an SDK, to automate common tasks at scale."
+    source: https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html
 cards:
   - id: systems-manager-114
     q: "Operations must patch hundreds of EC2 instances and on-premises servers from one place. Which AWS service fits?"
@@ -85,6 +91,11 @@ cards:
     a: "No. It patches **Linux, macOS and Windows Server** nodes.\nA scan also shows which nodes are out of compliance and which patches they miss."
     trap: true
     facts: [patch-fleet]
+  - id: systems-manager-161
+    q: "An administrator must explore a managed node by hand and type commands one after another. AWS Systems Manager Run Command or Session Manager?"
+    a: "**Session Manager**. It gives an interactive shell on the node.\nRun Command sends prepared commands, to one node or many."
+    trap: true
+    facts: [session-shell, run-send]
 revised:
   - date: 2026-11-23
     note: The managed node card now tests the agent and service connectivity requirements.
@@ -111,6 +122,7 @@ AWS Systems Manager is the operations hub for servers: it patches, runs commands
 - If the question says create an operational work item from a CloudWatch alarm, think OpsCenter, because the alarm can create an OpsItem.
 - If the question says manage or patch a fleet of servers, including on premises, think Systems Manager.
 - If the question says shell access without SSH or bastion hosts, think Session Manager.
+- If the question says run the same commands on many nodes, think Run Command, because it sends them without an interactive session.
 - If the question says patch a mixed fleet of Linux and Windows servers and report compliance, think Patch Manager, because it covers both and lists the missing patches.
 
 ### Remember

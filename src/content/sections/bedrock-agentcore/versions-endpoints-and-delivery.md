@@ -42,6 +42,12 @@ facts:
   - id: skills-demand
     text: "The harness puts only a skill's metadata in the system prompt and loads its full instructions when the agent needs them, which keeps the context small."
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html
+  - id: cli-flow
+    text: "The AgentCore CLI creates a project with agentcore create, runs the agent locally with agentcore dev, provisions it with agentcore deploy and calls it with agentcore invoke."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html
+  - id: cli-remove
+    text: "agentcore remove changes only the project specification. A following agentcore deploy deletes the resources in AWS."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-get-started.html
 cards:
   - id: bedrock-agentcore-021
     q: "A team updates the container image of an agent on AgentCore Runtime. What happens to the previous configuration?"
@@ -80,6 +86,15 @@ cards:
     q: "An AgentCore harness agent needs long instructions for several rare tasks, but they would fill the context on every request. What should the team use?"
     a: "**Skills**.\nOnly short metadata is in the prompt, and the full instructions load on demand."
     facts: [skills, skills-demand]
+  - id: bedrock-agentcore-109
+    q: "A developer runs agentcore remove all, but the AgentCore resources still exist in the AWS account. What is missing?"
+    a: "A run of **agentcore deploy**.\nRemove only empties the project specification. Deploy applies it to the account."
+    trap: true
+    facts: [cli-remove]
+  - id: bedrock-agentcore-110
+    q: "Which AgentCore CLI command runs an agent on the developer's machine before anything is deployed?"
+    a: "`agentcore dev`. It starts the runtime locally.\n`agentcore deploy` provisions the resources in AWS."
+    facts: [cli-flow]
 ---
 Agent releases work like other releases: an immutable version for each change and an endpoint that decides which version users reach. This lets you test a new prompt, image or setting before it takes traffic, and go back without a rebuild.
 
@@ -109,5 +124,6 @@ Agent releases work like other releases: an immutable version for each change an
 - Every update makes a new immutable version.
 - Only DEFAULT moves by itself.
 - The CLI builds on CDK; CloudFormation has AgentCore resource types.
+- CLI order: create, dev, deploy, invoke. To delete: remove, then deploy.
 
 > **Trap:** Pushing a new image with the same tag is not a release plan. Deploy by digest and move an endpoint.

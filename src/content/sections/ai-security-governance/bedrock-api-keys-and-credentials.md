@@ -39,6 +39,12 @@ facts:
   - id: endpoint-arn
     text: Calling a SageMaker AI endpoint needs sagemaker:InvokeEndpoint, which can be scoped to the endpoint ARN.
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/api-permissions-reference.html
+  - id: env-var
+    text: "Amazon Bedrock clients can read an API key from the AWS_BEARER_TOKEN_BEDROCK environment variable, or the key can be sent in the Authorization header as a bearer token."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys-use.html
+  - id: key-scope
+    text: "Bedrock API keys work only for Amazon Bedrock and Bedrock Runtime actions, not for the agents, Data Automation or bidirectional streaming operations."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys-use.html
 cards:
   - id: ai-security-governance-091
     q: An application on Amazon EC2 calls Amazon Bedrock through the AWS SDK. Which credentials should it use?
@@ -82,6 +88,11 @@ cards:
     q: The service role of an agent in Amazon Bedrock Agents Classic may invoke the model, but the agent's action group Lambda function is never invoked because of permissions. What is likely missing?
     a: "A **resource-based policy on the function** that lets the agent's service role invoke it."
     facts: [agent-role]
+  - id: ai-security-governance-171
+    q: "An Amazon Bedrock API key works for Converse calls but fails for a knowledge base Retrieve call. What explains it?"
+    a: "Bedrock API keys do **not cover the Agents for Bedrock Runtime operations**.\nUse IAM role credentials for those calls."
+    trap: true
+    facts: [key-scope]
 ---
 Every model call is authorized, so the design question is which credential the caller holds. Prefer temporary credentials from a role; API keys exist for callers that can only send a bearer token.
 
@@ -114,6 +125,7 @@ Every model call is authorized, so the design question is which credential the c
 ### Remember
 
 - Short-term key: at most 12 hours, inherits permissions, one Region.
+- Environment variable for a key: `AWS_BEARER_TOKEN_BEDROCK`.
 - Long-term key: an IAM user, for exploration.
 
 > **Trap:** A short-term key has no delete button. Controls on it act on the identity or session that generated it.

@@ -36,6 +36,12 @@ facts:
   - id: job
     text: A SageMaker AI optimization job applies the chosen techniques to a source model and uploads the optimized model to an output location.
     source: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateOptimizationJob.html
+  - id: parts
+    text: A SageMaker AI model combines a container image with inference code and model artifacts stored in Amazon S3, and an endpoint serves it.
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html
+  - id: delete
+    text: Deleting a SageMaker AI endpoint stops its charges and frees its resources, while the endpoint configuration and the model remain.
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-delete-resources.html
 cards:
   - id: sagemaker-inference-055
     q: Roughly how much memory do the weights of a 13 billion parameter model need in FP16 and in 4-bit on SageMaker AI?
@@ -66,6 +72,14 @@ cards:
     a: "**No.** Multi-model endpoints, batch transform and serverless endpoints do not support it."
     trap: true
     facts: [uncompressed-excl]
+  - id: sagemaker-inference-079
+    q: "A large model on an Amazon SageMaker AI real-time endpoint is needed for two hours a day. How can you avoid paying for the rest of the day?"
+    a: "**Delete the endpoint** after use and create it again from the kept endpoint configuration.\n- A scheduled Lambda function can make both calls. Allow for the model loading time."
+    facts: [delete]
+  - id: sagemaker-inference-080
+    q: "Which two artifacts must you provide to host your own trained model on Amazon SageMaker AI?"
+    a: "A **container image** with the inference code, usually in Amazon ECR, and the **model artifacts** in Amazon S3."
+    facts: [parts]
 ---
 A large model is hard to host because it must fit in GPU memory and takes long to load. Size the memory first, then tune loading and speed.
 
@@ -82,6 +96,8 @@ A large model is hard to host because it must fit in GPU memory and takes long t
 | Less memory and cost | Quantization | May drop |
 | Faster start and run on set hardware | Compilation | Kept |
 | Lower latency | Speculative decoding | Kept |
+
+An endpoint used for a few hours can exist only for those hours. A scheduled function creates it from the stored configuration and deletes it afterwards.
 
 ### Exam cues
 

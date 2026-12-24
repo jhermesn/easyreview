@@ -33,6 +33,15 @@ facts:
   - id: tag-suffix
     text: "With InvokeModel, the XML tags around guarded user text need a tagSuffix value. AWS recommends a new random suffix for each request, because with a static tag a malicious user can close the tag and add content after it."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tagging.html
+  - id: inline-checks
+    text: InvokeGuardrailChecks evaluates messages against checks written in the request itself and returns severity or confidence scores for each check.
+    source: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeGuardrailChecks.html
+  - id: invoke-headers
+    text: InvokeModel takes the guardrail ID and version as request headers; an ID without a version causes an error.
+    source: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html
+  - id: invoke-config
+    text: For InvokeModelWithResponseStream, amazon-bedrock-guardrailConfig in the JSON body can set streamProcessingMode, and it causes an error when the request headers carry no guardrail ID.
+    source: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModelWithResponseStream.html
 cards:
   - id: bedrock-guardrails-011
     q: A guardrail blocks a request sent with the Amazon Bedrock Converse API. Will the code see an exception?
@@ -74,6 +83,20 @@ cards:
     a: "A user who learns the suffix can **close the tag early** and add text outside the guarded part.\nSend a new random `tagSuffix` with every request."
     trap: true
     facts: [tag-suffix]
+  - id: bedrock-guardrails-048
+    q: "An InvokeModel call to Amazon Bedrock names a guardrail ID but fails. The model ID and permissions are right. What is missing?"
+    a: "The **guardrail version**, which goes in its own request header.\n- Use a version number, or `DRAFT` for tests."
+    facts: [invoke-headers]
+  - id: bedrock-guardrails-049
+    q: "An application calls InvokeGuardrailChecks in Amazon Bedrock and gets a high severity score. Has the text been blocked?"
+    a: "No. The API **returns scores**, and the application decides what to do.\n- A configured guardrail with block actions is the managed alternative."
+    trap: true
+    facts: [inline-checks]
+  - id: bedrock-guardrails-050
+    q: "A streaming InvokeModel request sets `streamProcessingMode` in `amazon-bedrock-guardrailConfig` but sends no guardrail header. What happens?"
+    a: "The request **fails**. The body object only configures a guardrail that the headers name."
+    trap: true
+    facts: [invoke-config]
 ---
 A guardrail can run inside a model call or on its own. The choice decides what text it sees, and so what it can miss.
 
@@ -81,6 +104,7 @@ A guardrail can run inside a model call or on its own. The choice decides what t
 |---|---|
 | guardrailConfig in Converse | The model runs on Amazon Bedrock |
 | ApplyGuardrail | Any other model, retrieved text, tool arguments and results |
+| InvokeGuardrailChecks | Scores from checks defined in the request, with your own decision logic |
 | AgentCore gateway policy | Agent tools sit behind the gateway |
 
 ### How it works
@@ -101,6 +125,7 @@ A guardrail can run inside a model call or on its own. The choice decides what t
 
 ### Remember
 
+- InvokeModel: guardrail ID and version in headers, tag suffix and stream mode in the body.
 - Synchronous streaming is the default.
 - Asynchronous mode does not mask.
 - The trace contains the unmasked values: keep it out of user responses and ordinary logs.

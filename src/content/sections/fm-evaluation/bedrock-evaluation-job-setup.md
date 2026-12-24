@@ -39,6 +39,18 @@ facts:
   - id: fmeval
     text: The open source fmeval library, the engine behind Clarify foundation model evaluation, can be used on its own in your code, without Clarify processing jobs.
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html
+  - id: human-metrics
+    text: In a human evaluation job the metric names are the ones you define, while the Builtin names belong to programmatic and judge jobs.
+    source: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_EvaluationDatasetMetricConfig.html
+  - id: trust
+    text: The trust policy of an evaluation service role lets bedrock.amazonaws.com call sts:AssumeRole, with conditions on aws:SourceAccount and aws:SourceArn, separately from the permissions that the role grants.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/automatic-service-roles.html
+  - id: accuracy-metric
+    text: For general text generation, the accuracy metric of a programmatic job is the real world knowledge (RWK) score.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks-general-text.html
+  - id: accuracy-summary
+    text: For text summarization, the accuracy metric of a programmatic job is BERTScore.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks-text-summary.html
 cards:
   - id: fm-evaluation-014
     q: A team wants an Amazon Bedrock programmatic evaluation of a text classification model to report toxicity. Can the job do that?
@@ -78,6 +90,20 @@ cards:
     q: A new AWS customer wants managed foundation model evaluation and reads about SageMaker Clarify evaluations. What should it use?
     a: "**Amazon Bedrock evaluations**, or the open source fmeval library in its own code.\nClarify stopped accepting new customers on July 30, 2026."
     facts: [clarify-closed, fmeval]
+  - id: fm-evaluation-081
+    q: "The role of an Amazon Bedrock evaluation job has every S3 and model permission, yet Bedrock cannot assume it. What do you check?"
+    a: "The **trust policy**: it must allow `bedrock.amazonaws.com` to call `sts:AssumeRole`.\n- Conditions on the account and the evaluation job ARN must match."
+    trap: true
+    facts: [trust]
+  - id: fm-evaluation-082
+    q: "A team puts `Builtin.Helpfulness` in an Amazon Bedrock evaluation job where people rate the answers. Why is that wrong?"
+    a: "Human jobs use **metrics that you define**.\n- The Builtin names are for programmatic and judge jobs."
+    trap: true
+    facts: [human-metrics]
+  - id: fm-evaluation-083
+    q: "Which score does an Amazon Bedrock programmatic evaluation use for accuracy in text summarization, and which in general text generation?"
+    a: "**BERTScore** for summarization and the **real world knowledge (RWK) score** for general text generation."
+    facts: [accuracy-metric, accuracy-summary]
 ---
 An evaluation job needs four things: a task or a set of metrics, a dataset, something that scores, and a role that may touch all of it. Most setup questions are about which of these is wrong or missing.
 
@@ -107,6 +133,8 @@ The fmeval library suits evaluation inside notebooks and your own pipelines. It 
 ### Remember
 
 - One task type per programmatic job.
+- Accuracy: RWK score for general text, BERTScore for summarization.
+- Human jobs: your own metrics.
 - Classification has no toxicity metric.
 - Custom datasets: JSON Lines in S3, up to 1,000 prompts.
 - Clarify is closed to new customers since July 30, 2026; fmeval remains a library.

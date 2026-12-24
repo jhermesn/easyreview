@@ -39,6 +39,15 @@ facts:
   - id: kendra
     text: "Amazon Kendra filters search results by user or group using document access lists; Kendra is no longer open to new customers."
     source: https://docs.aws.amazon.com/kendra/latest/dg/user-context-filter.html
+  - id: q-s3-acl
+    text: "For an S3 source, Amazon Q Business reads permissions from a JSON file in the same bucket that allows or denies users and groups per key prefix, and everyone can access a prefix that the file does not list."
+    source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/s3-user-management.html
+  - id: q-topics
+    text: "Topic controls in Amazon Q Business decide how it responds to a topic in chat."
+    source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/guardrails.html
+  - id: permission-set
+    text: "An IAM Identity Center permission set gives users and groups access to AWS accounts."
+    source: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html
 cards:
   - id: bedrock-knowledge-bases-041
     q: "You need a new knowledge base over SharePoint on Amazon Bedrock. Which type do you create?"
@@ -74,6 +83,16 @@ cards:
     q: "An organization already runs an Amazon Q Business index and wants a verified vendor's application to search it with the user's permissions. What avoids a second index?"
     a: "A Q Business data accessor.\nThe vendor retrieves from the existing index with authorized user access. Q Business takes no new customers."
     facts: [q-accessor, q-closed]
+  - id: bedrock-knowledge-bases-092
+    q: "A prefix is missing from the S3 access control file of an Amazon Q Business data source. Who can see answers from its documents?"
+    a: "**All users**.\nAdd an entry for each restricted prefix. A Bedrock managed knowledge base with ACLs does the opposite and returns a document without an ACL to nobody."
+    trap: true
+    facts: [q-s3-acl, no-context]
+  - id: bedrock-knowledge-bases-093
+    q: "Two groups may see different documents that Amazon Q Business has already indexed. Do Identity Center permission sets or topic controls enforce that?"
+    a: "Neither. Permission sets cover **AWS accounts**, and topic controls cover **subjects**.\nDocument access comes from the ACL of the data source."
+    trap: true
+    facts: [permission-set, q-topics, q-s3-acl]
 ---
 Connectors copy content from where people keep it into a knowledge base. Once copied, the source system no longer guards it, so access control has to be designed again.
 
@@ -102,6 +121,7 @@ Connectors copy content from where people keep it into a knowledge base. Once co
 
 - No userContext means no results from ACL sources.
 - Deny beats allow.
+- S3 prefix not in the ACL file: open to all in Amazon Q Business.
 - S3 and Custom have no real-time permission check.
 
 > **Trap:** ACL filtering trusts the identity you pass. Never take it from the request body a user controls.

@@ -62,6 +62,9 @@ facts:
   - id: scheduler-dlq-details
     text: "A DLQ message from EventBridge Scheduler holds the details of the failed invocation and any response of the target, with attributes such as ERROR_CODE, ERROR_MESSAGE and RETRY_ATTEMPTS."
     source: https://docs.aws.amazon.com/scheduler/latest/UserGuide/configuring-schedule-dlq.html
+  - id: bus-key
+    text: EventBridge encrypts an event bus with an AWS owned key by default, and you can choose a customer managed KMS key for it; events from AWS services stay encrypted with an AWS owned key.
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-encryption-event-bus-cmkey.html
 diagrams:
   - id: eventbridge-target-recovery
     title: Failed target delivery ends at a configured DLQ
@@ -180,6 +183,10 @@ cards:
     q: "An Amazon EventBridge Scheduler schedule fails to invoke its target, and its DLQ holds a message. Where do you see why it failed?"
     a: "In the attributes of the message, such as `ERROR_CODE` and `ERROR_MESSAGE`. The body has the details of the invocation."
     facts: [scheduler-dlq-details]
+  - id: eventbridge-084
+    q: "A policy requires custom application events on an Amazon EventBridge bus to be encrypted with a key that the company controls. What do you configure?"
+    a: "A **customer managed KMS key on the event bus**.\n- By default the bus uses an AWS owned key."
+    facts: [bus-key]
 ---
 EventBridge retries failed delivery to a rule target and can preserve undelivered events in a dead-letter queue (DLQ), a queue for failures that need later attention. Configure this recovery path on the target.
 

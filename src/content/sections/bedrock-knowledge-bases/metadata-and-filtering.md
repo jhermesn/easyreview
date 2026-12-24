@@ -36,6 +36,15 @@ facts:
   - id: s3v-limit
     text: "With S3 Vectors as the store, each vector can carry up to 1 KB of custom metadata and 35 metadata keys, and ingestion throws an exception beyond that."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+  - id: csv-columns
+    text: "In a CSV metadata file, every column except the content column becomes metadata when no include or exclude list is given; an include list keeps only the columns it names."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-metadata.html#kb-metadata-csv-example
+  - id: csv-limits
+    text: "A CSV configuration takes one content column, and naming the same column in both the include and the exclude list fails validation."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-metadata.html#kb-metadata-csv-example
+  - id: metadata-only
+    text: "A sync updates metadata without new embeddings only when just metadata files changed, the content is not CSV and the data source has no transformation Lambda function; otherwise the document is ingested again in full."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html#kb-data-source-sync-ingest-metadata-optimization
 cards:
   - id: bedrock-knowledge-bases-017
     q: "You add S3 object tags to documents, but filters on an Amazon Bedrock knowledge base find nothing. How do you supply metadata for an S3 data source?"
@@ -71,6 +80,15 @@ cards:
     q: "Ingestion into an Amazon Bedrock knowledge base on S3 Vectors fails after you add many attributes to each document. What limit should you check?"
     a: "Custom metadata per vector: 1 KB and 35 keys."
     facts: [s3v-limit]
+  - id: bedrock-knowledge-bases-084
+    q: "New columns added to a CSV source keep turning up as metadata in an Amazon Bedrock knowledge base. What stops that?"
+    a: "List the wanted columns in **`fieldsToInclude`**.\nWith no list, every column except the content column becomes metadata."
+    facts: [csv-columns]
+  - id: bedrock-knowledge-bases-085
+    q: "You change only the metadata file of a CSV document in an Amazon Bedrock knowledge base. Does the next sync avoid embedding it again?"
+    a: "No. CSV files are always **ingested again in full**.\nThe metadata-only update also needs unchanged content and no transformation Lambda function."
+    trap: true
+    facts: [metadata-only]
 ---
 Metadata is data about a document, such as owner, date, version or language. A filter on it removes documents that must not compete for a place in the prompt.
 
@@ -92,6 +110,8 @@ Metadata is data about a document, such as owner, date, version or language. A f
 
 - Metadata file: document name plus `.metadata.json`, same folder, 10 KB at most.
 - S3 Vectors: 1 KB custom metadata, 35 keys, no startsWith or stringContains.
+- CSV: one content column; without an include list, all other columns become metadata.
+- Metadata-only sync: no CSV, no transformation Lambda function, no changed content.
 - A useful scheme records source, owner, date, version and language.
 
 > **Trap:** Never build a tenant or group filter from what the user typed. Set it in your backend from the verified identity, and still control access with IAM.

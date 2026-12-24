@@ -48,6 +48,15 @@ facts:
   - id: serverless-az
     text: "ElastiCache Serverless runs Valkey, Memcached or Redis OSS and replicates data across Availability Zones automatically, with a 99.99% availability SLA."
     source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.corecomponents.html
+  - id: valkey-origin
+    text: "Valkey is an open source fork of Redis OSS 7.2, started in 2024 and run under the Linux Foundation."
+    source: https://aws.amazon.com/elasticache/what-is-valkey/
+  - id: valkey-upgrade
+    text: "Valkey is designed as a drop-in replacement for Redis OSS 7. ElastiCache can upgrade a Redis OSS cluster to Valkey, and the endpoint name stays the same."
+    source: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/VersionManagement.HowTo.html
+  - id: session-store
+    text: "AWS advises keeping session state in a shared store that every node can reach, such as ElastiCache or DynamoDB, so any node can serve any request and a lost node does not lose sessions."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp06.html
 revised:
   - date: 2026-12-17
     note: "Explained why reading cached query results reduces latency compared with repeating database queries."
@@ -120,6 +129,14 @@ cards:
     q: "A team wants an ElastiCache cache that survives the loss of an Availability Zone and does not want to choose replicas or node types. What fits?"
     a: "ElastiCache Serverless.\nIt replicates data across Availability Zones and manages capacity."
     facts: [serverless-az]
+  - id: elasticache-067
+    q: "Users of a web application are logged out each time an instance is replaced. How can Amazon ElastiCache help?"
+    a: "Keep the **session state** in ElastiCache, not on the instance.\nThen any instance can serve any user. DynamoDB can also hold it."
+    facts: [session-store]
+  - id: elasticache-068
+    q: "A team wants to move an ElastiCache Redis OSS 7 cluster to Valkey. Must the application be rewritten?"
+    a: "No. Valkey is a fork of Redis OSS, designed as a **drop-in replacement** for version 7.\nThe endpoint name stays the same after the upgrade."
+    facts: [valkey-origin, valkey-upgrade]
 ---
 ElastiCache is more than a database cache. Valkey and Redis OSS add data structures, replication and pub/sub; Memcached stays a simple, multi-threaded object cache.
 
@@ -147,6 +164,7 @@ ElastiCache is more than a database cache. Valkey and Redis OSS add data structu
 - If the question says no application changes, rule out a cache in front of the database, because the application must read and fill it.
 - If the question says many repeated reads and lower cost, think ElastiCache, because the database then needs less read capacity.
 - If the question says leaderboard or ranking in real time, think ElastiCache with sorted sets.
+- If the question says users lose their session when an instance goes away, think a shared session store such as ElastiCache or DynamoDB, because any instance can then serve any user.
 - If the question says high availability, replication or persistence for a cache, think Valkey or Redis OSS.
 - If the question says simple object caching on large multi-core nodes, think Memcached.
 
@@ -155,5 +173,6 @@ ElastiCache is more than a database cache. Valkey and Redis OSS add data structu
 - Reusing cached query results avoids database work and lowers read latency.
 - Sorted sets for leaderboards; pub/sub on Valkey and Redis OSS.
 - Memcached: no replication, no pub/sub, simple types.
+- Valkey is a fork of Redis OSS and a drop-in replacement for version 7.
 
 > **Trap:** "In-memory" doesn't settle the choice. Any need for replicas, failover or rich data types rules out Memcached.

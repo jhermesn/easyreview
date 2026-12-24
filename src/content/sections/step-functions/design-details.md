@@ -18,6 +18,12 @@ facts:
   - id: itemspath-array
     text: "In a JSONPath Map state, ItemsPath selects the input array to iterate."
     source: https://docs.aws.amazon.com/step-functions/latest/dg/input-output-itemspath.html
+  - id: jsonata-transform
+    text: "JSONata is a query and expression language that selects and transforms JSON data in a Step Functions workflow. JSONata states use Arguments and Output instead of the five JSONPath fields."
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html
+  - id: task-work
+    text: "A Task state represents one unit of work done by another service, such as a Lambda function or a supported AWS service."
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/state-task.html
 cards:
   - id: step-functions-033
     q: "How can a Step Functions JSONPath state keep its input and add a successful result?"
@@ -31,6 +37,11 @@ cards:
     q: "Which Step Functions JSONPath Map field selects the array to process?"
     a: "ItemsPath selects the array."
     facts: [itemspath-array]
+  - id: step-functions-105
+    q: "A Step Functions workflow must decide whether a text message is a complaint. Can a JSONata expression do it?"
+    a: "No. JSONata selects and transforms JSON data.\nJudging what a text means is work for a **Task** state that calls a model or a classifier."
+    trap: true
+    facts: [jsonata-transform, task-work]
 ---
 In a Step Functions JSONPath workflow, path fields shape the data a state receives and returns. Think of them as filters around the state, with `Parameters` building its input and `ResultPath` combining its result with the original input.
 
@@ -55,5 +66,6 @@ In a Step Functions JSONPath workflow, path fields shape the data a state receiv
 - `InputPath` selects input before `Parameters`.
 - `OutputPath` filters output after `ResultPath`.
 - `ItemsPath` selects the array a JSONPath `Map` state iterates.
+- JSONata states use `Arguments` and `Output` in place of the JSONPath fields.
 
 > **Trap:** `InputPath` and `OutputPath` are not interchangeable. `InputPath` selects input before `Parameters`; `OutputPath` filters output after `ResultPath` combines input and result.

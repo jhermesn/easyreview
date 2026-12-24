@@ -33,6 +33,9 @@ facts:
   - id: rt-holdout
     text: A hold-out set of prompts, used only to check the final version, shows whether prompt changes also work on unseen inputs.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html
+  - id: rt-variables
+    text: A managed Bedrock prompt defines its variables, and the caller supplies their values in the promptVariables field of the request.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html
 cards:
   - id: prompt-engineering-056
     q: The prompt did not change, but an application is moving to a newer model version. Is the prompt test run still needed?
@@ -70,13 +73,18 @@ cards:
     a: "The test now contains answers the model was shown.\nKeep a hold-out set that the prompt never sees."
     trap: true
     facts: [rt-holdout]
+  - id: prompt-engineering-082
+    q: "A reply from Amazon Bedrock passes JSON schema validation but contains the text `{{customer}}`. Why did the schema check miss it, and what test is needed?"
+    a: "The placeholder is a valid string, so the **structure is correct**.\n- Check that every required variable has a value before the call, and look for leftover braces in the rendered prompt and the answer."
+    trap: true
+    facts: [rt-schema, rt-variables]
 ---
 A prompt edit can fix one case and break ten others, and nothing fails loudly. A regression test runs the same inputs against every new version and compares the results with the current one.
 
 ### How it works
 
 1. Collect inputs with the expected facts or labels: common, edge, empty, very long, other languages and hostile.
-2. Run exact checks: valid JSON, required fields, forbidden words, length.
+2. Run exact checks: every variable filled, no braces left over, valid JSON, required fields, forbidden words, length.
 3. Score free text with similarity or a judge model.
 4. Run the candidate and the current version on the same set, more than once.
 5. Stop the release on a drop.

@@ -39,6 +39,9 @@ facts:
   - id: sl-pc-metric
     text: "Target tracking for Provisioned Concurrency uses the predefined metric SageMakerVariantProvisionedConcurrencyUtilization."
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints-autoscale.html
+  - id: body
+    text: InvokeEndpoint passes all the data in the request body to the model container, in the format named by the ContentType header.
+    source: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_runtime_InvokeEndpoint.html
 cards:
   - id: sagemaker-inference-009
     q: A model needs a GPU and receives only a few requests a day. Can a SageMaker AI serverless endpoint host it?
@@ -79,6 +82,11 @@ cards:
     a: "`SageMakerVariantProvisionedConcurrencyUtilization`.\nInvocations per instance does not fit, because a serverless endpoint has no instances that you manage."
     trap: true
     facts: [sl-pc-metric, sl-pc-scaling]
+  - id: sagemaker-inference-078
+    q: "A client sends the request body of an Amazon Bedrock model to an Amazon SageMaker AI endpoint, and the container rejects it. Who must convert the format?"
+    a: "The **caller**. SageMaker AI passes the body to the container as it is.\n- Match the ContentType and the schema that the container expects."
+    trap: true
+    facts: [body]
 ---
 Both options answer a request while the caller waits. A real-time endpoint runs on instances you choose. A serverless endpoint has no instances to manage and is sized by memory and concurrency.
 
@@ -105,6 +113,7 @@ Both options answer a request while the caller waits. A real-time endpoint runs 
 
 ### Remember
 
+- The caller formats the body for the container; SageMaker AI does not translate it.
 - Serverless: 1 to 6 GB memory, 4 MB payload, 60 seconds.
 - Maximum concurrency per serverless endpoint: 200.
 - Instance-based to serverless is not an allowed update.

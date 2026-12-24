@@ -42,6 +42,15 @@ facts:
   - id: lambda-serve
     text: "A CPU-based model, such as a scikit-learn one, can run in a Lambda function behind an Amazon API Gateway REST API, with automatic scaling and billing per request."
     source: https://aws.amazon.com/blogs/compute/deploying-machine-learning-models-with-serverless-templates/
+  - id: array-job
+    text: An AWS Batch array job is submitted once and starts between 2 and 10,000 child jobs that can run at the same time; each child reads its own index from the AWS_BATCH_JOB_ARRAY_INDEX variable.
+    source: https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html
+  - id: batch-retry
+    text: An AWS Batch retry strategy runs a failed job again, with 1 to 10 attempts; the default is a single attempt.
+    source: https://docs.aws.amazon.com/batch/latest/userguide/job_retries.html
+  - id: cpu-small
+    text: For language models under 2 billion parameters, AWS guidance for EKS recommends CPU by default, because a GPU adds little at a much higher hourly price.
+    source: https://docs.aws.amazon.com/eks/latest/best-practices/aiml-cpu-inference.html
 cards:
   - id: ml-infrastructure-001
     q: A team has its own trained model and wants managed hosting with auto scaling and instance metrics, with no cluster to run. Which option is the default choice?
@@ -85,6 +94,20 @@ cards:
     q: "A small scikit-learn model gets a few API calls at unpredictable times, and nobody wants to manage or pay for idle servers. Which hosting target fits?"
     a: "**AWS Lambda** behind **Amazon API Gateway**.\nIt scales by itself and is billed per request, while an endpoint instance is paid for as an instance."
     facts: [lambda-serve, instance-billing]
+  - id: ml-infrastructure-035
+    q: "A job must run the same model over 5,000 input files on AWS Batch. How do you start it without 5,000 submissions?"
+    a: "Submit one **array job** with 5,000 children.\n- Each child picks its file by its array index."
+    facts: [array-job]
+  - id: ml-infrastructure-036
+    q: "AWS Batch jobs on Spot Instances fail when an instance is reclaimed and do not start again. What is missing?"
+    a: "A **retry strategy** with more than one attempt.\n- The default is a single attempt."
+    trap: true
+    facts: [batch-retry]
+  - id: ml-infrastructure-037
+    q: "A small model that extracts names from text can take a few hundred milliseconds, and cost matters most. Does it need a GPU instance on AWS?"
+    a: "Probably not. Test a **CPU instance** first.\n- Large models, or strict latency under high load, are what justify an accelerator."
+    trap: true
+    facts: [cpu-small]
 ---
 A trained model can run in many places. The choice trades control for work: the more you control, the more you operate.
 
@@ -121,5 +144,7 @@ A trained model can run in many places. The choice trades control for work: the 
 - Lambda: 10,240 MB memory, 10 GB image, 30 minutes.
 - Lambda GPU functions need Managed Instances (November 2026).
 - Fargate tasks have no GPU.
+- AWS Batch: one array job starts up to 10,000 children, and retries must be set.
+- Small models: try CPU before GPU.
 
 > **Trap:** Older material says Lambda has no GPU and stops at 15 minutes. The limit is now 30 minutes and GPU functions exist, but only on Lambda Managed Instances.

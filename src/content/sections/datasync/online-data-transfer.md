@@ -45,6 +45,15 @@ facts:
   - id: pricing
     text: "DataSync charges a flat fee per GB copied, plus a fee per task execution for Enhanced mode tasks. There is no upfront cost and no minimum charge. Request and data transfer charges of other services come on top."
     source: https://aws.amazon.com/datasync/pricing/
+  - id: posix
+    text: "When DataSync copies from NFS to Amazon S3, it keeps timestamps, user and group IDs and POSIX permissions as S3 user metadata."
+    source: https://docs.aws.amazon.com/datasync/latest/userguide/metadata-copied.html
+  - id: ntfs
+    text: "Between SMB shares and FSx for Windows File Server, DataSync copies file timestamps, the file owner and NTFS access control lists."
+    source: https://docs.aws.amazon.com/datasync/latest/userguide/metadata-copied.html
+  - id: metrics
+    text: "DataSync sends metrics to CloudWatch automatically every 5 minutes."
+    source: https://docs.aws.amazon.com/datasync/latest/userguide/monitor-datasync.html
 cards:
   - id: datasync-001
     q: A company must copy 200 TB from an on-premises NFS server to Amazon EFS over its existing network link, with encryption in transit and integrity checks, and then keep syncing changes nightly. Which service fits?
@@ -79,6 +88,15 @@ cards:
     q: "A network link is slow, and the files to copy compress well. Does AWS DataSync need a script that compresses them first?"
     a: "No. DataSync compresses data in line while it transfers, and it sends only what changed since the last run."
     facts: [compression, changed-only]
+  - id: datasync-031
+    q: "A Windows file share moves to Amazon FSx for Windows File Server with AWS DataSync. Do the NTFS permissions have to be set again?"
+    a: "No. DataSync copies the **NTFS access control lists**, the owner and the timestamps.\nThe Windows user that DataSync uses needs the right to read them."
+    facts: [ntfs]
+  - id: datasync-032
+    q: "Files move from an on-premises NFS share to Amazon S3 with AWS DataSync. Are the POSIX permissions lost?"
+    a: "No. DataSync stores them as **S3 user metadata**, with the timestamps and the user and group IDs."
+    trap: true
+    facts: [posix]
 ---
 AWS DataSync copies files and objects over the network, fast and with checks, so you don't have to script `rsync` jobs and verify them yourself.
 
@@ -108,5 +126,7 @@ AWS DataSync copies files and objects over the network, fast and with checks, so
 - Agent needed for on-premises and other clouds; none between AWS services in one account.
 - TLS in transit, integrity verification, incremental runs, schedules, bandwidth limits.
 - Compression in flight is built in. Price: per GB copied, plus a fee per execution in Enhanced mode.
+- File permissions: POSIX metadata from NFS to S3, NTFS access control lists between SMB and FSx for Windows File Server.
+- CloudWatch metrics arrive every 5 minutes.
 
 > **Trap:** DataSync is a copy job, not a file share. When on-premises applications must keep reading and writing through NFS or SMB after the move, add Storage Gateway.

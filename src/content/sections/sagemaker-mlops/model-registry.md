@@ -39,6 +39,9 @@ facts:
   - id: history
     text: Studio shows the deployments of a model version as events in the version's activity list.
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-deploy-history.html
+  - id: staging
+    text: The Model Registry staging construct gives a model version a lifecycle stage and a stage status, with IAM condition keys that limit who may move it and EventBridge events for each change.
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-staging-construct.html
 cards:
   - id: sagemaker-mlops-011
     q: A team retrains the same fraud model every week in SageMaker AI and wants each result versioned together. What should hold them?
@@ -77,6 +80,10 @@ cards:
     q: Where in SageMaker Studio can someone check whether a registered model version has been deployed?
     a: "In the **activity list** of the model version.\nDeployments appear there as events."
     facts: [history]
+  - id: sagemaker-mlops-093
+    q: "In SageMaker Model Registry, a team must show which model versions are in development, testing or production, not only which are approved. Which feature fits?"
+    a: "The **staging construct**, which records a lifecycle stage and a stage status.\n- The approval status only says pending, approved or rejected."
+    facts: [staging, status]
 ---
 SageMaker Model Registry is the catalog between training and deployment: it says which versions of a model exist, what is known about each and which are approved.
 
@@ -104,6 +111,7 @@ SageMaker Model Registry is the catalog between training and deployment: it says
 ### Remember
 
 - Statuses: PendingManualApproval, Approved, Rejected.
+- The lifecycle stage is recorded apart from the approval status.
 - A model group holds numbered versions; Collections organize groups.
 
 > **Trap:** Sharing the model group is not enough to deploy from another account. The image, the S3 artifacts and the KMS key need access too.

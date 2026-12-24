@@ -45,6 +45,15 @@ facts:
   - id: state-cache
     text: "ElastiCache fits session state that needs sub-millisecond reads and can be rebuilt if lost, with TTL to expire idle sessions."
     source: https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/agent-memory-systems
+  - id: managed
+    text: "AgentCore Memory is a fully managed service, so you build and run no memory store yourself."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html
+  - id: harness-session
+    text: "With memory enabled, the AgentCore harness loads the stored conversation before it reasons when a call uses the same session ID."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-memory.html
+  - id: harness-default
+    text: "A harness created with the service API without a memory setting gets managed memory. To avoid its charges, disable memory at creation."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-memory.html
 cards:
   - id: bedrock-agentcore-029
     q: "An agent sends an event to AgentCore Memory and searches long-term memory one moment later, but finds nothing new. Why?"
@@ -92,6 +101,20 @@ cards:
     q: "A chat agent needs session state with sub-millisecond reads, and a lost session can simply be rebuilt. Which AWS store fits?"
     a: "**Amazon ElastiCache**, with a TTL for idle sessions.\nDynamoDB is the choice when the state must survive failures."
     facts: [state-cache, state-ddb]
+  - id: bedrock-agentcore-106
+    q: "A chat application sends a new session ID with every message to an AgentCore harness with memory on. The agent forgets the previous turn. Why?"
+    a: "The harness loads the stored conversation only for the **same session ID**.\nLong-term memory keeps extracted insights, not the dialogue."
+    trap: true
+    facts: [harness-session, short-long]
+  - id: bedrock-agentcore-107
+    q: "A team creates an AgentCore harness through the API, sets nothing about memory and later sees Memory charges. Why?"
+    a: "A harness gets **managed memory by default**.\nDisable memory when you create the harness if you do not need it."
+    trap: true
+    facts: [harness-default]
+  - id: bedrock-agentcore-108
+    q: "An agent on AWS keeps its conversations in a local database file and must now run on many instances. What replaces the file with the least to operate?"
+    a: "**AgentCore Memory**. It is fully managed and keeps the sessions outside the instances."
+    facts: [managed, short-long]
 ---
 A model keeps nothing between calls, so an agent needs somewhere to store what was said and what it learned. AgentCore Memory keeps the raw conversation (short-term) and distills lasting knowledge from it (long-term).
 
@@ -129,5 +152,6 @@ Other stores are for other jobs.
 
 - Long-term extraction is asynchronous and needs a strategy.
 - Deleting events does not delete the records made from them.
+- A harness has managed memory unless you turn it off. Keep the same session ID within a conversation.
 
 > **Trap:** DynamoDB TTL is not an exact timer. Expired items can stay for days, so filter them on read.

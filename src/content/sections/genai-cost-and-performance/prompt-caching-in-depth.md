@@ -28,7 +28,7 @@ facts:
     text: Cache reads are billed at a lower rate and are left out of the tokens per minute quota; cache writes still use that quota.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html
   - id: fields
-    text: In Converse with caching, inputTokens counts only uncached input; the total is inputTokens plus cacheReadInputTokens plus cacheWriteInputTokens.
+    text: In Converse with caching, inputTokens counts only uncached input; the total input of the request is inputTokens plus cacheReadInputTokens plus cacheWriteInputTokens.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
   - id: cris
     text: Prompt caching works with cross-Region inference, but at times of high demand the routing can lead to more cache writes.
@@ -36,6 +36,12 @@ facts:
   - id: no-batch
     text: Prompt caching is only for on-demand inference and is not supported with the batch inference API.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  - id: prompt-mgmt
+    text: In Bedrock Prompt management you can turn on prompt caching when you create or change a prompt, for the parts that the model supports.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  - id: window
+    text: "For Claude 3.7 and later models, a request fails with a validation error when its prompt tokens plus max_tokens exceed the context window of the model."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-extended-thinking.html
 cards:
   - id: genai-cost-and-performance-009
     q: A system prompt for an Amazon Bedrock model starts with the current date and the user name, followed by long fixed rules. Why are there few cache hits?
@@ -74,6 +80,11 @@ cards:
     a: "No. Prompt caching is **not supported with batch inference**."
     trap: true
     facts: [no-batch]
+  - id: genai-cost-and-performance-056
+    q: "A conversation on Amazon Bedrock reaches the context window limit of the model. Does prompt caching make room for more text?"
+    a: "No. The cached prefix is **still part of the request**; caching lowers its cost and delay only.\n- Shorten the history or use a model with a larger window."
+    trap: true
+    facts: [fields, window]
 ---
 Prompt caching lets Bedrock keep the processed start of a prompt and reuse it, so repeated context costs less and answers start sooner. The model still writes a new answer every time.
 
@@ -104,5 +115,7 @@ Prompt caching lets Bedrock keep the processed start of a prompt and reuse it, s
 - TTL: commonly 5 minutes, renewed on each hit; 1 hour on some models.
 - Order: tools, system, messages.
 - Reads do not count toward the token quota; writes do.
+- Cached tokens are still input of the request, so they fill the context window.
+- Prompt management can turn caching on for a stored prompt.
 
 > **Trap:** Prompt caching is not response caching. It saves work on the input, and the output is still generated and billed.

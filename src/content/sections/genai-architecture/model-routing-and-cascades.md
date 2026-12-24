@@ -36,6 +36,9 @@ facts:
   - id: track-escalation
     text: AWS advises tracking the rate of escalation to the larger model and the quality signals of the models on the same dashboards.
     source: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf02-bp02.html
+  - id: latency
+    text: "Inference latency grows with model size, so sending light work to a smaller model shortens the response as well as lowering cost."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf02-bp02.html
 cards:
   - id: genai-architecture-029
     q: A company wants cheaper answers for easy questions in Amazon Bedrock, choosing between two models of one family without writing routing logic. What fits?
@@ -71,6 +74,11 @@ cards:
     q: A support front door on AWS must send billing questions and technical questions to different specialized agents. What comes first in the flow?
     a: "A **classifier** that reads the intent and routes the query."
     facts: [classifier]
+  - id: genai-architecture-073
+    q: "Does routing easy prompts to a small Amazon Bedrock model help only with cost?"
+    a: "No. Smaller models usually answer **faster** too.\nCount the time of the routing step, because it reduces the gain."
+    trap: true
+    facts: [latency]
 ---
 Routing picks a model before the call. A cascade tries a cheaper model first and escalates when the answer is not good enough. Both aim to avoid paying a large model for easy work.
 
@@ -101,5 +109,6 @@ A known question can also be answered from a cache with no model call.
 - English prompts only.
 - 1 US dollar per 1,000 routed requests.
 - Limit escalation to one step.
+- Smaller model: lower cost and shorter latency.
 
 > **Trap:** Intelligent prompt routing does not try a model, judge the answer and retry. It predicts and sends each request to one model.

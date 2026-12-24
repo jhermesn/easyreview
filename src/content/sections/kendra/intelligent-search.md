@@ -9,6 +9,9 @@ facts:
   - id: sources
     text: A Kendra index ingests documents from connected data sources such as Amazon S3 and Microsoft SharePoint, so one search covers several repositories.
     source: https://docs.aws.amazon.com/kendra/latest/dg/what-is-kendra.html#what-is-benefits
+  - id: connectors
+    text: Kendra has ready connectors for many repositories, among them Amazon S3, Confluence, Google Drive, Microsoft SharePoint, Salesforce, ServiceNow and Slack.
+    source: https://docs.aws.amazon.com/kendra/latest/dg/data-sources.html
   - id: query-types
     text: Kendra answers factoid questions with a word or phrase, descriptive questions with a passage or document, and conversational keyword queries by inferring their meaning.
     source: https://docs.aws.amazon.com/kendra/latest/dg/what-is-kendra.html#kendra-query-types
@@ -50,7 +53,7 @@ Amazon Kendra searches an organization's documents and answers questions in natu
 
 ### How it works
 
-1. Create an index and connect data sources, such as Amazon S3 or Microsoft SharePoint, so Kendra crawls and ingests the documents.
+1. Create an index and connect data sources, such as Amazon S3, Confluence or Microsoft SharePoint, so Kendra crawls and ingests the documents.
    Set a synchronization schedule for each data source to keep the index current.
 2. Users ask a question through the search API from a website or app.
 3. Kendra returns the most relevant phrase, passage or document, filtered by what that user may access.

@@ -48,6 +48,12 @@ facts:
   - id: term-client
     text: Client-side data describes performance and errors observed in the user application or browser.
     source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM.html#CloudWatch-RUM
+  - id: rum-mobile
+    text: "For mobile applications, RUM shows screen load and app launch times, network errors, crashes, Android Application Not Responding events and iOS app hangs."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM.html#CloudWatch-RUM
+  - id: rum-mobile-sdk
+    text: "The RUM clients for Android and iOS are the AWS Distro for OpenTelemetry (ADOT) SDKs for each platform."
+    source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM.html#CloudWatch-RUM
 cards:
   - id: cloudwatch-042
     q: What does CloudWatch RUM measure that a Synthetics canary does not directly measure?
@@ -80,6 +86,11 @@ cards:
     a: 100%. Reduce it to collect fewer sessions and reduce charges.
     facts:
       - rum-sample
+  - id: cloudwatch-252
+    q: "Users of an Android and iOS app report freezes and crashes. Can Amazon CloudWatch RUM show them, or is it only for web pages?"
+    a: "Yes, RUM covers **mobile apps** too, through the ADOT SDKs for Android and iOS.\nIt reports crashes, Android ANR events, iOS app hangs and screen load times."
+    trap: true
+    facts: [rum-mobile, rum-mobile-sdk]
 ---
 CloudWatch RUM measures the experience of actual users in web and mobile applications. Client-side data comes from the user's application or browser, helping explain delays and errors that server measurements alone do not describe.
 
@@ -99,6 +110,7 @@ CloudWatch RUM measures the experience of actual users in web and mobile applica
 ### Remember
 
 - RUM end-user data retention is 30 days, followed by automatic deletion.
+- RUM covers web, Android and iOS applications.
 - The web monitor creation workflow defaults to 100% session sampling.
 - Copying telemetry to Logs gives the copy a separate retention policy.
 

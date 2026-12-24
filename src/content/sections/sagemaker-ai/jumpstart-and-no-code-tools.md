@@ -21,6 +21,9 @@ facts:
   - id: canvas-ready-models
     text: "SageMaker Canvas Ready-to-use models make predictions on your data without building a model, using Amazon Textract, Amazon Rekognition and Amazon Comprehend behind the scenes."
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-ready-to-use-models.html#canvas-ready-to-use-models
+  - id: local-ide
+    text: "SageMaker Unified Studio connects to a local Visual Studio Code or Kiro, so developers keep their own editor while using the compute and data of Unified Studio."
+    source: https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/local-ide-support.html
 cards:
   - id: sagemaker-ai-010
     q: A team wants to deploy and fine-tune an open-weight foundation model from a catalog of pre-trained models, with its own instances. Which SageMaker AI feature fits?
@@ -62,6 +65,7 @@ SageMaker AI covers the range from no-code to full code. Canvas builds predictio
 ### Remember
 
 - JumpStart supports PEFT and LoRA fine-tuning.
+- Unified Studio works in the browser or from a local Visual Studio Code or Kiro.
 - Least effort: pre-trained model; most effort: custom container.
 
 > **Trap:** JumpStart models run on SageMaker AI endpoints that you pay for by the hour, not serverlessly like Bedrock's catalog.

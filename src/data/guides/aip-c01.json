@@ -1,0 +1,2485 @@
+{
+  "cert": "aip-c01",
+  "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html",
+  "retrieved": "2026-12-22",
+  "domains": [
+    {
+      "id": "d1",
+      "name": "Foundation Model Integration, Data Management, and Compliance",
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": "Analyze requirements and design GenAI solutions.",
+          "items": [
+            {
+              "id": "1.1.s1",
+              "kind": "skill",
+              "text": "Create comprehensive architectural designs that align with specific business needs and technical constraints (for example, by using appropriate FMs, integration patterns, deployment strategies).",
+              "sections": [
+                "reference-architectures/rag-generative-ai-application",
+                "reference-architectures/ai-agent-with-tools",
+                "generative-ai/choosing-aws-genai-services",
+                "generative-ai/lifecycle-and-model-selection",
+                "fm-customization/choosing-a-customization-approach",
+                "bedrock/pricing-and-throughput",
+                "bedrock/choosing-capacity-and-service-tiers",
+                "genai-architecture/integration-styles-for-model-calls"
+              ]
+            },
+            {
+              "id": "1.1.s2",
+              "kind": "skill",
+              "text": "Develop technical proof-of-concept implementations to validate feasibility, performance characteristics, and business value before proceeding to full-scale deployment (for example, by using Amazon Bedrock).",
+              "sections": [
+                "bedrock/foundation-models-on-bedrock",
+                "bedrock/model-evaluation",
+                "generative-ai/lifecycle-and-model-selection",
+                "fm-evaluation/business-and-application-metrics",
+                "genai-architecture/poc-gates-and-generative-ai-lens"
+              ]
+            },
+            {
+              "id": "1.1.s3",
+              "kind": "skill",
+              "text": "Create standardized technical components to ensure consistent implementation across multiple deployment scenarios (for example, by using the AWS Well-Architected Framework, AWS WA Tool Generative AI Lens).",
+              "sections": [
+                "well-architected/well-architected-tool",
+                "generative-ai/lifecycle-and-model-selection",
+                "genai-architecture/poc-gates-and-generative-ai-lens"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Select and configure FMs.",
+          "items": [
+            {
+              "id": "1.2.s1",
+              "kind": "skill",
+              "text": "Assess and choose FMs to ensure optimal alignment with specific business use cases and technical requirements (for example, by using performance benchmarks, capability analysis, limitation evaluation).",
+              "sections": [
+                "bedrock/foundation-models-on-bedrock",
+                "bedrock/model-evaluation",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "generative-ai/lifecycle-and-model-selection",
+                "nova/nova-models",
+                "generative-ai/choosing-aws-genai-services",
+                "generative-ai/shortlisting-models-and-lifecycle",
+                "generative-ai/transformer-internals"
+              ]
+            },
+            {
+              "id": "1.2.s2",
+              "kind": "skill",
+              "text": "Create flexible architecture patterns to enable dynamic model selection and provider switching without requiring code modifications (for example, by using AWS Lambda, Amazon API Gateway, AWS AppConfig).",
+              "sections": [
+                "appconfig/deployment-strategies-and-alarm-rollback",
+                "appconfig/configuration-validation",
+                "bedrock/foundation-models-on-bedrock",
+                "bedrock/pricing-and-throughput",
+                "bedrock/inference-profiles-and-cost-attribution",
+                "genai-architecture/dynamic-model-selection",
+                "reference-architectures/genai-gateway-across-accounts"
+              ]
+            },
+            {
+              "id": "1.2.s3",
+              "kind": "skill",
+              "text": "Design resilient AI systems to ensure continuous operation during service disruptions (for example, by using AWS Step Functions circuit breaker patterns, Amazon Bedrock Cross-Region Inference for models that have limited regional availability, cross-Region model deployment, graceful degradation strategies).",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "step-functions/retry-and-catch",
+                "sdks/operations-in-depth",
+                "bedrock/cross-region-inference-permissions",
+                "genai-architecture/resilience-and-graceful-degradation",
+                "step-functions/circuit-breaker",
+                "reference-architectures/genai-gateway-across-accounts",
+                "s3/replication"
+              ]
+            },
+            {
+              "id": "1.2.s4",
+              "kind": "skill",
+              "text": "Implement FM customization deployment and lifecycle management (for example, by using Amazon SageMaker AI to deploy domain-specific fine-tuned models, parameter-efficient adaptation techniques such as low-rank adaptation [LoRA] and adapters for model deployment, SageMaker Model Registry for versioning and to deploy customized models, automated deployment pipelines to update models, rollback strategies for failed deployments, lifecycle management to retire and replace models).",
+              "sections": [
+                "bedrock/model-customization",
+                "fm-customization/fine-tuning-and-data",
+                "sagemaker-ai/mlops-and-governance",
+                "sagemaker-ai/jumpstart-and-no-code-tools",
+                "sagemaker-ai/inference-options",
+                "reference-architectures/ml-lifecycle-on-sagemaker",
+                "fm-customization/peft-and-preference-tuning-methods",
+                "fm-customization/datasets-for-tuning-and-distillation",
+                "fm-customization/custom-model-import-and-deployment",
+                "fm-customization/tuned-model-delivery-and-retirement",
+                "sagemaker-inference/inference-components",
+                "sagemaker-mlops/model-registry",
+                "sagemaker-mlops/deployment-guardrails"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Implement data validation and processing pipelines for FM consumption.",
+          "items": [
+            {
+              "id": "1.3.s1",
+              "kind": "skill",
+              "text": "Create comprehensive data validation workflows to ensure data meets quality standards for FM consumption (for example, by using AWS Glue Data Quality, SageMaker Data Wrangler, custom Lambda functions, Amazon CloudWatch metrics).",
+              "sections": [
+                "glue/databrew",
+                "glue/data-integration-and-catalog",
+                "sagemaker-ai/data-and-labeling-tools",
+                "cloudwatch/design-details-2",
+                "genai-application-integration/input-quality-pipelines",
+                "sagemaker-ai/data-wrangler-flows",
+                "data-preparation/glue-data-quality-rules"
+              ]
+            },
+            {
+              "id": "1.3.s2",
+              "kind": "skill",
+              "text": "Create data processing workflows to handle complex data types including text, image, audio, and tabular data with specialized processing requirements for FM consumption (for example, by using Amazon Bedrock multimodal models, SageMaker Processing, AWS Transcribe, advanced multimodal pipeline architectures).",
+              "sections": [
+                "transcribe/speech-to-text",
+                "transcribe/more-essentials",
+                "textract/document-text-extraction",
+                "rekognition/image-and-video-analysis",
+                "comprehend/text-analysis",
+                "nova/nova-models",
+                "bedrock-knowledge-bases/parsing-and-custom-transformations",
+                "bedrock-data-automation/projects-blueprints-and-output",
+                "transcribe/vocabularies-and-streaming-options",
+                "textract/choosing-the-right-api",
+                "genai-application-integration/multimodal-document-pipelines",
+                "sagemaker-ai/processing-jobs",
+                "sagemaker-unified-studio/data-preparation-tools",
+                "bedrock-knowledge-bases/custom-ingestion-pipelines",
+                "bedrock-data-automation/standard-output-options",
+                "bedrock-data-automation/blueprint-fields-limits-and-regions",
+                "genai-application-integration/media-formats-and-time-codes",
+                "sagemaker-ai/feature-store-and-training-data"
+              ]
+            },
+            {
+              "id": "1.3.s3",
+              "kind": "skill",
+              "text": "Format input data for FM inference according to model-specific requirements (for example, by using JSON formatting for Amazon Bedrock API requests, structured data preparation for SageMaker AI endpoints, conversation formatting for dialog-based applications).",
+              "sections": [
+                "bedrock/foundation-models-on-bedrock",
+                "generative-ai/inference-parameters",
+                "bedrock/inference-apis-and-request-formats",
+                "genai-application-integration/conversation-history-and-clarification",
+                "sagemaker-inference/real-time-and-serverless-limits",
+                "genai-application-integration/media-formats-and-time-codes",
+                "bedrock/native-bodies-and-compatible-apis"
+              ]
+            },
+            {
+              "id": "1.3.s4",
+              "kind": "skill",
+              "text": "Enhance input data quality to improve FM response quality and consistency (for example, by using Amazon Bedrock to reformat text, Amazon Comprehend to extract entities, Lambda functions to normalize data).",
+              "sections": [
+                "comprehend/text-analysis",
+                "comprehend/more-essentials",
+                "genai-application-integration/input-quality-pipelines"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Design and implement vector store solutions.",
+          "items": [
+            {
+              "id": "1.4.s1",
+              "kind": "skill",
+              "text": "Create advanced vector database architectures specifically for FM augmentation to enable efficient semantic retrieval beyond traditional search capabilities (for example, by using Amazon Bedrock Knowledge Bases for hierarchical organization, Amazon OpenSearch Service with the Neural plugin for Amazon Bedrock integration for topic-based segmentation, Amazon RDS with Amazon S3 document repositories, Amazon DynamoDB with vector databases for metadata and embeddings).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/rag-generative-ai-application",
+                "generative-ai/tokens-and-embeddings",
+                "neptune/graph-databases",
+                "bedrock-knowledge-bases/structured-data-and-graph-retrieval",
+                "vector-search/choosing-a-vector-store",
+                "vector-search/s3-vectors",
+                "opensearch/neural-and-hybrid-search",
+                "reference-architectures/advanced-rag-pipeline",
+                "aurora/basics",
+                "rds/basics",
+                "documentdb/basics",
+                "vector-search/dynamodb-vector-indexes",
+                "vector-search/in-memory-and-graph-vector-search",
+                "vector-search/s3-vectors-throughput-and-queries",
+                "opensearch/serverless-vector-collections-and-tenancy",
+                "rds/backups-and-point-in-time-recovery",
+                "rds/storage-autoscaling-and-metrics",
+                "rds/encryption-authentication-and-maintenance",
+                "documentdb/design-details",
+                "neptune/query-languages-and-bulk-loading"
+              ]
+            },
+            {
+              "id": "1.4.s2",
+              "kind": "skill",
+              "text": "Develop comprehensive metadata frameworks to improve search precision and context awareness for FM interactions (for example, by using S3 object metadata for document timestamps, custom attributes for authorship information, tagging systems for domain classification).",
+              "sections": [
+                "bedrock-knowledge-bases/metadata-and-filtering",
+                "reference-architectures/advanced-rag-pipeline",
+                "s3/object-metadata-and-tags"
+              ]
+            },
+            {
+              "id": "1.4.s3",
+              "kind": "skill",
+              "text": "Implement high-performance vector database architectures to optimize semantic search performance at scale for FM retrieval (for example, by using OpenSearch sharding strategies, multi-index approaches for specialized domains, hierarchical indexing techniques).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "vector-search/approximate-index-types",
+                "vector-search/pgvector-on-aurora-and-rds",
+                "opensearch/serverless-collections-and-capacity",
+                "opensearch/vector-performance-and-monitoring"
+              ]
+            },
+            {
+              "id": "1.4.s4",
+              "kind": "skill",
+              "text": "Use AWS services to create integration components to connect with resources (for example, document management systems, knowledge bases, internal wikis for comprehensive data integration in GenAI applications).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "amazon-q/more-essentials",
+                "kendra/intelligent-search",
+                "appflow/saas-data-integration",
+                "bedrock-knowledge-bases/connectors-and-document-access-control",
+                "reference-architectures/advanced-rag-pipeline",
+                "emr/basics",
+                "msk/managed-kafka-clusters",
+                "datasync/basics",
+                "transfer-family/basics",
+                "datasync/online-data-transfer",
+                "datasync/task-design-at-scale",
+                "emr/distributed-processing-workloads",
+                "transfer-family/managed-file-transfer-endpoints"
+              ]
+            },
+            {
+              "id": "1.4.s5",
+              "kind": "skill",
+              "text": "Design and deploy data maintenance systems to ensure that vector stores contain current and accurate information for FM augmentation (for example, by using incremental update mechanisms, real-time change detection systems, automated synchronization workflows, scheduled refresh pipelines).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "s3/event-notifications",
+                "eventbridge/scheduler",
+                "dynamodb/streams-and-consumer-limits",
+                "glue/data-integration-and-catalog",
+                "opensearch/log-ingestion-search-and-dashboards",
+                "bedrock-knowledge-bases/sync-and-ingestion-monitoring",
+                "vector-search/index-refresh-and-reembedding",
+                "reference-architectures/advanced-rag-pipeline",
+                "kinesis-data-streams/basics",
+                "kinesis-data-streams/shards-partition-keys-and-capacity",
+                "bedrock-knowledge-bases/custom-ingestion-pipelines",
+                "bedrock-knowledge-bases/source-curation-and-refresh-releases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "Design retrieval mechanisms for FM augmentation.",
+          "items": [
+            {
+              "id": "1.5.s1",
+              "kind": "skill",
+              "text": "Develop effective document segmentation approaches to optimize retrieval performance for FM context augmentation (for example, by using Amazon Bedrock chunking capabilities, Lambda functions to implement fixed-size chunking, custom processing for hierarchical chunking based on content structure).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock-knowledge-bases/chunking-strategies",
+                "bedrock-knowledge-bases/parsing-and-custom-transformations",
+                "reference-architectures/advanced-rag-pipeline",
+                "bedrock-knowledge-bases/custom-ingestion-pipelines"
+              ]
+            },
+            {
+              "id": "1.5.s2",
+              "kind": "skill",
+              "text": "Select and configure optimal embedding solutions to create efficient vector representations for semantic search (for example, by using Amazon Titan embeddings based on dimensionality and domain fit, by evaluating performance characteristics of Amazon Bedrock embedding models, by using Lambda functions to batch generate embeddings).",
+              "sections": [
+                "generative-ai/tokens-and-embeddings",
+                "bedrock/knowledge-bases-and-rag",
+                "nova/nova-models",
+                "bedrock/batch-inference-jobs",
+                "vector-search/embedding-models",
+                "vector-search/index-refresh-and-reembedding",
+                "titan/titan-models"
+              ]
+            },
+            {
+              "id": "1.5.s3",
+              "kind": "skill",
+              "text": "Deploy and configure vector search solutions to enable semantic search capabilities for FM augmentation (for example, by using OpenSearch Service with vector search capabilities, Amazon Aurora with the pgvector extension, Amazon Bedrock Knowledge Bases with managed vector store functionality).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock-knowledge-bases/retrieval-configuration",
+                "vector-search/pgvector-on-aurora-and-rds",
+                "opensearch/vector-indexes-and-queries"
+              ]
+            },
+            {
+              "id": "1.5.s4",
+              "kind": "skill",
+              "text": "Create advanced search architectures to improve the relevance and accuracy of retrieved information for FM context (for example, by using OpenSearch for semantic search, hybrid search that combines keywords and vectors, Amazon Bedrock reranker models).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "kendra/intelligent-search",
+                "bedrock-knowledge-bases/retrieval-configuration",
+                "opensearch/neural-and-hybrid-search",
+                "reference-architectures/advanced-rag-pipeline"
+              ]
+            },
+            {
+              "id": "1.5.s5",
+              "kind": "skill",
+              "text": "Develop sophisticated query handling systems to improve the retrieval effectiveness and result quality for FM augmentation (for example, by using Amazon Bedrock for query expansion, Lambda functions for query decomposition, Step Functions for query transformation).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "bedrock-knowledge-bases/custom-retrieval-pipelines",
+                "reference-architectures/advanced-rag-pipeline"
+              ]
+            },
+            {
+              "id": "1.5.s6",
+              "kind": "skill",
+              "text": "Create consistent access mechanisms to enable seamless integration with FMs (for example, by using function calling interfaces for vector search, Model Context Protocol [MCP] clients for vector queries, standardized API patterns for retrieval augmentation).",
+              "sections": [
+                "agentic-ai/agents-and-tools",
+                "bedrock/foundation-models-on-bedrock",
+                "bedrock-agentcore/agentcore-services",
+                "bedrock/knowledge-bases-and-rag",
+                "bedrock/tool-use-loop",
+                "bedrock-knowledge-bases/custom-retrieval-pipelines",
+                "bedrock-agentcore/gateway-targets-and-authorization",
+                "agentic-ai/mcp-and-a2a-protocols",
+                "agentic-ai/hosting-mcp-servers",
+                "agentic-ai/agents-classic-action-groups-and-aliases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.6",
+          "title": "Implement prompt engineering strategies and governance for FM interactions.",
+          "items": [
+            {
+              "id": "1.6.s1",
+              "kind": "skill",
+              "text": "Create effective model instruction frameworks to control FM behavior and outputs (for example, by using Amazon Bedrock Prompt Management to enforce role definitions, Amazon Bedrock Guardrails to enforce responsible AI guidelines, template configurations to format responses).",
+              "sections": [
+                "bedrock/prompt-management-and-flows",
+                "bedrock/guardrails",
+                "prompt-engineering/prompt-techniques",
+                "bedrock/structured-outputs",
+                "bedrock-guardrails/policies-strengths-and-versions",
+                "bedrock-guardrails/organization-enforcement",
+                "prompt-engineering/structured-prompt-design"
+              ]
+            },
+            {
+              "id": "1.6.s2",
+              "kind": "skill",
+              "text": "Build interactive AI systems to maintain context and improve user interactions with FMs (for example, by using Step Functions for clarification workflows, Amazon Comprehend for intent recognition, DynamoDB for conversation history storage).",
+              "sections": [
+                "lex/conversational-interfaces",
+                "comprehend/more-essentials",
+                "agentic-ai/multi-agent-systems-and-memory",
+                "bedrock-agentcore/agentcore-services",
+                "genai-application-integration/conversation-history-and-clarification"
+              ]
+            },
+            {
+              "id": "1.6.s3",
+              "kind": "skill",
+              "text": "Implement comprehensive prompt management and governance systems to ensure consistency and oversight of FM operations (for example, by using Amazon Bedrock Prompt Management to create parameterized templates and approval workflows, Amazon S3 to store template repositories, AWS CloudTrail to track usage, Amazon CloudWatch Logs to log access).",
+              "sections": [
+                "bedrock/prompt-management-and-flows",
+                "prompt-engineering/prompt-attacks",
+                "bedrock/security-and-monitoring",
+                "bedrock/invocation-permissions",
+                "cloudtrail/basics",
+                "ai-security-governance/ai-api-audit-events",
+                "prompt-engineering/prompt-versions-and-variables",
+                "prompt-engineering/prompt-governance-and-approval",
+                "reference-architectures/genai-evaluation-and-release-pipeline"
+              ]
+            },
+            {
+              "id": "1.6.s4",
+              "kind": "skill",
+              "text": "Develop quality assurance systems to ensure prompt effectiveness and reliability for FMs (for example, by using Lambda functions to verify expected output, Step Functions to test edge cases, CloudWatch to test prompt regression).",
+              "sections": [
+                "bedrock/model-evaluation",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock/prompt-management-and-flows",
+                "prompt-engineering/prompt-regression-tests",
+                "reference-architectures/genai-evaluation-and-release-pipeline"
+              ]
+            },
+            {
+              "id": "1.6.s5",
+              "kind": "skill",
+              "text": "Enhance FM performance to refine prompts iteratively and improve response quality beyond basic prompting techniques (for example, by using structured input components, output format specifications, chain-of-thought instruction patterns, feedback loops).",
+              "sections": [
+                "prompt-engineering/prompt-techniques",
+                "generative-ai/inference-parameters",
+                "fm-evaluation/business-and-application-metrics",
+                "prompt-engineering/structured-prompt-design"
+              ]
+            },
+            {
+              "id": "1.6.s6",
+              "kind": "skill",
+              "text": "Design complex prompt systems to handle sophisticated tasks with FMs (for example, by using Amazon Bedrock Prompt Flows for sequential prompt chains, conditional branching based on model responses, reusable prompt components, integrated pre-processing and post-processing steps).",
+              "sections": [
+                "bedrock/prompt-management-and-flows",
+                "agentic-ai/workflow-patterns",
+                "prompt-engineering/flows-nodes-versions-and-aliases"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "name": "Implementation and Integration",
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": "Implement agentic AI solutions and tool integrations.",
+          "items": [
+            {
+              "id": "2.1.s1",
+              "kind": "skill",
+              "text": "Develop intelligent autonomous systems with appropriate memory and state management capabilities (for example, by using Strands Agents and AWS Agent Squad for multi-agent systems, MCP for agent-tool interactions).",
+              "sections": [
+                "agentic-ai/agents-and-tools",
+                "agentic-ai/multi-agent-systems-and-memory",
+                "strands-agents/agent-sdk",
+                "bedrock-agentcore/agentcore-services",
+                "reference-architectures/ai-agent-with-tools",
+                "bedrock-agentcore/runtime-sessions-and-contract",
+                "bedrock-agentcore/memory-strategies-and-namespaces",
+                "agentic-ai/mcp-and-a2a-protocols",
+                "agentic-ai/agent-squad-and-multi-agent-state",
+                "strands-agents/tools-hooks-and-sessions",
+                "reference-architectures/governed-agent-platform"
+              ]
+            },
+            {
+              "id": "2.1.s2",
+              "kind": "skill",
+              "text": "Create advanced problem-solving systems to give FMs the ability to break down and solve complex problems by following structured reasoning steps (for example, by using Step Functions to implement ReAct patterns and chain-of-thought reasoning approaches).",
+              "sections": [
+                "prompt-engineering/prompt-techniques",
+                "step-functions/service-integration-patterns",
+                "agentic-ai/multi-agent-systems-and-memory",
+                "agentic-ai/reasoning-loops-with-step-functions",
+                "step-functions/operations-in-depth"
+              ]
+            },
+            {
+              "id": "2.1.s3",
+              "kind": "skill",
+              "text": "Develop safeguarded AI workflows to ensure controlled FM behavior (for example, by using Step Functions to implement stopping conditions, Lambda functions to implement timeout mechanisms, IAM policies to enforce resource boundaries, circuit breakers to mitigate failures).",
+              "sections": [
+                "step-functions/retry-and-catch",
+                "step-functions/task-token-callbacks",
+                "iam/permissions-boundaries-and-session-policies",
+                "bedrock-agentcore/agentcore-services",
+                "bedrock/guardrails",
+                "ai-security-governance/excessive-agency-and-indirect-injection",
+                "bedrock-agentcore/policy-and-interceptors",
+                "agentic-ai/agent-limits-and-failure-modes",
+                "genai-architecture/resilience-and-graceful-degradation",
+                "step-functions/circuit-breaker",
+                "reference-architectures/governed-agent-platform",
+                "bedrock-agentcore/policy-rules-and-modes",
+                "bedrock-agentcore/harness-tools-and-approvals"
+              ]
+            },
+            {
+              "id": "2.1.s4",
+              "kind": "skill",
+              "text": "Create sophisticated model coordination systems to optimize performance across multiple capabilities (for example, by using specialized FMs to perform complex tasks, custom aggregation logic for model ensembles, model selection frameworks).",
+              "sections": [
+                "agentic-ai/multi-agent-systems-and-memory",
+                "generative-ai/lifecycle-and-model-selection",
+                "bedrock/pricing-and-throughput",
+                "step-functions/service-integration-patterns",
+                "nova/nova-models",
+                "agentic-ai/workflow-patterns"
+              ]
+            },
+            {
+              "id": "2.1.s5",
+              "kind": "skill",
+              "text": "Develop collaborative AI systems to enhance FM capabilities with human expertise (for example, by using Step Functions to orchestrate review and approval processes, API Gateway to implement feedback collection mechanisms, human augmentation patterns).",
+              "sections": [
+                "step-functions/task-token-callbacks",
+                "agentic-ai/agents-and-tools",
+                "sagemaker-ai/data-and-labeling-tools",
+                "genai-application-integration/human-review-and-feedback",
+                "step-functions/human-approval-workflow",
+                "reference-architectures/governed-agent-platform",
+                "bedrock-agentcore/harness-tools-and-approvals"
+              ]
+            },
+            {
+              "id": "2.1.s6",
+              "kind": "skill",
+              "text": "Implement intelligent tool integrations to extend FM capabilities and to ensure reliable tool operations (for example, by using the Strands API to implement custom behaviors, standardized function definitions, Lambda functions to implement error handling and parameter validation).",
+              "sections": [
+                "strands-agents/agent-sdk",
+                "bedrock-agentcore/agentcore-services",
+                "agentic-ai/agents-and-tools",
+                "bedrock/foundation-models-on-bedrock",
+                "bedrock/tool-use-loop",
+                "strands-agents/tools-hooks-and-sessions",
+                "reference-architectures/governed-agent-platform",
+                "agentic-ai/agents-classic-action-groups-and-aliases",
+                "bedrock-agentcore/harness-tools-and-approvals",
+                "agentic-ai/bedrock-agents-classic-in-depth"
+              ]
+            },
+            {
+              "id": "2.1.s7",
+              "kind": "skill",
+              "text": "Develop model extension frameworks to enhance FM capabilities (for example, by using Lambda functions to implement stateless MCP servers that provide lightweight tool access, Amazon ECS to implement MCP servers that provide complex tools, MCP client libraries to ensure consistent access patterns).",
+              "sections": [
+                "agentic-ai/agents-and-tools",
+                "bedrock-agentcore/agentcore-services",
+                "reference-architectures/ai-agent-with-tools",
+                "bedrock-agentcore/gateway-targets-and-authorization",
+                "agentic-ai/mcp-and-a2a-protocols",
+                "agentic-ai/hosting-mcp-servers",
+                "reference-architectures/governed-agent-platform"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Implement model deployment strategies.",
+          "items": [
+            {
+              "id": "2.2.s1",
+              "kind": "skill",
+              "text": "Deploy FMs based on specific application needs and performance requirements (for example, by using Lambda functions for on-demand invocation, Amazon Bedrock provisioned throughput configurations, SageMaker AI endpoints to implement hybrid solutions).",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "sagemaker-ai/inference-options",
+                "bedrock/model-customization",
+                "generative-ai/choosing-aws-genai-services",
+                "bedrock/inference-apis-and-request-formats",
+                "bedrock/choosing-capacity-and-service-tiers",
+                "bedrock/capacity-planning-and-token-quotas",
+                "agentic-ai/choosing-agent-compute",
+                "fm-customization/custom-model-import-and-deployment",
+                "genai-architecture/integration-styles-for-model-calls",
+                "sagemaker-inference/asynchronous-and-batch-transform",
+                "sagemaker-ai/cross-account-and-external-endpoint-access",
+                "ml-infrastructure/choosing-a-hosting-target",
+                "ecs/basics",
+                "ecr/basics",
+                "eks/basics",
+                "fargate/basics",
+                "app-runner/web-application-deployment-and-availability",
+                "ebs/basics",
+                "efs/basics",
+                "eks/cluster-compute-options",
+                "eks/shared-storage-and-node-capacity",
+                "ebs/volume-types",
+                "sagemaker-ai/build-train-and-deploy-models",
+                "efs/regional-and-one-zone-file-systems"
+              ]
+            },
+            {
+              "id": "2.2.s2",
+              "kind": "skill",
+              "text": "Deploy FM solutions by addressing unique challenges of large language models (LLMs) that differ from traditional ML deployments (for example, by implementing container-based deployment patterns that are optimized for memory requirements, GPU utilization, and token processing capacity, by following specialized model loading strategies).",
+              "sections": [
+                "ec2/accelerated-computing-for-ai",
+                "sagemaker-ai/inference-options",
+                "sagemaker-ai/jumpstart-and-no-code-tools",
+                "sagemaker-inference/hosting-large-models",
+                "sagemaker-inference/llm-serving-capacity",
+                "ml-infrastructure/gpu-scheduling-on-containers"
+              ]
+            },
+            {
+              "id": "2.2.s3",
+              "kind": "skill",
+              "text": "Develop optimized FM deployment approaches to balance performance and resource requirements for GenAI workloads (for example, by selecting appropriate models, by using smaller pre-trained models for specific tasks, by using API-based model cascading to perform routine queries).",
+              "sections": [
+                "generative-ai/lifecycle-and-model-selection",
+                "nova/nova-models",
+                "bedrock/model-customization",
+                "bedrock/pricing-and-throughput",
+                "fm-customization/fine-tuning-and-data",
+                "genai-architecture/model-routing-and-cascades",
+                "sagemaker-inference/hosting-large-models",
+                "sagemaker-inference/llm-serving-capacity",
+                "ml-infrastructure/sagemaker-neo-and-edge"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Design and implement enterprise integration architectures.",
+          "items": [
+            {
+              "id": "2.3.s1",
+              "kind": "skill",
+              "text": "Create enterprise connectivity solutions to seamlessly incorporate FM capabilities into existing enterprise environments (for example, by using API-based integrations with legacy systems, event-driven architectures to implement loose coupling, data synchronization patterns).",
+              "sections": [
+                "eventbridge/event-buses-and-patterns",
+                "eventbridge/pipes-filtering-and-enrichment",
+                "appflow/saas-data-integration",
+                "event-processing-patterns/routing-queuing-and-streaming",
+                "reference-architectures/serverless-event-driven-application",
+                "genai-architecture/integration-styles-for-model-calls"
+              ]
+            },
+            {
+              "id": "2.3.s2",
+              "kind": "skill",
+              "text": "Develop integrated AI capabilities to enhance existing applications with GenAI functionality (for example, by using API Gateway to implement microservice integrations, Lambda functions for webhook handlers, Amazon EventBridge to implement event-driven integrations).",
+              "sections": [
+                "api-gateway/integrations-and-monitoring",
+                "lambda/invocation-and-retries",
+                "eventbridge/event-buses-and-patterns",
+                "reference-architectures/serverless-event-driven-application",
+                "connect/contact-center",
+                "lex/contact-center-bots-with-connect",
+                "genai-application-integration/asynchronous-processing-and-webhooks",
+                "api-gateway/service-integrations-and-mapping-templates",
+                "sns/basics",
+                "eventbridge/target-retries-and-dead-letter-queues",
+                "eventbridge/archive-and-replay"
+              ]
+            },
+            {
+              "id": "2.3.s3",
+              "kind": "skill",
+              "text": "Create secure access frameworks to ensure appropriate security controls (for example, by using identity federation between FM services and enterprise systems, role-based access control for model and data access, least privilege API access to FMs).",
+              "sections": [
+                "iam/saml-and-oidc-federation",
+                "iam-identity-center/identity-sources-permission-sets-and-sessions",
+                "cognito/user-pools-and-identity-pools",
+                "iam/rbac-and-abac",
+                "bedrock/invocation-permissions",
+                "bedrock-agentcore/agentcore-services",
+                "privatelink/interface-endpoints-and-private-access",
+                "bedrock-knowledge-bases/connectors-and-document-access-control",
+                "ai-security-governance/bedrock-api-keys-and-credentials",
+                "ai-security-governance/model-access-policies",
+                "ai-security-governance/governed-data-access-for-rag",
+                "bedrock-agentcore/identity-flows",
+                "iam-identity-center/trusted-identity-propagation",
+                "cognito/oauth-flows-and-machine-to-machine",
+                "reference-architectures/governed-agent-platform",
+                "quicksight/quick-spaces-and-knowledge-bases",
+                "quicksight/sign-in-encryption-and-embedding",
+                "quicksight/ai-assistant-for-work",
+                "sagemaker-unified-studio/domains-units-and-projects"
+              ]
+            },
+            {
+              "id": "2.3.s4",
+              "kind": "skill",
+              "text": "Develop cross-environment AI solutions to ensure data compliance across jurisdictions while enabling FM access (for example, by using AWS Outposts for on-premises data integration, AWS Wavelength to perform edge deployments, secure routing between cloud and on-premises resources).",
+              "sections": [
+                "outposts/on-premises-aws-infrastructure",
+                "wavelength/carrier-edge-zones",
+                "privatelink/interface-endpoints-and-private-access",
+                "direct-connect/private-connectivity-and-encryption",
+                "ai-security-governance/data-governance",
+                "bedrock/pricing-and-throughput",
+                "bedrock/cross-region-inference-permissions",
+                "genai-architecture/residency-edge-and-hybrid",
+                "iot-greengrass/basics",
+                "outposts/service-link-local-gateway-and-ha"
+              ]
+            },
+            {
+              "id": "2.3.s5",
+              "kind": "skill",
+              "text": "Implement CI/CD pipelines and GenAI gateway architectures to implement secure and compliant consumption patterns in enterprise environments (for example, by using AWS CodePipeline, AWS CodeBuild, automated testing frameworks for continuous deployment and testing of GenAI components with security scans and rollback support, centralized abstraction layers, observability and control mechanisms).",
+              "sections": [
+                "codepipeline/stages-actions-and-triggers",
+                "codepipeline/test-and-invoke-actions",
+                "codepipeline/security-scan-actions",
+                "testing-in-pipelines/quality-gates-and-evidence",
+                "codedeploy/rollbacks",
+                "api-gateway/authentication-and-api-keys",
+                "bedrock/security-and-monitoring",
+                "bedrock-agentcore/versions-endpoints-and-delivery",
+                "genai-architecture/genai-gateway-and-multi-account",
+                "genai-application-integration/genai-release-pipelines",
+                "reference-architectures/genai-gateway-across-accounts",
+                "reference-architectures/genai-evaluation-and-release-pipeline",
+                "cdk/basics",
+                "cloudformation/basics",
+                "codebuild/basics",
+                "codeartifact/domains-and-repositories",
+                "service-catalog/basics",
+                "cloudformation/guard-rules-and-hooks-in-pipelines",
+                "cdk/assertions-and-snapshot-tests",
+                "codeartifact/package-version-lifecycle"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Implement FM API integrations.",
+          "items": [
+            {
+              "id": "2.4.s1",
+              "kind": "skill",
+              "text": "Create flexible model interaction systems (for example, by using Amazon Bedrock APIs to manage synchronous requests from various compute environments, language-specific AWS SDKs and Amazon SQS for asynchronous processing, API Gateway to provide custom API clients with request validation).",
+              "sections": [
+                "bedrock/foundation-models-on-bedrock",
+                "bedrock/invocation-permissions",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "lambda/queue-and-stream-event-sources",
+                "api-gateway/design-details",
+                "bedrock/pricing-and-throughput",
+                "bedrock/inference-apis-and-request-formats",
+                "genai-application-integration/asynchronous-processing-and-webhooks",
+                "genai-cost-and-performance/token-budgets-and-throttling",
+                "sagemaker-inference/asynchronous-and-batch-transform",
+                "api-gateway/service-integrations-and-mapping-templates",
+                "bedrock/native-bodies-and-compatible-apis"
+              ]
+            },
+            {
+              "id": "2.4.s2",
+              "kind": "skill",
+              "text": "Develop real-time AI interaction systems to provide immediate feedback from FM (for example, by using Amazon Bedrock streaming APIs for incremental response delivery, WebSockets or server-sent events to generate text in real time, API Gateway to implement chunked transfer encoding).",
+              "sections": [
+                "api-gateway/basics",
+                "api-gateway/endpoint-types-and-throttling",
+                "appsync/basics",
+                "appsync/graphql-apis-and-real-time-data",
+                "bedrock/invocation-permissions",
+                "bedrock/streaming-and-stop-reasons",
+                "bedrock-guardrails/runtime-application-and-streaming",
+                "api-gateway/websocket-apis",
+                "api-gateway/response-streaming-and-long-requests",
+                "appsync/events-api"
+              ]
+            },
+            {
+              "id": "2.4.s3",
+              "kind": "skill",
+              "text": "Create resilient FM systems to ensure reliable operations (for example, by using the AWS SDK for exponential backoff, API Gateway to manage rate limiting, fallback mechanisms for graceful degradation, AWS X-Ray to provide observability across service boundaries).",
+              "sections": [
+                "sdks/operations-in-depth",
+                "sdks/credential-providers-pagination-and-retries",
+                "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/authentication-and-api-keys",
+                "bedrock/pricing-and-throughput",
+                "xray/traces-segments-and-propagation",
+                "xray/service-instrumentation",
+                "step-functions/retry-and-catch",
+                "genai-architecture/resilience-and-graceful-degradation",
+                "genai-observability/tracing-and-dashboards",
+                "genai-observability/api-error-troubleshooting",
+                "reference-architectures/genai-gateway-across-accounts"
+              ]
+            },
+            {
+              "id": "2.4.s4",
+              "kind": "skill",
+              "text": "Develop intelligent model routing systems to optimize model selection (for example, by using application code to implement static routing configurations, Step Functions for dynamic content-based routing to specialized FMs, intelligent model routing based on metrics, API Gateway with request transformations for routing logic).",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "generative-ai/lifecycle-and-model-selection",
+                "step-functions/service-integration-patterns",
+                "appconfig/deployment-strategies-and-alarm-rollback",
+                "api-gateway/operations-in-depth",
+                "genai-architecture/dynamic-model-selection",
+                "genai-architecture/model-routing-and-cascades",
+                "api-gateway/service-integrations-and-mapping-templates",
+                "reference-architectures/genai-gateway-across-accounts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.5",
+          "title": "Implement application integration patterns and development tools.",
+          "items": [
+            {
+              "id": "2.5.s1",
+              "kind": "skill",
+              "text": "Create FM API interfaces to address the specific requirements of GenAI workloads (for example, by using API Gateway to handle streaming responses, token limit management, retry strategies to handle model timeouts).",
+              "sections": [
+                "api-gateway/integrations-and-monitoring",
+                "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/authentication-and-api-keys",
+                "sdks/operations-in-depth",
+                "lambda/invocation-and-retries",
+                "genai-cost-and-performance/token-budgets-and-throttling",
+                "api-gateway/response-streaming-and-long-requests",
+                "reference-architectures/genai-gateway-across-accounts",
+                "elastic-load-balancing/basics",
+                "global-accelerator/basics",
+                "route53/basics",
+                "elastic-load-balancing/load-balancer-types"
+              ]
+            },
+            {
+              "id": "2.5.s2",
+              "kind": "skill",
+              "text": "Develop accessible AI interfaces to accelerate adoption and integration of FMs (for example, by using AWS Amplify to develop declarative UI components, OpenAPI specifications for API-first development approaches, Amazon Bedrock Prompt Flows for no-code workflow builders).",
+              "sections": [
+                "amplify/frontend-and-mobile-apps",
+                "api-gateway/deployments-and-stages",
+                "bedrock/prompt-management-and-flows",
+                "prompt-engineering/flows-nodes-versions-and-aliases",
+                "genai-application-integration/chat-interfaces-and-api-contracts",
+                "quicksight/quick-spaces-and-knowledge-bases",
+                "quicksight/quick-agents-connectors-and-controls",
+                "quicksight/quick-flows-research-and-apps",
+                "quicksight/ai-assistant-for-work"
+              ]
+            },
+            {
+              "id": "2.5.s3",
+              "kind": "skill",
+              "text": "Create business system enhancements (for example, by using Lambda functions to implement customer relationship management [CRM] enhancements, Step Functions to orchestrate document processing systems, Amazon Bedrock Data Automation to manage automated data processing workflows).",
+              "sections": [
+                "step-functions/service-integration-patterns",
+                "textract/document-text-extraction",
+                "comprehend/more-essentials",
+                "connect/contact-center",
+                "appflow/saas-data-integration",
+                "bedrock-data-automation/projects-blueprints-and-output",
+                "genai-application-integration/multimodal-document-pipelines",
+                "step-functions/distributed-map",
+                "step-functions/distributed-map-tuning",
+                "bedrock-data-automation/standard-output-options",
+                "bedrock-data-automation/blueprint-fields-limits-and-regions"
+              ]
+            },
+            {
+              "id": "2.5.s4",
+              "kind": "skill",
+              "text": "Enhance developer productivity to accelerate development workflows for GenAI applications (for example, by using Amazon Q Developer to generate and refactor code, code suggestions for API assistance, AI component testing, performance optimization).",
+              "sections": [
+                "amazon-q/generative-ai-assistant",
+                "kiro/agentic-development",
+                "amazon-q/code-assistance-in-depth",
+                "kiro/specs-hooks-and-pipeline-gates",
+                "cli/basics"
+              ]
+            },
+            {
+              "id": "2.5.s5",
+              "kind": "skill",
+              "text": "Develop advanced GenAI applications to implement sophisticated AI capabilities (for example, by using Strands Agents and AWS Agent Squad for AWS native orchestration, Step Functions to orchestrate agent design patterns, Amazon Bedrock to manage prompt chaining patterns).",
+              "sections": [
+                "strands-agents/agent-sdk",
+                "agentic-ai/multi-agent-systems-and-memory",
+                "step-functions/service-integration-patterns",
+                "bedrock/prompt-management-and-flows",
+                "reference-architectures/ai-agent-with-tools",
+                "agentic-ai/workflow-patterns",
+                "agentic-ai/agent-squad-and-multi-agent-state"
+              ]
+            },
+            {
+              "id": "2.5.s6",
+              "kind": "skill",
+              "text": "Improve troubleshooting efficiency for FM applications (for example, by using CloudWatch Logs Insights to analyze prompts and responses, X-Ray to trace FM API calls, Amazon Q Developer to implement GenAI-specific error pattern recognition).",
+              "sections": [
+                "cloudwatch/logs-insights",
+                "bedrock/security-and-monitoring",
+                "xray/traces-segments-and-propagation",
+                "xray/annotations-metadata-and-groups",
+                "bedrock-agentcore/agentcore-services",
+                "amazon-q/generative-ai-assistant",
+                "amazon-q/code-assistance-in-depth",
+                "genai-observability/invocation-logging",
+                "genai-observability/runtime-metrics-and-alarms",
+                "genai-observability/tracing-and-dashboards"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "name": "AI Safety, Security, and Governance",
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": "Implement input and output safety controls.",
+          "items": [
+            {
+              "id": "3.1.s1",
+              "kind": "skill",
+              "text": "Develop comprehensive content safety systems to protect against harmful user inputs to FMs (for example, by using Amazon Bedrock guardrails to filter content, Step Functions and Lambda functions to implement custom moderation workflows, real-time validation mechanisms).",
+              "sections": [
+                "bedrock/guardrails",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "prompt-engineering/prompt-attacks",
+                "step-functions/retry-and-catch",
+                "step-functions/service-integration-patterns",
+                "step-functions/design-details-2",
+                "step-functions/task-token-callbacks",
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock-guardrails/policies-strengths-and-versions",
+                "bedrock-guardrails/runtime-application-and-streaming",
+                "bedrock-guardrails/moderation-pipelines"
+              ]
+            },
+            {
+              "id": "3.1.s2",
+              "kind": "skill",
+              "text": "Create content safety frameworks to prevent harmful outputs (for example, by using Amazon Bedrock guardrails to filter responses, specialized FM evaluations for content moderation and toxicity detection, text-to-SQL transformations to ensure deterministic results).",
+              "sections": [
+                "bedrock/guardrails",
+                "bedrock/model-evaluation",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "responsible-ai/generative-ai-risks",
+                "bedrock-knowledge-bases/text-to-sql-safety",
+                "bedrock-guardrails/moderation-pipelines",
+                "fm-evaluation/bedrock-evaluation-job-setup"
+              ]
+            },
+            {
+              "id": "3.1.s3",
+              "kind": "skill",
+              "text": "Develop accuracy verification systems to reduce hallucinations in FM responses (for example, by using Amazon Bedrock Knowledge Base to ground responses and perform fact-checking, confidence scoring and semantic similarity search for verification, JSON Schema to enforce structured outputs).",
+              "sections": [
+                "bedrock/guardrails",
+                "bedrock/knowledge-bases-and-rag",
+                "ai-security-governance/grounding-and-hallucinations",
+                "generative-ai/inference-parameters",
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock/model-evaluation",
+                "bedrock/structured-outputs",
+                "bedrock-guardrails/grounding-and-automated-reasoning",
+                "fm-evaluation/release-validation-and-semantic-drift",
+                "reference-architectures/advanced-rag-pipeline"
+              ]
+            },
+            {
+              "id": "3.1.s4",
+              "kind": "skill",
+              "text": "Create defense-in-depth safety systems to provide comprehensive protection against FM misuse (for example, by using Amazon Comprehend to develop pre-processing filters, Amazon Bedrock to implement model-based guardrails, Lambda functions to perform post-processing validation, API Gateway to implement API response filtering).",
+              "sections": [
+                "bedrock/guardrails",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "prompt-engineering/prompt-attacks",
+                "comprehend/text-analysis",
+                "api-gateway/design-details",
+                "api-gateway/integrations-and-monitoring",
+                "api-gateway/operations-in-depth",
+                "waf/managed-and-rate-based-rules",
+                "reference-architectures/rag-generative-ai-application",
+                "ai-security-governance/securing-ai-workloads",
+                "comprehend/custom-models-and-moderation",
+                "bedrock-guardrails/moderation-pipelines",
+                "api-gateway/service-integrations-and-mapping-templates"
+              ]
+            },
+            {
+              "id": "3.1.s5",
+              "kind": "skill",
+              "text": "Implement advanced threat detection to protect against adversarial inputs and security vulnerabilities (for example, by using prompt injection and jailbreak detection mechanisms, input sanitization and content filters, safety classifiers, automated adversarial testing workflows).",
+              "sections": [
+                "prompt-engineering/prompt-attacks",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "bedrock/guardrails",
+                "reference-architectures/ai-agent-with-tools",
+                "bedrock-agentcore/agentcore-services",
+                "comprehend/custom-models-and-moderation",
+                "ai-security-governance/excessive-agency-and-indirect-injection",
+                "ai-security-governance/adversarial-testing-and-misuse-detection"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Implement data security and privacy controls.",
+          "items": [
+            {
+              "id": "3.2.s1",
+              "kind": "skill",
+              "text": "Develop protected AI environments to ensure comprehensive security for FM deployments (for example, by using VPC endpoints to isolate networks, IAM policies to enforce secure data access patterns, AWS Lake Formation to provide granular data access, CloudWatch to monitor data access).",
+              "sections": [
+                "privatelink/interface-endpoints-and-private-access",
+                "vpc/gateway-endpoints-and-endpoint-policies",
+                "bedrock/invocation-permissions",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "bedrock/security-and-monitoring",
+                "lake-formation/data-lake-governance",
+                "iam/rbac-and-abac",
+                "cloudtrail/trails-and-event-selectors",
+                "ai-security-governance/securing-ai-workloads",
+                "reference-architectures/rag-generative-ai-application",
+                "ai-security-governance/model-access-policies",
+                "ai-security-governance/private-access-and-encryption-for-bedrock",
+                "ai-security-governance/ai-api-audit-events",
+                "ai-security-governance/governed-data-access-for-rag",
+                "bedrock-agentcore/networking-and-multi-account",
+                "lake-formation/lf-tags",
+                "lake-formation/data-filters",
+                "kms/encryption-at-rest-and-in-transit",
+                "kms/key-policies-and-grants",
+                "secrets-manager/basics",
+                "secrets-manager/secret-versions-and-runtime-access",
+                "iam/access-analyzer",
+                "quicksight/security-and-private-access",
+                "systems-manager/parameter-store-tiers-and-policies",
+                "systems-manager/session-manager",
+                "vpc/flow-logs",
+                "opensearch/serverless-vector-collections-and-tenancy",
+                "multi-tenancy/isolation-models",
+                "route53/private-hosted-zones",
+                "cloudfront/origin-access-control",
+                "kms/key-rotation",
+                "lambda/vpc-connectivity"
+              ]
+            },
+            {
+              "id": "3.2.s2",
+              "kind": "skill",
+              "text": "Develop privacy-preserving systems to protect sensitive information during FM interactions (for example, by using Amazon Comprehend and Amazon Macie to detect personally identifiable information [PII], Amazon Bedrock native data privacy features, Amazon Bedrock guardrails to filter outputs, Amazon S3 Lifecycle configurations to implement data retention policies).",
+              "sections": [
+                "bedrock/guardrails",
+                "macie/basics",
+                "macie/sensitive-data-discovery-and-jobs",
+                "macie/design-details",
+                "comprehend/text-analysis",
+                "bedrock/foundation-models-on-bedrock",
+                "ai-security-governance/data-governance",
+                "s3/lifecycle-and-retention",
+                "cloudwatch/log-encryption-and-data-protection",
+                "bedrock/security-and-monitoring",
+                "comprehend/pii-detection-and-redaction-jobs",
+                "ai-security-governance/privacy-preserving-data-pipelines",
+                "genai-observability/invocation-logging",
+                "genai-observability/centralized-ai-logging",
+                "kms/envelope-encryption-and-context",
+                "comprehend/medical-entities-and-phi",
+                "ai-security-governance/redaction-points-and-de-identification",
+                "s3/glacier-retrieval"
+              ]
+            },
+            {
+              "id": "3.2.s3",
+              "kind": "skill",
+              "text": "Create privacy-focused AI systems to protect user privacy while maintaining FM utility and effectiveness (for example, by using data masking techniques, Amazon Comprehend PII detection, anonymization strategies for sensitive information, Amazon Bedrock guardrails).",
+              "sections": [
+                "ai-security-governance/data-governance",
+                "bedrock/guardrails",
+                "comprehend/text-analysis",
+                "glue/databrew",
+                "cloudwatch/log-encryption-and-data-protection",
+                "transcribe/more-essentials",
+                "comprehend/pii-detection-and-redaction-jobs",
+                "ai-security-governance/privacy-preserving-data-pipelines",
+                "data-governance/masking-tokenization-and-hashing",
+                "ai-security-governance/redaction-points-and-de-identification"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Implement AI governance and compliance mechanisms.",
+          "items": [
+            {
+              "id": "3.3.s1",
+              "kind": "skill",
+              "text": "Develop compliance frameworks to ensure regulatory compliance for FM deployments (for example, by using SageMaker AI to develop programmatic model cards, AWS Glue to automatically track data lineage, metadata tagging for systematic data source attribution, CloudWatch Logs to collect comprehensive decision logs).",
+              "sections": [
+                "sagemaker-ai/mlops-and-governance",
+                "responsible-ai/transparency-and-explainability",
+                "glue/data-integration-and-catalog",
+                "bedrock/security-and-monitoring",
+                "cloudwatch/log-encryption-and-data-protection",
+                "cloudwatch/log-groups-and-retention",
+                "ai-security-governance/more-essentials",
+                "bedrock-knowledge-bases/metadata-and-filtering",
+                "ai-security-governance/compliance-evidence-and-governance",
+                "responsible-ai/model-cards-and-lineage-evidence",
+                "sagemaker-unified-studio/catalog-lineage-and-quality",
+                "sagemaker-mlops/lineage-tracking",
+                "cloudwatch/subscription-filters-and-central-log-delivery",
+                "cloudwatch/s3-log-exports"
+              ]
+            },
+            {
+              "id": "3.3.s2",
+              "kind": "skill",
+              "text": "Implement data source tracking to maintain traceability in GenAI applications (for example, by using AWS Glue Data Catalog to register data sources, metadata tagging for source attribution in FM-generated content, CloudTrail for audit logging).",
+              "sections": [
+                "glue/data-integration-and-catalog",
+                "bedrock/knowledge-bases-and-rag",
+                "cloudtrail/trails-and-event-selectors",
+                "cloudtrail/lake",
+                "ai-security-governance/more-essentials",
+                "ai-security-governance/data-governance",
+                "bedrock/security-and-monitoring",
+                "bedrock-knowledge-bases/metadata-and-filtering",
+                "ai-security-governance/ai-api-audit-events",
+                "ai-security-governance/governed-data-access-for-rag",
+                "responsible-ai/citations-and-reasoning-displays",
+                "s3/object-metadata-and-tags"
+              ]
+            },
+            {
+              "id": "3.3.s3",
+              "kind": "skill",
+              "text": "Create organizational governance systems to ensure consistent oversight of FM implementations (for example, by using comprehensive frameworks that align with organizational policies, regulatory requirements, and responsible AI principles).",
+              "sections": [
+                "responsible-ai/dimensions-of-responsible-ai",
+                "responsible-ai/generative-ai-risks",
+                "ai-security-governance/securing-ai-workloads",
+                "ai-security-governance/more-essentials",
+                "ai-security-governance/data-governance",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "organizations/service-control-policies",
+                "bedrock-guardrails/organization-enforcement",
+                "ai-security-governance/model-access-policies",
+                "ai-security-governance/compliance-evidence-and-governance",
+                "prompt-engineering/prompt-governance-and-approval"
+              ]
+            },
+            {
+              "id": "3.3.s4",
+              "kind": "skill",
+              "text": "Implement continuous monitoring and advanced governance controls to support safety audits and regulatory readiness (for example, by using automated detection for misuse, drift, and policy violations, bias drift monitoring, automated alerting and remediation workflows, token-level redaction, response logging, AI output policy filters).",
+              "sections": [
+                "bedrock/guardrails",
+                "bedrock/security-and-monitoring",
+                "sagemaker-ai/mlops-and-governance",
+                "cloudwatch/log-encryption-and-data-protection",
+                "cloudwatch/anomaly-detection",
+                "cloudtrail/api-event-alerts",
+                "reference-architectures/monitoring-and-automated-remediation",
+                "bedrock-guardrails/runtime-application-and-streaming",
+                "ai-security-governance/adversarial-testing-and-misuse-detection",
+                "ai-security-governance/compliance-evidence-and-governance",
+                "responsible-ai/fairness-monitoring-for-generative-ai",
+                "genai-observability/centralized-ai-logging",
+                "genai-observability/quality-and-business-metrics",
+                "sagemaker-mlops/drift-monitoring",
+                "reference-architectures/genai-gateway-across-accounts",
+                "amazon-q/generative-ai-assistant",
+                "ai-security-governance/redaction-points-and-de-identification"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Implement responsible AI principles.",
+          "items": [
+            {
+              "id": "3.4.s1",
+              "kind": "skill",
+              "text": "Develop transparent AI systems in FM outputs (for example, by using reasoning displays to provide user-facing explanations, CloudWatch to collect confidence metrics and quantify uncertainty, evidence presentation for source attribution, Amazon Bedrock agent tracing to provide reasoning traces).",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "bedrock/knowledge-bases-and-rag",
+                "responsible-ai/transparency-and-explainability",
+                "reference-architectures/ai-agent-with-tools",
+                "bedrock/model-evaluation",
+                "agentic-ai/bedrock-agents-classic-in-depth",
+                "responsible-ai/citations-and-reasoning-displays",
+                "genai-observability/quality-and-business-metrics",
+                "agentic-ai/agents-classic-trace-types"
+              ]
+            },
+            {
+              "id": "3.4.s2",
+              "kind": "skill",
+              "text": "Apply fairness evaluations to ensure unbiased FM outputs (for example, by using pre-defined fairness metrics in CloudWatch, Amazon Bedrock Prompt Management and Amazon Bedrock Prompt Flows to perform systematic A/B testing, Amazon Bedrock with LLM-as-a-judge solutions to perform automated model evaluations).",
+              "sections": [
+                "bedrock/model-evaluation",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock/prompt-management-and-flows",
+                "responsible-ai/bias-and-datasets",
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "prompt-engineering/prompt-experiments-and-parameter-tuning",
+                "responsible-ai/bias-metrics-before-and-after-training",
+                "responsible-ai/fairness-monitoring-for-generative-ai",
+                "fm-evaluation/judge-rubrics-and-calibration"
+              ]
+            },
+            {
+              "id": "3.4.s3",
+              "kind": "skill",
+              "text": "Develop policy-compliant AI systems to ensure adherence to responsible AI practices (for example, by using Amazon Bedrock guardrails based on policy requirements, model cards to document FM limitations, Lambda functions to perform automated compliance checks).",
+              "sections": [
+                "bedrock/guardrails",
+                "responsible-ai/transparency-and-explainability",
+                "sagemaker-ai/mlops-and-governance",
+                "ai-security-governance/prompt-attacks-and-guardrail-enforcement",
+                "bedrock-guardrails/grounding-and-automated-reasoning",
+                "bedrock-guardrails/moderation-pipelines",
+                "responsible-ai/model-cards-and-lineage-evidence"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "name": "Operational Efficiency and Optimization for GenAI Applications",
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": "Implement cost optimization and resource efficiency strategies.",
+          "items": [
+            {
+              "id": "4.1.s1",
+              "kind": "skill",
+              "text": "Develop token efficiency systems to reduce FM costs while maintaining effectiveness (for example, by using token estimation and tracking, context window optimization, response size controls, prompt compression, context pruning, response limiting).",
+              "sections": [
+                "generative-ai/tokens-and-embeddings",
+                "generative-ai/inference-parameters",
+                "bedrock/pricing-and-throughput",
+                "generative-ai/lifecycle-and-model-selection",
+                "fm-customization/choosing-a-customization-approach",
+                "fm-evaluation/business-and-application-metrics",
+                "bedrock/streaming-and-stop-reasons",
+                "bedrock/inference-profiles-and-cost-attribution",
+                "genai-application-integration/conversation-history-and-clarification",
+                "genai-cost-and-performance/token-efficiency"
+              ]
+            },
+            {
+              "id": "4.1.s2",
+              "kind": "skill",
+              "text": "Create cost-effective model selection frameworks (for example, by using cost-capability tradeoff evaluation, tiered FM usage based on query complexity, inference cost balancing against response quality, price-to-performance ratio measurement, efficient inference patterns).",
+              "sections": [
+                "generative-ai/lifecycle-and-model-selection",
+                "bedrock/pricing-and-throughput",
+                "nova/nova-models",
+                "bedrock/model-customization",
+                "generative-ai/choosing-aws-genai-services",
+                "bedrock/model-evaluation",
+                "fm-evaluation/business-and-application-metrics",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "genai-architecture/model-routing-and-cascades",
+                "genai-cost-and-performance/price-performance-and-chargeback"
+              ]
+            },
+            {
+              "id": "4.1.s3",
+              "kind": "skill",
+              "text": "Develop high-performance FM systems to maximize resource utilization and throughput for GenAI workloads (for example, by using batching strategies, capacity planning, utilization monitoring, auto-scaling configurations, provisioned throughput optimization).",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "sagemaker-ai/inference-options",
+                "lambda/concurrency-controls",
+                "service-quotas/quotas-and-increases",
+                "sqs/basics",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "application-auto-scaling/scalable-targets-and-policies",
+                "bedrock/choosing-capacity-and-service-tiers",
+                "bedrock/capacity-planning-and-token-quotas",
+                "bedrock/batch-inference-jobs",
+                "sagemaker-inference/inference-components",
+                "sagemaker-inference/endpoint-auto-scaling"
+              ]
+            },
+            {
+              "id": "4.1.s4",
+              "kind": "skill",
+              "text": "Create intelligent caching systems to reduce costs and improve response times by avoiding unnecessary FM invocations (for example, by using semantic caching, result fingerprinting, edge caching, deterministic request hashing, prompt caching).",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "api-gateway/endpoint-types-and-throttling",
+                "api-gateway/integrations-and-monitoring",
+                "cloudfront/cache-behaviors-and-policies",
+                "cloudfront/functions-and-lambda-at-edge",
+                "cloudfront/ttl-stale-content-and-invalidation",
+                "elasticache/use-cases-and-engine-choice",
+                "memorydb/durable-in-memory-workloads",
+                "dynamodb/time-to-live",
+                "genai-cost-and-performance/prompt-caching-in-depth",
+                "genai-cost-and-performance/semantic-and-response-caching",
+                "cloudfront/basics",
+                "dynamodb/dax-read-caching"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Optimize application performance.",
+          "items": [
+            {
+              "id": "4.2.s1",
+              "kind": "skill",
+              "text": "Create responsive AI systems to address latency-cost tradeoffs and improve the user experience with FMs (for example, by using pre-computation to perform predictable queries, latency-optimized Amazon Bedrock models for time-sensitive applications, parallel requests for complex workflows, response streaming, performance benchmarking).",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "bedrock/invocation-permissions",
+                "step-functions/design-details",
+                "api-gateway/integrations-and-monitoring",
+                "appsync/graphql-apis-and-real-time-data",
+                "api-gateway/endpoint-types-and-throttling",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock/choosing-capacity-and-service-tiers",
+                "genai-cost-and-performance/semantic-and-response-caching",
+                "genai-cost-and-performance/latency-tuning",
+                "api-gateway/response-streaming-and-long-requests",
+                "appsync/events-api",
+                "step-functions/distributed-map",
+                "step-functions/service-integration-patterns"
+              ]
+            },
+            {
+              "id": "4.2.s2",
+              "kind": "skill",
+              "text": "Enhance retrieval performance to improve the relevance and speed of retrieved information for FM context augmentation (for example, by using index optimization, query preprocessing, hybrid search implementation with custom scoring).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "generative-ai/tokens-and-embeddings",
+                "opensearch/basics",
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock/model-evaluation",
+                "bedrock-knowledge-bases/retrieval-configuration",
+                "bedrock-knowledge-bases/custom-retrieval-pipelines",
+                "vector-search/approximate-index-types",
+                "vector-search/retrieval-diagnostics",
+                "opensearch/neural-and-hybrid-search",
+                "opensearch/vector-performance-and-monitoring",
+                "reference-architectures/advanced-rag-pipeline"
+              ]
+            },
+            {
+              "id": "4.2.s3",
+              "kind": "skill",
+              "text": "Implement FM throughput optimization to address the specific throughput challenges of GenAI workloads (for example, by using token processing optimization, batch inference strategies, concurrent model invocation management).",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "sdks/credential-providers-pagination-and-retries",
+                "sdks/operations-in-depth",
+                "service-quotas/quotas-and-increases",
+                "event-processing-patterns/backpressure-and-idempotency",
+                "sqs/basics",
+                "lambda/concurrency-controls",
+                "api-gateway/endpoint-types-and-throttling",
+                "bedrock/cross-region-inference-permissions",
+                "bedrock/capacity-planning-and-token-quotas",
+                "bedrock/batch-inference-jobs",
+                "genai-application-integration/asynchronous-processing-and-webhooks",
+                "genai-observability/api-error-troubleshooting"
+              ]
+            },
+            {
+              "id": "4.2.s4",
+              "kind": "skill",
+              "text": "Enhance FM performance to achieve optimal results for specific GenAI use cases (for example, by using model-specific parameter configurations, A/B testing to evaluate improvements, appropriate temperature and top-k/top-p selection based on requirements).",
+              "sections": [
+                "generative-ai/inference-parameters",
+                "generative-ai/lifecycle-and-model-selection",
+                "prompt-engineering/prompt-techniques",
+                "bedrock/prompt-management-and-flows",
+                "bedrock/model-evaluation",
+                "appconfig/deployment-strategies-and-alarm-rollback",
+                "prompt-engineering/prompt-experiments-and-parameter-tuning",
+                "fm-evaluation/online-model-experiments"
+              ]
+            },
+            {
+              "id": "4.2.s5",
+              "kind": "skill",
+              "text": "Create efficient resource allocation systems specifically for FM workloads (for example, by using capacity planning for token processing requirements, utilization monitoring for prompt and completion patterns, auto-scaling configurations that are optimized for GenAI traffic patterns).",
+              "sections": [
+                "bedrock/pricing-and-throughput",
+                "sagemaker-ai/inference-options",
+                "application-auto-scaling/scalable-targets-and-policies",
+                "service-quotas/quotas-and-increases",
+                "cloudwatch/metrics-dimensions-and-resolution",
+                "bedrock/capacity-planning-and-token-quotas",
+                "genai-observability/runtime-metrics-and-alarms",
+                "sagemaker-inference/endpoint-auto-scaling",
+                "sagemaker-inference/llm-serving-capacity",
+                "ec2-auto-scaling/scaling-policy-selection"
+              ]
+            },
+            {
+              "id": "4.2.s6",
+              "kind": "skill",
+              "text": "Optimize FM system performance for GenAI workflows (for example, by using API call profiling for prompt-completion patterns, vector database query optimization for retrieval augmentation, latency reduction techniques specific to LLM inference, efficient service communication patterns).",
+              "sections": [
+                "bedrock/security-and-monitoring",
+                "bedrock/pricing-and-throughput",
+                "xray/trace-analysis-and-retention",
+                "xray/traces-segments-and-propagation",
+                "opensearch/basics",
+                "bedrock/knowledge-bases-and-rag",
+                "sdks/basics",
+                "opensearch/vector-performance-and-monitoring",
+                "genai-cost-and-performance/latency-tuning",
+                "genai-observability/log-analytics-and-reporting"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Implement monitoring systems for GenAI applications.",
+          "items": [
+            {
+              "id": "4.3.s1",
+              "kind": "skill",
+              "text": "Create holistic observability systems to provide complete visibility into FM application performance (for example, by using operational metrics, performance tracing, FM interaction tracing, business impact metrics with custom dashboards).",
+              "sections": [
+                "bedrock/security-and-monitoring",
+                "bedrock-agentcore/agentcore-services",
+                "fm-evaluation/business-and-application-metrics",
+                "cloudwatch/dashboards",
+                "cloudwatch/application-signals-and-slos",
+                "xray/traces-segments-and-propagation",
+                "adot/instrumentation-collectors-and-exporters",
+                "managed-grafana/workspaces-authentication-and-data-sources",
+                "reference-architectures/centralized-observability",
+                "bedrock-agentcore/observability-setup-and-metrics",
+                "genai-observability/tracing-and-dashboards",
+                "genai-observability/quality-and-business-metrics"
+              ]
+            },
+            {
+              "id": "4.3.s2",
+              "kind": "skill",
+              "text": "Implement comprehensive GenAI monitoring systems to proactively identify issues and evaluate key performance indicators specific to FM implementations (for example, by using CloudWatch to track token usage; prompt effectiveness; hallucination rates; and response quality, anomaly detection for token burst patterns and response drift, Amazon Bedrock Model Invocation Logs to perform detailed request and response analysis, performance benchmarks, cost anomaly detection).",
+              "sections": [
+                "bedrock/security-and-monitoring",
+                "bedrock/guardrails",
+                "cloudwatch/anomaly-detection",
+                "cloudwatch/logs-insights",
+                "cloudwatch/metric-filters-and-patterns",
+                "cloudwatch/agent-and-custom-metrics",
+                "billing-and-cost-management/anomaly-detection-and-optimization-hub",
+                "bedrock/model-evaluation",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock-guardrails/runtime-application-and-streaming",
+                "genai-observability/invocation-logging",
+                "genai-observability/runtime-metrics-and-alarms",
+                "genai-observability/quality-and-business-metrics",
+                "systems-manager/basics",
+                "ai-security-governance/drift-signals-and-retraining"
+              ]
+            },
+            {
+              "id": "4.3.s3",
+              "kind": "skill",
+              "text": "Develop integrated observability solutions to provide actionable insights for FM applications (for example, by using operational metric dashboards, business impact visualizations, compliance monitoring, forensic traceability and audit logging, user interaction tracking, model behavior pattern tracking).",
+              "sections": [
+                "cloudwatch/dashboards",
+                "quicksight/datasets-visuals-and-dashboards",
+                "managed-grafana/workspaces-authentication-and-data-sources",
+                "bedrock/security-and-monitoring",
+                "cloudtrail/trails-and-event-selectors",
+                "cloudtrail/lake",
+                "athena/basics",
+                "fm-evaluation/business-and-application-metrics",
+                "cloudwatch/real-user-monitoring",
+                "reference-architectures/centralized-observability",
+                "genai-observability/centralized-ai-logging",
+                "genai-observability/log-analytics-and-reporting"
+              ]
+            },
+            {
+              "id": "4.3.s4",
+              "kind": "skill",
+              "text": "Create tool performance frameworks to ensure optimal tool operation and utilization for FMs (for example, by using call pattern tracking, performance metric collection, tool calling observability and multi-agent coordination tracking, usage baselines for anomaly detection).",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "agentic-ai/agents-and-tools",
+                "fm-evaluation/business-and-application-metrics",
+                "adot/instrumentation-collectors-and-exporters",
+                "xray/annotations-metadata-and-groups",
+                "cloudwatch/anomaly-detection",
+                "bedrock-agentcore/observability-setup-and-metrics",
+                "agentic-ai/agent-limits-and-failure-modes",
+                "agentic-ai/agent-squad-and-multi-agent-state",
+                "reference-architectures/governed-agent-platform"
+              ]
+            },
+            {
+              "id": "4.3.s5",
+              "kind": "skill",
+              "text": "Create vector store operational management systems to ensure optimal vector store operation and reliability for FM augmentation (for example, by using performance monitoring for vector databases, automated index optimization routines, data quality validation processes).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "opensearch/basics",
+                "opensearch/operations-troubleshooting",
+                "opensearch/log-ingestion-search-and-dashboards",
+                "bedrock-knowledge-bases/sync-and-ingestion-monitoring",
+                "vector-search/index-refresh-and-reembedding",
+                "opensearch/vector-performance-and-monitoring",
+                "data-preparation/glue-data-quality-rules",
+                "opensearch/shards-sizing-and-access"
+              ]
+            },
+            {
+              "id": "4.3.s6",
+              "kind": "skill",
+              "text": "Develop FM-specific troubleshooting frameworks to identify unique GenAI failure modes that are not present in traditional ML systems (for example, by using golden datasets to detect hallucinations, output diffing techniques to conduct response consistency analysis, reasoning path tracing to identify logical errors, specialized observability pipelines).",
+              "sections": [
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock/model-evaluation",
+                "bedrock-agentcore/agentcore-services",
+                "xray/trace-analysis-and-retention",
+                "bedrock/security-and-monitoring",
+                "ai-security-governance/grounding-and-hallucinations",
+                "agentic-ai/bedrock-agents-classic-in-depth",
+                "fm-evaluation/continuous-production-evaluation",
+                "fm-evaluation/release-validation-and-semantic-drift",
+                "genai-observability/failure-mode-diagnosis",
+                "reference-architectures/genai-evaluation-and-release-pipeline",
+                "agentic-ai/agents-classic-trace-types"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "name": "Testing, Validation, and Troubleshooting",
+      "tasks": [
+        {
+          "id": "5.1",
+          "title": "Implement evaluation systems for GenAI.",
+          "items": [
+            {
+              "id": "5.1.s1",
+              "kind": "skill",
+              "text": "Develop comprehensive assessment frameworks to evaluate the quality and effectiveness of FM outputs beyond traditional ML evaluation approaches (for example, by using metrics for relevance, factual accuracy, consistency, and fluency).",
+              "sections": [
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock/model-evaluation",
+                "fm-evaluation/business-and-application-metrics",
+                "ai-security-governance/grounding-and-hallucinations",
+                "fm-evaluation/text-quality-metrics"
+              ]
+            },
+            {
+              "id": "5.1.s2",
+              "kind": "skill",
+              "text": "Create systematic model evaluation systems to identify optimal configurations (for example, by using Amazon Bedrock Model Evaluations, A/B testing and canary testing of FMs, multi-model evaluation, cost-performance analysis to measure token efficiency, latency-to-quality ratios, and business outcomes).",
+              "sections": [
+                "bedrock/model-evaluation",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "fm-evaluation/business-and-application-metrics",
+                "generative-ai/lifecycle-and-model-selection",
+                "bedrock/pricing-and-throughput",
+                "appconfig/deployment-strategies-and-alarm-rollback",
+                "api-gateway/canary-releases",
+                "lambda/versions-and-aliases",
+                "fm-evaluation/bedrock-evaluation-job-setup",
+                "fm-evaluation/online-model-experiments",
+                "genai-cost-and-performance/price-performance-and-chargeback",
+                "sagemaker-mlops/production-variants-and-shadow-tests",
+                "reference-architectures/genai-evaluation-and-release-pipeline"
+              ]
+            },
+            {
+              "id": "5.1.s3",
+              "kind": "skill",
+              "text": "Develop user-centered evaluation mechanisms to continuously improve FM performance based on user experience (for example, by using feedback interfaces, rating systems for model outputs, annotation workflows to assess response quality).",
+              "sections": [
+                "bedrock/model-evaluation",
+                "sagemaker-ai/data-and-labeling-tools",
+                "fm-evaluation/business-and-application-metrics",
+                "responsible-ai/transparency-and-explainability",
+                "fm-evaluation/bedrock-evaluation-job-setup",
+                "genai-application-integration/human-review-and-feedback",
+                "sagemaker-ai/labeling-workflows",
+                "reference-architectures/genai-evaluation-and-release-pipeline"
+              ]
+            },
+            {
+              "id": "5.1.s4",
+              "kind": "skill",
+              "text": "Create systematic quality assurance processes to maintain consistent performance standards for FMs (for example, by using continuous evaluation workflows, regression testing for model outputs, automated quality gates for deployments).",
+              "sections": [
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock/model-evaluation",
+                "testing-in-pipelines/quality-gates-and-evidence",
+                "codepipeline/test-and-invoke-actions",
+                "testing-in-pipelines/test-types-and-stage-placement",
+                "bedrock-agentcore/agentcore-services",
+                "fm-evaluation/evaluation-gates-in-pipelines",
+                "fm-evaluation/continuous-production-evaluation",
+                "genai-application-integration/genai-release-pipelines",
+                "reference-architectures/genai-evaluation-and-release-pipeline"
+              ]
+            },
+            {
+              "id": "5.1.s5",
+              "kind": "skill",
+              "text": "Develop comprehensive assessment systems to ensure thorough evaluation from multiple perspectives for FM outputs (for example, by using RAG evaluation, automated quality assessment with LLM-as-a-Judge techniques, human feedback collection interfaces).",
+              "sections": [
+                "bedrock/model-evaluation",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock-agentcore/agentcore-services",
+                "sagemaker-ai/data-and-labeling-tools",
+                "reference-architectures/rag-generative-ai-application",
+                "fm-evaluation/judge-rubrics-and-calibration",
+                "genai-application-integration/human-review-and-feedback"
+              ]
+            },
+            {
+              "id": "5.1.s6",
+              "kind": "skill",
+              "text": "Implement retrieval quality testing to evaluate and optimize information retrieval components for FM augmentation (for example, by using relevance scoring, context matching verification, retrieval latency measurements).",
+              "sections": [
+                "bedrock/model-evaluation",
+                "bedrock/knowledge-bases-and-rag",
+                "reference-architectures/rag-generative-ai-application",
+                "vector-search/retrieval-diagnostics",
+                "fm-evaluation/rag-retrieval-evaluation"
+              ]
+            },
+            {
+              "id": "5.1.s7",
+              "kind": "skill",
+              "text": "Develop agent performance frameworks to ensure that agents perform tasks correctly and efficiently (for example, by using task completion rate measurements, tool usage effectiveness evaluations, Amazon Bedrock Agent evaluations, reasoning quality assessment in multi-step workflows).",
+              "sections": [
+                "bedrock-agentcore/agentcore-services",
+                "fm-evaluation/business-and-application-metrics",
+                "agentic-ai/agents-and-tools",
+                "agentic-ai/multi-agent-systems-and-memory",
+                "bedrock-agentcore/agent-evaluations",
+                "agentic-ai/bedrock-agents-classic-in-depth",
+                "agentic-ai/agents-classic-trace-types"
+              ]
+            },
+            {
+              "id": "5.1.s8",
+              "kind": "skill",
+              "text": "Create comprehensive reporting systems to communicate performance metrics and insights effectively to stakeholders for FM implementations (for example, by using visualization tools, automated reporting mechanisms, model comparison visualizations).",
+              "sections": [
+                "quicksight/datasets-visuals-and-dashboards",
+                "cloudwatch/dashboards",
+                "managed-grafana/workspaces-authentication-and-data-sources",
+                "eventbridge/scheduler",
+                "fm-evaluation/business-and-application-metrics",
+                "bedrock/model-evaluation",
+                "genai-observability/log-analytics-and-reporting"
+              ]
+            },
+            {
+              "id": "5.1.s9",
+              "kind": "skill",
+              "text": "Create deployment validation systems to maintain reliability during FM updates (for example, by using synthetic user workflows, AI-specific output validation for hallucination rates and semantic drift, automated quality checks to ensure response consistency).",
+              "sections": [
+                "cloudwatch/synthetics-and-release-diagnostics",
+                "reference-architectures/canary-release-with-automatic-rollback",
+                "appconfig/deployment-strategies-and-alarm-rollback",
+                "deployment-strategies/traffic-shifting-and-health-gates",
+                "codedeploy/traffic-validation-hooks",
+                "testing-in-pipelines/quality-gates-and-evidence",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "fm-evaluation/online-model-experiments",
+                "fm-evaluation/release-validation-and-semantic-drift",
+                "sagemaker-mlops/production-variants-and-shadow-tests",
+                "reference-architectures/genai-evaluation-and-release-pipeline",
+                "reference-architectures/real-time-inference-with-safe-rollout"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Troubleshoot GenAI applications.",
+          "items": [
+            {
+              "id": "5.2.s1",
+              "kind": "skill",
+              "text": "Resolve content handling issues to ensure that necessary information is processed completely in FM interactions (for example, by using context window overflow diagnostics, dynamic chunking strategies, prompt design optimization, truncation-related error analysis).",
+              "sections": [
+                "generative-ai/tokens-and-embeddings",
+                "bedrock/knowledge-bases-and-rag",
+                "generative-ai/inference-parameters",
+                "fm-customization/choosing-a-customization-approach",
+                "prompt-engineering/prompt-techniques",
+                "bedrock/streaming-and-stop-reasons",
+                "bedrock-knowledge-bases/chunking-strategies",
+                "genai-observability/failure-mode-diagnosis"
+              ]
+            },
+            {
+              "id": "5.2.s2",
+              "kind": "skill",
+              "text": "Diagnose and resolve FM integration issues to identify and fix API integration problems specific to GenAI services (for example, by using error logging, request validation, response analysis).",
+              "sections": [
+                "bedrock/invocation-permissions",
+                "bedrock/security-and-monitoring",
+                "sdks/credential-providers-pagination-and-retries",
+                "api-gateway/design-details",
+                "api-gateway/integrations-and-monitoring",
+                "lambda/memory-timeout-and-snapstart",
+                "privatelink/interface-endpoints-and-private-access",
+                "cloudwatch/logs-insights",
+                "service-quotas/quotas-and-increases",
+                "bedrock/inference-apis-and-request-formats",
+                "genai-observability/api-error-troubleshooting",
+                "bedrock/native-bodies-and-compatible-apis"
+              ]
+            },
+            {
+              "id": "5.2.s3",
+              "kind": "skill",
+              "text": "Troubleshoot prompt engineering problems to improve FM response quality and consistency beyond basic prompt adjustments (for example, by using prompt testing frameworks, version comparison, systematic refinement).",
+              "sections": [
+                "prompt-engineering/prompt-techniques",
+                "bedrock/prompt-management-and-flows",
+                "fm-evaluation/evaluation-methods-and-metrics",
+                "bedrock/model-evaluation",
+                "prompt-engineering/prompt-attacks",
+                "prompt-engineering/prompt-regression-tests",
+                "prompt-engineering/prompt-experiments-and-parameter-tuning",
+                "prompt-engineering/prompt-failure-diagnosis",
+                "generative-ai/capabilities-and-limitations"
+              ]
+            },
+            {
+              "id": "5.2.s4",
+              "kind": "skill",
+              "text": "Troubleshoot retrieval system issues to identify and resolve problems that affect information retrieval effectiveness for FM augmentation (for example, by using model response relevance analysis, embedding quality diagnostics, drift monitoring, vectorization issue resolution, chunking and preprocessing remediation, vector search performance optimization).",
+              "sections": [
+                "bedrock/knowledge-bases-and-rag",
+                "generative-ai/tokens-and-embeddings",
+                "bedrock/model-evaluation",
+                "opensearch/basics",
+                "reference-architectures/rag-generative-ai-application",
+                "bedrock-knowledge-bases/sync-and-ingestion-monitoring",
+                "vector-search/retrieval-diagnostics",
+                "opensearch/vector-performance-and-monitoring"
+              ]
+            },
+            {
+              "id": "5.2.s5",
+              "kind": "skill",
+              "text": "Troubleshoot prompt maintenance issues to continuously improve the performance of FM interactions (for example, by using template testing and CloudWatch Logs to diagnose prompt confusion, X-Ray to implement prompt observability pipelines, schema validation to detect format inconsistencies, systematic prompt refinement workflows).",
+              "sections": [
+                "bedrock/prompt-management-and-flows",
+                "bedrock/security-and-monitoring",
+                "cloudwatch/logs-insights",
+                "xray/trace-analysis-and-retention",
+                "xray/annotations-metadata-and-groups",
+                "xray/service-instrumentation",
+                "appconfig/configuration-validation",
+                "api-gateway/design-details",
+                "prompt-engineering/prompt-techniques",
+                "bedrock/structured-outputs",
+                "prompt-engineering/prompt-failure-diagnosis",
+                "genai-observability/tracing-and-dashboards"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [],
+  "services": [
+    {
+      "category": "Analytics",
+      "services": [
+        {
+          "name": "Amazon Athena",
+          "unit": "athena"
+        },
+        {
+          "name": "Amazon EMR",
+          "unit": "emr"
+        },
+        {
+          "name": "AWS Glue",
+          "unit": "glue"
+        },
+        {
+          "name": "Amazon Kinesis",
+          "sections": [
+            "kinesis-data-streams/basics"
+          ]
+        },
+        {
+          "name": "Amazon OpenSearch Service",
+          "unit": "opensearch"
+        },
+        {
+          "name": "Amazon Quick Sight",
+          "unit": "quicksight"
+        },
+        {
+          "name": "Amazon Managed Streaming for Apache Kafka (Amazon MSK)",
+          "unit": "msk"
+        }
+      ]
+    },
+    {
+      "category": "Application Integration",
+      "services": [
+        {
+          "name": "Amazon AppFlow",
+          "unit": "appflow"
+        },
+        {
+          "name": "AWS AppConfig",
+          "unit": "appconfig"
+        },
+        {
+          "name": "Amazon EventBridge",
+          "unit": "eventbridge"
+        },
+        {
+          "name": "Amazon SNS",
+          "unit": "sns"
+        },
+        {
+          "name": "Amazon SQS",
+          "unit": "sqs"
+        },
+        {
+          "name": "AWS Step Functions",
+          "unit": "step-functions"
+        }
+      ]
+    },
+    {
+      "category": "Compute",
+      "services": [
+        {
+          "name": "AWS App Runner",
+          "unit": "app-runner"
+        },
+        {
+          "name": "Amazon EC2",
+          "unit": "ec2"
+        },
+        {
+          "name": "AWS Lambda",
+          "unit": "lambda"
+        },
+        {
+          "name": "AWS Lambda@Edge",
+          "sections": [
+            "cloudfront/functions-and-lambda-at-edge"
+          ]
+        },
+        {
+          "name": "AWS Outposts",
+          "unit": "outposts"
+        },
+        {
+          "name": "AWS Wavelength",
+          "unit": "wavelength"
+        }
+      ]
+    },
+    {
+      "category": "Containers",
+      "services": [
+        {
+          "name": "Amazon ECR",
+          "unit": "ecr"
+        },
+        {
+          "name": "Amazon ECS",
+          "unit": "ecs"
+        },
+        {
+          "name": "Amazon EKS",
+          "unit": "eks"
+        },
+        {
+          "name": "AWS Fargate",
+          "unit": "fargate"
+        }
+      ]
+    },
+    {
+      "category": "Customer Engagement",
+      "services": [
+        {
+          "name": "Amazon Connect",
+          "unit": "connect"
+        }
+      ]
+    },
+    {
+      "category": "Database",
+      "services": [
+        {
+          "name": "Amazon Aurora",
+          "unit": "aurora"
+        },
+        {
+          "name": "Amazon DocumentDB",
+          "unit": "documentdb"
+        },
+        {
+          "name": "Amazon DynamoDB",
+          "unit": "dynamodb"
+        },
+        {
+          "name": "Amazon DynamoDB Streams",
+          "sections": [
+            "dynamodb/streams-and-consumer-limits"
+          ]
+        },
+        {
+          "name": "Amazon ElastiCache",
+          "unit": "elasticache"
+        },
+        {
+          "name": "Amazon Neptune",
+          "unit": "neptune"
+        },
+        {
+          "name": "Amazon RDS",
+          "unit": "rds"
+        }
+      ]
+    },
+    {
+      "category": "Developer Tools",
+      "services": [
+        {
+          "name": "AWS Amplify",
+          "unit": "amplify"
+        },
+        {
+          "name": "AWS CDK",
+          "unit": "cdk"
+        },
+        {
+          "name": "AWS CLI",
+          "unit": "cli"
+        },
+        {
+          "name": "AWS CloudFormation",
+          "unit": "cloudformation"
+        },
+        {
+          "name": "AWS CodeArtifact",
+          "unit": "codeartifact"
+        },
+        {
+          "name": "AWS CodeBuild",
+          "unit": "codebuild"
+        },
+        {
+          "name": "AWS CodeDeploy",
+          "unit": "codedeploy"
+        },
+        {
+          "name": "AWS CodePipeline",
+          "unit": "codepipeline"
+        },
+        {
+          "name": "Kiro",
+          "unit": "kiro"
+        },
+        {
+          "name": "AWS Tools and SDKs",
+          "sections": [
+            "sdks/basics"
+          ]
+        },
+        {
+          "name": "AWS X-Ray",
+          "unit": "xray"
+        }
+      ]
+    },
+    {
+      "category": "Machine Learning",
+      "services": [
+        {
+          "name": "Amazon Augmented AI",
+          "sections": [
+            "sagemaker-ai/data-and-labeling-tools"
+          ]
+        },
+        {
+          "name": "Amazon Bedrock",
+          "unit": "bedrock"
+        },
+        {
+          "name": "Amazon Bedrock AgentCore",
+          "unit": "bedrock-agentcore"
+        },
+        {
+          "name": "Amazon Bedrock Knowledge Bases",
+          "unit": "bedrock-knowledge-bases"
+        },
+        {
+          "name": "Amazon Bedrock Prompt Management",
+          "sections": [
+            "bedrock/prompt-management-and-flows",
+            "prompt-engineering/prompt-versions-and-variables"
+          ]
+        },
+        {
+          "name": "Amazon Bedrock Prompt Flows",
+          "sections": [
+            "bedrock/prompt-management-and-flows",
+            "prompt-engineering/flows-nodes-versions-and-aliases"
+          ]
+        },
+        {
+          "name": "Amazon Comprehend",
+          "unit": "comprehend"
+        },
+        {
+          "name": "Amazon Kendra",
+          "unit": "kendra"
+        },
+        {
+          "name": "Amazon Lex",
+          "unit": "lex"
+        },
+        {
+          "name": "Amazon Q Business",
+          "unit": "amazon-q"
+        },
+        {
+          "name": "Amazon Q Business Apps",
+          "sections": [
+            "amazon-q/more-essentials"
+          ]
+        },
+        {
+          "name": "Amazon Q Developer",
+          "unit": "amazon-q"
+        },
+        {
+          "name": "Amazon Quick",
+          "unit": "quicksight"
+        },
+        {
+          "name": "Amazon Rekognition",
+          "unit": "rekognition"
+        },
+        {
+          "name": "Amazon SageMaker AI",
+          "unit": "sagemaker-ai"
+        },
+        {
+          "name": "Amazon SageMaker Clarify",
+          "sections": [
+            "responsible-ai/bias-and-datasets"
+          ]
+        },
+        {
+          "name": "Amazon SageMaker Data Wrangler",
+          "sections": [
+            "sagemaker-ai/data-wrangler-flows"
+          ]
+        },
+        {
+          "name": "Amazon SageMaker Ground Truth",
+          "sections": [
+            "sagemaker-ai/data-and-labeling-tools"
+          ]
+        },
+        {
+          "name": "Amazon SageMaker JumpStart",
+          "sections": [
+            "sagemaker-ai/jumpstart-and-no-code-tools"
+          ]
+        },
+        {
+          "name": "Amazon SageMaker Model Monitor",
+          "sections": [
+            "sagemaker-ai/mlops-and-governance"
+          ]
+        },
+        {
+          "name": "Amazon SageMaker Model Registry",
+          "sections": [
+            "sagemaker-mlops/model-registry"
+          ]
+        },
+        {
+          "name": "Amazon SageMaker Neo",
+          "sections": [
+            "ml-infrastructure/sagemaker-neo-and-edge"
+          ]
+        },
+        {
+          "name": "Amazon SageMaker Processing",
+          "sections": [
+            "sagemaker-ai/processing-jobs"
+          ]
+        },
+        {
+          "name": "Amazon SageMaker Unified Studio",
+          "unit": "sagemaker-unified-studio"
+        },
+        {
+          "name": "Amazon Textract",
+          "unit": "textract"
+        },
+        {
+          "name": "Amazon Titan",
+          "unit": "titan"
+        },
+        {
+          "name": "Amazon Transcribe",
+          "unit": "transcribe"
+        }
+      ]
+    },
+    {
+      "category": "Management and Governance",
+      "services": [
+        {
+          "name": "AWS Auto Scaling",
+          "unit": "application-auto-scaling"
+        },
+        {
+          "name": "AWS Chatbot",
+          "sections": [
+            "amazon-q/generative-ai-assistant"
+          ]
+        },
+        {
+          "name": "AWS CloudTrail",
+          "unit": "cloudtrail"
+        },
+        {
+          "name": "Amazon CloudWatch",
+          "unit": "cloudwatch"
+        },
+        {
+          "name": "Amazon CloudWatch Logs",
+          "unit": "cloudwatch"
+        },
+        {
+          "name": "Amazon CloudWatch Synthetics",
+          "sections": [
+            "cloudwatch/synthetics-and-release-diagnostics"
+          ]
+        },
+        {
+          "name": "AWS Cost Anomaly Detection",
+          "sections": [
+            "billing-and-cost-management/anomaly-detection-and-optimization-hub"
+          ]
+        },
+        {
+          "name": "AWS Cost Explorer",
+          "unit": "billing-and-cost-management"
+        },
+        {
+          "name": "Amazon Managed Grafana",
+          "unit": "managed-grafana"
+        },
+        {
+          "name": "AWS Service Catalog",
+          "unit": "service-catalog"
+        },
+        {
+          "name": "AWS Systems Manager",
+          "unit": "systems-manager"
+        },
+        {
+          "name": "AWS Well-Architected Tool",
+          "unit": "well-architected"
+        }
+      ]
+    },
+    {
+      "category": "Migration and Transfer",
+      "services": [
+        {
+          "name": "AWS DataSync",
+          "unit": "datasync"
+        },
+        {
+          "name": "AWS Transfer Family",
+          "unit": "transfer-family"
+        }
+      ]
+    },
+    {
+      "category": "Networking and Content Delivery",
+      "services": [
+        {
+          "name": "Amazon API Gateway",
+          "unit": "api-gateway"
+        },
+        {
+          "name": "AWS AppSync",
+          "unit": "appsync"
+        },
+        {
+          "name": "Amazon CloudFront",
+          "unit": "cloudfront"
+        },
+        {
+          "name": "Elastic Load Balancing (ELB)",
+          "unit": "elastic-load-balancing"
+        },
+        {
+          "name": "AWS Global Accelerator",
+          "unit": "global-accelerator"
+        },
+        {
+          "name": "AWS PrivateLink",
+          "unit": "privatelink"
+        },
+        {
+          "name": "Amazon Route 53",
+          "unit": "route53"
+        },
+        {
+          "name": "Amazon VPC",
+          "unit": "vpc"
+        }
+      ]
+    },
+    {
+      "category": "Security, Identity, and Compliance",
+      "services": [
+        {
+          "name": "Amazon Cognito",
+          "unit": "cognito"
+        },
+        {
+          "name": "AWS Encryption SDK",
+          "sections": [
+            "kms/envelope-encryption-and-context"
+          ]
+        },
+        {
+          "name": "IAM",
+          "unit": "iam"
+        },
+        {
+          "name": "IAM Access Analyzer",
+          "sections": [
+            "iam/access-analyzer"
+          ]
+        },
+        {
+          "name": "IAM Identity Center",
+          "unit": "iam-identity-center"
+        },
+        {
+          "name": "AWS KMS",
+          "unit": "kms"
+        },
+        {
+          "name": "Amazon Macie",
+          "unit": "macie"
+        },
+        {
+          "name": "AWS Secrets Manager",
+          "unit": "secrets-manager"
+        },
+        {
+          "name": "AWS WAF",
+          "unit": "waf"
+        }
+      ]
+    },
+    {
+      "category": "Storage",
+      "services": [
+        {
+          "name": "Amazon EBS",
+          "unit": "ebs"
+        },
+        {
+          "name": "Amazon EFS",
+          "unit": "efs"
+        },
+        {
+          "name": "Amazon S3",
+          "unit": "s3"
+        },
+        {
+          "name": "Amazon S3 Intelligent-Tiering",
+          "sections": [
+            "s3/storage-classes",
+            "s3/lifecycle-and-retention"
+          ]
+        },
+        {
+          "name": "Amazon S3 Lifecycle policies",
+          "sections": [
+            "s3/lifecycle-basics",
+            "s3/lifecycle-and-retention"
+          ]
+        },
+        {
+          "name": "Amazon S3 Cross-Region Replication",
+          "sections": [
+            "s3/replication"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Generative AI application with retrieval augmented generation",
+      "items": [
+        "1.1.s1",
+        "1.4.s1",
+        "1.5.s1",
+        "1.5.s3",
+        "3.1.s1",
+        "3.1.s3",
+        "3.1.s4",
+        "3.2.s1",
+        "4.2.s2",
+        "5.1.s5",
+        "5.1.s6",
+        "5.2.s4"
+      ],
+      "section": "reference-architectures/rag-generative-ai-application"
+    },
+    {
+      "title": "AI agent with tools",
+      "items": [
+        "1.1.s1",
+        "2.1.s1",
+        "2.1.s7",
+        "2.5.s5",
+        "3.1.s5",
+        "3.4.s1"
+      ],
+      "section": "reference-architectures/ai-agent-with-tools"
+    },
+    {
+      "title": "A central GenAI gateway for many teams",
+      "items": [
+        "1.2.s2",
+        "1.2.s3",
+        "2.3.s5",
+        "2.4.s3",
+        "2.4.s4",
+        "2.5.s1",
+        "3.3.s4"
+      ],
+      "section": "reference-architectures/genai-gateway-across-accounts"
+    },
+    {
+      "title": "Machine learning lifecycle on SageMaker AI",
+      "items": [
+        "1.2.s4"
+      ],
+      "section": "reference-architectures/ml-lifecycle-on-sagemaker"
+    },
+    {
+      "title": "RAG with controlled ingestion, access and freshness",
+      "items": [
+        "1.4.s1",
+        "1.4.s2",
+        "1.4.s4",
+        "1.4.s5",
+        "1.5.s1",
+        "1.5.s4",
+        "1.5.s5",
+        "3.1.s3",
+        "4.2.s2"
+      ],
+      "section": "reference-architectures/advanced-rag-pipeline"
+    },
+    {
+      "title": "Evaluating and releasing prompts, models and agents",
+      "items": [
+        "1.6.s3",
+        "1.6.s4",
+        "2.3.s5",
+        "4.3.s6",
+        "5.1.s2",
+        "5.1.s3",
+        "5.1.s4",
+        "5.1.s9"
+      ],
+      "section": "reference-architectures/genai-evaluation-and-release-pipeline"
+    },
+    {
+      "title": "Agents on AgentCore with identity, policy and human approval",
+      "items": [
+        "2.1.s1",
+        "2.1.s3",
+        "2.1.s5",
+        "2.1.s6",
+        "2.1.s7",
+        "2.3.s3",
+        "4.3.s4"
+      ],
+      "section": "reference-architectures/governed-agent-platform"
+    },
+    {
+      "title": "Serverless event-driven application",
+      "items": [
+        "2.3.s1",
+        "2.3.s2"
+      ],
+      "section": "reference-architectures/serverless-event-driven-application"
+    },
+    {
+      "title": "Fleet monitoring with alarms, dashboards and automated remediation",
+      "items": [
+        "3.3.s4"
+      ],
+      "section": "reference-architectures/monitoring-and-automated-remediation"
+    },
+    {
+      "title": "Centralized multi-account observability",
+      "items": [
+        "4.3.s1",
+        "4.3.s3"
+      ],
+      "section": "reference-architectures/centralized-observability"
+    },
+    {
+      "title": "Canary release with automatic rollback",
+      "items": [
+        "5.1.s9"
+      ],
+      "section": "reference-architectures/canary-release-with-automatic-rollback"
+    },
+    {
+      "title": "Real-time inference with autoscaling and safe rollout",
+      "items": [
+        "5.1.s9"
+      ],
+      "section": "reference-architectures/real-time-inference-with-safe-rollout"
+    }
+  ]
+}

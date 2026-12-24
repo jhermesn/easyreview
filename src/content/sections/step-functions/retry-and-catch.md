@@ -53,6 +53,12 @@ facts:
     text: A caller or parent workflow can handle failed child executions; EventBridge can react to
       Standard workflow timeout events.
     source: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html#concepts-error-handling
+  - id: rule-async
+    text: "An EventBridge rule invokes a Step Functions state machine asynchronously."
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html
+  - id: rule-dlq
+    text: "The dead-letter queue of an EventBridge rule target holds events that could not be delivered to the target."
+    source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html
 cards:
   - id: step-functions-003
     q: How do Retry and Catch work together in a Step Functions Task state?
@@ -92,6 +98,11 @@ cards:
     a: Configure the Catch result to merge the error information into the original input.
     facts:
       - catch-input
+  - id: step-functions-106
+    q: "An EventBridge rule starts a Step Functions workflow, and the rule target has a dead-letter queue. A task inside the workflow fails. Does the event reach that queue?"
+    a: "No. The queue holds events that could **not be delivered**, and this one was delivered.\nThe rule does not wait for the workflow, so handle the failure inside it with Catch."
+    trap: true
+    facts: [rule-async, rule-dlq, retry-catch-scope]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -113,6 +124,7 @@ Step Functions error handling lets a workflow repeat failed work or move to a re
 - If the question says a dependency has transient failures, think Retry, because the same work may succeed after a delay.
 - If the question says synchronized retries overload a dependency, think `JitterStrategy: FULL` plus `MaxDelaySeconds`, because these spread retries and cap their delay.
 - If the question says recovery needs the original request, think Catch `ResultPath`, because its default replaces the input.
+- If the question says an event started the workflow and a later step failed, think Catch in the workflow, because the dead-letter queue of the rule only covers delivery.
 
 ### Remember
 

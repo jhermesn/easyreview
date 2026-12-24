@@ -36,6 +36,9 @@ facts:
   - id: model-card
     text: SageMaker Model Cards document a model's intended use, risk rating, training details and evaluation results for governance.
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  - id: add-association
+    text: AddAssociation links lineage entities of different accounts, and SageMaker AI creates the link only if the caller has permission for that action on both entities.
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/xaccount-lineage-tracking.html
 cards:
   - id: sagemaker-mlops-029
     q: An auditor asks which dataset and training job produced the model behind a SageMaker AI endpoint. What answers this?
@@ -67,6 +70,10 @@ cards:
     a: "No. **Data lineage in SageMaker Unified Studio** follows data assets.\nML Lineage Tracking follows ML jobs, artifacts, models and endpoints."
     trap: true
     facts: [catalog-lineage, entities]
+  - id: sagemaker-mlops-094
+    q: "Two accounts share SageMaker lineage groups, but the association between a dataset in one and a model in the other is not created. What do you check?"
+    a: "That the caller has **`sagemaker:AddAssociation` on both entities**.\n- Permission on one side is not enough."
+    facts: [add-association, cross-account]
 ---
 Lineage answers where a model came from and where a dataset ended up. Picture a graph: datasets and images flow into jobs, jobs produce models, and models are deployed to endpoints.
 
@@ -93,7 +100,7 @@ Lineage answers where a model came from and where a dataset ended up. Picture a 
 ### Remember
 
 - Queries reach a depth of 10 relationships.
-- Cross-account sharing uses AWS RAM on the default lineage group.
+- Cross-account sharing uses AWS RAM on the default lineage group, then `AddAssociation` with permission on both entities.
 - Lineage is evidence of what ran; a model card documents intent and results.
 
 > **Trap:** Lineage records an S3 URI, not a snapshot. Reproducing a model needs the exact data to still exist.

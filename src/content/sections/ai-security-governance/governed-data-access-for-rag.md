@@ -33,6 +33,21 @@ facts:
   - id: lineage
     text: The Data Catalog captures lineage for jobs in SageMaker AI and supported versions of Amazon EMR and AWS Glue, recording the datasets each job read and wrote.
     source: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+  - id: catalog-assets
+    text: "The Data Catalog can hold metadata from participating AWS services and from external catalogs as assets, enriched with glossary terms, forms and links."
+    source: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+  - id: object-tags
+    text: "S3 object tags are key-value pairs that categorize objects in S3, up to 10 for each object."
+    source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html
+  - id: lf-permissions
+    text: Lake Formation has its own permissions model that augments IAM and grants fine-grained access with a simple grant or revoke, including to external sources such as Amazon Redshift and Amazon DynamoDB.
+    source: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html#what-is-lake-formation
+  - id: governed-ended
+    text: "Support for Lake Formation governed tables ended on December 31, 2024. AWS names Apache Iceberg, Apache Hudi and Delta Lake as the alternatives for ACID transactions."
+    source: https://aws.amazon.com/blogs/big-data/deprecation-of-lake-formations-governed-tables-feature/
+  - id: open-table-formats
+    text: "Lake Formation manages access permissions for open table formats: Apache Iceberg, Apache Hudi and Linux Foundation Delta Lake."
+    source: https://docs.aws.amazon.com/lake-formation/latest/dg/otf-tutorial.html
 cards:
   - id: ai-security-governance-159
     q: A table has Lake Formation row filters. Its rows are exported to S3 text files and indexed into an Amazon Bedrock knowledge base. Do the filters still protect them?
@@ -64,6 +79,15 @@ cards:
     q: A reviewer needs to trace an AI result back to the datasets that an AWS Glue job used to build its source table. What provides this?
     a: "**Lineage in the Glue Data Catalog**, for supported job versions.\nStore the dataset reference with the result."
     facts: [lineage, catalog]
+  - id: ai-security-governance-170
+    q: "Sources for an AI application include S3 files, databases and an external catalog, and each needs an owner and a license recorded in one place. S3 object tags or the AWS Glue Data Catalog?"
+    a: "The **Data Catalog**, with business context on each asset.\nObject tags describe only objects in S3."
+    facts: [catalog-assets, object-tags]
+  - id: lake-formation-069
+    q: "Tables in an Amazon S3 data lake need ACID updates and column-level permissions. What gives each one?"
+    a: "An open table format such as **Apache Iceberg** gives the ACID updates.\n**AWS Lake Formation** gives the permissions on the tables."
+    trap: true
+    facts: [open-table-formats, governed-ended, lf-permissions]
 ---
 A model has no permissions of its own. It can reveal whatever the retrieval or query step was allowed to read, so the user's rights must be enforced at that step.
 
@@ -87,6 +111,7 @@ A model has no permissions of its own. It can reveal whatever the retrieval or q
 - If the question says audit shows only the application role, think identity propagation, because CloudTrail then records the individual user.
 - If the question says one role, many tenants, think session tags, because they appear as principal tags that policy conditions can match to the tenant.
 - If the question says trace a result to its sources, think Data Catalog lineage, because it records the datasets each job read and wrote.
+- If the question says attribution for databases as well as files, think Data Catalog, because object tags exist only in S3.
 
 ### Remember
 

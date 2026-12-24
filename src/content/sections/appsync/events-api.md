@@ -39,6 +39,12 @@ facts:
   - id: sns
     text: "Amazon SNS delivers messages from publishers to the subscribers of a topic."
     source: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+  - id: request-time
+    text: An AppSync request can run for at most 30 seconds, and this quota cannot be raised.
+    source: https://docs.aws.amazon.com/general/latest/gr/appsync.html
+  - id: bedrock-source
+    text: AppSync resolvers can call Amazon Bedrock models directly with InvokeModel or Converse, only for synchronous calls that finish within 10 seconds and without streaming.
+    source: https://docs.aws.amazon.com/appsync/latest/devguide/resolver-reference-bedrock-js.html
 cards:
   - id: appsync-013
     q: "An AWS AppSync Event API has channels such as `/games/room1` and `/games/room2`. What decides their authorization and handlers, and how does a client follow all of them?"
@@ -73,6 +79,15 @@ cards:
     q: "Each message from a client must run its own back-end action and get a reply on the same connection. AppSync Events or an API Gateway WebSocket API?"
     a: "**An API Gateway WebSocket API.**\nIt picks the backend from what each message contains."
     facts: [websocket-routes]
+  - id: appsync-021
+    q: "An AWS AppSync Lambda resolver calls a model that needs 50 seconds, and requests fail although the Lambda timeout is 2 minutes. Does a longer timeout help?"
+    a: "No. An AppSync request stops at **30 seconds**, and the quota is fixed.\n- Return at once, let a background job call the model, and push the result through a subscription or AppSync Events."
+    trap: true
+    facts: [request-time]
+  - id: appsync-022
+    q: "A mobile app needs short model summaries from Amazon Bedrock through its AWS AppSync GraphQL API, without a Lambda function. When does the Bedrock data source fit?"
+    a: "When the call is **synchronous and ends within 10 seconds**.\n- For streamed or longer answers, use a Lambda function and publish the parts."
+    facts: [bedrock-source]
 ---
 An AppSync Event API is publish-subscribe for real-time events over channels. You publish to a channel; AppSync delivers to whoever is subscribed. You don't run connection tables or fan-out code.
 
@@ -91,6 +106,8 @@ An AppSync Event API is publish-subscribe for real-time events over channels. Yo
 | Devices, MQTT, shadows | AWS IoT Core |
 | Server-to-server fan-out from a topic | Amazon SNS |
 
+Model output through AppSync follows the same split. A resolver returns a short answer in the request; a background job publishes a long or streamed one to subscribers.
+
 ### Exam cues
 
 - If the question says live updates to many web clients with no connection management, think AppSync Events, because it manages the connections and the broadcast for you.
@@ -103,5 +120,6 @@ An AppSync Event API is publish-subscribe for real-time events over channels. Yo
 - Namespace = first segment of the channel path.
 - HTTP publish: up to 5 events per batch.
 - Subscribe over WebSocket only.
+- AppSync request: 30 seconds, fixed. Bedrock data source: 10 seconds, no streaming.
 
 > **Trap:** Broadcasting is not storing. Plan persistence if a late or reconnecting client needs past events.

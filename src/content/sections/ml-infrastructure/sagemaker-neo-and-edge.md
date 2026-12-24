@@ -36,6 +36,9 @@ facts:
   - id: edge-manager-gone
     text: SageMaker Edge Manager was discontinued on April 26, 2024.
     source: https://docs.aws.amazon.com/sagemaker/latest/dg/edge.html
+  - id: edge-list
+    text: The list of edge devices that Neo supports names the chip, operating system, architecture and accelerator of each one, including ARM64 boards and NVIDIA accelerators.
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/neo-supported-devices-edge-devices.html
 cards:
   - id: ml-infrastructure-018
     q: A trained vision model is too slow on a small edge processor. Which SageMaker AI capability compiles it for that chip?
@@ -67,6 +70,10 @@ cards:
     a: "No. It was discontinued on April 26, 2024.\nDeploy models with AWS IoT Greengrass components."
     trap: true
     facts: [edge-manager-gone, greengrass-components]
+  - id: ml-infrastructure-038
+    q: "A team is about to buy edge hardware for a model compiled with Amazon SageMaker Neo. What should it check first?"
+    a: "The **list of supported edge devices**, with chip, operating system, architecture and accelerator.\n- A compiled model runs only on its target."
+    facts: [edge-list]
 ---
 SageMaker Neo compiles a trained model so it runs better on one kind of hardware. AWS IoT Greengrass puts models on devices so they can predict where the data appears.
 
@@ -95,7 +102,7 @@ Large language models can also use the SageMaker AI large model inference contai
 
 ### Remember
 
-- One compilation target per job.
+- One compilation target per job. Check the supported device list before you choose hardware.
 - Edge Manager ended on April 26, 2024.
 - Quantization can cost some accuracy.
 

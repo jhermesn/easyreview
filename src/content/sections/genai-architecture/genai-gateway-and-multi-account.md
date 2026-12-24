@@ -36,6 +36,12 @@ facts:
   - id: external-terms
     text: If the Bedrock gateway routes to a third-party endpoint, including on failover, the prompt and response leave AWS and that provider's terms and retention apply.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html
+  - id: source-identity
+    text: "A source identity set when a role is assumed appears in the CloudTrail events of the session, cannot be changed afterwards and persists through role chaining."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_monitor.html
+  - id: verified-tags
+    text: "Session tags can come from the identity provider's verified sign-in, for example as attributes in a SAML assertion."
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html
 cards:
   - id: genai-architecture-045
     q: One team's batch load in a central model account throttles other teams' Amazon Bedrock chat calls. Would separate model accounts per team limit this?
@@ -76,6 +82,15 @@ cards:
     q: "A company builds its own gateway on AWS for models from several providers and needs a usage record for each team. What can the gateway run on?"
     a: "An **LLM proxy in containers**, such as LiteLLM, on ECS or EKS behind a load balancer.\nPersistent stores hold tenant settings and usage."
     facts: [self-built, single-access]
+  - id: genai-architecture-070
+    q: "Many people reach Amazon Bedrock through one shared role, and an audit must show who made each call, even after the role assumes another one. What should be set?"
+    a: "**Source identity** when the role is assumed.\nIt stays in CloudTrail for the whole chain and cannot be changed later."
+    facts: [source-identity]
+  - id: genai-architecture-071
+    q: "A model gateway on AWS sets the team session tag from a field in the request body. What is the risk?"
+    a: "A caller can **claim another team**.\nTake tags and source identity from the verified sign-in, never from the request."
+    trap: true
+    facts: [verified-tags, session-tags]
 ---
 A model gateway is one internal entry point for model calls. It gives teams a single API and gives the organization one place for access, budgets and records.
 
@@ -98,6 +113,7 @@ A model gateway is one internal entry point for model calls. It gives teams a si
 - If it says no one may bypass the rule, think IAM, SCPs and enforced guardrails, because a proxy alone is optional to callers.
 - If it says one team must not exhaust another's quota, think separate accounts or limits in the gateway.
 - If it says managed gateway, check that preview status is acceptable.
+- If it says who acted through a shared role, think source identity, because it survives role chaining.
 
 ### Remember
 

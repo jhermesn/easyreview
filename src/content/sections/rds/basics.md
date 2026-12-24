@@ -28,6 +28,9 @@ facts:
   - id: replica-promotion-recovery
     text: "Recovering a failed RDS primary with a DB instance read replica requires promoting the replica and directing database traffic to it."
     source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Promote.html
+  - id: engines
+    text: Amazon RDS runs Db2, MariaDB, MySQL, Oracle, PostgreSQL and SQL Server; Amazon Aurora is a separate engine family with its own guide.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
 cards:
   - id: rds-073
     q: "An RDS database must survive the loss of an Availability Zone. Which feature fits?"
@@ -58,6 +61,10 @@ cards:
     q: "Does an Amazon RDS DB instance read replica automatically replace a failed primary like a Multi-AZ standby?"
     a: "No. Promote the read replica and redirect database traffic to the promoted instance."
     facts: [replica-promotion-recovery]
+  - id: rds-191
+    q: "A company wants to move an Oracle or SQL Server database to a managed service and keep the same engine. Does Amazon RDS or Amazon Aurora fit?"
+    a: "**Amazon RDS**, which runs both engines.\n- Aurora works with MySQL and PostgreSQL only."
+    facts: [engines]
 ---
 Amazon RDS improves availability with Multi-AZ standbys and scales reads with read replicas.
 
@@ -79,5 +86,6 @@ Amazon RDS improves availability with Multi-AZ standbys and scales reads with re
 ### Remember
 
 - Multi-AZ: availability. Read replicas: read scaling.
+- RDS engines: Db2, MariaDB, MySQL, Oracle, PostgreSQL and SQL Server.
 
 > **Trap:** In a Multi-AZ DB instance deployment, the standby takes no read traffic. In a Multi-AZ DB cluster, the reader instances do.

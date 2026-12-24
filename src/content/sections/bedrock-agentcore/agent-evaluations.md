@@ -30,6 +30,9 @@ facts:
   - id: source
     text: "An online evaluation reads traces either from an agent endpoint or from CloudWatch log groups, so it can also score an agent that runs outside AgentCore Runtime."
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/create-online-evaluations.html
+  - id: no-online-truth
+    text: "A custom evaluator that uses ground truth placeholders cannot be used in an online evaluation, because live traffic has no ground truth values."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/create-evaluator.html
 cards:
   - id: bedrock-agentcore-069
     q: "An agent gives correct final answers but often calls the wrong tool first. Which AgentCore Evaluations level shows this?"
@@ -65,6 +68,11 @@ cards:
     a: "**Yes**. Send its traces to CloudWatch Logs and choose the **log group** as the data source.\nAn agent endpoint is only one of the two sources."
     trap: true
     facts: [source]
+  - id: bedrock-agentcore-102
+    q: "A custom AgentCore evaluator compares each answer with an expected response. Can it score live production traffic in an online evaluation?"
+    a: "No. Live traffic has **no expected response**, so the service does not allow it.\nUse on-demand or batch evaluation with reference inputs."
+    trap: true
+    facts: [no-online-truth, ground-truth]
 ---
 Testing an agent means judging what it did, not only what it said. AgentCore Evaluations scores sessions, answers and tool calls from the agent's traces, with model judges or your own code.
 
@@ -96,5 +104,6 @@ A release rule that works: run the test set against the new version's endpoint a
 - Three levels: session, trace, tool call.
 - Built-in evaluators cannot be edited.
 - Sampling limits how much traffic is judged.
+- Ground truth placeholders do not work in online evaluation.
 
 > **Trap:** A right final answer can hide too many steps or a lucky wrong tool.

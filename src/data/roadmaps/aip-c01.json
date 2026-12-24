@@ -1,0 +1,263 @@
+{
+  "cert": "aip-c01",
+  "stages": [
+    {
+      "id": "foundations",
+      "title": {
+        "en": "Generative AI foundations",
+        "pt-br": "Fundamentos de IA generativa"
+      },
+      "goal": {
+        "en": "Choosing models and designing a generative AI workload.",
+        "pt-br": "Escolher modelos e projetar uma carga de IA generativa."
+      },
+      "units": [
+        "generative-ai",
+        "well-architected",
+        "genai-architecture",
+        "nova",
+        "titan",
+        "sdks",
+        "cli"
+      ]
+    },
+    {
+      "id": "bedrock",
+      "title": {
+        "en": "Amazon Bedrock",
+        "pt-br": "Amazon Bedrock"
+      },
+      "goal": {
+        "en": "Inference APIs, capacity, model choice and prompts.",
+        "pt-br": "APIs de inferência, capacidade, escolha de modelos e prompts."
+      },
+      "units": [
+        "bedrock",
+        "prompt-engineering",
+        "genai-cost-and-performance"
+      ]
+    },
+    {
+      "id": "data",
+      "title": {
+        "en": "Data for foundation models",
+        "pt-br": "Dados para modelos de fundação"
+      },
+      "goal": {
+        "en": "Preparing, validating and moving documents and records.",
+        "pt-br": "Preparar, validar e mover documentos e registros."
+      },
+      "units": [
+        "s3",
+        "data-preparation",
+        "glue",
+        "bedrock-data-automation",
+        "comprehend",
+        "textract",
+        "transcribe",
+        "rekognition",
+        "athena",
+        "emr",
+        "kinesis-data-streams",
+        "msk",
+        "appflow",
+        "datasync",
+        "transfer-family"
+      ]
+    },
+    {
+      "id": "retrieval",
+      "title": {
+        "en": "Retrieval and vector stores",
+        "pt-br": "Recuperação e bancos vetoriais"
+      },
+      "goal": {
+        "en": "Embeddings, vector indexes and knowledge bases.",
+        "pt-br": "Embeddings, índices vetoriais e bases de conhecimento."
+      },
+      "units": [
+        "bedrock-knowledge-bases",
+        "vector-search",
+        "opensearch",
+        "kendra",
+        "aurora",
+        "rds",
+        "dynamodb",
+        "documentdb",
+        "neptune",
+        "memorydb",
+        "elasticache"
+      ]
+    },
+    {
+      "id": "agents",
+      "title": {
+        "en": "Agents and tools",
+        "pt-br": "Agentes e ferramentas"
+      },
+      "goal": {
+        "en": "Agent patterns, AgentCore, MCP and developer assistants.",
+        "pt-br": "Padrões de agentes, AgentCore, MCP e assistentes de desenvolvimento."
+      },
+      "units": [
+        "agentic-ai",
+        "bedrock-agentcore",
+        "strands-agents",
+        "amazon-q",
+        "kiro"
+      ]
+    },
+    {
+      "id": "integration",
+      "title": {
+        "en": "Application integration",
+        "pt-br": "Integração com aplicações"
+      },
+      "goal": {
+        "en": "APIs, events, workflows and interfaces around a model.",
+        "pt-br": "APIs, eventos, fluxos de trabalho e interfaces em torno de um modelo."
+      },
+      "units": [
+        "genai-application-integration",
+        "api-gateway",
+        "appsync",
+        "lambda",
+        "step-functions",
+        "eventbridge",
+        "event-processing-patterns",
+        "sqs",
+        "sns",
+        "amplify",
+        "app-runner",
+        "cognito",
+        "connect",
+        "lex",
+        "quicksight",
+        "elastic-load-balancing",
+        "cloudfront",
+        "global-accelerator",
+        "route53",
+        "outposts",
+        "wavelength",
+        "iot-greengrass",
+        "direct-connect"
+      ]
+    },
+    {
+      "id": "customization",
+      "title": {
+        "en": "Customization and hosting",
+        "pt-br": "Personalização e hospedagem"
+      },
+      "goal": {
+        "en": "Fine-tuning, imported models and hosting on SageMaker AI and containers.",
+        "pt-br": "Ajuste fino, modelos importados e hospedagem no SageMaker AI e em containers."
+      },
+      "units": [
+        "fm-customization",
+        "sagemaker-ai",
+        "sagemaker-inference",
+        "sagemaker-mlops",
+        "sagemaker-unified-studio",
+        "ml-infrastructure",
+        "ec2",
+        "ecs",
+        "ecr",
+        "eks",
+        "fargate",
+        "ebs",
+        "efs",
+        "application-auto-scaling",
+        "ec2-auto-scaling"
+      ]
+    },
+    {
+      "id": "safety",
+      "title": {
+        "en": "Safety, security and governance",
+        "pt-br": "Proteção, segurança e governança"
+      },
+      "goal": {
+        "en": "Guardrails, access, privacy and evidence for AI systems.",
+        "pt-br": "Guardrails, acesso, privacidade e evidências para sistemas de IA."
+      },
+      "units": [
+        "bedrock-guardrails",
+        "ai-security-governance",
+        "responsible-ai",
+        "data-governance",
+        "lake-formation",
+        "iam",
+        "iam-identity-center",
+        "organizations",
+        "kms",
+        "secrets-manager",
+        "macie",
+        "waf",
+        "vpc",
+        "privatelink",
+        "cloudtrail",
+        "multi-tenancy"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": {
+        "en": "Evaluation and testing",
+        "pt-br": "Avaliação e testes"
+      },
+      "goal": {
+        "en": "Measuring quality before and after release.",
+        "pt-br": "Medir a qualidade antes e depois do lançamento."
+      },
+      "units": [
+        "fm-evaluation",
+        "testing-in-pipelines"
+      ]
+    },
+    {
+      "id": "operations",
+      "title": {
+        "en": "Delivery and operations",
+        "pt-br": "Entrega e operação"
+      },
+      "goal": {
+        "en": "Release pipelines, monitoring, tracing and cost.",
+        "pt-br": "Pipelines de lançamento, monitoramento, rastreamento e custo."
+      },
+      "units": [
+        "cloudformation",
+        "cdk",
+        "codepipeline",
+        "codebuild",
+        "codedeploy",
+        "codeartifact",
+        "deployment-strategies",
+        "appconfig",
+        "service-catalog",
+        "cloudwatch",
+        "xray",
+        "adot",
+        "managed-grafana",
+        "genai-observability",
+        "systems-manager",
+        "service-quotas",
+        "billing-and-cost-management"
+      ]
+    },
+    {
+      "id": "reference-architectures",
+      "title": {
+        "en": "Reference architectures",
+        "pt-br": "Arquiteturas de referência"
+      },
+      "goal": {
+        "en": "Complete designs that combine the services above, as scenario questions describe them.",
+        "pt-br": "Arquiteturas completas que combinam os serviços acima, como as questões de cenário descrevem."
+      },
+      "units": [
+        "reference-architectures"
+      ]
+    }
+  ]
+}

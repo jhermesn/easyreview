@@ -39,6 +39,9 @@ facts:
   - id: appsync-events
     text: "AppSync Events broadcasts published events to subscribers over WebSockets and manages the connections and fan-out for you."
     source: https://docs.aws.amazon.com/appsync/latest/eventapi/event-api-welcome.html
+  - id: metering
+    text: "API Gateway meters WebSocket messages in 32 KB steps, so a 33 KB message counts as two; control frames such as ping and pong are not charged."
+    source: https://aws.amazon.com/api-gateway/pricing/
 cards:
   - id: api-gateway-095
     q: "An API Gateway WebSocket API receives JSON messages with an `action` field. How does it send each action to a different backend?"
@@ -79,6 +82,10 @@ cards:
     q: "A team only needs to broadcast events to many browser subscribers and does not want to store connection IDs. Amazon API Gateway WebSocket API or AWS AppSync Events?"
     a: "**AppSync Events.** It manages connections and broadcast.\nA WebSocket API leaves connection tracking and fan-out to your backend."
     facts: [appsync-events, gone]
+  - id: api-gateway-141
+    q: "An app on an API Gateway WebSocket API sends one message per generated token, and message charges are high. What lowers them without ending the live effect?"
+    a: "**Group several small chunks into one message.**\nMessages are metered in 32 KB steps, so one tiny token costs as much as a larger chunk."
+    facts: [metering]
 ---
 A WebSocket API keeps a two-way connection open between a client and API Gateway. API Gateway holds the connection and calls your backend per message, so the backend stays stateless and only needs the connection ID to reply later.
 
@@ -104,6 +111,7 @@ Choose a WebSocket API when your code must handle each message. When you only br
 
 - 2 hours per connection, 10 minutes idle.
 - 128 KB per message, 32 KB per frame.
+- Billing step: 32 KB per message. Ping and pong are free.
 - Callback permission: `execute-api:ManageConnections`.
 
 > **Trap:** An authorizer is not run on every message. If access must end during a session, your backend has to check and disconnect the client.

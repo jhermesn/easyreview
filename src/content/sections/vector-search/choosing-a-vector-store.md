@@ -39,6 +39,12 @@ facts:
   - id: decision
     text: AWS guidance favors an individual vector database when you already run it or need custom retrieval logic, and Bedrock Knowledge Bases when you start fresh and want less to operate.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-comparison.html
+  - id: elasticache
+    text: ElastiCache for Valkey searches vectors in memory at microsecond latency, which suits semantic caching and real-time use, while MemoryDB adds durability to in-memory vector search.
+    source: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html
+  - id: acl
+    text: A managed Bedrock knowledge base can filter results by document-level permissions with access control lists; a customer-managed one does not offer that.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
 cards:
   - id: vector-search-011
     q: "Semantic search on AWS must serve frequent queries at low latency, mixed with full-text search and analytics over a very large set. Which store fits?"
@@ -74,6 +80,14 @@ cards:
     q: "A team starts a new RAG application on AWS, needs no custom retrieval logic and wants the least to operate. Which approach fits?"
     a: "**Bedrock Knowledge Bases** with a quick-created store.\n- Run your own database when you need control or already have one."
     facts: [decision, quick-create]
+  - id: vector-search-090
+    q: "Many employees ask questions over the same documents on AWS, and each person may see only the files they have access to. Which retrieval option has this filtering built in?"
+    a: "An **Amazon Bedrock managed knowledge base** with access control lists.\n- With your own vector store, the application must apply the permissions."
+    facts: [acl]
+  - id: vector-search-091
+    q: "Vector lookups on AWS need microsecond latency for entries that can be recreated. Amazon ElastiCache for Valkey or Amazon MemoryDB?"
+    a: "**ElastiCache for Valkey**.\n- MemoryDB is the choice when the in-memory data must also be durable."
+    facts: [elasticache]
 ---
 Several AWS services can hold vectors. The right one usually follows the data you already have and the way it is queried.
 
@@ -90,7 +104,8 @@ Several AWS services can hold vectors. The right one usually follows the data yo
 | OpenSearch Service | Frequent, low-latency, keyword plus vector | Nodes, or serverless compute and storage |
 | Aurora or RDS for PostgreSQL | Vectors beside relational rows | Instance hours and storage |
 | S3 Vectors | Large or rarely searched sets | Storage, queries, transfer |
-| MemoryDB | Peak performance in memory | Memory on nodes |
+| MemoryDB | Durable data searched in memory | Memory on nodes |
+| ElastiCache for Valkey | Semantic cache, microsecond lookups | Memory on nodes |
 | Neptune Analytics | Vectors with graph relations | Capacity units and storage |
 | DocumentDB | Documents already there | Instances and storage |
 | DynamoDB | Items already there | On-demand table and index usage |
@@ -102,6 +117,7 @@ A store can also sit beside the business database: keep the record in one place,
 - If the question says SQL, joins or transactions, think pgvector, because vectors sit with the rows.
 - If the question says rarely queried and lowest cost, think S3 Vectors, because nothing runs while idle.
 - If the question says relationships between entities, think Neptune Analytics, because it combines graph and similarity.
+- If the question says results filtered by document permissions, think a managed Bedrock knowledge base with ACLs, because the filter is built in.
 - If the question says data already in DynamoDB or DocumentDB, think their own vector indexes, because nothing needs copying.
 
 ### Remember
@@ -111,4 +127,4 @@ A store can also sit beside the business database: keep the record in one place,
 - DynamoDB vector indexes: August 2026, on-demand only.
 - Quick-create stores: OpenSearch Serverless, Aurora PostgreSQL Serverless, S3 Vectors among them.
 
-> **Trap:** A service that supports vector search is not always a supported store for a Bedrock knowledge base. MemoryDB, DocumentDB and DynamoDB are not on that list.
+> **Trap:** A service that supports vector search is not always a supported store for a Bedrock knowledge base. MemoryDB, ElastiCache, DocumentDB and DynamoDB are not on that list.

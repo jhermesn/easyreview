@@ -12,6 +12,12 @@ facts:
   - id: with-agentcore
     text: For tasks that need reasoning, tools or several steps, AWS suggests running the agent on AgentCore and defining its logic with a framework such as Strands.
     source: https://docs.aws.amazon.com/decision-guides/latest/generative-ai-on-aws-how-to-choose/guide.html#understand
+  - id: multimodal
+    text: "Strands Agents can process several kinds of input, including text, images and speech."
+    source: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html#strands-agents
+  - id: langchain
+    text: "LangChain is an open source framework that links steps into chains, from the user's query to the model's output, and connects models with external data."
+    source: https://aws.amazon.com/what-is/langchain/
 cards:
   - id: strands-agents-001
     q: A developer wants an open source, AWS-originated SDK to write agent logic in code, with MCP tools and multi-agent patterns. Which fits?
@@ -43,5 +49,7 @@ Strands Agents is a code framework for agents: you give it a model, a prompt and
 ### Remember
 
 - Model-first design; native MCP; Swarm, Graph and Workflow patterns.
+- Input can be text, images and speech, if the chosen model supports them.
+- LangChain is another open source framework: you define the chain of steps, while Strands lets the model lead.
 
 > **Trap:** Strands is a framework, not a runtime. Run it on AgentCore, Lambda or your own compute.

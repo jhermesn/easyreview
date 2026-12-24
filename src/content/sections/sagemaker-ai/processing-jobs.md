@@ -36,6 +36,9 @@ facts:
   - id: monitoring-closed
     text: "Amazon SageMaker Clarify and Model Monitor are no longer open to new customers since July 30, 2026."
     source: https://aws.amazon.com/sagemaker/ai/features/
+  - id: fail-step
+    text: "A Fail step stops a SageMaker Pipelines run when a condition is not met and can record your own error message."
+    source: https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps-types.html
 cards:
   - id: sagemaker-ai-052
     q: "A Python script must prepare a large S3 dataset for training on temporary instances that stop when it finishes. Which SageMaker AI feature fits?"
@@ -66,6 +69,10 @@ cards:
     q: "A new account wants bias and drift checks but cannot adopt SageMaker Clarify or Model Monitor. Can SageMaker Processing still run such checks?"
     a: "Yes, with your own or open source code.\nA processing job runs any script or image; the two managed features are closed to new customers."
     facts: [monitoring-closed, own-image, purpose]
+  - id: sagemaker-ai-152
+    q: "A SageMaker pipeline should register the model if evaluation passes and end as failed, with a reason, if it does not. Which steps express this?"
+    a: "A **condition step** after evaluation, with the register step on one branch and a **Fail step** on the other."
+    facts: [fail-step]
 ---
 A SageMaker Processing job runs a script in a container on instances that exist only for that job. It is the usual step for preparing data before training and for evaluating a model after it.
 

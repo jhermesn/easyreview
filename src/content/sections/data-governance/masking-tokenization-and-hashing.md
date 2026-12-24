@@ -51,6 +51,9 @@ facts:
   - id: databrew-hash
     text: "The DataBrew CRYPTOGRAPHIC_HASH step uses HMAC_SHA256 by default, with the key in AWS Secrets Manager. The plain MD5 and SHA options need no secret."
     source: https://docs.aws.amazon.com/databrew/latest/dg/recipe-actions.CRYPTOGRAPHIC_HASH.html
+  - id: databrew-irreversible
+    text: "In a DataBrew job output, redacted, replaced and hashed values cannot be recovered. When the original is needed later, encrypt the column instead."
+    source: https://aws.amazon.com/blogs/big-data/introducing-pii-data-identification-and-handling-using-aws-glue-databrew/
 cards:
   - id: data-governance-002
     q: Does Amazon Redshift dynamic data masking erase the original personal value from the database?
@@ -96,6 +99,10 @@ cards:
     q: "An AWS Glue DataBrew recipe must replace a column with hashes that need a secret to reproduce. Which step fits, and where is the secret?"
     a: "`CRYPTOGRAPHIC_HASH` with an HMAC algorithm; `HMAC_SHA256` is the default. The key is in AWS Secrets Manager."
     facts: [databrew-hash]
+  - id: data-governance-057
+    q: "An approved application must read the original values of a column later. Should an AWS Glue DataBrew recipe hash or encrypt it?"
+    a: "**Encrypt** it, because DataBrew can decrypt with the key.\nRedacted, replaced and hashed values cannot be recovered."
+    facts: [databrew-irreversible, decrypt]
 ---
 Masking limits what a reader sees. Tokenization replaces an identifier with a substitute, while encryption supports recovery with a key. Choose according to whether users need a partial display, matching identifiers or authorized recovery.
 
@@ -136,6 +143,7 @@ A plain hash hides a value only when nobody can guess it. Short or predictable v
 
 - DataBrew `CRYPTOGRAPHIC_HASH`: `HMAC_SHA256` by default, key in AWS Secrets Manager.
 - Dynamic masking preserves stored originals.
+- DataBrew redaction, replacement and hashing are irreversible. Encryption is reversible with the key.
 - Deterministic encryption retains equality; probabilistic encryption changes ciphertext between applications.
 - Glue Detect PII can replace a detected value with SHA-256 output.
 - Substitution creates plausible replacements; shuffling redistributes existing column values.

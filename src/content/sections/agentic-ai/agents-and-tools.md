@@ -33,6 +33,9 @@ facts:
   - id: autonomy
     text: An AI agent chooses the next action toward a goal set by people and carries it out without continuous human oversight.
     source: https://aws.amazon.com/what-is/ai-agents/
+  - id: exact-math
+    text: "A code tool, such as AgentCore Code Interpreter, gives agents precise calculations that are hard to get from the model's reasoning alone."
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html
 cards:
   - id: agentic-ai-001
     q: What makes an AI agent different from a single call to a foundation model?
@@ -77,6 +80,11 @@ cards:
     q: A business needs a system that reads a return request, checks the policy, issues the refund and informs the customer. Is a predictive model enough?
     a: No. A predictive model gives a score for someone else to act on. A process carried out across several steps and systems needs an agent or a workflow.
     facts: [autonomy, how-much, workflow]
+  - id: agentic-ai-126
+    q: "An AI agent must report exact totals from many numbers, and the model sometimes gets them wrong. What should be added?"
+    a: "A **code or calculator tool**, such as AgentCore Code Interpreter.\nA longer prompt does not make the arithmetic exact."
+    trap: true
+    facts: [exact-math]
 ---
 An agent is a foundation model given a goal, tools and memory, running in a loop: think, act, observe, repeat. The Model Context Protocol (MCP) standardizes how agents reach tools and data.
 
@@ -101,6 +109,7 @@ An agent is a foundation model given a goal, tools and memory, running in a loop
 
 - If the question says connect an agent to many tools and data sources in a standard way, think MCP.
 - If the question says the system decides its own steps and calls tools, think AI agent.
+- If the question says exact counts or arithmetic, think a code tool, because reasoning alone is not reliable for them.
 - If the question says limit what an agent can do, think permissions outside the model, because instructions in a prompt can be ignored.
 - If the question says steps are fixed and known, think a predefined workflow.
 - If the question says a person must approve risky actions, think human-in-the-loop.

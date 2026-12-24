@@ -36,6 +36,15 @@ facts:
   - id: flow-sfn-token
     text: A Step Functions task with a task token pauses the workflow until the token is returned, for example after an external process or a person responds.
     source: https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html
+  - id: flow-expression
+    text: Every input expression of a Bedrock Flows node must begin with $.data, which stands for the whole input that reaches the node.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/flows-expressions.html
+  - id: flow-scalar
+    text: When the whole input of a Bedrock Flows node is a string, number or boolean, $.data is the only valid expression; field and index paths work on objects and arrays.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/flows-expressions.html
+  - id: flow-api
+    text: The CreateFlow API takes a flow definition that lists the nodes and the connections between them, as an alternative to designing the flow in the console.
+    source: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateFlow.html
 cards:
   - id: prompt-engineering-032
     q: A Bedrock flow must send complaints to one prompt and all other messages to another. Which node fits?
@@ -71,6 +80,15 @@ cards:
     q: A prompt chain needs retries on failed steps and a pause until a manager approves. Bedrock Flows or Step Functions?
     a: "**Step Functions**.\nIt retries and catches errors, and a task token pauses the run until someone answers."
     facts: [flow-sfn-errors, flow-sfn-token]
+  - id: prompt-engineering-079
+    q: "A Bedrock Flows node receives a plain string, and its input expression is `$.data.name`. Why does the flow fail, and what should the expression be?"
+    a: "A string has no fields, so the only valid expression is **`$.data`**.\n- Send an object if the node needs a named field."
+    trap: true
+    facts: [flow-expression, flow-scalar]
+  - id: prompt-engineering-080
+    q: "A team wants to keep Amazon Bedrock flows in source control and create them from a pipeline, without the console builder. What does it use?"
+    a: "The **CreateFlow** API, with a definition of nodes and connections."
+    facts: [flow-api]
 ---
 Some tasks need several steps: classify, retrieve, write, check. Amazon Bedrock Flows draws those steps as nodes linked together, so people who author prompts can see and change the chain.
 
@@ -108,6 +126,7 @@ A check placed between two prompt nodes, in a Lambda or inline code node, stops 
 
 ### Remember
 
+- Expressions start with `$.data`. For a string, number or boolean input, nothing may follow it.
 - Versions are immutable; aliases move.
 - InvokeFlow: up to 1 hour. Flow execution: up to 24 hours, preview.
 - Inline code: preview, Python only, not in async runs.

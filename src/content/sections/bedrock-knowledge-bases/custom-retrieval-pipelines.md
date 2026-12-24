@@ -33,6 +33,27 @@ facts:
   - id: results
     text: "Each Retrieve result carries the text or image, its metadata, the source location and a relevance score."
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html
+  - id: score
+    text: "The score of a retrieval result states how relevant the chunk is to the query."
+    source: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_KnowledgeBaseRetrievalResult.html
+  - id: drop-chunks
+    text: "Sending raw top results to the model lets weak passages push out strong ones; reranking or a relevance filter first keeps the context smaller and more precise."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf03-bp03.html
+  - id: duplicates
+    text: "Duplicate chunks have nearly identical embeddings, so the copies arrive together in the top results and crowd out other content."
+    source: https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/data-pipelines-and-lineage
+  - id: vocabulary
+    text: "Embedding a question as typed can miss documents that use other terms, so AWS advises reformulating the query before each retrieval."
+    source: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf03-bp03.html
+  - id: keywords
+    text: "A rewriting prompt can also return a list of keywords for the keyword side of hybrid search and a product name for a filter."
+    source: https://aws.amazon.com/blogs/machine-learning/from-rag-to-fabric-lessons-learned-from-building-real-world-rags-at-genaiic-part-1/
+  - id: key-phrases
+    text: "Amazon Comprehend returns the key phrases of a text, each with a confidence score, without a prompt."
+    source: https://docs.aws.amazon.com/comprehend/latest/dg/how-key-phrases.html
+  - id: scope-check
+    text: "ApplyGuardrail assesses text with policies such as denied topics without invoking a foundation model, so it can run before retrieval."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html
 cards:
   - id: bedrock-knowledge-bases-064
     q: "A chat over an Amazon Bedrock knowledge base retrieves noise for follow-ups such as \"and for the other plan?\". What do you add before the search?"
@@ -63,6 +84,27 @@ cards:
     q: "A retrieval API in front of an Amazon Bedrock knowledge base must let callers cite or discard passages. What should it pass through?"
     a: "The source location, metadata and score of each result."
     facts: [results]
+  - id: bedrock-knowledge-bases-087
+    q: "A passage from an Amazon Bedrock knowledge base has a very high retrieval score. Does that show its content is correct?"
+    a: "No. The score is about **relevance to the query**.\nCheck truth with grounding checks, trusted sources or review."
+    trap: true
+    facts: [score]
+  - id: bedrock-knowledge-bases-088
+    q: "The top passages for an Amazon Bedrock prompt include near copies and weak matches. What should a custom pipeline do before it builds the prompt?"
+    a: "**Remove copies and drop passages below a relevance threshold**, after reranking if needed.\nThe context gets smaller and the strong passages stay."
+    facts: [drop-chunks, duplicates]
+  - id: bedrock-knowledge-bases-089
+    q: "Casual user questions use none of the terms in formal documents indexed for an Amazon Bedrock application. Which step helps vector search most directly?"
+    a: "**Reformulate the question** in the vocabulary of the documents, then embed it.\nThe raw wording can miss passages that say the same thing differently."
+    facts: [vocabulary]
+  - id: bedrock-knowledge-bases-090
+    q: "Hybrid search for an Amazon Bedrock application needs exact terms from long questions. How can the pipeline get them?"
+    a: "Have the rewriting model return a **keyword list**, or call **Amazon Comprehend** key phrase detection.\nThe same step can return values for metadata filters."
+    facts: [keywords, key-phrases, rewrite]
+  - id: bedrock-knowledge-bases-091
+    q: "Many questions to an Amazon Bedrock retrieval application have nothing to do with its documents. How can they be turned away before a search is paid for?"
+    a: "Check the question first with **ApplyGuardrail** and a denied topic, or with a small classifier.\nRetrieval runs only for questions in scope."
+    facts: [scope-check]
 ---
 Some applications need more than one search call: they rewrite the question, search several places, merge the results or offer search to many agents.
 
@@ -75,10 +117,11 @@ Some applications need more than one search call: they rewrite the question, sea
 
 ### How it works
 
-1. Rewrite or expand the question.
-2. Search each store, in parallel where possible.
-3. Merge with normalization, rank fusion or one rerank pass.
-4. Return passages with source and score.
+1. Turn away questions outside the scope of the documents.
+2. Rewrite or expand the question in the words of the documents, and extract keywords and filter values.
+3. Search each store, in parallel where possible.
+4. Merge with normalization, rank fusion or one rerank pass, then drop copies and weak passages.
+5. Return passages with source and score.
 
 ### Exam cues
 
@@ -86,10 +129,13 @@ Some applications need more than one search call: they rewrite the question, sea
 - If the question says combine results of different engines, think rank fusion or reranking, because raw scores don't compare.
 - If the question says agents share one search capability, think AgentCore Gateway, because it exposes the knowledge base as MCP tools to any client.
 - If the question says keep latency low, think fewer steps, because each one adds time.
+- If the question says repeated or weak passages fill the prompt, think a relevance filter and removal of copies, because raw top results let them push out better ones.
+- If the question says irrelevant questions reach the search, think a scope check first, because ApplyGuardrail needs no model call.
 
 ### Remember
 
 - Use a small model for rewriting.
+- A retrieval score measures relevance, not truth.
 - Put identity filters in your own service, never in the model's hands.
 - Skip rewriting and expansion for short, clear lookups.
 

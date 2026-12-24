@@ -100,7 +100,7 @@ Chunking decides which piece of a document can be found and how much of it reach
 
 - If the question says precise matching and wide context, think hierarchical chunking, because it matches a child and returns the parent.
 - If the question says topics change inside one document, think semantic chunking, because it splits by meaning.
-- If the question says documents are pre-split, think no chunking, because each file stays whole.
+- If the question says documents are pre-split, or each record is already a short, complete statement, think no chunking with one file per record, because each file stays whole.
 - If the question says change the chunking of existing data, think new data source, because the setting is locked.
 - If the question says semantic chunks miss context between neighboring sentences, think a larger buffer size, because more surrounding sentences are embedded together.
 

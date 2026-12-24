@@ -39,6 +39,15 @@ facts:
   - id: scans
     text: "Amazon Textract extracts text from images and scans of documents."
     source: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  - id: threshold
+    text: "To find protected health information, AWS says a low confidence threshold may be better, so that more of it is caught."
+    source: https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-phi.html
+  - id: batch-size
+    text: "A Comprehend Medical batch job analyzes up to 10 GB of documents stored in Amazon S3."
+    source: https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-batchapi.html
+  - id: vpc-endpoint
+    text: "An interface VPC endpoint (AWS PrivateLink) reaches the Comprehend Medical APIs from a VPC, and the traffic does not leave the Amazon network."
+    source: https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-vpcendpoints.html
 cards:
   - id: comprehend-026
     q: "Clinical notes must be de-identified, and no other medical information is needed. Which Amazon Comprehend Medical operation fits?"
@@ -75,6 +84,15 @@ cards:
     q: "Thousands of clinical notes in S3 need PHI detection with Amazon Comprehend Medical. What do you run?"
     a: "A batch job with `StartPHIDetectionJob`."
     facts: [batch]
+  - id: comprehend-036
+    q: "A pipeline removes patient data from notes with Amazon Comprehend Medical DetectPHI and must miss as little as possible. High or low confidence threshold?"
+    a: "**Low**. It catches more protected health information, at the price of more false matches.\nAdd human review for compliance uses."
+    trap: true
+    facts: [threshold, review]
+  - id: comprehend-037
+    q: "Clinical notes must reach Amazon Comprehend Medical from private subnets without an internet path. What fits?"
+    a: "An **interface VPC endpoint** (AWS PrivateLink).\nIt needs no internet gateway or NAT device."
+    facts: [vpc-endpoint]
 ---
 Amazon Comprehend Medical reads clinical text and returns medical entities, protected health information (PHI) and links to standard code systems.
 
@@ -103,6 +121,8 @@ Amazon Comprehend Medical reads clinical text and returns medical entities, prot
 ### Remember
 
 - US English text only.
+- Batch jobs: up to 10 GB from Amazon S3.
+- To miss less patient data, use a low confidence threshold.
 - Traits such as negation change the meaning of an entity.
 - HIPAA eligible is not the same as compliant.
 

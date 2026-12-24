@@ -119,6 +119,9 @@ facts:
   - id: query-case-order
     text: "When query strings are part of the cache key, CloudFront treats a different case or order of parameter names and values as different requests and stores a separate object for each."
     source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.html#query-string-parameters-optimizing-caching
+  - id: origin-types
+    text: "CloudFront origins include Amazon S3 buckets, Application and Network Load Balancers, API Gateway, Lambda function URLs and EC2 instances."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistS3AndCustomOrigins.html
 cards:
   - id: cloudfront-001
     q: What decides which CloudFront origin and settings handle a request?
@@ -275,6 +278,7 @@ CloudFront maps viewer IP addresses to countries for its distribution-wide geogr
 ### Remember
 
 - The first matching behavior wins; the default `*` rule is last.
+- Origins: S3, load balancers, API Gateway, Lambda function URLs, EC2 or any public HTTP server.
 - Minimum, default and maximum TTLs must all be zero to disable caching.
 - `CachingOptimized` has a one-second minimum TTL, even with origin `private`, `no-cache` or `no-store` directives.
 - Cache key values are forwarded automatically.

@@ -39,6 +39,9 @@ facts:
   - id: scp-limit
     text: Service control policies set the maximum available permissions for IAM users and roles of member accounts; they grant nothing and do not affect the management account.
     source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  - id: validate-template
+    text: "The CloudFormation ValidateTemplate call checks a template for syntax errors: whether it is valid JSON or YAML."
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-validate-template.html
 cards:
   - id: cloudformation-249
     q: A team changes its CloudFormation Guard rules often and wants to know that a change did not break them before any Hook uses them. What should the pipeline run?
@@ -74,6 +77,11 @@ cards:
     a: "A **service control policy**.\nHooks run on CloudFormation and Cloud Control API operations. An SCP limits what member account principals can do."
     trap: true
     facts: [scp-limit, hooks-terraform]
+  - id: cloudformation-271
+    q: "A pipeline runs CloudFormation ValidateTemplate on every template. Does this stop templates that break the encryption rules of the company?"
+    a: "No. It checks **syntax** only.\nAdd policy rules with CloudFormation Guard in the pipeline."
+    trap: true
+    facts: [validate-template, guard-in-pipeline]
 ---
 Policy as code turns a written rule into an automatic check. The same rule can run at several points: while code is written, in the pipeline, right before provisioning and on live resources.
 
@@ -106,6 +114,7 @@ Policy as code turns a written rule into an automatic check. The same rule can r
 
 - Hook exceptions can be stack name or stack role filters.
 - SCPs grant nothing and do not affect the management account.
+- `ValidateTemplate` checks syntax, not policy.
 - A pipeline check does not protect against changes made outside the pipeline.
 
 > **Trap:** A passing lint does not mean the template follows your policy, and a passing Guard run does not mean the template is valid.

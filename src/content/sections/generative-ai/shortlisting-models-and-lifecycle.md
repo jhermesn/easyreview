@@ -33,6 +33,12 @@ facts:
   - id: latency
     text: "Time to first token measures the wait for the first output, and tokens per second measures the generation speed after it."
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html
+  - id: api-support
+    text: "The APIs that a Bedrock model supports (Invoke, Converse, Chat Completions, Responses, Messages) differ from model to model. The API compatibility tables list them."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/models-api-compatibility.html
+  - id: endpoint-support
+    text: "The endpoint also matters: bedrock-mantle offers the Responses, Chat Completions and Messages APIs, but not InvokeModel or Converse."
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html
 cards:
   - id: generative-ai-054
     q: A team has many candidate models on Amazon Bedrock and needs image input and long documents. What should it filter on before comparing quality?
@@ -69,6 +75,10 @@ cards:
     q: Users of an Amazon Bedrock chat complain that nothing appears for several seconds, though text then streams quickly. Which latency measure should the team compare between models?
     a: "**Time to first token**.\nTokens per second describes the speed after it."
     facts: [latency]
+  - id: generative-ai-071
+    q: "A client application can speak only the OpenAI Chat Completions format. What should a team check first when it picks an Amazon Bedrock model?"
+    a: "That the model **supports that API** on the endpoint it will use.\nThe support differs by model, so check it before any benchmark."
+    facts: [api-support, endpoint-support]
 ---
 Choosing a model starts by removing the ones that cannot do the job, then comparing the rest on your own work. The choice has an end date, so plan the replacement.
 
@@ -89,6 +99,7 @@ Choosing a model starts by removing the ones that cannot do the job, then compar
 ### Exam cues
 
 - If the question says the model cannot accept images or long files, think hard limits first.
+- If the question says the client has a fixed API format, think API compatibility first, because not every model supports every API.
 - If the question says pick the best for our documents, think tests on your own data.
 - If the question says access denied on first use, think Marketplace permissions or the use case form.
 - If the question says a model not in the serverless catalog, think Bedrock Marketplace.

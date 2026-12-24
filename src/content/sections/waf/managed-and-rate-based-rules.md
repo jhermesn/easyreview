@@ -48,6 +48,12 @@ facts:
   - id: group-default-action
     text: "An AWS WAF rule group can be reused in web ACLs and has no default action of its own; individual rules specify their actions."
     source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-groups.html
+  - id: attach-points
+    text: "A web ACL can be attached to an Amazon CloudFront distribution as well as to an API Gateway REST API."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  - id: cloudfront-first
+    text: "With AWS WAF on a CloudFront distribution, requests can be blocked before they reach your servers."
+    source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-awswaf.html
 diagrams: []
 cards:
   - id: waf-002
@@ -95,6 +101,10 @@ cards:
     q: "A team reuses an AWS WAF rule group in several web ACLs. Can it set a fallback default action inside that group?"
     a: "No. A rule group has no default action; its individual rules have actions."
     facts: [group-default-action]
+  - id: waf-048
+    q: "A public application uses Amazon CloudFront in front of API Gateway. Where should the AWS WAF web ACL go to stop bad requests as early as possible?"
+    a: "On the **CloudFront distribution**.\nBad requests are then blocked before they reach the API. A web ACL on the REST API acts later."
+    facts: [attach-points, cloudfront-first]
 ---
 AWS WAF managed rule groups provide maintained sets of request checks. Rate-based rules control high request volumes. Use both when an application faces exploit attempts as well as floods.
 
@@ -121,6 +131,7 @@ A scope-down statement can also restrict a managed rule group to matching reques
 - If the question says many IPs flood one login path below each IP's limit, think Count all with a path scope-down statement, because all matching login traffic shares the counter.
 - If the question says a managed rule group should inspect only one path, think a scope-down statement, because the group evaluates only matching requests.
 - If the question says bots hide their identity, think Bot Control Targeted protection, because it adds detection for bots that do not identify themselves.
+- If the question says block bad requests as early as possible, think a web ACL on CloudFront, because requests stop before they reach the API.
 
 ### Remember
 

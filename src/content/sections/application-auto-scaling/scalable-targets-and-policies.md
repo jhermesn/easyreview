@@ -73,6 +73,9 @@ facts:
     text: Predictive scaling defaults to ForecastOnly; ForecastAndScale enables capacity changes based
       on forecasts.
     source: https://docs.aws.amazon.com/autoscaling/application/APIReference/API_PredictiveScalingPolicyConfiguration.html
+  - id: plan-strategies
+    text: "An AWS Auto Scaling scaling plan has three ready strategies: 40 percent utilization to favor availability, 50 percent to balance availability and cost, and 70 percent to favor cost."
+    source: https://docs.aws.amazon.com/autoscaling/plans/userguide/gs-configure-scaling-plan.html
 diagrams:
   - id: application-scaling-loop
     title: Target tracking adjusts ECS service task count
@@ -191,6 +194,10 @@ cards:
     facts:
       - predictive
       - predictive-mode
+  - id: application-auto-scaling-012
+    q: "An application behind an AWS Auto Scaling scaling plan has sudden traffic peaks, and availability matters more than cost. Which strategy fits?"
+    a: "**Optimize for availability**, which keeps utilization at 40 percent and leaves spare capacity.\nOptimize for cost keeps 70 percent."
+    facts: [plan-strategies]
 ---
 Application Auto Scaling changes a supported resource's capacity as demand changes. It scales an application's resource dimension, such as an ECS service's task count or DynamoDB provisioned capacity. A scalable dimension is the particular capacity value the service can change.
 
@@ -221,6 +228,7 @@ Scaling out adds capacity; scaling in removes it. Target tracking needs a metric
 ### Remember
 
 - A scalable target needs namespace, resource ID, dimension, minimum and maximum.
+- Scaling plan targets: 40 percent for availability, 50 percent balanced, 70 percent for cost.
 - Default target tracking cooldown: 300 seconds for ECS and Aurora; 0 or null for DynamoDB and Lambda provisioned concurrency.
 - With multiple target tracking policies, any can scale out; all policies with scale-in enabled must agree to scale in.
 - Predictive scaling defaults to `ForecastOnly`. `ForecastAndScale` enables forecast-driven scaling. Predictive scaling alone does not remove ECS tasks.

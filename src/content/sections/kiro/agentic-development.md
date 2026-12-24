@@ -12,6 +12,9 @@ facts:
   - id: assistant
     text: Software development assistance is served by an AI assistant such as Kiro, without building your own application on Amazon Bedrock.
     source: https://docs.aws.amazon.com/decision-guides/latest/generative-ai-on-aws-how-to-choose/guide.html#consider
+  - id: toolkit
+    text: The Agent Toolkit for AWS gives existing coding agents, such as Kiro, skills and a connection to the AWS MCP Server; it is not an agent itself and adds no permissions beyond your IAM identity.
+    source: https://docs.aws.amazon.com/agent-toolkit/latest/userguide/what-is-agent-toolkit.html
 cards:
   - id: kiro-001
     q: A development team wants an AI-powered environment that plans, writes and tests code with agents and connects to tools over MCP. Which AWS offering fits?
@@ -26,6 +29,10 @@ cards:
     a: "Usually not. A ready-made assistant such as Kiro covers software development help."
     trap: true
     facts: [assistant]
+  - id: kiro-017
+    q: "A team keeps its own AI coding agent and wants it to use current AWS documentation and work in its AWS account. What does it add?"
+    a: "The **Agent Toolkit for AWS**, with skills and the AWS MCP Server.\n- IAM still decides what the agent may do."
+    facts: [toolkit]
 revised:
   - date: 2026-12-11
     note: "Flashcards were rewritten to match the depth of every exam that maps this section."
@@ -41,6 +48,7 @@ Kiro brings agents into software development: they help plan features, write and
 
 ### Exam cues
 
+- If the question says connect an existing coding agent to AWS, think Agent Toolkit for AWS.
 - If the question says agentic coding environment or AI help to build software, think Kiro.
 
 ### Remember

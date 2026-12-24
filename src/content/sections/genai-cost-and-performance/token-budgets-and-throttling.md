@@ -39,6 +39,12 @@ facts:
   - id: increase
     text: AWS advises requesting quota increases ahead of time for each model and inference profile you might use; on-demand per-model quotas are generally not adjustable.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html
+  - id: bot
+    text: The Bot Control managed rule group of AWS WAF manages requests from bots, which can consume excess resources.
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-bot.html
+  - id: waf-rate
+    text: "A rate-based rule in AWS WAF counts incoming requests and limits them when they arrive too fast."
+    source: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html
 cards:
   - id: genai-cost-and-performance-025
     q: Two applications in one AWS account call the same Amazon Bedrock model in one Region the same way. A bulk job in one causes throttling in the other. Why?
@@ -75,6 +81,14 @@ cards:
     q: A team expects an Amazon Bedrock traffic peak at a product launch. What should be prepared about quotas?
     a: "Request increases **ahead of time** for each model and profile used, where adjustable, and alarm before the limit."
     facts: [increase, alarms]
+  - id: genai-cost-and-performance-060
+    q: "An Amazon API Gateway REST API should reject very long prompts before a model is called. What does a JSON schema model offer, and what can it not count?"
+    a: "A **`maxLength`** on the prompt field, so the API returns 400 before the integration.\n- It counts characters. Exact token limits need `CountTokens` or application code."
+    facts: [validation]
+  - id: genai-cost-and-performance-061
+    q: "A public chatbot on AWS gets automated traffic at night, and the model bill grows. Which controls lower the cost?"
+    a: "**AWS WAF** rate rules and Bot Control in front, **sign-in**, and a **token budget per user**.\n- WAF counts requests, so it cannot limit tokens by itself."
+    facts: [waf-rate, bot, tokens-not-rpm]
 ---
 Bedrock limits an account, not your end users. A fair and affordable application counts tokens per user and per application itself, and refuses calls before the model is reached.
 
@@ -89,6 +103,8 @@ Bedrock limits an account, not your end users. A fair and affordable application
 | Control | Limits | Gap |
 |---|---|---|
 | Bedrock quota | Account use of a model per minute | No per-user share |
+| Request schema (`maxLength`) | Characters in the prompt | Not tokens |
+| AWS WAF rate and bot rules | Automated traffic | Not tokens |
 | Usage plan | Requests per API key | Best-effort, not tokens |
 | Own token counter | Tokens per user or app, at once | You build and run it |
 | AWS Budgets | Spend | AI cost budgets block at account level only |

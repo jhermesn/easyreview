@@ -33,6 +33,9 @@ facts:
   - id: disconnect
     text: A Lambda streaming response is not stopped when the calling client's connection breaks, and you are billed for the full function duration.
     source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html
+  - id: invoke-stream-errors
+    text: "An InvokeModelWithResponseStream response can carry an internal server error or a model stream error as an event, and AWS says to retry the request in both cases."
+    source: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModelWithResponseStream.html
 cards:
   - id: bedrock-080
     q: Users of an Amazon Bedrock chat app stare at a blank screen until long answers are complete. What change shows text sooner?
@@ -66,6 +69,16 @@ cards:
     a: "No. The streamed response is not stopped by a broken connection.\nYou pay for the full duration, so keep the function timeout sensible."
     trap: true
     facts: [disconnect]
+  - id: bedrock-156
+    q: "An Amazon Bedrock response stream fails after half of the text was shown. Should the application append the output of a retry to that text?"
+    a: "No. A retry is a **new request** that starts its answer again.\nReplace the partial text, or readers see parts twice."
+    trap: true
+    facts: [invoke-stream-errors, stream-errors]
+  - id: bedrock-157
+    q: "Code retries only the call that opens an Amazon Bedrock response stream. Which failures does it miss?"
+    a: "Errors that arrive as **events inside the stream**.\nHandle them while reading. If no text was sent on yet, retry on the server with backoff."
+    trap: true
+    facts: [invoke-stream-errors, stream-errors]
 ---
 Streaming sends a model's answer in pieces while it is generated, so a person can start reading early. The stop reason then tells the application whether the answer is complete or needs action.
 
@@ -95,6 +108,7 @@ Streaming sends a model's answer in pieces while it is generated, so a person ca
 
 - Temperature, top P and top K shape sampling.
 - Errors can arrive inside an open stream.
+- After a stream error, start a new request and replace the partial answer.
 - Lambda keeps running and billing when the client disconnects.
 
 > **Trap:** An HTTP success at the start of a stream does not mean the answer will be complete.

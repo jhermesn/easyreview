@@ -39,6 +39,15 @@ facts:
   - id: private-dns
     text: On-premises networks cannot use the VPC's Route 53 Resolver directly; to reach a VPC endpoint from there you can use Route 53 Resolver endpoints and rules.
     source: https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html
+  - id: govcloud
+    text: "Amazon Bedrock runs in both AWS GovCloud (US) Regions with some differences, for example no Bedrock Marketplace and no Data Automation in GovCloud (US-East); model availability differs by Region."
+    source: https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-bedrock.html
+  - id: rack-capacity
+    text: "Compute and storage on an Outpost are finite and set by the racks installed, so plan for the first workloads, growth and spare capacity for failures."
+    source: https://docs.aws.amazon.com/whitepapers/latest/aws-outposts-high-availability-design/aws-outposts-high-availability-design.html
+  - id: wavelength-split
+    text: "A Wavelength Zone can run the parts of an application that need low latency, while they keep using services in the parent Region."
+    source: https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html
 cards:
   - id: genai-architecture-054
     q: A regulation says Amazon Bedrock prompts must be processed in one named Region only. Which inference option fits?
@@ -78,6 +87,19 @@ cards:
     q: On-premises servers connected by Direct Connect cannot resolve the name of an Amazon Bedrock interface endpoint in a VPC. What can be added?
     a: "**Route 53 Resolver endpoints** and rules.\nThe VPC's own resolver is not usable from outside the VPC."
     facts: [private-dns]
+  - id: genai-architecture-066
+    q: "A design uses several Amazon Bedrock features in a commercial Region and must move to AWS GovCloud (US). What should be checked first?"
+    a: "**Model and feature availability** in the GovCloud Region.\nBedrock runs there, but some features and models are missing."
+    facts: [govcloud]
+  - id: genai-architecture-067
+    q: "A self-hosted model, an embedding model and a vector store will run on an AWS Outposts rack. Can the team add capacity on demand at peak, as in a Region?"
+    a: "No. The rack's capacity is **finite**.\nSize it for all three plus growth and spare hosts before ordering."
+    trap: true
+    facts: [rack-capacity]
+  - id: genai-architecture-068
+    q: "A mobile app on a carrier network needs fast light processing and also a large model on Amazon Bedrock. How should the work be split?"
+    a: "Run the light, latency-sensitive steps in the **Wavelength Zone** and call the model in the **parent Region**."
+    facts: [wavelength-split]
 ---
 Residency rules say where data may rest and where it may be processed. Edge and hybrid designs put the model or the data near users or on site when a Region alone does not meet the rule or the latency.
 
@@ -111,5 +133,7 @@ A small model at the edge can handle routine work when the link is slow or the d
 - In-Region: one Region. Geographic: one geography. Global: anywhere supported.
 - Invocation logs stay in the same account and Region.
 - Fully local RAG keeps the model and vector store on the rack.
+- Outposts capacity does not burst: size it before deployment.
+- GovCloud (US): Bedrock in both Regions, fewer features.
 
 > **Trap:** A hybrid design is not a local design. Check which component in the Region sees the prompt.

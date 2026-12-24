@@ -39,6 +39,12 @@ facts:
   - id: appsync-broadcast
     text: "AppSync Events broadcasts published events to large numbers of subscribers."
     source: https://docs.aws.amazon.com/appsync/latest/eventapi/event-api-welcome.html
+  - id: template-reshape
+    text: "With a non-proxy integration, a mapping template can transform the body of the integration response."
+    source: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html
+  - id: no-retry
+    text: "API Gateway always passes an error from a synchronous Lambda call back to the requester instead of retrying it."
+    source: https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html
 cards:
   - id: api-gateway-104
     q: "An API Gateway REST API with Lambda proxy integration must show generated text to the user as it is produced. What do you change?"
@@ -80,6 +86,15 @@ cards:
     q: "A custom Amazon CloudFront distribution sits in front of a streaming Regional API Gateway REST API, and long pauses end the stream. What else must be raised?"
     a: "**The CloudFront response timeout.**\nWithout it you don't get an idle timeout above 30 seconds."
     facts: [cloudfront-idle]
+  - id: api-gateway-142
+    q: "A model call behind Amazon API Gateway and Lambda sometimes times out. Will API Gateway retry it?"
+    a: "**No.** It returns the error to the client.\nPut retries with backoff in the client, the SDK or a workflow, and use streaming or a queue for long answers."
+    trap: true
+    facts: [no-retry, stream-limits, async-queue]
+  - id: api-gateway-143
+    q: "Which layer should reshape fields of a model response, and which should judge whether its content is acceptable, behind an Amazon API Gateway REST API?"
+    a: "A **mapping template** can reshape a non-proxy response.\nJudge content in a **guardrail or function**: a template does not understand text and does not work with streaming."
+    facts: [template-reshape, stream-unsupported]
 ---
 By default API Gateway waits for the whole backend response before sending it, within size and time limits. Streaming sends chunks as they arrive. When the work outlasts even that, split the request from the result.
 
@@ -110,5 +125,6 @@ By default API Gateway waits for the whole backend response before sending it, w
 - Streaming: REST only, proxy only, up to 15 minutes.
 - Idle: 5 minutes Regional and private, 30 seconds edge-optimized.
 - First 10 MB unrestricted, then 2 MB/s.
+- No automatic retry of a failed Lambda integration.
 
 > **Trap:** A stream can be cut by a component in front of the API, such as a CloudFront distribution with a short response timeout.

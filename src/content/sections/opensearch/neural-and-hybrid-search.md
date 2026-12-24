@@ -36,6 +36,9 @@ facts:
   - id: field-dimension
     text: "Each knn_vector field has one fixed dimension, and one index can hold several knn_vector fields with different dimensions."
     source: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  - id: weights
+    text: The normalization processor of an OpenSearch search pipeline accepts a weight for each part of a hybrid query, and the weights add up to 1.0.
+    source: https://aws.amazon.com/blogs/big-data/hybrid-search-with-amazon-opensearch-service/
 cards:
   - id: opensearch-072
     q: "An application sends plain text to Amazon OpenSearch Service and must not call an embedding model itself. What creates the vectors at indexing time?"
@@ -67,6 +70,10 @@ cards:
     a: "No. A field has **one dimension**.\nGive each model its own vector field or its own index, and send each query to the matching one."
     trap: true
     facts: [field-dimension]
+  - id: opensearch-104
+    q: "A hybrid search in Amazon OpenSearch Service ranks exact product codes too low. How can the keyword part count more?"
+    a: "Raise the **keyword weight** in the normalization processor of the search pipeline.\n- The weights of the parts add up to 1.0."
+    facts: [weights]
 ---
 OpenSearch can search by exact words, by meaning, or by both at once. It can also call the embedding model for you, so that the application works only with text.
 
@@ -96,6 +103,7 @@ OpenSearch can search by exact words, by meaning, or by both at once. It can als
 
 - Keyword search uses BM25 by default.
 - Dense: `knn_vector`. Sparse: `rank_features`.
+- Hybrid weights are set in the search pipeline and add up to 1.0.
 - Automatic semantic enrichment on a domain needs version 2.19 or later.
 
 > **Trap:** Do not add raw keyword and vector scores. They are on different scales, so the search pipeline must normalize them before it combines them.

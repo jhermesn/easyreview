@@ -24,6 +24,15 @@ facts:
   - id: paid-end
     text: "Amazon Q Developer IDE plugins and paid subscriptions reach end of support on April 30, 2027, and AWS points to Kiro."
     source: https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
+  - id: q-apps
+    text: Amazon Q Apps let Amazon Q Business Pro users turn a task or a conversation into a small reusable app made of cards, such as input, file upload and text output cards.
+    source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/purpose-built-qapps.html
+  - id: q-apps-source
+    text: The prompt of a Q Apps card can point to the enterprise data in Amazon Q Business or to one chosen data source.
+    source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/purpose-built-qapps-web-experience.html
+  - id: q-apps-library
+    text: Published Amazon Q Apps appear in a library where other users can copy and customize them, while only the creator can edit the original.
+    source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/purpose-built-qapps-web-experience.html
 cards:
   - id: amazon-q-002
     q: Employees want a generative AI assistant that answers HR and IT questions from company documents, respecting their permissions. Which AWS service was built for this?
@@ -42,6 +51,10 @@ cards:
     q: "What pricing options are available for Amazon Q Developer?"
     a: "A Free tier and a paid Pro subscription, but **no new sign-ups** since May 15, 2026. Paid subscriptions end April 30, 2027; AWS points to Kiro."
     facts: [qdev-tiers, signups-closed, paid-end]
+  - id: amazon-q-017
+    q: "A user of Amazon Q Business repeats the same request every week and wants to share it with colleagues, without writing code. Which feature fits?"
+    a: "**Amazon Q Apps**. The user turns the task into a small app and publishes it to the library.\n- Q Business accepts no new customers since July 31, 2026."
+    facts: [q-apps, q-apps-library, business-closed]
 revised:
   - date: 2026-12-22
     note: "Amazon Q Developer takes no new Free tier or Pro sign-ups since May 15, 2026, and paid subscriptions end on April 30, 2027."
@@ -69,6 +82,7 @@ Amazon Q Developer helps people understand, build, extend and operate AWS applic
 ### Remember
 
 - Amazon Q Developer and Amazon Q Business are built on Amazon Bedrock.
+- Amazon Q Apps: small shareable apps made by Q Business Pro users, listed in a library.
 - Amazon Q Developer has a Free tier and a paid Pro subscription; no new sign-ups since May 15, 2026, and paid subscriptions end April 30, 2027.
 - Amazon Q Business stopped accepting new customers on July 31, 2026; AWS points to AWS Quick (earlier Amazon Quick Suite) for similar capabilities.
 

@@ -39,6 +39,15 @@ facts:
   - id: acid
     text: PostgreSQL with pgvector combines vector search with SQL queries and ACID transactions.
     source: https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-comparison.html
+  - id: capacity
+    text: Aurora bills for the capacity that you run, while S3 Vectors charges for storage and requests with no idle cost.
+    source: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html
+  - id: auto-pause
+    text: Aurora serverless instances with a minimum capacity of 0 ACUs can pause when no user connections are open, and a paused instance has no charge for instance capacity.
+    source: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
+  - id: pointer
+    text: Moving large binary files from database columns to S3, and keeping only the metadata and the S3 URL in the row, lowers storage cost for the database, its read replicas and its backups.
+    source: https://aws.amazon.com/blogs/database/migrate-amazon-rds-for-oracle-blob-column-data-to-amazon-s3/
 cards:
   - id: vector-search-027
     q: "A query on Aurora PostgreSQL orders by <=>, but the pgvector index was built with vector_l2_ops and is ignored. What is the fix?"
@@ -74,6 +83,14 @@ cards:
     q: "Which two indexes does the Aurora PostgreSQL table of an Amazon Bedrock knowledge base need for its vectors and its chunks?"
     a: "An **HNSW index** on the embedding and a **GIN text search index** on the chunks."
     facts: [kb-schema]
+  - id: vector-search-092
+    q: "A document search on Amazon RDS for PostgreSQL needs embeddings, SQL filters on metadata and the original PDF files. Where should each part live?"
+    a: "Embeddings and metadata in the **database row**, and the files in **Amazon S3** with their object URL or key in the row.\n- The application searches with SQL, then fetches the file from S3."
+    facts: [pointer, acid]
+  - id: vector-search-093
+    q: "A pgvector store on a provisioned Amazon Aurora instance is searched a few times a week. How does its billing compare with Amazon S3 Vectors?"
+    a: "Aurora bills the **capacity that runs**, busy or idle.\n- S3 Vectors charges for storage and requests only.\n- Aurora serverless can pause at 0 ACUs, which stops the instance charge."
+    facts: [capacity, auto-pause]
 ---
 pgvector turns PostgreSQL into a vector store. The vectors live in a column next to the rows they describe, so one SQL query can filter, join and rank by similarity.
 
@@ -90,7 +107,7 @@ pgvector turns PostgreSQL into a vector store. The vectors live in a column next
 | `<#>` | Negative inner product | `vector_ip_ops` |
 | `<->` | Euclidean | `vector_l2_ops` |
 
-It fits when rows, permissions and vectors change together: one transaction keeps them consistent, and a join replaces a second lookup.
+It fits when rows, permissions and vectors change together: one transaction keeps them consistent, and a join replaces a second lookup. Keep the original files in S3 and store their location in the row, so the database holds only what SQL filters and ranks. The price is operational work: you plan the instance size, the memory and the index builds.
 
 ### Exam cues
 

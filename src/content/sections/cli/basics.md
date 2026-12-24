@@ -25,6 +25,9 @@ facts:
   - id: local-config-files
     text: "AWS CLI settings entered with aws configure are stored locally: sensitive credentials in the shared credentials file and configuration such as the Region in the config file."
     source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-where
+  - id: short-term
+    text: "For the AWS CLI, AWS recommends short-term credentials, from a console login (aws login) or IAM Identity Center. Long-term IAM user keys are listed as not recommended."
+    source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html
 cards:
   - id: cli-009
     q: "An administrator wants to script AWS tasks from a terminal. Which tool fits?"
@@ -46,12 +49,17 @@ cards:
     q: "How can EC2 describe-instances return only instances that match selected criteria?"
     a: "Provide --filters to select matching instances."
     facts: [describe-filters]
+  - id: cli-019
+    q: "A developer sets up the AWS CLI on a laptop. Should they create IAM user access keys for it?"
+    a: "No. AWS recommends **short-term credentials**, from `aws login` or IAM Identity Center.\nIt lists long-term IAM user keys as not recommended."
+    trap: true
+    facts: [short-term]
 ---
 The AWS CLI controls AWS services with commands from a terminal, which makes tasks easy to script.
 
 ### How it works
 
-1. Install the CLI and configure access. Prefer federation through an identity provider such as IAM Identity Center for application development.
+1. Install the CLI and configure access. Prefer short-term credentials, from `aws login` or IAM Identity Center, over long-term IAM user keys.
 2. Use named profiles to group credentials, Regions and output formats for different identities or projects. The CLI uses `default` when no profile is selected. Set `AWS_PROFILE` for a shell session, or pass `--profile` for a command; the command option takes precedence.
 3. Settings entered with `aws configure` go in local files: credentials in the shared credentials file and settings such as the Region in the config file. These files are plaintext, so protect any credentials they contain.
 4. Run commands that call AWS APIs.

@@ -39,6 +39,9 @@ facts:
   - id: pm-guardrail
     text: Amazon Bedrock Guardrails provides configurable safeguards that detect and filter undesirable content and protect sensitive information.
     source: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  - id: pm-compare
+    text: The Bedrock console can compare two saved versions of a prompt side by side, highlight the fields that only one of them has, and run both with the same test variables.
+    source: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-version-compare.html
 cards:
   - id: prompt-engineering-024
     q: An application calls a Bedrock Prompt management prompt, and each request has a different product name. How is the name passed to Converse?
@@ -75,6 +78,10 @@ cards:
     a: "**AWS AppConfig**, one value per stage.\nParameter Store can hold the ARN, but it does not roll out gradually or revert on alarms."
     trap: true
     facts: [pm-config, pm-version]
+  - id: prompt-engineering-081
+    q: "Answers got worse after a new version of an Amazon Bedrock managed prompt. How do you see what changed and its effect without writing code?"
+    a: "Use **Compare** on the two versions in Prompt management.\n- It highlights the differences and runs both with the same test values."
+    facts: [pm-compare]
 ---
 An application that carries its prompt text in code needs a deployment for every wording change. Bedrock Prompt management stores the prompt as a resource, so the code holds a reference (an ARN) and passes only the values that change.
 
@@ -85,7 +92,8 @@ An application that carries its prompt text in code needs a deployment for every
 3. Create a version from the draft.
 4. Put the version ARN where each stage reads it, or define the prompt with CloudFormation in each account.
 5. The application calls Converse with the ARN as `modelId` and fills `promptVariables`.
-6. To roll back, point to the earlier version ARN.
+6. To find the cause of a bad release, compare the two versions in the console and run both on the same values.
+7. To roll back, point to the earlier version ARN.
 
 | Object | What it is | Use it for |
 |---|---|---|

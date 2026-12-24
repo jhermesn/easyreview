@@ -77,6 +77,9 @@ facts:
   - id: iot-start
     text: "An AWS IoT rule has a Step Functions action, so a device message can start a state machine execution through an IAM role."
     source: https://docs.aws.amazon.com/iot/latest/developerguide/stepfunctions-rule-action.html
+  - id: sdk-integration
+    text: "A Task state can call almost any AWS service API, such as Amazon S3 GetObject, through the AWS SDK integration, with no Lambda function in between."
+    source: https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html
 cards:
   - id: step-functions-037
     q: "What role does AWS Batch play in a Step Functions workflow that submits batch work?"
@@ -141,6 +144,10 @@ cards:
     q: "Messages that devices publish to AWS IoT Core must start a multi-step process. What starts the Step Functions workflow without custom code?"
     a: "An AWS IoT rule with the Step Functions action. The rule uses an IAM role to start the state machine."
     facts: [iot-start]
+  - id: step-functions-104
+    q: "A Step Functions workflow must read a small object from Amazon S3 before its next step. Does it need a Lambda function for the call?"
+    a: "No. A **Task** state can call `GetObject` through the AWS SDK integration.\nIt covers almost any AWS service API."
+    facts: [sdk-integration]
 diagrams:
   - id: sfn-job-before-next-step
     title: Wait for the job before continuing
@@ -227,6 +234,7 @@ Optimized integrations support different patterns by service:
 - If the question says schedule queued batch work within a Step Functions workflow, think AWS Batch, because its scheduler decides when and where jobs run.
 - If the question says a Batch job must finish before the next step, think `.sync` on Standard, because submission success only means the API accepted the job.
 - If the question says repeat steps for each record, think Map; if it says run different checks together, think Parallel, because their units of concurrency differ.
+- If the question says call an AWS API from a workflow with the least code, think the AWS SDK integration, because the Task state makes the call itself.
 - If the question says wait until a future time, think Wait, because it delays workflow progress without invoking a worker.
 - If the question says coordinate remediation for an exposed IAM access key, think an EventBridge rule matching AWS Health `AWS_RISK_CREDENTIALS_EXPOSED` and targeting Step Functions, because service events can start a response workflow.
 - If the question says a device message must start a workflow, think an AWS IoT rule with the Step Functions action, because no function is needed in between.
