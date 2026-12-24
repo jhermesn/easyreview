@@ -9,11 +9,11 @@
       "definition": "Um visualizador é o navegador ou outro cliente que solicita conteúdo ao CloudFront."
     },
     "edge location": {
-      "term": "local da borda",
+      "term": "local de borda",
       "aliases": [
         "servidor de borda"
       ],
-      "definition": "Um local da borda é um data center do CloudFront que entrega conteúdo aos visualizadores e armazena cópias de objetos em cache."
+      "definition": "Um local de borda é um data center do CloudFront que entrega conteúdo aos visualizadores e armazena cópias de objetos em cache."
     },
     "origin": {
       "term": "origem",
@@ -171,7 +171,7 @@
     "regional edge cache": {
       "term": "cache de borda regional",
       "aliases": [],
-      "definition": "Um cache de borda regional é um cache intermediário do CloudFront que atende a erros de cache dos locais da borda."
+      "definition": "Um cache de borda regional é um cache intermediário do CloudFront que atende a erros de cache dos locais de borda."
     },
     "latency": {
       "term": "latência",

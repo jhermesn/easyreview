@@ -50,7 +50,7 @@ A criptografia protege os dados em dois estados. Dados em repouso ficam no armaz
 | Estado | Protege | Ferramentas AWS |
 |---|---|---|
 | Em repouso | Dados armazenados | Chaves AWS KMS, criptografia no servidor em S3, EBS, RDS |
-| Em trânsito | Dados entre sistemas | TLS com certificados ACM, AWS PrivateLink |
+| Em trânsito | Dados em movimento entre sistemas | TLS com certificados do ACM, AWS PrivateLink |
 
 ### Dicas para a prova
 

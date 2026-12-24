@@ -51,7 +51,7 @@ O ajuste fino continua treinando um modelo pré-treinado nos seus dados, alteran
 |---|---|---|
 | Instruction tuning | Pares de prompt e resposta | Seguir instruções da tarefa |
 | Adaptação de domínio | Texto do domínio | Aprender a linguagem da área |
-| Transfer learning | Conjunto pequeno p/ tarefa relacionada | Reutilizar o que o modelo já sabe |
+| Transfer learning | Conjunto de dados pequeno para uma tarefa relacionada | Reutilizar o que o modelo já sabe |
 | RLHF | Classificações humanas de respostas | Alinhar às preferências humanas |
 | LoRA | Mesmos dados, pequenos adaptadores | Ajuste mais barato e rápido |
 

@@ -78,7 +78,7 @@ As classes de armazenamento do Amazon S3 equilibram velocidade e frequência de 
 2. Quanto menos frequente a leitura, mais barato o armazenamento, com adição de taxas de recuperação e durações mínimas.
 3. Regras de ciclo de vida podem mover objetos para classes mais baratas conforme envelhecem.
 
-| Classe | Acesso | Recuperação | Duração mín. | AZs |
+| Classe | Padrão de acesso | Recuperação | Duração mínima | AZs |
 |---|---|---|---|---|
 | S3 Standard | Frequente | Milissegundos | Nenhuma | 3 ou mais |
 | S3 Intelligent-Tiering | Desconhecido ou variável | Milissegundos; sem taxa de recuperação | Nenhuma | 3 ou mais |

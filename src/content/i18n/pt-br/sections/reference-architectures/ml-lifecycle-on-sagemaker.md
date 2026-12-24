@@ -119,7 +119,7 @@ Questões da certificação AI Practitioner citam uma etapa de um projeto de mac
 | Necessidade de inferência | Opção |
 |---|---|
 | Interativa, baixa latência | Endpoint em tempo real |
-| Ociosidade entre picos | Serverless Inference |
+| Períodos ociosos entre picos | Serverless Inference |
 | Payloads grandes, longa duração | Asynchronous inference |
 | Conjunto inteiro, sem endpoint | Batch transform |
 

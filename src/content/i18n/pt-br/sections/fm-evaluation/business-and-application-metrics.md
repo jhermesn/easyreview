@@ -28,7 +28,7 @@ Um modelo pode ter boas pontuações e ainda falhar para os negócios. A IA gene
 |---|---|
 | Engajamento | Usuários ativos, uso recorrente, conclusão de tarefas |
 | Satisfação | Net Promoter Score, feedback do usuário |
-| Eficiência | Tokens, chamadas de ferramentas e custo por tarefa/interação |
+| Eficiência | Tokens, chamadas de ferramentas e custo por tarefa ou interação |
 | Impacto nos negócios | Produtividade, redução de custos, crescimento de receita |
 
 1. Defina os KPIs de negócios durante o escopo, junto das métricas técnicas.

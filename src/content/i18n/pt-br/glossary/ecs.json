@@ -223,7 +223,7 @@
       "definition": "Eventos de log de uma origem, organizados em sequência."
     },
     "Auto Scaling group": {
-      "term": "Auto Scaling group",
+      "term": "Grupo do Auto Scaling",
       "aliases": [
         "ASG"
       ],

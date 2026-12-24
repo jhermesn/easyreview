@@ -64,7 +64,7 @@ O EMRFS dá ao Amazon EMR acesso a arquivos no S3. A partir do EMR 7.10.0, o S3A
 | Necessidade | Serviço |
 |---|---|
 | Preparar e catalogar (ETL) | AWS Glue |
-| Consultar S3 com SQL | Amazon Athena |
+| Consultar dados no S3 com SQL | Amazon Athena |
 | Streaming em tempo real | Amazon Kinesis |
 | Painéis e BI | Amazon Quick (QuickSight) |
 | Data warehouse | Amazon Redshift |

@@ -64,8 +64,8 @@ O Amazon Bedrock Guardrails filtra o que entra e o que sai de um modelo, com as 
 | Filtros de conteúdo | Ódio, insultos, sexo, violência, má conduta, ataque de prompt |
 | Tópicos negados | Assuntos definidos como proibidos |
 | Filtros de palavras | Palavras específicas, palavrões, concorrentes |
-| Filtros de informações confidenciais | PII (bloqueio/máscara); regex personalizada |
-| Verificações de fundamentação contextual | Respostas sem base na fonte ou irrelevantes |
+| Filtros de informações confidenciais | PII, bloqueada ou mascarada; regex personalizada |
+| Verificações de fundamentação contextual | Respostas não fundamentadas na fonte ou irrelevantes para a consulta |
 | Verificações de Automated Reasoning | Respostas que violam regras lógicas da política |
 
 1. Crie um guardrail, teste no console e publique uma versão.

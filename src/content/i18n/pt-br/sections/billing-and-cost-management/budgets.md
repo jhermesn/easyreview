@@ -11,7 +11,7 @@ facts:
   budget-filter-tags: O AWS Budgets pode filtrar um orçamento usando tags de alocação de custos.
   budget-filter-dimensions: O AWS Budgets oferece suporte a filtros como serviço e Região para um orçamento.
   budget-percent: As notificações do AWS Budgets podem usar uma porcentagem do valor orçado como limite de alerta.
-  ai-budget-block: Um orçamento de custos de IA pode bloquear novas solicitações do Amazon Bedrock ao atingir 100% do seu limite; o bloqueio exige um orçamento no nível da conta criado na conta de gerenciamento do AWS Organizations e usa políticas de controle de serviço.
+  ai-budget-block: Um orçamento de custos de IA pode bloquear novas solicitações do Amazon Bedrock ao atingir 100% do seu limite; o bloqueio exige um orçamento no nível da conta criado na conta de gerenciamento do AWS Organizations e usa políticas de controle de serviços.
 cards:
   billing-and-cost-management-001:
     q: Uma empresa quer receber um e-mail antes que seu gasto mensal na AWS ultrapasse 1.000 USD. Qual serviço da AWS faz isso?

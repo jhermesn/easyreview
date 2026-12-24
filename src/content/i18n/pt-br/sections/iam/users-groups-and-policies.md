@@ -7,12 +7,12 @@ facts:
   least-privilege: Permissões de privilégio mínimo concedem apenas as permissões necessárias para uma tarefa, definindo as ações permitidas em recursos específicos sob condições específicas.
   start-managed: A AWS recomenda começar com políticas gerenciadas pela AWS para casos de uso comuns e avançar para o privilégio mínimo com políticas gerenciadas pelo cliente, pois as políticas gerenciadas pela AWS podem conceder mais do que um caso de uso específico precisa.
   temporary: A AWS recomenda que usuários humanos e cargas de trabalho usem credenciais temporárias, como perfis do IAM, em vez de usuários do IAM com senhas e chaves de acesso de longo prazo.
-  best-practices: As práticas recomendadas do IAM incluem exigir MFA para usuários do IAM e para o usuário raiz, atualizar chaves de acesso quando credenciais de longo prazo forem necessárias e remover regularmente usuários, perfis, permissões e credenciais não utilizados.
+  best-practices: As práticas recomendadas do IAM incluem exigir MFA para usuários do IAM e para o usuário-raiz, atualizar chaves de acesso quando credenciais de longo prazo forem necessárias e remover regularmente usuários, perfis, permissões e credenciais não utilizados.
   action-element: Um valor de Action do IAM une o namespace de um serviço a um nome de operação, por exemplo s3:GetObject; um curinga pode corresponder a várias operações.
   account-alias: Um alias de conta substitui o ID numérico da conta na URL de login do usuário do IAM por um nome mais fácil.
   alias-signin-pattern: Um alias de conta do IAM pode aparecer em uma URL de login no formato https://<alias>.signin.aws.amazon.com/console/.
   administrator-managed-policy: AdministratorAccess é uma política gerenciada pela AWS que concede todas as ações em todos os serviços e recursos da AWS.
-  admin-root-distinction: Um administrador do IAM ainda precisa do acesso de usuário raiz para tarefas reservadas ao usuário raiz da conta da AWS.
+  admin-root-distinction: Um administrador do IAM ainda precisa do acesso de usuário-raiz para tarefas reservadas ao usuário-raiz da conta da AWS.
 cards:
   iam-140:
     q: Por que uma equipe deve revisar ARNs de recursos com curinga em uma política do IAM?
@@ -51,7 +51,7 @@ O IAM controla o acesso aos recursos da AWS. Grupos de usuários reúnem usuári
 3. Anexe uma política ao grupo para conceder suas permissões a cada usuário nele.
 4. Comece pelas políticas gerenciadas pela AWS e depois restrinja-as em políticas gerenciadas pelo cliente que concedam apenas o que cada função precisa.
 
-`AdministratorAccess` permite todas as ações em todos os recursos, mas tarefas exclusivas de raiz ainda exigem acesso do usuário raiz. `IAMUserChangePassword` é uma política gerenciada pela AWS mais restrita para que os usuários alterem suas próprias senhas.
+`AdministratorAccess` permite todas as ações em todos os recursos, mas tarefas exclusivas de raiz ainda exigem acesso do usuário-raiz. `IAMUserChangePassword` é uma política gerenciada pela AWS mais restrita para que os usuários alterem suas próprias senhas.
 
 ### Dicas para a prova
 

@@ -65,7 +65,7 @@ Um agente é um modelo de base com um objetivo, ferramentas e memória, executan
 | Pontuação ou previsão para uso humano | Modelo preditivo |
 | Respostas a perguntas | Assistente |
 | Tarefa única (resumir, classificar) | Chamada direta ao modelo |
-| Etapas fixas em ordem conhecida | Fluxo com chamadas ao modelo |
+| Etapas fixas em uma ordem conhecida | Fluxo de trabalho com chamadas ao modelo dentro das etapas |
 | Raciocínio e ferramentas em várias etapas | Agente único |
 | Trabalho complexo entre especialidades | Múltiplos agentes |
 

@@ -1,6 +1,6 @@
 ---
 source: 20bca7ca9898
-title: Regiões, Zonas de Disponibilidade e locais da borda
+title: Regiões, Zonas de Disponibilidade e locais de borda
 facts:
   region: Uma Região é uma localização geográfica onde a AWS agrupa data centers; cada Região é composta por várias Zonas de Disponibilidade independentes e fisicamente separadas.
   three-azs: Cada Região pública da AWS tem pelo menos três Zonas de Disponibilidade.
@@ -12,8 +12,8 @@ facts:
   az-no-shared: Pontos comuns de falha, como geradores e equipamentos de refrigeração, não são compartilhados entre as Zonas de Disponibilidade, que são abastecidas por diferentes subestações de energia.
   multi-az: Uma aplicação que usa várias Zonas de Disponibilidade fica mais protegida contra problemas que afetam uma Zona de Disponibilidade e, se arquitetada corretamente, permanece no ar quando uma falha.
   az-code: O código de uma Zona de Disponibilidade é o código da Região seguido por uma letra, como us-east-2a.
-  edge: O DNS roteia uma solicitação do CloudFront para o local da borda (ponto de presença) que melhor pode atendê-la, normalmente o mais próximo em latência, que retorna conteúdo em cache ou o busca na origem.
-  regional-edge-cache: Os caches de borda regionais do CloudFront mantêm o conteúdo mais próximo dos visualizadores mesmo quando ele não é popular o suficiente para permanecer em um local da borda.
+  edge: O DNS roteia uma solicitação do CloudFront para o local de borda (ponto de presença) que melhor pode atendê-la, normalmente o mais próximo em latência, que retorna conteúdo em cache ou o busca na origem.
+  regional-edge-cache: Os caches de borda regionais do CloudFront mantêm o conteúdo mais próximo dos visualizadores mesmo quando ele não é popular o suficiente para permanecer em um local de borda.
   global-services: Alguns serviços da AWS são globais dentro de uma partição, como IAM, AWS Organizations, Amazon CloudFront, AWS Global Accelerator e Amazon Route 53; a maioria dos serviços, como EC2, RDS e Lambda, é Regional.
   s3-namespace: Por padrão, os nomes de buckets de uso geral do S3 devem ser exclusivos em todas as contas da AWS em uma partição, mas cada bucket é criado em uma Região.
   regional-endpoints: A maioria dos serviços da AWS, como Amazon EC2, Amazon RDS, AWS Lambda e Amazon Rekognition, possui endpoints Regionais, portanto seus recursos residem na Região escolhida.
@@ -47,13 +47,13 @@ cards:
       - Proximidade com a maioria dos usuários, para menor latência
       - Requisitos legais e de residência de dados
   global-infrastructure-007:
-    q: Qual é o papel dos locais da borda na infraestrutura global da AWS?
+    q: Qual é o papel dos locais de borda na infraestrutura global da AWS?
     a: Eles entregam conteúdo do Amazon CloudFront a partir do local mais próximo do usuário, retornando conteúdo em cache ou buscando-o na origem.
   global-infrastructure-009:
     q: Uma interrupção em uma Região da AWS normalmente afeta cargas de trabalho em execução em outras Regiões?
     a: Não. As Regiões são isoladas e independentes, o que limita uma falha de serviço a uma Região.
   global-infrastructure-010:
-    q: Zonas de Disponibilidade são a mesma coisa que locais da borda?
+    q: Zonas de Disponibilidade são a mesma coisa que locais de borda?
     a: Não. AZs são data centers dentro de uma Região onde você executa recursos. Locais da borda são sites separados que armazenam em cache e entregam conteúdo, como conteúdo do CloudFront, perto dos usuários.
   global-infrastructure-016:
     q: "Quais destes serviços da AWS são globais em vez de Regionais: IAM, Amazon CloudFront, Amazon EC2, Amazon RDS, Amazon Route 53?"
@@ -81,7 +81,7 @@ cards:
     a: Pré-provisionando capacidade suficiente nas Zonas de Disponibilidade sobreviventes para suportar a carga de trabalho.
 diagrams:
   region-azs-edge:
-    title: Uma Região, suas Zonas de Disponibilidade e locais da borda
+    title: Uma Região, suas Zonas de Disponibilidade e locais de borda
     nodes:
       az-a:
         label: Zona de Disponibilidade A
@@ -97,17 +97,17 @@ diagrams:
     groups:
       - Região da AWS
     steps:
-      - Os usuários acessam o local da borda mais próximo, que responde a partir do cache quando possível.
-      - Em caso de falha de cache, o local da borda busca o conteúdo na origem na Região.
+      - Os usuários acessam o local de borda mais próximo, que responde a partir do cache quando possível.
+      - Em caso de falha de cache, o local de borda busca o conteúdo na origem na Região.
 ---
-A infraestrutura global da AWS tem três blocos de construção. Uma Região é uma área geográfica. Dentro dela, as Zonas de Disponibilidade (AZs) são grupos isolados de data centers. Os locais da borda, fora das Regiões, entregam conteúdo perto dos usuários. Regiões · Zonas de Disponibilidade
+A infraestrutura global da AWS tem três blocos de construção. Uma Região é uma área geográfica. Dentro dela, as Zonas de Disponibilidade (AZs) são grupos isolados de data centers. Os locais de borda, fora das Regiões, entregam conteúdo perto dos usuários. Regiões · Zonas de Disponibilidade
 
 ### Como funciona
 
 1. Você escolhe uma Região para cada recurso. As Regiões são isoladas umas das outras, e os dados permanecem em sua Região, a menos que você os copie.
 2. Dentro da Região, você distribui os recursos por duas ou mais AZs. Cada AZ tem sua própria energia, rede e conectividade, e as AZs não compartilham geradores nem refrigeração.
 3. As AZs são próximas o suficiente para replicação síncrona, portanto um banco de dados ou uma frota com balanceamento de carga pode abranger várias delas.
-4. Os locais da borda armazenam conteúdo em cache para o Amazon CloudFront perto dos usuários; em uma falha de cache, eles o buscam na origem na Região.
+4. Os locais de borda armazenam conteúdo em cache para o Amazon CloudFront perto dos usuários; em uma falha de cache, eles o buscam na origem na Região.
 
 | Bloco de construção | O que é | Usado para |
 |---|---|---|
@@ -121,7 +121,7 @@ A infraestrutura global da AWS tem três blocos de construção. Uma Região é 
 - Se a questão mencionar chamar o AWS STS em uma Região específica, pense em seu endpoint Regional, pois o STS fornece endpoints Regionais e globais.
 - Se a questão mencionar que uma carga de trabalho tem requisitos regulatórios do governo dos EUA, pense no AWS GovCloud (US), pois suas Regiões isoladas são projetadas para essas necessidades.
 - Se a questão mencionar sobreviver à falha de um data center, pense em várias Zonas de Disponibilidade.
-- Se a questão mencionar que usuários distantes veem conteúdo estático lento, pense em locais da borda com CloudFront.
+- Se a questão mencionar que usuários distantes veem conteúdo estático lento, pense em locais de borda com CloudFront.
 - Se a questão mencionar que os dados devem permanecer em um país, pense em escolher uma Região lá; os dados permanecem em sua Região, a menos que sejam copiados.
 
 ### Para lembrar

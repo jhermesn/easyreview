@@ -48,7 +48,7 @@ Parâmetros de inferência são ajustes configurados por solicitação. Temperat
 | Temperatura | Mais previsível | Mais aleatório, criativo |
 | Top K | Menos candidatos | Mais candidatos |
 | Top P | Parcela menor da distribuição | Parcela maior |
-| Tamanho máx. | Saída menor e mais barata | Saída mais longa |
+| Tamanho máximo | Saída mais curta e mais barata | Saída mais longa |
 
 ### Dicas para a prova
 
