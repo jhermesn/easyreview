@@ -114,7 +114,6 @@ export const certs: Cert[] = [
     level: 'associate',
     page: awsCert('certified-data-engineer-associate'),
     guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html',
-    draft: true,
     domains: [
       { id: 'd1', name: 'Data Ingestion and Transformation', weight: 34 },
       { id: 'd2', name: 'Data Store Management', weight: 26 },

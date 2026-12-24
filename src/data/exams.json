@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-23",
+  "retrieved": "2026-12-24",
   "exams": {
     "clf-c02": {
       "source": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
@@ -77,7 +77,12 @@
       "format": "65 questions; either multiple choice or multiple response",
       "cost": "150 USD. Visit Exam pricing for additional cost information, including foreign exchange rates",
       "testing": "Pearson VUE testing center or online proctored exam",
-      "languages": "English, Japanese, Korean, and Simplified Chinese"
+      "languages": "English, Japanese, Korean, and Simplified Chinese",
+      "guide": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html",
+      "passingScore": "720",
+      "scaledScore": "100–1,000",
+      "scoredQuestions": "50",
+      "unscoredQuestions": "15"
     },
     "dop-c02": {
       "source": "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
