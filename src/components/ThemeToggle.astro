@@ -1,25 +1,17 @@
 ---
-// Two-state light/dark theme toggle. Both icons and accessible labels are rendered in the markup
+// Two-state light/dark theme toggle. Both labels are rendered in the markup
 // and switched via CSS (.if-dark / .if-light) so the active state stays accurate without JS.
 import Icon from './Icon.astro';
 import { localeOf, useTranslations } from '../i18n';
 
 const t = useTranslations(localeOf(Astro.currentLocale));
-const toLight = t('theme.toLight');
-const toDark = t('theme.toDark');
 ---
-<button class="icon-btn theme-btn" type="button" data-theme-toggle>
-  <span class="if-dark" title={toLight}>
-    <Icon name="sun" />
-    <span class="sr-only">{toLight}</span>
-  </span>
-  <span class="if-light" title={toDark}>
-    <Icon name="moon" />
-    <span class="sr-only">{toDark}</span>
-  </span>
+<button class="menu-row" type="button" data-theme-toggle>
+  <span class="if-dark"><Icon name="sun" /> {t('theme.toLight')}</span>
+  <span class="if-light"><Icon name="moon" /> {t('theme.toDark')}</span>
 </button>
 
 <style>
-  .theme-btn { cursor: pointer; }
-  .theme-btn > span { display: inline-grid; place-items: center; }
+  /* inline-grid because global.css shows the active option that way. */
+  span { display: inline-grid; grid-auto-flow: column; align-items: center; gap: 0.75rem; }
 </style>

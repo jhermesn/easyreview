@@ -1,5 +1,6 @@
-// The header's menus open one at a time: the sidebar and the "more tools" list on phones, and the
-// reminder, progress transfer and language panels. A click outside or Escape closes them.
+// The header's menus open one at a time: the menu, the panels that unfold inside it (reminder, progress
+// transfer, language) and, on phones, the topics sidebar. A click outside or Escape closes them, and focus leaving
+// the menu closes it.
 const get = <T extends Element>(selector: string) => document.querySelector<T>(selector);
 
 function setOpen(panel: HTMLElement | null, button: HTMLElement | null, open: boolean) {
@@ -7,7 +8,7 @@ function setOpen(panel: HTMLElement | null, button: HTMLElement | null, open: bo
   button?.setAttribute('aria-expanded', String(open));
 }
 
-// Closes every header menu except `keep` (and the tools list when `keep` sits inside it).
+// Closes every header menu except `keep` (and the menu when `keep` sits inside it).
 function closeAll(keep?: Element) {
   document.querySelectorAll<HTMLDetailsElement>('.topbar details[open]').forEach((d) => {
     if (d !== keep) d.open = false;
@@ -62,14 +63,23 @@ export function bindHeaderMenus() {
 
   if (documentBound) return;
   documentBound = true;
+  const closeMenuOutside = (e: Event) => {
+    if (e.target instanceof Element && !e.target.closest('[data-more], [data-tools]')) setOpen(get('[data-tools]'), get('[data-more]'), false);
+  };
+  document.addEventListener('focusin', closeMenuOutside);
   document.addEventListener('click', (e) => {
     const target = e.target as Element;
     document.querySelectorAll<HTMLDetailsElement>('.topbar details[open]').forEach((d) => {
       if (!d.contains(target)) d.open = false;
     });
-    if (!target.closest('[data-more], [data-tools]')) setOpen(get('[data-tools]'), get('[data-more]'), false);
+    closeMenuOutside(e);
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAll();
+    if (e.key !== 'Escape') return;
+    // Focus inside a closing menu would be lost, so it goes back to the button that opened it.
+    for (const [panel, button] of [['[data-tools]', '[data-more]'], ['[data-sidebar].open', '[data-menu]']]) {
+      if (get(panel)?.contains(document.activeElement)) get<HTMLElement>(button)?.focus();
+    }
+    closeAll();
   });
 }

@@ -5,9 +5,8 @@ import { localeOf, useTranslations } from '../i18n';
 const t = useTranslations(localeOf(Astro.currentLocale));
 ---
 <details class="transfer" data-transfer>
-  <summary class="icon-btn" title={t('transfer.title')}><Icon name="transfer" label={t('transfer.title')} /></summary>
+  <summary class="menu-row"><Icon name="transfer" /> {t('transfer.title')}</summary>
   <div class="panel">
-    <p class="title">{t('transfer.title')}</p>
     <p class="note muted">{t('transfer.intro')}</p>
     <button type="button" data-transfer-copy><Icon name="docs" size={15} /> <span data-transfer-copy-label>{t('transfer.copy')}</span></button>
     <div class="row">
@@ -28,20 +27,8 @@ const t = useTranslations(localeOf(Astro.currentLocale));
 </details>
 
 <style>
-  .transfer { position: relative; }
-  .transfer summary { list-style: none; cursor: pointer; }
-  .transfer summary::-webkit-details-marker { display: none; }
-  .transfer[open] summary { color: var(--ink-100); border-color: var(--amber); }
-  .panel {
-    position: absolute; right: 0; top: calc(100% + 6px); z-index: 40;
-    width: min(21rem, 90vw); max-height: min(78dvh, 40rem); overflow-y: auto;
-    padding: 0.8rem; background: var(--ink-900); border: 1px solid var(--ink-500);
-    box-shadow: 0 12px 30px var(--shadow); display: grid; gap: 0.45rem;
-  }
-  /* A phone camera needs about 3px per QR module on a standard-density screen. */
-  .panel:has(.qr-box:not([hidden])) { width: min(31rem, 90vw); }
-  .title { margin: 0; font-weight: 700; }
-  .panel button { display: inline-flex; align-items: center; gap: 0.4rem; justify-content: center; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; padding: 0.4rem 0.7rem 0.9rem; }
+  .panel button { white-space: normal; display: inline-flex; align-items: center; gap: 0.4rem; justify-content: center; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
   .row button { padding-inline: 0.5rem; font-size: 0.82rem; }
   .note { margin: 0; font-size: 0.75rem; line-height: 1.45; }

@@ -8,19 +8,24 @@ import { badgeUrl } from '../lib/badge';
 const ordered = [...certs.filter(isAvailable), ...certs.filter((c) => !isAvailable(c))];
 const badges = ordered.map((c) => badgeUrl(c.id));
 const first = badges[0];
+// Colored squares around the badge: column, row and color on a 12 x 12 grid.
+const squares = [
+  [10, 2, 'purple'], [11, 2, 'magenta'], [11, 3, 'amber'],
+  [2, 9, 'mint'], [2, 10, 'purple'], [3, 10, 'amber'],
+] as const;
 ---
 <div class="hero-3d" data-hero-3d data-badges={JSON.stringify(badges)} data-first={first}>
+  <div class="squares" aria-hidden="true">
+    {squares.map(([x, y, color]) => <span style={`grid-area: ${y} / ${x}; background: var(--${color})`} />)}
+  </div>
   <img class="fallback" src={first} alt="" width="166" height="192" />
   <canvas aria-hidden="true"></canvas>
 </div>
 
 <style>
   .hero-3d { position: relative; width: 100%; aspect-ratio: 1; max-width: 26rem; margin-inline: auto; }
-  .hero-3d::before {
-    content: ''; position: absolute; inset: 12%; border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--purple) 35%, transparent), transparent 70%);
-    filter: blur(28px); pointer-events: none;
-  }
+  /* Bright in both themes: they carry no text. */
+  .squares { color-scheme: dark; position: absolute; inset: 0; display: grid; grid-template: repeat(12, 1fr) / repeat(12, 1fr); }
   .fallback { position: absolute; inset: 0; margin: auto; width: 55%; height: auto; filter: drop-shadow(0 18px 40px var(--shadow-strong)); }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
   .hero-3d:global(.live) canvas { opacity: 1; }

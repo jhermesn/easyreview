@@ -21,9 +21,9 @@ for (const path of pages) {
   });
 }
 
-test('the open header menus meet WCAG AA', async ({ page, isMobile }) => {
+test('the open header menu meets WCAG AA', async ({ page }) => {
   await page.goto('dop-c02/');
-  if (isMobile) await page.getByRole('button', { name: 'More tools' }).click();
+  await page.getByRole('button', { name: 'Menu' }).click();
   for (const menu of ['[data-remind]', '[data-transfer]', '[data-lang]']) {
     await page.locator(`${menu} summary`).first().click();
     const { violations } = await new AxeBuilder({ page }).include(menu).withTags(wcag).analyze();

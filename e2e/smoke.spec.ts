@@ -1,7 +1,9 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 // The critical paths a reader takes; unit tests cover the logic behind them.
 let errors: string[] = [];
+// Reminder, progress transfer, language and theme sit in this menu; on phones the navigation links do too.
+const openMenu = (page: Page) => page.getByRole('button', { name: 'Menu', exact: true }).click();
 test.beforeEach(({ page }) => {
   errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
@@ -19,6 +21,15 @@ test('home links to the first available certification', async ({ page }) => {
   await expect(page.getByRole('link', { name: /AWS Skill Builder/ })).toHaveAttribute('href', 'https://skillbuilder.aws/');
   await page.getByRole('link', { name: /^Start / }).click();
   await expect(page).toHaveURL(/\/[a-z]{3}-c\d\d\/?$/);
+});
+
+test('a returning reader continues where they left off instead of starting', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('saa-c03/s3/');
+  await page.goto('./');
+  await expect(page.getByRole('link', { name: /^Start / })).toBeHidden();
+  await page.getByRole('link', { name: 'Continue: SAA-C03 · S3' }).click();
+  await expect(page).toHaveURL(/\/saa-c03\/s3\/?$/);
 });
 
 test('a unit page renders sections, diagrams and doc sources', async ({ page }) => {
@@ -213,7 +224,7 @@ test('the star count refreshes from GitHub once per visit and keeps the built co
 
 test('every header tool is reachable on any screen', async ({ page, isMobile }) => {
   await page.goto('dop-c02/codedeploy/');
-  if (isMobile) await page.getByRole('button', { name: 'More tools' }).click();
+  if (isMobile) await openMenu(page);
   await page.getByRole('link', { name: 'Flashcards' }).first().click();
   await expect(page).toHaveURL(/\/dop-c02\/flashcards\/?$/);
 });
@@ -222,20 +233,22 @@ test('header menus open one at a time and close on Escape', async ({ page, isMob
   await page.goto('dop-c02/codedeploy/');
   const remind = page.locator('[data-remind]');
   const transfer = page.locator('[data-transfer]');
-  if (isMobile) await page.getByRole('button', { name: 'More tools' }).click();
+  await openMenu(page);
   await remind.locator('summary').click();
   await expect(remind).toHaveAttribute('open', '');
   await transfer.locator('summary').click();
   await expect(transfer).toHaveAttribute('open', '');
   await expect(remind).not.toHaveAttribute('open');
   if (isMobile) {
-    // The sidebar replaces the tools list and its panel.
+    // The topics sidebar replaces the menu and its panel.
     await page.locator('[data-menu]').click();
     await expect(page.locator('[data-sidebar]')).toHaveClass(/\bopen\b/);
     await expect(transfer).not.toHaveAttribute('open');
     await expect(page.locator('[data-tools]')).not.toHaveClass(/\bopen\b/);
   }
   await page.keyboard.press('Escape');
+  await expect(page.locator('[data-tools]')).toBeHidden();
+  await expect(page.locator(isMobile ? '[data-menu]' : '[data-more]')).toBeFocused();
   await expect(transfer).not.toHaveAttribute('open');
   await expect(page.locator('[data-sidebar]')).not.toHaveClass(/\bopen\b/);
 });
@@ -269,11 +282,11 @@ for (const path of ['dop-c02/lambda/', 'clf-c02/ec2/', 'pt-br/dop-c02/lambda/'])
   });
 }
 
-test('the Portuguese site renders in Portuguese and switches back to English', async ({ page, isMobile }) => {
+test('the Portuguese site renders in Portuguese and switches back to English', async ({ page }) => {
   await page.goto('pt-br/dop-c02/codedeploy/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await expect(page.getByRole('button', { name: /Marcar tudo como sabido/ })).toBeVisible();
-  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  await openMenu(page);
   await page.locator('[data-lang] summary').click();
   await page.getByRole('link', { name: 'English' }).click();
   await expect(page).toHaveURL(/\/easyreview\/dop-c02\/codedeploy\/?$/);
@@ -287,7 +300,7 @@ test('the theme toggle switches between dark and light themes and persists acros
   await expect(meta).toHaveAttribute('content', 'light dark');
   const darkBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
-  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  await openMenu(page);
   await page.getByRole('button', { name: 'Mudar para o tema claro' }).click();
   await expect(meta).toHaveAttribute('content', 'light');
   const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -296,23 +309,23 @@ test('the theme toggle switches between dark and light themes and persists acros
   // Persists across reload and client-side (ClientRouter) navigation.
   await page.reload();
   await expect(meta).toHaveAttribute('content', 'light');
-  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  if (isMobile) await openMenu(page);
   await page.getByRole('link', { name: 'Flashcards' }).first().click();
   await expect(page).toHaveURL(/\/pt-br\/aif-c01\/flashcards\/?$/);
   await expect(meta).toHaveAttribute('content', 'light');
 
   // Toggling back to match the OS scheme clears the stored override.
-  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  await openMenu(page);
   await page.getByRole('button', { name: 'Mudar para o tema escuro' }).click();
   await expect(meta).toHaveAttribute('content', 'light dark');
   expect(await page.evaluate(() => localStorage.getItem('easyreview:theme:v1'))).toBeNull();
 });
 
-test('transfer panel shows a scannable QR code and imports progress from a #import= link', async ({ page, isMobile }) => {
+test('transfer panel shows a scannable QR code and imports progress from a #import= link', async ({ page }) => {
   await page.goto('pt-br/aif-c01/ai-ml-fundamentals/');
   await page.getByRole('button', { name: /Marcar tudo como sabido/ }).click();
 
-  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  await openMenu(page);
   await page.locator('[data-transfer] summary').click();
   await page.locator('[data-transfer-qr]').click();
   await expect(page.locator('[data-transfer-qr-art] svg')).toBeVisible();
@@ -359,7 +372,7 @@ test('pages already opened work offline and the others say so in the reader lang
   await expect(page.getByRole('heading', { name: 'Você está sem conexão' })).toBeVisible();
 });
 
-test('turning the reminder on saves the notification text where the worker reads it, in the reader language', async ({ page, isMobile }) => {
+test('turning the reminder on saves the notification text where the worker reads it, in the reader language', async ({ page }) => {
   // Browsers only allow this for an installed app, so the permission and the schedule are simulated.
   await page.addInitScript(() => {
     navigator.permissions.query = async () => ({ state: 'granted' }) as PermissionStatus;
@@ -372,7 +385,7 @@ test('turning the reminder on saves the notification text where the worker reads
   });
   await page.goto('pt-br/clf-c02/');
   await page.evaluate(() => navigator.serviceWorker.ready);
-  if (isMobile) await page.getByRole('button', { name: 'Mais ferramentas' }).click();
+  await page.getByRole('button', { name: 'Menu' }).click();
   await page.locator('[data-remind] summary').click();
   await page.locator('[data-remind-notify]').click();
   await expect(page.locator('[data-remind-notify-label]')).toHaveText('Notificações ativas (desativar)');

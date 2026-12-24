@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import Reminder from '../components/Reminder.astro';
@@ -29,7 +30,7 @@ interface Props {
   noindex?: boolean;
   // Which URL to index instead of this one, and the locales indexed in their own right (lib/seo.ts). Default: this page, every locale.
   indexing?: Indexing;
-  // Plain name of this page inside its cert ("CodeDeploy", "Flashcards"), shown by the resume block.
+  // Plain name of this page inside its cert ("CodeDeploy", "Flashcards"), shown by the Continue link on the home page.
   heading?: string;
 }
 const locale = localeOf(Astro.currentLocale);
@@ -61,6 +62,14 @@ const moreTools = [
 ];
 const path = Astro.url.pathname.replace(/\/$/, '');
 const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' : undefined);
+// On wide screens the bar has room for the exam's own links or the site's, and the menu holds the others.
+// On narrow ones the menu holds them all.
+const navLinks: { href: string; label: string; icon: ComponentProps<typeof Icon>['name']; inBar: boolean }[] = [
+  { href: '/#certs', label: t('footer.certs'), icon: 'grid', inBar: !cert },
+  ...(cert ? [{ href: `/${cert.id}/flashcards`, label: t('nav.flashcards'), icon: 'cards' as const, inBar: true }] : []),
+  ...(cert && hasGuide ? [{ href: `/${cert.id}/coverage`, label: t('cov.title'), icon: 'target' as const, inBar: true }] : []),
+  { href: '/passed', label: t('footer.passed'), icon: 'shield', inBar: !cert },
+];
 ---
 <!doctype html>
 <html lang={LOCALES[locale].lang} data-locale={locale}>
@@ -107,7 +116,6 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
     <meta name="apple-mobile-web-app-title" content="Easy Review" />
     <Font cssVariable="--font-plex-mono" preload />
     <Font cssVariable="--font-display" preload />
-    <Font cssVariable="--font-script" />
     <title>{fullTitle}</title>
     <ClientRouter />
     <noscript><style>[data-reveal] > * { opacity: 1 !important; }</style></noscript>
@@ -115,51 +123,40 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
   <body data-cert={cert?.id} data-code={cert?.code} data-page-title={heading}>
     <a class="skip btn" href="#main">{t('nav.skip')}</a>
     <header class="topbar">
-      {cert && (
-        <button class="icon-btn menu" type="button" aria-label={t('nav.toggle')} aria-controls="sidebar" aria-expanded="false" data-menu>
-          <Icon name="menu" />
-        </button>
-      )}
-      <a class="brand" href={link('/')} title={t('nav.allCerts')}><Logo /><span class="short">ER</span> <span class="full">Easy Review</span></a>
+      <a class="brand" href={link('/')} title={t('nav.allCerts')}><Logo /><span>Easy Review</span></a>
       {cert && (
         <a class="current" href={link(`/${cert.id}`)} title={cert.name}>
           <img src={badgeUrl(cert.id)} alt="" width="26" height="30" data-badge-cert={cert.id} />
           <span>{cert.code}</span>
         </a>
       )}
-      {!cert && (
+      {!cert && !here('/') && (
         <a class="current recent" href={link('/')} data-recent hidden title={t('nav.recent')}>
           <img src={withBase('/favicon.svg')} alt="" width="26" height="30" data-recent-badge />
           <span data-recent-code></span>
         </a>
       )}
-      <nav class="actions" aria-label={t('nav.tools')}>
-        <div class="tools" id="topbar-tools" data-tools>
-        {cert && (
-          <a class="icon-btn" href={link(`/${cert.id}/flashcards`)} aria-current={here(`/${cert.id}/flashcards`)} title={t('nav.flashcards')}>
-            <Icon name="cards" label={t('nav.flashcards')} />
-          </a>
-        )}
-        {cert && hasGuide && (
-          <a class="icon-btn" href={link(`/${cert.id}/coverage`)} aria-current={here(`/${cert.id}/coverage`)} title={t('nav.coverage')}>
-            <Icon name="target" label={t('nav.coverage')} />
-          </a>
-        )}
-        <Reminder />
-        <Transfer />
-        <LanguagePicker />
-        <ThemeToggle />
-        </div>
-        <a class="icon-btn" href={link('/search')} aria-current={here('/search')} title={t('nav.search')}>
-          <Icon name="search" label={t('nav.search')} />
+      {cert && (
+        <button class="bar-btn topics-btn" type="button" aria-controls="sidebar" aria-expanded="false" data-menu>{t('cert.topics')}</button>
+      )}
+      <nav class="actions" aria-label={t('nav.main')}>
+        <ul class="links">
+          {navLinks.filter((l) => l.inBar).map((l) => <li><a href={link(l.href)} aria-current={here(l.href)}>{l.label}</a></li>)}
+        </ul>
+        <a class="bar-btn search" href={link('/search')} aria-current={here('/search')}>
+          <Icon name="search" /><span>{t('nav.search')}</span>
         </a>
-        <button class="icon-btn more-btn" type="button" aria-controls="topbar-tools" aria-expanded="false" title={t('nav.more')} data-more>
-          <Icon name="more" label={t('nav.more')} />
-        </button>
         <GitHubStar class="wide-only" />
-        <a class="icon-btn wide-only" href={link('/')} aria-current={here('/')} title={t('nav.allCerts')}>
-          <Icon name="grid" label={t('nav.allCerts')} />
-        </a>
+        <button class="bar-btn" type="button" aria-controls="topbar-menu" aria-expanded="false" data-more>{t('nav.menu')}</button>
+        <div class="menu" id="topbar-menu" data-tools>
+          <ul class="menu-links">
+            {navLinks.map((l) => <li class:list={{ 'in-bar': l.inBar }}><a class="menu-row" href={link(l.href)} aria-current={here(l.href)}><Icon name={l.icon} /> {l.label}</a></li>)}
+          </ul>
+          <Reminder />
+          <Transfer />
+          <LanguagePicker />
+          <ThemeToggle />
+        </div>
       </nav>
     </header>
 
@@ -240,18 +237,31 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
     background: var(--ink-900); border-bottom: 1px solid var(--ink-700);
   }
   .brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; white-space: nowrap; margin-right: 0.4rem; }
-  .brand .short { display: none; }
   .brand span { font-family: var(--display); font-weight: 700; font-size: 1.08rem; letter-spacing: -0.01em; }
-  .current { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; padding: 0.15rem 0.6rem 0.15rem 0.35rem; border: 1px solid var(--amber); }
+  .current { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; white-space: nowrap; padding: 0.15rem 0.6rem 0.15rem 0.35rem; border: 1px solid var(--amber); }
   .current img { display: block; }
   .current.recent { border-color: var(--ink-500); }
   .current.recent:hover { border-color: var(--amber); }
   .current span { font-weight: 700; font-size: 0.85rem; }
-  .actions { margin-left: auto; display: flex; align-items: center; gap: 0.3rem; }
-  .menu { display: none; }
-  /* Phones keep menu, logo, exam and search in the bar; the other tools open as a row under it. */
-  .tools { display: contents; }
-  .more-btn { display: none; }
+  .actions { flex: 1; display: flex; align-items: center; gap: 0.5rem; height: 100%; }
+  .links { display: flex; height: 100%; margin: 0 auto 0 0.4rem; padding: 0; list-style: none; }
+  .links a { display: flex; align-items: center; height: 100%; padding: 0 0.7rem; color: var(--ink-300); font-size: 0.85rem; text-decoration: none; white-space: nowrap; border-block: 2px solid transparent; }
+  .links a:hover { color: var(--ink-100); border-bottom-color: var(--ink-500); }
+  .links a[aria-current] { color: var(--ink-100); border-bottom-color: var(--amber); }
+  .links a:focus-visible { outline-offset: -4px; }
+  .bar-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; height: 2.2rem; padding: 0 0.8rem; border: 1px solid var(--ink-500); background: none; color: var(--ink-100); font-size: 0.85rem; text-decoration: none; }
+  .bar-btn:hover { color: var(--ink-100); border-color: var(--ink-300); }
+  .bar-btn[aria-current], .bar-btn[aria-expanded='true'] { border-color: var(--amber); }
+  .topics-btn { display: none; }
+  .menu {
+    display: none; position: absolute; top: 100%; right: 0.75rem; width: 22rem;
+    max-height: calc(100dvh - var(--topbar) - 0.75rem); overflow-y: auto; overscroll-behavior: contain;
+    padding: 0.4rem; background: var(--ink-900); border: 1px solid var(--ink-500); border-top: 0; box-shadow: 0 12px 30px var(--shadow);
+  }
+  .menu.open { display: block; }
+  /* A phone camera needs about 3px per QR module on a standard-density screen. */
+  .menu:has(:global(.qr-box:not([hidden]))) { width: 31rem; }
+  .menu-links { margin: 0 0 0.4rem; padding: 0 0 0.4rem; list-style: none; border-bottom: 1px solid var(--ink-700); }
 
   .shell { display: block; }
   .shell.has-sidebar { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); }
@@ -297,8 +307,16 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
   .more a:hover { border-color: var(--amber); color: var(--ink-100); }
   .more b { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink-100); font-size: 0.82rem; }
 
+  @media (min-width: 1001px) { .menu-links .in-bar, .menu-links:not(:has(> :not(.in-bar))) { display: none; } }
+  /* :global so it also reaches child components such as GitHubStar. */
+  @media (max-width: 1200px) { .topbar :global(.wide-only) { display: none; } }
+  @media (max-width: 1000px) {
+    .links { display: none; }
+    .actions { justify-content: flex-end; }
+  }
   @media (max-width: 900px) {
-    .menu { display: inline-grid; }
+    .bar-btn, .menu :global(.panel button) { min-height: 2.75rem; }
+    .topics-btn { display: inline-flex; }
     .shell.has-sidebar { display: block; }
     .sidebar {
       position: fixed; z-index: 25; left: 0; top: var(--topbar); width: min(var(--sidebar), 85vw);
@@ -307,22 +325,23 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
     .sidebar.open { transform: none; box-shadow: 0 0 0 100vmax var(--backdrop); }
     .content { padding-inline: 16px; }
   }
-  /* The bar runs out of room here, as on a laptop at 200% zoom. The footer has the star and the brand links home.
-     :global so it also reaches child components such as GitHubStar. */
-  @media (max-width: 780px) { .topbar :global(.wide-only) { display: none; } }
   @media (max-width: 640px) {
+    .topbar, .actions { gap: 0.4rem; }
+    .search { width: 2.75rem; padding: 0; }
+    .search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .bar-btn:not(.search) { padding: 0 0.6rem; }
+    .current img { display: none; }
     /* Out of sight, but still in the link's name. */
-    .topbar .brand .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .topbar .brand .short { display: inline; }
-    .current span { display: none; }
-    .current { padding-inline: 0.35rem; }
-    .more-btn { display: inline-grid; }
-    .more-btn[aria-expanded='true'] { border-color: var(--amber); color: var(--ink-100); }
-    .tools { display: none; }
-    .tools.open { position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: flex-end; gap: 0.3rem; padding: 0.5rem 0.75rem; background: var(--ink-900); border-bottom: 1px solid var(--ink-700); box-shadow: 0 10px 20px light-dark(rgb(15 23 34 / 0.14), rgb(0 0 0 / 0.4)); }
-    /* Menus span the bar instead of their button, so none runs off the screen. */
-    .tools.open :global(details) { position: static; }
-    .tools.open :global(details > .panel) { left: 0.75rem; right: 0.75rem; width: auto; }
+    [data-code] .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .brand { min-height: 2.75rem; margin-right: 0; }
+    .current { min-height: 2.75rem; padding-inline: 0.5rem; }
+    .menu, .menu:has(:global(.qr-box:not([hidden]))) { left: 0; right: 0; width: auto; max-height: calc(100dvh - var(--topbar)); border-inline: 0; }
+    .menu.open { box-shadow: 0 0 0 100vmax var(--backdrop); clip-path: inset(0 0 -100vmax); }
+  }
+  @media (max-width: 360px) {
+    .topbar { padding: 0 0.5rem; }
+    .topbar, .actions { gap: 0.25rem; }
+    .brand:has(+ .recent:not([hidden])) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
 </style>
 
@@ -337,6 +356,8 @@ const here = (href: string) => (path === link(href).replace(/\/$/, '') ? 'page' 
 
   initThemeSync();
   initReading();
+  // Filled before the new page paints, so the home page never shows Start and then Continue.
+  document.addEventListener('astro:after-swap', applyRecent);
   document.addEventListener('astro:page-load', () => {
     trackRecent();
     applyRecent();

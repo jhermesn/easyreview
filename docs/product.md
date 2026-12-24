@@ -25,7 +25,7 @@ The site complements AWS training and does not replace it. The home page and foo
 
 The interface is translated (English and Brazilian Portuguese so far, see `translations.md`); study content is written in English.
 
-The site follows the AWS Builder Center design standards. Colors, type and spacing come from the tokens in `src/styles/global.css`; reuse them instead of new values. The layout has two panels: a sidebar tree (cert, then domain, then unit) beside the content. Navigation prefers icons (`src/components/Icon.astro`) and the site's own badges over text. Check every UI change at desktop width and at about 400 px.
+The site follows the AWS Builder Center design standards. Colors, type and spacing come from the tokens in `src/styles/global.css`; reuse them instead of new values. The layout has two panels: a sidebar tree (cert, then domain, then unit) beside the content. Navigation uses short text labels; an icon (`src/components/Icon.astro`) supports a label and stands alone only for search on phones. The bar holds the few actions readers need most, and the rest go in its menu, one labelled row each. The home hero stays plain: a light monospaced headline with one purple keyword, a solid button, thin rules, and color only in the badge and the small squares around it. Check every UI change at desktop width and at about 400 px.
 
 ## Accessibility
 

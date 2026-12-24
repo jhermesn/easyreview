@@ -13,7 +13,7 @@ Free study notes for AWS Certification exams: short sections, step-by-step diagr
 [![Code: MIT](https://img.shields.io/badge/code-MIT-6672e3)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-288996)](LICENSE-CONTENT.md)
 
-<img src="docs/assets/home.webp" alt="Easy Review home page: a 3D DOP-C02 badge beside the headline 'Study each topic once. Use it on every exam.' and counts of topics, flashcards and diagrams" width="860" />
+<img src="docs/assets/home.webp" alt="Easy Review home page: a blue 3D SAA-C03 badge beside the headline 'Study each topic once. Use it on every exam.' and counts of topics, flashcards and diagrams" width="860" />
 
 </div>
 
@@ -49,7 +49,7 @@ All 12 current AWS Certification exams are covered: **CLF-C02**, **AIF-C01**, **
     <td>Diagrams with numbered steps</td>
   </tr>
   <tr>
-    <td><img src="docs/assets/flashcards.webp" alt="Flashcard deck with a question about AWS Firewall Manager" /></td>
+    <td><img src="docs/assets/flashcards.webp" alt="Flashcard deck with a question about Amazon CloudFront" /></td>
     <td><img src="docs/assets/coverage.webp" alt="Coverage page: 140 of 140 guide items covered, 105 of 105 services mentioned" /></td>
   </tr>
   <tr>

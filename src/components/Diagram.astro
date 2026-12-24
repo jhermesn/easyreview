@@ -43,7 +43,7 @@ const interactive = d.nodes.some((n) => n.info) || edges.some((e) => e.step);
   <figcaption>
     <span class="title">{d.title}</span>
     <span class="swipe" aria-hidden="true">{t('diagram.swipe')} <Icon name="arrow-right" size={12} /></span>
-    <button class="icon-btn expand" type="button" title={t('diagram.expand')} hidden data-expand><Icon name="expand" size={16} label={t('diagram.expand')} /></button>
+    <button class="expand" type="button" title={t('diagram.expand')} hidden data-expand><Icon name="expand" size={16} label={t('diagram.expand')} /></button>
   </figcaption>
   <div class="viewport">
   <div class="canvas">
@@ -122,6 +122,8 @@ const interactive = d.nodes.some((n) => n.info) || edges.some((e) => e.step);
   }
   figcaption { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--ink-100); margin-bottom: 0.5rem; }
   .title { flex: 1; }
+  .expand { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0; border-color: var(--ink-700); color: var(--ink-300); background: transparent; }
+  .expand:hover { color: var(--ink-100); border-color: var(--ink-400); }
   .swipe { display: none; flex: none; align-items: center; gap: 0.2rem; font-size: 0.75rem; font-weight: 400; color: var(--ink-400); }
   .viewport { position: relative; }
   .canvas { overflow-x: auto; }

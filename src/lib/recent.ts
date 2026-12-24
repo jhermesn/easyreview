@@ -26,9 +26,11 @@ export function trackRecent() {
 }
 
 // Fill every [data-recent] block: links get the path, [data-recent-title]/[data-recent-code] get text,
-// img[data-recent-badge] gets the badge. Blocks stay hidden when there is nothing to resume.
+// img[data-recent-badge] gets the badge. Blocks stay hidden when there is nothing to resume,
+// and [data-recent-none] shows only then.
 export function applyRecent() {
   const recent = readRecent();
+  document.querySelectorAll<HTMLElement>('[data-recent-none]').forEach((el) => (el.hidden = !!recent));
   document.querySelectorAll<HTMLElement>('[data-recent]').forEach((el) => {
     if (!recent) { el.hidden = true; return; }
     el.hidden = false;

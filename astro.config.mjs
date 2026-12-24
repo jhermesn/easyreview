@@ -29,7 +29,5 @@ export default defineConfig({
     },
     // Brand wordmark.
     { provider: fontProviders.fontsource(), name: 'Space Grotesk', cssVariable: '--font-display', weights: [600, 700], styles: ['normal'], subsets: ['latin'] },
-    // Handwritten accent (hero label).
-    { provider: fontProviders.fontsource(), name: 'Dancing Script', cssVariable: '--font-script', weights: [600, 700], styles: ['normal'], subsets: ['latin'] },
   ],
 });

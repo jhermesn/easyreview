@@ -41,7 +41,7 @@ src/
   middleware.ts            points in-body unit links at the page's language
   components/Diagram.astro SVG diagram renderer (boxes, groups, numbered arrows, info hotspots)
   components/FlashDeck.astro flashcard deck (flip, knew it / missed, missed-only, traps-only)
-  layouts/Base.astro       top bar with cert tabs, sidebar tree, content column
+  layouts/Base.astro       top bar with links and menu, sidebar tree, content column
   pages/[...lang]/         / (certs), /<cert>, /<cert>/<unit>, /<cert>/flashcards, /<cert>/coverage, /search, /passed;
                            every page in every language: English at the root, others under /<locale>/
 public/aws-icons/          icons copied by scripts/sync-aws-icons.mjs, only the ones content uses

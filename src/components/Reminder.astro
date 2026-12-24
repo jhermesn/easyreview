@@ -7,9 +7,8 @@ import { localeOf, useTranslations } from '../i18n';
 const t = useTranslations(localeOf(Astro.currentLocale));
 ---
 <details class="remind" data-remind>
-  <summary class="icon-btn" title={t('remind.title')}><Icon name="bell" label={t('remind.title')} /></summary>
+  <summary class="menu-row"><Icon name="bell" /> {t('remind.title')}</summary>
   <div class="panel">
-    <p class="title">{t('remind.heading')}</p>
     <button type="button" data-remind-notify><Icon name="bell" size={15} /> <span data-remind-notify-label>{t('remind.turnOn')}</span></button>
     <p class="note muted" role="status" data-remind-status>{t('remind.appNote')}</p>
     <div class="cal">
@@ -22,12 +21,7 @@ const t = useTranslations(localeOf(Astro.currentLocale));
 </details>
 
 <style>
-  .remind { position: relative; }
-  .remind summary { list-style: none; cursor: pointer; }
-  .remind summary::-webkit-details-marker { display: none; }
-  .remind[open] summary { color: var(--ink-100); border-color: var(--amber); }
-  .panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; width: min(19rem, 88vw); padding: 0.8rem; background: var(--ink-900); border: 1px solid var(--ink-500); box-shadow: 0 12px 30px var(--shadow); display: grid; gap: 0.45rem; }
-  .title { margin: 0; font-weight: 700; }
+  .panel { display: grid; gap: 0.45rem; padding: 0.4rem 0.7rem 0.9rem; }
   .panel button { display: inline-flex; align-items: center; gap: 0.4rem; justify-content: center; }
   .note { margin: 0; font-size: 0.75rem; line-height: 1.45; }
   .cal { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; margin-top: 0.4rem; }
