@@ -129,7 +129,6 @@ export const certs: Cert[] = [
     page: awsCert('certified-machine-learning-engineer-associate'),
     guideUrl: 'https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html',
     note: 'MLA-C01 is being replaced by MLA-C02',
-    draft: true,
     domains: [
       { id: 'd1', name: 'Data Preparation for ML and AI', weight: 28 },
       { id: 'd2', name: 'ML Model and Foundation Model (FM) Development', weight: 24 },
