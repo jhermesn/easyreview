@@ -1,5 +1,5 @@
 ---
-source: 6a0c0341c785
+source: accdfcace3f3
 title: Opções de compra
 facts:
   options: As opções de compra do EC2 são On-Demand Instances, Savings Plans, Reserved Instances, Spot Instances, Dedicated Hosts, Dedicated Instances e Capacity Reservations.

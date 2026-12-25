@@ -153,7 +153,7 @@ Amazon EC2 charges the same instance in different ways depending on how much you
 ### How it works
 
 | Option | Main distinction |
-|---|---|---|
+|---|---|
 | On-Demand | No commitment; billed per second while running |
 | Savings Plans | A commitment to hourly compute usage for 1 or 3 years |
 | Reserved Instances | A commitment tied to an instance configuration; up to 72% off On-Demand |
