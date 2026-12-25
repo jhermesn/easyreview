@@ -85,7 +85,7 @@ A glossary translation keys terms by their English `term`:
 
 1. Write or update the translation from the current English file.
 2. Run `npm run translations -- --stamp <translation file>` to record the English file's current hash.
-3. Run `npm run lint`: it fails when a fresh translation misses a fact or card, has one the English file doesn't, points at a diagram part that doesn't exist or changes the heading outline. The build fails on the same problems.
+3. Run `npm run lint`: it fails when a fresh translation misses a fact or card, has one the English file doesn't, points at a diagram part that doesn't exist or changes the heading outline. The build fails on the same problems. Lint also fails on a table that would show broken.
 
 `npm run translations` lists progress per locale and exam and every stale translation; the weekly content health check reports stale ones. English contributors don't need to touch translations: editing an English file is enough, and the translation catches up later.
 
