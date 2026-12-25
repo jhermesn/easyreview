@@ -8,7 +8,7 @@ facts:
   listener: Um listener processa conexões de entrada dos clientes usando os protocolos e as portas configurados.
   endpoint-group: Um grupo de endpoints de um acelerador padrão contém endpoints em uma Região da AWS e é associado a um listener.
   selection: Um acelerador padrão seleciona endpoints regionais com base em fatores como localização do cliente, integridade do endpoint e pesos configurados.
-  tcp: O Global Accelerator encerra as conexões TCP dos clientes nos pontos de presença da AWS e estabelece novas conexões TCP com os endpoints.
+  tcp: O Global Accelerator encerra as conexões TCP dos clientes nos locais de borda da AWS e estabelece novas conexões TCP com os endpoints.
   failover: Quando um acelerador padrão detecta que um endpoint ativo não está íntegro, ele direciona as novas conexões para outro endpoint disponível.
   all-unhealthy: Se um acelerador padrão não tiver endpoints íntegros, o Global Accelerator roteará as solicitações para todos os endpoints.
   dial: Um traffic dial (seletor de tráfego) limita o percentual de tráfego já direcionado a um grupo de endpoints específico, e não o percentual de todo o tráfego do listener.

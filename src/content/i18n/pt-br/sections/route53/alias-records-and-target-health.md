@@ -11,7 +11,7 @@ facts:
   empty-group: Um grupo de destino associado sem destinos registrados é considerado não íntegro.
   no-lb-probes: Use a integridade do balanceador de carga com Evaluate Target Health em vez de sondas separadas do Route 53 nas instâncias registradas.
   both-health: Se um alias tiver sua própria verificação de integridade e Evaluate Target Health, ambas as condições de integridade deverão passar.
-  accelerator-tcp: O Global Accelerator encerra conexões TCP de clientes em um ponto de presença da AWS e estabelece conexões TCP com os endpoints da aplicação.
+  accelerator-tcp: O Global Accelerator encerra conexões TCP de clientes em um local de borda da AWS e estabelece conexões TCP com os endpoints da aplicação.
   alias-targets: Os destinos de alias são APIs do API Gateway, endpoints de interface da VPC, CloudFront, App Runner, Elastic Beanstalk, Elastic Load Balancing, buckets de site do S3, OpenSearch Service, Global Accelerator ou outro registro na mesma zona; uma instância EC2 é acessada com um registro A apontando para seu Elastic IP.
 cards:
   route53-012:

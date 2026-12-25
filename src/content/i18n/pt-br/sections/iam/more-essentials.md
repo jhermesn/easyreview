@@ -14,7 +14,7 @@ facts:
   policy-simulator: O IAM policy simulator testa políticas baseadas em identidade, limites de permissões (permissions boundaries), SCPs e políticas baseadas em recursos em uma solicitação simulada, sem enviar uma solicitação real a nenhum serviço.
   external-zone: Um analisador externo usa uma conta ou organização como zona de confiança e relata os recursos compatíveis compartilhados fora dela.
   external-region: A análise de acesso externo abrange recursos na Região do analisador; crie analisadores em cada Região que possua recursos compatíveis.
-  billing-console-gate: Para páginas do console de Billing controladas por Activate IAM Access, o usuário root habilita essa configuração da conta quando necessário e o chamador precisa ter permissões do IAM adequadas; contas criadas como membros do AWS Organizations já têm essa configuração habilitada por padrão.
+  billing-console-gate: Para páginas do console de Billing controladas por Activate IAM Access, o usuário-raiz habilita essa configuração da conta quando necessário e o chamador precisa ter permissões do IAM adequadas; contas criadas como membros do AWS Organizations já têm essa configuração habilitada por padrão.
   server-certs: O ACM é o local preferido para certificados de servidor SSL/TLS; o IAM também pode armazenar certificados de servidor e deve ser usado em Regiões não compatíveis com o ACM.
 cards:
   iam-131:
@@ -52,7 +52,7 @@ cards:
     a: Analisadores de acesso externo do IAM Access Analyzer, usando essa conta ou organização como zona de confiança, em cada Região com recursos compatíveis.
   iam-117:
     q: Um perfil do IAM tem permissões de faturamento, mas não consegue abrir páginas do console de Billing controladas por Activate IAM Access. Qual configuração da conta o administrador deve verificar?
-    a: Activate IAM Access. O usuário root habilita a configuração quando necessário; o perfil também precisa das permissões do IAM adequadas. Contas-membro criadas pelo AWS Organizations já habilitam essa configuração por padrão.
+    a: Activate IAM Access. O usuário-raiz habilita a configuração quando necessário; o perfil também precisa das permissões do IAM adequadas. Contas-membro criadas pelo AWS Organizations já habilitam essa configuração por padrão.
   iam-107:
     q: Onde uma equipe deve armazenar um certificado de servidor em uma Região da AWS não compatível com o ACM?
     a: Use o IAM para armazenar o certificado de servidor nessa Região. O ACM é preferido onde há suporte.
@@ -65,7 +65,7 @@ O IAM oferece diferentes tipos de políticas e ferramentas para gerenciar e revi
 2. Coloque os usuários em grupos. Quando alguém mudar de função, remova o usuário dos grupos antigos e adicione-o aos novos.
 3. Revise o status das credenciais com o relatório de credenciais e use as informações de último acesso para identificar permissões não utilizadas.
 4. Teste uma solicitação simulada com o IAM policy simulator, sem enviar uma solicitação real a um serviço.
-5. Para páginas do console de Billing controladas por **Activate IAM Access**, o usuário root ativa essa configuração da conta e o chamador ainda precisa de permissões do IAM. Contas criadas como membros do AWS Organizations já iniciam com ela habilitada.
+5. Para páginas do console de Billing controladas por **Activate IAM Access**, o usuário-raiz ativa essa configuração da conta e o chamador ainda precisa de permissões do IAM. Contas criadas como membros do AWS Organizations já iniciam com ela habilitada.
 
 | Tipo de política | Gerenciada por | Anexo |
 |---|---|---|
@@ -81,7 +81,7 @@ O IAM oferece diferentes tipos de políticas e ferramentas para gerenciar e revi
 - Se a questão mencionar auditar senhas, chaves de acesso e MFA dos usuários, pense no relatório de credenciais, pois ele lista esse status para todos os usuários da conta.
 - Se a questão mencionar remover permissões de serviços não utilizados, pense nas informações de último acesso, pois elas mostram o uso de serviços por uma identidade ou política.
 - Se a questão mencionar testar se uma solicitação seria permitida, pense no IAM policy simulator, pois ele avalia uma solicitação simulada.
-- Se a questão mencionar que um perfil com permissões de faturamento ainda não consegue abrir algumas páginas do console de Billing, pense em **Activate IAM Access**, pois o usuário root precisa habilitá-lo além das permissões do IAM.
+- Se a questão mencionar que um perfil com permissões de faturamento ainda não consegue abrir algumas páginas do console de Billing, pense em **Activate IAM Access**, pois o usuário-raiz precisa habilitá-lo além das permissões do IAM.
 
 ### Para lembrar
 

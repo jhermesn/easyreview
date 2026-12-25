@@ -9,7 +9,7 @@ facts:
   provisioned-custom: Um modelo personalizado no Amazon Bedrock executa inferência em Provisioned Throughput adquirido ou, por meio de uma implantação de modelo personalizado, sob demanda, pagando apenas pelo que usar.
   tiers: O Amazon Bedrock possui quatro níveis de serviço de inferência; Reserved reserva capacidade para aplicações críticas, Priority oferece as respostas mais rápidas com custo premium, Standard é o padrão e Flex oferece desconto para cargas de trabalho que toleram processamento mais longo.
   cross-region: A Cross-Region inference roteia solicitações entre Regiões da AWS para obter mais taxa de transferência; um perfil geográfico mantém o processamento dentro de uma geografia, como EUA ou UE, enquanto um perfil global pode usar qualquer Região comercial compatível.
-  caching: O Prompt caching pode reutilizar conteúdo longo e repetido de prompts em modelos compatíveis para reduzir a latência e os custos de tokens de entrada, mas o acerto em cache não é garantido.
+  caching: O Prompt caching pode reutilizar conteúdo longo e repetido de prompts em modelos compatíveis para reduzir a latência e os custos de tokens de entrada, mas o acerto de cache não é garantido.
   routing: O Intelligent prompt routing oferece um único endpoint serverless que prevê a qualidade da resposta e roteia cada solicitação para o melhor modelo dentro de uma família de modelos, otimizando qualidade e custo.
 cards:
   bedrock-007:
@@ -23,7 +23,7 @@ cards:
     a: Provisioned Throughput (unidades de modelo a um preço fixo por hora, mais barato com compromisso de 1 ou 6 meses).
   bedrock-010:
     q: Um chatbot envia o mesmo manual de 20 páginas a cada pergunta do usuário. Qual recurso do Amazon Bedrock pode reduzir o custo de tokens de entrada e a latência?
-    a: O Prompt caching pode reutilizar o manual em cache, mas o acerto em cache não é garantido para toda solicitação.
+    a: O Prompt caching pode reutilizar o manual em cache, mas o acerto de cache não é garantido para toda solicitação.
   bedrock-011:
     q: Qual tipo de perfil de inferência do Amazon Bedrock pode aumentar a taxa de transferência mantendo o processamento dentro de uma geografia definida?
     a: Cross-Region inference geográfica com um perfil para a geografia necessária.
@@ -49,7 +49,7 @@ Os preços do Bedrock seguem os tokens. A inferência sob demanda cobra cada tok
 | Nível Flex | Cargas tolerantes à latência | Por token com desconto |
 | Nível Priority | Respostas mais rápidas | Por token com valor premium |
 
-1. O Prompt caching pode reduzir custos e latência quando o mesmo contexto longo se repete, mas o acerto em cache não é garantido.
+1. O Prompt caching pode reduzir custos e latência quando o mesmo contexto longo se repete, mas o acerto de cache não é garantido.
 2. O Intelligent prompt routing envia prompts fáceis para modelos mais baratos dentro de uma família.
 3. A Cross-Region inference adiciona taxa de transferência; perfis geográficos mantêm os dados em uma geografia.
 

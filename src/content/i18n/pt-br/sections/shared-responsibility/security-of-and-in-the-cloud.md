@@ -13,7 +13,7 @@ facts:
   inherited: Controles herdados são totalmente herdados da AWS, como controles físicos e ambientais.
   shared-controls: "Controles compartilhados se aplicam às camadas da AWS e do cliente em contextos separados: gerenciamento de patches, gerenciamento de configurações e conscientização e treinamento."
   customer-specific: Controles específicos do cliente são de responsabilidade exclusiva do cliente, com base nas aplicações que ele implanta nos serviços da AWS.
-  global-infra: "A AWS é responsável pela infraestrutura global que executa os serviços da AWS: as Regiões, Zonas de Disponibilidade e pontos de presença."
+  global-infra: "A AWS é responsável pela infraestrutura global que executa os serviços da AWS: as Regiões, Zonas de Disponibilidade e locais de borda."
   zone-security: "A AWS cita a proteção de serviços e comunicações, ou segurança de zona, como exemplo de controle específico do cliente: o cliente pode precisar rotear ou zonear dados dentro de ambientes de segurança específicos."
   media-destruction: Quando um dispositivo de armazenamento que continha dados de clientes chega ao fim da vida útil, a AWS o descomissiona com um processo documentado de destruição de mídia, como parte da segurança da nuvem.
   inherit-practices: Os clientes da AWS herdam as práticas recomendadas de políticas, arquitetura e processos operacionais da AWS.
@@ -54,7 +54,7 @@ cards:
     q: Migrar do Amazon EC2 para um serviço gerenciado como o Amazon RDS remove todas as responsabilidades de segurança do cliente?
     a: Não. A AWS assume os patches do SO e do mecanismo, mas o cliente ainda controla dados, acesso, configurações de rede e opções de criptografia.
   shared-responsibility-011:
-    q: Como o modelo de responsabilidade compartilhada da AWS classifica a infraestrutura global composta por Regiões, Zonas de Disponibilidade e pontos de presença?
+    q: Como o modelo de responsabilidade compartilhada da AWS classifica a infraestrutura global composta por Regiões, Zonas de Disponibilidade e locais de borda?
     a: AWS, como parte da segurança da nuvem.
   shared-responsibility-012:
     q: No modelo de responsabilidade compartilhada da AWS, quem protege as instalações físicas que executam os serviços da AWS?

@@ -10,7 +10,7 @@ facts:
   multi-az: As classes de armazenamento S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA e S3 Glacier armazenam objetos de forma redundante em vários dispositivos distribuídos por pelo menos três Zonas de Disponibilidade em uma Região.
   versioning: O S3 Versioning mantém várias versões de um objeto no mesmo bucket, permitindo restaurar objetos excluídos ou sobrescritos acidentalmente.
   flat: Os nomes de objetos do S3 formam um espaço de chaves plano. Criar uma pasta no console do S3 adiciona um objeto vazio cuja chave é o nome da pasta seguido por /; os objetos exibidos dentro dela compartilham esse prefixo de chave.
-  transfer-acceleration: O S3 Transfer Acceleration acelera transferências de longa distância para um bucket roteando-as pelos pontos de presença do CloudFront.
+  transfer-acceleration: O S3 Transfer Acceleration acelera transferências de longa distância para um bucket roteando-as pelos locais de borda do CloudFront.
   multipart: O multipart upload envia um objeto em partes independentes, em qualquer ordem e em paralelo, o que aumenta a taxa de transferência e permite repetir apenas as partes que falharam em uma rede instável.
   bpa-no-grant: As configurações do Block Public Access restringem permissões concedidas por políticas ou ACLs; remover um bloqueio não concede acesso público por si só.
   multi-destination: Um bucket de origem pode replicar para um único bucket de destino ou para vários buckets de destino, na mesma Região ou em Regiões diferentes.
@@ -44,7 +44,7 @@ cards:
     a: Habilitar o S3 Versioning. Ele mantém versões anteriores no bucket, permitindo restaurar a versão antiga.
   s3-126:
     q: Usuários no mundo todo fazem upload de arquivos grandes para um bucket do Amazon S3 e os uploads estão lentos. Qual recurso do S3 os acelera?
-    a: O S3 Transfer Acceleration, que roteia os uploads pelos pontos de presença do CloudFront.
+    a: O S3 Transfer Acceleration, que roteia os uploads pelos locais de borda do CloudFront.
   s3-127:
     q: O Amazon S3 armazena objetos em uma hierarquia de pastas como um sistema de arquivos?
     a: Não. O S3 usa chaves de objeto planas. Uma pasta no console é um prefixo de chave compartilhado; criar uma adiciona um objeto de zero byte cuja chave termina em /.

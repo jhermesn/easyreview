@@ -171,7 +171,7 @@
     "regional edge cache": {
       "term": "cache de borda regional",
       "aliases": [],
-      "definition": "Um cache de borda regional é um cache intermediário do CloudFront que atende a erros de cache dos locais de borda."
+      "definition": "Um cache de borda regional é um cache intermediário do CloudFront que atende a falhas de cache dos locais de borda."
     },
     "latency": {
       "term": "latência",
