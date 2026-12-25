@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
 import { lintDiagram, withDefaults } from '../src/lib/diagram.ts';
+import { tableProblems } from '../src/lib/tables.ts';
 import { checkTranslations } from './translations.mjs';
 
 const DIR = 'src/content/sections';
@@ -40,6 +41,7 @@ function check(file) {
   if (/PLACEHOLDER/.test(data.title ?? '') || /PLACEHOLDER/.test(match[2])) problems.push('placeholder title or body left unwritten');
   // Sources are listed once, under "From the AWS docs" (the facts); the body names things without linking out.
   if (/\]\(https?:\/\//.test(match[2])) problems.push('body: external link (put the source in a fact instead)');
+  problems.push(...tableProblems(match[2]).map((p) => `body: ${p}`));
   for (const d of data.diagrams ?? []) for (const p of lintDiagram(withDefaults(d))) problems.push(`diagram ${d.id}: ${p}`);
   for (const d of data.diagrams ?? []) for (const f of d.facts ?? []) if (!factIds.has(f)) problems.push(`diagram ${d.id}: unknown fact "${f}"`);
   if (file.includes('/reference-architectures/')) problems.push(...referenceFloor(data.diagrams ?? []));

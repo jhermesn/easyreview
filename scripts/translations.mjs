@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { DEFAULT_LOCALE, localeIds } from '../src/i18n/locales.ts';
 import { textProblems, withDefaults } from '../src/lib/diagram.ts';
+import { tableProblems } from '../src/lib/tables.ts';
 import { englishPathOf, glossaryProblems, hashFile, headingOutline, mergeSection, sectionProblems } from '../src/lib/translate.ts';
 
 const I18N = 'src/content/i18n';
@@ -52,6 +53,7 @@ function inspect(path) {
     } else if (kind === 'glossary') {
       problems = glossaryProblems(JSON.parse(readFileSync(english, 'utf8')), { terms: {}, ...translation.data });
     } else problems = [`"${kind}" is not a translatable folder (units, sections, glossary)`];
+    if (translation.body) problems.push(...tableProblems(translation.body).map((p) => `body: ${p}`));
     return { path, english, stale: false, problems };
   } catch (err) {
     return { path, english, problems: [err.message.split('\n')[0]] };

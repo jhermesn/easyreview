@@ -183,6 +183,7 @@ Trusted Advisor check results identify recommendations across six categories. Re
 ### Remember
 
 - Green: no problems detected. Yellow: investigation recommended. Red: action recommended.
+
 | Access | Checks and tools |
 | --- | --- |
 | Basic Support | No automatic check updates |

@@ -1,5 +1,5 @@
 ---
-source: 2011bc2f1e07
+source: 5cbf4e4cef5d
 title: Verificações e notificações de eventos
 facts:
   basic: O Basic Support oferece todas as verificações de limites de serviço e verificações selecionadas de segurança e tolerância a falhas no console; atualizações automáticas de verificações não estão disponíveis.
@@ -100,6 +100,7 @@ Os resultados das verificações do Trusted Advisor identificam recomendações 
 ### Para lembrar
 
 - Verde: nenhum problema detectado. Amarelo: investigação recomendada. Vermelho: ação recomendada.
+
 | Acesso | Verificações e ferramentas |
 | --- | --- |
 | Basic Support | Sem atualizações automáticas de verificações |
